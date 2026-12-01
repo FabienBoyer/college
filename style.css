@@ -128,3 +128,6 @@ a:focus-visible,.class-card:focus-visible,button:focus-visible,input:focus-visib
   .card-number{width:2.9rem;height:2.9rem;font-size:1.9rem}
   .search-wrap{max-width:none;flex-basis:100%}
 }
+
+.credit{margin:.3rem 0 0;font-size:.8rem;color:var(--muted)}
+.credit a{color:inherit}
