@@ -519,6 +519,12 @@ function animScene(d,st){let g='';const S=d.S;
   if(p>=.99){if(a.tick){const m=(a.a1+a.a2)/2;g+=line(pol(S,m,a.r-7),pol(S,m,a.r+7),a.col||C.orange,2);}if(a.lab){const q=pol(S,(a.a1+a.a2)/2,a.r+(a.lr||22));g+=txt(q.x,q.y,a.lab,a.col||C.orange,17);}}});
  d.rays.forEach(r=>{const p=Math.min(1,r.key?(st[r.key]??0):1);if(p<=0)return;g+=line(S,pol(S,r.a,r.len*p),r.c||INK,2.4,r.dash);
   if(p>=.99&&r.n){const q=pol(S,r.a,r.len+16);g+=r.pt?cross({...pol(S,r.a,r.len-14),name:r.n,ang:r.a+90},r.c||INK):txt(q.x,q.y,`<tspan font-style="italic">${r.n}</tspan>`,r.c||INK,19);}});
+ (d.circles||[]).forEach(c=>{const p=Math.min(1,st[c.key]??0);if(p<=0)return;const a2=c.a1+(c.a2-c.a1)*p,A=pol(c.C,c.a1,c.r),B=pol(c.C,a2,c.r);
+  g+=`<path d="M${r1(A.x)} ${r1(A.y)}A${c.r} ${c.r} 0 ${Math.abs(a2-c.a1)>180?1:0} ${a2>c.a1?0:1} ${r1(B.x)} ${r1(B.y)}" fill="none" stroke="${C.gris}" stroke-width="1.6"/>`;});
+ (d.pts||[]).forEach(q=>{if((st[q.key]??0)>=.5)g+=cross({x:q.x,y:q.y,name:q.n,ang:q.ang},q.c||INK);});
+ if(d.compass&&(st.cop??0)>.01){const P0={x:st.cx,y:st.cy},P1=pol(P0,st.ca,st.cr),m={x:(P0.x+P1.x)/2,y:(P0.y+P1.y)/2},u=unit(P0,P1);let n={x:u.y,y:-u.x};if(n.y>0)n={x:-n.x,y:-n.y};
+  const T={x:m.x+n.x*Math.max(60,st.cr*.75),y:m.y+n.y*Math.max(60,st.cr*.75)};
+  g+=`<g opacity="${r1(Math.min(1,st.cop))}">${line(T,P0,'#5b6478',5)}${line(T,P1,'#5b6478',5)}${line(P1,{x:P1.x+(T.x-P1.x)*.12,y:P1.y+(T.y-P1.y)*.12},C.orange,6)}<circle cx="${r1(T.x)}" cy="${r1(T.y)}" r="7" fill="#5b6478"/>${line(T,{x:T.x+n.x*18,y:T.y+n.y*18},'#5b6478',4)}</g>`;}
  if(d.mark&&(st.mark??0)>0){const m=pol(S,d.mark.a,PR+12),u=dirU(d.mark.a);g+=`<g opacity="${r1(Math.min(1,st.mark))}">${line({x:m.x-9*u.x,y:m.y-9*u.y},{x:m.x+9*u.x,y:m.y+9*u.y},C.rouge,3)}</g>`;}
  g+=cross({...S,name:d.Sn,ang:d.Sang??-90});
  if((st.op??0)>0.01)g+=protG(st,{hls:(d.hls||[]).map(h=>({...h,p:st[h.key]??0}))});
@@ -568,19 +574,22 @@ const ANIMS={
    {s:{op:0},t:'J’enlève le rapporteur.'},
    {s:{r2:1},t:'Je trace à la règle la demi-droite [Oy), qui part de O et passe par le repère.'},
    {s:{arc:1},t:`Je code l’angle et j’écris sa mesure : ${an('xOy')} = 70°.`}]},
- biss:{title:'Tracer la bissectrice au rapporteur',W:560,H:330,S:{x:200,y:282},Sn:'O',alt:'Animation : tracer la bissectrice d’un angle de 84 degrés.',
-  rays:[{a:0,len:320,n:'A',pt:true},{a:84,len:230,n:'B',pt:true},{a:42,len:270,n:'M',pt:true,key:'r3',c:C.rouge},{a:222,len:55,key:'r3',c:C.rouge,dash:true}],
-  mark:{a:42},hls:[{key:'hl',side:'ext',val:84},{key:'hl2',side:'ext',val:42,col:C.rouge}],
-  arcs:[{key:'arc',a1:0,a2:42,r:52,tick:true,lab:'42°',lr:24},{key:'arc',a1:42,a2:84,r:52,tick:true,lab:'42°',lr:24}],
-  steps:[{s:{op:0,x:430,y:150,rot:20,hl:0,hl2:0,mark:0,r3:0,arc:0},t:`On veut tracer la bissectrice de l’angle ${an('AOB')}.`},
-   {s:{op:1,x:200,y:282,rot:0},t:'Je place le rapporteur : son centre sur O, et la ligne du 0 sur le côté [OA).'},
-   {s:{hl:1},t:`Je mesure l’angle avec la graduation extérieure : ${an('AOB')} = 84°.`},
-   {s:{},t:'La bissectrice partage l’angle en deux angles de même mesure : 84 ÷ 2 = 42.'},
-   {s:{hl:0,hl2:1},t:'Je repars du même 0 et je m’arrête à 42.'},
-   {s:{mark:1},t:'Je fais un petit repère au crayon en face de 42.'},
-   {s:{op:0},t:'J’enlève le rapporteur.'},
-   {s:{r3:1},t:'Je trace à la règle la droite qui passe par O et par le repère. Je nomme M un de ses points.'},
-   {s:{arc:1},t:`Je code les deux angles de même mesure : ${an('AOM')} = ${an('MOB')} = 42°. La droite (OM) est la bissectrice de ${an('AOB')}.`}]}
+ biss:{title:'Tracer la bissectrice au compas',W:560,H:330,S:{x:200,y:282},Sn:'O',alt:'Animation : tracer la bissectrice d’un angle avec le compas.',compass:true,
+  rays:[{a:0,len:320,n:'A',pt:true},{a:80,len:240,n:'B',pt:true},{a:40,len:260,key:'r3',c:C.rouge},{a:220,len:40,key:'r3',c:C.rouge,dash:true}],
+  circles:[{key:'c1',C:{x:200,y:282},r:110,a1:-12,a2:92},{key:'c2',C:{x:310,y:282},r:100,a1:68,a2:102},{key:'c3',C:{x:219.1,y:173.7},r:100,a1:-22,a2:12}],
+  pts:[{key:'pEF',x:310,y:282,n:'E',ang:-60},{key:'pEF',x:219.1,y:173.7,n:'F',ang:200},{key:'pM',x:318.7,y:182.4,n:'M',ang:60,c:C.rouge}],
+  arcs:[{key:'arc',a1:0,a2:40,r:56,tick:true,col:C.rouge},{key:'arc',a1:40,a2:80,r:56,tick:true,col:C.rouge}],
+  steps:[{s:{cop:0,cx:420,cy:120,cr:110,ca:-12,c1:0,c2:0,c3:0,pEF:0,pM:0,r3:0,arc:0},t:`On veut tracer la bissectrice de l’angle ${an('AOB')} avec le compas.`},
+   {s:{cop:1,cx:200,cy:282},t:'Je pique la pointe du compas sur le sommet O. L’écartement n’a pas d’importance.'},
+   {s:{ca:92,c1:1},t:'Je trace un arc de cercle qui coupe les deux côtés de l’angle.'},
+   {s:{pEF:1},t:'Cet arc coupe le côté [OA) en E et le côté [OB) en F.'},
+   {s:{cx:310,cy:282,cr:100,ca:68},t:'Je pique le compas sur E. Je prends un écartement assez grand.'},
+   {s:{ca:102,c2:1},t:'Je trace un petit arc à l’intérieur de l’angle.'},
+   {s:{cx:219.1,cy:173.7,ca:-22},t:'Sans changer l’écartement, je pique le compas sur F.'},
+   {s:{ca:12,c3:1,pM:1},t:'Je trace un second arc : il coupe le premier arc en un point. Je le nomme M.'},
+   {s:{cop:0},t:'Je range le compas.'},
+   {s:{r3:1},t:'Je trace à la règle la droite qui passe par O et par M.'},
+   {s:{arc:1},t:`Je code les deux angles de même mesure : ${an('AOM')} = ${an('MOB')}. La droite (OM) est la bissectrice de ${an('AOB')}.`}]}
 };
 const ANIM_PAGES={rapporteur:['aigu','obtus','tracer'],bissectrice:['biss']};
 function animBlock(page){const ids=ANIM_PAGES[page];if(!ids)return null;
