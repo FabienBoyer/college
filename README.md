@@ -1,4 +1,4 @@
-# Applications compagnon du cours — espace élèves
+# Je révise mes maths — espace élèves
 
 Site autonome pour GitHub Pages, publié à l’adresse `https://fabienboyer.github.io/college/`.
 Aucun lien n’est à ajouter au menu du site compagnon.
