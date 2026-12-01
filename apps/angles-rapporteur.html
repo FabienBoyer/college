@@ -349,7 +349,7 @@ bissectrice:`<h3>6. Bissectrice d’un angle</h3>
 ${figRays({S:pt(80,190,'O',250),W:400,H:220,rays:[{a:6,n:'A'},{a:38,n:'M',c:C.rouge},{a:70,n:'B'},{a:218,c:C.rouge,dash:true}],marks:[{a1:6,a2:38,col:C.orange,r:60,tick:true},{a1:38,a2:70,col:C.orange,r:60,tick:true}]})}
 <p>(OM) est la bissectrice de ${an('AOB')} : ${an('AOM')} = ${an('MOB')}. Le même petit trait sur les deux arcs code deux angles de même mesure.</p>
 <p>La bissectrice est l’axe de symétrie de l’angle. C’est aussi l’ensemble des points situés à la même distance des deux côtés de l’angle.</p>
-<div class="seyes"><h4>Exemple · (OM) est la bissectrice de ${an('AOB')} et ${an('AOB')} = 64°</h4><p>${an('AOM')} = ${F(an('AOB'),2)}</p><p>${an('AOM')} = ${F('64°',2)}</p><p>${box(an('AOM')+' = 32°')}</p></div>`};
+<div class="seyes"><h4>Exemple · (OM) est la bissectrice de ${an('AOB')} et ${an('AOM')} = 32°</h4><p>La bissectrice partage ${an('AOB')} en deux angles de même mesure.</p><p>${an('MOB')} = ${an('AOM')}</p><p>${box(an('MOB')+' = 32°')}</p></div>`};
 
 /* =================== 1. Nommer un angle =================== */
 function nommer(ex){const [S,P,Q,T]=ex?['O','E','R','N']:letters(4);
@@ -484,13 +484,6 @@ function bissReco(ex){const yes=ex?true:Math.random()<.55,p=ex?36:rnd(18,55),q=y
   {guide:true,q:`Les angles ${x} et ${y} ont-ils la même mesure ?`,a:yes?'Oui':'Non',options:['Oui','Non'],keep:true,hint:codage?'Le même petit trait sur deux arcs code deux angles de même mesure.':'Compare les deux mesures écrites sur la figure.',corr:codage?'Oui : le codage indique deux angles de même mesure.':yes?`Oui : ${x} = ${y} = ${p}°.`:`Non : ${p}° ≠ ${q}°.`},
   {q:`La droite (${S}${M}) est-elle la bissectrice de l’angle ${z} ?`,a:yes?'Oui':'Non',options:['Oui','Non'],keep:true,hint:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',corr:yes?`(${S}${M}) partage ${z} en deux angles adjacents de même mesure : c’est la bissectrice de ${z}.`:`Les deux angles n’ont pas la même mesure : (${S}${M}) n’est pas la bissectrice de ${z}.`}];
  return {head:`<p>Observe la figure.</p>${f}`,tasks,correction:L(yes?`${x} = ${y}`:`${x} ≠ ${y}`,`(${S}${M}) ${yes?'est':'n’est pas'} la bissectrice de ${z}.`)};}
-function bissCalc(ex){const half=ex?true:Math.random()<.5,k=ex?43:rnd(16,72),t=2*k,a0=ex?6:R(0,15);if(!ex&&AV.has(t))return bissCalc(ex);
- const [S,A,M,B]=ex?['O','A','M','B']:letters(4),x=an(A+S+M),z=an(A+S+B);
- const f=bissFig({x:110,y:200},[S,A,M,B],a0,k,k,half?['?','',t+'°']:[k+'°','','?'],true);
- const tasks=[{guide:true,q:`La bissectrice (${S}${M}) partage l’angle ${z} en deux angles…`,a:'de même mesure',options:['de même mesure','complémentaires','opposés par le sommet'],keep:true,hint:'Relis la définition de la bissectrice.',corr:`${x} = ${an(M+S+B)} : ${half?`${x} est la moitié de ${z}`:`${z} est le double de ${x}`}.`},
-  half?{q:`Calcule la mesure de l’angle ${x}.`,a:String(k),unit:'°',hint:`${x} est la moitié de ${z}.`,corr:`${x} = ${t}° ÷ 2 = ${k}°`}:{q:`Calcule la mesure de l’angle ${z}.`,a:String(t),unit:'°',hint:`${z} est le double de ${x}.`,corr:`${z} = 2 × ${k}° = ${t}°`}];
- return {head:`<p>La droite (${S}${M}) est la bissectrice de l’angle ${z}, et ${half?`${z} = ${t}°`:`${x} = ${k}°`}.</p>${f}`,tasks,
-  correction:half?L(`${x} = ${F(z,2)}`,`${x} = ${F(t+'°',2)}`,box(`${x} = ${k}°`)):L(`${z} = 2 × ${x}`,`${z} = 2 × ${k}°`,box(`${z} = ${t}°`))};}
 
 /* =================== Gestes en animation et permis rapporteur ===================
    Le rapporteur est dessiné dans son repère : centre en (0, 0), ligne du zéro horizontale,
@@ -706,7 +699,7 @@ const MODULES={
  rapporteur:{title:'3. Mesurer avec le rapporteur',desc:'Lire la mesure d’un angle sur le rapporteur, en choisissant la bonne graduation.',retain:'Le centre du rapporteur est sur le sommet, un côté passe par un 0, et je lis la graduation qui part de ce 0. Je vérifie avec la nature de l’angle.',types:[['Mesurer un angle',rapp1],['Plusieurs angles',rapp2]]},
  particuliers:{title:'4. Angles particuliers',desc:'Reconnaître des angles opposés par le sommet, adjacents, correspondants ou alternes-internes, et des angles complémentaires ou supplémentaires.',retain:'Opposés par le sommet : même mesure. Complémentaires : somme de 90°. Supplémentaires : somme de 180°.',types:[['Reconnaître deux angles',paires],['Complémentaires ou supplémentaires ?',compReco],['Calculer la mesure manquante',compCalc]]},
  calculer:{title:'5. Calculer une mesure',desc:'Calculer la mesure d’un angle avec des angles adjacents, un angle plat, un angle droit ou des angles opposés par le sommet.',retain:'J’écris l’égalité entre les angles, je remplace par les mesures connues, puis je calcule.',types:[['Adjacents : la somme',adjSomme],['Adjacents : la différence',adjDiff],['Angle plat, angle droit',platDroit],['Opposés par le sommet',opposes]]},
- bissectrice:{title:'6. Bissectrice',desc:'Reconnaître la bissectrice d’un angle et calculer la moitié ou le double d’une mesure.',retain:'La bissectrice partage l’angle en deux angles adjacents de même mesure : chacun mesure la moitié de l’angle.',types:[['Reconnaître',bissReco],['Calculer',bissCalc]]}};
+ bissectrice:{title:'6. Bissectrice',desc:'Reconnaître la bissectrice d’un angle et la tracer au compas.',retain:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',types:[['Reconnaître',bissReco]]}};
 
 /* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app). */
 function makeSuivi(app,prefix,modules){
@@ -785,11 +778,11 @@ A:[
   Q(`2. ${an('NLM')} =`,'63',L(`2. ${an('KLN')} + ${an('NLM')} = 180°`,`117° + ${an('NLM')} = 180°`,`${an('NLM')} = 180° − 117°`,box(`${an('NLM')} = 63°`))),
   Q(`3. a) ${an('WTZ')} =`,'74',L(`3. a) ${an('UTV')} et ${an('WTZ')} sont opposés par le sommet, donc ${an('WTZ')} = ${an('UTV')}.`,box(`${an('WTZ')} = 74°`))),
   Q(`3. b) ${an('VTW')} =`,'106',L(`3. b) U, T et W sont alignés : ${an('UTV')} + ${an('VTW')} = 180°`,`74° + ${an('VTW')} = 180°`,`${an('VTW')} = 180° − 74°`,box(`${an('VTW')} = 106°`)))]},
- {title:'Bissectrice',pts:2,head:`<p>1. La droite (OM) est la bissectrice de l’angle ${an('AOB')}, et ${an('AOB')} = 138°.</p><p>2. Les angles adjacents ${an('GOH')} et ${an('HOK')} mesurent 52° et 56°.</p>`,items:[
-  Q(`1. ${an('AOM')} =`,'69',L(`1. ${an('AOM')} = ${F(an('AOB'),2)}`,`${an('AOM')} = ${F('138°',2)}`,box(`${an('AOM')} = 69°`))),
+ {title:'Bissectrice',pts:2,head:`<p>1. La droite (OM) est la bissectrice de l’angle ${an('AOB')}, et ${an('AOM')} = 69°.</p><p>2. Les angles adjacents ${an('GOH')} et ${an('HOK')} mesurent 52° et 56°.</p>`,items:[
+  Q(`1. ${an('MOB')} =`,'69',L(`1. La bissectrice partage ${an('AOB')} en deux angles de même mesure.`,`${an('MOB')} = ${an('AOM')}`,box(`${an('MOB')} = 69°`))),
   W(`2. La droite (OH) est-elle la bissectrice de ${an('GOK')} ?`,'Non',['Oui','Non'],L(`2. 52° ≠ 56° : les deux angles n’ont pas la même mesure, donc (OH) n’est pas la bissectrice de ${an('GOK')}.`))]},
- {title:'Défi',pts:0,defi:true,head:`<p>À faire seulement si tu as terminé et vérifié tout le reste. Les points A, O et C sont alignés, et O est entre A et C. Le point B est placé de sorte que ${an('BOC')} mesure le double de ${an('AOB')}.</p>`,items:[
-  Q(`${an('AOB')} =`,'60',L(`${an('AOB')} + ${an('BOC')} = 180°`,`${an('AOB')} + 2 × ${an('AOB')} = 180°`,`3 × ${an('AOB')} = 180°`,`${an('AOB')} = 180° ÷ 3`,box(`${an('AOB')} = 60°`)))]}],
+ {title:'Défi',pts:0,defi:true,head:`<p>À faire seulement si tu as terminé et vérifié tout le reste. Les angles ${an('AOB')} et ${an('BOC')} sont adjacents. ${an('AOB')} = 37° et ${an('BOC')} mesure le double de ${an('AOB')}.</p>`,items:[
+  Q(`${an('AOC')} =`,'111',L(`${an('BOC')} = 2 × 37° = 74°`,`${an('AOC')} = ${an('AOB')} + ${an('BOC')}`,`${an('AOC')} = 37° + 74°`,box(`${an('AOC')} = 111°`)))]}],
 B:[
  {title:'Vrai ou faux',pts:4,head:'<p>Pour chaque affirmation, réponds par vrai ou faux. Sur ta feuille, corrige les affirmations fausses.</p>',items:[
   W('a) Dans le nom d’un angle, le sommet s’écrit au milieu.','Vrai',['Vrai','Faux']),W('b) Un angle obtus mesure plus de 180°.','Faux',['Vrai','Faux']),
