@@ -193,7 +193,7 @@ table.tab.nat td{vertical-align:middle}table.tab.nat td:last-child{text-align:le
 
 /* Animations des gestes */
 .anim-card h3.anim-h{margin:0 0 .2em;color:var(--red)}
-.anim{margin-top:.4em}.anim-fig svg.anim-svg{max-width:640px;background:#fff;border:1px solid #e3e8f2;border-radius:10px}
+.anim{margin-top:.4em}.anim-svg{overflow:hidden}.anim-card h4{color:var(--ink);margin:1em 0 .2em}.anim-fig svg.anim-svg{max-width:640px;background:#fff;border:1px solid #e3e8f2;border-radius:10px}
 .anim-cap{min-height:3.2em;margin:.5em 0;padding:.5em .8em;background:#f6f8fe;border-left:4px solid var(--ink2);border-radius:4px}
 .anim-n{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .anim-ctr{display:flex;flex-wrap:wrap;gap:6px}.anim-ctr .btn{min-height:44px}
@@ -507,7 +507,7 @@ function protG(st,o={}){
  return g+'</g>';}
 
 /* Une scène d'animation : figure fixe + rapporteur, d'après l'état st (valeurs numériques interpolées). */
-function animScene(d,st){let g='';const S=d.S;
+function animScene(d,st){if(d.draw)return d.draw(st);let g='';const S=d.S;
  (d.arcs||[]).forEach(a=>{const p=Math.min(1,st[a.key]??0);if(p<=0)return;g+=sector(S,a.a1,a.a1+(a.a2-a.a1)*p,a.r,a.col||C.orange,.28);
   if(p>=.99){if(a.tick){const m=(a.a1+a.a2)/2;g+=line(pol(S,m,a.r-7),pol(S,m,a.r+7),a.col||C.orange,2);}if(a.lab){const q=pol(S,(a.a1+a.a2)/2,a.r+(a.lr||22));g+=txt(q.x,q.y,a.lab,a.col||C.orange,17);}}});
  d.rays.forEach(r=>{const p=Math.min(1,r.key?(st[r.key]??0):1);if(p<=0)return;g+=line(S,pol(S,r.a,r.len*p),r.c||INK,2.4,r.dash);
@@ -584,6 +584,44 @@ const ANIMS={
    {s:{r3:1},t:'Je trace à la règle la droite qui passe par O et par M.'},
    {s:{arc:1},t:`Je code les deux angles de même mesure : ${an('AOM')} = ${an('MOB')}. La droite (OM) est la bissectrice de ${an('AOB')}.`}]}
 };
+/* Correction de l'exercice 2 de la fiche : la constellation de Cassiopée (1 cm = 36 unités, comme le rapporteur). */
+const CAS={A:{x:70,y:140},B:{x:152.6,y:258},C:{x:274.3,y:225.4},D:{x:398.4,y:329.5},E:{x:536.3,y:213.8}};
+function casDraw(st){const P=CAS;let g='';
+ const seg=(k,p,q,lab,la)=>{const t=Math.min(1,st[k]??0);if(t<=0)return;const e={x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t};g+=line(p,e,INK,2.6);
+  if(t>=.99&&lab){const m={x:(p.x+q.x)/2,y:(p.y+q.y)/2};g+=txt(m.x+la[0],m.y+la[1],lab,INK,15);}};
+ const pt=(k,v,n,ang)=>{if((st[k]??1)>=.5)g+=cross({...v,name:n,ang},INK);};
+ const arc=(k,V,a1,a2,lab)=>{if((st[k]??0)>=.5){g+=sector(V,a1,a2,26,C.orange,.28);const q=pol(V,(a1+a2)/2,44);g+=txt(q.x,q.y,lab,C.orange,15);}};
+ const mark=(k,V,a)=>{if((st[k]??0)>0){const m=pol(V,a,PR+12),u=dirU(a);g+=line({x:m.x-9*u.x,y:m.y-9*u.y},{x:m.x+9*u.x,y:m.y+9*u.y},C.rouge,3);}};
+ seg('sAB',P.A,P.B,'4 cm',[-30,-6]);seg('sBC',P.B,P.C,'3,5 cm',[0,22]);seg('sCD',P.C,P.D,'4,5 cm',[28,-10]);seg('sDE',P.D,P.E,'5 cm',[-30,-8]);
+ arc('fin',P.B,15,125,'110°');arc('fin',P.C,195,320,'125°');arc('fin',P.D,40,140,'100°');
+ mark('mB',P.B,15);mark('mC',P.C,320);mark('mD',P.D,40);
+ pt('pA',P.A,'A',150);pt('pB',P.B,'B',-90);pt('pC',P.C,'C',90);pt('pD',P.D,'D',-90);pt('pE',P.E,'E',60);
+ if((st.op??0)>.01)g+=protG(st,{hls:[{side:'int',val:110,p:st.hB??0},{side:'ext',val:125,p:st.hC??0},{side:'int',val:100,p:st.hD??0}]});
+ return g;}
+ANIMS.cassiopee={title:'Reproduire Cassiopée',W:600,H:430,alt:'Animation : reproduire la constellation de Cassiopée avec la règle et le rapporteur.',draw:casDraw,
+ steps:[{s:{sAB:1,sBC:0,sCD:0,sDE:0,pA:1,pB:1,pC:0,pD:0,pE:0,op:0,x:470,y:120,rot:0,hB:0,hC:0,hD:0,mB:0,mC:0,mD:0,fin:0},t:'On part du segment [AB], déjà tracé : il mesure 4 cm.'},
+  {s:{op:1,x:152.6,y:258,rot:-55},t:'En B, je place le centre du rapporteur sur B et la ligne du 0 sur le côté [BA).'},
+  {s:{hB:1},t:'Ce 0 est celui de la graduation intérieure. Je la suis jusqu’à 110.'},
+  {s:{mB:1},t:'Je fais un petit repère en face de 110.'},
+  {s:{op:0,sBC:1,pC:1,hB:0,mB:0},t:'J’enlève le rapporteur. Je trace la demi-droite qui part de B et passe par le repère, et je place C à 3,5 cm de B avec la règle graduée.'},
+  {s:{op:1,x:274.3,y:225.4,rot:-165},t:'En C, je place le centre du rapporteur sur C et la ligne du 0 sur le côté [CB).'},
+  {s:{hC:1},t:'Cette fois, le 0 est celui de la graduation extérieure. Je la suis jusqu’à 125. L’angle est obtus : c’est cohérent.'},
+  {s:{mC:1},t:'Je fais un petit repère en face de 125.'},
+  {s:{op:0,sCD:1,pD:1,hC:0,mC:0},t:'Je trace la demi-droite qui part de C et passe par le repère, et je place D à 4,5 cm de C.'},
+  {s:{op:1,x:398.4,y:329.5,rot:-40},t:'En D, je place le centre du rapporteur sur D et la ligne du 0 sur le côté [DC).'},
+  {s:{hD:1},t:'Le 0 est celui de la graduation intérieure. Je la suis jusqu’à 100.'},
+  {s:{mD:1},t:'Je fais un petit repère en face de 100.'},
+  {s:{op:0,sDE:1,pE:1,hD:0,mD:0},t:'Je trace la demi-droite qui part de D et passe par le repère, et je place E à 5 cm de D.'},
+  {s:{fin:1},t:'La constellation est reproduite. Les trois angles sont obtus : 110°, 125° et 100°. Je n’oublie pas de nommer les étoiles C, D et E.'}]};
+
+/* Les 10 angles de l'exercice 1 de la fiche, dans la même position que sur la feuille. [nom du sommet, nom du 1er côté, nom du 2e côté, direction du 1er côté, mesure]. */
+const FICHE=[['B','A','C',45,45],['E','D','F',120,120],['H','G','I',78,68],['K','J','L',120,90],['N','M','O',180,145],['Q','P','R',-10,32],['T','S','U',120,105],['W','V','X',170,54],['Z','Y','A',160,160],['O','x','y',-30,77]]
+ .map(([v,a,b,d0,m],i)=>({kind:'mesurer',m,d0,sg:-1,d1:d0-m,S:(i===5||i===9)?{x:320,y:150}:{x:360,y:360},N:[v,a,b],fiche:i+1}));
+function ficheBlock(){const card=dom('section','card anim-card','<h3 class="anim-h">La fiche faite en classe</h3><p>Mesurer des angles et reproduire la constellation de Cassiopée.</p>');
+ const row=dom('div','anim-ctr');const a=dom('a','btn light','Télécharger la fiche (PDF)');a.href='../fiches/fiche-6e-angles-cassiopee.pdf';
+ row.append(a,button('Vérifier mes mesures de l’exercice 1',()=>{PV.tab='fiche';PV.fi=0;go('permis');}));card.append(row);
+ card.append(dom('h4','','Exercice 2 : la correction en animation'),animPlayer(ANIMS.cassiopee));return card;}
+
 const ANIM_PAGES={rapporteur:['aigu','obtus','tracer'],bissectrice:['biss']};
 function animBlock(page){const ids=ANIM_PAGES[page];if(!ids)return null;
  const card=dom('section','card anim-card',`<h3 class="anim-h">Regarder le geste en animation</h3><p class="small">Avance étape par étape, à ton rythme.</p>`);
@@ -597,7 +635,7 @@ function animBlock(page){const ids=ANIM_PAGES[page];if(!ids)return null;
 const PERMIS_KEY='angles-rapporteur-permis',TOL=2,BW=720,BH=470;
 const permisGet=()=>{try{return JSON.parse(localStorage.getItem(PERMIS_KEY)||'null');}catch(e){return null;}};
 const permisSet=v=>{try{localStorage.setItem(PERMIS_KEY,JSON.stringify(v));}catch(e){}};
-const PV={tab:'mesurer',niv:1};
+const PV={tab:'mesurer',niv:1,fi:0};
 const angDiff=(a,b)=>{const d=((a-b)%360+540)%360-180;return Math.abs(d);};
 /* Un angle tiré au hasard : sommet S, direction du premier côté d0, mesure m, sens (+1 ou -1). */
 function permisAngle(kind,niv){let mm=R(12,168);while(mm%10===0&&Math.random()<.75)mm=R(12,168);
@@ -620,10 +658,10 @@ function renderPermis(main){
  const done=permisGet();
  if(done&&done.ok)main.append(dom('div','fb ok',`<b>Tu as obtenu ton permis rapporteur le ${new Date(done.date).toLocaleDateString('fr-FR')}</b> (mesures : ${done.mes}/10, tracés : ${done.tra}/10). Tu peux le repasser quand tu veux.`));
  main.append(dom('div','retenir',`<b>Comment ça marche</b>Fais glisser le rapporteur pour le déplacer. Fais-le tourner avec la poignée ronde, avec la molette de la souris ou avec les boutons. Pour tracer, choisis « Placer le repère », puis clique à l’endroit voulu.`));
- const bar=dom('div','subtabs');[['mesurer','S’entraîner à mesurer'],['tracer','S’entraîner à tracer'],['permis','Passer le permis']].forEach(([k,l])=>bar.append(button(l,()=>{PV.tab=k;render();},PV.tab===k?'on':'')));main.append(bar);
- if(PV.tab!=='permis'){const lv=dom('div','levels');lv.append(dom('span','lab','Niveau :'));[[1,PV.tab==='mesurer'?'1. Un côté horizontal':'1. Côté de départ horizontal'],[2,'2. Angle dans n’importe quelle position']].forEach(([n,l])=>lv.append(button(l,()=>{PV.niv=n;render();},PV.niv===n?'on':'')));main.append(lv);}
+ const bar=dom('div','subtabs');[['mesurer','S’entraîner à mesurer'],['tracer','S’entraîner à tracer'],['fiche','Les angles de la fiche'],['permis','Passer le permis']].forEach(([k,l])=>bar.append(button(l,()=>{PV.tab=k;render();},PV.tab===k?'on':'')));main.append(bar);
+ if(PV.tab==='mesurer'||PV.tab==='tracer'){const lv=dom('div','levels');lv.append(dom('span','lab','Niveau :'));[[1,PV.tab==='mesurer'?'1. Un côté horizontal':'1. Côté de départ horizontal'],[2,'2. Angle dans n’importe quelle position']].forEach(([n,l])=>lv.append(button(l,()=>{PV.niv=n;render();},PV.niv===n?'on':'')));main.append(lv);}
  const card=dom('div','card');main.append(card);
- if(PV.tab==='permis')permisExam(card);else permisTrain(card,PV.tab,PV.niv);
+ if(PV.tab==='permis')permisExam(card);else if(PV.tab==='fiche')ficheTrain(card);else permisTrain(card,PV.tab,PV.niv);
  main.append(dom('p','small credit-p','Inspiré du « Permis rapporteur » de Mathix.org (Arnaud Durand).'));}
 
 /* Un plan de travail : le SVG, le rapporteur manipulable, les boutons. Retourne {el, q, st, redraw, reset}. */
@@ -673,6 +711,9 @@ function permisQuestion(parent,q,{exam,onDone}){
   fb.append(button('Montre-moi',()=>w.showMe(),'btn light'),button('Angle suivant',()=>onDone(r.ok)));});
  row.append(valid);parent.append(row,fb);}
 
+function ficheTrain(card){const i=(PV.fi||0)%FICHE.length,q={...FICHE[i]};
+ card.append(dom('p','step-n',`Exercice 1 de la fiche · angle ${i+1} sur 10`),dom('p','small','Mesure l’angle avec le rapporteur, comme sur ta feuille, puis compare avec ce que tu as trouvé en classe.'));
+ permisQuestion(card,q,{exam:false,onDone:()=>{PV.fi=i+1;render();}});}
 function permisTrain(card,kind,niv){permisQuestion(card,permisAngle(kind,niv),{exam:false,onDone:()=>render()});}
 
 function permisExam(card){
@@ -881,7 +922,7 @@ function render(){
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));const ab=animBlock(VIEW.page);if(ab)main.append(ab);}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
- const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
+ const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));if(VIEW.page==='rapporteur')main.append(ficheBlock());
 }
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
 })();
