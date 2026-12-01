@@ -72,8 +72,8 @@ window.APPLICATIONS_ELEVES = [
     titre: "Angles et rapporteur",
     niveau: "6e",
     theme: "Espace et géométrie",
-    description: "Nommer un angle, trouver sa nature, le mesurer avec le rapporteur, reconnaître des angles particuliers, calculer une mesure et utiliser la bissectrice. Le chapitre se termine par deux D.S. blancs.",
-    parties: ["Cours", "1. Nommer", "2. Nature", "3. Rapporteur", "4. Angles particuliers", "5. Calculer", "6. Bissectrice", "7. D.S. blanc"],
+    description: "Nommer un angle, trouver sa nature, le mesurer avec le rapporteur, reconnaître des angles particuliers, calculer une mesure et utiliser la bissectrice, avec les gestes du rapporteur en animation. Le chapitre se termine par deux D.S. blancs et un permis rapporteur.",
+    parties: ["Cours", "1. Nommer", "2. Nature", "3. Rapporteur", "4. Angles particuliers", "5. Calculer", "6. Bissectrice", "7. D.S. blanc", "Permis rapporteur"],
     url: "apps/angles-rapporteur.html"
   },
   {

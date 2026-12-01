@@ -190,7 +190,24 @@ table.tab.not td{text-align:left;vertical-align:middle}table.tab.not td:first-ch
 table.tab.nat td{vertical-align:middle}table.tab.nat td:last-child{text-align:left}table.tab.nat svg.fig{margin:0;min-width:110px;max-width:150px}
 .figrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:.4em 0}.figrow figure{margin:0;flex:1 1 220px;max-width:400px;text-align:center}.figrow figcaption{color:var(--muted);font-size:.92rem}
 .ds-radios label .ang{font-size:1.05em}
-</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script>
+
+/* Animations des gestes */
+.anim-card h3.anim-h{margin:0 0 .2em;color:var(--red)}
+.anim{margin-top:.4em}.anim-fig svg.anim-svg{max-width:640px;background:#fff;border:1px solid #e3e8f2;border-radius:10px}
+.anim-cap{min-height:3.2em;margin:.5em 0;padding:.5em .8em;background:#f6f8fe;border-left:4px solid var(--ink2);border-radius:4px}
+.anim-n{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.anim-ctr{display:flex;flex-wrap:wrap;gap:6px}.anim-ctr .btn{min-height:44px}
+/* Permis rapporteur */
+.pfig svg.pfig-svg{max-width:900px;background:#fff;border:1px solid #d6ddec;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pfig-svg .prot{cursor:grab}.pfig-svg.pencil{cursor:crosshair}.pfig-svg.pencil .prot{pointer-events:none;opacity:.8}
+.ptools{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}.ptools .btn{min-height:44px;margin:0}.ptools .btn.on{background:var(--ink);color:#fff}
+.pq{font-weight:700;color:var(--ink);margin:.2em 0 .4em}
+.permis-cert{border:6px double var(--red);border-radius:14px;padding:1.4em;text-align:center;background:#fff;margin:.6em 0;max-width:560px}
+.permis-cert .pc-t{font-size:2rem;font-weight:700;color:var(--red);margin:0}.permis-cert .pc-s{color:var(--muted);margin:.2em 0 1em}
+.permis-cert .pc-name{font:inherit;font-size:1.2rem;text-align:center;border:none;border-bottom:2px solid var(--ink);width:90%;background:transparent}
+.ptab td,.ptab th{text-align:left}.credit-p{margin-top:1em}
+@media print{body.print-permis main>*:not(.card),body.print-permis .card>*:not(.permis-cert){display:none!important}body.print-permis .permis-cert{display:block!important;margin:2cm auto}}
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button><button type="button" data-page="permis">Permis rapporteur</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script>
 (() => {
 "use strict";
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -475,6 +492,205 @@ function bissCalc(ex){const half=ex?true:Math.random()<.5,k=ex?43:rnd(16,72),t=2
  return {head:`<p>La droite (${S}${M}) est la bissectrice de l’angle ${z}, et ${half?`${z} = ${t}°`:`${x} = ${k}°`}.</p>${f}`,tasks,
   correction:half?L(`${x} = ${F(z,2)}`,`${x} = ${F(t+'°',2)}`,box(`${x} = ${k}°`)):L(`${z} = 2 × ${x}`,`${z} = 2 × ${k}°`,box(`${z} = ${t}°`))};}
 
+/* =================== Gestes en animation et permis rapporteur ===================
+   Le rapporteur est dessiné dans son repère : centre en (0, 0), ligne du zéro horizontale,
+   graduation extérieure (0 à droite) et graduation intérieure (0 à gauche, en bleu).
+   État d'un rapporteur : {x, y, rot (en degrés, sens direct), op (opacité)}. */
+const PR=190;
+function protG(st,o={}){
+ let g=`<g class="${o.cls||''}" transform="translate(${r1(st.x)} ${r1(st.y)}) rotate(${r1(-st.rot)})" opacity="${r1(st.op??1)}">`;
+ g+=`<path class="prot-body" d="M${-PR} 0A${PR} ${PR} 0 0 1 ${PR} 0Z" fill="#fdf6df" fill-opacity=".74" stroke="${INK}" stroke-width="1.4"/>`;
+ g+=`<path d="M${-PR+44} 0A${PR-44} ${PR-44} 0 0 1 ${PR-44} 0" fill="none" stroke="${INK}" stroke-width=".6" pointer-events="none"/>`;
+ let t='';
+ for(let a=0;a<=180;a++){const l=a%10===0?15:a%5===0?10:6,c=Math.cos(a*deg),s=Math.sin(a*deg);t+=`<line x1="${r1(PR*c)}" y1="${r1(-PR*s)}" x2="${r1((PR-l)*c)}" y2="${r1(-(PR-l)*s)}" stroke="${INK}" stroke-width="${a%5===0?1.1:.6}"/>`;}
+ for(let a=0;a<=180;a+=10){const c=Math.cos(a*deg),s=Math.sin(a*deg);t+=txt((PR-28)*c,-(PR-28)*s,String(a),INK,13)+txt((PR-56)*c,-(PR-56)*s,String(180-a),C.bleu,12);}
+ t+=`<line x1="-10" y1="0" x2="10" y2="0" stroke="${C.rouge}" stroke-width="2"/><line x1="0" y1="-10" x2="0" y2="0" stroke="${C.rouge}" stroke-width="2"/>`;
+ g+=`<g pointer-events="none">${t}</g>`;
+ (o.hls||[]).forEach(h=>{if(!(h.p>0))return;const ext=h.side==='ext',r=ext?PR-8:PR-44,v=h.val*Math.min(1,h.p),a0=ext?0:180,a1=ext?v:180-v;
+  const P=(a)=>({x:r*Math.cos(a*deg),y:-r*Math.sin(a*deg)}),A=P(a0),B=P(a1);
+  g+=`<path d="M${r1(A.x)} ${r1(A.y)}A${r} ${r} 0 0 ${ext?0:1} ${r1(B.x)} ${r1(B.y)}" fill="none" stroke="${h.col||C.orange}" stroke-width="6" stroke-opacity=".75" stroke-linecap="round" pointer-events="none"/>`;
+  g+=`<circle cx="${r1(A.x)}" cy="${r1(A.y)}" r="6" fill="${h.col||C.orange}" pointer-events="none"/>`;});
+ if(o.handle)g+=`<g class="prot-rot" style="cursor:grab"><circle cx="${PR+26}" cy="0" r="15" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M${PR+19} -4a8 8 0 1 1 3 9" fill="none" stroke="${INK}" stroke-width="2"/><path d="M${PR+16} -9l3 6 5-4" fill="none" stroke="${INK}" stroke-width="2"/></g>`;
+ return g+'</g>';}
+
+/* Une scène d'animation : figure fixe + rapporteur, d'après l'état st (valeurs numériques interpolées). */
+function animScene(d,st){let g='';const S=d.S;
+ (d.arcs||[]).forEach(a=>{const p=Math.min(1,st[a.key]??0);if(p<=0)return;g+=sector(S,a.a1,a.a1+(a.a2-a.a1)*p,a.r,a.col||C.orange,.28);
+  if(p>=.99){if(a.tick){const m=(a.a1+a.a2)/2;g+=line(pol(S,m,a.r-7),pol(S,m,a.r+7),a.col||C.orange,2);}if(a.lab){const q=pol(S,(a.a1+a.a2)/2,a.r+(a.lr||22));g+=txt(q.x,q.y,a.lab,a.col||C.orange,17);}}});
+ d.rays.forEach(r=>{const p=Math.min(1,r.key?(st[r.key]??0):1);if(p<=0)return;g+=line(S,pol(S,r.a,r.len*p),r.c||INK,2.4,r.dash);
+  if(p>=.99&&r.n){const q=pol(S,r.a,r.len+16);g+=r.pt?cross({...pol(S,r.a,r.len-14),name:r.n,ang:r.a+90},r.c||INK):txt(q.x,q.y,`<tspan font-style="italic">${r.n}</tspan>`,r.c||INK,19);}});
+ if(d.mark&&(st.mark??0)>0){const m=pol(S,d.mark.a,PR+12),u=dirU(d.mark.a);g+=`<g opacity="${r1(Math.min(1,st.mark))}">${line({x:m.x-9*u.x,y:m.y-9*u.y},{x:m.x+9*u.x,y:m.y+9*u.y},C.rouge,3)}</g>`;}
+ g+=cross({...S,name:d.Sn,ang:d.Sang??-90});
+ if((st.op??0)>0.01)g+=protG(st,{hls:(d.hls||[]).map(h=>({...h,p:st[h.key]??0}))});
+ return g;}
+
+function animPlayer(d){
+ const wrap=dom('div','anim'),figBox=dom('div','anim-fig'),cap=dom('p','anim-cap'),ctr=dom('div','anim-ctr');cap.setAttribute('aria-live','polite');
+ const states=[];let acc={};d.steps.forEach(s=>{acc={...acc,...s.s};states.push({...acc});});
+ let i=0,cur={...states[0]},raf=0;
+ const draw=st=>{figBox.innerHTML=`<svg class="fig anim-svg" viewBox="0 0 ${d.W} ${d.H}" role="img" aria-label="${esc(d.alt)}">${animScene(d,st)}</svg>`;};
+ function goStep(n,anim){cancelAnimationFrame(raf);i=n;const from={...cur},to=states[n];
+  cap.innerHTML=`<span class="anim-n">Étape ${n+1} sur ${states.length}</span>${d.steps[n].t}`;prev.disabled=n===0;nx.disabled=n===states.length-1;
+  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){cur={...to};draw(cur);return;}
+  const keys=new Set([...Object.keys(from),...Object.keys(to)]),t0=performance.now(),D=950;
+  const tick=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,s={};keys.forEach(key=>{const a=from[key]??0,b=to[key]??0;s[key]=a+(b-a)*e;});cur=s;draw(s);if(k<1)raf=requestAnimationFrame(tick);else cur={...to};};
+  raf=requestAnimationFrame(tick);}
+ const prev=button('◀ Étape précédente',()=>goStep(i-1,false),'btn light'),nx=button('Étape suivante ▶',()=>goStep(i+1,true)),again=button('Revoir depuis le début',()=>goStep(0,false),'btn light');
+ ctr.append(prev,nx,again);wrap.append(figBox,cap,ctr);goStep(0,false);return wrap;}
+
+const ANIMS={
+ aigu:{title:'Mesurer un angle aigu',W:560,H:330,S:{x:270,y:282},Sn:'O',alt:'Animation : mesurer un angle aigu avec le rapporteur.',
+  rays:[{a:0,len:250,n:'A',pt:true},{a:50,len:230,n:'B',pt:true}],hls:[{key:'hl',side:'ext',val:50}],arcs:[{key:'arc',a1:0,a2:50,r:42,lab:'50°'}],
+  steps:[{s:{op:0,x:430,y:150,rot:25,hl:0,arc:0},t:`On veut mesurer l’angle ${an('AOB')}. À l’œil, il est aigu : sa mesure est comprise entre 0° et 90°.`},
+   {s:{op:1},t:'Je prends le rapporteur.'},
+   {s:{x:270,y:282},t:'Je place le centre du rapporteur sur le sommet O de l’angle.'},
+   {s:{rot:0},t:'Je tourne le rapporteur jusqu’à ce que le côté [OA) passe par un 0.'},
+   {s:{hl:.02},t:'Le côté [OA) passe par le 0 de la graduation extérieure : c’est elle que je lis.'},
+   {s:{hl:1},t:'Je suis cette graduation à partir de ce 0 jusqu’au côté [OB). Je lis 50.'},
+   {s:{op:.25,arc:1},t:`${an('AOB')} = 50°. L’angle est aigu et 50° est plus petit que 90° : c’est cohérent.`}]},
+ obtus:{title:'Mesurer un angle obtus',W:560,H:330,S:{x:300,y:282},Sn:'O',alt:'Animation : mesurer un angle obtus avec la graduation intérieure.',
+  rays:[{a:180,len:250,n:'A',pt:true},{a:55,len:230,n:'B',pt:true}],hls:[{key:'hl',side:'int',val:125,col:C.bleu}],arcs:[{key:'arc',a1:55,a2:180,r:42,lab:'125°'}],
+  steps:[{s:{op:0,x:140,y:140,rot:-25,hl:0,arc:0},t:`On veut mesurer l’angle ${an('AOB')}. À l’œil, il est obtus : sa mesure est comprise entre 90° et 180°.`},
+   {s:{op:1},t:'Je prends le rapporteur.'},
+   {s:{x:300,y:282},t:'Je place le centre du rapporteur sur le sommet O.'},
+   {s:{rot:0},t:'Je tourne le rapporteur jusqu’à ce que le côté [OA) passe par un 0. Ici, ce 0 est à gauche.'},
+   {s:{hl:.02},t:'Ce 0 est celui de la graduation intérieure, en bleu : c’est elle que je lis.'},
+   {s:{hl:1},t:'Je suis la graduation intérieure à partir de ce 0 jusqu’au côté [OB). Je lis 125.'},
+   {s:{op:.25,arc:1},t:`${an('AOB')} = 125°. Attention : sur l’autre graduation, on lit 55. L’angle est obtus, donc sa mesure est plus grande que 90° : c’est bien 125°.`}]},
+ tracer:{title:'Tracer un angle de mesure donnée',W:560,H:330,S:{x:200,y:282},Sn:'O',alt:'Animation : tracer un angle de 70 degrés avec le rapporteur.',
+  rays:[{a:0,len:320,n:'x',key:'r1'},{a:70,len:230,n:'y',key:'r2',c:C.rouge}],mark:{a:70},hls:[{key:'hl',side:'ext',val:70}],arcs:[{key:'arc',a1:0,a2:70,r:44,lab:'70°',col:C.rouge}],
+  steps:[{s:{r1:0,r2:0,op:0,x:420,y:150,rot:20,hl:0,mark:0,arc:0},t:`On veut tracer un angle ${an('xOy')} qui mesure 70°.`},
+   {s:{r1:1},t:'Je trace d’abord le côté [Ox) à la règle.'},
+   {s:{op:1},t:'Je prends le rapporteur.'},
+   {s:{x:200,y:282,rot:0},t:'Je place son centre sur O et je fais passer la ligne du 0 par le côté [Ox).'},
+   {s:{hl:1},t:'Je pars du 0 qui est sur [Ox) : c’est celui de la graduation extérieure. Je la suis jusqu’à 70.'},
+   {s:{mark:1},t:'Je fais un petit repère au crayon en face de 70.'},
+   {s:{op:0},t:'J’enlève le rapporteur.'},
+   {s:{r2:1},t:'Je trace à la règle la demi-droite [Oy), qui part de O et passe par le repère.'},
+   {s:{arc:1},t:`Je code l’angle et j’écris sa mesure : ${an('xOy')} = 70°.`}]},
+ biss:{title:'Tracer la bissectrice au rapporteur',W:560,H:330,S:{x:200,y:282},Sn:'O',alt:'Animation : tracer la bissectrice d’un angle de 84 degrés.',
+  rays:[{a:0,len:320,n:'A',pt:true},{a:84,len:230,n:'B',pt:true},{a:42,len:270,n:'M',pt:true,key:'r3',c:C.rouge},{a:222,len:55,key:'r3',c:C.rouge,dash:true}],
+  mark:{a:42},hls:[{key:'hl',side:'ext',val:84},{key:'hl2',side:'ext',val:42,col:C.rouge}],
+  arcs:[{key:'arc',a1:0,a2:42,r:52,tick:true,lab:'42°',lr:24},{key:'arc',a1:42,a2:84,r:52,tick:true,lab:'42°',lr:24}],
+  steps:[{s:{op:0,x:430,y:150,rot:20,hl:0,hl2:0,mark:0,r3:0,arc:0},t:`On veut tracer la bissectrice de l’angle ${an('AOB')}.`},
+   {s:{op:1,x:200,y:282,rot:0},t:'Je place le rapporteur : son centre sur O, et la ligne du 0 sur le côté [OA).'},
+   {s:{hl:1},t:`Je mesure l’angle avec la graduation extérieure : ${an('AOB')} = 84°.`},
+   {s:{},t:'La bissectrice partage l’angle en deux angles de même mesure : 84 ÷ 2 = 42.'},
+   {s:{hl:0,hl2:1},t:'Je repars du même 0 et je m’arrête à 42.'},
+   {s:{mark:1},t:'Je fais un petit repère au crayon en face de 42.'},
+   {s:{op:0},t:'J’enlève le rapporteur.'},
+   {s:{r3:1},t:'Je trace à la règle la droite qui passe par O et par le repère. Je nomme M un de ses points.'},
+   {s:{arc:1},t:`Je code les deux angles de même mesure : ${an('AOM')} = ${an('MOB')} = 42°. La droite (OM) est la bissectrice de ${an('AOB')}.`}]}
+};
+const ANIM_PAGES={rapporteur:['aigu','obtus','tracer'],bissectrice:['biss']};
+function animBlock(page){const ids=ANIM_PAGES[page];if(!ids)return null;
+ const card=dom('section','card anim-card',`<h3 class="anim-h">Regarder le geste en animation</h3><p class="small">Avance étape par étape, à ton rythme.</p>`);
+ const tabs=dom('div','levels'),holder=dom('div','');let cur=ids[0];
+ const show=()=>{tabs.innerHTML='';ids.forEach(id=>tabs.append(button(ANIMS[id].title,()=>{cur=id;show();},cur===id?'on':'')));holder.replaceChildren(animPlayer(ANIMS[cur]));};
+ if(ids.length>1)card.append(tabs);card.append(holder);show();return card;}
+
+/* =================== Permis rapporteur ===================
+   Équivalent maison du « Permis rapporteur » de Mathix.org (Arnaud Durand, CC BY-NC-SA) : même principe, code et dessin propres à cette app.
+   Épreuve : 10 angles à mesurer et 10 angles à tracer. Une réponse est juste à 2° près. Permis obtenu avec 8 bonnes réponses au moins dans chaque partie. */
+const PERMIS_KEY='angles-rapporteur-permis',TOL=2,BW=720,BH=470;
+const permisGet=()=>{try{return JSON.parse(localStorage.getItem(PERMIS_KEY)||'null');}catch(e){return null;}};
+const permisSet=v=>{try{localStorage.setItem(PERMIS_KEY,JSON.stringify(v));}catch(e){}};
+const PV={tab:'mesurer',niv:1};
+const angDiff=(a,b)=>{const d=((a-b)%360+540)%360-180;return Math.abs(d);};
+/* Un angle tiré au hasard : sommet S, direction du premier côté d0, mesure m, sens (+1 ou -1). */
+function permisAngle(kind,niv){let mm=R(12,168);while(mm%10===0&&Math.random()<.75)mm=R(12,168);
+ const d0=niv===1?(Math.random()<.5?0:180):R(-60,240),sg=niv===1?(d0===0?1:-1):(Math.random()<.5?1:-1);
+ const S={x:BW/2+R(-50,50),y:niv===1?BH-90:BH/2+R(-20,40)};
+ return {kind,m:mm,d0,sg,d1:d0+sg*mm,S,N:letters(3)};}
+function permisFig(q,st,ans){const S=q.S;let g='';
+ const L=a=>{for(let l=230;l>=60;l-=5){const p=pol(S,a,l);if(p.x>20&&p.x<BW-20&&p.y>20&&p.y<BH-20)return l;}return 60;};
+ const ray=(a,c,w=2.6)=>line(S,pol(S,a,L(a)),c,w);
+ g+=ray(q.d0,INK);g+=cross({...pol(S,q.d0,L(q.d0)-10),name:q.N[1],ang:q.d0+90});
+ if(q.kind==='mesurer'){g+=ray(q.d1,INK);g+=cross({...pol(S,q.d1,L(q.d1)-10),name:q.N[2],ang:q.d1+90});g+=sector(S,Math.min(q.d0,q.d1),Math.max(q.d0,q.d1),36,C.orange,.3);}
+ if(q.kind==='tracer'&&q.M){const a=angOf(S,q.M);g+=line(S,pol(S,a,Math.max(L(a),Math.hypot(q.M.x-S.x,q.M.y-S.y)+30)),C.rouge,2.4);g+=cross({...q.M,name:q.N[2],ang:a+90},C.rouge);}
+ if(ans){const a1=q.d1;g+=line(S,pol(S,a1,L(a1)),C.vert,3,true);}
+ g+=cross({...S,name:q.N[0],ang:(q.d0+q.d1)/2+180});
+ g+=protG(st,{cls:'prot',handle:true,hls:st.hl?[{side:st.hl.side,val:st.hl.val,p:1}]:[]});
+ return g;}
+
+function renderPermis(main){
+ main.append(dom('h2','ttl','<span>Permis rapporteur</span>'));
+ const done=permisGet();
+ if(done&&done.ok)main.append(dom('div','fb ok',`<b>Tu as obtenu ton permis rapporteur le ${new Date(done.date).toLocaleDateString('fr-FR')}</b> (mesures : ${done.mes}/10, tracés : ${done.tra}/10). Tu peux le repasser quand tu veux.`));
+ main.append(dom('div','retenir',`<b>Comment ça marche</b>Fais glisser le rapporteur pour le déplacer. Fais-le tourner avec la poignée ronde, avec la molette de la souris ou avec les boutons. Pour tracer, choisis « Placer le repère », puis clique à l’endroit voulu.`));
+ const bar=dom('div','subtabs');[['mesurer','S’entraîner à mesurer'],['tracer','S’entraîner à tracer'],['permis','Passer le permis']].forEach(([k,l])=>bar.append(button(l,()=>{PV.tab=k;render();},PV.tab===k?'on':'')));main.append(bar);
+ if(PV.tab!=='permis'){const lv=dom('div','levels');lv.append(dom('span','lab','Niveau :'));[[1,PV.tab==='mesurer'?'1. Un côté horizontal':'1. Côté de départ horizontal'],[2,'2. Angle dans n’importe quelle position']].forEach(([n,l])=>lv.append(button(l,()=>{PV.niv=n;render();},PV.niv===n?'on':'')));main.append(lv);}
+ const card=dom('div','card');main.append(card);
+ if(PV.tab==='permis')permisExam(card);else permisTrain(card,PV.tab,PV.niv);
+ main.append(dom('p','small credit-p','Inspiré du « Permis rapporteur » de Mathix.org (Arnaud Durand).'));}
+
+/* Un plan de travail : le SVG, le rapporteur manipulable, les boutons. Retourne {el, q, st, redraw, reset}. */
+function permisBoard(q){
+ const el=dom('div','pboard'),svgBox=dom('div','pfig');el.append(svgBox);
+ const st={x:150,y:BH-30,rot:0,op:1,hl:null};const w={q,st,pencil:false,ans:false};
+ const redraw=()=>{svgBox.innerHTML=`<svg class="fig pfig-svg${w.pencil?' pencil':''}" viewBox="0 0 ${BW} ${BH}" role="img" aria-label="Plan de travail : l’angle et le rapporteur.">${permisFig(q,st,w.ans)}</svg>`;bind();};
+ const toSvg=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+ function bind(){const svg=svgBox.querySelector('svg');let drag=null;
+  svg.addEventListener('pointerdown',e=>{const P=toSvg(svg,e);
+   if(w.pencil){if(w.onPoint)w.onPoint(P);return;}
+   if(e.target.closest('.prot-rot')){drag={mode:'rot',a0:Math.atan2(st.y-P.y,P.x-st.x)/deg,r0:st.rot};}
+   else if(e.target.closest('.prot')){drag={mode:'move',dx:P.x-st.x,dy:P.y-st.y};}
+   if(drag){svg.setPointerCapture(e.pointerId);e.preventDefault();}});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const P=toSvg(svg,e);
+   if(drag.mode==='move'){st.x=Math.max(0,Math.min(BW,P.x-drag.dx));st.y=Math.max(0,Math.min(BH+120,P.y-drag.dy));}
+   else{const a=Math.atan2(st.y-P.y,P.x-st.x)/deg;st.rot=Math.round((drag.r0+a-drag.a0)*2)/2;}
+   const g=svg.querySelector('.prot');g.setAttribute('transform',`translate(${r1(st.x)} ${r1(st.y)}) rotate(${r1(-st.rot)})`);});
+  const end=()=>{drag=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('wheel',e=>{if(w.pencil)return;e.preventDefault();turn(e.deltaY>0?-1:1);},{passive:false});}
+ const turn=d=>{st.rot=((st.rot+d)%360+360)%360;redraw();};
+ const tools=dom('div','ptools');
+ tools.append(button('↺ 5°',()=>turn(5),'btn light'),button('↺ 1°',()=>turn(1),'btn light'),button('↻ 1°',()=>turn(-1),'btn light'),button('↻ 5°',()=>turn(-5),'btn light'));
+ el.append(tools);
+ w.el=el;w.tools=tools;w.redraw=redraw;w.turn=turn;
+ /* Placer le rapporteur correctement (pour « Montre-moi ») : centre sur le sommet, 0 sur le premier côté. */
+ w.showMe=()=>{const ext=q.sg>0;Object.assign(st,{x:q.S.x,y:q.S.y,rot:ext?q.d0:q.d0+180,hl:{side:ext?'ext':'int',val:q.m}});w.ans=q.kind==='tracer';w.pencil=false;redraw();};
+ redraw();return w;}
+
+/* Réponse donnée par l'élève, en degrés, ou null. */
+function permisCheck(q,w,input){if(q.kind==='mesurer'){const v=parseFloat(String(input.value).replace(',','.').replace('°',''));return Number.isFinite(v)?{ok:Math.abs(v-q.m)<=TOL,got:v}:null;}
+ if(!q.M)return null;const a=angOf(q.S,q.M),got=Math.round(angDiff(a,q.d0));return {ok:Math.abs(got-q.m)<=TOL,got};}
+
+function permisQuestion(parent,q,{exam,onDone}){
+ const head=dom('p','pq',q.kind==='mesurer'?`Mesure l’angle ${an(q.N[1]+q.N[0]+q.N[2])}.`:`Trace la demi-droite [${q.N[0]}${q.N[2]}) pour que l’angle ${an(q.N[1]+q.N[0]+q.N[2])} mesure ${q.m}°.`);
+ parent.append(head);const w=permisBoard(q);parent.append(w.el);
+ const row=dom('div','step-a'),fb=dom('div','fb');fb.setAttribute('aria-live','polite');let input=null;
+ if(q.kind==='mesurer'){input=dom('input','eq-input');input.type='text';input.inputMode='decimal';input.setAttribute('aria-label','Mesure de l’angle en degrés');input.style.width='6em';row.append(input,dom('span','unit','°'));input.addEventListener('keydown',e=>{if(e.key==='Enter')valid.click();});}
+ else{const pen=button('Placer le repère',()=>{w.pencil=!w.pencil;pen.textContent=w.pencil?'Revenir au rapporteur':'Placer le repère';pen.classList.toggle('on',w.pencil);w.redraw();},'btn light');w.tools.append(pen);
+  w.onPoint=P=>{q.M={x:P.x,y:P.y};w.redraw();};}
+ const valid=button('Valider',()=>{const r=permisCheck(q,w,input);
+  if(!r){fb.className='fb warn';fb.textContent=q.kind==='mesurer'?'Écris ta mesure avant de valider.':'Place d’abord le repère : choisis « Placer le repère », puis clique sur la feuille.';return;}
+  valid.disabled=true;if(input)input.disabled=true;w.pencil=false;
+  if(exam){onDone(r.ok,r.got);return;}
+  if(r.ok){fb.className='fb ok';fb.innerHTML=`<b>C’est juste.</b> ${q.kind==='mesurer'?`L’angle mesure ${q.m}°.`:`Ton angle mesure ${r.got}° : la précision demandée est de 2°.`}`;}
+  else{fb.className='fb ko';fb.innerHTML=`<b>Pas tout à fait.</b> ${q.kind==='mesurer'?`Tu as lu ${String(r.got).replace('.',',')}°, mais l’angle mesure ${q.m}°.`:`Ton angle mesure ${r.got}°, mais il fallait ${q.m}°.`} ${Math.abs(r.got-(180-q.m))<=TOL?'Tu as sans doute lu l’autre graduation : pars du 0 qui est sur le côté de l’angle.':'Vérifie que le centre du rapporteur est bien sur le sommet et que la ligne du 0 est sur un côté de l’angle.'}`;}
+  fb.append(button('Montre-moi',()=>w.showMe(),'btn light'),button('Angle suivant',()=>onDone(r.ok)));});
+ row.append(valid);parent.append(row,fb);}
+
+function permisTrain(card,kind,niv){permisQuestion(card,permisAngle(kind,niv),{exam:false,onDone:()=>render()});}
+
+function permisExam(card){
+ const qs=[...Array(10)].map((_,i)=>permisAngle('mesurer',i<4?1:2)).concat([...Array(10)].map((_,i)=>permisAngle('tracer',i<4?1:2)));
+ const res=[];let n=0;
+ const intro=dom('div','',`<p>L’épreuve compte <b>10 angles à mesurer</b>, puis <b>10 angles à tracer</b>. Une réponse est juste à 2° près. Tu obtiens ton permis avec au moins 8 bonnes réponses dans chaque partie. Il n’y a pas de limite de temps.</p>`);
+ intro.append(button('Commencer l’épreuve',()=>{intro.remove();step();}));card.append(intro);
+ function step(){card.innerHTML='';if(n>=qs.length){finish();return;}
+  const q=qs[n];card.append(dom('p','step-n',`Question ${n+1} sur 20 · ${q.kind==='mesurer'?'Mesurer':'Tracer'}`));
+  permisQuestion(card,q,{exam:true,onDone:(ok,got)=>{res.push({q,ok,got});n++;step();}});}
+ function finish(){const mes=res.filter(r=>r.ok&&r.q.kind==='mesurer').length,tra=res.filter(r=>r.ok&&r.q.kind==='tracer').length,ok=mes>=8&&tra>=8;
+  const prev=permisGet();if(ok||!prev||!prev.ok)permisSet({ok:ok||!!(prev&&prev.ok),date:ok?Date.now():(prev?prev.date:Date.now()),mes:ok?mes:(prev&&prev.ok?prev.mes:mes),tra:ok?tra:(prev&&prev.ok?prev.tra:tra)});
+  SUIVI.done('permis',ok);
+  card.innerHTML='';
+  if(ok){const cert=dom('div','permis-cert',`<p class="pc-t">Permis rapporteur</p><p class="pc-s">Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></p><p>Ce permis est délivré à</p><p><input type="text" class="pc-name" aria-label="Ton prénom et ton nom" placeholder="Écris ton prénom et ton nom"></p><p>le ${new Date().toLocaleDateString('fr-FR')}, avec ${mes}/10 en mesure et ${tra}/10 en tracé.</p>`);
+   card.append(cert,button('Imprimer mon permis',()=>{document.body.classList.add('print-permis');window.print();setTimeout(()=>document.body.classList.remove('print-permis'),800);}));}
+  else card.append(dom('div','fb warn',`<b>Pas encore cette fois.</b> Mesures : ${mes}/10, tracés : ${tra}/10. Il faut au moins 8 bonnes réponses dans chaque partie. Entraîne-toi encore, puis repasse le permis.`));
+  const t=dom('table','tab ptab','<tr><th>Question</th><th>Demandé</th><th>Ta réponse</th><th></th></tr>'+res.map((r,i)=>`<tr><td>${i+1}. ${r.q.kind==='mesurer'?'Mesurer':'Tracer'}</td><td>${r.q.m}°</td><td>${String(r.got).replace('.',',')}°</td><td>${r.ok?'<span class="okm">juste</span>':'<span class="kom">à revoir</span>'}</td></tr>`).join(''));
+  card.append(dom('h3','','Le détail de tes réponses'),dom('div','tab-wrap'),button('Repasser le permis',()=>render(),'btn light'));card.querySelector('.tab-wrap').append(t);}}
+
 const MODULES={
  nommer:{title:'1. Nommer un angle',desc:'Reconnaître le sommet et les côtés d’un angle, puis le nommer avec trois lettres, le sommet au milieu.',retain:'Un angle se nomme avec trois lettres et un chapeau : le sommet est au milieu. '+an('AOB')+' et '+an('BOA')+' désignent le même angle.',types:[['Sommet, côtés et nom',nommer],['Dans un polygone',polygone]]},
  nature:{title:'2. Nature d’un angle',desc:'Dire si un angle est nul, aigu, droit, obtus, plat ou plein, d’après sa mesure ou d’après la figure.',retain:'Aigu : entre 0° et 90°. Droit : 90°. Obtus : entre 90° et 180°. Plat : 180°.',types:[['D’après la mesure',natureMesure],['D’après la figure',natureFigure]]},
@@ -650,7 +866,7 @@ function renderExercise(parent,ex){
  }
  next();
 }
-const SUIVI=makeSuivi('angles-rapporteur','AR',Object.entries(MODULES).map(([k,m])=>[k,m.title]));
+const SUIVI=makeSuivi('angles-rapporteur','AR',Object.entries(MODULES).map(([k,m])=>[k,m.title]).concat([['permis','Permis rapporteur (épreuves passées / réussies)']]));
 const VIEW={page:'home',mode:'exemple',lv:{nommer:0,nature:0,rapporteur:0,particuliers:0,calculer:0,bissectrice:0}};
 function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
 function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}
@@ -658,9 +874,10 @@ function render(){
  const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Angles et rapporteur</span>'),dom('div','card',Object.values(COURS).join('')));return;}
  if(VIEW.page==='ds'){renderDS();return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='permis'){renderPermis(main);return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);const pc=dom('section','card','<h2>Permis rapporteur</h2><p>Mesure 10 angles et trace 10 angles avec un rapporteur que tu déplaces et que tu fais tourner. Avec au moins 8 bonnes réponses dans chaque partie, tu obtiens ton permis.</p>');pc.append(dom('p','suivi-st',(permisGet()&&permisGet().ok)?'Permis obtenu':'Pas encore obtenu'),button('Commencer',()=>go('permis')));grid.append(pc);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
- if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
+ if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));const ab=animBlock(VIEW.page);if(ab)main.append(ab);}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
  const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
 }
