@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Révisions des épreuves communes n° 1 – Mathématiques 3e</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#b8322a; --margin:#e7a4a0;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+.m,.frac,.ang,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+i.m{font-style:italic}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+.back-home{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.back-home:hover{background:#eef2fb}
+header h1{margin:0;color:var(--red);font-size:1.9rem;line-height:1.3}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px;min-height:44px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;margin:0 0 18px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .5em;color:var(--red);font-size:1.45rem;line-height:1.3}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.3em 0 .4em;font-size:1.15rem}
+.card>h3:first-child{margin-top:0}
+.consigne{margin:.2em 0 .8em;color:var(--muted);font-style:italic}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:.4em 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b.t{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px}
+.home .card{display:flex;flex-direction:column;margin:0}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em}
+.home .card .btn{margin-top:auto;align-self:flex-start}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.light:hover{background:#eef2fb}
+.tools{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.q{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--line);border-radius:4px 10px 10px 4px;padding:.7em 1em .8em;margin:.8em 0}
+.q.open{border-left-color:var(--ok)}
+.q-text{margin:.1em 0 .4em}
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;font-family:"STIX Two Text",serif;font-weight:700;margin-right:.45em;font-size:.92em}
+.corr{margin:.5em 0 .1em;background:var(--okbg);border-radius:6px;padding:.5em .8em;color:#123d28}
+.corr p{margin:.25em 0}
+.corr .rep{font-weight:700;color:#0f4d30}
+.corr .piege{background:var(--warnbg);color:#4a3300;border-radius:5px;padding:.3em .6em;margin:.45em 0 .1em}
+.exemple{border:2px dashed var(--ink2);border-radius:8px;padding:.6em 1em;margin:.6em 0 1em;background:#fbfcff}
+.exemple h4{margin:0 0 .3em;color:var(--ink)}
+.exemple ol{margin:.3em 0;padding-left:1.4em}
+.exemple li{margin:.35em 0}
+.exemple .sol{color:var(--ink)}
+.data{font-family:"STIX Two Text",serif;font-size:1.08em;text-align:center;margin:.5em 0;color:var(--ink)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.ang{position:relative;display:inline-block;padding:0 .04em}
+.ang::before{content:"";position:absolute;left:6%;right:6%;top:-.12em;height:.42em;border:1.4px solid currentColor;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+.rac{white-space:nowrap}.rac>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+svg.fig{display:block;width:100%;height:auto;margin:8px auto}
+svg.fig text{fill:#1b2333}
+table.tab{border-collapse:collapse;margin:.5em 0;font-family:"STIX Two Text",serif;font-size:1.02em;background:#fff}
+table.tab th,table.tab td{border:1.5px solid #9aa9c9;padding:.25em .7em;text-align:center;min-width:2.6em}
+table.tab th{background:#eef2fb;color:var(--muted);font-weight:400}
+.tab-wrap{overflow-x:auto}
+.fbar{display:inline-flex;border:1.5px solid #9aa9c9;background:#fff;font-family:"STIX Two Text",serif;margin:.4em 0 0}
+.fbar span{padding:.15em .7em}.fbar span:first-child{border-right:1.5px solid #9aa9c9;background:#eef2fb;color:var(--muted)}
+.scratch{display:inline-flex;flex-direction:column;gap:3px;margin:.5em 0;font-family:"Atkinson Hyperlegible",sans-serif;font-size:.95rem}
+.blk{display:inline-flex;align-items:center;gap:.35em;color:#fff;border-radius:6px;padding:.3em .7em;width:max-content;font-weight:700}
+.blk.ev{background:#e6a800;border-radius:16px 16px 6px 6px;padding-top:.5em}
+.blk.se{background:#3d9dc4}
+.blk.va{background:#e06c00}
+.blk.lo{background:#7f56d9}
+.pill{background:#fff;color:#1b2333;border-radius:999px;padding:.05em .55em;font-weight:400;font-family:"STIX Two Text",serif}
+.pill.op{background:#4caf50;color:#fff;display:inline-flex;gap:.3em;align-items:center}
+.pill.op>.pill:not(.vr):not(.op){background:#fff}
+.pill.rep{background:#5cb1d6;color:#fff;font-family:"Atkinson Hyperlegible",sans-serif}
+.pill.vr{background:#ff8c1a;color:#fff;font-family:"STIX Two Text",serif;font-style:italic}
+.flag{color:#4caf50;background:#fff;border-radius:4px;padding:0 .2em}
+.pot{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:.4em .9em;margin:.4em 0;background:#fff}
+.pot p{margin:.1em 0}
+.suite{border-top:2px solid var(--line);margin-top:1.4em;padding-top:.4em}
+.suite ul{margin:.3em 0;padding-left:1.3em}
+.suite a{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+@media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}nav button{padding:.4em .7em}}
+@media print{body{background:#fff}nav,.back-home,.btn,footer{display:none!important}.card{box-shadow:none;border:none;padding:0}.card::before{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back-home" href="../3e/">← Toutes les applications</a>
+  <h1><span>Révisions des épreuves communes n° 1</span></h1>
+  <p>Trois séances de révision, avec les corrections et les explications.</p>
+  <nav aria-label="Séances de révision">
+    <button type="button" data-page="home" class="on">Sommaire</button>
+    <button type="button" data-page="s1">Séance 1</button>
+    <button type="button" data-page="s2">Séance 2</button>
+    <button type="button" data-page="s3">Séance 3</button>
+  </nav>
+</header>
+<main>
+
+<!-- ================= SOMMAIRE ================= -->
+<section id="page-home" data-page="home">
+  <div class="retenir">
+    <b class="t">Comment travailler</b>
+    <p>Fais d’abord chaque question sur une feuille, sans regarder la correction. Clique ensuite sur « Voir la correction » pour vérifier ta réponse et lire l’explication.</p>
+    <p>Les exemples sont déjà corrigés : lis-les avant de faire les exercices, car ils montrent la méthode et la rédaction attendue.</p>
+  </div>
+  <div class="home">
+    <div class="card"><h2>Séance 1</h2><p>Dix automatismes à faire sans calculatrice, puis des statistiques : moyenne, médiane, étendue et pourcentage.</p><button class="btn" type="button" data-go="s1">Commencer</button></div>
+    <div class="card"><h2>Séance 2</h2><p>Les diviseurs communs et la décomposition en facteurs premiers, puis une formule de tableur, une courbe et un script Scratch.</p><button class="btn" type="button" data-go="s2">Commencer</button></div>
+    <div class="card"><h2>Séance 3</h2><p>Un problème de géométrie sur la façade d’un abri : Pythagore, aire, peinture à acheter et tracé à l’échelle.</p><button class="btn" type="button" data-go="s3">Commencer</button></div>
+  </div>
+  <p><a class="btn light" href="../revisions-3e/revisions-epreuves-communes-1.pdf">Imprimer la fiche des énoncés (PDF)</a></p>
+</section>
+
+<!-- ================= SÉANCE 1 ================= -->
+<section id="page-s1" data-page="s1" hidden>
+  <h2 class="ttl"><span>Séance 1 – Automatismes et statistiques</span></h2>
+  <div class="tools"><button class="btn light all" type="button">Afficher toutes les corrections</button></div>
+
+  <div class="card">
+    <h3>Partie A – Automatismes</h3>
+    <p class="consigne">La calculatrice n’est pas autorisée. Écris seulement la réponse, sans justification.</p>
+    <div class="retenir"><b class="t">À retenir</b><p>Dans les automatismes, on ne justifie pas, mais chaque réponse doit être terminée : une réponse juste mais non effectuée vaut 0.</p></div>
+
+    <div class="q"><p class="q-text"><span class="qn">1</span>Quelle est l’abscisse du point A ?</p>
+      <svg class="fig" viewBox="0 0 600 110" style="max-width:560px" role="img" aria-label="Droite graduée : 12 et 13 sont séparés par quatre intervalles égaux, et le point A est sur la troisième graduation après 12.">
+        <line x1="20" y1="60" x2="585" y2="60" stroke="#1b2333" stroke-width="2"/>
+        <path d="M585 60 l-10 -5 v10 z" fill="#1b2333"/>
+        <g stroke="#1b2333" stroke-width="2">
+          <line x1="60" y1="50" x2="60" y2="70"/><line x1="180" y1="53" x2="180" y2="67"/><line x1="300" y1="53" x2="300" y2="67"/><line x1="420" y1="53" x2="420" y2="67"/><line x1="540" y1="50" x2="540" y2="70"/>
+        </g>
+        <text x="60" y="94" text-anchor="middle" font-size="20">12</text>
+        <text x="540" y="94" text-anchor="middle" font-size="20">13</text>
+        <circle cx="420" cy="60" r="6" fill="#b8322a"/>
+        <text x="420" y="36" text-anchor="middle" font-size="21" font-style="italic" fill="#b8322a" style="fill:#b8322a">A</text>
+      </svg>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 12,75</p>
+        <p>Entre 12 et 13, l’écart vaut 1 et il y a 4 intervalles. Une graduation vaut donc 1 ÷ 4 = 0,25.</p>
+        <p>Le point A est sur la 3<sup>e</sup> graduation après 12 : 12 + 3 × 0,25 = 12,75.</p>
+        <p class="piege">Le piège : croire qu’une graduation vaut 0,1. Compte toujours les intervalles avant de lire.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">2</span>Réduire l’expression <span class="m">2<i class="m">x</i> + 3 + 5<i class="m">x</i> − 1</span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : <span class="m">7<i class="m">x</i> + 2</span></p>
+        <p>On regroupe les termes en <i class="m">x</i> : <span class="m">2<i class="m">x</i> + 5<i class="m">x</i> = 7<i class="m">x</i></span>. On regroupe les nombres : <span class="m">3 − 1 = 2</span>.</p>
+        <p class="piege">Le piège : écrire 9<i class="m">x</i>. On ne peut pas ajouter un terme en <i class="m">x</i> et un nombre.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">3</span>Calculer <span class="m">2<i class="m">x</i>² − 3</span> pour <span class="m"><i class="m">x</i> = −2</span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 5</p>
+        <p>On remplace <i class="m">x</i> par (−2) : <span class="m">2 × (−2)² − 3 = 2 × 4 − 3 = 8 − 3 = 5</span>.</p>
+        <p class="piege">Le piège : (−2)² = 4, car le carré d’un nombre négatif est positif. Le carré se calcule avant la multiplication par 2.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">4</span>Résoudre l’équation <span class="m">7 − 2<i class="m">x</i> = 1</span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : <span class="m"><i class="m">x</i> = 3</span></p>
+        <p>On soustrait 7 aux deux membres : <span class="m">−2<i class="m">x</i> = 1 − 7 = −6</span>. On divise les deux membres par −2 : <span class="m"><i class="m">x</i> = 3</span>.</p>
+        <p>Vérification : <span class="m">7 − 2 × 3 = 1</span>.</p>
+        <p class="piege">Le piège : le signe. En divisant −6 par −2, on obtient un nombre positif.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">5</span>Un train part à 22 h 40 min et arrive le lendemain à 1 h 15 min. Combien de temps a duré le trajet ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 2 h 35 min</p>
+        <p>On compte en deux temps. De 22 h 40 min à minuit, il y a 1 h 20 min. De minuit à 1 h 15 min, il y a 1 h 15 min.</p>
+        <p>Au total : 1 h 20 min + 1 h 15 min = 2 h 35 min.</p>
+        <p class="piege">Le piège : faire une soustraction directe comme pour des nombres décimaux. Les heures ne fonctionnent pas en base 10.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">6</span>Un pull coûte 40 €. Pendant les soldes, son prix baisse de 25 %. Quel est son nouveau prix ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 30 €</p>
+        <p>25 % de 40 €, c’est le quart de 40 € : 40 ÷ 4 = 10 €. Le prix baisse, donc on soustrait : 40 − 10 = 30 €.</p>
+        <p class="piege">Le piège : répondre 10 €. La question demande le nouveau prix, pas le montant de la baisse.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">7</span>Écrire 91 sous la forme d’un produit de deux nombres premiers.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 91 = 7 × 13</p>
+        <p>On teste les nombres premiers dans l’ordre : 91 n’est divisible ni par 2, ni par 3, ni par 5, mais 91 ÷ 7 = 13. Les nombres 7 et 13 sont premiers.</p>
+        <p class="piege">Le piège : croire que 91 est premier. Il en a l’air, mais il ne l’est pas.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">8</span>Le triangle ABC est isocèle en A et l’angle <span class="ang">BAC</span> mesure 40°. Quelle est la mesure de l’angle <span class="ang">ABC</span> ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 70°</p>
+        <p>Le triangle est isocèle en A, donc les deux angles à la base, <span class="ang">ABC</span> et <span class="ang">ACB</span>, sont égaux.</p>
+        <p>La somme des angles d’un triangle vaut 180° : (180° − 40°) ÷ 2 = 140° ÷ 2 = 70°.</p>
+        <p class="piege">Le piège : oublier de diviser par 2. Les 140° sont partagés entre les deux angles à la base.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">9</span>Combien de bouteilles de <span class="frac"><span>3</span><span>4</span></span> L peut-on remplir avec 6 L de jus ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 8 bouteilles</p>
+        <p>On divise 6 par <span class="frac"><span>3</span><span>4</span></span>. Diviser par une fraction, c’est multiplier par son inverse : 6 × <span class="frac"><span>4</span><span>3</span></span> = <span class="frac"><span>24</span><span>3</span></span> = 8.</p>
+        <p>On peut aussi raisonner : 4 bouteilles de <span class="frac"><span>3</span><span>4</span></span> L font 3 L, donc 8 bouteilles font 6 L.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">10</span>Calculer <span class="frac"><span>5</span><span>6</span></span> − <span class="frac"><span>1</span><span>4</span></span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : <span class="frac"><span>7</span><span>12</span></span></p>
+        <p>On met d’abord les deux fractions au même dénominateur, 12 : <span class="frac"><span>5</span><span>6</span></span> = <span class="frac"><span>10</span><span>12</span></span> et <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>12</span></span>.</p>
+        <p>Donc <span class="frac"><span>10</span><span>12</span></span> − <span class="frac"><span>3</span><span>12</span></span> = <span class="frac"><span>7</span><span>12</span></span>.</p>
+        <p class="piege">Le piège : soustraire les numérateurs et les dénominateurs entre eux. Et un calcul non terminé vaut 0 : il faut aller jusqu’à <span class="frac"><span>7</span><span>12</span></span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Partie B – Statistiques</h3>
+    <p class="consigne">La calculatrice est autorisée. Toutes les réponses doivent être justifiées.</p>
+    <div class="retenir"><b class="t">À retenir</b>
+      <ul>
+        <li>Moyenne = somme des valeurs ÷ nombre de valeurs.</li>
+        <li>Médiane : je range les valeurs dans l’ordre croissant. Si le nombre de valeurs est pair, je fais la moyenne des deux valeurs du milieu. S’il est impair, je prends la valeur du milieu.</li>
+        <li>Étendue = plus grande valeur − plus petite valeur.</li>
+        <li>Pourcentage : j’écris la fraction « partie sur total », puis je la calcule et je multiplie par 100.</li>
+      </ul>
+    </div>
+
+    <div class="exemple">
+      <h4>Exemple corrigé</h4>
+      <p>Un livreur a pesé 8 colis. Voici leurs masses, en kilogrammes :</p>
+      <p class="data">3,2 ; 5 ; 1,8 ; 4,4 ; 2,6 ; 6 ; 3,8 ; 2,2</p>
+      <ol>
+        <li>Calculer la masse moyenne d’un colis.<br><span class="sol">(3,2 + 5 + 1,8 + 4,4 + 2,6 + 6 + 3,8 + 2,2) ÷ 8 = 29 ÷ 8 = 3,625 kg. On écrit le calcul en entier, car il rapporte la moitié des points.</span></li>
+        <li>Déterminer la médiane de cette série.<br><span class="sol">On range la série : 1,8 ; 2,2 ; 2,6 ; 3,2 ; 3,8 ; 4,4 ; 5 ; 6. Il y a 8 valeurs, ce nombre est pair, donc la médiane est la moyenne de la 4<sup>e</sup> et de la 5<sup>e</sup> valeur : (3,2 + 3,8) ÷ 2 = 3,5 kg.</span></li>
+        <li>Calculer l’étendue de cette série.<br><span class="sol">6 − 1,8 = 4,2 kg.</span></li>
+        <li>Calculer le pourcentage de colis qui pèsent plus de 4 kg.<br><span class="sol">3 colis sur 8 pèsent plus de 4 kg (4,4 ; 5 et 6) : 3 ÷ 8 × 100 = 37,5 %.</span></li>
+      </ol>
+    </div>
+
+    <h3>Exercice</h3>
+    <p>Sept élèves ont couru un 50 m. Voici leurs temps, en secondes :</p>
+    <p class="data">8,4 ; 9,1 ; 7,8 ; 10,2 ; 8,9 ; 9,6 ; 8,1</p>
+
+    <div class="q"><p class="q-text"><span class="qn">1</span>Calculer le temps moyen. Arrondir le résultat au centième.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : environ 8,87 s</p>
+        <p>(8,4 + 9,1 + 7,8 + 10,2 + 8,9 + 9,6 + 8,1) ÷ 7 = 62,1 ÷ 7 ≈ 8,87 s.</p>
+        <p>Écris le calcul en entier, et le signe ≈ puisque le résultat est arrondi.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">2</span>Déterminer la médiane de cette série.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 8,9 s</p>
+        <p>On range la série : 7,8 ; 8,1 ; 8,4 ; 8,9 ; 9,1 ; 9,6 ; 10,2. Il y a 7 valeurs, ce nombre est impair, donc la médiane est la valeur du milieu, la 4<sup>e</sup> : 8,9 s.</p>
+        <p class="piege">Le piège : prendre la valeur du milieu sans avoir rangé la série.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">3</span>Calculer l’étendue de cette série.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 2,4 s</p>
+        <p>La plus grande valeur est 10,2 et la plus petite est 7,8 : 10,2 − 7,8 = 2,4 s.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">4</span>Quel pourcentage de ces élèves a couru en moins de 9 secondes ? Arrondir le résultat à l’unité.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : environ 57 %</p>
+        <p>Quatre élèves ont couru en moins de 9 secondes : 7,8 ; 8,1 ; 8,4 et 8,9. Cela fait 4 élèves sur 7.</p>
+        <p>4 ÷ 7 × 100 ≈ 57 %.</p>
+        <p class="piege">Le piège : diviser par 100 au lieu de 7. Ici, le total n’est pas 100 élèves.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">5</span>Un huitième élève court le 50 m en 8,6 secondes. Déterminer la nouvelle médiane de la série.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 8,75 s</p>
+        <p>On range la nouvelle série : 7,8 ; 8,1 ; 8,4 ; 8,6 ; 8,9 ; 9,1 ; 9,6 ; 10,2. Il y a maintenant 8 valeurs, ce nombre est pair, donc la médiane est la moyenne de la 4<sup>e</sup> et de la 5<sup>e</sup> valeur.</p>
+        <p>(8,6 + 8,9) ÷ 2 = 8,75 s.</p>
+        <p class="piege">Le piège : garder la méthode de la question 2. Avec un effectif pair, il n’y a pas une seule valeur au milieu.</p>
+      </div>
+    </div>
+
+    <div class="suite">
+      <h3>Pour t’entraîner encore</h3>
+      <ul>
+        <li><a href="automatismes.html">Automatismes</a> : notions 1.3, 1.5, 1.11, 1.12, 2.2 et 3.2.</li>
+        <li><a href="equations.html">Équations</a> : onglet 3 « Résoudre ».</li>
+        <li><a href="comparer-decimaux.html">Comparer des nombres décimaux</a> (application de 6<sup>e</sup>) : onglet 5 « Demi-droite graduée ».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉANCE 2 ================= -->
+<section id="page-s2" data-page="s2" hidden>
+  <h2 class="ttl"><span>Séance 2 – Arithmétique, fonctions, tableur et Scratch</span></h2>
+  <div class="tools"><button class="btn light all" type="button">Afficher toutes les corrections</button></div>
+
+  <div class="card">
+    <h3>Partie A – Diviseurs communs</h3>
+    <p class="consigne">La calculatrice est autorisée. Toutes les réponses doivent être justifiées.</p>
+    <div class="retenir"><b class="t">À retenir</b><p>Un nombre est un diviseur commun de deux nombres s’il divise les <b>deux</b> nombres. Dans une décomposition en produit de facteurs premiers, tous les facteurs doivent être premiers.</p></div>
+
+    <div class="exemple">
+      <h4>Exemple corrigé</h4>
+      <ol>
+        <li>Décomposer 84 et 126 en produits de facteurs premiers.<br><span class="sol">84 = 2 × 2 × 3 × 7 et 126 = 2 × 3 × 3 × 7.</span></li>
+        <li>Le nombre 4 est-il un diviseur commun de 84 et de 126 ?<br><span class="sol">84 ÷ 4 = 21, mais 126 ÷ 4 = 31,5 n’est pas un nombre entier. Donc 4 n’est pas un diviseur commun de 84 et de 126 : il faut tester les deux nombres.</span></li>
+        <li>Déterminer le plus grand diviseur commun de 84 et de 126.<br><span class="sol">C’est le produit des facteurs communs aux deux décompositions : 2 × 3 × 7 = 42.</span></li>
+        <li>Écrire la fraction <span class="frac"><span>84</span><span>126</span></span> sous la forme d’une fraction irréductible.<br><span class="sol"><span class="frac"><span>84</span><span>126</span></span> = <span class="frac"><span>2 × 42</span><span>3 × 42</span></span> = <span class="frac"><span>2</span><span>3</span></span>. Cette fraction est irréductible.</span></li>
+      </ol>
+    </div>
+
+    <h3>Exercice</h3>
+    <p>Une plaque rectangulaire mesure 120 cm sur 84 cm. On veut la découper entièrement en carrés identiques, sans perte, et ces carrés doivent être les plus grands possibles.</p>
+
+    <div class="q"><p class="q-text"><span class="qn">1</span>Peut-on utiliser des carrés de 8 cm de côté ? Justifier.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : non.</p>
+        <p>120 ÷ 8 = 15, mais 84 ÷ 8 = 10,5 n’est pas un nombre entier. La longueur 8 cm ne divise pas les deux côtés de la plaque, donc on ne peut pas utiliser des carrés de 8 cm de côté.</p>
+        <p class="piege">Le piège : ne tester qu’un seul des deux nombres.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">2</span>Décomposer 120 et 84 en produits de facteurs premiers.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 120 = 2 × 2 × 2 × 3 × 5 et 84 = 2 × 2 × 3 × 7.</p>
+        <p>On divise par les nombres premiers dans l’ordre : 120 = 2 × 60 = 2 × 2 × 30 = 2 × 2 × 2 × 15 = 2 × 2 × 2 × 3 × 5.</p>
+        <p>De même, 84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">3</span>En déduire la longueur du côté du plus grand carré possible.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 12 cm</p>
+        <p>Le côté du carré doit diviser 120 et 84 : c’est un diviseur commun. Le plus grand diviseur commun est le produit des facteurs communs aux deux décompositions : 2 × 2 × 3 = 12.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">4</span>Combien de carrés obtient-on alors ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 70 carrés</p>
+        <p>Dans la longueur, on place 120 ÷ 12 = 10 carrés. Dans la largeur, on place 84 ÷ 12 = 7 carrés. On obtient donc 10 × 7 = 70 carrés.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">5</span>Le nombre 143 est-il un nombre premier ? Justifier.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : non, car 143 = 11 × 13.</p>
+        <p>On teste les nombres premiers dans l’ordre : 143 n’est divisible ni par 2, ni par 3, ni par 5, ni par 7, mais 143 ÷ 11 = 13. Le nombre 143 a donc d’autres diviseurs que 1 et lui-même.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Partie B – Fonctions, tableur et Scratch</h3>
+    <p class="consigne">La calculatrice est autorisée. Toutes les réponses doivent être justifiées.</p>
+
+    <div class="exemple">
+      <h4>Exemple corrigé</h4>
+      <p>Programme : choisir un nombre ; le multiplier par 3 ; soustraire 5 au résultat.</p>
+      <ol>
+        <li>Calculer le résultat obtenu lorsque le nombre de départ est −2.<br><span class="sol">−2 × 3 = −6, puis −6 − 5 = −11. On écrit chaque étape.</span></li>
+        <li>Soit <i class="m">h</i> la fonction qui, à un nombre <i class="m">x</i>, associe le résultat du programme. Donner une expression de <span class="m"><i class="m">h</i>(<i class="m">x</i>)</span>.<br><span class="sol"><span class="m"><i class="m">h</i>(<i class="m">x</i>) = 3<i class="m">x</i> − 5</span>.</span></li>
+        <li>Le nombre de départ est écrit dans la cellule B1 d’un tableur. Quelle formule faut-il saisir dans la cellule B2 pour obtenir le résultat ?<br><span class="sol">=3*B1-5. La formule commence par le signe =, et on écrit B1 à la place de <i class="m">x</i>.</span></li>
+        <li>Quel nombre faut-il choisir au départ pour obtenir 7 ?<br><span class="sol">On résout <span class="m">3<i class="m">x</i> − 5 = 7</span>, donc <span class="m">3<i class="m">x</i> = 12</span> et <span class="m"><i class="m">x</i> = 4</span>. Il faut choisir 4.</span></li>
+      </ol>
+    </div>
+
+    <h3>Le tableur</h3>
+    <p>On a saisi une formule dans la cellule B2, puis on l’a étirée vers la droite jusqu’à la cellule G2. On appelle <i class="m">f</i> la fonction calculée dans la ligne 2.</p>
+    <div class="tab-wrap">
+      <div class="fbar"><span>B2</span><span>=B1*B1-2*B1</span></div>
+      <table class="tab" aria-label="Feuille de tableur">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+        <tr><th>1</th><td><i class="m">x</i></td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+        <tr><th>2</th><td><span class="m"><i class="m">f</i>(<i class="m">x</i>)</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">1</span>Quel nombre s’affiche dans la cellule B2 ? Écrire le calcul.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 8</p>
+        <p>La cellule B1 contient −2. La formule calcule donc (−2) × (−2) − 2 × (−2) = 4 + 4 = 8.</p>
+        <p class="piege">Le piège : les signes. (−2) × (−2) = 4, et soustraire −4 revient à ajouter 4.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">2</span>Donner une expression de <span class="m"><i class="m">f</i>(<i class="m">x</i>)</span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : <span class="m"><i class="m">f</i>(<i class="m">x</i>) = <i class="m">x</i>² − 2<i class="m">x</i></span></p>
+        <p>Dans la formule, on remplace B1 par <i class="m">x</i> : <span class="m"><i class="m">x</i> × <i class="m">x</i> − 2 × <i class="m">x</i></span>, c’est-à-dire <span class="m"><i class="m">x</i>² − 2<i class="m">x</i></span>.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">3</span>Quel nombre va s’afficher dans la cellule E2 ? Et dans la cellule G2 ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : −1 dans E2 et 3 dans G2.</p>
+        <p>Quand on étire la formule, B1 devient E1 dans la colonne E. La cellule E1 contient 1, donc E2 affiche 1 × 1 − 2 × 1 = −1.</p>
+        <p>La cellule G1 contient 3, donc G2 affiche 3 × 3 − 2 × 3 = 9 − 6 = 3.</p>
+      </div>
+    </div>
+
+    <h3>La courbe</h3>
+    <p>On lance une balle. La courbe ci-dessous donne la hauteur de la balle, en mètres, en fonction du temps, en secondes.</p>
+    <svg class="fig" id="courbe" viewBox="0 0 560 400" style="max-width:520px" role="img" aria-label="Courbe de la hauteur de la balle en fonction du temps, pour un temps allant de 0 à 4,2 secondes."></svg>
+
+    <div class="q"><p class="q-text"><span class="qn">4</span>À quelle hauteur se trouve la balle au moment du lancer ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 1 m</p>
+        <p>Au moment du lancer, le temps vaut 0 s. On lit l’image de 0 : la courbe part de la hauteur 1 m.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">5</span>À quelle hauteur se trouve la balle au bout de 4 secondes ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 1 m</p>
+        <p>On part de 4 sur l’axe horizontal, on rejoint la courbe verticalement, puis on lit la hauteur sur l’axe vertical : c’est l’image de 4, soit 1 m.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">6</span>À quels instants la balle est-elle à 4 m de hauteur ? Écrire cette question en utilisant le mot « antécédent ».</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : au bout de 1 s et au bout de 3 s.</p>
+        <p>On part de 4 sur l’axe vertical et on trace une droite horizontale. Elle coupe la courbe deux fois, aux temps 1 s et 3 s : il faut donner les deux.</p>
+        <p>Avec le mot « antécédent », la question devient : « Quels sont les antécédents de 4 ? »</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">7</span>Quelle est la hauteur maximale atteinte par la balle ? À quel instant est-elle atteinte ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 5 m, au bout de 2 s.</p>
+        <p>Le point le plus haut de la courbe a pour coordonnées (2 ; 5) : la hauteur maximale est 5 m et elle est atteinte au bout de 2 secondes.</p>
+      </div>
+    </div>
+
+    <h3>Le script</h3>
+    <div class="scratch" role="img" aria-label="Script Scratch : quand le drapeau vert est cliqué, demander Choisis un nombre et attendre, mettre x à réponse, mettre y à x fois x, mettre y à y moins 2 fois x, dire y.">
+      <span class="blk ev">quand <span class="flag">⚑</span> est cliqué</span>
+      <span class="blk se">demander <span class="pill">Choisis un nombre</span> et attendre</span>
+      <span class="blk va">mettre <span class="pill vr">x ▾</span> à <span class="pill rep">réponse</span></span>
+      <span class="blk va">mettre <span class="pill vr">y ▾</span> à <span class="pill op"><span class="pill vr">x</span> * <span class="pill vr">x</span></span></span>
+      <span class="blk va">mettre <span class="pill vr">y ▾</span> à <span class="pill op"><span class="pill vr">y</span> − <span class="pill op"><span class="pill">2</span> * <span class="pill vr">x</span></span></span></span>
+      <span class="blk lo">dire <span class="pill vr">y</span></span>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">8</span>Quel nombre le lutin dit-il si on entre 5 ? Et si on entre −1 ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 15 avec 5, et 3 avec −1.</p>
+        <p>Avec 5 : <i class="m">x</i> vaut 5, puis <i class="m">y</i> vaut 5 × 5 = 25, puis <i class="m">y</i> vaut 25 − 2 × 5 = 25 − 10 = 15.</p>
+        <p>Avec −1 : <i class="m">y</i> vaut (−1) × (−1) = 1, puis <i class="m">y</i> vaut 1 − 2 × (−1) = 1 + 2 = 3.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">9</span>Ce script calcule-t-il la même chose que la formule du tableur ? Justifier.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : oui.</p>
+        <p>Le script calcule d’abord <span class="m"><i class="m">x</i> × <i class="m">x</i></span>, puis il soustrait <span class="m">2 × <i class="m">x</i></span> : il calcule donc <span class="m"><i class="m">x</i>² − 2<i class="m">x</i></span>. La formule du tableur calcule aussi <span class="m"><i class="m">x</i>² − 2<i class="m">x</i></span>.</p>
+        <p>On peut le vérifier sur un exemple : avec −1, la formule donne (−1) × (−1) − 2 × (−1) = 3, comme le lutin.</p>
+      </div>
+    </div>
+
+    <div class="suite">
+      <h3>Pour t’entraîner encore</h3>
+      <ul>
+        <li><a href="arithmetique.html">Arithmétique</a> : onglets 2 « Premiers », 3 « PGCD » et 4 « Problèmes ».</li>
+        <li><a href="fonctions-1.html">Fonctions (1)</a> : onglets 3 « Lecture graphique » et 4 « Calculs ».</li>
+        <li><a href="automatismes.html">Automatismes</a> : notion 4.2 « Scratch ».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉANCE 3 ================= -->
+<section id="page-s3" data-page="s3" hidden>
+  <h2 class="ttl"><span>Séance 3 – Problème de géométrie</span></h2>
+  <div class="tools"><button class="btn light all" type="button">Afficher toutes les corrections</button></div>
+
+  <div class="card">
+    <p class="consigne">La calculatrice est autorisée. Toutes les réponses doivent être justifiées. Prévois une règle, une équerre, un compas et un rapporteur.</p>
+
+    <div class="exemple">
+      <h4>Exemples corrigés</h4>
+      <ol>
+        <li>Le triangle RST est rectangle en S. On donne RT = 10 cm et RS = 6 cm. Calculer la longueur ST.<br>
+          <span class="sol">Le triangle RST est rectangle en S, donc son hypoténuse est [RT].<br>
+          D’après le théorème de Pythagore, RS² + ST² = RT².<br>
+          6² + ST² = 10², donc 36 + ST² = 100, donc ST² = 100 − 36 = 64.<br>
+          ST est une longueur positive, donc ST = <span class="rac">√<span>64</span></span> = 8 cm.<br>
+          Chacune de ces quatre lignes rapporte des points, même si le calcul final est faux.</span></li>
+        <li>Pour peindre un mur, il faut 7,2 L de peinture. La peinture est vendue en pots de 2 L. Combien de pots faut-il acheter ?<br>
+          <span class="sol">7,2 ÷ 2 = 3,6. On ne peut acheter que des pots entiers, et 3 pots ne suffisent pas : il faut 4 pots. On arrondit au-dessus, même pour 3,1.</span></li>
+        <li>Un plan est à l’échelle <span class="frac"><span>1</span><span>200</span></span>. Une pièce mesure 3 cm sur le plan : quelle est sa longueur réelle ? Quelle longueur faut-il tracer sur ce plan pour représenter 10 m ?<br>
+          <span class="sol">1 cm sur le plan représente 200 cm, soit 2 m. La pièce mesure 3 × 2 = 6 m en réalité. Une longueur réelle de 10 m se trace 10 ÷ 2 = 5 cm.</span></li>
+      </ol>
+    </div>
+
+    <h3>Le problème</h3>
+    <div class="two">
+      <div>
+        <p>La façade d’un abri de jardin a la forme du pentagone ABCDE représenté ci-contre. Le schéma n’est pas à l’échelle.</p>
+        <p>ABCE est un rectangle avec AB = 4 m et AE = BC = 2,5 m.</p>
+        <p>Le toit EDC est un triangle isocèle en D avec ED = DC = 2,5 m. Le point H est le milieu de [EC] et la droite (DH) est perpendiculaire à la droite (EC).</p>
+        <p>La façade contient une porte rectangulaire de 0,8 m de large et de 2 m de haut.</p>
+      </div>
+      <svg class="fig" viewBox="0 0 400 380" style="max-width:380px" role="img" aria-label="Schéma de la façade ABCDE : le rectangle ABCE en bas, le toit triangulaire EDC en haut avec H milieu de [EC], et la porte dans le rectangle.">
+        <polygon points="60,330 300,330 300,180 180,90 60,180" fill="#f6f8fe" stroke="#1d3a8a" stroke-width="2.5"/>
+        <line x1="60" y1="180" x2="300" y2="180" stroke="#1d3a8a" stroke-width="2"/>
+        <line x1="180" y1="90" x2="180" y2="180" stroke="#1d3a8a" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <polyline points="180,168 192,168 192,180" fill="none" stroke="#1d3a8a" stroke-width="1.4"/>
+        <rect x="216" y="210" width="48" height="120" fill="#fff" stroke="#1d3a8a" stroke-width="2"/>
+        <text x="240" y="276" text-anchor="middle" font-size="14" font-family="Atkinson Hyperlegible,sans-serif" style="font-family:'Atkinson Hyperlegible',sans-serif">porte</text>
+        <g font-size="20" font-style="italic">
+          <text x="44" y="352">A</text><text x="304" y="352">B</text><text x="306" y="180">C</text><text x="174" y="80">D</text><text x="40" y="180">E</text><text x="174" y="200">H</text>
+        </g>
+        <g font-size="15">
+          <text x="180" y="360" text-anchor="middle">4 m</text>
+          <text x="22" y="260" text-anchor="middle">2,5 m</text>
+          <text x="98" y="124" text-anchor="middle">2,5 m</text>
+          <text x="240" y="203" text-anchor="middle">0,8 m</text>
+          <text x="208" y="275" text-anchor="end">2 m</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">1</span>Justifier que la longueur EH est égale à 2 m.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p>ABCE est un rectangle, donc ses côtés opposés ont la même longueur : EC = AB = 4 m.</p>
+        <p>H est le milieu de [EC], donc EH = 4 ÷ 2 = 2 m.</p>
+        <p class="piege">Pour avoir tous les points, cite le rectangle et le milieu.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">2</span>Montrer que la hauteur DH du toit est égale à 1,5 m.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p>La droite (DH) est perpendiculaire à la droite (EC), donc le triangle EHD est rectangle en H. Son hypoténuse est [ED].</p>
+        <p>D’après le théorème de Pythagore, EH² + DH² = ED².</p>
+        <p>2² + DH² = 2,5², donc 4 + DH² = 6,25, donc DH² = 6,25 − 4 = 2,25.</p>
+        <p>DH est une longueur positive, donc DH = <span class="rac">√<span>2,25</span></span> = 1,5 m.</p>
+        <p class="piege">Le piège : additionner. On cherche un côté de l’angle droit, pas l’hypoténuse, donc on soustrait.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">3</span>Une guirlande lumineuse fait le tour de la façade, sauf le long du sol [AB]. Quelle longueur de guirlande faut-il prévoir ?</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : 10 m</p>
+        <p>La guirlande suit AE, ED, DC et CB : 2,5 + 2,5 + 2,5 + 2,5 = 10 m.</p>
+        <p class="piege">Le piège : compter le côté [AB], qui est au sol, ou le segment [EC], qui n’est pas sur le bord de la façade.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">4</span>Montrer que l’aire de la façade est égale à 13 m².</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p>On découpe la façade en un rectangle et un triangle.</p>
+        <p>Aire du rectangle ABCE : 4 × 2,5 = 10 m².</p>
+        <p>Aire du triangle EDC, de base EC = 4 m et de hauteur DH = 1,5 m : 4 × 1,5 ÷ 2 = 3 m².</p>
+        <p>Aire de la façade : 10 + 3 = 13 m².</p>
+        <p class="piege">Le piège : oublier « ÷ 2 » pour l’aire du triangle.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">5</span>On veut peindre la façade, sauf la porte, en deux couches. Le cadre ci-dessous donne les informations inscrites sur un pot de peinture.</p>
+      <div class="pot"><p>Contenance : 2 L</p><p>Un litre couvre 3 m² (une couche)</p><p>Temps de séchage : 4 h</p><p>Prix : 19 €</p></div>
+      <p class="q-text">Un budget de 75 € est-il suffisant ? Détailler la réponse en précisant la démarche.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : non, il faut 76 €.</p>
+        <p>Aire de la porte : 0,8 × 2 = 1,6 m². Aire à peindre pour une couche : 13 − 1,6 = 11,4 m².</p>
+        <p>Pour deux couches : 11,4 × 2 = 22,8 m².</p>
+        <p>Quantité de peinture : 22,8 ÷ 3 = 7,6 L.</p>
+        <p>Nombre de pots : 7,6 ÷ 2 = 3,8. On ne peut acheter que des pots entiers, donc il faut 4 pots.</p>
+        <p>Prix : 4 × 19 = 76 €. Or 76 € &gt; 75 €, donc le budget n’est pas suffisant.</p>
+        <p class="piege">Le piège : calculer 3,8 × 19 = 72,20 € sans arrondir le nombre de pots, ce qui donne une conclusion fausse. Pense aussi aux deux couches et à la porte. Le temps de séchage ne sert pas.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">6</span>Tracer sur la copie la façade ABCDE, sans la porte, à l’échelle <span class="frac"><span>1</span><span>50</span></span>.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p>À l’échelle <span class="frac"><span>1</span><span>50</span></span>, 1 cm sur le dessin représente 50 cm en réalité. Une longueur réelle de 1 m se trace donc 2 cm.</p>
+        <p>On trace AB = EC = 8 cm et AE = BC = 5 cm, avec des angles droits tracés à l’équerre.</p>
+        <p>Pour le toit, on trace ED = DC = 5 cm avec le compas, ou on place H au milieu de [EC] et on trace DH = 3 cm perpendiculairement à [EC].</p>
+        <p class="piege">N’oublie pas les noms des points.</p>
+      </div>
+    </div>
+
+    <div class="q"><p class="q-text"><span class="qn">7</span>À l’aide d’un rapporteur, mesurer l’angle <span class="ang">DEC</span> sur le dessin tracé à la question 6. Écrire la mesure obtenue sur la copie.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : environ 37°.</p>
+        <p>On place le centre du rapporteur sur le point E et on aligne le zéro avec la demi-droite [EC). On lit la mesure sur la graduation qui part de ce zéro. Une mesure entre 35° et 39° est acceptée.</p>
+        <p class="piege">Le piège : lire la mauvaise graduation du rapporteur et trouver 143°. L’angle <span class="ang">DEC</span> est aigu.</p>
+      </div>
+    </div>
+
+    <div class="suite">
+      <h3>Pour t’entraîner encore</h3>
+      <ul>
+        <li><a href="pythagore.html">Pythagore et racine carrée</a> (application de 4<sup>e</sup>) : onglets 3 « Calculer l’hypoténuse » et 4 « Calculer un côté ».</li>
+        <li><a href="angles-rapporteur.html">Angles et rapporteur</a> (application de 6<sup>e</sup>) : onglet 3 « Rapporteur ».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup> · <a href="../revisions-3e/revisions-epreuves-communes-1.pdf">Fiche des énoncés en PDF</a></footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const pages = ["home", "s1", "s2", "s3"];
+  const navButtons = [...document.querySelectorAll("nav button")];
+
+  function show(page, scroll) {
+    if (!pages.includes(page)) page = "home";
+    for (const p of pages) document.getElementById("page-" + p).hidden = p !== page;
+    for (const b of navButtons) {
+      const on = b.dataset.page === page;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-current", on ? "page" : "false");
+    }
+    if (location.hash.slice(1) !== page) history.replaceState(null, "", page === "home" ? location.pathname : "#" + page);
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+  navButtons.forEach((b) => b.addEventListener("click", () => show(b.dataset.page, true)));
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(b.dataset.go, true)));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+
+  // Bouton « Voir la correction »
+  function setOpen(q, open) {
+    const btn = q.querySelector(".toggle"), corr = q.querySelector(".corr");
+    corr.hidden = !open;
+    q.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Masquer la correction" : "Voir la correction";
+  }
+  let n = 0;
+  document.querySelectorAll(".q").forEach((q) => {
+    const corr = q.querySelector(".corr");
+    corr.id = "corr-" + (++n);
+    const btn = q.querySelector(".toggle");
+    btn.setAttribute("aria-controls", corr.id);
+    btn.addEventListener("click", () => setOpen(q, corr.hidden));
+  });
+  // Bouton « Afficher toutes les corrections » de chaque séance
+  document.querySelectorAll("section .all").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const section = btn.closest("section");
+      const qs = [...section.querySelectorAll(".q")];
+      const open = qs.some((q) => q.querySelector(".corr").hidden);
+      qs.forEach((q) => setOpen(q, open));
+      btn.textContent = open ? "Masquer toutes les corrections" : "Afficher toutes les corrections";
+    });
+  });
+
+  // Courbe de la balle : h(t) = −t² + 4t + 1, pour t de 0 à 4,2
+  (function drawCurve() {
+    const svg = document.getElementById("courbe");
+    const ox = 70, oy = 340, kx = 100, ky = 50; // 1 s = 100 px ; 1 m = 50 px
+    const X = (t) => ox + kx * t, Y = (h) => oy - ky * h;
+    let g = "";
+    for (let t = 0; t <= 4.5001; t += 0.5) g += `<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(6.4)}" stroke="${Number.isInteger(t) ? "#c5cfe6" : "#e6ebf6"}" stroke-width="1"/>`;
+    for (let h = 0; h <= 6.0001; h += 0.5) g += `<line x1="${X(0)}" y1="${Y(h)}" x2="${X(4.5)}" y2="${Y(h)}" stroke="${Number.isInteger(h) ? "#c5cfe6" : "#e6ebf6"}" stroke-width="1"/>`;
+    g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(4.7)}" y2="${Y(0)}" stroke="#1b2333" stroke-width="2"/><path d="M${X(4.7)} ${Y(0)} l-10 -5 v10 z" fill="#1b2333"/>`;
+    g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(6.7)}" stroke="#1b2333" stroke-width="2"/><path d="M${X(0)} ${Y(6.7)} l-5 10 h10 z" fill="#1b2333"/>`;
+    for (let t = 0; t <= 4; t++) g += `<text x="${X(t)}" y="${Y(0) + 24}" text-anchor="middle" font-size="20">${t}</text>`;
+    for (let h = 1; h <= 6; h++) g += `<text x="${X(0) - 12}" y="${Y(h) + 6}" text-anchor="end" font-size="20">${h}</text>`;
+    g += `<text x="${X(0) - 12}" y="${Y(0) + 6}" text-anchor="end" font-size="20">0</text>`;
+    g += `<text x="${X(0) + 10}" y="${Y(6.7) + 6}" font-size="18" style="font-family:'Atkinson Hyperlegible',sans-serif">Hauteur (m)</text>`;
+    g += `<text x="${X(4.7)}" y="${Y(0) + 46}" text-anchor="end" font-size="18" style="font-family:'Atkinson Hyperlegible',sans-serif">Temps (s)</text>`;
+    let d = "";
+    for (let i = 0; i <= 84; i++) { const t = i * 0.05, h = -t * t + 4 * t + 1; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(h).toFixed(1); }
+    g += `<path d="${d}" fill="none" stroke="#b8322a" stroke-width="3"/>`;
+    svg.innerHTML = g;
+  })();
+
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>

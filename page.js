@@ -39,7 +39,10 @@
   const source = Array.isArray(window.APPLICATIONS_ELEVES) ? window.APPLICATIONS_ELEVES : [];
   const items = source.flatMap((item) => {
     if (!item || typeof item.titre !== "string" || !item.titre.trim()) return [];
-    if (!CLASSES.some((c) => c.niveau === item.niveau)) return [];
+    // niveau : "3e" ou une liste ["4e", "3e"] pour afficher la fiche sur plusieurs pages.
+    const niveaux = (Array.isArray(item.niveau) ? item.niveau : [item.niveau])
+      .filter((n) => CLASSES.some((c) => c.niveau === n));
+    if (!niveaux.length) return [];
     const liens = Array.isArray(item.liens)
       ? item.liens.map((l) => ({ texte: l && l.texte, href: resolveUrl(l && l.url) })).filter((l) => l.texte && l.href)
       : [];
@@ -47,7 +50,7 @@
     if (!href && !liens.length) return [];
     const parties = Array.isArray(item.parties) ? item.parties.filter((p) => typeof p === "string") : [];
     return [{
-      ...item, href, liens, parties,
+      ...item, niveaux, href, liens, parties,
       search: normalized([item.titre, item.theme || "", item.description || "", ...parties].join(" "))
     }];
   });
@@ -83,7 +86,7 @@
   function renderHome() {
     const doors = document.querySelector("#classes");
     for (const c of CLASSES) {
-      const inLevel = items.filter((item) => item.niveau === c.niveau);
+      const inLevel = items.filter((item) => item.niveaux.includes(c.niveau));
       const apps = inLevel.filter((item) => item.href).length;
       const docs = inLevel.length - apps;
       const parts = [];
@@ -137,7 +140,9 @@
     band.append(head);
     article.append(band);
 
-    if (item.description) article.append(element("p", "card-description", item.description));
+    // Une description propre à une classe (descriptionParNiveau) remplace la description générale.
+    const description = (item.descriptionParNiveau && item.descriptionParNiveau[pageLevel]) || item.description;
+    if (description) article.append(element("p", "card-description", description));
     if (item.parties.length) {
       const label = element("p", "card-parts-label", "Dans ce chapitre :");
       const list = element("ul", "card-parts");
@@ -166,7 +171,7 @@
   }
 
   function renderLevel() {
-    const own = items.filter((item) => item.niveau === pageLevel);
+    const own = items.filter((item) => item.niveaux.includes(pageLevel));
     const sections = document.querySelector("#sections");
     const searchWrap = document.querySelector(".search-wrap");
     const search = document.querySelector("#search");
@@ -175,9 +180,13 @@
     const many = own.length > FILTER_THRESHOLD;
     if (many) searchWrap.hidden = false;
 
+    // section : "revisions" place la fiche dans la section des révisions, en tête de page.
+    // sectionParNiveau : { "3e": "revisions" } ne le fait que sur la page de cette classe.
+    const sectionOf = (item) => (item.sectionParNiveau && item.sectionParNiveau[pageLevel]) || item.section || "";
     const groups = [
-      { titre: "Les applications", test: (item) => Boolean(item.href) },
-      { titre: "Les documents", test: (item) => !item.href }
+      { titre: "Révisions des épreuves communes", test: (item) => sectionOf(item) === "revisions" },
+      { titre: "Les applications", test: (item) => sectionOf(item) !== "revisions" && Boolean(item.href) },
+      { titre: "Les documents", test: (item) => sectionOf(item) !== "revisions" && !item.href }
     ];
 
     function render() {

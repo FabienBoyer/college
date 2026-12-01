@@ -50,6 +50,14 @@ se balisent à la main : `<i class="m">a</i>`.
 4. Changer la valeur `v=` des références de `index.html` et des pages `6e/`, `4e/`, `3e/` pour éviter les anciennes
    versions en cache.
 
+Une fiche peut apparaître sur plusieurs pages de classe avec `niveau: ["4e", "3e"]`, et recevoir une
+description propre à une classe avec `descriptionParNiveau: { "3e": "…" }`. C’est le cas des deux
+devoirs communs de 4e, repris sur la page des 3e pour les révisions des épreuves communes.
+
+La page des 3e commence par une section « Révisions des épreuves communes » : une fiche y va avec
+`section: "revisions"`, ou seulement sur une page de classe avec `sectionParNiveau: { "3e": "revisions" }`.
+Les fiches de révision en PDF sont rangées dans `revisions-3e/`.
+
 La recherche n’apparaît sur une page de classe qu’au-delà de dix fiches.
 
 ## Liens à partager après publication

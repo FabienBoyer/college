@@ -23,11 +23,21 @@
  * Fiche de document (PDF…) : mêmes champs, sans numero ni parties, avec
  *   liens: [{ texte: "Ouvrir le sujet (PDF)", url: "…" }]
  *
+ * Pour afficher une fiche sur plusieurs pages de classe, donner une liste :
+ *   niveau: ["4e", "3e"]
+ * et, si besoin, une description propre à une classe :
+ *   descriptionParNiveau: { "3e": "Une ou deux phrases pour les 3e." }
+ *
+ * Pour ranger une fiche dans la section « Révisions des épreuves communes », en tête de page :
+ *   section: "revisions"
+ * ou seulement sur la page d'une classe :
+ *   sectionParNiveau: { "3e": "revisions" }
+ *
  * Les adresses partent de la racine du site (apps/…, devoirs-communs-4e/…),
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-11-26";
+window.MISE_A_JOUR = "2026-12-01";
 
 window.APPLICATIONS_ELEVES = [
   {
@@ -156,10 +166,26 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/pythagore.html"
   },
   {
+    titre: "Révisions des épreuves communes n° 1",
+    niveau: "3e",
+    section: "revisions",
+    theme: "Révisions",
+    description: "Trois séances de révision, avec la correction et l’explication de chaque question. La première porte sur les automatismes et les statistiques, la deuxième sur l’arithmétique, les fonctions et Scratch, et la troisième sur un problème de géométrie avec Pythagore, une aire et une échelle.",
+    parties: ["Séance 1", "Séance 2", "Séance 3"],
+    url: "apps/revisions-epreuves-communes-1.html",
+    liens: [
+      { texte: "Fiche à imprimer (PDF)", url: "revisions-3e/revisions-epreuves-communes-1.pdf" }
+    ]
+  },
+  {
     titre: "Devoir commun de mathématiques 2025-2026",
-    niveau: "4e",
-    theme: "Devoir commun",
+    niveau: ["4e", "3e"],
+    theme: "Devoir commun de 4e",
+    sectionParNiveau: { "3e": "revisions" },
     description: "Le sujet compte 3 pages et 8 exercices. Il dure 1 h 30 et il est noté sur 50 points.",
+    descriptionParNiveau: {
+      "3e": "Ce devoir commun a été donné en 4e. Il te permet de revoir les notions de 4e avant les épreuves communes. Le sujet compte 3 pages et 8 exercices, il dure 1 h 30 et il est noté sur 50 points."
+    },
     liens: [
       { texte: "Ouvrir le sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2025-2026.pdf" },
       { texte: "Ouvrir le corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2025-2026.pdf" }
@@ -167,9 +193,13 @@ window.APPLICATIONS_ELEVES = [
   },
   {
     titre: "Devoir commun de mathématiques 2024-2025",
-    niveau: "4e",
-    theme: "Devoir commun",
+    niveau: ["4e", "3e"],
+    theme: "Devoir commun de 4e",
+    sectionParNiveau: { "3e": "revisions" },
     description: "Le sujet compte 6 pages et 5 exercices. Il dure 1 h 30 et il est noté sur 50 points.",
+    descriptionParNiveau: {
+      "3e": "Ce devoir commun a été donné en 4e. Il te permet de revoir les notions de 4e avant les épreuves communes. Le sujet compte 6 pages et 5 exercices, il dure 1 h 30 et il est noté sur 50 points."
+    },
     liens: [
       { texte: "Ouvrir le sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2024-2025.pdf" },
       { texte: "Ouvrir le corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2024-2025.pdf" }
