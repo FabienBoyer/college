@@ -182,11 +182,13 @@
 
     // section : "revisions" place la fiche dans la section des révisions, en tête de page.
     // sectionParNiveau : { "3e": "revisions" } ne le fait que sur la page de cette classe.
+    // section : "brevets" place la fiche dans la section des sujets de brevet.
     const sectionOf = (item) => (item.sectionParNiveau && item.sectionParNiveau[pageLevel]) || item.section || "";
     const groups = [
       { titre: "Révisions des épreuves communes", test: (item) => sectionOf(item) === "revisions" },
-      { titre: "Les applications", test: (item) => sectionOf(item) !== "revisions" && Boolean(item.href) },
-      { titre: "Les documents", test: (item) => sectionOf(item) !== "revisions" && !item.href }
+      { titre: "Sujets de brevet", test: (item) => sectionOf(item) === "brevets" },
+      { titre: "Les applications", test: (item) => !["revisions", "brevets"].includes(sectionOf(item)) && Boolean(item.href) },
+      { titre: "Les documents", test: (item) => !["revisions", "brevets"].includes(sectionOf(item)) && !item.href }
     ];
 
     function render() {

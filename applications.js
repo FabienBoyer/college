@@ -30,6 +30,8 @@
  *
  * Pour ranger une fiche dans la section « Révisions des épreuves communes », en tête de page :
  *   section: "revisions"
+ * Pour la section des sujets de brevet :
+ *   section: "brevets"
  * ou seulement sur la page d'une classe :
  *   sectionParNiveau: { "3e": "revisions" }
  *
@@ -37,7 +39,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-01";
+window.MISE_A_JOUR = "2026-12-02";
 
 window.APPLICATIONS_ELEVES = [
   {
@@ -175,6 +177,18 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/revisions-epreuves-communes-1.html",
     liens: [
       { texte: "Fiche à imprimer (PDF)", url: "revisions-3e/revisions-epreuves-communes-1.pdf" }
+    ]
+  },
+  {
+    titre: "Brevet · Amérique du Sud, novembre 2026",
+    niveau: "3e",
+    section: "brevets",
+    theme: "Brevet",
+    description: "Le sujet complet du brevet, à faire d’abord sur une feuille. Pour chaque question, tu peux vérifier ton résultat, demander un coup de pouce et lire la correction rédigée. La partie 1 propose un chrono de 20 minutes.",
+    parties: ["Partie 1 · Automatismes", "Exercice 1", "Exercice 2", "Exercice 3", "Exercice 4"],
+    url: "apps/brevet-amerique-sud-2026-11.html",
+    liens: [
+      { texte: "Sujet (PDF)", url: "brevets/amerique-sud-2026-11/sujet.pdf" }
     ]
   },
   {
