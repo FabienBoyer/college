@@ -72,7 +72,7 @@ h3{color:var(--ink);margin:1.3em 0 .4em;font-size:1.15rem}
 .frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .2em}
 .frac>span:last-child{padding:0 .2em}
 .ang{position:relative;display:inline-block;padding:0 .04em}
-.ang::before{content:"";position:absolute;left:6%;right:6%;top:-.12em;height:.42em;border:1.4px solid currentColor;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+.ang::before{content:"";position:absolute;left:4%;right:4%;top:-.2em;height:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .rac{white-space:nowrap}.rac>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
 svg.fig{display:block;width:100%;height:auto;margin:8px auto}
 svg.fig text{fill:#1b2333}
@@ -264,7 +264,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
         <li>Moyenne = somme des valeurs ÷ nombre de valeurs.</li>
         <li>Médiane : je range les valeurs dans l’ordre croissant. Si le nombre de valeurs est pair, je fais la moyenne des deux valeurs du milieu. S’il est impair, je prends la valeur du milieu.</li>
         <li>Étendue = plus grande valeur − plus petite valeur.</li>
-        <li>Pourcentage : j’écris la fraction « partie sur total », puis je la calcule et je multiplie par 100.</li>
+        <li>Pourcentage : je calcule la proportion « partie sur total », puis je l’écris sous la forme d’une fraction de dénominateur 100. Par exemple, <span class="frac"><span>1</span><span>4</span></span> = 0,25 = <span class="frac"><span>25</span><span>100</span></span> = 25 %.</li>
       </ul>
     </div>
 
@@ -276,7 +276,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
         <li>Calculer la masse moyenne d’un colis.<br><span class="sol">(3,2 + 5 + 1,8 + 4,4 + 2,6 + 6 + 3,8 + 2,2) ÷ 8 = 29 ÷ 8 = 3,625 kg. On écrit le calcul en entier, car il rapporte la moitié des points.</span></li>
         <li>Déterminer la médiane de cette série.<br><span class="sol">On range la série : 1,8 ; 2,2 ; 2,6 ; 3,2 ; 3,8 ; 4,4 ; 5 ; 6. Il y a 8 valeurs, ce nombre est pair, donc la médiane est la moyenne de la 4<sup>e</sup> et de la 5<sup>e</sup> valeur : (3,2 + 3,8) ÷ 2 = 3,5 kg.</span></li>
         <li>Calculer l’étendue de cette série.<br><span class="sol">6 − 1,8 = 4,2 kg.</span></li>
-        <li>Calculer le pourcentage de colis qui pèsent plus de 4 kg.<br><span class="sol">3 colis sur 8 pèsent plus de 4 kg (4,4 ; 5 et 6) : 3 ÷ 8 × 100 = 37,5 %.</span></li>
+        <li>Calculer le pourcentage de colis qui pèsent plus de 4 kg.<br><span class="sol">3 colis sur 8 pèsent plus de 4 kg (4,4 ; 5 et 6). La proportion est <span class="frac"><span>3</span><span>8</span></span> = 0,375 = <span class="frac"><span>37,5</span><span>100</span></span>, soit 37,5 % des colis.</span></li>
       </ol>
     </div>
 
@@ -315,7 +315,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       <div class="corr" hidden>
         <p class="rep">Réponse : environ 57 %</p>
         <p>Quatre élèves ont couru en moins de 9 secondes : 7,8 ; 8,1 ; 8,4 et 8,9. Cela fait 4 élèves sur 7.</p>
-        <p>4 ÷ 7 × 100 ≈ 57 %.</p>
+        <p>La proportion est <span class="frac"><span>4</span><span>7</span></span> ≈ 0,57 = <span class="frac"><span>57</span><span>100</span></span>, soit environ 57 % des élèves.</p>
         <p class="piege">Le piège : diviser par 100 au lieu de 7. Ici, le total n’est pas 100 élèves.</p>
       </div>
     </div>
@@ -430,6 +430,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
         <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
         <tr><th>1</th><td><i class="m">x</i></td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
         <tr><th>2</th><td><span class="m"><i class="m">f</i>(<i class="m">x</i>)</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>3</th><td><span class="m"><i class="m">g</i>(<i class="m">x</i>)</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
       </table>
     </div>
 
@@ -459,11 +460,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
     </div>
 
+    <div class="q"><p class="q-text"><span class="qn">4</span>On veut afficher dans la ligne 3 les images des nombres de la ligne 1 par la fonction <i class="m">g</i> définie par <span class="m"><i class="m">g</i>(<i class="m">x</i>) = 4<i class="m">x</i> − 7</span>. Écrire en langage tableur la formule à saisir dans la cellule B3, avant de l’étirer vers la droite.</p>
+      <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
+      <div class="corr" hidden>
+        <p class="rep">Réponse : =4*B1-7</p>
+        <p>Une formule commence toujours par le signe =. Le nombre <i class="m">x</i> de la colonne B est dans la cellule B1 : on écrit B1 à la place de <i class="m">x</i>. Le signe de la multiplication s’écrit *.</p>
+        <p>Vérification : la cellule B3 affichera 4 × (−2) − 7 = −15.</p>
+        <p class="piege">Les pièges : oublier le signe =, écrire 4B1 sans le signe *, ou écrire <i class="m">x</i> au lieu de B1.</p>
+      </div>
+    </div>
+
     <h3>La courbe</h3>
     <p>On lance une balle. La courbe ci-dessous donne la hauteur de la balle, en mètres, en fonction du temps, en secondes.</p>
     <svg class="fig" id="courbe" viewBox="0 0 560 400" style="max-width:520px" role="img" aria-label="Courbe de la hauteur de la balle en fonction du temps, pour un temps allant de 0 à 4,2 secondes."></svg>
 
-    <div class="q"><p class="q-text"><span class="qn">4</span>À quelle hauteur se trouve la balle au moment du lancer ?</p>
+    <div class="q"><p class="q-text"><span class="qn">5</span>À quelle hauteur se trouve la balle au moment du lancer ?</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : 1 m</p>
@@ -471,7 +482,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
     </div>
 
-    <div class="q"><p class="q-text"><span class="qn">5</span>À quelle hauteur se trouve la balle au bout de 4 secondes ?</p>
+    <div class="q"><p class="q-text"><span class="qn">6</span>À quelle hauteur se trouve la balle au bout de 4 secondes ?</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : 1 m</p>
@@ -479,7 +490,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
     </div>
 
-    <div class="q"><p class="q-text"><span class="qn">6</span>À quels instants la balle est-elle à 4 m de hauteur ? Écrire cette question en utilisant le mot « antécédent ».</p>
+    <div class="q"><p class="q-text"><span class="qn">7</span>À quels instants la balle est-elle à 4 m de hauteur ? Écrire cette question en utilisant le mot « antécédent ».</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : au bout de 1 s et au bout de 3 s.</p>
@@ -488,7 +499,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
     </div>
 
-    <div class="q"><p class="q-text"><span class="qn">7</span>Quelle est la hauteur maximale atteinte par la balle ? À quel instant est-elle atteinte ?</p>
+    <div class="q"><p class="q-text"><span class="qn">8</span>Quelle est la hauteur maximale atteinte par la balle ? À quel instant est-elle atteinte ?</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : 5 m, au bout de 2 s.</p>
@@ -506,7 +517,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       <span class="blk lo">dire <span class="pill vr">y</span></span>
     </div>
 
-    <div class="q"><p class="q-text"><span class="qn">8</span>Quel nombre le lutin dit-il si on entre 5 ? Et si on entre −1 ?</p>
+    <div class="q"><p class="q-text"><span class="qn">9</span>Quel nombre le lutin dit-il si on entre 5 ? Et si on entre −1 ?</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : 15 avec 5, et 3 avec −1.</p>
@@ -515,7 +526,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
     </div>
 
-    <div class="q"><p class="q-text"><span class="qn">9</span>Ce script calcule-t-il la même chose que la formule du tableur ? Justifier.</p>
+    <div class="q"><p class="q-text"><span class="qn">10</span>Ce script calcule-t-il la même chose que la formule de la cellule B2 ? Justifier.</p>
       <button class="btn light toggle" type="button" aria-expanded="false">Voir la correction</button>
       <div class="corr" hidden>
         <p class="rep">Réponse : oui.</p>
