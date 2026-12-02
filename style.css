@@ -42,8 +42,49 @@ main{padding:10px 0 24px}
 .level-title span{border-bottom:2px solid var(--red)}
 sup{font-size:.62em;line-height:0;vertical-align:.5em}
 
-.app-grid{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:760px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Page de classe : boutons de tête, tuiles de chapitres, encadrés de ressources */
+.jump-nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.jump{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:2px solid var(--ink);border-radius:10px;
+  background:var(--ink);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none}
+.jump:hover{background:#15296a;border-color:#15296a;color:#fff}
+.jump.ghost{background:var(--card);color:var(--ink)}
+.jump.ghost:hover{background:#eef2fb;color:var(--ink)}
+@media(max-width:600px){.jump{flex:1 1 100%;justify-content:center}}
+.jump-count{font-family:var(--math);font-weight:400;opacity:.85}
+.jump-new,.badge-new{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:.78rem;font-weight:700;line-height:1.5;vertical-align:middle}
+.level-intro{margin:-4px 0 14px;color:var(--muted);font-size:.95rem}
+
+.chap-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.chap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(min-width:900px){.chap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chap{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 16px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;color:var(--text);text-decoration:none;box-shadow:0 6px 16px -12px rgba(29,58,138,.4)}
+.chap:hover{border-color:var(--ink2);background:#fff}
+.chap-num{flex:0 0 46px;height:46px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;
+  color:var(--red);font-family:var(--math);font-size:1.5rem;font-weight:700}
+.chap-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.chap-theme{color:var(--muted);font-size:.82rem}
+.chap-title{color:var(--ink);font-size:1.12rem;font-weight:700;line-height:1.3}
+.chap-arrow{color:var(--ink);font-size:1.4rem}
+.chap.current{border:2px solid var(--red)}
+.chap.current .chap-num{background:var(--red);color:#fff}
+.chap.current .chap-theme{color:var(--red);font-weight:700}
+
+.bloc-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:620px){.bloc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.bloc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bloc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -12px rgba(29,58,138,.4)}
+.bloc h3{margin:0;padding:11px 18px;background:var(--pastel);border-bottom:1px solid var(--margin);color:var(--ink);font-size:1.12rem}
+.bloc-list{list-style:none;margin:0;padding:2px 18px 6px}
+.bloc-row{padding:10px 0;border-bottom:1px solid #e8ecf4}
+.bloc-row:last-child{border-bottom:0}
+.bloc-name{margin:0 0 6px;font-weight:700}
+.bloc-resume{margin:0 0 8px;font-size:.95rem}
+.bloc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.bloc-note{margin:0;padding:0 18px 14px;color:var(--muted);font-size:.88rem}
+.button.small{min-height:44px;padding:.3em .9em;font-size:.95rem;border-radius:8px}
+.button.ghost{background:var(--card);color:var(--ink)}
+.button.ghost:hover{background:#eef2fb;color:var(--ink);border-color:var(--ink)}
 
 .card{
   position:relative;background:var(--card);border:1px solid var(--border);border-radius:4px 14px 14px 4px;

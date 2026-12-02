@@ -20,26 +20,40 @@
  *   url: "apps/fractions.html"
  * }
  *
- * Fiche de document (PDF…) : mêmes champs, sans numero ni parties, avec
- *   liens: [{ texte: "Ouvrir le sujet (PDF)", url: "…" }]
+ * Sur la page d'une classe :
+ * - les fiches avec un numero vont dans « Mes chapitres », dans l'ordre des numéros ;
+ * - les autres vont dans la deuxième partie de la page (« Préparer le brevet » en 3e),
+ *   rangées dans un encadré selon leur champ section :
+ *     section: "automatismes"   → encadré « Automatismes »
+ *     section: "revisions"      → encadré « Épreuves communes »
+ *     section: "brevets"        → encadré « Sujets de brevet »
+ *     section: "devoirs"        → encadré « Devoirs communs »
+ *   Une section propre à une classe : sectionParNiveau: { "3e": "revisions" }
+ *
+ * Dans ces encadrés, chaque fiche tient sur une ligne :
+ *   titreCourt: "Révisions n° 1"          // titre affiché sur la ligne (sinon titre)
+ *   resume: "Une phrase courte."          // facultatif, sous le titre
+ *   liens: [{ texte: "Sujet (PDF)", url: "…" }]   // boutons à côté de « Ouvrir »
+ *
+ * Badge « Nouveau » : ajout: "2026-12-02" (date de mise en ligne). Le badge
+ * s'affiche pendant 15 jours après cette date.
  *
  * Pour afficher une fiche sur plusieurs pages de classe, donner une liste :
  *   niveau: ["4e", "3e"]
  * et, si besoin, une description propre à une classe :
  *   descriptionParNiveau: { "3e": "Une ou deux phrases pour les 3e." }
  *
- * Pour ranger une fiche dans la section « Révisions des épreuves communes », en tête de page :
- *   section: "revisions"
- * Pour la section des sujets de brevet :
- *   section: "brevets"
- * ou seulement sur la page d'une classe :
- *   sectionParNiveau: { "3e": "revisions" }
- *
  * Les adresses partent de la racine du site (apps/…, devoirs-communs-4e/…),
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
 window.MISE_A_JOUR = "2026-12-02";
+
+/*
+ * Chapitre en cours sur chaque page de classe : il est encadré et signalé
+ * « Chapitre en cours ». Mettre le numero du chapitre, ou supprimer la ligne.
+ */
+window.CHAPITRE_EN_COURS = { "6e": 4, "4e": 4, "3e": 5 };
 
 window.APPLICATIONS_ELEVES = [
   {
@@ -72,6 +86,7 @@ window.APPLICATIONS_ELEVES = [
   {
     numero: 4,
     titre: "Angles et rapporteur",
+    ajout: "2026-12-01",
     niveau: "6e",
     theme: "Espace et géométrie",
     description: "Nommer un angle, trouver sa nature, le mesurer avec le rapporteur, reconnaître des angles particuliers, calculer une mesure et utiliser la bissectrice, avec les gestes du rapporteur en animation. Le chapitre se termine par deux D.S. blancs et un permis rapporteur.",
@@ -81,6 +96,8 @@ window.APPLICATIONS_ELEVES = [
   {
     titre: "Automatismes",
     niveau: "3e",
+    section: "automatismes",
+    resume: "Les questions flash de la partie 1 du brevet, notion par notion, et un test chaque semaine.",
     theme: "Automatismes du brevet",
     description: "Les exercices du livre d’automatismes, notion par notion, sur trois niveaux : Je m’échauffe, J’approfondis et Défi Brevet, puis 30 tests de la semaine. La plupart des réponses sont vérifiées automatiquement, et chaque exercice se termine par la correction du livre.",
     parties: ["1. Nombres et calculs", "2. Géométrie", "3. Données et probabilités", "4. Fonctions et Scratch", "5. Tests de la semaine"],
@@ -169,6 +186,8 @@ window.APPLICATIONS_ELEVES = [
   },
   {
     titre: "Révisions des épreuves communes n° 1",
+    titreCourt: "Révisions n° 1",
+    ajout: "2026-12-01",
     niveau: "3e",
     section: "revisions",
     theme: "Révisions",
@@ -181,6 +200,8 @@ window.APPLICATIONS_ELEVES = [
   },
   {
     titre: "Brevet · Amérique du Sud, novembre 2026",
+    titreCourt: "Amérique du Sud · novembre 2026",
+    ajout: "2026-12-02",
     niveau: "3e",
     section: "brevets",
     theme: "Brevet",
@@ -193,30 +214,34 @@ window.APPLICATIONS_ELEVES = [
   },
   {
     titre: "Devoir commun de mathématiques 2025-2026",
+    titreCourt: "Devoir commun de 4e · 2025-2026",
     niveau: ["4e", "3e"],
     theme: "Devoir commun de 4e",
+    section: "devoirs",
     sectionParNiveau: { "3e": "revisions" },
     description: "Le sujet compte 3 pages et 8 exercices. Il dure 1 h 30 et il est noté sur 50 points.",
     descriptionParNiveau: {
       "3e": "Ce devoir commun a été donné en 4e. Il te permet de revoir les notions de 4e avant les épreuves communes. Le sujet compte 3 pages et 8 exercices, il dure 1 h 30 et il est noté sur 50 points."
     },
     liens: [
-      { texte: "Ouvrir le sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2025-2026.pdf" },
-      { texte: "Ouvrir le corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2025-2026.pdf" }
+      { texte: "Sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2025-2026.pdf" },
+      { texte: "Corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2025-2026.pdf" }
     ]
   },
   {
     titre: "Devoir commun de mathématiques 2024-2025",
+    titreCourt: "Devoir commun de 4e · 2024-2025",
     niveau: ["4e", "3e"],
     theme: "Devoir commun de 4e",
+    section: "devoirs",
     sectionParNiveau: { "3e": "revisions" },
     description: "Le sujet compte 6 pages et 5 exercices. Il dure 1 h 30 et il est noté sur 50 points.",
     descriptionParNiveau: {
       "3e": "Ce devoir commun a été donné en 4e. Il te permet de revoir les notions de 4e avant les épreuves communes. Le sujet compte 6 pages et 5 exercices, il dure 1 h 30 et il est noté sur 50 points."
     },
     liens: [
-      { texte: "Ouvrir le sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2024-2025.pdf" },
-      { texte: "Ouvrir le corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2024-2025.pdf" }
+      { texte: "Sujet (PDF)", url: "devoirs-communs-4e/devoir-commun-4e-2024-2025.pdf" },
+      { texte: "Corrigé (PDF)", url: "devoirs-communs-4e/corrige-devoir-commun-4e-2024-2025.pdf" }
     ]
   }
 ];

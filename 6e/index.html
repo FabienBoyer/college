@@ -10,9 +10,10 @@
   <link rel="preload" href="../fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/polices.css?v=20261122-3">
-  <link rel="stylesheet" href="../style.css?v=20261201-6">
-  <script src="../applications.js?v=20261202-1" defer></script>
-  <script src="../page.js?v=20261202-1" defer></script>
+  <link rel="stylesheet" href="../style.css?v=20261202-1">
+  <script src="../applications.js?v=20261202-2" defer></script>
+  <script src="../page.js?v=20261202-2" defer></script>
+  <script src="../compteur.js?v=20261202-1" defer></script>
 </head>
 <body data-niveau="6e">
   <a class="skip-link" href="#applications">Aller aux applications</a>
@@ -24,18 +25,12 @@
       <p class="intro">Pour réviser et préparer les D.S.</p>
     </header>
     <main id="applications">
-      <div class="search-wrap" hidden>
-        <label class="sr-only" for="search">Rechercher une application ou un chapitre</label>
-        <input type="search" id="search" placeholder="Rechercher une application…" autocomplete="off">
-      </div>
-      <p id="results" class="sr-only" role="status" aria-live="polite"></p>
       <div id="sections"></div>
       <div id="empty-state" class="card empty-state" hidden>
         <h2 id="empty-title">Les applications arrivent bientôt</h2>
         <p id="empty-text">Ton professeur ajoutera ici les applications à utiliser en classe ou à la maison.</p>
       </div>
       <noscript><div class="card"><p>Active JavaScript dans ton navigateur pour afficher les applications.</p></div></noscript>
-      <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
     </main>
     <footer><p id="updated"></p></footer>
   </div>

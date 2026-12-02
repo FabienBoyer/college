@@ -4,7 +4,8 @@
    * Une seule page.js pour l'accueil et pour les pages de classe.
    * - Accueil (index.html, <body> sans data-niveau) : une carte par classe.
    * - Page de classe (6e/, 4e/, 3e/ : <body data-niveau="6e">) : les fiches
-   *   de applications.js dont le niveau correspond.
+   *   de applications.js dont le niveau correspond, en deux parties :
+   *   « Mes chapitres » (fiches numérotées) puis les encadrés de ressources.
    * Les adresses de applications.js (apps/…, devoirs-communs-4e/…) partent de
    * la racine du site, quelle que soit la page qui les affiche.
    */
@@ -13,11 +14,9 @@
     { niveau: "4e", nom: "quatrième" },
     { niveau: "3e", nom: "troisième" }
   ];
-  const FILTER_THRESHOLD = 10; // recherche seulement au-delà de 10 fiches sur une page
   const SCRIPT_URL = document.currentScript ? document.currentScript.src : document.baseURI;
   const ROOT = new URL(".", SCRIPT_URL); // dossier de page.js = racine du site
   const pageLevel = document.body.dataset.niveau || "";
-  const normalized = (text) => String(text).normalize("NFD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("fr");
 
   // Ancien lien partagé « ?niveau=3e » : on va directement à la page de la classe.
   if (!pageLevel) {
@@ -49,10 +48,7 @@
     const href = resolveUrl(item.url);
     if (!href && !liens.length) return [];
     const parties = Array.isArray(item.parties) ? item.parties.filter((p) => typeof p === "string") : [];
-    return [{
-      ...item, niveaux, href, liens, parties,
-      search: normalized([item.titre, item.theme || "", item.description || "", ...parties].join(" "))
-    }];
+    return [{ ...item, niveaux, href, liens, parties }];
   });
 
   function element(tag, className, content) {
@@ -68,6 +64,14 @@
     if (!match) { frag.append(prefix + level + suffix); return frag; }
     frag.append(prefix + match[1], element("sup", "", match[2]));
     if (suffix) frag.append(suffix);
+    return frag;
+  }
+  // Dans un texte, « 4e » devient 4 suivi d'un e en exposant.
+  function withSup(text) {
+    const frag = document.createDocumentFragment();
+    String(text).split(/(\d+e)\b/).forEach((part, i) => {
+      if (i % 2) frag.append(part.slice(0, -1), element("sup", "", "e")); else if (part) frag.append(part);
+    });
     return frag;
   }
   const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
@@ -110,112 +114,133 @@
   }
 
   /* ---------- Page de classe ---------- */
-  async function copyLink(item, button) {
-    const status = document.querySelector("#copy-status");
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("Presse-papiers indisponible");
-      await navigator.clipboard.writeText(item.href);
-      button.textContent = "Lien copié";
-      status.textContent = `Lien de « ${item.titre} » copié.`;
-      setTimeout(() => { button.textContent = "Copier le lien"; }, 2500);
-    } catch {
-      window.prompt("Copie ce lien pour retrouver l’application :", item.href);
-      status.textContent = "Le lien est affiché dans la fenêtre de copie.";
-    }
+  // Deuxième partie de la page : son titre par classe, et ses encadrés (champ section des fiches).
+  const SECONDE_PARTIE = { "6e": "S’entraîner", "4e": "Préparer le devoir commun", "3e": "Préparer le brevet" };
+  const ENCADRES = [
+    { section: "automatismes", titre: "Automatismes" },
+    { section: "revisions", titre: "Épreuves communes" },
+    { section: "brevets", titre: "Sujets de brevet", note: "Chaque nouveau sujet s’ajoute à cette liste." },
+    { section: "devoirs", titre: "Devoirs communs" },
+    { section: "", titre: "Autres ressources" }
+  ];
+  const JOURS_NOUVEAU = 15;
+
+  function isNew(item) {
+    if (typeof item.ajout !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.ajout)) return false;
+    const days = (Date.now() - new Date(item.ajout + "T00:00:00").getTime()) / 86400000;
+    return days >= 0 && days < JOURS_NOUVEAU;
+  }
+  const badgeNew = () => element("span", "badge-new", "Nouveau");
+
+  function chapterTile(item, current) {
+    const a = element("a", "chap" + (current ? " current" : ""));
+    a.href = item.href;
+    const num = element("span", "chap-num");
+    num.setAttribute("aria-hidden", "true");
+    num.textContent = String(item.numero);
+    const text = element("span", "chap-text");
+    const theme = element("span", "chap-theme", current ? `Chapitre en cours${item.theme ? " · " + item.theme : ""}` : (item.theme || ""));
+    const title = element("span", "chap-title");
+    title.append(element("span", "sr-only", `Chapitre ${item.numero} : `), withSup(item.titre));
+    if (isNew(item)) title.append(" ", badgeNew());
+    text.append(theme, title);
+    const arrow = element("span", "chap-arrow", "›");
+    arrow.setAttribute("aria-hidden", "true");
+    a.append(num, text, arrow);
+    return a;
   }
 
-  function card(item) {
-    const article = element("article", "card app-card");
-    const band = element("div", "band");
-    const head = element("div", "card-head");
-    if (Number.isFinite(item.numero)) {
-      const num = element("p", "card-number");
-      num.append(element("span", "sr-only", "Chapitre "), String(item.numero));
-      head.append(num);
+  function row(item, encadre) {
+    const li = element("li", "bloc-row");
+    const label = item.titreCourt || item.titre;
+    // Une seule fiche dont le titre est celui de l'encadré : on n'écrit pas deux fois le titre.
+    if (label !== encadre.titre || isNew(item)) {
+      const name = element("p", "bloc-name");
+      if (label !== encadre.titre) name.append(withSup(label));
+      if (isNew(item)) name.append(label !== encadre.titre ? " " : "", badgeNew());
+      li.append(name);
     }
-    const titles = element("div", "card-titles");
-    if (item.theme) titles.append(element("p", "card-theme", item.theme));
-    titles.append(element("h3", "", item.titre));
-    head.append(titles);
-    band.append(head);
-    article.append(band);
-
-    // Une description propre à une classe (descriptionParNiveau) remplace la description générale.
-    const description = (item.descriptionParNiveau && item.descriptionParNiveau[pageLevel]) || item.description;
-    if (description) article.append(element("p", "card-description", description));
-    if (item.parties.length) {
-      const label = element("p", "card-parts-label", "Dans ce chapitre :");
-      const list = element("ul", "card-parts");
-      for (const part of item.parties) list.append(element("li", "", part));
-      article.append(label, list);
-    }
-
-    const actions = element("div", "card-actions");
+    if (item.resume) li.append(element("p", "bloc-resume", item.resume));
+    const actions = element("p", "bloc-actions");
     if (item.href) {
-      const open = element("a", "button", "Ouvrir l’application");
+      const open = element("a", "button small", "Ouvrir");
       open.href = item.href;
-      open.setAttribute("aria-label", item.numero ? `Ouvrir le chapitre ${item.numero} : ${item.titre}` : `Ouvrir ${item.titre}`);
-      const copy = element("button", "copy-link", "Copier le lien");
-      copy.type = "button";
-      copy.setAttribute("aria-label", `Copier le lien de ${item.titre}`);
-      copy.addEventListener("click", () => copyLink(item, copy));
-      actions.append(open, copy);
+      open.setAttribute("aria-label", `Ouvrir : ${item.titre}`);
+      actions.append(open);
     }
     for (const lien of item.liens) {
-      const a = element("a", "button", lien.texte);
+      const a = element("a", "button small ghost", lien.texte);
       a.href = lien.href;
+      a.setAttribute("aria-label", `${lien.texte} : ${item.titre}`);
       actions.append(a);
     }
-    article.append(actions);
-    return article;
+    li.append(actions);
+    return li;
+  }
+
+  function sectionTitle(text, id) {
+    const section = element("section", "level-section");
+    section.id = id;
+    const h2 = element("h2", "level-title");
+    h2.append(element("span", "", text));
+    section.append(h2);
+    return section;
   }
 
   function renderLevel() {
     const own = items.filter((item) => item.niveaux.includes(pageLevel));
     const sections = document.querySelector("#sections");
-    const searchWrap = document.querySelector(".search-wrap");
-    const search = document.querySelector("#search");
-    const results = document.querySelector("#results");
     const empty = document.querySelector("#empty-state");
-    const many = own.length > FILTER_THRESHOLD;
-    if (many) searchWrap.hidden = false;
-
-    // section : "revisions" place la fiche dans la section des révisions, en tête de page.
-    // sectionParNiveau : { "3e": "revisions" } ne le fait que sur la page de cette classe.
-    // section : "brevets" place la fiche dans la section des sujets de brevet.
     const sectionOf = (item) => (item.sectionParNiveau && item.sectionParNiveau[pageLevel]) || item.section || "";
-    const groups = [
-      { titre: "Révisions des épreuves communes", test: (item) => sectionOf(item) === "revisions" },
-      { titre: "Sujets de brevet", test: (item) => sectionOf(item) === "brevets" },
-      { titre: "Les applications", test: (item) => !["revisions", "brevets"].includes(sectionOf(item)) && Boolean(item.href) },
-      { titre: "Les documents", test: (item) => !["revisions", "brevets"].includes(sectionOf(item)) && !item.href }
-    ];
+    const enCours = (window.CHAPITRE_EN_COURS || {})[pageLevel];
 
-    function render() {
-      const terms = many ? normalized(search.value.trim()).split(/\s+/).filter(Boolean) : [];
-      const visible = own.filter((item) => terms.every((term) => item.search.includes(term)));
-      const blocks = [];
-      for (const g of groups) {
-        const list = visible.filter(g.test);
-        if (!list.length) continue;
-        const section = element("section", "level-section");
-        const h2 = element("h2", "level-title");
-        h2.append(element("span", "", g.titre));
-        const grid = element("div", "app-grid");
-        grid.append(...list.map(card));
-        section.append(h2, grid);
-        blocks.push(section);
-      }
-      sections.replaceChildren(...blocks);
-      results.textContent = many ? `${plural(visible.length, "fiche")} affichée${visible.length > 1 ? "s" : ""}` : "";
-      empty.hidden = visible.length > 0;
-      document.querySelector("#empty-title").textContent = own.length ? "Aucune application trouvée" : "Les applications arrivent bientôt";
-      document.querySelector("#empty-text").textContent = own.length
-        ? "Essaie un autre mot."
-        : "Ton professeur ajoutera ici les applications à utiliser en classe ou à la maison.";
+    const chapters = own.filter((item) => Number.isFinite(item.numero) && item.href).sort((x, y) => x.numero - y.numero);
+    const others = own.filter((item) => !chapters.includes(item));
+    const known = ENCADRES.map((e) => e.section);
+    const blocs = ENCADRES
+      .map((e) => ({ ...e, list: others.filter((item) => (known.includes(sectionOf(item)) ? sectionOf(item) : "") === e.section) }))
+      .filter((e) => e.list.length);
+
+    const blocks = [];
+    // Deux boutons en tête de page quand il y a deux parties.
+    if (chapters.length && blocs.length) {
+      const nav = element("nav", "jump-nav");
+      nav.setAttribute("aria-label", "Parties de la page");
+      const toChapters = element("a", "jump", "Mes chapitres");
+      toChapters.href = "#chapitres";
+      toChapters.append(element("span", "jump-count", `· ${chapters.length}`));
+      const toOthers = element("a", "jump ghost", SECONDE_PARTIE[pageLevel] || "Autres ressources");
+      toOthers.href = "#ressources";
+      const fresh = others.filter(isNew).length;
+      if (fresh) toOthers.append(element("span", "jump-new", fresh > 1 ? `${fresh} nouveautés` : "1 nouveauté"));
+      nav.append(toChapters, toOthers);
+      blocks.push(nav);
     }
-    if (many) search.addEventListener("input", render);
-    render();
+    if (chapters.length) {
+      const section = sectionTitle("Mes chapitres", "chapitres");
+      section.append(element("p", "level-intro", "Dans l’ordre du cours. Chaque chapitre contient le cours, les exercices et un D.S. blanc."));
+      const grid = element("div", "chap-grid");
+      grid.append(...chapters.map((item) => chapterTile(item, item.numero === enCours)));
+      section.append(grid);
+      blocks.push(section);
+    }
+    if (blocs.length) {
+      const section = sectionTitle(SECONDE_PARTIE[pageLevel] || "Autres ressources", "ressources");
+      const grid = element("div", "bloc-grid");
+      for (const e of blocs) {
+        const box = element("div", "bloc");
+        box.append(element("h3", "", e.titre));
+        const list = element("ul", "bloc-list");
+        list.append(...e.list.map((item) => row(item, e)));
+        box.append(list);
+        if (e.note) box.append(element("p", "bloc-note", e.note));
+        grid.append(box);
+      }
+      section.append(grid);
+      blocks.push(section);
+    }
+    sections.replaceChildren(...blocks);
+    empty.hidden = own.length > 0;
   }
 
   if (pageLevel) renderLevel(); else renderHome();

@@ -13,7 +13,8 @@ et la balise ne s’applique pas aux PDF.
   page de son niveau. Couleur d’accent : 6e vert `#2f7a45`, 4e violet `#7a3f98`, 3e rouge `#b8322a`,
   avec un bandeau pastel en tête des cartes (`style.css`, sélecteurs `[data-niveau]`).
 - `style.css`, `page.js` : communs à l’accueil et aux pages de classe.
-- `applications.js` : la liste des fiches de l’accueil et la date de mise à jour.
+- `applications.js` : la liste des fiches, le chapitre en cours de chaque classe et la date de mise à jour.
+- `compteur.js` : le compteur de visites anonyme (voir plus bas).
 - `apps/` : une application par fichier HTML autonome :
   Arithmétique, Équations, Fonctions (1), Triangles semblables, Calcul littéral (1) (3e) ; Nombres relatifs, Pyramides et cônes, Arithmétique, Pythagore et racine carrée (4e) ; Nombres entiers et décimaux, Éléments de géométrie, Comparer des nombres décimaux, Angles et rapporteur (6e).
 - `devoirs-communs-4e/` : sujet et corrigé du devoir commun de 4e (PDF).
@@ -44,6 +45,7 @@ se balisent à la main : `<i class="m">a</i>`.
 
 1. Déposer le fichier HTML dans `apps/`, par exemple `apps/fractions.html`.
    Dans son `<head>`, charger les polices avec `<link rel="stylesheet" href="../fonts/polices.css">`.
+   Avant `</body>`, charger le compteur avec `<script src="../compteur.js" defer></script>`.
 2. Ajouter sa fiche dans `applications.js` (le modèle est en tête du fichier) :
    numéro de chapitre, titre, niveau, thème, description, liste des parties, adresse.
 3. Mettre à jour `MISE_A_JOUR` dans `applications.js`.
@@ -54,11 +56,25 @@ Une fiche peut apparaître sur plusieurs pages de classe avec `niveau: ["4e", "3
 description propre à une classe avec `descriptionParNiveau: { "3e": "…" }`. C’est le cas des deux
 devoirs communs de 4e, repris sur la page des 3e pour les révisions des épreuves communes.
 
-La page des 3e commence par une section « Révisions des épreuves communes » : une fiche y va avec
-`section: "revisions"`, ou seulement sur une page de classe avec `sectionParNiveau: { "3e": "revisions" }`.
-Les fiches de révision en PDF sont rangées dans `revisions-3e/`.
+Une page de classe a deux parties :
 
-La recherche n’apparaît sur une page de classe qu’au-delà de dix fiches.
+- « Mes chapitres » : les fiches qui ont un `numero`, en tuiles compactes, dans l’ordre des numéros.
+  Le chapitre en cours est encadré : il se règle dans `CHAPITRE_EN_COURS`, en tête de `applications.js`.
+- La deuxième partie (« Préparer le brevet » en 3e, « Préparer le devoir commun » en 4e) : les autres
+  fiches, rangées dans des encadrés selon leur champ `section` (`automatismes`, `revisions`,
+  `brevets`, `devoirs`). Chaque fiche y tient sur une ligne, avec `titreCourt` et ses boutons.
+  `sectionParNiveau: { "3e": "revisions" }` change l’encadré sur une seule page de classe.
+
+Une fiche avec `ajout: "2026-12-02"` porte un badge « Nouveau » pendant 15 jours.
+Les sujets de brevet sont rangés dans `brevets/`, les fiches de révision en PDF dans `revisions-3e/`.
+
+## Compteur de visites
+
+`compteur.js` est chargé par l’accueil, les pages de classe et chaque application. Il envoie
+une visite anonyme à GoatCounter (sans cookie, sans identifiant d’élève). Il ne fonctionne que sur
+`github.io`, pas en local. Les chiffres se lisent sur `https://jerevisemesmaths.goatcounter.com`.
+Une nouvelle application doit charger `<script src="../compteur.js" defer></script>` avant `</body>`.
+Pour couper le compteur, mettre `CODE = ""` dans `compteur.js`.
 
 ## Liens à partager après publication
 
