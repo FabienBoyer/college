@@ -47,7 +47,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-02";
+window.MISE_A_JOUR = "2026-12-03";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
@@ -178,6 +178,7 @@ window.APPLICATIONS_ELEVES = [
   {
     numero: 4,
     titre: "Pythagore et racine carrée",
+    ajout: "2026-12-03",
     niveau: "4e",
     theme: "Géométrie",
     description: "Les carrés et les racines carrées, l’hypoténuse, puis le théorème de Pythagore pour calculer une longueur dans un triangle rectangle, avec la rédaction du cahier.",

@@ -171,6 +171,7 @@ svg.fig.tri{max-width:340px}svg.fig text.pt{font-family:"STIX Two Text",Cambria,
 .seyes .mg{position:absolute;left:4px;width:44px;font-family:"Atkinson Hyperlegible",sans-serif;font-size:10px;line-height:32px;color:#b8322a;overflow:visible;white-space:nowrap}
 h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
 .seyes .small{font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+.scroll-x{overflow-x:auto;margin:.2em 0 .8em}.sqtab th,.sqtab td{min-width:2.2em;font-family:"STIX Two Text",Cambria,serif}.enc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:.4em 0}.hp{margin:.8em 0}.hp summary{cursor:pointer;font-weight:700;color:var(--ink)}.hp[open] summary{margin-bottom:.5em}.racf{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;margin:0 .05em}.racs{width:.8em;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.racb{border-top:1.4px solid currentColor;padding:.12em .1em 0 .12em}
 </style></head><body><div class="wrap"><header><a class="back-home" href="../4e/">← Toutes les applications</a><h1><span>Chapitre 4 : Pythagore et racine carrée</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="sq">1. Carrés et racines</button><button type="button" data-page="voc">2. Hypoténuse</button><button type="button" data-page="hyp">3. Calculer l’hypoténuse</button><button type="button" data-page="side">4. Calculer un côté</button><button type="button" data-page="ds">5. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div><template id="course-source"></template><script>(() => {
 'use strict';
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -187,11 +188,16 @@ function button(label,fn,cls='btn'){const b=dom('button',cls,esc(label));b.type=
 const lines=a=>a.map(l=>`<p>${l}</p>`).join('');
 
 /* Outils du chapitre */
-const rad=x=>`<span class="rac">√<span>${x}</span></span>`;
+const rad=x=>String(x).includes('class="frac"')
+ ?`<span class="racf"><svg class="racs" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 19 L2.6 17 L5.2 29 L9.6 0.7"/></svg><span class="racb">${x}</span></span>`
+ :`<span class="rac">√<span>${x}</span></span>`;
 const box=s=>`<span class="box">${s}</span>`;
 const isSq=n=>{const r=Math.round(Math.sqrt(n));return r*r===n;};
 const r1=x=>Math.round(x*10)/10;
 const dec3=x=>(Math.floor(x*1000)/1000).toFixed(3).replace('.',',');
+const dec4=x=>(Math.floor(x*10000)/10000).toFixed(4).replace('.',',');
+const r2=x=>Math.round(x*100)/100;
+const SQ_LIST='0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144';
 const U=['cm','m','km','mm'];
 const NAMES=['ABC','DEF','EFG','KLM','MNP','RST','IJK','PQR','UVW','GHI','LMN','XYZ','BCD','HIJ'];
 const seg=(u,v)=>[u,v].sort().join('');
@@ -237,7 +243,8 @@ function redac(P){
  return {lines:L,html:lines(L),N,v,exact,unk,eq,s1,s2,val};
 }
 
-/* 1. Carrés et racines carrées. Niveau 1 : carré ; niveau 2 : racine d'un carré parfait ; niveau 3 : valeur approchée. */
+/* 1. Carrés et racines carrées. Niveau 1 : carré ; niveau 2 : racine d'un carré parfait ;
+   niveau 3 : encadrer entre deux entiers ; niveau 4 : valeur approchée. */
 function sqExercise(level=1,example=false){
  if(level===1){
   const n=example?8:(R(0,2)?R(2,20):pick([1.5,2.5,3.5,6.5,7.5,8.5,9.5,0.5,0.3,0.4,0.6,0.7,0.9,1.2,1.1,1.3])),N=fix(n*n);
@@ -255,14 +262,27 @@ function sqExercise(level=1,example=false){
    {q:`Combien vaut ${rad(fmt(N))} ?`,a:k,hint:`Cherche le nombre qui, multiplié par lui-même, donne ${fmt(N)}. Essaie plusieurs nombres, ou utilise la touche √ de la calculatrice.`,corr:`${fmt(k)} × ${fmt(k)} = ${fmt(N)}, donc ${rad(fmt(N))} = ${fmt(k)}.`}],
    correction:lines([`${rad(fmt(N))} = ${rad(fmt(k)+' × '+fmt(k))} = ${fmt(k)}`])};
  }
- let N;if(example)N=30;else if(!R(0,3))N=R(2,15)**2;else do N=R(2,150);while(isSq(N));
- const sq=isSq(N),a=Math.floor(Math.sqrt(N)),v=Math.sqrt(N);
- const why=sq?`${a} × ${a} = ${N}, donc ${N} est un carré parfait.`:`${a}² = ${a*a} et ${a+1}² = ${(a+1)*(a+1)}. Aucun nombre entier n’a pour carré ${N}, donc ${N} n’est pas un carré parfait.`;
- return {head:`<p>On veut la racine carrée de <span class="m">${N}</span>. Si elle ne tombe pas juste, donne la valeur arrondie au dixième.</p>`,tasks:[
-  {q:`${N} est-il un carré parfait ?`,options:['oui','non'],a:sq?'oui':'non',hint:'Un carré parfait est le carré d’un nombre entier. Calcule 2², 3², 4², 5²… et regarde si tu tombes sur '+N+'.',corr:why},
-  sq?{q:`Combien vaut ${rad(N)} ?`,qAlone:`Combien vaut ${rad(N)} ? Si le résultat ne tombe pas juste, arrondis au dixième.`,a:a,hint:`Cherche le nombre entier dont le carré est ${N}.`,corr:`${a} × ${a} = ${N}, donc ${rad(N)} = ${a}.`}
-    :{q:`À la calculatrice, donne ${rad(N)} arrondi au dixième.`,qAlone:`Combien vaut ${rad(N)} ? Si le résultat ne tombe pas juste, arrondis au dixième.`,a:r1(v),hint:'Tape la touche √ puis le nombre. Pour arrondir au dixième, regarde le chiffre des centièmes : s’il vaut 5 ou plus, on augmente le chiffre des dixièmes.',corr:`La calculatrice affiche ${dec3(v)}…, donc ${rad(N)} ≈ ${fmt(r1(v))}.`}],
-  correction:lines(sq?[`${rad(N)} = ${rad(a+' × '+a)} = ${a}`]:[`${N} n’est pas un carré parfait, donc ${rad(N)} ne tombe pas juste.`,`À la calculatrice : ${rad(N)} ≈ ${dec3(v)}…`,box(`${rad(N)} ≈ ${fmt(r1(v))}`)])};
+ /* Niveau 3 : encadrer une racine carrée entre deux entiers consécutifs, sans calculatrice. */
+ const nonSq=(lo,hi)=>{let N;do N=R(lo,hi);while(isSq(N));return N;};
+ /* Les choix d'une liste déroulante sont du texte simple : √N sans balise. */
+ const encOpts=(N,a)=>[`${a} < √${N} < ${a+1}`,`${a*a} < √${N} < ${(a+1)*(a+1)}`,`${a+1} < √${N} < ${a+2}`,a>0?`${a-1} < √${N} < ${a}`:`${a+2} < √${N} < ${a+3}`];
+ const encLines=(N,a)=>[`${a*a} < ${N} < ${(a+1)*(a+1)}`,`${a}² < ${N} < ${a+1}²`,`${rad(a+'²')} < ${rad(N)} < ${rad((a+1)+'²')}`];
+ const encTask=(N,a,q)=>({q,options:encOpts(N,a),a:encOpts(N,a)[0],hint:`${N} est compris entre les carrés parfaits ${a*a} = ${a}² et ${(a+1)*(a+1)} = ${a+1}². Les bornes de l’encadrement de ${rad(N)} sont ${a} et ${a+1}, pas leurs carrés.`,corr:`${a}² < ${N} < ${a+1}², donc ${a} < ${rad(N)} < ${a+1}.`});
+ if(level===3){
+  const N=example?30:nonSq(2,143),a=Math.floor(Math.sqrt(N));
+  return {head:`<p>Sans calculatrice, encadre <span class="m">${rad(N)}</span> entre deux nombres entiers consécutifs.</p>`,tasks:[
+   {q:`Quel est le plus grand carré parfait inférieur à ${N} ?`,a:a*a,hint:`Récite les carrés parfaits : ${SQ_LIST}. Prends le dernier qui est plus petit que ${N}.`,corr:`${a}² = ${a*a} est inférieur à ${N}, et le carré parfait suivant, ${a+1}² = ${(a+1)*(a+1)}, est supérieur à ${N}.`},
+   {q:`Quel est le plus petit carré parfait supérieur à ${N} ?`,a:(a+1)*(a+1),hint:`C’est le carré parfait qui suit ${a*a} = ${a}² dans la liste : ${a+1}².`,corr:`${a+1}² = ${(a+1)*(a+1)}, donc ${a*a} < ${N} < ${(a+1)*(a+1)}.`},
+   encTask(N,a,`Quel est le bon encadrement de ${rad(N)} ?`)],
+   correction:lines([...encLines(N,a),box(`${a} < ${rad(N)} < ${a+1}`)])};
+ }
+ /* Niveau 4 : valeur approchée à la calculatrice, contrôlée par l'encadrement. */
+ const N=example?20:nonSq(2,200),a=Math.floor(Math.sqrt(N)),v=Math.sqrt(N),cent=example?false:R(0,2)===0;
+ const prec=cent?'au centième':'au dixième',val=cent?r2(v):r1(v),shown=cent?val.toFixed(2).replace('.',','):fmt(val);
+ return {head:`<p>On cherche une valeur approchée de <span class="m">${rad(N)}</span>, arrondie ${prec}.</p>`,tasks:[
+  encTask(N,a,`Avant d’utiliser la calculatrice, estime ${rad(N)} : quel est son encadrement entre deux entiers consécutifs ?`),
+  {q:`À la calculatrice, donne ${rad(N)} arrondi ${prec}.`,qAlone:`Donne la valeur de ${rad(N)} arrondie ${prec}.`,a:val,hint:`Tape la touche √ puis ${N}. Pour arrondir ${prec}, regarde le chiffre ${cent?'des millièmes':'des centièmes'} : s’il vaut 5 ou plus, on augmente le chiffre ${cent?'des centièmes':'des dixièmes'} de 1.`,corr:`La calculatrice affiche ${dec4(v)}…, donc ${rad(N)} ≈ ${shown}. Ce résultat est bien compris entre ${a} et ${a+1}.`}],
+  correction:lines([`${a}² < ${N} < ${a+1}², donc ${a} < ${rad(N)} < ${a+1}.`,`À la calculatrice : ${rad(N)} ≈ ${dec4(v)}…`,box(`${rad(N)} ≈ ${shown}`)+` <span class="small">(arrondi ${prec})</span>`,`On vérifie : ${shown} est bien compris entre ${a} et ${a+1}.`])};
 }
 
 /* 2. Hypoténuse et égalité de Pythagore. Niveau 1 : avec la figure codée ; niveau 2 : avec l'énoncé seul. */
@@ -314,12 +334,22 @@ const hypExercise=(l=1,e=false)=>pythExercise('hyp',l,e),sideExercise=(l=1,e=fal
 function course(){
  const ex1=redac({t:tri('ABC',1),u:'cm',kind:'hyp',a:12,b:5,c:13}),ex2=redac({t:tri('ABC',2),u:'m',kind:'side',a:15,b:8,c:17}),ex3=redac({t:tri('ABC',1),u:'cm',kind:'hyp',a:2,b:5,c:Math.sqrt(29)});
  const tA=tri('ABC',1),tB=tri('ABC',2);
- return `<section data-mod="sq"><h3>1. Carrés parfaits et racine carrée</h3>
-<div class="retenir"><b>Carré parfait</b>On appelle carré parfait le carré d’un nombre entier.</div>
-<p>Exemples : 9 = 3² ; 4 = 2² ; 16 = 4² ; 121 = 11².</p>
-<div class="retenir"><b>Racine carrée</b>Soit <i class="m">a</i> un nombre positif. La racine carrée de <i class="m">a</i>, notée ${rad('<i class="m">a</i>')}, est l’unique nombre positif dont le carré est <i class="m">a</i>.</div>
-<div class="seyes"><h4>Exemples</h4><p>${rad('36')} = ${rad('6²')} = 6</p><p>${rad('196')} = ${rad('14²')} = 14</p><p>${rad('10')} ne tombe pas juste : ${rad('10')} ≈ 3,2</p></div>
-<p>La racine carrée d’un carré parfait est un nombre entier. En général, une racine carrée ne tombe pas juste : on utilise alors une valeur approchée, avec la touche √ de la calculatrice.</p></section>
+ return `<section data-mod="sq"><h3>1. Racine carrée d’un nombre positif</h3>
+<div class="retenir"><b>Carré parfait</b>On appelle « carré parfait » le carré d’un nombre entier.</div>
+<p>Les carrés parfaits sont à connaître dans les deux sens :</p>
+<div class="scroll-x"><table class="tab sqtab"><tr><th>0²</th><th>1²</th><th>2²</th><th>3²</th><th>4²</th><th>5²</th><th>6²</th><th>7²</th><th>8²</th><th>9²</th><th>10²</th><th>11²</th><th>12²</th></tr><tr><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td><td>121</td><td>144</td></tr></table></div>
+<div class="retenir"><b>Racine carrée</b>Soit <i class="m">a</i> un nombre positif. On appelle racine carrée de <i class="m">a</i>, notée ${rad('<i class="m">a</i>')}, l’unique nombre <u>positif</u> dont le carré est <i class="m">a</i>.</div>
+<p>On précise « positif » car (−5)² = (−5) × (−5) = 25 : 5 et −5 ont tous les deux pour carré 25.</p>
+<div class="seyes"><h4>Exemples</h4><p>${rad('25')} = 5 car 5 &gt; 0 et 5² = 25.</p><p>${rad('49')} = 7 car 7 &gt; 0 et 7² = 49.</p><p>${rad('169')} = 13 car 13 &gt; 0 et 13² = 169.</p></div>
+<p>${rad('7')} ne peut pas s’écrire sans le symbole √ : c’est le nombre positif dont le carré vaut 7. On a donc (${rad('7')})² = 7.</p>
+<h4 class="cahier">Encadrer une racine carrée</h4>
+<div class="retenir"><b>Méthode</b>Beaucoup de racines carrées ne peuvent pas s’écrire exactement en écriture décimale. Pour évaluer rapidement une racine carrée, on place le nombre entre deux carrés parfaits consécutifs.</div>
+<div class="enc-cols"><div class="seyes"><h4>Exemple 1</h4><p>4 &lt; 8 &lt; 9</p><p>2² &lt; 8 &lt; 3²</p><p>${rad('2²')} &lt; ${rad('8')} &lt; ${rad('3²')}</p><p><span class="box">2 &lt; ${rad('8')} &lt; 3</span></p></div><div class="seyes"><h4>Exemple 2</h4><p>121 &lt; 130 &lt; 144</p><p>11² &lt; 130 &lt; 12²</p><p>${rad('11²')} &lt; ${rad('130')} &lt; ${rad('12²')}</p><p><span class="box">11 &lt; ${rad('130')} &lt; 12</span></p></div></div>
+<p>On ne connaît pas l’écriture décimale de ${rad('8')} ni celle de ${rad('130')}, mais on a un <b>encadrement</b> à l’unité, ce qui permet de se faire une idée rapide.</p>
+<p>Pour obtenir une valeur approchée, on utilise la touche √ de la calculatrice : ${rad('8')} ≈ 2,83 (arrondi au centième). On vérifie que cette valeur est bien comprise entre 2 et 3.</p>
+<details class="hp"><summary>Règles de calcul (hors programme)</summary>
+<div class="retenir"><b>Pour tous les nombres positifs <i class="m">a</i> et <i class="m">b</i></b>${rad('<i class="m">a</i> × <i class="m">b</i>')} = ${rad('<i class="m">a</i>')} × ${rad('<i class="m">b</i>')} et ${rad('<span class="frac"><span><i class="m">a</i></span><span><i class="m">b</i></span></span>')} = <span class="frac"><span>${rad('<i class="m">a</i>')}</span><span>${rad('<i class="m">b</i>')}</span></span> (avec <i class="m">b</i> ≠ 0).</div>
+<div class="seyes"><h4>Exemples</h4><p><span class="frac"><span>${rad('144')}</span><span>${rad('4')}</span></span> = ${rad('<span class="frac"><span>144</span><span>4</span></span>')} = ${rad('36')} = <span class="box">6</span></p><p>${rad('3')} × ${rad('27')} = ${rad('3 × 27')} = ${rad('81')} = <span class="box">9</span></p><p><span class="frac"><span>${rad('98')}</span><span>${rad('2')}</span></span> = ${rad('<span class="frac"><span>98</span><span>2</span></span>')} = ${rad('49')} = <span class="box">7</span></p><p>${rad('<span class="frac"><span>5</span><span>3</span></span>')} × ${rad('60')} = ${rad('<span class="frac"><span>5</span><span>3</span></span> × 60')} = ${rad('<span class="frac"><span>5 × 3 × 20</span><span>3</span></span>')} = ${rad('100')} = <span class="box">10</span></p></div></details></section>
 <section data-mod="voc"><h3>2. Hypoténuse et théorème de Pythagore</h3>
 <p>Dans un triangle rectangle, le côté le plus long, opposé à l’angle droit, s’appelle l’<b>hypoténuse</b>.</p>
 ${triFig(tri('ABC',0),{BC:'hypoténuse'},3,2.2,{th:0,mir:0,d:30})}
@@ -346,7 +376,7 @@ ${triFig(tri('ABC',0),{BC:'hypoténuse'},3,2.2,{th:0,mir:0,d:30})}
 }
 
 const MODULES={
- sq:{title:'1. Carrés et racines carrées',desc:'Calculer un carré, la racine carrée d’un carré parfait, puis une valeur approchée à la calculatrice.',retain:'Le carré d’un nombre, c’est ce nombre multiplié par lui-même : 6² = 6 × 6 = 36. La racine carrée d’un nombre positif est le nombre positif dont le carré est ce nombre : √36 = 6.',gen:sqExercise,levels:[[1,'1. Carré d’un nombre'],[2,'2. Racine d’un carré parfait'],[3,'3. Valeur approchée']]},
+ sq:{title:'1. Carrés et racines carrées',desc:'Calculer un carré et la racine carrée d’un carré parfait, encadrer une racine carrée entre deux entiers, puis en donner une valeur approchée à la calculatrice.',retain:'Le carré d’un nombre, c’est ce nombre multiplié par lui-même : 6² = 6 × 6 = 36. La racine carrée d’un nombre positif est le nombre positif dont le carré est ce nombre : √36 = 6. Pour encadrer √8, on place 8 entre deux carrés parfaits consécutifs : 4 < 8 < 9, donc 2 < √8 < 3.',gen:sqExercise,levels:[[1,'1. Carré d’un nombre'],[2,'2. Racine d’un carré parfait'],[3,'3. Encadrer à l’unité'],[4,'4. Valeur approchée']]},
  voc:{title:'2. Hypoténuse et égalité de Pythagore',desc:'Repérer l’angle droit et l’hypoténuse, puis écrire l’égalité de Pythagore.',retain:'L’hypoténuse est le côté opposé à l’angle droit. Si ABC est rectangle en A, alors AB² + AC² = BC² : le carré de l’hypoténuse est seul d’un côté du signe =. La lettre de l’angle droit est dans les deux autres côtés, jamais dans l’hypoténuse.',gen:vocExercise,levels:[[1,'1. Avec une figure codée'],[2,'2. Avec l’énoncé seul']]},
  hyp:{title:'3. Calculer l’hypoténuse',desc:'On connaît les deux côtés de l’angle droit : on additionne leurs carrés.',retain:'On écrit « Je sais que… », puis l’égalité de Pythagore. On remplace par les longueurs, on calcule, puis on prend la racine carrée.',gen:hypExercise,levels:[[1,'1. Le résultat tombe juste'],[2,'2. Valeur exacte et arrondi']]},
  side:{title:'4. Calculer un côté de l’angle droit',desc:'On connaît l’hypoténuse et un autre côté : on termine par une soustraction.',retain:'On écrit l’égalité de Pythagore avec la longueur cherchée en premier. Pour trouver son carré, on soustrait : carré de l’hypoténuse moins carré du côté connu.',gen:sideExercise,levels:[[1,'1. Le résultat tombe juste'],[2,'2. Valeur exacte et arrondi']]}
@@ -435,7 +465,8 @@ function dsData(variant){
  const opt=(q,options,a,c,w)=>({q,options,a,corr:lines(c),w});
  const sqI=n=>num(`<span class="m">${fmt(n)}² = …</span>`,fix(n*n),[`${fmt(n)}² = ${fmt(n)} × ${fmt(n)} = ${fmt(fix(n*n))}`],.5);
  const rtI=k=>num(`<span class="m">${rad(fmt(fix(k*k)))} = …</span>`,k,[`${rad(fmt(fix(k*k)))} = ${rad(fmt(k)+' × '+fmt(k))} = ${fmt(k)}`],.5);
- const apI=N=>num(`<span class="m">${rad(N)}</span>, arrondi au dixième`,r1(Math.sqrt(N)),[`${rad(N)} ≈ ${dec3(Math.sqrt(N))}…`,`${rad(N)} ≈ ${fmt(r1(Math.sqrt(N)))}`],1);
+ const apI=N=>num(`<span class="m">${rad(N)}</span>, arrondi au dixième`,r1(Math.sqrt(N)),[`${rad(N)} ≈ ${dec3(Math.sqrt(N))}…`,`${rad(N)} ≈ ${fmt(r1(Math.sqrt(N)))}`],.5);
+ const encI=(N,ord)=>{const a=Math.floor(Math.sqrt(N)),o=[`${a} < ${rad(N)} < ${a+1}`,`${a*a} < ${rad(N)} < ${(a+1)*(a+1)}`,`${a-1} < ${rad(N)} < ${a}`,`${a+1} < ${rad(N)} < ${a+2}`];return {answerHtml:o[0],...opt(`Sans calculatrice, encadre <span class="m">${rad(N)}</span> entre deux nombres entiers consécutifs.`,ord.map(i=>o[i]),o[0],[`${a*a} < ${N} < ${(a+1)*(a+1)}`,`${a}² < ${N} < ${a+1}²`,`donc ${a} < ${rad(N)} < ${a+1}`],.5)};};
  const vocI=(t,fig)=>({title:'Vocabulaire du triangle rectangle',pts:3,head:`<p>Observe la figure codée du triangle ${t[0].name}.</p>${fig}`,items:[
   opt(`Quelle est l’hypoténuse du triangle ${t[0].name} ?`,hypOpts(t[0]),`[${t[0].H}]`,[`Le triangle ${t[0].name} est rectangle en ${t[0].r}.`,`Son hypoténuse est [${t[0].H}], le côté opposé à l’angle droit.`],1),
   opt('Quelle égalité le théorème de Pythagore permet-il d’écrire dans ce triangle ?',eqOpts(t[0]),eqFor(t[0],t[0].H),[`Le théorème de Pythagore me permet d’écrire que : ${eqFor(t[0],t[0].H)}`],1),
@@ -449,7 +480,7 @@ function dsData(variant){
   const P3={t:tri('JKL',1),u:'m',kind:'hyp',a:20,b:21,c:29},P4={t:tri('DEF',0),u:'cm',kind:'side',a:9,b:40,c:41},P5={t:tri('MNO',1),u:'cm',kind:'hyp',a:5,b:7,c:Math.sqrt(74)};
   const P6={t:tri('ABC',1),u:'m',kind:'hyp',a:60,b:25,c:65},d6=redac(P6);
   return [
-   {title:'Carrés et racines carrées',pts:3,head:'<p>Calcule. Pour la dernière question, donne la valeur arrondie au dixième.</p>',items:[sqI(18),sqI(3.5),rtI(30),rtI(0.7),apI(70)]},
+   {title:'Carrés et racines carrées',pts:3,head:'<p>Calcule. N’utilise pas la calculatrice pour l’encadrement. Pour la dernière question, donne la valeur arrondie au dixième.</p>',items:[sqI(18),sqI(3.5),rtI(30),rtI(0.7),encI(90,[2,0,1,3]),apI(70)]},
    vocI(t2,triFig(t2[0],{},4,2.5,{th:200,mir:0})),
    calc('Calculer l’hypoténuse',P3,3,{JK:'20 m',KL:'21 m',JL:'?'},{th:-30,mir:0}),
    calc('Calculer un côté de l’angle droit',P4,3,{EF:'41 cm',DE:'9 cm',DF:'?'},{th:105,mir:1}),
@@ -463,7 +494,7 @@ function dsData(variant){
  const P3={t:tri('EFG',1),u:'cm',kind:'hyp',a:9,b:12,c:15},P4={t:tri('PQR',1),u:'mm',kind:'side',a:7,b:24,c:25},P5={t:tri('UVW',1),u:'cm',kind:'hyp',a:4,b:6,c:Math.sqrt(52)};
  const P6={t:tri('MOP',1,true),u:'m',kind:'side',a:1.4,b:4.8,c:5},d6=redac(P6);
  return [
-  {title:'Carrés et racines carrées',pts:3,head:'<p>Calcule. Pour la dernière question, donne la valeur arrondie au dixième.</p>',items:[sqI(16),sqI(2.5),rtI(20),rtI(1.2),apI(50)]},
+  {title:'Carrés et racines carrées',pts:3,head:'<p>Calcule. N’utilise pas la calculatrice pour l’encadrement. Pour la dernière question, donne la valeur arrondie au dixième.</p>',items:[sqI(16),sqI(2.5),rtI(20),rtI(1.2),encI(40,[1,2,0,3]),apI(50)]},
   vocI(t2,triFig(t2[0],{},3,4,{th:30,mir:1})),
   calc('Calculer l’hypoténuse',P3,3,{EF:'9 cm',FG:'12 cm',EG:'?'},{th:15,mir:0}),
   calc('Calculer un côté de l’angle droit',P4,3,{PR:'25 mm',PQ:'7 mm',QR:'?'},{th:240,mir:0}),
@@ -563,4 +594,4 @@ document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('clic
 })();
 </script>
 <script src="../compteur.js" defer></script>
-</body></html>
+</body></html>
