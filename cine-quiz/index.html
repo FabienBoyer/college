@@ -1,0 +1,97 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ciné-quiz de la salle des profs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefcf;background:linear-gradient(#24051022,#190911 75%),repeating-linear-gradient(94deg,#350311,#760f23 6%,#440415 9%,#26020e 12%) fixed;min-height:100vh;font:18px/1.35 'Source Sans 3',Arial,sans-serif}
+article{max-width:780px;margin:auto;padding:26px 14px}header{text-align:center;background:#58091b;border:2px solid #f4c679;outline:1px solid #ad6842;outline-offset:4px;box-shadow:0 12px 30px #170208;padding:9px;border-radius:14px}
+header:before,header:after{content:'';display:block;height:16px;background:radial-gradient(circle,#fffbd4 3px,#ffc355 4px,#ffaf3633 6px,transparent 9px) center/24px 16px repeat-x;filter:drop-shadow(0 0 4px #ffae42)}
+h1,h2,h3{font:400 38px/1 'Bebas Neue',Impact,sans-serif;margin:8px 0;letter-spacing:1px}h1{font-size:clamp(54px,10vw,90px);text-shadow:0 4px #a0382c;margin-bottom:0}header div,footer,small{font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}header div{margin-bottom:10px}
+nav{display:flex;justify-content:center;gap:4px;margin:24px 0 16px}button{background:#8c1229;color:white;font:inherit;font-weight:bold;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;margin:4px 0}nav button{background:#250811aa;color:#ffe4ad;padding:10px 12px}button:hover,button.active{background:#ffd082;color:#390918}button:disabled{opacity:.55}
+main{background:#fff5df;color:#361623;border-radius:13px;padding:clamp(16px,4vw,32px);box-shadow:0 8px 32px #11000988;overflow-wrap:anywhere}h2,small,h3{color:#8e1630}h3{font-size:28px}p{margin:8px 0 14px}section{border-top:2px dashed #caab80;margin-top:18px;padding-top:16px}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:17px;border:1px solid #cfae88;border-radius:6px;padding:10px;background:#fffdf7;color:#361623}label{display:block;font-weight:600;min-width:0;margin:6px 0}input:focus,textarea:focus{outline:2px solid #a74821}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.ticket{display:flex;align-items:center;background:#f4d396;border-radius:6px;border:1px solid #dfb573;overflow:hidden}.ticket b{font:24px 'Bebas Neue',Impact,sans-serif;color:#751127;padding:0 12px;border-right:2px dashed #bd8f59}.ticket input{border:0;border-radius:0}.ticket:focus-within{outline:2px solid #89192c}
+footer{text-align:center;margin:24px auto;color:#eac48d;font-size:12px}aside{position:sticky;top:8px;z-index:2;background:#ffd88d;color:#481122;border-radius:8px;padding:12px;margin:10px 0;box-shadow:0 4px 12px #29102044}aside:empty{display:none}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;text-align:left}td,th{border-bottom:1px solid #dec8a8;padding:6px}td:last-child{text-align:right;font-weight:bold}.alt{background:#533645}
+@media(max-width:570px){.grid{grid-template-columns:1fr}nav button{font-size:15px;padding:9px 6px}header div{font-size:12px}body{font-size:17px}}
+</style>
+<article><header><h1>Ciné-quiz</h1><div>de la salle des profs</div></header>
+<nav><button>Jouer</button><button>Classement</button><button>Espace organisateur</button></nav>
+<aside role="status"></aside><main></main><footer>Collège La Rochefoucauld · Liancourt<br>Concours autour des affiches de Mr Troove</footer></article>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwyziUvwFe6lcX4jZd7SZqtQ1uR5vGfEhxj2sgyfio27e-ycCkqtcd-OQ-zm0PDoq0v/exec"
+const $=s=>document.querySelector(s), val=id=>$('#'+id).value, main=$('main'),msg=$('aside')
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=t=>new Date(t).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'})
+let code='',rev=0,tab=0,busy=false,dirty=false
+async function api(op,args,done){
+ if(busy)return
+ if(!API.startsWith('https://script.google.com/')){
+ msg.textContent='Cet aperçu fonctionne sans enregistrement. Configurez la connexion à Google Sheets pour jouer.'
+ if(op==='public')done({open:[{id:'demo',name:'Spécial hiver'}],totals:[],history:[]})
+ return
+ }
+ busy=true;msg.textContent='Veuillez patienter…';main.inert=true
+ try{
+ const r=await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({op,...args}),signal:AbortSignal.timeout(35000)})
+ const data=await r.json()
+ if(data.error)throw data.error
+ msg.textContent='';done(data)
+ }catch(e){msg.textContent=typeof e==='string'?e:'La connexion a échoué. Vérifiez votre bulletin avant de réessayer.'}
+ finally{busy=false;main.inert=false}
+}
+function select(i){
+ if(busy||dirty&&!confirm('Voulez-vous quitter cette page sans enregistrer vos modifications ?'))return
+ dirty=false;tab=i;code='';msg.textContent='';main.innerHTML=''
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j))
+ if(i===2)main.innerHTML='<h2>Espace organisateur</h2><form onsubmit="login(event)"><label>Saisissez votre code organisateur.<input type="password" id="secret" required></label><button>Accéder aux affiches</button></form>'
+ else api('public',{},i?ranking:play)
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i))
+function play(d){
+ if(!d.open.length){main.innerHTML='<h2>À bientôt !</h2>Aucune affiche n’est ouverte pour le moment. Consultez le classement pour retrouver les solutions publiées.';return}
+ main.innerHTML='<small>À l’affiche</small><select aria-label="Affiche" id="poster" '+(d.open.length===1?'hidden':'')+'>'+d.open.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('')+'</select><div id="game"></div>'
+ let current
+ function show(){
+ if(dirty&&!confirm('Voulez-vous changer d’affiche sans enregistrer ?')){$('#poster').value=current;return}
+ current=val('poster');dirty=false;rev=0
+ const f=d.open.find(f=>f.id===current)
+ $('#game').innerHTML='<h2>'+esc(f.name)+'</h2><p>'+(f.end?'Vous pouvez modifier vos réponses jusqu’au <strong>'+date(f.end)+'</strong> (heure de Paris).':'Voici un aperçu du formulaire.')+'</p><p>Gardez le même pseudo et le même code personnel pour cumuler vos points. Votre pseudo et votre score seront publics après la clôture.</p><div class="grid"><label>Nom, prénom ou pseudo<input id="pseudo" maxlength="32" autocomplete="username"></label><label>Code personnel<input type="password" id="pin" maxlength="80" placeholder="6 caractères au minimum"></label></div><button class="alt" onclick="submitGame(false)">Retrouver mes réponses</button><section><h3>Vos dix réponses</h3>Saisissez les titres dans l’ordre de votre choix. Chaque titre trouvé rapporte un point. Vous pouvez laisser des cases vides.<div class="grid">'+Array.from({length:10},(_,i)=>'<label class="ticket"><b>'+String(i+1).padStart(2,'0')+'</b><input maxlength="120" aria-label="Titre '+(i+1)+'"></label>').join('')+'</div><p id="count"></p><button onclick="submitGame(true)">Enregistrer mes réponses</button></section>'
+ $('#game').oninput=e=>{dirty=true;if(['pseudo','pin'].includes(e.target.id))rev=0;count()}
+ count()
+ }
+ $('#poster').onchange=show;show()
+}
+const fields=()=>Array.from(document.querySelectorAll('.ticket input'))
+function count(){let n=fields().filter(x=>x.value.trim()).length;$('#count').textContent='Vous avez rempli '+n+' case'+(n>1?'s':'')+' sur 10.'}
+function submitGame(save){
+ if(!save&&fields().some(x=>x.value)&&!confirm('Voulez-vous remplacer les titres affichés par votre dernier bulletin enregistré ?'))return
+ api(save?'save':'load',{id:val('poster'),name:val('pseudo'),pin:val('pin'),rev,answers:fields().map(x=>x.value.trim())},d=>{
+ rev=d.rev;dirty=false
+ if(!save)fields().forEach((x,i)=>x.value=d.answers[i]||'')
+ count();msg.textContent=save?'Vos réponses sont enregistrées. Conservez votre pseudo et votre code.':rev?'Votre bulletin a été chargé.':'Vous n’avez encore enregistré aucun bulletin pour cette affiche.'
+ })
+}
+function table(rows){
+ let rank=0
+ return '<table><tr><th>Rang</th><th>Pseudo</th><th>Points</th></tr>'+rows.sort((a,b)=>b.score-a.score).map((r,i)=>{
+ if(!i||r.score!==rows[i-1].score)rank=i+1
+ return '<tr><td>'+rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'
+ }).join('')+'</table>'
+}
+const grid=f=>'<ol>'+f.grid.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
+function ranking(d){main.innerHTML='<h2>Classement général</h2><p>Seules les affiches clôturées et publiées comptent dans le classement.</p>'+(d.history.length?table(d.totals):'Aucun résultat n’a encore été publié.')+d.history.map(f=>'<section><details><summary>'+esc(f.name)+' · '+date(f.end)+'</summary>'+table(f.scores)+grid(f)+'</details></section>').join('')}
+function login(e){e.preventDefault();code=val('secret');admin()}
+function admin(op='admin',args={}){api(op,{...args,code},d=>{
+ dirty=false
+ main.innerHTML='<button class="alt" onclick="select(2)">Se déconnecter</button> <button onclick="admin()">Actualiser</button>'+d.items.map(f=>{
+ let pending=f.entries.flatMap(b=>b.pending.map(m=>'<p><b>'+esc(b.name)+'</b> a proposé « '+esc(b.answers[m.i])+' ». Acceptez-vous cette réponse pour « '+esc(f.grid[m.k])+' » ?</p>'+[true,false].map(y=>'<button onclick="vote(\''+f.id+'\','+b.row+','+b.rev+','+m.i+','+y+')">'+(y?'Valider':'Refuser')+'</button> ').join('')))
+ return '<section><h2>'+esc(f.name)+'</h2>Le jeu se déroule du '+date(f.start)+' au '+date(f.end)+'.<details><summary>Voir la solution et les bulletins ('+f.entries.length+')</summary>'+grid(f)+f.entries.map(b=>'<p>'+esc(b.name)+' · '+b.score+'/10 — '+esc(b.answers.filter(Boolean).join(' • '))+'</p>').join('')+'</details><h3>À vérifier · '+pending.length+'</h3>'+pending.join('')+(f.ready&&!pending.length?'<button onclick="publish(\''+f.id+'\')">Clôturer et publier les résultats</button>':'')+'</section>'
+ }).join('')+'<section><h2>Nouvelle affiche</h2><form id="create"><label>Thème<input id="theme" required maxlength="70"></label><p>Les dates sont saisies selon le fuseau de cet appareil ('+esc(Intl.DateTimeFormat().resolvedOptions().timeZone)+').</p><div class="grid"><label>Ouverture<input type="datetime-local" required id="start"></label><label>Fin des réponses<input type="datetime-local" required id="end"></label></div><label>Écrivez un titre par ligne et séparez les variantes par une barre oblique.<textarea rows="11" required id="solution"></textarea></label><button>Programmer cette affiche</button></form></section>'
+ $('#create').oninput=()=>dirty=true
+ $('#create').onsubmit=e=>{e.preventDefault();admin('new',{name:val('theme'),start:+new Date(val('start')),end:+new Date(val('end')),grid:val('solution')})}
+ if(op!=='admin')msg.textContent='Votre modification a été enregistrée.'
+})}
+function vote(id,row,rev,i,yes){admin('vote',{id,row,rev,i,yes})}
+function publish(id){if(confirm('Confirmez-vous la publication définitive des scores et de la solution ?'))admin('publish',{id})}
+select(0)
+</script></html>
+
