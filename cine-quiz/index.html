@@ -12,6 +12,13 @@ input,select,textarea{width:100%;min-width:0;font:inherit;font-size:17px;border:
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.ticket{display:flex;align-items:center;background:#f4d396;border-radius:6px;border:1px solid #dfb573;overflow:hidden}.ticket b{font:24px 'Bebas Neue',Impact,sans-serif;color:#751127;padding:0 12px;border-right:2px dashed #bd8f59}.ticket input{border:0;border-radius:0}.ticket:focus-within{outline:2px solid #89192c}
 footer{text-align:center;margin:24px auto;color:#eac48d;font-size:12px}aside{position:sticky;top:8px;z-index:2;background:#ffd88d;color:#481122;border-radius:8px;padding:12px;margin:10px 0;box-shadow:0 4px 12px #29102044}aside:empty{display:none}summary{cursor:pointer;font-weight:bold;padding:10px 0}table{width:100%;text-align:left}td,th{border-bottom:1px solid #dec8a8;padding:6px}td:last-child{text-align:right;font-weight:bold}.alt{background:#533645}
 @media(max-width:570px){.grid{grid-template-columns:1fr}nav button{font-size:15px;padding:9px 6px}header div{font-size:12px}body{font-size:17px}}
+
+figure{margin:12px auto 20px;text-align:center}figure img{display:block;width:100%;max-width:390px;max-height:62vh;object-fit:contain;margin:auto;cursor:zoom-in}
+figure a{color:#80132a;font-weight:600}figcaption{margin-top:7px;font-size:16px}
+.prize{border-left:4px solid #971731;background:#f8e3b8;padding:12px 15px;margin:12px 0 18px}
+th:last-child,td:last-child{text-align:right}td:nth-child(3),th:nth-child(3){text-align:center}
+.winner{background:#ffdf98;font-weight:bold}table{border-collapse:collapse}
+@media(max-width:520px){table{font-size:15px}th,td{padding:5px 3px}}
 </style>
 <article><header><h1>Ciné-quiz</h1><div>de la salle des profs</div></header>
 <nav><button>Jouer</button><button>Classement</button><button>Espace organisateur</button></nav>
@@ -46,6 +53,11 @@ function select(i){
  else api('public',{},i?ranking:play)
 }
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i))
+const prize='<p class="prize"><strong>Un petit cadeau est en jeu !</strong> Chaque film trouvé rapporte un point. La personne qui aura cumulé le plus de points sur l’ensemble des affiches remportera le concours.</p>'
+function picture(f){
+ if(f.name!=='Affiche n° 1'||f.end!==Date.parse('2026-12-18T17:00:00+01:00'))return ''
+ return '<figure hidden><a href="affiche-01.png" target="_blank" rel="noopener"><img onload="this.parentNode.parentNode.hidden=false" src="affiche-01.png" alt="Dessin de Mr Troove pour la première manche du ciné-quiz">Ouvrir le dessin de Mr Troove dans un nouvel onglet</a></figure>'
+}
 function play(d){
  if(!d.open.length){main.innerHTML='<h2>À bientôt !</h2>Aucune affiche n’est ouverte pour le moment. Consultez le classement pour retrouver les solutions publiées.';return}
  main.innerHTML='<small>À l’affiche</small><select aria-label="Affiche" id="poster" '+(d.open.length===1?'hidden':'')+'>'+d.open.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('')+'</select><div id="game"></div>'
@@ -54,7 +66,7 @@ function play(d){
  if(dirty&&!confirm('Voulez-vous changer d’affiche sans enregistrer ?')){$('#poster').value=current;return}
  current=val('poster');dirty=false;rev=0
  const f=d.open.find(f=>f.id===current)
- $('#game').innerHTML='<h2>'+esc(f.name)+'</h2><p>'+(f.end?'Vous pouvez modifier vos réponses jusqu’au <strong>'+date(f.end)+'</strong> (heure de Paris).':'Voici un aperçu du formulaire.')+'</p><p>Gardez le même pseudo et le même code personnel pour cumuler vos points. Votre pseudo et votre score seront publics après la clôture.</p><div class="grid"><label>Nom, prénom ou pseudo<input id="pseudo" maxlength="32" autocomplete="username"></label><label>Code personnel<input type="password" id="pin" maxlength="80" placeholder="6 caractères au minimum"></label></div><button class="alt" onclick="submitGame(false)">Retrouver mes réponses</button><section><h3>Vos dix réponses</h3>Saisissez les titres dans l’ordre de votre choix. Chaque titre trouvé rapporte un point. Vous pouvez laisser des cases vides.<div class="grid">'+Array.from({length:10},(_,i)=>'<label class="ticket"><b>'+String(i+1).padStart(2,'0')+'</b><input maxlength="120" aria-label="Titre '+(i+1)+'"></label>').join('')+'</div><p id="count"></p><button onclick="submitGame(true)">Enregistrer mes réponses</button></section>'
+ $('#game').innerHTML='<h2>'+esc(f.name)+'</h2><p>'+(f.end?'Vous pouvez modifier vos réponses jusqu’au <strong>'+date(f.end)+'</strong> (heure de Paris).':'Voici un aperçu du formulaire.')+'</p>'+picture(f)+prize+'<p>Gardez le même pseudo et le même code personnel pour cumuler vos points. Votre pseudo et votre score seront publics après la clôture.</p><div class="grid"><label>Nom, prénom ou pseudo<input id="pseudo" maxlength="32" autocomplete="username"></label><label>Code personnel<input type="password" id="pin" maxlength="80" placeholder="6 caractères au minimum"></label></div><button class="alt" onclick="submitGame(false)">Retrouver mes réponses</button><section><h3>Vos dix réponses</h3>Saisissez les titres dans l’ordre de votre choix. Chaque titre trouvé rapporte un point. Vous pouvez laisser des cases vides.<div class="grid">'+Array.from({length:10},(_,i)=>'<label class="ticket"><b>'+String(i+1).padStart(2,'0')+'</b><input maxlength="120" aria-label="Titre '+(i+1)+'"></label>').join('')+'</div><p id="count"></p><button onclick="submitGame(true)">Enregistrer mes réponses</button></section>'
  $('#game').oninput=e=>{dirty=true;if(['pseudo','pin'].includes(e.target.id))rev=0;count()}
  count()
  }
@@ -70,15 +82,20 @@ function submitGame(save){
  count();msg.textContent=save?'Vos réponses sont enregistrées. Conservez votre pseudo et votre code.':rev?'Votre bulletin a été chargé.':'Vous n’avez encore enregistré aucun bulletin pour cette affiche.'
  })
 }
-function table(rows){
+function table(rows,history){
+ if(!rows.length)return '<p>Aucun bulletin n’a été enregistré.</p>'
  let rank=0
- return '<table><tr><th>Rang</th><th>Pseudo</th><th>Points</th></tr>'+rows.sort((a,b)=>b.score-a.score).map((r,i)=>{
- if(!i||r.score!==rows[i-1].score)rank=i+1
- return '<tr><td>'+rank+'</td><td>'+esc(r.name)+'</td><td>'+r.score+'</td></tr>'
- }).join('')+'</table>'
+ const played=new Map()
+ for(const f of history||[])for(const r of f.scores)played.set(r.name,(played.get(r.name)||0)+1)
+ return '<table><thead><tr><th>Rang</th><th>Pseudo</th>'+(history?'<th>Affiches</th>':'')+'<th>Points</th></tr></thead><tbody>'+rows.slice().sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'fr')).map((r,i,sorted)=>{
+ if(!i||r.score!==sorted[i-1].score)rank=i+1
+ return '<tr class="'+(rank===1?'winner':'')+'"><td>'+rank+'</td><td>'+esc(r.name)+'</td>'+(history?'<td>'+played.get(r.name)+'</td>':'')+'<td>'+r.score+(history?'':' / 10')+'</td></tr>'
+ }).join('')+'</tbody></table>'
 }
 const grid=f=>'<ol>'+f.grid.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
-function ranking(d){main.innerHTML='<h2>Classement général</h2><p>Seules les affiches clôturées et publiées comptent dans le classement.</p>'+(d.history.length?table(d.totals):'Aucun résultat n’a encore été publié.')+d.history.map(f=>'<section><details><summary>'+esc(f.name)+' · '+date(f.end)+'</summary>'+table(f.scores)+grid(f)+'</details></section>').join('')}
+function ranking(d){
+ main.innerHTML='<h2>Classement général</h2>'+prize+'<p>Les pseudos et les scores apparaissent après la publication des résultats de chaque affiche. À égalité de points, les participants partagent le même rang.</p>'+(d.history.length?'<h3>Participants et points cumulés</h3>'+table(d.totals,d.history):'<p>Le classement apparaîtra après la première manche.</p>')+d.history.map(f=>'<section><details><summary>'+esc(f.name)+' · '+date(f.end)+'</summary>'+table(f.scores)+picture(f)+grid(f)+'</details></section>').join('')
+}
 function login(e){e.preventDefault();code=val('secret');admin()}
 function admin(op='admin',args={}){api(op,{...args,code},d=>{
  dirty=false
