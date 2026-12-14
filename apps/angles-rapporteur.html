@@ -343,12 +343,23 @@ calculer:`<h3>5. Calculer la mesure d’un angle</h3>
 <p>On écrit l’égalité qui relie les angles, on remplace par les mesures connues, puis on calcule.</p>
 ${figRays({S:pt(200,190,'O',270),W:400,H:220,rays:[{a:0,n:'C',na:-90},{a:38,n:'B'},{a:180,n:'A',na:-90}],marks:[{a1:0,a2:38,col:C.bleu,r:46,lab:'?'},{a1:38,a2:180,col:C.orange,r:46,lab:'142°',lr:22}]})}
 <div class="seyes"><h4>Exemple · A, O et C sont alignés et ${an('AOB')} = 142°</h4><p>${an('AOB')} + ${an('BOC')} = 180°</p><p>142° + ${an('BOC')} = 180°</p><p>${an('BOC')} = 180° − 142°</p><p>${box(an('BOC')+' = 38°')}</p></div>
-<div class="retenir"><b>À retenir</b>Un angle plat mesure 180°, un angle droit mesure 90°. Deux angles opposés par le sommet ont la même mesure.</div>`,
+<div class="retenir"><b>À retenir</b>Un angle plat mesure 180°, un angle droit mesure 90°. Deux angles opposés par le sommet ont la même mesure.</div>
+<div class="retenir"><b>« En déduire »</b>Dans un énoncé, quand une question commence par « en déduire », il faut obligatoirement utiliser la question d’avant.</div>
+<p><i>Exercice 78 p. 207 : C, J et I sont des points alignés et ${an('PJI')} = 129°. 1. Donner la nature de l’angle ${an('CJI')}. 2. Que peut-on dire des angles ${an('CJP')} et ${an('PJI')} ? 3. En déduire la mesure de l’angle ${an('CJP')}.</i></p>
+<div class="seyes"><h4>Exercice 78 p. 207</h4><p>1. ${an('CJI')} est un angle plat car J ∈ [CI].</p><p>2. ${an('CJP')} et ${an('PJI')} sont adjacents et supplémentaires (ensemble, ils forment un angle plat).</p><p>3. On a : ${an('CJP')} + ${an('PJI')} = 180°</p><p>${an('CJP')} + 129° = 180°</p><p>${an('CJP')} = 180° − 129°</p><p>${box(an('CJP')+' = 51°')}</p></div>`,
 bissectrice:`<h3>6. Bissectrice d’un angle</h3>
 <div class="retenir"><b>Définition</b>La bissectrice d’un angle est la droite qui partage cet angle en deux angles adjacents de même mesure.</div>
 ${figRays({S:pt(80,190,'O',250),W:400,H:220,rays:[{a:6,n:'A'},{a:38,n:'M',c:C.rouge},{a:70,n:'B'},{a:218,c:C.rouge,dash:true}],marks:[{a1:6,a2:38,col:C.orange,r:60,tick:true},{a1:38,a2:70,col:C.orange,r:60,tick:true}]})}
 <p>(OM) est la bissectrice de ${an('AOB')} : ${an('AOM')} = ${an('MOB')}. Le même petit trait sur les deux arcs code deux angles de même mesure.</p>
-<p>La bissectrice est l’axe de symétrie de l’angle. C’est aussi l’ensemble des points situés à la même distance des deux côtés de l’angle.</p>
+<p>La bissectrice est l’axe de symétrie de l’angle.</p>
+<h4 class="cahier">Propriété (hors programme)</h4>
+<div class="retenir"><b>Équidistance</b>La bissectrice de ${an('AOB')} est l’ensemble de tous les points situés à égale distance de [OA) et de [OB).</div>
+${equiFig()}
+<p>La distance du point M à la demi-droite [OA) se mesure sur la perpendiculaire à [OA) qui passe par M.</p>
+<h4 class="cahier">Les bissectrices d’un triangle</h4>
+<p><i>Construire un triangle ABC et les bissectrices de ses trois angles avec le compas. Que constate-t-on ?</i></p>
+${inscritFig()}
+<div class="retenir"><b>À retenir</b>Les trois bissectrices d’un triangle se coupent en un seul point : elles sont <strong>concourantes</strong>. Leur point de concours est le centre du cercle <strong>inscrit</strong> dans le triangle.</div>
 <div class="seyes"><h4>Exemple · (OM) est la bissectrice de ${an('AOB')} et ${an('AOM')} = 32°</h4><p>La bissectrice partage ${an('AOB')} en deux angles de même mesure.</p><p>${an('MOB')} = ${an('AOM')}</p><p>${box(an('MOB')+' = 32°')}</p></div>`};
 
 /* =================== 1. Nommer un angle =================== */
@@ -473,6 +484,51 @@ function opposes(ex){const a=ex?55:rnd(30,80),rot=ex?10:R(0,30),b=180-a;if(!ex&&
   {q:`Calcule la mesure de l’angle ${z}.`,a:String(b),unit:'°',hint:`${A}, ${S} et ${Cc} sont alignés : ${x} + ${z} = 180°.`,corr:`${z} = 180° − ${a}° = ${b}°`}];
  return {head:`<p>Les droites (${A}${Cc}) et (${B}${D}) se coupent en ${S}, et ${x} = ${a}°.</p>${f}`,tasks,correction:L(`${x} et ${y} sont opposés par le sommet, donc ${y} = ${x}.`,box(`${y} = ${a}°`),`${A}, ${S} et ${Cc} sont alignés, donc ${x} + ${z} = 180°.`,`${a}° + ${z} = 180°`,`${z} = 180° − ${a}°`,box(`${z} = ${b}°`))};}
 
+/* Propriété hors programme : la bissectrice est l'ensemble des points à égale distance des côtés. */
+function equiFig(N=['O','A','B','M'],labs=['','']){const O={x:40,y:125},g=22*Math.PI/180,Lg=300,u={x:Math.cos(g),y:-Math.sin(g)},v={x:Math.cos(g),y:Math.sin(g)};
+ const A={x:O.x+Lg*u.x,y:O.y+Lg*u.y},B={x:O.x+Lg*v.x,y:O.y+Lg*v.y},M={x:O.x+250,y:O.y},t=250*Math.cos(g),H={x:O.x+t*u.x,y:O.y+t*u.y},K={x:O.x+t*v.x,y:O.y+t*v.y};
+ const f=n=>n.toFixed(1),ln=(p,q,c,w,d)=>`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="${c}" stroke-width="${w}"${d?' stroke-dasharray="7 5"':''}/>`;
+ const sq=(P,a,b)=>{const s=11;return `<polyline points="${f(P.x+s*a.x)},${f(P.y+s*a.y)} ${f(P.x+s*(a.x+b.x))},${f(P.y+s*(a.y+b.y))} ${f(P.x+s*b.x)},${f(P.y+s*b.y)}" fill="none" stroke="${C.rouge}" stroke-width="1.5"/>`;};
+ const nm=(P,a,b)=>{const d=Math.hypot(a.x-P.x,a.y-P.y);return {x:(a.x-P.x)/d,y:(a.y-P.y)/d};};
+ const tick=(P,Q)=>{const m={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2},d=nm(P,Q),n={x:-d.y,y:d.x};return `<line x1="${f(m.x-6*n.x-3*d.x)}" y1="${f(m.y-6*n.y-3*d.y)}" x2="${f(m.x+6*n.x+3*d.x)}" y2="${f(m.y+6*n.y+3*d.y)}" stroke="${C.rouge}" stroke-width="1.8"/>`;};
+ const tx=(P,s,dx,dy,c=INK,it=true)=>`<text x="${f(P.x+dx)}" y="${f(P.y+dy)}" fill="${c}" font-size="18" ${it?'font-style="italic"':''} text-anchor="middle" dominant-baseline="central">${s}</text>`;
+ let g2=ln(O,A,INK,2)+ln(O,B,INK,2)+ln(O,{x:O.x+330,y:O.y},C.orange,2,true)+ln(M,H,C.rouge,2)+ln(M,K,C.rouge,2)+sq(H,nm(H,O),nm(H,M))+sq(K,nm(K,O),nm(K,M))+tick(M,H)+tick(M,K);
+ g2+=`<circle cx="${f(M.x)}" cy="${f(M.y)}" r="3" fill="${INK}"/>`+tx(O,N[0],-14,0)+tx(A,N[1],12,-4)+tx(B,N[2],12,4)+tx(M,N[3],14,-14,INK);
+ if(labs[0])g2+=tx({x:(M.x+H.x)/2,y:(M.y+H.y)/2},labs[0],28,-4,C.rouge,false);if(labs[1])g2+=tx({x:(M.x+K.x)/2,y:(M.y+K.y)/2},labs[1],28,4,C.rouge,false);
+ return `<svg class="fig" viewBox="0 0 420 250" role="img" aria-label="Un point de la bissectrice est à la même distance des deux côtés de l’angle">${g2}</svg>`;}
+/* Les trois bissectrices d'un triangle et le cercle inscrit. */
+function inscritFig(){const A={x:40,y:215},B={x:380,y:215},Cc={x:150,y:25},d=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),a=d(B,Cc),b=d(A,Cc),c=d(A,B),s=a+b+c;
+ const I={x:(a*A.x+b*B.x+c*Cc.x)/s,y:(a*A.y+b*B.y+c*Cc.y)/s},r=Math.abs((B.x-A.x)*(Cc.y-A.y)-(Cc.x-A.x)*(B.y-A.y))/s;
+ const foot=(P,Q,R,pq,pr)=>({x:(pr*Q.x+pq*R.x)/(pq+pr),y:(pr*Q.y+pq*R.y)/(pq+pr)});
+ const f=n=>n.toFixed(1),ln=(p,q,col)=>`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="${col}" stroke-width="2"/>`;
+ let g=`<polygon points="${[A,B,Cc].map(p=>f(p.x)+','+f(p.y)).join(' ')}" fill="#f6f8fe" stroke="${INK}" stroke-width="2"/>`;
+ g+=ln(A,foot(A,B,Cc,c,b),C.vert)+ln(B,foot(B,A,Cc,c,a),C.orange)+ln(Cc,foot(Cc,A,B,b,a),C.bleu)+`<circle cx="${f(I.x)}" cy="${f(I.y)}" r="${f(r)}" fill="none" stroke="${C.rouge}" stroke-width="2"/><circle cx="${f(I.x)}" cy="${f(I.y)}" r="3" fill="${C.rouge}"/>`;
+ const tx=(P,s,dx,dy)=>`<text x="${f(P.x+dx)}" y="${f(P.y+dy)}" fill="${INK}" font-size="18" font-style="italic" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+ g+=tx(A,'A',-12,8)+tx(B,'B',12,8)+tx(Cc,'C',0,-14)+tx(I,'I',12,-10);
+ return `<svg class="fig" viewBox="0 0 420 240" role="img" aria-label="Les trois bissectrices du triangle ABC se coupent en I, centre du cercle inscrit">${g}</svg>`;}
+function bissCalc(ex){const p=ex?28:rnd(14,62),dbl=ex?true:Math.random()<.5,a0=ex?8:R(0,25);
+ const [S,A,M,B]=ex?['O','A','M','B']:letters(4),x=an(A+S+M),y=an(M+S+B),z=an(A+S+B);
+ const f=bissFig({x:110,y:200},[S,A,M,B],a0,p,p,dbl?[p+'°','',''] :['','',(2*p)+'°'],true);
+ const asked=dbl?z:x,ans=dbl?2*p:p;
+ const tasks=[{guide:true,q:`(${S}${M}) est la bissectrice de ${z}. Que sait-on des angles ${x} et ${y} ?`,a:'Ils ont la même mesure.',options:['Ils ont la même mesure.','Ils sont complémentaires.','Ils sont opposés par le sommet.'],keep:true,hint:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',corr:`${x} = ${y} : la bissectrice partage ${z} en deux angles de même mesure.`},
+  {q:`Quelle est la mesure de l’angle ${asked} ?`,a:String(ans),unit:'°',hint:dbl?`${z} = ${x} + ${y}, et ces deux angles ont la même mesure.`:`${z} est partagé en deux angles de même mesure : on prend la moitié de ${2*p}°.`,corr:dbl?`${z} = ${p}° + ${p}° = ${2*p}°`:`${x} = ${2*p}° ÷ 2 = ${p}°`}];
+ return {head:`<p>La droite (${S}${M}) est la bissectrice de l’angle ${z}, et ${dbl?x+' = '+p:z+' = '+(2*p)}°. Calcule ${asked}.</p>${f}`,tasks,
+  correction:dbl?L(`(${S}${M}) est la bissectrice de ${z}, donc ${y} = ${x} = ${p}°.`,`${z} = ${x} + ${y}`,`${z} = ${p}° + ${p}°`,box(`${z} = ${2*p}°`)):L(`(${S}${M}) est la bissectrice de ${z}, donc ${x} = ${y}.`,`${x} = ${2*p}° ÷ 2`,box(`${x} = ${p}°`))};}
+function bissEqui(ex){const dd=ex?'2,6':pick(['1,8','2,3','3,1','2,7','3,4','1,9','4,2','3,6']),[S,A,B,M]=ex?['O','A','B','M']:letters(4);
+ const tasks=[{q:`Le point ${M} est sur la bissectrice de ${an(A+S+B)}, à ${dd} cm de la demi-droite [${S}${A}). À quelle distance de [${S}${B}) est-il ?`,a:dd,unit:'cm',hint:'Tous les points de la bissectrice sont à la même distance des deux côtés de l’angle.',corr:`${M} est sur la bissectrice, donc il est à la même distance des deux côtés : ${dd} cm.`},
+  {q:'On trace les trois bissectrices d’un triangle. Elles se coupent en un seul point. Ce point est le centre…',a:'du cercle inscrit dans le triangle',options:['du cercle inscrit dans le triangle','du cercle circonscrit au triangle'],keep:true,hint:'Le cercle circonscrit passe par les trois sommets : son centre est sur les médiatrices. L’autre cercle touche les trois côtés.',corr:'Les trois bissectrices sont concourantes : leur point de concours est le centre du cercle inscrit dans le triangle.'}];
+ return {head:`<p>Observe la figure : la distance d’un point à une droite se mesure sur la perpendiculaire.</p>${equiFig([S,A,B,M],[dd+' cm','?'])}`,tasks,
+  correction:L(`${M} est sur la bissectrice de ${an(A+S+B)}, donc ${M} est à la même distance de [${S}${A}) et de [${S}${B}) :`,box(`${dd} cm`),'Les trois bissectrices d’un triangle se coupent en un point : le centre du cercle inscrit dans le triangle.')};}
+/* « En déduire » (ex. 78 p. 207) : la nature de l'angle plat, puis les angles supplémentaires, puis le calcul. */
+function deduire(ex){const a=ex?137:rnd(95,165),b=180-a;if(!ex&&AV.has(b))return deduire(ex);
+ const [S,A,B,Cc]=ex?['K','E','L','F']:letters(4),x=an(A+S+B),y=an(B+S+Cc),z=an(A+S+Cc);
+ const f=figRays({S:pt(200,185,S,270),W:400,H:215,rays:[{a:180,n:A,na:-90},{a:180-a,n:B},{a:0,n:Cc,na:-90}],marks:[{a1:180-a,a2:180,r:44,col:C.bleu,lab:a+'°',lr:22}]});
+ const rel=['Ils sont adjacents et supplémentaires.','Ils sont adjacents et complémentaires.','Ils sont opposés par le sommet.'];
+ const tasks=[{q:`1. Quelle est la nature de l’angle ${z} ?`,a:'plat',options:['aigu','droit','obtus','plat'],keep:true,hint:`${A}, ${S} et ${Cc} sont alignés et ${S} est entre ${A} et ${Cc}.`,corr:`${z} est un angle plat car ${S} ∈ [${A}${Cc}].`},
+  {q:`2. Que peut-on dire des angles ${x} et ${y} ?`,a:rel[0],options:rel,keep:true,hint:'Ils ont un côté commun, et ensemble ils forment l’angle plat.',corr:`${x} et ${y} sont adjacents et supplémentaires : ensemble, ils forment un angle plat.`},
+  {q:`3. En déduire la mesure de l’angle ${y}.`,a:String(b),unit:'°',hint:'« En déduire » : on utilise la question 2. Deux angles supplémentaires ont une somme de 180°.',corr:`${y} = 180° − ${a}° = ${b}°`}];
+ return {head:`<p>${A}, ${S} et ${Cc} sont des points alignés, et ${x} = ${a}°.</p><p>1. Donner la nature de l’angle ${z}. 2. Que peut-on dire des angles ${x} et ${y} ? 3. En déduire la mesure de l’angle ${y}.</p>${f}`,tasks,
+  correction:L(`1. ${z} est un angle plat car ${S} ∈ [${A}${Cc}].`,`2. ${x} et ${y} sont adjacents et supplémentaires (ensemble, ils forment un angle plat).`,`3. On a : ${x} + ${y} = 180°`,`${a}° + ${y} = 180°`,`${y} = 180° − ${a}°`,box(`${y} = ${b}°`))};}
 /* =================== 6. Bissectrice =================== */
 function bissFig(S,N,a0,p,q,labs,codage,W=400,H=230){const aM=a0+p;
  return figRays({S:pt(S.x,S.y,N[0],a0+(p+q)/2+180),W,H,rays:[{a:a0,n:N[1]},{a:aM,n:N[2],c:C.rouge},{a:a0+p+q,n:N[3]},{a:aM+180,c:C.rouge,dash:true}],
@@ -739,8 +795,8 @@ const MODULES={
  nature:{title:'2. Nature d’un angle',desc:'Dire si un angle est nul, aigu, droit, obtus, plat ou plein, d’après sa mesure ou d’après la figure.',retain:'Aigu : entre 0° et 90°. Droit : 90°. Obtus : entre 90° et 180°. Plat : 180°.',types:[['D’après la mesure',natureMesure],['D’après la figure',natureFigure]]},
  rapporteur:{title:'3. Mesurer avec le rapporteur',desc:'Lire la mesure d’un angle sur le rapporteur, en choisissant la bonne graduation.',retain:'Le centre du rapporteur est sur le sommet, un côté passe par un 0, et je lis la graduation qui part de ce 0. Je vérifie avec la nature de l’angle.',types:[['Mesurer un angle',rapp1],['Plusieurs angles',rapp2]]},
  particuliers:{title:'4. Angles particuliers',desc:'Reconnaître des angles opposés par le sommet, adjacents, correspondants ou alternes-internes, et des angles complémentaires ou supplémentaires.',retain:'Opposés par le sommet : même mesure. Complémentaires : somme de 90°. Supplémentaires : somme de 180°.',types:[['Reconnaître deux angles',paires],['Complémentaires ou supplémentaires ?',compReco],['Calculer la mesure manquante',compCalc]]},
- calculer:{title:'5. Calculer une mesure',desc:'Calculer la mesure d’un angle avec des angles adjacents, un angle plat, un angle droit ou des angles opposés par le sommet.',retain:'J’écris l’égalité entre les angles, je remplace par les mesures connues, puis je calcule.',types:[['Adjacents : la somme',adjSomme],['Adjacents : la différence',adjDiff],['Angle plat, angle droit',platDroit],['Opposés par le sommet',opposes]]},
- bissectrice:{title:'6. Bissectrice',desc:'Reconnaître la bissectrice d’un angle et la tracer au compas.',retain:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',types:[['Reconnaître',bissReco]]}};
+ calculer:{title:'5. Calculer une mesure',desc:'Calculer la mesure d’un angle avec des angles adjacents, un angle plat, un angle droit ou des angles opposés par le sommet.',retain:'J’écris l’égalité entre les angles, je remplace par les mesures connues, puis je calcule.',types:[['Adjacents : la somme',adjSomme],['Adjacents : la différence',adjDiff],['Angle plat, angle droit',platDroit],['Opposés par le sommet',opposes],['En déduire',deduire]]},
+ bissectrice:{title:'6. Bissectrice',desc:'Reconnaître la bissectrice d’un angle et la tracer au compas.',retain:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',types:[['Reconnaître',bissReco],['Calculer avec la bissectrice',bissCalc],['Équidistance et cercle inscrit',bissEqui]]}};
 
 /* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app). */
 function makeSuivi(app,prefix,modules){

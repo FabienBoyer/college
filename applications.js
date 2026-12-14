@@ -47,13 +47,13 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-03";
+window.MISE_A_JOUR = "2026-12-14";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
  * « Chapitre en cours ». Mettre le numero du chapitre, ou supprimer la ligne.
  */
-window.CHAPITRE_EN_COURS = { "6e": 4, "4e": 4, "3e": 5 };
+window.CHAPITRE_EN_COURS = { "6e": 5, "4e": 4, "3e": 5 };
 
 window.APPLICATIONS_ELEVES = [
   {
@@ -89,9 +89,19 @@ window.APPLICATIONS_ELEVES = [
     ajout: "2026-12-01",
     niveau: "6e",
     theme: "Espace et géométrie",
-    description: "Nommer un angle, trouver sa nature, le mesurer avec le rapporteur, reconnaître des angles particuliers, calculer une mesure et utiliser la bissectrice, avec les gestes du rapporteur en animation. Le chapitre se termine par deux D.S. blancs et un permis rapporteur.",
+    description: "Nommer un angle, trouver sa nature, le mesurer avec le rapporteur, reconnaître des angles particuliers, calculer une mesure (avec « en déduire ») et utiliser la bissectrice, son équidistance et le cercle inscrit, avec les gestes du rapporteur en animation. Le chapitre se termine par deux D.S. blancs et un permis rapporteur.",
     parties: ["Cours", "1. Nommer", "2. Nature", "3. Rapporteur", "4. Angles particuliers", "5. Calculer", "6. Bissectrice", "7. D.S. blanc", "Permis rapporteur"],
     url: "apps/angles-rapporteur.html"
+  },
+  {
+    numero: 5,
+    titre: "Additions, soustractions et multiplications",
+    ajout: "2026-12-14",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Le vocabulaire des opérations, le calcul astucieux, les additions à trou, poser une addition ou une soustraction, les ordres de grandeur, multiplier par 10 ou par 0,1, la multiplication posée, les durées et des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Vocabulaire", "2. Calcul astucieux", "3. Additions à trou", "4. Poser", "5. Ordres de grandeur", "6. × 10 ; × 0,1", "7. Multiplication posée", "8. Durées", "9. Problèmes", "10. D.S. blanc"],
+    url: "apps/additions-soustractions-multiplications.html"
   },
   {
     titre: "Automatismes",
@@ -181,8 +191,8 @@ window.APPLICATIONS_ELEVES = [
     ajout: "2026-12-03",
     niveau: "4e",
     theme: "Géométrie",
-    description: "Les carrés et les racines carrées, l’hypoténuse, puis le théorème de Pythagore pour calculer une longueur dans un triangle rectangle, avec la rédaction du cahier.",
-    parties: ["Cours", "1. Carrés et racines", "2. Hypoténuse", "3. Calculer l’hypoténuse", "4. Calculer un côté", "5. D.S. blanc"],
+    description: "Les carrés et les racines carrées, l’hypoténuse, puis le théorème de Pythagore pour calculer une longueur dans un triangle rectangle, avec la rédaction du cahier, et des problèmes à plusieurs triangles. Un des D.S. blancs a la même forme que le D.S. de la classe.",
+    parties: ["Cours", "1. Carrés et racines", "2. Hypoténuse", "3. Calculer l’hypoténuse", "4. Calculer un côté", "5. Problèmes", "6. D.S. blanc"],
     url: "apps/pythagore.html"
   },
   {

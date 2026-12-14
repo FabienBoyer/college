@@ -167,12 +167,12 @@ i.m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-style:italic;t
 details.cours-part{background:var(--card);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}details.cours-part>summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}details.cours-part[open]>summary{margin-bottom:.4em}details.cours-part h3:first-child{margin-top:.4em}
 @media print{.ds-q{break-after:avoid}.ds-item{margin:.5em 0}}
 .rac{white-space:nowrap}.rac>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
-svg.fig.tri{max-width:340px}svg.fig text.pt{font-family:"STIX Two Text",Cambria,serif;font-style:italic;font-size:19px;fill:#1d3a8a}svg.fig text.lg{font-family:"STIX Two Text",Cambria,serif;font-size:16px;fill:#1b2333}
+svg.fig.tri{max-width:340px}.ds-part{color:var(--red);border-bottom:2px solid var(--red);display:inline-block;margin:1.2em 0 .2em}svg.fig text.pt{font-family:"STIX Two Text",Cambria,serif;font-style:italic;font-size:19px;fill:#1d3a8a}svg.fig text.lg{font-family:"STIX Two Text",Cambria,serif;font-size:16px;fill:#1b2333}
 .seyes .mg{position:absolute;left:4px;width:44px;font-family:"Atkinson Hyperlegible",sans-serif;font-size:10px;line-height:32px;color:#b8322a;overflow:visible;white-space:nowrap}
 h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
 .seyes .small{font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
 .scroll-x{overflow-x:auto;margin:.2em 0 .8em}.sqtab th,.sqtab td{min-width:2.2em;font-family:"STIX Two Text",Cambria,serif}.enc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:.4em 0}.hp{margin:.8em 0}.hp summary{cursor:pointer;font-weight:700;color:var(--ink)}.hp[open] summary{margin-bottom:.5em}.racf{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;margin:0 .05em}.racs{width:.8em;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.racb{border-top:1.4px solid currentColor;padding:.12em .1em 0 .12em}
-</style></head><body><div class="wrap"><header><a class="back-home" href="../4e/">← Toutes les applications</a><h1><span>Chapitre 4 : Pythagore et racine carrée</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="sq">1. Carrés et racines</button><button type="button" data-page="voc">2. Hypoténuse</button><button type="button" data-page="hyp">3. Calculer l’hypoténuse</button><button type="button" data-page="side">4. Calculer un côté</button><button type="button" data-page="ds">5. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div><template id="course-source"></template><script>(() => {
+</style></head><body><div class="wrap"><header><a class="back-home" href="../4e/">← Toutes les applications</a><h1><span>Chapitre 4 : Pythagore et racine carrée</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="sq">1. Carrés et racines</button><button type="button" data-page="voc">2. Hypoténuse</button><button type="button" data-page="hyp">3. Calculer l’hypoténuse</button><button type="button" data-page="side">4. Calculer un côté</button><button type="button" data-page="pb">5. Problèmes</button><button type="button" data-page="ds">6. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div><template id="course-source"></template><script>(() => {
 'use strict';
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
@@ -330,6 +330,84 @@ function pythExercise(kind,level,example){
 }
 const hypExercise=(l=1,e=false)=>pythExercise('hyp',l,e),sideExercise=(l=1,e=false)=>pythExercise('side',l,e);
 
+
+/* 5. Problèmes : figures avec plusieurs triangles, comme dans le cahier (ex. 25 a p. 242, le quadrilatère,
+   l'arbre cassé, le triangle équilatéral). Une figure à main levée par niveau. */
+function pbFig(P,segs,rights,labs,o={}){
+ const xs=Object.values(P).map(p=>p[0]),ys=Object.values(P).map(p=>p[1]),W=320,H=o.H||220,M=38;
+ const x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1,s=Math.min((W-2*M)/w,(H-2*M)/h);
+ const dx=(W-s*w)/2,dy=(H-s*h)/2,Q={};for(const k in P)Q[k]=[dx+(P[k][0]-x0)*s,dy+(P[k][1]-y0)*s];
+ const G=[Object.values(Q).reduce((a,p)=>a+p[0],0)/xs.length,Object.values(Q).reduce((a,p)=>a+p[1],0)/ys.length];
+ const f=n=>n.toFixed(1),out=(p,d,c=G)=>{const vx=p[0]-c[0],vy=p[1]-c[1],n=Math.hypot(vx,vy)||1;return [p[0]+d*vx/n,p[1]+d*vy/n];};
+ const unit=(a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],n=Math.hypot(vx,vy);return [vx/n,vy/n];};
+ const txt=(p,t,cls)=>`<text x="${f(p[0])}" y="${f(p[1])}" class="${cls}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+ let g='';
+ if(o.fill)g+=`<polygon points="${o.fill.map(k=>f(Q[k][0])+','+f(Q[k][1])).join(' ')}" fill="#f6f8fe"/>`;
+ for(const [a,b,dash] of segs)g+=`<line x1="${f(Q[a][0])}" y1="${f(Q[a][1])}" x2="${f(Q[b][0])}" y2="${f(Q[b][1])}" stroke="#1d3a8a" stroke-width="2"${dash?' stroke-dasharray="7 5"':''}/>`;
+ for(const [v,a,b] of rights){const u1=unit(Q[v],Q[a]),u2=unit(Q[v],Q[b]),c=12,V=Q[v];g+=`<polyline points="${[[V[0]+c*u1[0],V[1]+c*u1[1]],[V[0]+c*(u1[0]+u2[0]),V[1]+c*(u1[1]+u2[1])],[V[0]+c*u2[0],V[1]+c*u2[1]]].map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="#1d3a8a" stroke-width="1.6"/>`;}
+ for(const k in Q){const c=o.lc&&o.lc[k];g+=txt(c?[Q[k][0]+c[0],Q[k][1]+c[1]]:out(Q[k],16),k,'pt');}
+ for(const [a,b,t,d,fx] of labs){const m=[(Q[a][0]+Q[b][0])/2,(Q[a][1]+Q[b][1])/2];if(fx){g+=txt([m[0]+fx[0],m[1]+fx[1]],t,'lg');continue;}const n=unit(Q[a],Q[b]);let nx=-n[1],ny=n[0];const toG=(G[0]-m[0])*nx+(G[1]-m[1])*ny;if(toG>0){nx=-nx;ny=-ny;}const D=d??17;g+=txt([m[0]+D*nx,m[1]+D*ny],t,'lg');}
+ return `<svg class="fig tri" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt||'Figure'}">${g}</svg>`;
+}
+const SHARED=[[12,[9,15],[5,13]],[12,[16,20],[5,13]],[8,[6,10],[15,17]],[24,[7,25],[10,26]],[24,[18,30],[7,25]],[15,[8,17],[20,25]],[20,[15,25],[21,29]],[9,[12,15],[40,41]],[6,[8,10],[4.5,7.5]],[16,[12,20],[30,34]]];
+function pbExercise(level=1,example=false){
+ const u='cm';
+ if(level===1){
+  /* Ex. 25 a p. 242 : la hauteur [AH] partage ABC en deux triangles rectangles en H. */
+  let [h,[bh,ab],[hc,ac]]=example?[8,[15,17],[6,10]]:pick(SHARED);if(!example&&R(0,1))[[bh,ab],[hc,ac]]=[[hc,ac],[bh,ab]];
+  const t1=tri('AHB',1),t2=tri('AHC',1),d1=redac({t:t1,u,kind:'hyp',a:h,b:bh,c:ab}),d2=redac({t:t2,u,kind:'side',a:h,b:hc,c:ac});
+  const fig=pbFig({A:[bh,0],B:[0,h],H:[bh,h],C:[bh+hc,h]},[['A','B'],['B','C'],['C','A'],['A','H']],[['H','C','A']],[['A','H',fmt(h)+' '+u,0,[-26,0]],['B','H',fmt(bh)+' '+u],['A','C',fmt(ac)+' '+u],['A','B','?'],['H','C','?']],{fill:['A','B','C'],alt:'Triangle ABC et sa hauteur [AH]',lc:{H:[0,18]}});
+  const trs=['AHB rectangle en H','ABC rectangle en A','AHC rectangle en H'];
+  return {head:`<p>Sur la figure, H est un point de [BC] et (AH) est perpendiculaire à (BC). On donne AH = ${fmt(h)} ${u}, BH = ${fmt(bh)} ${u} et AC = ${fmt(ac)} ${u}.</p><p>Calcule AB, puis CH.</p>${fig}${figNote}`,tasks:[
+   {q:'Pour calculer AB, dans quel triangle rectangle se place-t-on ?',options:trs,a:trs[0],hint:'Cherche un triangle qui a un angle droit codé et qui contient le côté [AB].',corr:'Le triangle AHB est rectangle en H et contient [AB]. On ne sait pas si ABC est rectangle.'},
+   {q:'Combien vaut AB², en cm² ?',a:d1.N,hint:`[AB] est l’hypoténuse du triangle AHB : AB² = AH² + BH².`,corr:`AB² = ${fmt(h)} × ${fmt(h)} + ${fmt(bh)} × ${fmt(bh)} = ${fmt(fix(h*h))} + ${fmt(fix(bh*bh))} = ${fmt(d1.N)}.`},
+   {q:'Combien mesure AB, en cm ?',a:ab,hint:`AB est le nombre positif dont le carré est ${fmt(d1.N)}.`,corr:`AB = ${rad(fmt(d1.N))} = ${fmt(ab)} cm.`},
+   {q:'Pour calculer CH, dans quel triangle rectangle se place-t-on ?',options:trs,a:trs[2],hint:'Cherche un triangle rectangle qui contient [CH] et dont on connaît deux longueurs.',corr:'Le triangle AHC est rectangle en H. On connaît AH et AC, son hypoténuse.'},
+   {q:'Combien mesure CH, en cm ?',qAlone:'Combien mesure CH, en cm ? (Calcule aussi AB sur ton cahier.)',a:hc,hint:`[AC] est l’hypoténuse : AH² + CH² = AC², donc CH² = ${fmt(fix(ac*ac))} − ${fmt(fix(h*h))}.`,corr:`CH² = ${fmt(fix(ac*ac))} − ${fmt(fix(h*h))} = ${fmt(d2.N)}, donc CH = ${rad(fmt(d2.N))} = ${fmt(hc)} cm.`}],
+   correction:`<p><b>Calcul de AB</b></p>${d1.html}<p><b>Calcul de CH</b></p>${d2.html}`};
+ }
+ if(level===2){
+  /* Le quadrilatère : on calcule d'abord BD dans ABD, puis DC dans BCD en gardant BD² en valeur exacte. */
+  let ab,ad,bc,N,M;
+  if(example){ab=4;ad=7;bc=10;}else do{ab=R(3,9);ad=R(4,12);bc=R(Math.ceil(Math.sqrt(ab*ab+ad*ad))+2,16);}while(isSq(ab*ab+ad*ad)||isSq(bc*bc-ab*ab-ad*ad)||ab===ad);
+  N=ab*ab+ad*ad;M=bc*bc-N;const dc=Math.sqrt(M),bd=Math.sqrt(N);
+  const fig=pbFig({A:[0,0],D:[ad,0],B:[0,ab],C:[ad+dc*ab/bd,dc*ad/bd]},[['A','D'],['A','B'],['B','D'],['D','C'],['B','C']],[['A','D','B'],['D','B','C']],[['A','B',ab+' cm'],['A','D',ad+' cm'],['B','C',bc+' cm'],['D','C','?']],{alt:'Quadrilatère ABCD partagé par la diagonale [BD]'});
+  const L1=[`<span class="mg">①</span>Je sais que ABD est un triangle rectangle en A.`,'Le théorème de Pythagore me permet d’écrire : BD² = AB² + AD²',`BD² = ${ab} cm × ${ab} cm + ${ad} cm × ${ad} cm`,`BD² = ${ab*ab} cm² + ${ad*ad} cm²`,`BD² = ${N} cm²`,`BD est une longueur, donc la seule solution possible est BD = ${rad(N+' cm²')} = ${rad(N)} cm (valeur exacte).`];
+  const L2=[`<span class="mg">②</span>Je sais que BCD est un triangle rectangle en D.`,'Le théorème de Pythagore me permet d’écrire : BC² = BD² + DC²',`(${bc} cm)² = (${rad(N)} cm)² + DC²`,`${bc*bc} cm² = ${N} cm² + DC²`,`DC² = ${bc*bc} cm² − ${N} cm²`,`DC² = ${M} cm²`,`DC est une longueur, donc la seule solution possible est DC = ${rad(M)} cm.`,`À la calculatrice : ${rad(M)} ≈ ${dec3(dc)}…`,box(`DC ≈ ${fmt(r1(dc))} cm`)+' <span class="small">(arrondi au mm)</span>'];
+  const first=['BD, dans le triangle ABD','DC, dans le triangle BCD','AC, dans le triangle ABC'];
+  return {head:`<p>Le triangle ABD est rectangle en A et le triangle BCD est rectangle en D. On donne AB = ${ab} cm, AD = ${ad} cm et BC = ${bc} cm.</p><p>Calcule DC, arrondie au mm.</p>${fig}${figNote}`,tasks:[
+   {q:'On ne peut pas calculer DC tout de suite. Quelle longueur calcule-t-on d’abord ?',options:first,a:first[0],hint:'Dans le triangle BCD, on ne connaît que BC. Il faut d’abord calculer BD, qui est aussi un côté du triangle ABD.',corr:'On calcule d’abord BD dans le triangle ABD, rectangle en A, puis DC grâce à BD.'},
+   {q:'Combien vaut BD², en cm² ?',a:N,hint:`[BD] est l’hypoténuse du triangle ABD : BD² = AB² + AD².`,corr:`BD² = ${ab*ab} + ${ad*ad} = ${N}, donc BD = ${rad(N)} cm.`},
+   {q:'Dans le triangle BCD, quelle valeur de BD² utilise-t-on pour la suite ?',options:[`BD² = ${N}, la valeur exacte`,`BD² ≈ ${fmt(r1(bd))} × ${fmt(r1(bd))}, avec BD arrondi`],a:`BD² = ${N}, la valeur exacte`,hint:'Un arrondi fait une petite erreur. On garde la valeur exacte jusqu’au bout et on n’arrondit qu’à la fin.',corr:`On garde la valeur exacte : (${rad(N)})² = ${N}.`},
+   {q:'Combien vaut DC², en cm² ?',a:M,hint:`[BC] est l’hypoténuse du triangle BCD : BC² = BD² + DC², donc DC² = ${bc*bc} − ${N}.`,corr:`DC² = ${bc*bc} − ${N} = ${M}.`},
+   {q:'Donne DC arrondie au mm, en cm.',qAlone:'Combien mesure DC, arrondie au mm ? Donne ta réponse en cm.',a:r1(dc),hint:'Tape la touche √ puis le nombre. Arrondir au mm, c’est arrondir au dixième de cm.',corr:`${rad(M)} ≈ ${dec3(dc)}…, donc DC ≈ ${fmt(r1(dc))} cm.`}],
+   correction:lines(L1)+lines(L2)};
+ }
+ if(level===3){
+  /* L'arbre cassé : on calcule la partie tombée [CS], puis on ajoute le tronc restant [PC]. */
+  let pc,ps;if(example){pc=6;ps=8;}else if(R(0,1)){const tr=pick([[5,12],[9,12],[8,15],[6,8],[12,16],[7,24]]);[pc,ps]=tr;}else{pc=pick([2,2.5,3,3.5,4,4.5,5,6]);ps=R(7,18);}
+  const t=tri('PCS',0),d=redac({t,u:'m',kind:'hyp',a:pc,b:ps,c:Math.sqrt(pc*pc+ps*ps)});
+  const cs=d.exact?Math.round(d.v*100)/100:r1(d.v),tot=fix(pc+cs);
+  const fig=pbFig({C:[0,0],P:[0,pc],S:[ps,pc]},[['C','P'],['P','S'],['C','S']],[['P','S','C']],[['C','P',fmt(pc)+' m'],['P','S',fmt(ps)+' m'],['C','S','?']],{alt:'L’arbre cassé : tronc [PC] et partie tombée [CS]',H:180});
+  return {head:`<p>Dans un jardin, un arbre s’est cassé en deux et sa partie haute touche le sol. [PC] est le tronc restant et [CS] la partie tombée. Le triangle PCS est rectangle en P, PC = ${fmt(pc)} m et PS = ${fmt(ps)} m.</p><p>Quelle était la hauteur de l’arbre avant qu’il se casse ?${d.exact?'':' Donne la valeur arrondie au dixième.'}</p>${fig}${figNote}`,tasks:[
+   {q:'Quelle est l’hypoténuse du triangle PCS ?',options:hypOpts(t),a:'[CS]',hint:'L’angle droit est en P. L’hypoténuse est le côté qui ne passe pas par P.',corr:'L’hypoténuse est [CS] : c’est la partie tombée de l’arbre.'},
+   {q:'Combien vaut CS², en m² ?',a:d.N,hint:'CS² = PC² + PS².',corr:`CS² = ${fmt(fix(pc*pc))} + ${fmt(fix(ps*ps))} = ${fmt(d.N)}.`},
+   {q:`Combien mesure CS, en m${d.exact?'':', arrondi au dixième'} ?`,a:cs,hint:`CS = ${rad(fmt(d.N))} : utilise la touche √ de la calculatrice.`,corr:`CS ${d.exact?'=':'≈'} ${fmt(cs)} m.`},
+   {q:`Quelle était la hauteur de l’arbre, en m${d.exact?'':', arrondie au dixième'} ?`,a:tot,hint:'Avant de casser, l’arbre était fait du tronc restant et de la partie tombée : on additionne PC et CS.',corr:`${fmt(pc)} m + ${fmt(cs)} m = ${fmt(tot)} m.`}],
+   correction:d.html+lines([`Avant de casser, l’arbre mesurait PC + CS ${d.exact?'=':'≈'} ${fmt(pc)} m + ${fmt(cs)} m.`,box(`L’arbre mesurait ${d.exact?'':'environ '}${fmt(tot)} m.`)])};
+ }
+ /* Niveau 4 : le triangle équilatéral et sa hauteur. */
+ const c=example?10:pick([4,6,8,12,14,5,7,9,3]),hc=c/2,t=tri('AHC',1,true),d=redac({t,u,kind:'side',a:hc,b:Math.sqrt(c*c-hc*hc),c});
+ const fig=pbFig({A:[1,0],B:[0,Math.sqrt(3)],C:[2,Math.sqrt(3)],H:[1,Math.sqrt(3)]},[['A','B'],['B','C'],['C','A'],['A','H',true]],[['H','C','A']],[['A','B',fmt(c)+' cm'],['A','C',fmt(c)+' cm'],['B','C',fmt(c)+' cm']],{alt:'Triangle équilatéral ABC et la droite (AH)',lc:{H:[0,18]}});
+ const why=['Dans un triangle équilatéral, la médiane (AH) est aussi une hauteur, donc (AH) ⊥ (BC).','H est le milieu de [BC], donc l’angle en H est droit.','AB = AC, donc l’angle en H est droit.'];
+ return {head:`<p>ABC est un triangle équilatéral de côté ${fmt(c)} cm. H est le milieu de [BC].</p><p>Calcule AH, arrondie au mm.</p>${fig}${figNote}`,tasks:[
+  {q:'Pourquoi le triangle AHC est-il rectangle en H ?',options:why,a:why[0],hint:'Dans un triangle équilatéral, les médiatrices, les hauteurs et les médianes sont confondues.',corr:why[0]},
+  {q:'Combien mesure HC, en cm ?',a:hc,hint:'H est le milieu de [BC].',corr:`H est le milieu de [BC], donc HC = ${fmt(c)} ÷ 2 = ${fmt(hc)} cm.`},
+  {q:'Combien vaut AH², en cm² ?',a:d.N,hint:`[AC] est l’hypoténuse : AC² = AH² + HC², donc AH² = ${fmt(fix(c*c))} − ${fmt(fix(hc*hc))}.`,corr:`AH² = ${fmt(fix(c*c))} − ${fmt(fix(hc*hc))} = ${fmt(d.N)}.`},
+  {q:'Donne AH arrondie au mm, en cm.',qAlone:'Combien mesure AH, arrondie au mm ? Donne ta réponse en cm.',a:r1(d.v),hint:'Tape la touche √ puis le nombre. Arrondir au mm, c’est arrondir au dixième de cm.',corr:`${rad(fmt(d.N))} ≈ ${dec3(d.v)}…, donc AH ≈ ${fmt(r1(d.v))} cm.`}],
+  correction:lines([why[0],`H est le milieu de [BC], donc HC = ${fmt(hc)} cm.`])+d.html};
+}
+
 /* Cours : repris du cahier (4e1 et 4e2), scindé par notion. */
 function course(){
  const ex1=redac({t:tri('ABC',1),u:'cm',kind:'hyp',a:12,b:5,c:13}),ex2=redac({t:tri('ABC',2),u:'m',kind:'side',a:15,b:8,c:17}),ex3=redac({t:tri('ABC',1),u:'cm',kind:'hyp',a:2,b:5,c:Math.sqrt(29)});
@@ -363,23 +441,42 @@ ${triFig(tri('ABC',0),{BC:'hypoténuse'},3,2.2,{th:0,mir:0,d:30})}
 <div class="seyes"><h4>Exemple 2</h4>${ex3.html}</div>
 <h4 class="cahier">Exercice fait en classe</h4>
 <p><i>DEF est un triangle rectangle en D tel que DE = 8 cm et DF = 15 cm. Calculer EF.</i></p>
-<div class="seyes"><h4>Exercice 6 p. 137</h4><p>Je sais que le triangle DEF est rectangle en D.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>EF² = ED² + DF²</p><p><span class="mg">D’où :</span>EF² = 8 cm × 8 cm + 15 cm × 15 cm</p><p>EF² = 64 cm² + 225 cm²</p><p>EF² = 289 cm²</p><p>Enfin, la seule solution possible est EF = ${rad('289 cm²')}.</p><p><span class="box">EF = 17 cm</span></p></div></section>
+<div class="seyes"><h4>Exercice 6 p. 137</h4><p>Je sais que le triangle DEF est rectangle en D.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>EF² = ED² + DF²</p><p><span class="mg">D’où :</span>EF² = 8 cm × 8 cm + 15 cm × 15 cm</p><p>EF² = 64 cm² + 225 cm²</p><p>EF² = 289 cm²</p><p>EF est une longueur, donc la seule solution possible est EF = ${rad('289 cm²')}.</p><p><span class="box">EF = 17 cm</span></p></div></section>
 <section data-mod="side"><h3>4. Calculer un côté de l’angle droit</h3>
 <p>Le triangle ABC est rectangle en C, avec AB = 17 m et CA = 15 m. On calcule BC.</p>${triFig(tB,{AC:'15 m',AB:'17 m',BC:'?'},15,8,{th:0,mir:1})}
 <div class="seyes"><h4>Exemple 3</h4>${ex2.html}</div>
 <p>On écrit l’égalité de Pythagore de la même façon. Comme l’hypoténuse est connue, on termine par une soustraction.</p>
 <h4 class="cahier">Exercices faits en classe</h4>
 <p><i>MAT est un triangle rectangle en A tel que MT = 12,5 cm et AT = 7,5 cm. Calculer MA.</i></p>
-<div class="seyes"><h4>Exercice 7 p. 137</h4><p>Je sais que MAT est un triangle rectangle en <span class="op">A</span>.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>MT² = M<span class="op">A</span>² + <span class="op">A</span>T²</p><p><span class="mg">D’où :</span>12,5 cm × 12,5 cm = MA² + 7,5 cm × 7,5 cm</p><p>156,25 cm² = MA² + 56,25 cm²</p><p>MA² = 156,25 cm² − 56,25 cm²</p><p>MA² = 100 cm²</p><p>Enfin, la seule solution possible est MA = ${rad('100 cm²')}.</p><p><span class="box">MA = 10 cm</span></p></div>
+<div class="seyes"><h4>Exercice 7 p. 137</h4><p>Je sais que MAT est un triangle rectangle en <span class="op">A</span>.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>MT² = M<span class="op">A</span>² + <span class="op">A</span>T²</p><p><span class="mg">D’où :</span>12,5 cm × 12,5 cm = MA² + 7,5 cm × 7,5 cm</p><p>156,25 cm² = MA² + 56,25 cm²</p><p>MA² = 156,25 cm² − 56,25 cm²</p><p>MA² = 100 cm²</p><p>MA est une longueur, donc la seule solution possible est MA = ${rad('100 cm²')}.</p><p><span class="box">MA = 10 cm</span></p></div>
 <p><i>RST est un triangle rectangle en R tel que ST = 3 m et SR = 2 m. Calculer RT, arrondi au dixième si nécessaire.</i></p>
-<div class="seyes"><h4>Exercice 8 p. 137</h4><p>Je sais que RST est un triangle rectangle en <span class="op">R</span>.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>ST² = S<span class="op">R</span>² + <span class="op">R</span>T²</p><p><span class="mg">D’où :</span>3 m × 3 m = 2 m × 2 m + RT²</p><p>9 m² = 4 m² + RT²</p><p>RT² = 9 m² − 4 m²</p><p>RT² = 5 m²</p><p>Enfin, la seule solution possible est RT = ${rad('5 m²')}.</p><p><span class="box">RT = ${rad('5')} m</span></p><p>RT ≈ 2,2 m (arrondi au dixième)</p></div></section>`;
+<div class="seyes"><h4>Exercice 8 p. 137</h4><p>Je sais que RST est un triangle rectangle en <span class="op">R</span>.</p><p>Le théorème de Pythagore me permet d’écrire :</p><p>ST² = S<span class="op">R</span>² + <span class="op">R</span>T²</p><p><span class="mg">D’où :</span>3 m × 3 m = 2 m × 2 m + RT²</p><p>9 m² = 4 m² + RT²</p><p>RT² = 9 m² − 4 m²</p><p>RT² = 5 m²</p><p>RT est une longueur, donc la seule solution possible est RT = ${rad('5 m²')}.</p><p><span class="box">RT = ${rad('5')} m</span></p><p>RT ≈ 2,2 m (arrondi au dixième)</p></div></section>
+<section data-mod="pb"><h3>5. Problèmes : plusieurs triangles</h3>
+<div class="retenir"><b>À retenir</b>Le théorème de Pythagore permet, dans un triangle rectangle, de calculer la 3<sup>e</sup> longueur quand on en connaît 2. Dans une figure avec plusieurs triangles, on cherche le triangle rectangle qui contient la longueur cherchée. S’il manque une longueur, on la calcule d’abord dans un autre triangle.</div>
+<h4 class="cahier">Exercice 25 a p. 242</h4>
+<p><i>Utiliser la figure pour calculer AB et HC.</i></p>${pbFig({A:[9,0],B:[0,12],H:[9,12],C:[14,12]},[['A','B'],['B','C'],['C','A'],['A','H']],[['H','C','A']],[['A','H','12 cm',0,[-28,0]],['B','H','9 cm'],['A','C','13 cm'],['A','B','?'],['H','C','?']],{fill:['A','B','C'],lc:{H:[0,18]}})}
+<div class="seyes"><h4>Calcul de AB</h4>${redac({t:tri('AHB',1),u:'cm',kind:'hyp',a:12,b:9,c:15}).html}</div>
+<div class="seyes"><h4>Calcul de HC</h4>${redac({t:tri('AHC',1),u:'cm',kind:'side',a:12,b:5,c:13}).html}</div>
+<h4 class="cahier">Le quadrilatère</h4>
+<p><i>Le triangle ABD est rectangle en A et le triangle BCD est rectangle en D, avec AB = 8 cm, AD = 5 cm et BC = 12 cm. Calculer CD arrondi au mm.</i></p>${pbFig({A:[0,0],D:[5,0],B:[0,8],C:[5+Math.sqrt(55)*8/Math.sqrt(89),Math.sqrt(55)*5/Math.sqrt(89)]},[['A','D'],['A','B'],['B','D'],['D','C'],['B','C']],[['A','D','B'],['D','B','C']],[['A','B','8 cm'],['A','D','5 cm'],['B','C','12 cm'],['D','C','?']])}
+<p>① On calcule DB dans le triangle ABD. ② On calcule CD grâce à DB, dans le triangle BCD.</p>
+<div class="seyes"><h4>Le quadrilatère</h4><p><span class="mg">①</span>Je sais que ABD est un triangle rectangle en A.</p><p>Le théorème de Pythagore me permet d’écrire : BD² = AB² + AD²</p><p>BD² = 8 cm × 8 cm + 5 cm × 5 cm</p><p>BD² = 64 cm² + 25 cm²</p><p>BD² = 89 cm²</p><p>BD est une longueur, donc la seule solution possible est BD = ${rad('89')} cm (valeur exacte).</p><p><span class="mg">②</span>Je sais que BCD est un triangle rectangle en D.</p><p>Le théorème de Pythagore me permet d’écrire : BC² = BD² + DC²</p><p>(12 cm)² = (${rad('89')} cm)² + DC²</p><p>144 cm² = 89 cm² + DC²</p><p>DC² = 144 cm² − 89 cm²</p><p>DC² = 55 cm²</p><p>DC est une longueur, donc la seule solution possible est DC = ${rad('55')} cm.</p><p><span class="box">DC ≈ 7,4 cm</span> (arrondi au mm)</p></div>
+<p>On garde la valeur exacte ${rad('89')} pour la suite : (${rad('89')})² = 89. On n’arrondit qu’à la fin.</p>
+<h4 class="cahier">Le triangle équilatéral</h4>
+<p><i>ABC est un triangle équilatéral de côté 6 cm et H est le milieu de [BC]. Calculer AH arrondi au mm.</i></p>
+<p>Dans un triangle équilatéral, les médiatrices, les hauteurs et les médianes sont confondues. Donc (AH) est une hauteur, car c’est une médiane, et (AH) ⊥ (BC). Le triangle AHC est rectangle en H, et HC = 3 cm car H est le milieu de [BC].</p>
+<div class="seyes"><h4>Calcul de AH</h4>${redac({t:tri('AHC',1,true),u:'cm',kind:'side',a:3,b:Math.sqrt(27),c:6}).html}</div>
+<h4 class="cahier">L’arbre cassé</h4>
+<p><i>Un arbre s’est cassé en deux. Le tronc restant [PC] mesure 4,5 m et le haut de l’arbre touche le sol à 17 m du pied P. Quelle était la hauteur de l’arbre ?</i></p>
+<div class="seyes"><h4>L’arbre cassé</h4>${redac({t:tri('PCS',0),u:'m',kind:'hyp',a:4.5,b:17,c:Math.sqrt(309.25)}).html}<p>Avant de casser, l’arbre mesurait 4,5 m + 17,6 m ≈ 22,1 m, soit <span class="box">22 m environ</span> (arrondi au mètre).</p></div></section>`;
 }
 
 const MODULES={
  sq:{title:'1. Carrés et racines carrées',desc:'Calculer un carré et la racine carrée d’un carré parfait, encadrer une racine carrée entre deux entiers, puis en donner une valeur approchée à la calculatrice.',retain:'Le carré d’un nombre, c’est ce nombre multiplié par lui-même : 6² = 6 × 6 = 36. La racine carrée d’un nombre positif est le nombre positif dont le carré est ce nombre : √36 = 6. Pour encadrer √8, on place 8 entre deux carrés parfaits consécutifs : 4 < 8 < 9, donc 2 < √8 < 3.',gen:sqExercise,levels:[[1,'1. Carré d’un nombre'],[2,'2. Racine d’un carré parfait'],[3,'3. Encadrer à l’unité'],[4,'4. Valeur approchée']]},
  voc:{title:'2. Hypoténuse et égalité de Pythagore',desc:'Repérer l’angle droit et l’hypoténuse, puis écrire l’égalité de Pythagore.',retain:'L’hypoténuse est le côté opposé à l’angle droit. Si ABC est rectangle en A, alors AB² + AC² = BC² : le carré de l’hypoténuse est seul d’un côté du signe =. La lettre de l’angle droit est dans les deux autres côtés, jamais dans l’hypoténuse.',gen:vocExercise,levels:[[1,'1. Avec une figure codée'],[2,'2. Avec l’énoncé seul']]},
  hyp:{title:'3. Calculer l’hypoténuse',desc:'On connaît les deux côtés de l’angle droit : on additionne leurs carrés.',retain:'On écrit « Je sais que… », puis l’égalité de Pythagore. On remplace par les longueurs, on calcule, puis on prend la racine carrée.',gen:hypExercise,levels:[[1,'1. Le résultat tombe juste'],[2,'2. Valeur exacte et arrondi']]},
- side:{title:'4. Calculer un côté de l’angle droit',desc:'On connaît l’hypoténuse et un autre côté : on termine par une soustraction.',retain:'On écrit l’égalité de Pythagore avec la longueur cherchée en premier. Pour trouver son carré, on soustrait : carré de l’hypoténuse moins carré du côté connu.',gen:sideExercise,levels:[[1,'1. Le résultat tombe juste'],[2,'2. Valeur exacte et arrondi']]}
+ side:{title:'4. Calculer un côté de l’angle droit',desc:'On connaît l’hypoténuse et un autre côté : on termine par une soustraction.',retain:'On écrit l’égalité de Pythagore avec la longueur cherchée en premier. Pour trouver son carré, on soustrait : carré de l’hypoténuse moins carré du côté connu.',gen:sideExercise,levels:[[1,'1. Le résultat tombe juste'],[2,'2. Valeur exacte et arrondi']]},
+ pb:{title:'5. Problèmes : plusieurs triangles',desc:'Des figures avec deux triangles rectangles, comme dans le cahier : la hauteur d’un triangle, le quadrilatère, l’arbre cassé et le triangle équilatéral.',retain:'On cherche le triangle rectangle qui contient la longueur demandée. S’il manque une longueur, on la calcule d’abord dans un autre triangle, et on garde la valeur exacte jusqu’au bout.',gen:pbExercise,levels:[[1,'1. Deux triangles accolés'],[2,'2. Le quadrilatère'],[3,'3. L’arbre cassé'],[4,'4. Le triangle équilatéral']]}
 };
 
 /* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app).
@@ -425,7 +522,7 @@ function makeSuivi(app,prefix,modules){
    return sec;}
  };
 }
-const SUIVI=makeSuivi('pythagore','PT',[['sq','1. Carrés et racines carrées'],['voc','2. Hypoténuse et égalité'],['hyp','3. Calculer l’hypoténuse'],['side','4. Calculer un côté de l’angle droit']]);
+const SUIVI=makeSuivi('pythagore','PT',[['sq','1. Carrés et racines carrées'],['voc','2. Hypoténuse et égalité'],['hyp','3. Calculer l’hypoténuse'],['side','4. Calculer un côté de l’angle droit'],['pb','5. Problèmes']]);
 const VIEW={page:'home',mode:'exemple',level:1};
 function go(id){if(id!==VIEW.page)VIEW.level=1;VIEW.page=id;render();window.scrollTo({top:0});}
 function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}
@@ -475,6 +572,37 @@ function dsData(variant){
   return {title,pts,head:`<p>Le triangle ${P.t.name} est rectangle en ${P.t.r}. On donne ${given}. Calcule ${d.unk}${d.exact?'':' : donne la valeur exacte, puis la valeur arrondie au dixième'}.</p>${triFig(P.t,lab,P.a,P.b,o)}`,items:[
    {q:`<span class="m">${d.unk}² = … ${u}²</span>`,a:d.N,corr:d.html,w:pts/2},
    {q:`<span class="m">${d.unk} ${d.exact?'=':'≈'} … ${u}</span>${d.exact?'':' (arrondi au dixième)'}`,a:d.exact?Math.round(d.v*100)/100:r1(d.v),corr:'',w:pts/2}]};};
+ if(variant==='C'){
+  /* Sujet C : même forme que le D.S. de la classe (partie 1 sans calculatrice, partie 2 avec), autres nombres. */
+  const rel=(q,a,c)=>num(`<span class="m">${q}</span>`,a,c,1);
+  const P3={t:tri('PCS',0),u:'m',kind:'hyp',a:5,b:12,c:13},d3=redac(P3);
+  const P4={t:tri('EFG',1),u:'cm',kind:'side',a:3,b:Math.sqrt(91),c:10},d4=redac(P4);
+  const P5={t:tri('OAD',1,true),u:'cm',kind:'side',a:3,b:4,c:5},d5=redac(P5);
+  const cone=`<svg class="fig tri" viewBox="0 0 300 230" role="img" aria-label="Cornet en forme de cône"><ellipse cx="150" cy="40" rx="80" ry="18" fill="#f6f8fe" stroke="#1d3a8a" stroke-width="2"/><line x1="70" y1="40" x2="150" y2="205" stroke="#1d3a8a" stroke-width="2"/><line x1="230" y1="40" x2="150" y2="205" stroke="#1d3a8a" stroke-width="2"/><line x1="150" y1="40" x2="150" y2="205" stroke="#1d3a8a" stroke-width="1.6" stroke-dasharray="6 5"/><line x1="150" y1="40" x2="230" y2="40" stroke="#1d3a8a" stroke-width="1.6"/><polyline points="150,52 162,52 162,40" fill="none" stroke="#1d3a8a" stroke-width="1.4"/><text x="150" y="222" class="pt" text-anchor="middle">O</text><text x="138" y="30" class="pt" text-anchor="middle">A</text><text x="246" y="40" class="pt" text-anchor="middle" dominant-baseline="central">D</text><text x="192" y="54" class="lg" text-anchor="middle">3 cm</text><text x="218" y="130" class="lg" text-anchor="middle">5 cm</text></svg>`;
+  return [
+   {part:'Partie 1 · Sans calculatrice (15 minutes)',title:'Encadrer une racine carrée',pts:3,head:'<p>Encadre chacun des nombres suivants entre deux nombres entiers consécutifs. Sur ta feuille, justifie avec les carrés parfaits.</p>',items:[{...encI(35,[1,0,3,2]),w:1},{...encI(75,[2,3,0,1]),w:1},{...encI(150,[0,2,1,3]),w:1}]},
+   {title:'Calculer avec des nombres relatifs',pts:5,head:'<p>Calcule les expressions suivantes. Sur ta feuille, écris les étapes.</p>',items:[
+    rel('−6 + 11 − (−4)',9,['−6 + 11 − (−4) = −6 + 11 + 4','−6 + 11 − (−4) = 9']),
+    rel('(−5) × (−7) − 50',-15,['(−5) × (−7) − 50 = 35 − 50','(−5) × (−7) − 50 = −15']),
+    rel('−56 ÷ 8 × (−3)',21,['On calcule de gauche à droite.','−56 ÷ 8 × (−3) = −7 × (−3)','−56 ÷ 8 × (−3) = 21']),
+    rel('9 − 3 × (−5)',24,['La multiplication est prioritaire.','9 − 3 × (−5) = 9 + 15','9 − 3 × (−5) = 24']),
+    rel('(−6) × 4 + (−20) ÷ (−5)',-20,['(−6) × 4 + (−20) ÷ (−5) = −24 + 4','(−6) × 4 + (−20) ÷ (−5) = −20'])]},
+   {part:'Partie 2 · Avec la calculatrice',title:'L’arbre cassé',pts:3,head:`<p>Dans un parc, un arbre s’est cassé en deux et sa partie haute touche le sol. [PC] est le tronc restant et [CS] la partie tombée. Le triangle PCS est rectangle en P, PC = 5 m et PS = 12 m. Quelle était la hauteur de l’arbre avant qu’il se casse ?</p>${pbFig({C:[0,0],P:[0,5],S:[12,5]},[['C','P'],['P','S'],['C','S']],[['P','S','C']],[['C','P','5 m'],['P','S','12 m'],['C','S','?']],{H:170})}`,items:[
+    {q:'<span class="m">CS² = … m²</span>',a:169,corr:d3.html,w:1},
+    {q:'<span class="m">CS = … m</span>',a:13,corr:'',w:1},
+    {q:'La hauteur de l’arbre avant de casser, en m :',a:18,corr:lines(['Avant de se casser, l’arbre mesurait 5 m + 13 m = 18 m.']),w:1}]},
+   {title:'Calculer un côté de l’angle droit',pts:3,head:`<p>Le triangle EFG est rectangle en F. On donne EG = 10 cm et EF = 3 cm. Calcule FG : donne la valeur exacte, puis la valeur arrondie au dixième.</p>${triFig(P4.t,{EF:'3 cm',EG:'10 cm',FG:'?'},3,9.5,{th:0,mir:0})}`,items:[
+    {q:'<span class="m">FG² = … cm²</span>',a:91,corr:d4.html,w:1.5},
+    {q:'<span class="m">FG ≈ … cm</span> (arrondi au dixième)',a:9.5,corr:'',w:1.5}]},
+   {title:'Le cornet de glace',pts:4,head:`<p>Un glacier vend des cornets en forme de cône de révolution. Le rayon AD de la base mesure 3 cm et la longueur OD mesure 5 cm. Le triangle OAD est rectangle en A.</p>${cone}<p>1. Calcule la hauteur OA du cornet. 2. Calcule le volume du cornet en cm³, arrondi à l’unité. On rappelle : <span class="m">V = (π × R² × h) ÷ 3</span>. 3. Le glacier affirme qu’un cornet rempli à ras bord contient plus de 40 mL de glace. A-t-il raison ?</p>`,items:[
+    {q:'<span class="m">OA² = … cm²</span>',a:16,corr:d5.html,w:1},
+    {q:'<span class="m">OA = … cm</span>',a:4,corr:'',w:1},
+    {q:'Le volume du cornet, arrondi à l’unité, en cm³ :',a:38,corr:lines(['V = (π × 3² × 4) ÷ 3','V ≈ 37,70 cm³',box('V ≈ 38 cm³')+' <span class="small">(arrondi à l’unité)</span>']),w:1},
+    opt('Le glacier a-t-il raison ?',['Oui','Non'],'Non',['1 mL = 1 cm³, donc 40 mL = 40 cm³.','38 cm³ &lt; 40 cm³ : un cornet contient moins de 40 mL de glace.','Le glacier a tort.'],1)]},
+   {title:'Le quadrilatère',pts:2,head:`<p>Le triangle ABD est rectangle en A et le triangle BCD est rectangle en D. On donne AB = 6 cm, AD = 8 cm et BC = 12 cm. La figure n’est pas à l’échelle.</p><p>1. Calcule BD. 2. Déduis-en DC, arrondie au dixième.</p>${pbFig({A:[0,0],D:[8,0],B:[0,6],C:[8+Math.sqrt(44)*0.6,Math.sqrt(44)*0.8]},[['A','D'],['A','B'],['B','D'],['D','C'],['B','C']],[['A','D','B'],['D','B','C']],[['A','B','6 cm'],['A','D','8 cm'],['B','C','12 cm'],['D','C','?']])}`,items:[
+    {q:'<span class="m">BD = … cm</span>',a:10,corr:lines(['Je sais que ABD est un triangle rectangle en A.','Le théorème de Pythagore me permet d’écrire : BD² = AB² + AD²','BD² = 6² + 8² = 36 + 64 = 100','BD est une longueur, donc la seule solution possible est BD = '+rad('100')+' = 10 cm.']),w:1},
+    {q:'<span class="m">DC ≈ … cm</span> (arrondi au dixième)',a:6.6,corr:lines(['Je sais que BCD est un triangle rectangle en D.','Le théorème de Pythagore me permet d’écrire : BC² = BD² + DC²','12² = 10² + DC²','144 = 100 + DC²','DC² = 144 − 100','DC² = 44','DC est une longueur, donc DC = '+rad('44')+' cm (valeur exacte).',box('DC ≈ 6,6 cm')+' <span class="small">(arrondi au dixième)</span>']),w:1}]}];
+ }
  if(variant==='B'){
   const t2=[tri('XYZ',2),tri('GHI',2)];
   const P3={t:tri('JKL',1),u:'m',kind:'hyp',a:20,b:21,c:29},P4={t:tri('DEF',0),u:'cm',kind:'side',a:9,b:40,c:41},P5={t:tri('MNO',1),u:'cm',kind:'hyp',a:5,b:7,c:Math.sqrt(74)};
@@ -513,12 +641,13 @@ function dsKeep(paper,key){const els=()=>[...paper.querySelectorAll('input,selec
  return ()=>{dead=true;try{localStorage.removeItem(key);}catch(e){}};}
 function dsNote(n,total){return String(Math.round(n*2)/2).replace('.',',')+' / '+total;}
 function renderDS(){
- const main=$('#app');main.append(dom('h2','ttl','<span>5. D.S. blanc</span>'));const bar=dom('div','subtabs');const variant=VIEW.variant||'A';for(const v of ['A','B'])bar.append(button('Sujet '+v,()=>{VIEW.variant=v;render();},variant===v?'on':''));bar.append(button('Imprimer le sujet',()=>window.print(),'btn light'));main.append(bar);
+ const main=$('#app');main.append(dom('h2','ttl','<span>6. D.S. blanc</span>'));const bar=dom('div','subtabs');const variant=VIEW.variant||'A';for(const v of ['A','B','C'])bar.append(button(v==='C'?'Sujet C (comme le D.S.)':'Sujet '+v,()=>{VIEW.variant=v;render();},variant===v?'on':''));bar.append(button('Imprimer le sujet',()=>window.print(),'btn light'));main.append(bar);
  const exos=dsData(variant),total=exos.reduce((s,e)=>s+e.pts,0);
- const paper=dom('div','card ds');paper.append(dom('h3','ds-title','D.S. blanc · Pythagore et racine carrée · Sujet '+variant),dom('p','','Durée conseillée 55 minutes. La calculatrice est obligatoire. Rédige toutes tes réponses sur une feuille : la phrase « Je sais que… », l’égalité de Pythagore, les calculs avec les unités et la conclusion. Le D.S. est noté sur '+total+' points. Les figures ne sont pas en vraie grandeur.'),dom('p','consigne','Quand tu as fini, écris seulement les résultats dans les cases, puis vérifie.'));main.append(paper);const controls=[],corrs=[];
+ const paper=dom('div','card ds');paper.append(dom('h3','ds-title','D.S. blanc · Pythagore et racine carrée · Sujet '+variant),dom('p','',variant==='C'?'Ce sujet a la même forme que le D.S. : une partie 1 sans calculatrice (15 minutes), puis une partie 2 avec la calculatrice. Rédige toutes tes réponses sur une feuille. Le D.S. est noté sur '+total+' points. Les figures ne sont pas en vraie grandeur.':'Durée conseillée 55 minutes. La calculatrice est obligatoire. Rédige toutes tes réponses sur une feuille : la phrase « Je sais que… », l’égalité de Pythagore, les calculs avec les unités et la conclusion. Le D.S. est noté sur '+total+' points. Les figures ne sont pas en vraie grandeur.'),dom('p','consigne','Quand tu as fini, écris seulement les résultats dans les cases, puis vérifie.'));main.append(paper);const controls=[],corrs=[];
  const LET='abcdefghijkl';
  exos.forEach((ex,ei)=>{
-  const block=dom('section','ds-exo',`<h3>Exercice ${ei+1} · ${ex.title} <span class="small">(${ex.pts} points)</span></h3>${ex.head}`);paper.append(block);
+  if(ex.part)paper.append(dom('h3','ds-part',ex.part));
+  const block=dom('section','ds-exo',`<h3>Exercice ${ei+1} · ${ex.title} <span class="small">(${String(ex.pts).replace('.',',')} points)</span></h3>${ex.head}`);paper.append(block);
   ex.items.forEach((t,qi)=>{
    const letter=ex.items.length>1?`<span class="no-math">${LET[qi]})</span> `:'',id=`ds-${ei}-${qi}`,row=dom('div','ds-item'),ans=dom('div','ds-ans');row.append(dom('div','ds-q',letter+t.q),ans);block.append(row);let get,fields;
    if(t.options){const g=dom('div','ds-radios');g.setAttribute('role','radiogroup');g.setAttribute('aria-label','Réponse '+(ei+1)+(ex.items.length>1?LET[qi]:''));for(const o of t.options){const l=dom('label'),r=dom('input');r.type='radio';r.name=id;r.value=o;l.append(r);l.insertAdjacentHTML('beforeend',' '+o);g.append(l);}ans.append(g);get=()=>{const c=g.querySelector('input:checked');return c?c.value:'';};fields=[...g.querySelectorAll('input')];}
@@ -536,7 +665,7 @@ function render(){
  const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Pythagore et racine carrée</span>'),dom('div','card',$('#course-source').innerHTML));return;}
  if(VIEW.page==='ds'){renderDS();return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Le théorème de Pythagore sert à calculer une longueur dans un triangle rectangle. Le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>5. D.S. blanc</h2><p>Deux sujets différents, avec la calculatrice : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Le théorème de Pythagore sert à calculer une longueur dans un triangle rectangle. Le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>6. D.S. blanc</h2><p>Trois sujets différents. Le sujet C a la même forme que le D.S. : une partie sans calculatrice, puis une partie avec. Tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const part=$('#course-source').content.querySelector(`[data-mod="${VIEW.page}"]`);if(part){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');det.append(part.cloneNode(true));main.append(det);}main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
  if(mod.levels){const levels=dom('div','levels');for(const[n,label]of mod.levels)levels.append(button(label,()=>{VIEW.level=n;render();},VIEW.level===n?'on':''));main.append(levels);}
