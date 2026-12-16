@@ -108,9 +108,9 @@ window.APPLICATIONS_ELEVES = [
     ajout: "2026-12-16",
     niveau: "6e",
     section: "automatismes",
-    resume: "Les tables d’addition, de soustraction et de multiplication, de tête et sans les doigts : astuces, défi d’une minute et ceintures.",
+    resume: "Les tables d’addition, de soustraction et de multiplication, par cœur et sans les doigts : défi d’une minute et ceintures.",
     theme: "Calcul mental",
-    description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10. Pour chaque table, une astuce, un entraînement guidé et un défi d’une minute. Une grille se colorie en vert quand la réponse vient vite, et on gagne des ceintures de la blanche à la noire.",
+    description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10, à savoir par cœur. Pour chaque table : je l’apprends, je la récite en cachant les résultats, je m’entraîne avec de l’aide, puis le défi d’une minute. Une grille se colorie en vert quand la réponse vient vite, et on gagne des ceintures de la blanche à la noire.",
     parties: ["1. Additions", "2. Soustractions", "3. Multiplications", "4. Ma grille"],
     url: "apps/tables-calcul-mental.html"
   },
