@@ -19,7 +19,7 @@ figure a{color:#80132a;font-weight:600}figcaption{margin-top:7px;font-size:16px}
 th:last-child,td:last-child{text-align:right}td:nth-child(3),th:nth-child(3){text-align:center}
 .winner{background:#ffdf98;font-weight:bold}table{border-collapse:collapse}
 @media(max-width:520px){table{font-size:15px}th,td{padding:5px 3px}}
-</style>
+.cadre{container-type:inline-size;display:block;position:relative;overflow:hidden;width:100%;max-width:min(540px,70vh);aspect-ratio:1;margin:auto;padding:0;border:0;border-radius:0;background:white;cursor:zoom-in}.cadre img{position:absolute;width:132%;max-width:none;max-height:none;left:-15%;top:-5.9%;height:auto;transform-origin:49% 4%;transform:perspective(100cqw) rotateX(2.5deg) scaleY(.933) rotate(.36deg);filter:contrast(1.11) saturate(1.13) brightness(1.035)}figure dialog{padding:8px;border:0;margin:auto;max-width:98vw}figure dialog::backdrop{background:#18060bdd}dialog .cadre{width:min(92vw,83vh);max-width:none}dialog img{cursor:zoom-out}</style>
 <article><header><h1>Ciné-quiz</h1><div>de la salle des profs</div></header>
 <nav><button>Jouer</button><button>Classement</button><button>Espace organisateur</button></nav>
 <aside role="status"></aside><main></main><footer>Collège La Rochefoucauld · Liancourt<br>Concours autour des affiches de Mr Troove</footer></article>
@@ -55,6 +55,8 @@ function select(i){
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i))
 const prize='<p class="prize"><strong>Un petit cadeau est en jeu !</strong> Chaque film trouvé rapporte un point. La personne qui aura cumulé le plus de points sur l’ensemble des affiches remportera le concours.</p>'
 function picture(f){
+ if(/^Affiche n° 2(?:$| )/i.test(f.name)) return '<figure><button class="cadre" type="button" onclick="this.nextElementSibling.showModal()" aria-label="Agrandir le dessin"><img src="affiche-02.jpg" alt="Dessin de Mr Troove pour la deuxième manche"></button><dialog onclick="this.close()"><div class="cadre"><img src="affiche-02.jpg" alt="Affiche n° 2"></div><button type="button">Fermer</button></dialog><figcaption>Touchez le dessin pour l’agrandir.</figcaption></figure>'
+
  if(f.name!=='Affiche n° 1'||f.end!==Date.parse('2026-12-18T17:00:00+01:00'))return ''
  return '<figure hidden><a href="affiche-01.png" target="_blank" rel="noopener"><img onload="this.parentNode.parentNode.hidden=false" src="affiche-01.png" alt="Dessin de Mr Troove pour la première manche du ciné-quiz">Ouvrir le dessin de Mr Troove dans un nouvel onglet</a></figure>'
 }
