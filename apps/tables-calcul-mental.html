@@ -165,50 +165,41 @@ details summary{cursor:pointer;color:var(--ink);min-height:32px}
 /* ===== Thème « Dojo » : univers original façon manga (aucun personnage existant) ===== */
 .theme-btn{float:right;font:inherit;font-size:.9rem;font-weight:700;min-height:44px;padding:.4em .9em;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;margin:0 0 10px 10px}
 .fx{position:absolute;pointer-events:none;font-weight:700;z-index:5;white-space:nowrap}
-body.dojo{--ink:#1a1530;--ink2:#ff5a1f;--red:#ff5a1f;--text:#17142a;--muted:#4b4766;
-  background-color:#17123a;color:#17142a;
-  background-image:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.055) 0 1.2deg,transparent 1.2deg 5deg),
-   radial-gradient(ellipse at 50% -10%,#5b2bb0 0,#2a1a6b 35%,#120e2e 75%);background-attachment:fixed}
-body.dojo header h1{color:#fff;font-style:italic;font-size:2.2rem;letter-spacing:.5px;text-shadow:3px 3px 0 #ff5a1f,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111}
-body.dojo header h1 span{border-bottom:4px solid #ffd23f}
-body.dojo header p{color:#d9d4ff}
-body.dojo .back-home{background:#ffd23f;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111}
-body.dojo .theme-btn{background:#111;color:#ffd23f;border:3px solid #ffd23f}
-body.dojo nav{border-bottom:3px solid #ffd23f}
-body.dojo nav button{background:#241c55;color:#fff;border:3px solid #ffd23f;border-bottom:none;font-weight:700}
-body.dojo nav button.on{background:#ffd23f;color:#111}
-body.dojo h2.ttl{color:#fff;font-style:italic;font-size:1.6rem;text-shadow:2px 2px 0 #ff5a1f}
-body.dojo h2.ttl span{border-bottom:3px solid #ffd23f}
-body.dojo .card{background:#fffdf7;border:3px solid #111;border-radius:6px;box-shadow:7px 7px 0 #ff5a1f;
-  background-image:radial-gradient(#e9e3f7 1.2px,transparent 1.3px);background-size:9px 9px;background-position:right top}
-body.dojo .card::before{display:none}
-body.dojo .home .card h2{color:#17142a;font-style:italic}
-body.dojo .retenir{background:#fff3c4;border:3px solid #111;color:#17142a;box-shadow:4px 4px 0 #111}
-body.dojo .retenir b{color:#d3410f}
-body.dojo .subtabs button,body.dojo .levels button{border:2.5px solid #111;color:#111;background:#fff;font-weight:700}
-body.dojo .subtabs button.on,body.dojo .levels button.on{background:#111;color:#ffd23f}
-body.dojo .levels .lab{color:#e6e1ff}
-body.dojo .btn{background:#ff5a1f;color:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:700;font-style:italic}
-body.dojo .btn:hover{background:#ff7a3d}
-body.dojo .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
-body.dojo .btn.light{background:#fff;color:#111}
-body.dojo .btn.go{font-size:1.3rem;background:linear-gradient(#ffd23f,#ff8a1f);color:#111;text-transform:uppercase}
-body.dojo .qbox{color:#17142a;font-weight:700}
-body.dojo .qbox .ans{color:#ff5a1f;border-bottom:4px solid #111}
-body.dojo .pad button{border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:700;color:#111}
-body.dojo .pad button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
-body.dojo .pad button.ok{background:#ff5a1f;color:#fff;border-color:#111}
-body.dojo .chrono{height:20px;border:3px solid #111;border-radius:10px;background:#2a2357}
-body.dojo .chrono div{background:linear-gradient(90deg,#39b8ff,#ffd23f 60%,#ff5a1f);box-shadow:0 0 12px #ffd23f}
-body.dojo .chrono.fin div{background:#ff2e2e}
-body.dojo .score{color:#17142a;font-weight:700}
-body.dojo .serie{color:#fff;background:#111;padding:0 .6em;border-radius:4px;transform:skew(-10deg);text-transform:uppercase}
-body.dojo .bilan .gros{color:#ff5a1f;font-style:italic;text-shadow:2px 2px 0 #111}
-body.dojo .record{background:#111;color:#ffd23f;text-transform:uppercase;transform:skew(-8deg)}
-body.dojo .suivi h2{color:#17142a}
-body.dojo footer{color:#cfc8ff}
-body.dojo .jeu.aura .qbox{animation:aura 1.2s ease-in-out infinite}
-@keyframes aura{0%,100%{text-shadow:0 0 6px #39b8ff,0 0 14px #39b8ff}50%{text-shadow:0 0 12px #ffd23f,0 0 26px #ff5a1f}}
+
+body.dojo{background:#f6f7fc repeating-linear-gradient(transparent 0 31px,#e6ebf7 31px 32px);font:16px/1.45 'Segoe UI',sans-serif;--ink:#203b80;--ink2:#3658c0;--red:#203b80;--text:#192f58}
+.dojo .wrap{max-width:1070px}
+.dojo header{padding:18px 0 0}
+.dojo .back-home,.dojo .theme-btn{background:transparent;color:var(--ink);border:0;box-shadow:none;padding:0;min-height:32px;margin:0;font-weight:650}
+.dojo header h1{clear:both;position:relative;overflow:hidden;margin-top:12px;background:#1e3676;color:white;border-radius:20px;padding:31px;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-1.3px}
+.dojo header h1 span{border:none;position:relative;z-index:1}
+.dojo header h1 span:before{content:'MATHÉMATIQUES   /   6ᵉ';display:block;font-size:13px;font-weight:700;letter-spacing:2px;color:#ffdd85;margin-bottom:9px}
+.dojo header h1 span:after{content:'Entraîne-toi de tête et gagne tes ceintures.';display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-top:10px}
+.dojo header svg{position:absolute;height:100%;right:0;top:0}
+.dojo header p,.dojo #app:has(.home)>.retenir,.dojo .card:before{display:none}
+.dojo nav{border:0;gap:6px;margin-top:14px}
+.dojo nav button{border:1px solid #d5deef;border-radius:10px;background:white;font-weight:600;flex:auto;padding:.6em;min-height:42px}
+.dojo nav button.on,.dojo .btn,.dojo .levels button.on,.dojo .subtabs button.on{background:var(--ink);color:white}
+.dojo .btn.light{background:white;color:var(--ink)}
+.dojo .card{padding:21px;border-radius:16px;background:white;border:1px solid #d6dfee;box-shadow:0 4px 10px #1735730c}
+.dojo .home .card{--tone:#245ec7;--pale:#e5efff}
+.dojo .home .card:nth-child(2){--tone:#087363;--pale:#d7f6ec}
+.dojo .home .card:nth-child(3){--tone:#7341bb;--pale:#f1e7ff}
+.dojo .home .card:nth-child(4){--tone:#a4441c;--pale:#ffebdc}
+.dojo .home .card:nth-child(5){--tone:#a52a5f;--pale:#ffe3f0}
+.dojo .home .card h2{display:flex;align-items:center;font-size:21px;gap:12px;letter-spacing:-.4px}
+.dojo .home h2:before{content:'+';display:grid;place-items:center;background:var(--pale);color:var(--tone);font:bold 30px/1 Arial;width:46px;height:46px;border-radius:13px}
+.dojo .home .card:nth-child(2) h2:before{content:'−'}
+.dojo .home .card:nth-child(3) h2:before{content:'×'}
+.dojo .home .card:nth-child(4) h2:before{content:'▦'}
+.dojo .home .card:nth-child(5) h2:before{content:'♥'}
+.dojo .home .btn{width:100%;background:var(--tone);border:0;color:white;border-radius:10px;font-weight:700}
+.dojo .home .btn:hover{filter:brightness(.88)}
+.dojo .home .card p{color:#455575}
+.dojo .home .card p.st:after{content:'';display:block;background:linear-gradient(to right,var(--tone) var(--part,0%),#eef1f7 0);height:7px;border-radius:9px;margin:12px 0 5px}
+@media(min-width:920px){.dojo .home{grid-template-columns:repeat(6,1fr)}.dojo .home .card{grid-column:span 2}.dojo .home .card:nth-child(n+4){grid-column:span 3}}
+@media(max-width:850px){.dojo header svg{right:-55px;opacity:.5}.dojo header h1{padding:22px}}
+@media(max-width:650px){.dojo header svg{display:none}.dojo header h1 span:after{font-size:15px}.dojo .theme-btn,.dojo .back-home{font-size:13px}.dojo nav button{font-size:14px}}
+body:not(.dojo) header svg{display:none}
 body.dojo .jeu{position:relative}
 .fx.plus{font-size:2rem;color:#ff5a1f;text-shadow:2px 2px 0 #111;animation:monte .8s ease-out forwards}
 @keyframes monte{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-60px) scale(1.3)}}
@@ -219,7 +210,7 @@ body.dojo .jeu{position:relative}
 body:not(.dojo) .dojo-only{display:none}
 @media (max-width:600px){.subtabs button,.levels button{font-size:.85rem;padding:.3em .75em;min-height:40px}.subtabs,.levels{gap:6px}body.dojo header h1{font-size:1.7rem}.theme-btn{float:none;margin:0 0 10px 0}}
 [hidden]{display:none!important}
-</style></head><body><div class="wrap"><header><button type="button" class="theme-btn" id="theme">Thème</button><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Mes tables : calcul mental</span></h1><p>Additions, soustractions et multiplications : je réponds de tête, sans compter sur mes doigts.</p><nav aria-label="Parties de l’application"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="add">1. Additions</button><button type="button" data-page="sub">2. Soustractions</button><button type="button" data-page="mul">3. Multiplications</button><button type="button" data-page="grille">4. Ma grille</button><button type="button" data-page="px">5. Pixel arts</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div>
+</style></head><body><div class="wrap"><header><button type="button" class="theme-btn" id="theme">Thème</button><a class="back-home" href="../6e/">← Toutes les applications</a><h1><svg aria-hidden="true" viewBox="0 0 430 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky"><stop stop-color="#1e3676"/><stop offset="1" stop-color="#546fce"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H430V170H0Z"/><circle fill="#ffcc72" cx="286" cy="82" r="61"/><path fill="#ffe1a0" d="M180 64h88v4h-88zm129 19h85v4h-85zm-70-34h47v3h-47z"/><path fill="#8199e5" d="M25 154L158 56l91 71 52-28 55 21 74-43v93H25"/><path fill="#f1f5ff" d="M117 86l41-30 41 32-27-9-9 10-15-12z"/><path fill="#3956a0" d="M0 170l120-58 45 14 67-36 71 51 127-47v76"/><path fill="#142954" d="M0 170l104-31 94 13 98-18 134-15v51"/><path fill="#ff7754" d="M235 65h14v89h-14zm89 0h14v87h-14zM214 86h145v8H214zm4-24h137v11H218zm65 10h8v18h-8z"/><path fill="#122251" d="M195 49q90 15 183 0l-10 13q-79 12-163 0Z"/><path stroke="#fef4d4" stroke-width="3" d="M85 49h14m-7-7v14m83-27h10m-5-5v10m204 51h14m-7-7v14"/></svg><span>Le dojo des tables</span></h1><p>Additions, soustractions et multiplications : je réponds de tête, sans compter sur mes doigts.</p><nav aria-label="Parties de l’application"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="add">1. Additions</button><button type="button" data-page="sub">2. Soustractions</button><button type="button" data-page="mul">3. Multiplications</button><button type="button" data-page="grille">4. Ma grille</button><button type="button" data-page="px">5. Pixel arts</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div>
 <script>
 (()=>{
 'use strict';
@@ -817,7 +808,7 @@ function monTravail(){const sec=dom('section','card suivi');const c=code();
 /* ---------- Thème : Dojo (par défaut) ou Cahier ---------- */
 const TKEY='tables-6e-theme';let THEME='dojo';try{THEME=localStorage.getItem(TKEY)||'dojo';}catch(e){}
 const DOJO=()=>THEME==='dojo';
-function appliqueTheme(){document.body.classList.toggle('dojo',DOJO());$('#theme').textContent=DOJO()?'Thème : Dojo · passer au cahier':'Thème : Cahier · passer au dojo';}
+function appliqueTheme(){document.querySelector('header h1 span').textContent=DOJO()?'Le dojo des tables':'Mes tables : calcul mental';document.body.classList.toggle('dojo',DOJO());$('#theme').textContent=DOJO()?'Mode cahier':'Mode dojo';}
 $('#theme').addEventListener('click',()=>{THEME=DOJO()?'cahier':'dojo';try{localStorage.setItem(TKEY,THEME);}catch(e){}appliqueTheme();});
 appliqueTheme();
 function effet(zone,cls,txt,x,y){if(!DOJO())return;const n=dom('span','fx '+cls,esc(txt));n.style.left=x+'px';n.style.top=y+'px';zone.append(n);setTimeout(()=>n.remove(),1100);}
@@ -832,11 +823,11 @@ function render(liste){
   main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de '+SEC+' secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
   const grid=dom('div','home');
   for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
-   card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
+   card.style.setProperty("--part",nbVert(op)+"%");card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
   const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
   g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
   const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques pour entretenir mes tables : chaque bonne réponse dévoile une partie du dessin. ${PIXELS.length} dessins : 8 Pixel Flash en 32 calculs, des petits de 25 cases, des moyens de 36 cases et des grands projets de 100 cases.</p>`);
-  pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFini(d)).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
+  pxc.style.setProperty('--part',(100*PIXELS.filter(d=>pxFini(d)).length/PIXELS.length)+'%');pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFini(d)).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
   main.append(grid,monTravail());return;}
  if(VIEW.page==='grille'){grille(main);return;}
  if(VIEW.page==='px'){pixelArts(main);return;}
@@ -898,5 +889,6 @@ render();
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
+
 <script src="../compteur.js" defer></script>
 </body></html>
