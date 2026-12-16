@@ -1,0 +1,585 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mes tables : calcul mental sans les doigts</title><link rel="stylesheet" href="../fonts/polices.css"><style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#2f7a45; --margin:#a9d3b5;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+  --g-vert:#4caf6e; --g-orange:#f2b04a; --g-rouge:#e06b5f; --g-vide:#ffffff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+.m,svg text,.big,.calc,.qbox,.pad button.d,.gr td,.gr th{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer;min-height:44px}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px;width:100%}
+.levels.small button{font-size:.9rem;padding:.3em .75em;min-height:40px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:1rem}
+.home .card{display:flex;flex-direction:column}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em}
+.home .card>.btn{margin-top:auto;align-self:flex-start}
+.home .card p.st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted)}
+.home .card p.st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0;min-height:44px}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.go{font-size:1.15rem;padding:.6em 1.4em}
+.small{font-size:.9rem;color:var(--muted)}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}
+.back-home:hover{background:#eef2fb}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.9rem}
+i.m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-style:italic}
+/* Exemple (modelage) */
+.big{font-size:2rem;color:var(--ink);margin:.1em 0 .3em}
+.astuce{color:var(--red);font-weight:700;margin:.6em 0 .2em}
+.calc{font-size:1.45rem;color:var(--ink);line-height:1.6;margin:.3em 0 .6em;padding:.3em .8em;background:#fff;border:1px solid #e3e8f2;border-radius:8px;display:inline-block}
+.calc div{white-space:nowrap}
+.calc .eq{padding-left:1.4em}
+svg.cadres{display:block;width:100%;max-width:420px;height:auto;margin:.4em 0 .6em}
+/* Zone de jeu */
+.jeu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 26px;align-items:start}
+@media (max-width:640px){.jeu{grid-template-columns:1fr}}
+.qbox{font-size:2.6rem;color:var(--ink);line-height:1.2;margin:.2em 0 .3em;display:flex;flex-wrap:wrap;align-items:center;gap:.25em}
+.qbox .ans{display:inline-block;min-width:1.9em;padding:0 .25em;border-bottom:3px solid var(--ink2);text-align:center;color:var(--ink2)}
+.qbox .ans.vide{color:#b9c3dc}
+.qbox .ans.good{color:var(--ok);border-color:var(--ok)}
+.qbox .ans.bad{color:var(--ko);border-color:var(--ko)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:start}
+.pad button{font:inherit;font-size:1.5rem;height:58px;border-radius:12px;border:2px solid #cfd8ea;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pad button:active{background:#eef2fb;transform:translateY(1px)}
+.pad button.ok{background:var(--ink);color:#fff;border-color:var(--ink);font-size:1.05rem;font-weight:700}
+.pad button.del{font-size:.8rem;padding:0}
+.fb{margin:.5em 0 0;border-radius:6px;min-height:1.6em}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:#123d28;padding:.45em .7em}
+.fb.ko{background:var(--kobg);color:#5c1712;padding:.45em .7em}
+.fb.warn{background:var(--warnbg);color:#4a3300;padding:.45em .7em}
+.fb .calc{font-size:1.2rem;margin:.3em 0 .1em}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:.2em 0 .6em}
+.dots span{width:16px;height:16px;border-radius:50%;border:2px solid #cfd8ea;background:#fff}
+.dots span.v{background:var(--g-vert);border-color:var(--g-vert)}
+.dots span.l{background:var(--g-orange);border-color:var(--g-orange)}
+.dots span.e{background:var(--g-rouge);border-color:var(--g-rouge)}
+.dots span.cur{border-color:var(--ink);transform:scale(1.15)}
+.chrono{height:14px;border-radius:7px;background:#e7ecf7;overflow:hidden;margin:.3em 0 .5em}
+.chrono div{height:100%;background:var(--ink2);width:100%;transition:width .2s linear}
+.chrono.fin div{background:var(--ko)}
+.score{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:1.05rem;color:var(--ink);margin:.2em 0}
+.score b{font-family:"STIX Two Text",Cambria,serif;font-size:1.5rem}
+.serie{color:var(--red);font-weight:700}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.bilan{font-size:1.1rem;color:var(--ink)}
+.bilan .gros{font-family:"STIX Two Text",Cambria,serif;font-size:3rem;color:var(--red);line-height:1.1}
+.record{display:inline-block;background:var(--warnbg);color:#4a3300;border-radius:999px;padding:.15em .8em;font-weight:700}
+ul.erreurs{columns:2;margin:.3em 0;padding-left:1.2em;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;color:var(--ink)}
+/* Ceintures */
+.ceinture{display:inline-flex;align-items:center;gap:.5em;font-weight:700;color:var(--ink)}
+.ceinture i{display:inline-block;width:46px;height:14px;border-radius:3px;border:1.5px solid #6b7490;font-style:normal;position:relative}
+.ceinture i::after{content:"";position:absolute;left:19px;top:-3px;width:6px;height:18px;border-radius:2px;background:inherit;border:1.5px solid #6b7490}
+.ceintures{display:flex;flex-wrap:wrap;gap:6px 12px;margin:.4em 0;font-size:.85rem;color:var(--muted)}
+.ceintures span{display:inline-flex;align-items:center;gap:4px}
+.ceintures i{display:inline-block;width:22px;height:9px;border-radius:2px;border:1px solid #6b7490}
+.ceintures .moi{color:var(--ink);font-weight:700}
+/* Grille */
+.grwrap{overflow-x:auto;max-width:100%}
+table.gr{border-collapse:separate;border-spacing:3px;margin:.4em 0}
+table.gr th{font-weight:400;color:var(--ink);font-size:1rem;min-width:30px;height:30px;text-align:center}
+table.gr th.coin{font-size:1.2rem;color:var(--red)}
+table.gr td{width:34px;height:34px;min-width:30px;border-radius:6px;border:1.5px solid #cfd8ea;background:var(--g-vide);text-align:center;font-size:.95rem;color:#123d28;cursor:pointer;padding:0}
+table.gr td.v{background:var(--g-vert);border-color:var(--g-vert)}
+table.gr td.l{background:var(--g-orange);border-color:var(--g-orange)}
+table.gr td.e{background:var(--g-rouge);border-color:var(--g-rouge)}
+table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.4em 0 .8em;font-size:.92rem}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{display:inline-block;width:18px;height:18px;border-radius:4px;border:1.5px solid #cfd8ea}
+.legende i.v{background:var(--g-vert);border-color:var(--g-vert)}.legende i.l{background:var(--g-orange);border-color:var(--g-orange)}.legende i.e{background:var(--g-rouge);border-color:var(--g-rouge)}
+.info{min-height:1.8em;color:var(--ink);font-size:1.05rem}
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--red);font-size:1.2rem;margin:0 0 .5em}
+.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}
+.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}
+.suivi-t th{background:#f4f6fb}
+.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed var(--ink);border-radius:8px;color:var(--ink);background:#fff}
+.suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.4em 0}
+.suivi-row input{font:inherit;padding:.4em .6em;border:2px solid #cfd8ea;border-radius:6px;min-height:44px}
+.suivi-bad{color:var(--ko)}
+details summary{cursor:pointer;color:var(--ink);min-height:32px}
+@media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}.qbox{font-size:2.2rem}.pad{grid-template-columns:repeat(3,1fr);max-width:320px}table.gr td{width:28px;height:28px;min-width:26px;font-size:.8rem}table.gr th{min-width:24px;font-size:.85rem}table.gr{border-spacing:2px}ul.erreurs{columns:1}}
+/* ===== Thème « Dojo » : univers original façon manga (aucun personnage existant) ===== */
+.theme-btn{float:right;font:inherit;font-size:.9rem;font-weight:700;min-height:44px;padding:.4em .9em;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;margin:0 0 10px 10px}
+.fx{position:absolute;pointer-events:none;font-weight:700;z-index:5;white-space:nowrap}
+body.dojo{--ink:#1a1530;--ink2:#ff5a1f;--red:#ff5a1f;--text:#17142a;--muted:#4b4766;
+  background-color:#17123a;color:#17142a;
+  background-image:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.055) 0 1.2deg,transparent 1.2deg 5deg),
+   radial-gradient(ellipse at 50% -10%,#5b2bb0 0,#2a1a6b 35%,#120e2e 75%);background-attachment:fixed}
+body.dojo header h1{color:#fff;font-style:italic;font-size:2.2rem;letter-spacing:.5px;text-shadow:3px 3px 0 #ff5a1f,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111}
+body.dojo header h1 span{border-bottom:4px solid #ffd23f}
+body.dojo header p{color:#d9d4ff}
+body.dojo .back-home{background:#ffd23f;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111}
+body.dojo .theme-btn{background:#111;color:#ffd23f;border:3px solid #ffd23f}
+body.dojo nav{border-bottom:3px solid #ffd23f}
+body.dojo nav button{background:#241c55;color:#fff;border:3px solid #ffd23f;border-bottom:none;font-weight:700}
+body.dojo nav button.on{background:#ffd23f;color:#111}
+body.dojo h2.ttl{color:#fff;font-style:italic;font-size:1.6rem;text-shadow:2px 2px 0 #ff5a1f}
+body.dojo h2.ttl span{border-bottom:3px solid #ffd23f}
+body.dojo .card{background:#fffdf7;border:3px solid #111;border-radius:6px;box-shadow:7px 7px 0 #ff5a1f;
+  background-image:radial-gradient(#e9e3f7 1.2px,transparent 1.3px);background-size:9px 9px;background-position:right top}
+body.dojo .card::before{display:none}
+body.dojo .home .card h2{color:#17142a;font-style:italic}
+body.dojo .retenir{background:#fff3c4;border:3px solid #111;color:#17142a;box-shadow:4px 4px 0 #111}
+body.dojo .retenir b{color:#d3410f}
+body.dojo .subtabs button,body.dojo .levels button{border:2.5px solid #111;color:#111;background:#fff;font-weight:700}
+body.dojo .subtabs button.on,body.dojo .levels button.on{background:#111;color:#ffd23f}
+body.dojo .levels .lab{color:#e6e1ff}
+body.dojo .btn{background:#ff5a1f;color:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:700;font-style:italic}
+body.dojo .btn:hover{background:#ff7a3d}
+body.dojo .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+body.dojo .btn.light{background:#fff;color:#111}
+body.dojo .btn.go{font-size:1.3rem;background:linear-gradient(#ffd23f,#ff8a1f);color:#111;text-transform:uppercase}
+body.dojo .qbox{color:#17142a;font-weight:700}
+body.dojo .qbox .ans{color:#ff5a1f;border-bottom:4px solid #111}
+body.dojo .pad button{border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:700;color:#111}
+body.dojo .pad button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+body.dojo .pad button.ok{background:#ff5a1f;color:#fff;border-color:#111}
+body.dojo .chrono{height:20px;border:3px solid #111;border-radius:10px;background:#2a2357}
+body.dojo .chrono div{background:linear-gradient(90deg,#39b8ff,#ffd23f 60%,#ff5a1f);box-shadow:0 0 12px #ffd23f}
+body.dojo .chrono.fin div{background:#ff2e2e}
+body.dojo .score{color:#17142a;font-weight:700}
+body.dojo .serie{color:#fff;background:#111;padding:0 .6em;border-radius:4px;transform:skew(-10deg);text-transform:uppercase}
+body.dojo .bilan .gros{color:#ff5a1f;font-style:italic;text-shadow:2px 2px 0 #111}
+body.dojo .record{background:#111;color:#ffd23f;text-transform:uppercase;transform:skew(-8deg)}
+body.dojo .calc{border:2px solid #111}
+body.dojo .astuce{color:#d3410f}
+body.dojo .suivi h2{color:#17142a}
+body.dojo footer{color:#cfc8ff}
+body.dojo .jeu.aura .qbox{animation:aura 1.2s ease-in-out infinite}
+@keyframes aura{0%,100%{text-shadow:0 0 6px #39b8ff,0 0 14px #39b8ff}50%{text-shadow:0 0 12px #ffd23f,0 0 26px #ff5a1f}}
+body.dojo .jeu{position:relative}
+.fx.plus{font-size:2rem;color:#ff5a1f;text-shadow:2px 2px 0 #111;animation:monte .8s ease-out forwards}
+@keyframes monte{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-60px) scale(1.3)}}
+.fx.combo{font-size:2.4rem;font-style:italic;color:#ffd23f;text-transform:uppercase;-webkit-text-stroke:1.5px #111;text-shadow:4px 4px 0 #ff5a1f;animation:combo 1s ease-out forwards}
+@keyframes combo{0%{opacity:0;transform:rotate(-8deg) scale(2.2)}20%{opacity:1;transform:rotate(-8deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scale(1.05) translateY(-10px)}}
+.puissance{display:inline-block;margin:.2em 0;padding:.2em .8em;background:#111;color:#ffd23f;font-weight:700;font-style:italic;border-radius:4px;transform:skew(-8deg)}
+.puissance b{font-family:"STIX Two Text",Cambria,serif;font-size:1.5rem;color:#fff}
+body:not(.dojo) .dojo-only{display:none}
+@media (max-width:600px){.subtabs button,.levels button{font-size:.85rem;padding:.3em .75em;min-height:40px}.subtabs,.levels{gap:6px}body.dojo header h1{font-size:1.7rem}.theme-btn{float:none;margin:0 0 10px 0}}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap"><header><button type="button" class="theme-btn" id="theme">Thème</button><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Mes tables : calcul mental</span></h1><p>Additions, soustractions et multiplications : je réponds de tête, sans compter sur mes doigts.</p><nav aria-label="Parties de l’application"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="add">1. Additions</button><button type="button" data-page="sub">2. Soustractions</button><button type="button" data-page="mul">3. Multiplications</button><button type="button" data-page="grille">4. Ma grille</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+function button(label,fn,cls='btn'){const b=dom('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
+const VITE=4000; /* une réponse juste en moins de 4 secondes compte comme « rapide » */
+const MINUS='−',TIMES='×';
+
+/* ---------- Les faits numériques ---------- */
+function makeFact(op,a,b){
+ if(op==='add')return{op,a,b,key:`${a}+${b}`,text:`${a} + ${b}`,ans:a+b,row:a,col:b};
+ if(op==='sub'){const c=a+b;return{op,a,b,c,key:`${c}-${a}`,text:`${c} ${MINUS} ${a}`,ans:b,row:a,col:b};} /* a = nombre enlevé, b = résultat */
+ return{op,a,b,key:`${a}x${b}`,text:`${a} ${TIMES} ${b}`,ans:a*b,row:a,col:b};
+}
+const FACTS={add:[],sub:[],mul:[]};
+for(const op of ['add','sub','mul'])for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)FACTS[op].push(makeFact(op,a,b));
+const has=(f,...n)=>n.includes(f.a)||n.includes(f.b);
+const OPS={
+ add:{title:'1. Additions',court:'Additions',desc:'La table d’addition jusqu’à 10 + 10 : les paires qui font 10, les doubles, passer la dizaine.',
+  fams:[
+   ['tout','Toute la table',f=>true,'Je ne compte pas sur mes doigts : je reconnais le cas, puis j’utilise l’astuce. Je pars toujours du plus grand nombre.'],
+   ['petit','Ajouter 1 ou 2',f=>Math.min(f.a,f.b)<=2,'Ajouter 1, c’est dire le nombre suivant. Ajouter 2, c’est sauter un nombre : 7 + 2 = 9. Je pars du plus grand nombre : 2 + 8 = 8 + 2 = 10.'],
+   ['dix','Les paires qui font 10',f=>f.a+f.b===10,'Les paires qui font 10 se savent par cœur : 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.'],
+   ['double','Les doubles',f=>Math.abs(f.a-f.b)<=1,'Les doubles se savent par cœur : 6 + 6 = 12, 7 + 7 = 14, 8 + 8 = 16. Pour un presque double, j’ajoute 1 au double : 7 + 8 = 7 + 7 + 1 = 15.'],
+   ['neuf','Ajouter 9 ou 10',f=>has(f,9,10),'Ajouter 10, c’est ajouter une dizaine : 10 + 7 = 17. Ajouter 9, c’est ajouter 10 puis enlever 1 : 6 + 9 = 16 − 1 = 15.'],
+   ['passer','Passer la dizaine',f=>f.a+f.b>10&&f.a<10&&f.b<10,'Pour passer la dizaine, je complète d’abord jusqu’à 10 : 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.']]},
+ sub:{title:'2. Soustractions',court:'Soustractions',desc:'Les soustractions de la table : partir de 10, penser à l’addition, redescendre à 10.',
+  fams:[
+   ['tout','Toute la table',f=>true,'Une soustraction, c’est une addition à trou : pour 13 − 5, je cherche 5 + … = 13. Je ne recule pas sur mes doigts.'],
+   ['petit','Enlever 1 ou 2',f=>f.a<=2,'Enlever 1, c’est dire le nombre d’avant. Enlever 2, c’est reculer de deux : 9 − 2 = 7.'],
+   ['dix','Partir de 10',f=>f.c===10,'Je pense aux paires qui font 10 : 10 − 3 = 7, car 3 + 7 = 10.'],
+   ['double','Les doubles',f=>f.c===2*f.a,'Je pense aux doubles : 14 − 7 = 7, car 7 + 7 = 14.'],
+   ['neuf','Enlever 9 ou 10',f=>f.a>=9,'Enlever 10, c’est enlever une dizaine : 17 − 10 = 7. Enlever 9, c’est enlever 10 puis rajouter 1 : 15 − 9 = 5 + 1 = 6.'],
+   ['passer','Passer la dizaine',f=>f.c>10&&f.a<10&&f.b<10,'Je redescends d’abord jusqu’à 10 : 13 − 5 = 13 − 3 − 2 = 10 − 2 = 8.']]},
+ mul:{title:'3. Multiplications',court:'Multiplications',desc:'Les tables de multiplication de 1 à 10, avec une astuce pour chaque table.',
+  fams:[
+   ['tout','Toutes les tables',f=>true,'3 × 8 = 8 × 3 : on peut échanger les deux nombres. Je choisis la table que je connais le mieux.'],
+   ['g1','Tables de 1, 2, 5 et 10',f=>has(f,1,2,5,10),'× 1 ne change pas le nombre. × 2, c’est le double. × 10 : 7 × 10 = 70. × 5, c’est la moitié de × 10 : 5 × 8 = la moitié de 80 = 40.'],
+   ['g2','Tables de 3 et 4',f=>has(f,3,4),'× 4, c’est le double du double : 4 × 7 = 2 × 14 = 28. × 3, c’est × 2 puis une fois de plus : 3 × 7 = 14 + 7 = 21.'],
+   ['g3','Table de 9',f=>has(f,9),'× 9, c’est × 10 moins une fois : 9 × 7 = 70 − 7 = 63.'],
+   ['g4','Tables de 6, 7 et 8',f=>has(f,6,7,8),'× 6, c’est × 5 puis une fois de plus : 6 × 7 = 35 + 7 = 42. × 8, c’est le double de × 4 : 8 × 7 = 2 × 28 = 56. Et 56 = 7 × 8 : 5, 6, 7, 8.']],
+  seules:[2,3,4,5,6,7,8,9]}
+};
+function famList(op){const o=OPS[op];const l=o.fams.map(([id,label,test,retain])=>({id,label,test,retain}));
+ if(o.seules)for(const n of o.seules)l.push({id:'t'+n,label:'Table de '+n,single:n,test:f=>has(f,n),retain:null});return l;}
+function fam(op,id){return famList(op).find(x=>x.id===id)||famList(op)[0];}
+
+/* ---------- Les astuces (méthode complète, puis indice) ---------- */
+const L=(...a)=>a; /* une ligne de calcul */
+function astuceAdd(f,pref){
+ const a=f.a,b=f.b,B=Math.max(a,b),s=Math.min(a,b),S=a+b,q=`${a} + ${b}`;
+ const list=[
+  {id:'neuf',ok:a===10||b===10,why:'Ajouter 10, c’est ajouter une dizaine.',steps:[`${q} = ${S}`]},
+  {id:'petit',ok:s<=2,why:s===1?'Ajouter 1, c’est dire le nombre suivant.':'Ajouter 2, c’est sauter un nombre.',steps:a<b?[`${q} = ${b} + ${a}`,`= ${S}`]:[`${q} = ${S}`],cadres:false},
+  {id:'dix',ok:S===10,why:'C’est une paire qui fait 10 : je la sais par cœur.',steps:[`${q} = 10`],cadres:true},
+  {id:'double',ok:a===b,why:'C’est un double : je le sais par cœur.',steps:[`${q} = ${S}`]},
+  {id:'double',ok:Math.abs(a-b)===1,why:`C’est presque un double : je pars de ${s} + ${s}, puis j’ajoute 1.`,steps:[`${q} = ${s} + ${s} + 1`,`= ${2*s} + 1`,`= ${S}`]},
+  {id:'neuf',ok:a===9||b===9,why:'Ajouter 9, c’est ajouter 10 puis enlever 1.',steps:[`${q} = ${a===9?b:a} + 10 ${MINUS} 1`,`= ${(a===9?b:a)+10} ${MINUS} 1`,`= ${S}`]},
+  {id:'passer',ok:S>10&&B<10,why:`Je complète d’abord ${B} jusqu’à 10, puis j’ajoute ce qui reste.`,steps:[`${q} = ${B} + ${10-B} + ${s-(10-B)}`,`= 10 + ${s-(10-B)}`,`= ${S}`],cadres:true},
+  {id:'autre',ok:true,why:`Je pars du double ${s} + ${s}, que je connais.`,steps:[`${q} = ${s} + ${s} + ${B-s}`,`= ${2*s} + ${B-s}`,`= ${S}`],cadres:S<=10}];
+ return chooseAstuce(list,pref);
+}
+function astuceSub(f,pref){
+ const b=f.a,r=f.b,c=f.c,q=`${c} ${MINUS} ${b}`;
+ const list=[
+  {id:'neuf',ok:b===10,why:'Enlever 10, c’est enlever une dizaine.',steps:[`${q} = ${r}`]},
+  {id:'petit',ok:b<=2,why:b===1?'Enlever 1, c’est dire le nombre d’avant.':'Enlever 2, c’est reculer de deux.',steps:[`${q} = ${r}`]},
+  {id:'dix',ok:c===10,why:'Je pense à la paire qui fait 10.',steps:[`${b} + ${r} = 10`,`donc 10 ${MINUS} ${b} = ${r}`],hint:[`${b} + ? = 10`],cadres:true},
+  {id:'double',ok:c===2*b,why:'Je pense au double.',steps:[`${b} + ${b} = ${c}`,`donc ${q} = ${b}`],hint:[`${b} + ? = ${c}`]},
+  {id:'neuf',ok:b===9,why:'Enlever 9, c’est enlever 10 puis rajouter 1.',steps:[`${q} = ${c} ${MINUS} 10 + 1`,`= ${c-10} + 1`,`= ${r}`]},
+  {id:'passer',ok:c>10&&b<10&&r<10,why:`Je redescends d’abord jusqu’à 10 : j’enlève ${c-10}, puis ce qui reste.`,steps:[`${q} = ${c} ${MINUS} ${c-10} ${MINUS} ${b-(c-10)}`,`= 10 ${MINUS} ${b-(c-10)}`,`= ${r}`],cadres:true},
+  {id:'autre',ok:r===10,why:'J’enlève les unités : il reste la dizaine.',steps:[`${q} = 10`]},
+  {id:'autre',ok:true,why:'Je pense à l’addition à trou.',steps:[`${b} + ${r} = ${c}`,`donc ${q} = ${r}`],hint:[`${b} + ? = ${c}`],cadres:true}];
+ return chooseAstuce(list,pref);
+}
+const RANG=[1,10,2,5,9,4,3,6,8,7];
+function astuceMul(f,pref){
+ const a=f.a,b=f.b;let k;
+ if(pref&&/^t\d+$/.test(pref)&&has(f,+pref.slice(1)))k=+pref.slice(1);
+ else k=RANG.find(n=>n===a||n===b);
+ const m=k===a?b:a,P=a*b,q=`${a} ${TIMES} ${b}`;
+ const tete=k===a?[]:[`${q} = ${k} ${TIMES} ${m}`];
+ const st=(...l)=>{if(!tete.length)return l;return [tete[0],...l.map(x=>x.replace(/^[^=]*=/,'='))];};
+ const base=`${k} ${TIMES} ${m}`;
+ const T={
+  1:{why:'Multiplier par 1 ne change pas le nombre.',steps:st(`${base} = ${P}`)},
+  10:{why:'Multiplier par 10 : le nombre devient 10 fois plus grand.',steps:st(`${base} = ${P}`)},
+  2:{why:'Multiplier par 2, c’est faire le double.',steps:st(`${base} = ${m} + ${m}`,`= ${P}`)},
+  5:{why:'Multiplier par 5, c’est la moitié de multiplier par 10.',steps:st(`${base} = la moitié de ${10*m}`,`= ${P}`)},
+  9:{why:'Multiplier par 9, c’est multiplier par 10, puis enlever une fois le nombre.',steps:st(`${base} = 10 ${TIMES} ${m} ${MINUS} ${m}`,`= ${10*m} ${MINUS} ${m}`,`= ${P}`)},
+  4:{why:'Multiplier par 4, c’est le double du double.',steps:st(`${base} = 2 ${TIMES} 2 ${TIMES} ${m}`,`= 2 ${TIMES} ${2*m}`,`= ${P}`)},
+  3:{why:'Multiplier par 3, c’est multiplier par 2, puis ajouter une fois le nombre.',steps:st(`${base} = 2 ${TIMES} ${m} + ${m}`,`= ${2*m} + ${m}`,`= ${P}`)},
+  6:{why:'Multiplier par 6, c’est multiplier par 5, puis ajouter une fois le nombre.',steps:st(`${base} = 5 ${TIMES} ${m} + ${m}`,`= ${5*m} + ${m}`,`= ${P}`)},
+  8:{why:'Multiplier par 8, c’est le double de multiplier par 4.',steps:st(`${base} = 2 ${TIMES} 4 ${TIMES} ${m}`,`= 2 ${TIMES} ${4*m}`,`= ${P}`)},
+  7:{why:'Je coupe 7 en 5 + 2.',steps:st(`${base} = 5 ${TIMES} ${m} + 2 ${TIMES} ${m}`,`= ${5*m} + ${2*m}`,`= ${P}`)}};
+ const A=T[k];
+ if(k!==a)A.why='J’échange les deux nombres. '+A.why;
+ if(P===56)A.plus=' Et pour retenir 7 × 8 = 56 : 5, 6, 7, 8.';
+ return A;
+}
+function chooseAstuce(list,pref){return (pref&&list.find(x=>x.ok&&x.id===pref))||list.find(x=>x.ok);}
+function astuce(f,pref){return f.op==='add'?astuceAdd(f,pref):f.op==='sub'?astuceSub(f,pref):astuceMul(f,pref);}
+function indice(A){if(A.hint)return A.hint;const s=A.steps;
+ if(s.length===1)return [s[0].replace(/=[^=]*$/,'= ?')];
+ return [...s.slice(0,-1),'= ?'];}
+function calcHTML(lines){return '<div class="calc">'+lines.map(l=>`<div${/^=/.test(l)?' class="eq"':''}>${esc(l)}</div>`).join('')+'</div>';}
+
+/* Cadres de dix : 2 rangées de 5 cases. bleu = premier nombre, vert = ce qu'on ajoute, croix = ce qu'on enlève */
+function cadres(f){
+ let cells=[];
+ if(f.op==='add'){const B=Math.max(f.a,f.b),s=Math.min(f.a,f.b);for(let i=0;i<B;i++)cells.push('b');for(let i=0;i<s;i++)cells.push('g');}
+ else{for(let i=0;i<f.c;i++)cells.push(i>=f.c-f.a?'x':'b');}
+ const n=cells.length>10?2:1,W=5*30+8,H=2*30+8;
+ let svg=`<svg class="cadres" viewBox="0 0 ${n*W+(n-1)*16} ${H}" role="img" aria-label="Cadres de dix">`;
+ for(let k=0;k<n;k++){const x0=k*(W+16);
+  svg+=`<rect x="${x0+1}" y="1" width="${W-2}" height="${H-2}" rx="6" fill="#fff" stroke="#1d3a8a" stroke-width="2"/>`;
+  for(let p=0;p<10;p++){const x=x0+4+(p%5)*30+15,y=4+Math.floor(p/5)*30+15,t=cells[k*10+p];
+   svg+=`<rect x="${x-15}" y="${y-15}" width="30" height="30" fill="none" stroke="#cfd8ea"/>`;
+   if(t==='b'||t==='x')svg+=`<circle cx="${x}" cy="${y}" r="10" fill="#2c4fb5"/>`;
+   if(t==='g')svg+=`<circle cx="${x}" cy="${y}" r="10" fill="#4caf6e"/>`;
+   if(t==='x')svg+=`<path d="M${x-11} ${y-11}L${x+11} ${y+11}M${x+11} ${y-11}L${x-11} ${y+11}" stroke="#b8322a" stroke-width="3"/>`;}}
+ return svg+'</svg>';
+}
+
+/* ---------- Mémoire : chaque fait garde ses 3 dernières réponses (v rapide, l lente, e erreur) ---------- */
+const KEY='tables-6e-suivi';
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ST.f=ST.f||{add:{},sub:{},mul:{}};ST.rec=ST.rec||{};ST.n=ST.n||0;
+for(const op of ['add','sub','mul'])ST.f[op]=ST.f[op]||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+function noter(f,c){const h=((ST.f[f.op][f.key]||'')+c).slice(-3);ST.f[f.op][f.key]=h;ST.n++;save();}
+function etat(f){const h=ST.f[f.op][f.key]||'';if(!h)return '';const d=h.slice(-1);if(d==='e')return 'e';if(h.slice(-2)==='vv')return 'v';return 'l';}
+function nbVert(op){return FACTS[op].filter(f=>etat(f)==='v').length;}
+function record(op){let m=0;for(const k in ST.rec)if(k.startsWith(op+'|'))m=Math.max(m,ST.rec[k]);return m;}
+const CEINTURES=[[0,'blanche','#ffffff'],[15,'jaune','#f5d547'],[30,'orange','#f29a3a'],[50,'verte','#4caf6e'],[70,'bleue','#3f6fd1'],[85,'marron','#8a5a3b'],[100,'noire','#222222']];
+function ceinture(op){const n=nbVert(op);let c=CEINTURES[0];for(const x of CEINTURES)if(n>=x[0])c=x;return c;}
+function ceintureHTML(op){const c=ceinture(op);return `<span class="ceinture"><i style="background:${c[2]}"></i>Ceinture ${c[1]}</span>`;}
+function ceinturesHTML(op){const moi=ceinture(op)[1];return '<div class="ceintures">'+CEINTURES.map(([n,nom,col])=>`<span class="${nom===moi?'moi':''}"><i style="background:${col}"></i>${nom} : ${n}</span>`).join('')+'</div>';}
+
+/* Tirage : les cases blanches, rouges et orange reviennent plus souvent */
+function tirer(list,sauf){const w=list.map(f=>({'':4,e:6,l:3,v:1}[etat(f)])*(sauf&&f.key===sauf?0:1));
+ let t=Math.random()*w.reduce((s,x)=>s+x,0);for(let i=0;i<list.length;i++){t-=w[i];if(t<0)return list[i];}return list[0];}
+
+/* ---------- Clavier ---------- */
+let ACTIF=null;
+document.addEventListener('keydown',e=>{if(!ACTIF||e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+ if(/^[0-9]$/.test(e.key)){ACTIF.chiffre(e.key);e.preventDefault();}
+ else if(e.key==='Backspace'){ACTIF.efface();e.preventDefault();}
+ else if(e.key==='Enter'){ACTIF.valide();e.preventDefault();}});
+function clavier(){const p=dom('div','pad');p.setAttribute('aria-label','Clavier');
+ for(const d of ['1','2','3','4','5','6','7','8','9'])p.append(button(d,()=>ACTIF&&ACTIF.chiffre(d),'d'));
+ p.append(button('Effacer',()=>ACTIF&&ACTIF.efface(),'del'),button('0',()=>ACTIF&&ACTIF.chiffre('0'),'d'),button('OK',()=>ACTIF&&ACTIF.valide(),'ok'));
+ p.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));
+ return p;}
+/* Une question : la réponse est vérifiée dès qu'elle a le bon nombre de chiffres (ou avec OK) */
+function saisie(zone,f,onRep){
+ const q=dom('div','qbox',`<span>${esc(f.text)} =</span>`),ans=dom('span','ans vide','?');q.append(ans);zone.append(q);
+ let txt='',bloque=false;
+ const maj=()=>{ans.textContent=txt||'?';ans.classList.toggle('vide',!txt);};
+ const ctl={
+  chiffre(d){if(bloque||txt.length>=3)return;txt=(txt==='0'?'':txt)+d;maj();if(txt.length>=String(f.ans).length)ctl.valide();},
+  efface(){if(bloque)return;txt=txt.slice(0,-1);maj();},
+  valide(){if(bloque||!txt)return;onRep(+txt,ctl);},
+  vider(){txt='';maj();ans.classList.remove('good','bad');},
+  marque(c){ans.classList.remove('good','bad');if(c)ans.classList.add(c);},
+  bloque(v){bloque=v;},
+  secoue(){q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');},
+  montre(v){txt=String(v);maj();}};
+ ACTIF=ctl;return ctl;}
+
+/* ---------- Je regarde un exemple ---------- */
+function exemple(panel,op,F,dernier){
+ const list=FACTS[op].filter(F.test);let f=tirer(list.length?list:FACTS[op],dernier);
+ if(F.id==='tout'||F.single){/* on varie les astuces */}
+ const A=astuce(f,F.id);
+ panel.innerHTML='';
+ panel.append(dom('p','small','Je lis le calcul, puis je regarde comment on le fait de tête.'),dom('div','big',esc(f.text)+' = ?'));
+ panel.append(dom('p','astuce','L’astuce : '+esc(A.why+(A.plus||''))));
+ if(A.cadres&&(op==='add'||op==='sub'))panel.append(dom('div','',cadres(f)));
+ panel.append(dom('div','',calcHTML(A.steps)));
+ panel.append(dom('p','',`<b>Donc ${esc(f.text)} = ${f.ans}.</b>`));
+ panel.append(button('Un autre exemple',()=>exemple(panel,op,F,f.key)));
+}
+
+/* ---------- Je m'entraîne avec de l'aide : 15 questions, deux essais avec indice ---------- */
+const N_AIDE=15;
+function aide(panel,op,F,liste){
+ ACTIF=null;panel.innerHTML='';
+ const pool=liste||FACTS[op].filter(F.test);
+ const file=[];let der=null;for(let i=0;i<N_AIDE;i++){const f=tirer(pool,der);file.push({f,revoir:false});der=f.key;}
+ const res=[];let i=0;
+ const dots=dom('div','dots');const jeu=dom('div','jeu'),gauche=dom('div'),pad=clavier();jeu.append(gauche,pad);
+ panel.append(dom('p','small',liste?'Je révise les calculs que je ne sais pas encore bien.':'Je réponds de tête. Si je me trompe, j’ai une astuce et un deuxième essai.'),dots,jeu);
+ const dessineDots=()=>{dots.innerHTML='';for(let k=0;k<N_AIDE;k++){const s=dom('span',res[k]||'');if(k===res.length&&k<N_AIDE)s.classList.add('cur');dots.append(s);}};
+ function suivant(){
+  if(i>=file.length)return fin();
+  const it=file[i],f=it.f;gauche.innerHTML='';dessineDots();
+  if(it.revoir)gauche.append(dom('p','small','Je le revois une fois :'));
+  const fb=dom('div','fb');let essais=0,recopie=false;const t0=Date.now();
+  const ctl=saisie(gauche,f,(v,c)=>{
+   if(v===f.ans){c.marque('good');c.bloque(true);
+    if(recopie){fb.className='fb ok';fb.textContent='C’est bien ça. Je le reverrai tout à l’heure.';setTimeout(()=>{i++;suivant();},900);return;}
+    const rapide=Date.now()-t0<=VITE;
+    if(essais===0){if(!it.revoir){noter(f,rapide?'v':'l');res.push(rapide?'v':'l');}
+     if(rapide)effet(jeu,'plus','+1',R(140,230),R(0,20));fb.className='fb ok';fb.textContent=rapide?'Juste, et rapide !':'Juste. La prochaine fois, essaie d’aller plus vite.';}
+    else{if(!it.revoir)res.push('e');fb.className='fb ok';fb.textContent='Juste, avec l’astuce.';}
+    setTimeout(()=>{i++;suivant();},rapide&&essais===0?600:1100);return;}
+   c.marque('bad');c.secoue();essais++;
+   if(recopie){setTimeout(()=>{c.vider();c.marque('');},400);return;}
+   if(essais===1){if(!it.revoir)noter(f,'e');const A=astuce(f,F.id);
+    fb.className='fb warn';fb.innerHTML='Pas tout à fait. L’astuce : '+esc(A.why)+calcHTML(indice(A))+'<div>Essaie encore.</div>';
+    setTimeout(()=>{c.vider();},500);return;}
+   const A=astuce(f,F.id);if(!it.revoir)res.push('e');
+   fb.className='fb ko';fb.innerHTML='Voici le calcul :'+calcHTML(A.steps)+`<div>Écris le résultat : ${esc(f.text)} = ${f.ans}.</div>`;
+   recopie=true;file.splice(Math.min(i+4,file.length),0,{f,revoir:true});
+   setTimeout(()=>{c.vider();},500);});
+  gauche.append(fb);}
+ function fin(){ACTIF=null;dessineDots();
+  const v=res.filter(x=>x==='v').length,ok=res.filter(x=>x!=='e').length;
+  gauche.innerHTML='';pad.remove();
+  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
+  gauche.append(button('Une autre série',()=>aide(panel,op,F,liste)),button('Voir ma grille',()=>{VIEW.gop=op;go('grille');},'btn light'));}
+ suivant();
+}
+
+/* ---------- Je m'entraîne seul : le défi d'une minute ---------- */
+const DUREE=60;
+function defi(panel,op,F){
+ ACTIF=null;panel.innerHTML='';
+ const rk=op+'|'+F.id,rec=ST.rec[rk]||0;
+ panel.append(dom('p','',`<b>Défi : 1 minute.</b> Je réponds au plus grand nombre de calculs, sans aide. Chaque réponse juste rapporte 1 point.`),
+  dom('p','small',rec?`Mon record sur « ${esc(F.label)} » : ${rec} point${rec>1?'s':''}. Je peux le battre !`:'Je n’ai pas encore de record ici.'));
+ panel.append(button('C’est parti !',()=>{lancer(panel,op,F);panel.scrollIntoView({behavior:'smooth',block:'start'});},'btn go'));
+}
+function lancer(panel,op,F){
+ panel.innerHTML='';const pool=FACTS[op].filter(F.test),rk=op+'|'+F.id,rec=ST.rec[rk]||0;
+ const bar=dom('div','chrono','<div></div>'),score=dom('div','score'),jeu=dom('div','jeu'),gauche=dom('div'),pad=clavier();
+ jeu.append(gauche,pad);panel.append(bar,score,jeu);
+ let pts=0,serie=0,best=0,fini=false,der=null;const erreurs=[];const tFin=Date.now()+DUREE*1000;
+ const majScore=()=>{const reste=Math.max(0,Math.ceil((tFin-Date.now())/1000));score.innerHTML=`<span>Points : <b>${pts}</b></span><span>Temps : <b>${reste}</b> s</span>${rec?`<span>Record : <b>${rec}</b></span>`:''}${serie>=5?`<span class="serie">${DOJO()?'Combo ×'+serie:'Série de '+serie} !</span>`:''}`;};
+ const tick=setInterval(()=>{if(!document.body.contains(bar)){clearInterval(tick);ACTIF=null;return;}
+  const r=(tFin-Date.now())/(DUREE*1000);bar.firstChild.style.width=Math.max(0,r*100)+'%';bar.classList.toggle('fin',r<.17);majScore();if(r<=0){clearInterval(tick);fin();}},200);
+ function question(){if(fini)return;gauche.innerHTML='';const f=tirer(pool,der);der=f.key;const t0=Date.now();const fb=dom('div','fb');
+  saisie(gauche,f,(v,c)=>{c.bloque(true);
+   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');pts++;serie++;best=Math.max(best,serie);c.marque('good');majScore();score.querySelector('b').classList.add('pop');jeu.classList.toggle('aura',serie>=5);effet(jeu,'plus','+1',R(140,230),R(0,20));if(serie>=5&&serie%5===0)effet(jeu,'combo',`Combo ×${serie} !`,R(10,60),R(50,90));setTimeout(question,250);}
+   else{noter(f,'e');serie=0;jeu.classList.remove('aura');erreurs.push(f);c.marque('bad');c.secoue();fb.className='fb ko';fb.textContent=`${f.text} = ${f.ans}`;majScore();setTimeout(question,1500);}});
+  gauche.append(fb);}
+ function fin(){if(fini)return;fini=true;ACTIF=null;pad.remove();
+  const nouveau=pts>rec;if(nouveau){ST.rec[rk]=pts;save();}
+  const vus=[...new Map(erreurs.map(f=>[f.key,f])).values()];
+  gauche.innerHTML='';
+  gauche.append(dom('div','bilan',`<p><span class="gros">${pts} point${pts>1?'s':''}</span><br><span class="puissance dojo-only">Niveau de puissance : <b>${pts*100+best*10}</b></span><br>${nouveau?'<span class="record">Nouveau record !</span>':rec?`Mon record : ${rec}.`:''}${best>=5?` Ma plus longue série : ${best} réponses justes d’affilée.`:''}</p>`+
+   (vus.length?`<p>Les calculs à revoir :</p><ul class="erreurs">${vus.map(f=>`<li>${esc(f.text)} = ${f.ans}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo !</p>')+`<p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes.</p>`));
+  gauche.append(button('Rejouer',()=>lancer(panel,op,F),'btn go'));
+  if(vus.length)gauche.append(button('Réviser mes erreurs avec de l’aide',()=>{VIEW.mode='aide';render(vus);},'btn light'));}
+ majScore();question();
+}
+
+/* ---------- Ma grille ---------- */
+const GR={add:{coin:'+',lig:'Ligne : le premier nombre. Colonne : le nombre ajouté.'},sub:{coin:MINUS,lig:'Ligne : le nombre enlevé. Colonne : le résultat.'},mul:{coin:TIMES,lig:'Ligne : le premier nombre. Colonne : le deuxième nombre.'}};
+function grille(main){
+ const op=VIEW.gop||'add';
+ main.append(dom('h2','ttl','<span>4. Ma grille</span>'));
+ const tabs=dom('div','subtabs');for(const o of ['add','sub','mul'])tabs.append(button(OPS[o].court,()=>{VIEW.gop=o;render();},o===op?'on':''));main.append(tabs);
+ const card=dom('div','card');main.append(card);
+ const nv=nbVert(op);
+ card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>verte</b> quand j’ai répondu juste <b>deux fois de suite en moins de 4 secondes</b>. Objectif : la ceinture noire, 100 cases vertes !`));
+ card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases vertes · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
+ card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>je sais, et vite</span><span><i class="l"></i>je sais, mais je dois aller plus vite</span><span><i class="e"></i>erreur la dernière fois</span>'));
+ const g=GR[op];let h=`<table class="gr"><tr><th class="coin">${g.coin}</th>`;for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+ for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}">${e==='v'&&op!=='sub'?f.ans:''}</td>`;}h+='</tr>';}
+ const wrap=dom('div','grwrap',h+'</table>');card.append(dom('p','small',g.lig+' Je touche une case pour voir son calcul.'),wrap);
+ const info=dom('div','info');card.append(info);
+ wrap.addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;wrap.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');
+  const [r,c]=td.dataset.k.split(',').map(Number),f=makeFact(op,r,c),s=etat(f);
+  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'je le sais, et vite.',l:'je le sais, mais je dois aller plus vite.',e:'erreur la dernière fois.'}[s]);});
+ const a_revoir=FACTS[op].filter(f=>['e','l'].includes(etat(f))),blancs=FACTS[op].filter(f=>etat(f)==='');
+ if(a_revoir.length)card.append(button(`Réviser mes ${a_revoir.length} cases rouges et orange`,()=>{VIEW.page=op;VIEW.mode='aide';render(a_revoir);window.scrollTo({top:0});}));
+ if(blancs.length)card.append(button(`Découvrir mes ${blancs.length} cases blanches`,()=>{VIEW.page=op;VIEW.mode='aide';render(blancs);window.scrollTo({top:0});},'btn light'));
+}
+
+/* ---------- Mon travail : code pour le professeur ---------- */
+const PREFIX='TB',OPSL=['add','sub','mul'];
+const B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+const somme=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
+function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);for(const op of OPSL)b+=B36(nbVert(op))+B36(record(op));b+=B36(Math.floor(ST.n/10));
+ return (PREFIX+b+B36(somme(b))).match(/.{1,6}/g).join('-');}
+function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(PREFIX)||s.length!==PREFIX.length+18)return null;
+ const b=s.slice(PREFIX.length,-2);if(somme(b)!==parseInt(s.slice(-2),36))return null;const v=b.match(/.{2}/g).map(x=>parseInt(x,36));
+ return{date:new Date(Date.UTC(2026,0,1)+v[0]*864e5),ops:{add:[v[1],v[2]],sub:[v[3],v[4]],mul:[v[5],v[6]]},n:v[7]*10};}
+function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases vertes</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
+function monTravail(){const sec=dom('section','card suivi');const c=code();
+ const d={ops:Object.fromEntries(OPSL.map(op=>[op,[nbVert(op),record(op)]])),n:ST.n};
+ sec.innerHTML=`<h2>Mon travail</h2>${tableau(d)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
+ <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
+ <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${PREFIX}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
+ <p class="small">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+ const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+ $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
+ $s('read').addEventListener('click',()=>{const x=decode($s('in').value);$s('out').innerHTML=x?`<p>Code créé le ${x.date.toLocaleDateString('fr-FR')}.</p>`+tableau(x):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
+ let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},rec:{},n:0};save();render();});
+ return sec;}
+
+/* ---------- Thème : Dojo (par défaut) ou Cahier ---------- */
+const TKEY='tables-6e-theme';let THEME='dojo';try{THEME=localStorage.getItem(TKEY)||'dojo';}catch(e){}
+const DOJO=()=>THEME==='dojo';
+function appliqueTheme(){document.body.classList.toggle('dojo',DOJO());$('#theme').textContent=DOJO()?'Thème : Dojo · passer au cahier':'Thème : Cahier · passer au dojo';}
+$('#theme').addEventListener('click',()=>{THEME=DOJO()?'cahier':'dojo';try{localStorage.setItem(TKEY,THEME);}catch(e){}appliqueTheme();});
+appliqueTheme();
+function effet(zone,cls,txt,x,y){if(!DOJO())return;const n=dom('span','fx '+cls,esc(txt));n.style.left=x+'px';n.style.top=y+'px';zone.append(n);setTimeout(()=>n.remove(),1100);}
+
+/* ---------- Pages ---------- */
+const VIEW={page:'home',mode:'exemple',fam:{add:'tout',sub:'tout',mul:'tout'},gop:'add'};
+function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
+function render(liste){
+ ACTIF=null;const main=$('#app');main.innerHTML='';
+ document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
+ if(VIEW.page==='home'){
+  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends l’astuce, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
+  const grid=dom('div','home');
+  for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
+   card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
+  const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
+  g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
+  main.append(grid,monTravail());return;}
+ if(VIEW.page==='grille'){grille(main);return;}
+ const op=VIEW.page,o=OPS[op],F=fam(op,VIEW.fam[op]);
+ main.append(dom('h2','ttl','<span>'+o.title+'</span>'));
+ const bar=dom('div','subtabs');for(const[k,l]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul : défi 1 minute']])bar.append(button(l,()=>{VIEW.mode=k;render();},VIEW.mode===k?'on':''));main.append(bar);
+ if(!liste){
+  const lv=dom('div','levels');famList(op).filter(x=>!x.single).forEach((x,n)=>lv.append(button((n+1)+'. '+x.label,()=>{VIEW.fam[op]=x.id;render();},x.id===F.id?'on':'')));main.append(lv);
+  if(o.seules){const l2=dom('div','levels small');l2.append(dom('span','lab','Ou une seule table :'));for(const n of o.seules)l2.append(button(String(n),()=>{VIEW.fam[op]='t'+n;render();},F.id==='t'+n?'on':''));main.append(l2);}
+  if(VIEW.mode!=='seul'){const A7=F.retain?null:astuceMul(makeFact('mul',F.single,7),F.id);const ret=F.retain||(A7.why+(A7.plus||'')).replace(/^J’échange[^.]*\. /,'');main.append(dom('div','retenir','<b>À retenir</b>'+esc(ret)));}}
+ else main.append(dom('div','retenir','<b>Je révise</b>'+liste.length+' calcul'+(liste.length>1?'s':'')+' à retravailler. '+'<button type="button" class="btn light" id="quitter">Revenir à toute la table</button>'));
+ const panel=dom('div','card');main.append(panel);
+ if(liste){$('#quitter').addEventListener('click',()=>render());aide(panel,op,F,liste);return;}
+ if(VIEW.mode==='exemple')exemple(panel,op,F);else if(VIEW.mode==='aide')aide(panel,op,F);else defi(panel,op,F);
+}
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+render();
+})();
+</script><script>
+/* Charte : la lettre x seule et la lettre f seule sont des lettres mathématiques (italique STIX). */
+(() => {
+  "use strict";
+  const RE = /(^|[^\p{L}\p{M}])(x|f(?!\))|[ghp](?=\())(?![\p{L}\p{M}])/gu;
+  const SKIP = "i, em, svg, code, pre, script, style, textarea, select, option, title, [contenteditable], .no-math";
+  function fix(text) {
+    const parent = text.parentElement;
+    if (!parent || parent.closest(SKIP)) return;
+    const value = text.data;
+    RE.lastIndex = 0;
+    if (!RE.test(value)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    value.replace(RE, (all, before, letter, offset) => {
+      const start = offset + before.length;
+      if (start > last) frag.append(value.slice(last, start));
+      const i = document.createElement("i");
+      i.className = "m";
+      i.textContent = letter;
+      frag.append(i);
+      last = start + letter.length;
+      return all;
+    });
+    if (last < value.length) frag.append(value.slice(last));
+    text.replaceWith(frag);
+  }
+  function scan(root) {
+    if (root.nodeType === Node.TEXT_NODE) { fix(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") fix(r.target);
+      else r.addedNodes.forEach(scan);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body></html>

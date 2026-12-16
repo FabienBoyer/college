@@ -47,7 +47,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-14";
+window.MISE_A_JOUR = "2026-12-16";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
@@ -102,6 +102,17 @@ window.APPLICATIONS_ELEVES = [
     description: "Le vocabulaire des opérations, le calcul astucieux, les additions à trou, poser une addition ou une soustraction, les ordres de grandeur, multiplier par 10 ou par 0,1, la multiplication posée, les durées et des problèmes. Le chapitre se termine par deux D.S. blancs.",
     parties: ["Cours", "1. Vocabulaire", "2. Calcul astucieux", "3. Additions à trou", "4. Poser", "5. Ordres de grandeur", "6. × 10 ; × 0,1", "7. Multiplication posée", "8. Durées", "9. Problèmes", "10. D.S. blanc"],
     url: "apps/additions-soustractions-multiplications.html"
+  },
+  {
+    titre: "Mes tables : calcul mental",
+    ajout: "2026-12-16",
+    niveau: "6e",
+    section: "automatismes",
+    resume: "Les tables d’addition, de soustraction et de multiplication, de tête et sans les doigts : astuces, défi d’une minute et ceintures.",
+    theme: "Calcul mental",
+    description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10. Pour chaque table, une astuce, un entraînement guidé et un défi d’une minute. Une grille se colorie en vert quand la réponse vient vite, et on gagne des ceintures de la blanche à la noire.",
+    parties: ["1. Additions", "2. Soustractions", "3. Multiplications", "4. Ma grille"],
+    url: "apps/tables-calcul-mental.html"
   },
   {
     titre: "Automatismes",
