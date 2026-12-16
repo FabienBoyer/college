@@ -115,15 +115,19 @@ ul.erreurs{columns:2;margin:.3em 0;padding-left:1.2em;font-family:"STIX Two Text
 table.gr{border-collapse:separate;border-spacing:3px;margin:.4em 0}
 table.gr th{font-weight:400;color:var(--ink);font-size:1rem;min-width:30px;height:30px;text-align:center}
 table.gr th.coin{font-size:1.2rem;color:var(--red)}
-table.gr td{width:34px;height:34px;min-width:30px;border-radius:6px;border:1.5px solid #cfd8ea;background:var(--g-vide);text-align:center;font-size:.95rem;color:#123d28;cursor:pointer;padding:0}
+table.gr td{width:34px;height:34px;min-width:30px;border-radius:6px;border:1.5px solid #d3d9e6;background:#e6eaf2;text-align:center;font-size:.95rem;color:#123d28;cursor:pointer;padding:0}
 table.gr td.v{background:var(--g-vert);border-color:var(--g-vert)}
-table.gr td.l{background:var(--g-orange);border-color:var(--g-orange)}
-table.gr td.e{background:var(--g-rouge);border-color:var(--g-rouge)}
+table.gr td.l{background:#fff1d6;border:3px solid var(--g-orange)}
+table.gr td.e{background:#fde3e0;border:3px solid var(--g-rouge)}
 table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
 .legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.4em 0 .8em;font-size:.92rem}
 .legende span{display:inline-flex;align-items:center;gap:6px}
-.legende i{display:inline-block;width:18px;height:18px;border-radius:4px;border:1.5px solid #cfd8ea}
-.legende i.v{background:var(--g-vert);border-color:var(--g-vert)}.legende i.l{background:var(--g-orange);border-color:var(--g-orange)}.legende i.e{background:var(--g-rouge);border-color:var(--g-rouge)}
+.legende i{display:inline-block;width:18px;height:18px;border-radius:4px;border:1.5px solid #d3d9e6;background:#e6eaf2}
+.legende i.v{background:linear-gradient(135deg,#e8503a 0 33%,#ffd23f 33% 66%,#3f6fd1 66%);border-color:#999}.legende i.l{background:#fff1d6;border:3px solid var(--g-orange)}.legende i.e{background:#fde3e0;border:3px solid var(--g-rouge)}
+.mystere{font-weight:700;color:var(--ink);margin:.2em 0}
+.bravo{background:var(--okbg);color:#123d28;border-radius:8px;padding:.5em .8em;font-weight:700;margin:.4em 0}
+.mini{display:grid;grid-template-columns:repeat(10,9px);gap:1px;margin:.2em 0 .6em}
+.mini i{width:9px;height:9px;background:#d9deea;border-radius:1px}
 .info{min-height:1.8em;color:var(--ink);font-size:1.05rem}
 /* Mon travail */
 .suivi{margin-top:18px}
@@ -240,7 +244,7 @@ for(const op of ['add','sub','mul'])ST.f[op]=ST.f[op]||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
 function noter(f,c){const keys=[f.key];if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
  for(const k of keys)ST.f[f.op][k]=((ST.f[f.op][k]||'')+c).slice(-3);ST.n++;save();}
-function etat(f){const h=ST.f[f.op][f.key]||'';if(!h)return '';const d=h.slice(-1);if(d==='e')return 'e';if(h.slice(-2)==='vv')return 'v';return 'l';}
+function etat(f){const h=ST.f[f.op][f.key]||'';return h?h.slice(-1):'';} /* la dernière réponse compte : v juste et rapide, l juste mais lente, e erreur */
 function nbVert(op){return FACTS[op].filter(f=>etat(f)==='v').length;}
 function record(op){let m=0;for(const k in ST.rec)if(k.startsWith(op+'|'))m=Math.max(m,ST.rec[k]);return m;}
 const CEINTURES=[[0,'blanche','#ffffff'],[15,'jaune','#f5d547'],[30,'orange','#f29a3a'],[50,'verte','#4caf6e'],[70,'bleue','#3f6fd1'],[85,'marron','#8a5a3b'],[100,'noire','#222222']];
@@ -335,7 +339,7 @@ function aide(panel,op,F,liste){
  function fin(){ACTIF=null;dessineDots();
   const v=res.filter(x=>x==='v').length,ok=res.filter(x=>x!=='e').length;
   gauche.innerHTML='';pad.remove();
-  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
+  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées dans ma grille.</p>`));
   gauche.append(button('Une autre série',()=>aide(panel,op,F,liste)),button('Voir ma grille',()=>{VIEW.gop=op;go('grille');},'btn light'));}
  suivant();
 }
@@ -369,11 +373,22 @@ function lancer(panel,op,F){
   const vus=[...new Map(erreurs.map(f=>[f.key,f])).values()];
   gauche.innerHTML='';
   gauche.append(dom('div','bilan',`<p><span class="gros">${pts} point${pts>1?'s':''}</span><br><span class="puissance dojo-only">Niveau de puissance : <b>${pts*100+best*10}</b></span><br>${nouveau?'<span class="record">Nouveau record !</span>':rec?`Mon record : ${rec}.`:''}${best>=5?` Ma plus longue série : ${best} réponses justes d’affilée.`:''}</p>`+
-   (vus.length?`<p>Les calculs à revoir :</p><ul class="erreurs">${vus.map(f=>`<li>${esc(f.text)} = ${f.ans}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo !</p>')+`<p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes.</p>`));
+   (vus.length?`<p>Les calculs à revoir :</p><ul class="erreurs">${vus.map(f=>`<li>${esc(f.text)} = ${f.ans}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo !</p>')+`<p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées.</p>`));
   gauche.append(button('Rejouer',()=>lancer(panel,op,F),'btn go'));
   if(vus.length)gauche.append(button('Réviser mes erreurs avec de l’aide',()=>{VIEW.mode='aide';render(vus);},'btn light'));}
  majScore();question();
 }
+
+/* ---------- Dessins cachés (pixel art original, 10 × 10) : une case gagnée prend la couleur du dessin ---------- */
+const DESSINS={
+ add:{nom:'Le chat ninja',pal:{B:'#bfe3f7',O:'#f29a3a',R:'#d9302c',K:'#1a1530',Y:'#ffd23f',P:'#f6a6b8',W:'#ffffff'},px:[
+  'BOBBBBBBOB','OOOBBBBOOO','OOOOOOOOOO','RRRRRRRRRR','OOOOOOOOOO','OYKOOOOKYO','OOOOPPOOOO','OWWOKKOWWO','BOWWWWWWOB','BBOOOOOOBB']},
+ sub:{nom:'Le renard',pal:{G:'#8fd19e',F:'#ef7d22',W:'#ffffff',K:'#1a1530'},px:[
+  'FGGGGGGGGF','FFGGGGGGFF','FFFFFFFFFF','FFFFFFFFFF','FKFFFFFFKF','WFFFFFFFFW','WWFFFFFFWW','GWWWWWWWWG','GGWWKKWWGG','GGGWWWWGGG']},
+ mul:{nom:'Le panda',pal:{B:'#bfe8c4',K:'#1a1530',W:'#ffffff',P:'#f6a6b8'},px:[
+  'KKBBBBBBKK','KKWWWWWWKK','BWWWWWWWWB','WKKKWWKKKW','WKWKWWKWKW','WWKKWWKKWW','WWWWKKWWWW','PWWWWWWWWP','BWWKWWKWWB','BBWWKKWWBB']}};
+const pixel=(op,r,c)=>{const d=DESSINS[op];return d.pal[d.px[r-1][c-1]];};
+function miniDessin(op){let h='<div class="mini" aria-hidden="true">';for(let r=1;r<=10;r++)for(let c=1;c<=10;c++){const v=etat(makeFact(op,r,c))==='v';h+=`<i${v?` style="background:${pixel(op,r,c)}"`:''}></i>`;}return h+'</div>';}
 
 /* ---------- Ma grille ---------- */
 const GR={add:{coin:'+',lig:'Ligne : le premier nombre. Colonne : le nombre ajouté.'},sub:{coin:MINUS,lig:'Ligne : le nombre enlevé. Colonne : le résultat.'},mul:{coin:TIMES,lig:'Ligne : le premier nombre. Colonne : le deuxième nombre.'}};
@@ -383,16 +398,17 @@ function grille(main){
  const tabs=dom('div','subtabs');for(const o of ['add','sub','mul'])tabs.append(button(OPS[o].court,()=>{VIEW.gop=o;render();},o===op?'on':''));main.append(tabs);
  const card=dom('div','card');main.append(card);
  const nv=nbVert(op);
- card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>verte</b> quand j’ai répondu juste <b>deux fois de suite en moins de 4 secondes</b>. Objectif : la ceinture noire, 100 cases vertes !`));
- card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases vertes · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
- card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>je sais, et vite</span><span><i class="l"></i>je sais, mais je dois aller plus vite</span><span><i class="e"></i>erreur la dernière fois</span>'));
+ card.append(dom('p','',`Chaque case est un calcul. Quand j’y réponds juste <b>en moins de 4 secondes</b>, la case est gagnée : elle se colorie et un <b>dessin caché</b> apparaît peu à peu. Si je me trompe ou si je suis trop lent, elle se reperd. Objectif : le dessin complet et la ceinture noire !`));
+ card.append(nv===100?dom('p','bravo',`Bravo ! Dessin complet : ${esc(DESSINS[op].nom)}.`):dom('p','mystere',`Dessin mystère : ${nv} case${nv>1?'s':''} sur 100 découvertes.`));
+ card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases gagnées · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
+ card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>case gagnée : je sais, et vite</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
  const g=GR[op];let h=`<table class="gr"><tr><th class="coin">${g.coin}</th>`;for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
- for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}">${e==='v'&&op!=='sub'?f.ans:''}</td>`;}h+='</tr>';}
+ for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}"${e==='v'?` style="background:${pixel(op,r,c)};border-color:${pixel(op,r,c)}"`:''}></td>`;}h+='</tr>';}
  const wrap=dom('div','grwrap',h+'</table>');card.append(dom('p','small',g.lig+' Je touche une case pour voir son calcul.'),wrap);
  const info=dom('div','info');card.append(info);
  wrap.addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;wrap.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');
   const [r,c]=td.dataset.k.split(',').map(Number),f=makeFact(op,r,c),s=etat(f);
-  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'je le sais, et vite.',l:'je le sais, mais je dois aller plus vite.',e:'erreur la dernière fois.'}[s]);});
+  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'case gagnée : je le sais, et vite.',l:'juste, mais trop lent la dernière fois.',e:'erreur la dernière fois.'}[s]);});
  const a_revoir=FACTS[op].filter(f=>['e','l'].includes(etat(f))),blancs=FACTS[op].filter(f=>etat(f)==='');
  if(a_revoir.length)card.append(button(`Réviser mes ${a_revoir.length} cases rouges et orange`,()=>{VIEW.page=op;VIEW.mode='aide';render(a_revoir);window.scrollTo({top:0});}));
  if(blancs.length)card.append(button(`Découvrir mes ${blancs.length} cases blanches`,()=>{VIEW.page=op;VIEW.mode='aide';render(blancs);window.scrollTo({top:0});},'btn light'));
@@ -407,7 +423,7 @@ function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let 
 function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(PREFIX)||s.length!==PREFIX.length+18)return null;
  const b=s.slice(PREFIX.length,-2);if(somme(b)!==parseInt(s.slice(-2),36))return null;const v=b.match(/.{2}/g).map(x=>parseInt(x,36));
  return{date:new Date(Date.UTC(2026,0,1)+v[0]*864e5),ops:{add:[v[1],v[2]],sub:[v[3],v[4]],mul:[v[5],v[6]]},n:v[7]*10};}
-function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases vertes</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
+function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases gagnées</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
 function monTravail(){const sec=dom('section','card suivi');const c=code();
  const d={ops:Object.fromEntries(OPSL.map(op=>[op,[nbVert(op),record(op)]])),n:ST.n};
  sec.innerHTML=`<h2>Mon travail</h2>${tableau(d)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
@@ -435,11 +451,11 @@ function render(liste){
  ACTIF=null;const main=$('#app');main.innerHTML='';
  document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='home'){
-  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
+  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je fais apparaître les dessins cachés de ma grille.'));
   const grid=dom('div','home');
   for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
-   card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
-  const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
+   card.append(dom('div','',miniDessin(op)),dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
+  const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables. Chaque case gagnée fait apparaître un morceau d’un dessin caché : un pour chaque opération.</p>');
   g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
   main.append(grid,monTravail());return;}
  if(VIEW.page==='grille'){grille(main);return;}
