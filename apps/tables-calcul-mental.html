@@ -117,13 +117,14 @@ table.gr th{font-weight:400;color:var(--ink);font-size:1rem;min-width:30px;heigh
 table.gr th.coin{font-size:1.2rem;color:var(--red)}
 table.gr td{width:34px;height:34px;min-width:30px;border-radius:6px;border:1.5px solid #d3d9e6;background:#e6eaf2;text-align:center;font-size:.95rem;color:#123d28;cursor:pointer;padding:0}
 table.gr td.v{background:var(--g-vert);border-color:var(--g-vert)}
+table.gr td.n{background:#cdeed8;border:3px solid var(--g-vert)}
 table.gr td.l{background:#fff1d6;border:3px solid var(--g-orange)}
 table.gr td.e{background:#fde3e0;border:3px solid var(--g-rouge)}
 table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
 .legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.4em 0 .8em;font-size:.92rem}
 .legende span{display:inline-flex;align-items:center;gap:6px}
 .legende i{display:inline-block;width:18px;height:18px;border-radius:4px;border:1.5px solid #d3d9e6;background:#e6eaf2}
-.legende i.v{background:var(--g-vert);border-color:var(--g-vert)}.legende i.l{background:#fff1d6;border:3px solid var(--g-orange)}.legende i.e{background:#fde3e0;border:3px solid var(--g-rouge)}
+.legende i.v{background:var(--g-vert);border-color:var(--g-vert)}.legende i.n{background:#cdeed8;border:3px solid var(--g-vert)}.legende i.l{background:#fff1d6;border:3px solid var(--g-orange)}.legende i.e{background:#fde3e0;border:3px solid var(--g-rouge)}
 .mystere{font-weight:700;color:var(--ink);margin:.2em 0}
 .bravo{background:var(--okbg);color:#123d28;border-radius:8px;padding:.5em .8em;font-weight:700;margin:.4em 0}
 .mini{display:grid;grid-template-columns:repeat(10,9px);gap:1px;margin:.2em 0 .6em}
@@ -135,7 +136,7 @@ table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
 .pxcard{font:inherit;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;background:#fff;border:2px solid #d3d9e6;border-radius:10px;cursor:pointer;color:var(--ink)}
 .pxcard:hover{border-color:var(--ink2)}
 .pxcard.fini{border-color:var(--ok);font-weight:700}
-.pxmini,.pxbig{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#d3d9e6;border:1px solid #d3d9e6}
+.pxmini,.pxbig{display:grid;gap:1px;background:#d3d9e6;border:1px solid #d3d9e6}
 .pxmini{width:90px}
 .pxmini i,.pxbig i{aspect-ratio:1;background:#eef1f7;display:block}
 .pxbig{width:min(360px,86vw);gap:2px;border-width:2px;border-radius:6px;overflow:hidden}
@@ -144,7 +145,8 @@ table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
 .pxhaut{margin:-6px 0 10px}
 .pxjeu{grid-template-columns:auto minmax(0,1fr)}
 @media (max-width:640px){.pxjeu{grid-template-columns:1fr;gap:10px}.pxjeu>div:first-child{justify-self:center}.pxbig{width:min(230px,60vw)}.pxjeu .qbox{font-size:1.9rem;margin:0}.pxjeu .pad button{height:50px}}
-body.dojo main>h3{color:#fff}
+body.dojo main>h3,body.dojo main>h4{color:#fff}
+main>h4{color:var(--ink2);margin:.6em 0 .3em;font-size:1rem}
 body.dojo .pxcard{border:3px solid #111;box-shadow:3px 3px 0 #111}
 body.dojo .pxcard.fini{border-color:#111;background:#fff3c4}
 body.dojo .pxbig{border:3px solid #111}
@@ -228,7 +230,10 @@ const melange=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floo
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
 function button(label,fn,cls='btn'){const b=dom('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
-const VITE=4000; /* une réponse juste en moins de 4 secondes compte comme « rapide » */
+const TACTILE=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+const VITE=TACTILE?5000:4000,SEC=VITE/1000; /* « rapide » : juste en moins de 4 s (5 s sur écran tactile, pour le temps de frappe) */
+const JOUR=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);};
+const AVANCE=70; /* à partir de la ceinture bleue : des calculs à trous */
 const MINUS='−',TIMES='×';
 
 /* ---------- Les faits numériques ---------- */
@@ -258,12 +263,16 @@ function fam(op,id){return famList(op).find(x=>x.id===id)||famList(op)[0];}
 /* ---------- Mémoire : chaque fait garde ses 3 dernières réponses (v rapide, l lente, e erreur) ---------- */
 const KEY='tables-6e-suivi';
 let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-ST.f=ST.f||{add:{},sub:{},mul:{}};ST.px=ST.px||{};ST.rec=ST.rec||{};ST.n=ST.n||0;
-for(const op of ['add','sub','mul'])ST.f[op]=ST.f[op]||{};
+ST.f=ST.f||{add:{},sub:{},mul:{}};ST.j=ST.j||{};ST.px=ST.px||{};ST.rec=ST.rec||{};ST.n=ST.n||0;
+for(const op of ['add','sub','mul']){ST.f[op]=ST.f[op]||{};ST.j[op]=ST.j[op]||{};}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
-function noter(f,c){const keys=[f.key];if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
- for(const k of keys)ST.f[f.op][k]=((ST.f[f.op][k]||'')+c).slice(-3);ST.n++;save();}
-function etat(f){const h=ST.f[f.op][f.key]||'';return h?h.slice(-1):'';} /* la dernière réponse compte : v juste et rapide, l juste mais lente, e erreur */
+function noter(f,c){f=f.base||f;const keys=[f.key],d=JOUR();if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
+ for(const k of keys){ST.f[f.op][k]=((ST.f[f.op][k]||'')+c).slice(-3);
+  const j=ST.j[f.op];if(c==='v'){if(!j[k])j[k]=[d,d];else j[k][1]=d;}else delete j[k];} /* jours de la première et de la dernière réussite rapide d'affilée */
+ ST.n++;save();}
+/* La dernière réponse compte : e erreur, l juste mais lente, n juste et rapide (à confirmer un autre jour), v acquis (rapide deux jours différents) */
+function etat(f){f=f.base||f;const c=(ST.f[f.op][f.key]||'').slice(-1);if(c!=='v')return c;const j=ST.j[f.op][f.key];return j&&j[1]>j[0]?'v':'n';}
+const aConfirmer=f=>{f=f.base||f;const j=ST.j[f.op][f.key];return etat(f)==='n'&&j&&j[1]<JOUR();};
 function nbVert(op){return FACTS[op].filter(f=>etat(f)==='v').length;}
 function record(op){let m=0;for(const k in ST.rec)if(k.startsWith(op+'|'))m=Math.max(m,ST.rec[k]);return m;}
 const CEINTURES=[[0,'blanche','#ffffff'],[15,'jaune','#f5d547'],[30,'orange','#f29a3a'],[50,'verte','#4caf6e'],[70,'bleue','#3f6fd1'],[85,'marron','#8a5a3b'],[100,'noire','#222222']];
@@ -272,8 +281,19 @@ function ceintureHTML(op){const c=ceinture(op);return `<span class="ceinture"><i
 function ceinturesHTML(op){const moi=ceinture(op)[1];return '<div class="ceintures">'+CEINTURES.map(([n,nom,col])=>`<span class="${nom===moi?'moi':''}"><i style="background:${col}"></i>${nom} : ${n}</span>`).join('')+'</div>';}
 
 /* Tirage : les cases blanches, rouges et orange reviennent plus souvent */
-function tirer(list,sauf){const w=list.map(f=>({'':4,e:6,l:3,v:1}[etat(f)])*(sauf&&f.key===sauf?0:1));
+function tirer(list,sauf){const w=list.map(f=>({'':4,e:6,l:3,n:2,v:1}[etat(f)])*(sauf&&f.key===sauf?0:1));
  let t=Math.random()*w.reduce((s,x)=>s+x,0);for(let i=0;i<list.length;i++){t-=w[i];if(t<0)return list[i];}return list[0];}
+
+/* Calculs à trous (ceinture bleue et plus) : 6 × … = 42 */
+function trouer(f){if(nbVert(f.op)<AVANCE||Math.random()>=1/3)return f;const g=Math.random()<.5;let av,ap,ans;
+ if(f.op==='add'){if(g){av='';ap=`+ ${f.b} = ${f.ans}`;ans=f.a;}else{av=`${f.a} +`;ap=`= ${f.ans}`;ans=f.b;}}
+ else if(f.op==='sub'){if(g){av='';ap=`${MINUS} ${f.a} = ${f.b}`;ans=f.c;}else{av=`${f.c} ${MINUS}`;ap=`= ${f.b}`;ans=f.a;}}
+ else{if(g){av='';ap=`${TIMES} ${f.b} = ${f.ans}`;ans=f.a;}else{av=`${f.a} ${TIMES}`;ap=`= ${f.ans}`;ans=f.b;}}
+ return{...f,base:f,av,ap,ans,text:(av?av+' ':'')+'… '+ap};}
+/* Après une erreur : l'égalité complète, à lire puis à recopier */
+function corrige(fb,q){const f=q.base||q;fb.className='fb ko';fb.innerHTML=`<div class="big">${esc(f.text)} = ${f.ans}</div>${f.op==='sub'?`<div>${esc(lien(f))}.</div>`:''}<div>Je le lis, je le redis dans ma tête, puis j’écris ${q.base?'le nombre qui manque':'la réponse'}.</div>`;}
+/* Un calcul raté revient 3 questions plus tard */
+function rappels(){const q=[];return{ajoute(f){q.push({f:f.base||f,n:3});},prend(){for(const r of q)r.n--;const k=q.findIndex(r=>r.n<=0);return k>=0?q.splice(k,1)[0].f:null;}};}
 
 /* ---------- Clavier ---------- */
 let ACTIF=null;
@@ -288,7 +308,8 @@ function clavier(){const p=dom('div','pad');p.setAttribute('aria-label','Clavier
  return p;}
 /* Une question : la réponse est vérifiée dès qu'elle a le bon nombre de chiffres (ou avec OK) */
 function saisie(zone,f,onRep){
- const q=dom('div','qbox',`<span>${esc(f.text)} =</span>`),ans=dom('span','ans vide','?');q.append(ans);zone.append(q);
+ const q=dom('div','qbox'),ans=dom('span','ans vide','?');
+ if(f.base){if(f.av)q.append(dom('span','',esc(f.av)));q.append(ans,dom('span','',esc(f.ap)));}else{q.append(dom('span','',`${esc(f.text)} =`),ans);}zone.append(q);
  let txt='',bloque=false;
  const maj=()=>{ans.textContent=txt||'?';ans.classList.toggle('vide',!txt);};
  const ctl={
@@ -325,40 +346,39 @@ function aide(panel,op,F,liste){
  const file=[];
  if(liste){let der=null;for(let i=0;i<N_AIDE;i++){const f=tirer(pool,der);file.push({f,revoir:false});der=f.key;}}
  else{/* 4 calculs à apprendre au plus, chacun 3 fois, au milieu de calculs déjà sus */
-  const ordre={e:0,l:1,'':2,v:3},nonSus=melange(pool.filter(f=>etat(f)!=='v')).sort((x,y)=>ordre[etat(x)]-ordre[etat(y)]);
-  const vu=new Set(),cibles=[];for(const f of nonSus){const u=f.op==='sub'?f.key:Math.min(f.a,f.b)+'|'+Math.max(f.a,f.b);if(!vu.has(u)&&cibles.length<4){vu.add(u);cibles.push(f);}}const sus=pool.filter(f=>etat(f)==='v'),autres=sus.length?sus:pool.filter(f=>!cibles.includes(f));
-  const seq=[];for(const f of cibles)seq.push(f,f,f);while(seq.length<N_AIDE)seq.push(pick(autres.length?autres:pool));
+  const ordre={e:0,l:1,'':2},nonSus=melange(pool.filter(f=>!['v','n'].includes(etat(f)))).sort((x,y)=>ordre[etat(x)]-ordre[etat(y)]);
+  const vu=new Set(),cibles=[];for(const f of nonSus){const u=f.op==='sub'?f.key:Math.min(f.a,f.b)+'|'+Math.max(f.a,f.b);if(!vu.has(u)&&cibles.length<4){vu.add(u);cibles.push(f);}}const sus=pool.filter(f=>['v','n'].includes(etat(f))),autres=sus.length?sus:pool.filter(f=>!cibles.includes(f));
+  const seq=[];for(const f of cibles)seq.push(f,f,f);
+  for(const f of melange(pool.filter(aConfirmer)))if(seq.length<N_AIDE-2&&!seq.some(x=>x.key===f.key))seq.push(f); /* réussis un autre jour : à confirmer */
+  while(seq.length<N_AIDE)seq.push(pick(autres.length?autres:pool));
   let t=melange(seq.slice(0,N_AIDE));for(let k=0;k<20;k++){let ok=true;for(let i=1;i<t.length;i++)if(t[i].key===t[i-1].key){ok=false;const j=R(0,t.length-1);[t[i],t[j]]=[t[j],t[i]];}if(ok)break;}
   for(const f of t)file.push({f,revoir:false});}
  const res=[];let i=0;
  const dots=dom('div','dots');const jeu=dom('div','jeu'),gauche=dom('div'),pad=clavier();jeu.append(gauche,pad);
- panel.append(dom('p','small',liste?'Je révise les calculs que je ne sais pas encore bien.':'Je réponds de tête. Si je me trompe, j’ai un deuxième essai, puis je vois la réponse.'),dots,jeu);
+ panel.append(dom('p','small',liste?'Je révise les calculs que je ne sais pas encore bien.':'Je réponds de tête. Si je me trompe, je lis la bonne réponse, je la recopie, et le calcul revient un peu plus loin.'),dots,jeu);
  const dessineDots=()=>{dots.innerHTML='';for(let k=0;k<N_AIDE;k++){const s=dom('span',res[k]||'');if(k===res.length&&k<N_AIDE)s.classList.add('cur');dots.append(s);}};
  function suivant(){
   if(i>=file.length)return fin();
   const it=file[i],f=it.f;gauche.innerHTML='';dessineDots();
   if(it.revoir)gauche.append(dom('p','small','Je le revois une fois :'));
-  const fb=dom('div','fb');let essais=0,recopie=false;const t0=Date.now();
+  const fb=dom('div','fb');let recopie=false;const t0=Date.now();
   const ctl=saisie(gauche,f,(v,c)=>{
    if(v===f.ans){c.marque('good');c.bloque(true);
-    if(recopie){fb.className='fb ok';fb.textContent='C’est bien ça. Je le reverrai tout à l’heure.';setTimeout(()=>{i++;suivant();},900);return;}
+    if(recopie){fb.className='fb ok';fb.textContent='C’est bien ça. Ce calcul revient un peu plus loin.';setTimeout(()=>{i++;suivant();},900);return;}
     const rapide=Date.now()-t0<=VITE;
-    if(essais===0){if(!it.revoir){noter(f,rapide?'v':'l');res.push(rapide?'v':'l');}
-     if(rapide)effet(jeu,'plus','+1',R(140,230),R(0,20));fb.className='fb ok';fb.textContent=rapide?'Juste, et rapide !':'Juste. La prochaine fois, essaie d’aller plus vite.';}
-    else{if(!it.revoir)res.push('e');fb.className='fb ok';fb.textContent='Juste, au deuxième essai.';}
-    setTimeout(()=>{i++;suivant();},rapide&&essais===0?600:1100);return;}
-   c.marque('bad');c.secoue();essais++;
+    if(!it.revoir){noter(f,rapide?'v':'l');res.push(rapide?'v':'l');}
+    if(rapide)effet(jeu,'plus','+1',R(140,230),R(0,20));fb.className='fb ok';fb.textContent=rapide?'Juste, et rapide !':'Juste !';
+    setTimeout(()=>{i++;suivant();},rapide?600:900);return;}
+   c.marque('bad');c.secoue();
    if(recopie){setTimeout(()=>{c.vider();c.marque('');},400);return;}
-   if(essais===1){if(!it.revoir)noter(f,'e');fb.className='fb warn';fb.textContent='Ce n’est pas ça. Essaie encore.';setTimeout(()=>{c.vider();},500);return;}
-   if(!it.revoir)res.push('e');
-   fb.className='fb ko';fb.innerHTML=`<div class="big">${esc(f.text)} = ${f.ans}</div>${f.op==='sub'?`<div>${esc(lien(f))}.</div>`:''}<div>Je le lis, je le redis dans ma tête, puis je l’écris.</div>`;
-   recopie=true;file.splice(Math.min(i+4,file.length),0,{f,revoir:true});
-   setTimeout(()=>{c.vider();},500);});
+   if(!it.revoir){noter(f,'e');res.push('e');}
+   corrige(fb,f);recopie=true;file.splice(Math.min(i+4,file.length),0,{f,revoir:true});
+   setTimeout(()=>{c.vider();c.marque('');},500);});
   gauche.append(fb);}
  function fin(){ACTIF=null;dessineDots();
   const v=res.filter(x=>x==='v').length,ok=res.filter(x=>x!=='e').length;
   gauche.innerHTML='';pad.remove();
-  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
+  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de ${SEC} secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
   gauche.append(button('Une autre série',()=>aide(panel,op,F,liste)),button('Voir ma grille',()=>{VIEW.gop=op;go('grille');},'btn light'));}
  suivant();
 }
@@ -370,7 +390,7 @@ function defi(panel,op,F){
  const rk=op+'|'+F.id,rec=ST.rec[rk]||0;
  const fp=FACTS[op].filter(F.test),pasSus=fp.filter(f=>['','e'].includes(etat(f))).length;
  if(pasSus>fp.length/2)panel.append(dom('p','fb warn',`Conseil : le défi sert à aller plus vite sur ce que je sais déjà. ${pasSus} calculs de « ${esc(F.label)} » ne sont pas encore sus : je commence par « J’apprends ma table » et « Je m’entraîne avec de l’aide ».`));
- panel.append(dom('p','',`<b>Défi : 1 minute.</b> Je réponds au plus grand nombre de calculs, sans aide. Chaque réponse juste rapporte 1 point.`),
+ panel.append(dom('p','',`<b>Défi : 1 minute.</b> Je réponds au plus grand nombre de calculs, sans aide. Chaque réponse juste rapporte 1 point. Si je me trompe, je recopie la bonne réponse avant de continuer.`+(nbVert(op)>=AVANCE?` Ceinture bleue ou plus : certains calculs ont un nombre caché, comme 6 ${TIMES} … = 42.`:'')),
   dom('p','small',rec?`Mon record sur « ${esc(F.label)} » : ${rec} point${rec>1?'s':''}. Je peux le battre !`:'Je n’ai pas encore de record ici.'));
  panel.append(button('C’est parti !',()=>{lancer(panel,op,F);panel.scrollIntoView({behavior:'smooth',block:'start'});},'btn go'));
 }
@@ -378,14 +398,16 @@ function lancer(panel,op,F){
  panel.innerHTML='';const pool=FACTS[op].filter(F.test),rk=op+'|'+F.id,rec=ST.rec[rk]||0;
  const bar=dom('div','chrono','<div></div>'),score=dom('div','score'),jeu=dom('div','jeu'),gauche=dom('div'),pad=clavier();
  jeu.append(gauche,pad);panel.append(bar,score,jeu);
- let pts=0,serie=0,best=0,fini=false,der=null;const erreurs=[];const tFin=Date.now()+DUREE*1000;
+ let pts=0,serie=0,best=0,fini=false,der=null;const erreurs=[],rap=rappels();const tFin=Date.now()+DUREE*1000;
  const majScore=()=>{const reste=Math.max(0,Math.ceil((tFin-Date.now())/1000));score.innerHTML=`<span>Points : <b>${pts}</b></span><span>Temps : <b>${reste}</b> s</span>${rec?`<span>Record : <b>${rec}</b></span>`:''}${serie>=5?`<span class="serie">${DOJO()?'Combo ×'+serie:'Série de '+serie} !</span>`:''}`;};
  const tick=setInterval(()=>{if(!document.body.contains(bar)){clearInterval(tick);ACTIF=null;return;}
   const r=(tFin-Date.now())/(DUREE*1000);bar.firstChild.style.width=Math.max(0,r*100)+'%';bar.classList.toggle('fin',r<.17);majScore();if(r<=0){clearInterval(tick);fin();}},200);
- function question(){if(fini)return;gauche.innerHTML='';const f=tirer(pool,der);der=f.key;const t0=Date.now();const fb=dom('div','fb');
-  saisie(gauche,f,(v,c)=>{c.bloque(true);
+ function question(){if(fini)return;gauche.innerHTML='';const f=trouer(rap.prend()||tirer(pool,der));der=f.key;const t0=Date.now();const fb=dom('div','fb');let recopie=false;
+  saisie(gauche,f,(v,c)=>{
+   if(recopie){if(v===f.ans){c.bloque(true);c.marque('good');setTimeout(question,300);}else{c.marque('bad');c.secoue();setTimeout(()=>{c.vider();},400);}return;}
+   c.bloque(true);
    if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');pts++;serie++;best=Math.max(best,serie);c.marque('good');majScore();score.querySelector('b').classList.add('pop');jeu.classList.toggle('aura',serie>=5);effet(jeu,'plus','+1',R(140,230),R(0,20));if(serie>=5&&serie%5===0)effet(jeu,'combo',`Combo ×${serie} !`,R(10,60),R(50,90));setTimeout(question,250);}
-   else{noter(f,'e');serie=0;jeu.classList.remove('aura');erreurs.push(f);c.marque('bad');c.secoue();fb.className='fb ko';fb.textContent=`${f.text} = ${f.ans}`+(f.op==='sub'?` (${lien(f)})`:'');majScore();setTimeout(question,1500);}});
+   else{noter(f,'e');serie=0;jeu.classList.remove('aura');erreurs.push(f.base||f);rap.ajoute(f);c.marque('bad');c.secoue();corrige(fb,f);recopie=true;majScore();setTimeout(()=>{c.bloque(false);c.vider();},500);}});
   gauche.append(fb);}
  function fin(){if(fini)return;fini=true;ACTIF=null;pad.remove();
   const nouveau=pts>rec;if(nouveau){ST.rec[rk]=pts;save();}
@@ -406,61 +428,81 @@ function grille(main){
  const tabs=dom('div','subtabs');for(const o of ['add','sub','mul'])tabs.append(button(OPS[o].court,()=>{VIEW.gop=o;render();},o===op?'on':''));main.append(tabs);
  const card=dom('div','card');main.append(card);
  const nv=nbVert(op);
- card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>verte</b> dès que j’y réponds juste <b>en moins de 4 secondes</b>. Elle se reperd si je me trompe ou si je suis trop lent. Objectif : la ceinture noire, 100 cases vertes !`));
+ card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>vert clair</b> quand j’y réponds juste <b>en moins de ${SEC} secondes</b>, puis <b>verte</b> quand je réussis encore vite <b>un autre jour</b> : là, je la sais vraiment. Elle se reperd si je me trompe ou si je suis trop lent. Objectif : la ceinture noire, 100 cases vertes !`));
  card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases vertes · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
- card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>je sais, et vite</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
+ card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="n"></i>juste et vite, à confirmer un autre jour</span><span><i class="v"></i>je sais : vite, deux jours différents</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
  const g=GR[op];let h=`<table class="gr"><tr><th class="coin">${g.coin}</th>`;for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
- for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}">${e==='v'&&op!=='sub'?f.ans:''}</td>`;}h+='</tr>';}
+ for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}">${(e==='v'||e==='n')&&op!=='sub'?f.ans:''}</td>`;}h+='</tr>';}
  const wrap=dom('div','grwrap',h+'</table>');card.append(dom('p','small',g.lig+' Je touche une case pour voir son calcul.'),wrap);
  const info=dom('div','info');card.append(info);
  wrap.addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;wrap.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');
   const [r,c]=td.dataset.k.split(',').map(Number),f=makeFact(op,r,c),s=etat(f);
-  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'je le sais, et vite.',l:'juste, mais trop lent la dernière fois.',e:'erreur la dernière fois.'}[s]);});
+  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',n:'juste et vite, à confirmer un autre jour.',v:'je le sais : vite, deux jours différents.',l:'juste, mais trop lent la dernière fois.',e:'erreur la dernière fois.'}[s]);});
  const a_revoir=FACTS[op].filter(f=>['e','l'].includes(etat(f))),blancs=FACTS[op].filter(f=>etat(f)==='');
  if(a_revoir.length)card.append(button(`Réviser mes ${a_revoir.length} cases rouges et orange`,()=>{VIEW.page=op;VIEW.mode='aide';render(a_revoir);window.scrollTo({top:0});}));
+ const conf=FACTS[op].filter(aConfirmer);
+ if(conf.length)card.append(button(`Confirmer mes ${conf.length} cases vert clair`,()=>{VIEW.page=op;VIEW.mode='aide';render(conf);window.scrollTo({top:0});},'btn light'));
  if(blancs.length)card.append(button(`Découvrir mes ${blancs.length} cases blanches`,()=>{VIEW.page=op;VIEW.mode='aide';render(blancs);window.scrollTo({top:0});},'btn light'));
 }
 
 
-/* ---------- 5. Pixel arts : coloriages magiques (dessins originaux 10 × 10) ---------- */
-const PIXELS=[{"id":"chat","nom":"Le chat ninja","theme":"Animaux","pal":{".":"#bfe3f7","O":"#f29a3a","R":"#d9302c","K":"#1a1530","Y":"#ffd23f","P":"#f6a6b8","W":"#ffffff"},"px":[".O......O.","OOO....OOO","OOOOOOOOOO","RRRRRRRRRR","OOOOOOOOOO","OYKOOOOKYO","OOOOPPOOOO","OWWOKKOWWO",".OWWWWWWO.","..OOOOOO.."]},{"id":"renard","nom":"Le renard","theme":"Animaux","pal":{".":"#8fd19e","F":"#ef7d22","W":"#ffffff","K":"#1a1530"},"px":["F........F","FF......FF","FFFFFFFFFF","FFFFFFFFFF","FKFFFFFFKF","WFFFFFFFFW","WWFFFFFFWW",".WWWWWWWW.","..WWKKWW..","...WWWW..."]},{"id":"panda","nom":"Le panda","theme":"Animaux","pal":{".":"#bfe8c4","K":"#1a1530","W":"#ffffff","P":"#f6a6b8"},"px":["KK......KK","KKWWWWWWKK",".WWWWWWWW.","WKKKWWKKKW","WKWKWWKWKW","WWKKWWKKWW","WWWWKKWWWW","PWWWWWWWWP",".WWKWWKWW.","..WWKKWW.."]},{"id":"grenouille","nom":"La grenouille","theme":"Animaux","pal":{".":"#bfe3f7","G":"#4caf50","W":"#ffffff","K":"#1a1530","P":"#f6a6b8"},"px":[".GGG..GGG.","GWWKGGWWKG","GWWKGGWWKG","GGGGGGGGGG","GPGGGGGGPG","GKGGGGGGKG","GGKKKKKKGG","GGGGGGGGGG",".GGGGGGGG.","..GG..GG.."]},{"id":"poussin","nom":"Le poussin","theme":"Animaux","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530","O":"#f28c28"},"px":["....YY....","...YYYY...","..YYYYYY..","..YKYYKY..","..YYOOYY..",".YYYOOYYY.","YYYYYYYYYY",".YYYYYYYY.","..YYYYYY..","...O..O..."]},{"id":"poisson","nom":"Le poisson","theme":"Animaux","pal":{".":"#5aa9e6","O":"#f29a3a","Y":"#ffe066","W":"#ffffff","K":"#1a1530"},"px":["..........","...OOO...O","..OOOYO.OO",".OWOOYOOOO","OOKOOYOOO.","OOOOOYOOO.",".OOOOYOOOO","..OOOYO.OO","...OOO...O",".........."]},{"id":"lapin","nom":"Le lapin","theme":"Animaux","pal":{".":"#c8ecc0","W":"#ffffff","P":"#f6a6b8","K":"#1a1530"},"px":["..WP..PW..","..WP..PW..","..WP..PW..",".WWWWWWWW.","WWKWWWWKWW","WWWWPPWWWW","WPWWWWWWPW","WWWWKKWWWW",".WWWWWWWW.","..WWWWWW.."]},{"id":"cochon","nom":"Le cochon","theme":"Animaux","pal":{".":"#fff2b3","P":"#f7a8b8","R":"#e07a93","K":"#1a1530"},"px":[".PP....PP.","PPPPPPPPPP","PPPPPPPPPP","PPKPPPPKPP","PPPPPPPPPP","PPPRRRRRPP","PPPRKRKRPP","PPPRRRRRPP",".PPPPPPPP.","..PPPPPP.."]},{"id":"hibou","nom":"Le hibou","theme":"Animaux","pal":{".":"#2a2357","B":"#8a5a3b","W":"#ffffff","K":"#1a1530","O":"#f2a33a","T":"#e9c9a0","Y":"#ffd23f"},"px":["BB......BB","BBBBBBBBBB","BWWWBBWWWB","BWKWBBWKWB","BWWWOOWWWB","BBBBOOBBBB","BTTTTTTTTB","BTBTBTBTBB",".BBBBBBBB.","..O....O.."]},{"id":"pingouin","nom":"Le pingouin","theme":"Animaux","pal":{".":"#cfeaff","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":["...KKKK...","..KKKKKK..",".KWWWWWWK.",".KWKWWKWK.",".KWWOOWWK.","KKWWWWWWKK","KKWWWWWWKK",".KWWWWWWK.","..KWWWWK..","..OO..OO.."]},{"id":"tortue","nom":"La tortue","theme":"Animaux","pal":{".":"#bfe3f7","D":"#2e7d32","G":"#7cc576","L":"#b5e48c","K":"#1a1530","S":"#f3d9a4"},"px":["..........","..........","..DDDD....",".DGGGGD...","DGDGGDGDLL","DGGDDGGDLK","DDDDDDDDL.",".L.L.L.L..","..........","SSSSSSSSSS"]},{"id":"pieuvre","nom":"La pieuvre","theme":"Animaux","pal":{".":"#1f6fb2","P":"#c86dd7","W":"#ffffff","K":"#1a1530"},"px":["...PPPP...","..PPPPPP..",".PPPPPPPP.",".PWKPPWKP.",".PPPPPPPP.",".PPPPPPPP.","P.P.PP.P.P","P.P.PP.P.P",".P.P..P.P.",".........."]},{"id":"coccinelle","nom":"La coccinelle","theme":"Animaux","pal":{".":"#a8dd9b","K":"#1a1530","R":"#e53935"},"px":["..........","..K....K..","...KKKK...","..RRKKRR..",".RKRKKRKR.",".RRRKKRRR.",".RKRKKRKR.",".RRRKKRRR.","..RRKKRR..",".........."]},{"id":"chien","nom":"Le chien","theme":"Animaux","pal":{".":"#d6f0ff","B":"#7b4a2a","T":"#e2b77a","K":"#1a1530","R":"#e85a71"},"px":["..........","BB.TTTT.BB","BBTTTTTTBB","BBTKTTKTBB","BBTTTTTTBB","B.TTKKTT.B","..TTTTTT..","..TTRRTT..","...TTTT...",".........."]},{"id":"baleine","nom":"La baleine","theme":"Animaux","pal":{".":"#9fd3f5","W":"#ffffff","B":"#3f6fd1","K":"#1a1530","L":"#cfe0ff","S":"#5aa9e6"},"px":["..........",".W.W......","..W.......","..BBBBB...",".BBBBBBB.B","BBKBBBBBBB","BLLLLLBBB.",".LLLLBB...","..........","SSSSSSSSSS"]},{"id":"lion","nom":"Le lion","theme":"Animaux","pal":{".":"#ffe9a8","M":"#c96a1b","Y":"#f7c948","K":"#1a1530"},"px":[".MMMMMMMM.","MMMMMMMMMM","MMYYYYYYMM","MYKYYYYKYM","MYYYYYYYYM","MYYYKKYYYM","MMYYYYYYMM",".MMYYYYMM.","..MMMMMM..",".........."]},{"id":"souris","nom":"La souris","theme":"Animaux","pal":{".":"#fff2b3","G":"#a7adbb","P":"#f6a6b8","K":"#1a1530","D":"#6b6f8a"},"px":[".GG....GG.","GPPG..GPPG","GPPGGGGPPG",".GGGGGGGG.",".GKGGGGKG.",".GGGGGGGG.","..GGPPGG..",".D.GGGG.D.","..D.GG.D..",".........."]},{"id":"crabe","nom":"Le crabe","theme":"Animaux","pal":{".":"#f3d9a4","R":"#e53935","K":"#1a1530"},"px":[".R......R.","RR......RR",".R.K..K.R.",".R.R..R.R.","..RRRRRR..",".RRRRRRRR.","RRRRRRRRRR",".RRRRRRRR.","R.R....R.R",".........."]},{"id":"koala","nom":"Le koala","theme":"Animaux","pal":{".":"#c8ecc0","G":"#9aa3b5","P":"#f6a6b8","K":"#1a1530"},"px":["GG......GG","GPGGGGGGPG","GGGGGGGGGG",".GGGGGGGG.",".GKGGGGKG.",".GGGKKGGG.",".GGGKKGGG.","..GGGGGG..","...GGGG...",".........."]},{"id":"slime","nom":"Le slime","theme":"Créatures","pal":{".":"#ffe0f0","G":"#4cc38a","L":"#b8f2d2","K":"#1a1530"},"px":["..........","..........","....GG....","...GLLG...","..GLGGGG..",".GGKGGKGG.","GGGKGGKGGG","GGGGGGGGGG","GGGGKKGGGG",".GGGGGGGG."]},{"id":"fantome","nom":"Le fantôme","theme":"Créatures","pal":{".":"#3b2a6b","W":"#ffffff","K":"#1a1530"},"px":["...WWWW...","..WWWWWW..",".WWWWWWWW.",".WKKWWKKW.",".WKKWWKKW.",".WWWWWWWW.",".WWWKKWWW.",".WWWWWWWW.",".WWWWWWWW.",".WW.WW.WW."]},{"id":"robot","nom":"Le robot","theme":"Créatures","pal":{".":"#fff2b3","G":"#9aa3b5","C":"#39b8ff","K":"#1a1530","R":"#e53935"},"px":["....RR....","....GG....",".GGGGGGGG.",".GCCGGCCG.",".GCCGGCCG.",".GGGGGGGG.",".GKKKKKKG.",".GGGGGGGG.","..G....G..",".GG....GG."]},{"id":"vaisseau","nom":"Le vaisseau","theme":"Créatures","pal":{".":"#14123a","Y":"#ffd23f","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["Y...RR....","...RWWR..Y","...WCCW...","..WWCCWW..","..WWWWWW.Y",".RWWWWWWR.","RRWWWWWWRR","R.WW..WW.R","..OY..YO..","Y..O..O..."]},{"id":"dragon","nom":"Le petit dragon","theme":"Créatures","pal":{".":"#ffd9c2","Y":"#ffd23f","G":"#43a047","L":"#c5e86c","W":"#ffffff","K":"#1a1530","R":"#e53935"},"px":[".Y......Y.",".YG....GY.","..GGGGGG..",".GGGGGGGG.",".GWKGGWKG.",".GGGGGGGG.",".GGKGGKGG.","..GLLLLG..","R.GLLLLG.R","..GG..GG.."]},{"id":"chevalier","nom":"Le chevalier","theme":"Créatures","pal":{".":"#d6f0ff","R":"#e53935","S":"#b0b7c6","K":"#1a1530","Y":"#ffd23f"},"px":["....RR....","...RRRR...","..SSSSSS..",".SSSSSSSS.",".SKKKKKKS.",".SSSSSSSS.",".SSKSKSSS.",".SSSSSSSS.","..SSSSSS..",".YYYYYYYY."]},{"id":"champignon","nom":"Le champignon","theme":"Créatures","pal":{".":"#c8ecc0","R":"#e53935","W":"#ffffff","T":"#f3e0c2"},"px":["...RRRR...",".RRRWWRRR.","RWWRRRRWWR","RWWRRRRWWR","RRRRWWRRRR",".RRRRRRRR.","..TTTTTT..","..TTTTTT..","..TTTTTT..","...TTTT..."]},{"id":"manette","nom":"La manette","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#2b2d42","W":"#ffffff","R":"#e53935","B":"#3f6fd1","G":"#43a047","Y":"#ffd23f"},"px":["..........","..........",".KKKKKKKK.","KKWKKKKRKK","KWWWKKBKGK","KKWKKKKYKK","KKKKKKKKKK","KKK....KKK",".K......K.",".........."]},{"id":"casque","nom":"Le casque audio","theme":"Jeux et musique","pal":{".":"#ffe0f0","K":"#2b2d42","R":"#e53935"},"px":["...KKKK...","..K....K..",".K......K.",".K......K.","K........K","RR......RR","RR......RR","RR......RR",".R......R.",".........."]},{"id":"guitare","nom":"La guitare","theme":"Jeux et musique","pal":{".":"#fff2b3","K":"#1a1530","B":"#7b4a2a","O":"#e8742a"},"px":["....KK....","....BB....","....BB....","....BB....","...OBBO...","..OOOOOO..","..OOKKOO..",".OOOKKOOO.",".OOOOOOOO.","..OOOOOO.."]},{"id":"note","nom":"La note de musique","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#3b2a6b"},"px":["....KKKKKK","....KKKKKK","....K....K","....K....K","....K....K","....K....K","..KKK..KKK",".KKKK.KKKK",".KKK..KKK.",".........."]},{"id":"pizza","nom":"La pizza","theme":"Nourriture et sport","pal":{".":"#d6f0ff","T":"#c7853f","Y":"#ffd23f","R":"#d9302c"},"px":["TTTTTTTTTT",".YYRYYYRY.","..YYYYYY..","..YYRYYY..","...YYYY...","...YRYY...","....YY....","....YY....","..........",".........."]},{"id":"glace","nom":"La glace","theme":"Nourriture et sport","pal":{".":"#d6f0ff","R":"#e53935","P":"#f7a8c4","B":"#7b4a2a","O":"#e9b15f"},"px":["....RR....","..PPPPPP..",".PPPPPPPP.","..BBBBBB..",".BBBBBBBB.","..OOOOOO..","...OOOO...","...OOOO...","....OO....","....OO...."]},{"id":"donut","nom":"Le donut","theme":"Nourriture et sport","pal":{".":"#fff2b3","P":"#f48fb1","T":"#d9a066","Y":"#ffd23f","B":"#3f6fd1","G":"#43a047","R":"#e53935"},"px":["..........","...PPPP...","..PYPPBP..",".PPPPPPGP.",".PRP..PPP.",".PPP..PYP.",".TPPPPPPT.","..TTTTTT..","..........",".........."]},{"id":"basket","nom":"Le ballon de basket","theme":"Nourriture et sport","pal":{".":"#d6f0ff","O":"#ef7d22","K":"#1a1530"},"px":["...OOOO...",".OOOKOOOO.",".OOOKOOOO.","OOOOKOOOOO","KKKKKKKKKK","OOOOKOOOOO","OOOOKOOOOO",".OOOKOOOO.",".OOOKOOOO.","...OOOO..."]}];
-const pxEtat=d=>(ST.px[d.id]||'').padEnd(100,'0');
+/* ---------- 5. Pixel arts : coloriages magiques (dessins originaux de 25, 36 ou 100 cases) ---------- */
+const PIXELS=[{"id":"p-coeur","nom":"Le cœur","theme":"Petits dessins","pal":{".":"#ffe0f0","R":"#e53935"},"px":[".R.R.","RRRRR","RRRRR",".RRR.","..R.."]},{"id":"p-etoile","nom":"L’étoile","theme":"Petits dessins","pal":{".":"#2a2357","Y":"#ffd23f"},"px":["..Y..","YYYYY",".YYY.",".YYY.","Y...Y"]},{"id":"p-pomme","nom":"La pomme","theme":"Petits dessins","pal":{".":"#d6f0ff","B":"#7b4a2a","G":"#43a047","R":"#e53935","W":"#ffffff"},"px":["..BG.","RRRRR","RWRRR","RRRRR",".RRR."]},{"id":"p-fleur","nom":"La fleur","theme":"Petits dessins","pal":{".":"#d6f0ff","P":"#f48fb1","Y":"#ffd23f","G":"#43a047"},"px":[".P.P.","PPYPP",".PGP.","..G..",".GGG."]},{"id":"p-maison","nom":"La maison","theme":"Petits dessins","pal":{".":"#d6f0ff","R":"#d9302c","W":"#f3e0c2","B":"#7b4a2a"},"px":["..R..",".RRR.","RRRRR",".WBW.",".WBW."]},{"id":"p-sapin","nom":"Le sapin","theme":"Petits dessins","pal":{".":"#e8f1ff","Y":"#ffd23f","G":"#2e7d32","R":"#e53935","B":"#7b4a2a"},"px":["..Y..",".GGG.","GGRGG","GGGGG","..B.."]},{"id":"p-poisson","nom":"Le poisson","theme":"Petits dessins","pal":{".":"#5aa9e6","O":"#f29a3a","K":"#1a1530"},"px":[".....",".OO.O","OKOOO",".OO.O","....."]},{"id":"p-smiley","nom":"Le sourire","theme":"Petits dessins","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530"},"px":[".YYY.","YKYKY","YYYYY","YKKKY",".YYY."]},{"id":"p-soleil","nom":"Le soleil","theme":"Petits dessins","pal":{".":"#9fd3f5","Y":"#ffd23f","O":"#f29a3a"},"px":["Y.Y.Y",".OOO.","YOOOY",".OOO.","Y.Y.Y"]},{"id":"p-cerises","nom":"Les cerises","theme":"Petits dessins","pal":{".":"#fff2b3","G":"#43a047","R":"#e53935"},"px":["...GG","..G.G",".G..G","RR.RR","RR.RR"]},{"id":"p-bateau","nom":"Le bateau","theme":"Petits dessins","pal":{".":"#9fd3f5","R":"#e53935","W":"#ffffff","B":"#7b4a2a","S":"#1f6fb2"},"px":["..R..","..WW.","..WWW","BBBBB",".BBB."]},{"id":"p-chat","nom":"Le chat","theme":"Petits dessins","pal":{".":"#c8ecc0","O":"#f29a3a","K":"#1a1530","P":"#f6a6b8"},"px":["O...O","OOOOO","OKOKO","OOPOO",".OOO."]},{"id":"m-papillon","nom":"Le papillon","theme":"Dessins moyens","pal":{".":"#d6f0ff","P":"#c86dd7","Y":"#ffd23f","K":"#1a1530"},"px":["PP..PP","PYKKYP",".PKKP.",".PKKP.","PYKKYP","PP..PP"]},{"id":"m-fraise","nom":"La fraise","theme":"Dessins moyens","pal":{".":"#fff2b3","G":"#43a047","R":"#e53935","Y":"#ffe066"},"px":["..GG..",".RGGR.","RRYRRR","RRRRYR",".RYRR.","..RR.."]},{"id":"m-fusee","nom":"La fusée","theme":"Dessins moyens","pal":{".":"#14123a","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["..RR..",".WWWW.",".WCCW.",".WWWW.","RWWWWR","R.OO.R"]},{"id":"m-eclair","nom":"L’éclair","theme":"Dessins moyens","pal":{".":"#2a2357","Y":"#ffd23f"},"px":["...YY.","..YY..",".YYYY.","...YY.","..YY..",".YY..."]},{"id":"m-arbre","nom":"L’arbre","theme":"Dessins moyens","pal":{".":"#d6f0ff","G":"#43a047","R":"#e53935","B":"#7b4a2a"},"px":[".GGGG.","GGGGGG","GGRGGR",".GGGG.","..BB..","..BB.."]},{"id":"m-cupcake","nom":"Le petit gâteau","theme":"Dessins moyens","pal":{".":"#d6f0ff","R":"#e53935","P":"#f48fb1","T":"#f2c46d"},"px":["..R...",".PPPP.","PPPPPP",".TTTT.",".TTTT.","..TT.."]},{"id":"m-tortue","nom":"La tortue","theme":"Dessins moyens","pal":{".":"#9fd3f5","L":"#7cc576","D":"#2e7d32","G":"#a5d66f"},"px":["..LL..",".DDDD.","LDGGDL",".DGGD.","LDDDDL","......"]},{"id":"m-oiseau","nom":"L’oiseau","theme":"Dessins moyens","pal":{".":"#d6f0ff","B":"#3f6fd1","K":"#1a1530","O":"#f29a3a"},"px":["...BB.","..BBKO","BBBBB.",".BBBB.","..BB..","..O.O."]},{"id":"m-cadeau","nom":"Le cadeau","theme":"Dessins moyens","pal":{".":"#fff2b3","R":"#e53935","B":"#3f6fd1"},"px":[".R..R.","..RR..","BBRRBB","BBRRBB","BBRRBB","BBRRBB"]},{"id":"m-trophee","nom":"La coupe","theme":"Dessins moyens","pal":{".":"#d6f0ff","Y":"#ffd23f","B":"#7b4a2a"},"px":["YYYYYY","YYYYYY",".YYYY.","..YY..","..YY..",".BBBB."]},{"id":"m-neige","nom":"Le bonhomme de neige","theme":"Dessins moyens","pal":{".":"#9fd3f5","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":[".KKKK.","WKWWKW","WWOOWW",".WWWW.","WWWWWW",".WWWW."]},{"id":"m-ballon","nom":"Le ballon","theme":"Dessins moyens","pal":{".":"#d6f0ff","R":"#e53935","W":"#ffffff","K":"#1a1530"},"px":[".RRRR.","RWRRRR","RRRRRR",".RRRR.","..RR..","...K.."]},{"id":"chat","nom":"Le chat ninja","theme":"Animaux","pal":{".":"#bfe3f7","O":"#f29a3a","R":"#d9302c","K":"#1a1530","Y":"#ffd23f","P":"#f6a6b8","W":"#ffffff"},"px":[".O......O.","OOO....OOO","OOOOOOOOOO","RRRRRRRRRR","OOOOOOOOOO","OYKOOOOKYO","OOOOPPOOOO","OWWOKKOWWO",".OWWWWWWO.","..OOOOOO.."]},{"id":"renard","nom":"Le renard","theme":"Animaux","pal":{".":"#8fd19e","F":"#ef7d22","W":"#ffffff","K":"#1a1530"},"px":["F........F","FF......FF","FFFFFFFFFF","FFFFFFFFFF","FKFFFFFFKF","WFFFFFFFFW","WWFFFFFFWW",".WWWWWWWW.","..WWKKWW..","...WWWW..."]},{"id":"panda","nom":"Le panda","theme":"Animaux","pal":{".":"#bfe8c4","K":"#1a1530","W":"#ffffff","P":"#f6a6b8"},"px":["KK......KK","KKWWWWWWKK",".WWWWWWWW.","WKKKWWKKKW","WKWKWWKWKW","WWKKWWKKWW","WWWWKKWWWW","PWWWWWWWWP",".WWKWWKWW.","..WWKKWW.."]},{"id":"grenouille","nom":"La grenouille","theme":"Animaux","pal":{".":"#bfe3f7","G":"#4caf50","W":"#ffffff","K":"#1a1530","P":"#f6a6b8"},"px":[".GGG..GGG.","GWWKGGWWKG","GWWKGGWWKG","GGGGGGGGGG","GPGGGGGGPG","GKGGGGGGKG","GGKKKKKKGG","GGGGGGGGGG",".GGGGGGGG.","..GG..GG.."]},{"id":"poussin","nom":"Le poussin","theme":"Animaux","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530","O":"#f28c28"},"px":["....YY....","...YYYY...","..YYYYYY..","..YKYYKY..","..YYOOYY..",".YYYOOYYY.","YYYYYYYYYY",".YYYYYYYY.","..YYYYYY..","...O..O..."]},{"id":"poisson","nom":"Le poisson","theme":"Animaux","pal":{".":"#5aa9e6","O":"#f29a3a","Y":"#ffe066","W":"#ffffff","K":"#1a1530"},"px":["..........","...OOO...O","..OOOYO.OO",".OWOOYOOOO","OOKOOYOOO.","OOOOOYOOO.",".OOOOYOOOO","..OOOYO.OO","...OOO...O",".........."]},{"id":"lapin","nom":"Le lapin","theme":"Animaux","pal":{".":"#c8ecc0","W":"#ffffff","P":"#f6a6b8","K":"#1a1530"},"px":["..WP..PW..","..WP..PW..","..WP..PW..",".WWWWWWWW.","WWKWWWWKWW","WWWWPPWWWW","WPWWWWWWPW","WWWWKKWWWW",".WWWWWWWW.","..WWWWWW.."]},{"id":"cochon","nom":"Le cochon","theme":"Animaux","pal":{".":"#fff2b3","P":"#f7a8b8","R":"#e07a93","K":"#1a1530"},"px":[".PP....PP.","PPPPPPPPPP","PPPPPPPPPP","PPKPPPPKPP","PPPPPPPPPP","PPPRRRRRPP","PPPRKRKRPP","PPPRRRRRPP",".PPPPPPPP.","..PPPPPP.."]},{"id":"hibou","nom":"Le hibou","theme":"Animaux","pal":{".":"#2a2357","B":"#8a5a3b","W":"#ffffff","K":"#1a1530","O":"#f2a33a","T":"#e9c9a0","Y":"#ffd23f"},"px":["BB......BB","BBBBBBBBBB","BWWWBBWWWB","BWKWBBWKWB","BWWWOOWWWB","BBBBOOBBBB","BTTTTTTTTB","BTBTBTBTBB",".BBBBBBBB.","..O....O.."]},{"id":"pingouin","nom":"Le pingouin","theme":"Animaux","pal":{".":"#cfeaff","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":["...KKKK...","..KKKKKK..",".KWWWWWWK.",".KWKWWKWK.",".KWWOOWWK.","KKWWWWWWKK","KKWWWWWWKK",".KWWWWWWK.","..KWWWWK..","..OO..OO.."]},{"id":"tortue","nom":"La tortue","theme":"Animaux","pal":{".":"#bfe3f7","D":"#2e7d32","G":"#7cc576","L":"#b5e48c","K":"#1a1530","S":"#f3d9a4"},"px":["..........","..........","..DDDD....",".DGGGGD...","DGDGGDGDLL","DGGDDGGDLK","DDDDDDDDL.",".L.L.L.L..","..........","SSSSSSSSSS"]},{"id":"pieuvre","nom":"La pieuvre","theme":"Animaux","pal":{".":"#1f6fb2","P":"#c86dd7","W":"#ffffff","K":"#1a1530"},"px":["...PPPP...","..PPPPPP..",".PPPPPPPP.",".PWKPPWKP.",".PPPPPPPP.",".PPPPPPPP.","P.P.PP.P.P","P.P.PP.P.P",".P.P..P.P.",".........."]},{"id":"coccinelle","nom":"La coccinelle","theme":"Animaux","pal":{".":"#a8dd9b","K":"#1a1530","R":"#e53935"},"px":["..........","..K....K..","...KKKK...","..RRKKRR..",".RKRKKRKR.",".RRRKKRRR.",".RKRKKRKR.",".RRRKKRRR.","..RRKKRR..",".........."]},{"id":"chien","nom":"Le chien","theme":"Animaux","pal":{".":"#d6f0ff","B":"#7b4a2a","T":"#e2b77a","K":"#1a1530","R":"#e85a71"},"px":["..........","BB.TTTT.BB","BBTTTTTTBB","BBTKTTKTBB","BBTTTTTTBB","B.TTKKTT.B","..TTTTTT..","..TTRRTT..","...TTTT...",".........."]},{"id":"baleine","nom":"La baleine","theme":"Animaux","pal":{".":"#9fd3f5","W":"#ffffff","B":"#3f6fd1","K":"#1a1530","L":"#cfe0ff","S":"#5aa9e6"},"px":["..........",".W.W......","..W.......","..BBBBB...",".BBBBBBB.B","BBKBBBBBBB","BLLLLLBBB.",".LLLLBB...","..........","SSSSSSSSSS"]},{"id":"lion","nom":"Le lion","theme":"Animaux","pal":{".":"#ffe9a8","M":"#c96a1b","Y":"#f7c948","K":"#1a1530"},"px":[".MMMMMMMM.","MMMMMMMMMM","MMYYYYYYMM","MYKYYYYKYM","MYYYYYYYYM","MYYYKKYYYM","MMYYYYYYMM",".MMYYYYMM.","..MMMMMM..",".........."]},{"id":"souris","nom":"La souris","theme":"Animaux","pal":{".":"#fff2b3","G":"#a7adbb","P":"#f6a6b8","K":"#1a1530","D":"#6b6f8a"},"px":[".GG....GG.","GPPG..GPPG","GPPGGGGPPG",".GGGGGGGG.",".GKGGGGKG.",".GGGGGGGG.","..GGPPGG..",".D.GGGG.D.","..D.GG.D..",".........."]},{"id":"crabe","nom":"Le crabe","theme":"Animaux","pal":{".":"#f3d9a4","R":"#e53935","K":"#1a1530"},"px":[".R......R.","RR......RR",".R.K..K.R.",".R.R..R.R.","..RRRRRR..",".RRRRRRRR.","RRRRRRRRRR",".RRRRRRRR.","R.R....R.R",".........."]},{"id":"koala","nom":"Le koala","theme":"Animaux","pal":{".":"#c8ecc0","G":"#9aa3b5","P":"#f6a6b8","K":"#1a1530"},"px":["GG......GG","GPGGGGGGPG","GGGGGGGGGG",".GGGGGGGG.",".GKGGGGKG.",".GGGKKGGG.",".GGGKKGGG.","..GGGGGG..","...GGGG...",".........."]},{"id":"slime","nom":"Le slime","theme":"Créatures","pal":{".":"#ffe0f0","G":"#4cc38a","L":"#b8f2d2","K":"#1a1530"},"px":["..........","..........","....GG....","...GLLG...","..GLGGGG..",".GGKGGKGG.","GGGKGGKGGG","GGGGGGGGGG","GGGGKKGGGG",".GGGGGGGG."]},{"id":"fantome","nom":"Le fantôme","theme":"Créatures","pal":{".":"#3b2a6b","W":"#ffffff","K":"#1a1530"},"px":["...WWWW...","..WWWWWW..",".WWWWWWWW.",".WKKWWKKW.",".WKKWWKKW.",".WWWWWWWW.",".WWWKKWWW.",".WWWWWWWW.",".WWWWWWWW.",".WW.WW.WW."]},{"id":"robot","nom":"Le robot","theme":"Créatures","pal":{".":"#fff2b3","G":"#9aa3b5","C":"#39b8ff","K":"#1a1530","R":"#e53935"},"px":["....RR....","....GG....",".GGGGGGGG.",".GCCGGCCG.",".GCCGGCCG.",".GGGGGGGG.",".GKKKKKKG.",".GGGGGGGG.","..G....G..",".GG....GG."]},{"id":"vaisseau","nom":"Le vaisseau","theme":"Créatures","pal":{".":"#14123a","Y":"#ffd23f","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["Y...RR....","...RWWR..Y","...WCCW...","..WWCCWW..","..WWWWWW.Y",".RWWWWWWR.","RRWWWWWWRR","R.WW..WW.R","..OY..YO..","Y..O..O..."]},{"id":"dragon","nom":"Le petit dragon","theme":"Créatures","pal":{".":"#ffd9c2","Y":"#ffd23f","G":"#43a047","L":"#c5e86c","W":"#ffffff","K":"#1a1530","R":"#e53935"},"px":[".Y......Y.",".YG....GY.","..GGGGGG..",".GGGGGGGG.",".GWKGGWKG.",".GGGGGGGG.",".GGKGGKGG.","..GLLLLG..","R.GLLLLG.R","..GG..GG.."]},{"id":"chevalier","nom":"Le chevalier","theme":"Créatures","pal":{".":"#d6f0ff","R":"#e53935","S":"#b0b7c6","K":"#1a1530","Y":"#ffd23f"},"px":["....RR....","...RRRR...","..SSSSSS..",".SSSSSSSS.",".SKKKKKKS.",".SSSSSSSS.",".SSKSKSSS.",".SSSSSSSS.","..SSSSSS..",".YYYYYYYY."]},{"id":"champignon","nom":"Le champignon","theme":"Créatures","pal":{".":"#c8ecc0","R":"#e53935","W":"#ffffff","T":"#f3e0c2"},"px":["...RRRR...",".RRRWWRRR.","RWWRRRRWWR","RWWRRRRWWR","RRRRWWRRRR",".RRRRRRRR.","..TTTTTT..","..TTTTTT..","..TTTTTT..","...TTTT..."]},{"id":"manette","nom":"La manette","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#2b2d42","W":"#ffffff","R":"#e53935","B":"#3f6fd1","G":"#43a047","Y":"#ffd23f"},"px":["..........","..........",".KKKKKKKK.","KKWKKKKRKK","KWWWKKBKGK","KKWKKKKYKK","KKKKKKKKKK","KKK....KKK",".K......K.",".........."]},{"id":"casque","nom":"Le casque audio","theme":"Jeux et musique","pal":{".":"#ffe0f0","K":"#2b2d42","R":"#e53935"},"px":["...KKKK...","..K....K..",".K......K.",".K......K.","K........K","RR......RR","RR......RR","RR......RR",".R......R.",".........."]},{"id":"guitare","nom":"La guitare","theme":"Jeux et musique","pal":{".":"#fff2b3","K":"#1a1530","B":"#7b4a2a","O":"#e8742a"},"px":["....KK....","....BB....","....BB....","....BB....","...OBBO...","..OOOOOO..","..OOKKOO..",".OOOKKOOO.",".OOOOOOOO.","..OOOOOO.."]},{"id":"note","nom":"La note de musique","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#3b2a6b"},"px":["....KKKKKK","....KKKKKK","....K....K","....K....K","....K....K","....K....K","..KKK..KKK",".KKKK.KKKK",".KKK..KKK.",".........."]},{"id":"pizza","nom":"La pizza","theme":"Nourriture et sport","pal":{".":"#d6f0ff","T":"#c7853f","Y":"#ffd23f","R":"#d9302c"},"px":["TTTTTTTTTT",".YYRYYYRY.","..YYYYYY..","..YYRYYY..","...YYYY...","...YRYY...","....YY....","....YY....","..........",".........."]},{"id":"glace","nom":"La glace","theme":"Nourriture et sport","pal":{".":"#d6f0ff","R":"#e53935","P":"#f7a8c4","B":"#7b4a2a","O":"#e9b15f"},"px":["....RR....","..PPPPPP..",".PPPPPPPP.","..BBBBBB..",".BBBBBBBB.","..OOOOOO..","...OOOO...","...OOOO...","....OO....","....OO...."]},{"id":"donut","nom":"Le donut","theme":"Nourriture et sport","pal":{".":"#fff2b3","P":"#f48fb1","T":"#d9a066","Y":"#ffd23f","B":"#3f6fd1","G":"#43a047","R":"#e53935"},"px":["..........","...PPPP...","..PYPPBP..",".PPPPPPGP.",".PRP..PPP.",".PPP..PYP.",".TPPPPPPT.","..TTTTTT..","..........",".........."]},{"id":"basket","nom":"Le ballon de basket","theme":"Nourriture et sport","pal":{".":"#d6f0ff","O":"#ef7d22","K":"#1a1530"},"px":["...OOOO...",".OOOKOOOO.",".OOOKOOOO.","OOOOKOOOOO","KKKKKKKKKK","OOOOKOOOOO","OOOOKOOOOO",".OOOKOOOO.",".OOOKOOOO.","...OOOO..."]}];
+const pxN=d=>d.px.length,pxT=d=>pxN(d)*pxN(d);
+const pxEtat=d=>(ST.px[d.id]||'').padEnd(pxT(d),'0');
 const pxFait=d=>(pxEtat(d).match(/1/g)||[]).length;
-function pxGrille(d,cls,cur){const e=pxEtat(d);let h=`<div class="${cls}">`;for(let k=0;k<100;k++){const r=Math.floor(k/10),c=k%10,on=e[k]==='1';h+=`<i data-k="${k}"${on?` style="background:${d.pal[d.px[r][c]]}"`:''}${k===cur?' class="cur"':''}></i>`;}return h+'</div>';}
+const pxFini=d=>pxFait(d)===pxT(d);
+const PAR_JOUR=25,grand=d=>pxN(d)===10; /* les grands projets de 100 cases : 25 cases par jour */
+const pxAuj=d=>ST.pxj&&ST.pxj.d===JOUR()?(ST.pxj.n[d.id]||0):0;
+function pxCompte(d){if(!ST.pxj||ST.pxj.d!==JOUR())ST.pxj={d:JOUR(),n:{}};ST.pxj.n[d.id]=(ST.pxj.n[d.id]||0)+1;}
+const pxPause=d=>grand(d)&&!pxFini(d)&&pxAuj(d)>=PAR_JOUR;
+function pxGrille(d,cls,cur){const e=pxEtat(d),n=pxN(d);let h=`<div class="${cls}" style="grid-template-columns:repeat(${n},1fr)">`;for(let k=0;k<n*n;k++){const r=Math.floor(k/n),c=k%n,on=e[k]==='1';h+=`<i data-k="${k}"${on?` style="background:${d.pal[d.px[r][c]]}"`:''}${k===cur?' class="cur"':''}></i>`;}return h+'</div>';}
 const PXOPS=[['mix','Tout mélangé'],['add','Additions'],['sub','Soustractions'],['mul','Multiplications']];
-function pxFait1(op){const o=op==='mix'?pick(OPSL):op;return tirer(FACTS[o]);}
+function pxFait1(op,rap,der){const o=op==='mix'?pick(OPSL):op;return trouer(rap.prend()||tirer(FACTS[o],der));}
+const PXGR=[['Petits dessins','Petits dessins : 25 cases',d=>pxN(d)===5],['Dessins moyens','Dessins moyens : 36 cases',d=>pxN(d)===6],['Grands projets','Grands projets : 100 cases, 25 par jour',grand]];
 function pixelArts(main){
  main.append(dom('h2','ttl','<span>5. Pixel arts</span>'));
  const d=PIXELS.find(x=>x.id===VIEW.pxId);
  if(!d){
-  main.append(dom('div','retenir','<b>Coloriage magique</b>Je choisis un dessin. Chaque bonne réponse colorie une case. 100 cases, et le dessin apparaît ! Ma progression est gardée : je peux arrêter et reprendre plus tard.'));
+  main.append(dom('div','retenir','<b>Coloriage magique</b>Je choisis un dessin. Chaque bonne réponse colorie une case, et le dessin apparaît. Un petit dessin se fait en 2 ou 3 minutes. Un grand projet de 100 cases se colorie en plusieurs jours, 25 cases par jour. Ma progression est gardée.'));
   const ch=dom('div','levels');ch.append(dom('span','lab','Les calculs :'));for(const[k,l]of PXOPS)ch.append(button(l,()=>{VIEW.pxOp=k;render();},VIEW.pxOp===k?'on':''));main.append(ch);
-  for(const th of [...new Set(PIXELS.map(x=>x.theme))]){
-   main.append(dom('h3','',esc(th)));const gal=dom('div','galerie');
-   for(const x of PIXELS.filter(y=>y.theme===th)){const n=pxFait(x),b=dom('button','pxcard',pxGrille(x,'pxmini',-1)+`<span>${n===100?esc(x.nom):n?`${n} / 100`:'Dessin mystère'}</span>`);b.type='button';if(n===100)b.classList.add('fini');
-    b.addEventListener('click',()=>{VIEW.pxId=x.id;render();const c=document.querySelector('#app .card');if(c)c.scrollIntoView({block:'start'});});gal.append(b);}
-   main.append(gal);}
+  for(const[,titre,test]of PXGR){
+   main.append(dom('h3','',esc(titre)));const liste=PIXELS.filter(test);
+   const themes=[...new Set(liste.map(x=>x.theme))];
+   for(const th of themes){if(themes.length>1)main.append(dom('h4','',esc(th)));const gal=dom('div','galerie');
+    for(const x of liste.filter(y=>y.theme===th)){const n=pxFait(x),T=pxT(x),b=dom('button','pxcard',pxGrille(x,'pxmini',-1)+`<span>${n===T?esc(x.nom):pxPause(x)?`${n} / ${T} · demain`:n?`${n} / ${T}`:'Dessin mystère'}</span>`);b.type='button';if(n===T)b.classList.add('fini');
+     b.addEventListener('click',()=>{VIEW.pxId=x.id;render();const c=document.querySelector('#app .card');if(c)c.scrollIntoView({block:'start'});});gal.append(b);}
+    main.append(gal);}}
   return;}
  const card=dom('div','card');main.append(card);
  const haut=dom('div','pxhaut');haut.append(button('← Tous les dessins',()=>{VIEW.pxId=null;render();},'btn light'));card.append(haut);
  const jeu=dom('div','jeu pxjeu'),gauche=dom('div'),droite=dom('div'),pad=clavier();jeu.append(gauche,droite);card.append(jeu);
- const prog=dom('p','score');
+ const prog=dom('p','score'),T=pxT(d),rap=rappels();let der=null;
+ const autre=()=>PIXELS.find(x=>!pxFini(x)&&!pxPause(x)&&x.id!==d.id&&pxN(x)===pxN(d))||PIXELS.find(x=>!pxFini(x)&&!pxPause(x)&&x.id!==d.id);
  function dessine(cur){gauche.innerHTML=pxGrille(d,'pxbig',cur);}
  function fin(){ACTIF=null;dessine(-1);droite.innerHTML='';
   droite.append(dom('div','bilan',`<p><span class="gros">Bravo !</span><br>C’est <b>${esc(d.nom.charAt(0).toLowerCase()+d.nom.slice(1))}</b>.</p>`));
-  const suiv=PIXELS.find(x=>pxFait(x)<100);
+  const suiv=autre();
   if(suiv)droite.append(button('Dessin suivant',()=>{VIEW.pxId=suiv.id;render();},'btn go'));
   droite.append(button('Tous les dessins',()=>{VIEW.pxId=null;render();},'btn light'),button('Le recommencer',()=>{delete ST.px[d.id];save();render();},'btn light'));}
+ function pause(){ACTIF=null;dessine(-1);droite.innerHTML='';
+  droite.append(dom('div','bilan',`<p><span class="gros">${PAR_JOUR} cases aujourd’hui !</span><br>Mon grand projet est gardé : ${pxFait(d)} / ${T}. Je reviens demain pour la suite.</p>`));
+  const p=PIXELS.find(x=>!pxFini(x)&&pxN(x)<10);
+  if(p)droite.append(button('Un petit dessin',()=>{VIEW.pxId=p.id;render();},'btn go'));
+  droite.append(button('Tous les dessins',()=>{VIEW.pxId=null;render();},'btn light'));}
  function question(){
-  const e=pxEtat(d),restes=[];for(let k=0;k<100;k++)if(e[k]!=='1')restes.push(k);
+  const e=pxEtat(d),restes=[];for(let k=0;k<T;k++)if(e[k]!=='1')restes.push(k);
   if(!restes.length)return fin();
-  const k=pick(restes);dessine(k);droite.innerHTML='';prog.innerHTML=`<span>Cases coloriées : <b>${100-restes.length}</b> / 100</span>`;droite.append(prog);
-  const f=pxFait1(VIEW.pxOp),t0=Date.now(),fb=dom('div','fb');
-  saisie(droite,f,(v,c)=>{c.bloque(true);
-   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');save();
-    const cell=gauche.querySelector(`[data-k="${k}"]`);if(cell){cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(k/10)][k%10]];cell.classList.add('pop');}
+  if(pxPause(d))return pause();
+  const k=pick(restes);dessine(k);droite.innerHTML='';prog.innerHTML=`<span>Cases coloriées : <b>${T-restes.length}</b> / ${T}</span>`+(grand(d)?`<span>Aujourd’hui : <b>${pxAuj(d)}</b> / ${PAR_JOUR}</span>`:'');droite.append(prog);
+  const f=pxFait1(VIEW.pxOp,rap,der),t0=Date.now(),fb=dom('div','fb');der=f.key;let recopie=false;
+  saisie(droite,f,(v,c)=>{
+   if(recopie){if(v===f.ans){c.bloque(true);c.marque('good');setTimeout(question,300);}else{c.marque('bad');c.secoue();setTimeout(()=>{c.vider();},400);}return;}
+   c.bloque(true);
+   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');if(grand(d))pxCompte(d);save();
+    const cell=gauche.querySelector(`[data-k="${k}"]`);if(cell){cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(k/pxN(d))][k%pxN(d)]];cell.classList.add('pop');}
     setTimeout(question,350);}
-   else{noter(f,'e');c.marque('bad');c.secoue();fb.className='fb ko';fb.textContent=`${f.text} = ${f.ans}`+(f.op==='sub'?` (${lien(f)})`:'');setTimeout(question,1600);}});
+   else{noter(f,'e');rap.ajoute(f);c.marque('bad');c.secoue();corrige(fb,f);recopie=true;setTimeout(()=>{c.bloque(false);c.vider();},500);}});
   droite.append(fb,pad);}
  question();
 }
@@ -484,7 +526,7 @@ function monTravail(){const sec=dom('section','card suivi');const c=code();
  const $s=k=>sec.querySelector(`[data-s="${k}"]`);
  $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
  $s('read').addEventListener('click',()=>{const x=decode($s('in').value);$s('out').innerHTML=x?`<p>Code créé le ${x.date.toLocaleDateString('fr-FR')}.</p>`+tableau(x):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
- let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},rec:{},n:0,px:{}};save();render();});
+ let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},j:{add:{},sub:{},mul:{}},rec:{},n:0,px:{}};save();render();});
  return sec;}
 
 /* ---------- Thème : Dojo (par défaut) ou Cahier ---------- */
@@ -502,14 +544,14 @@ function render(liste){
  ACTIF=null;const main=$('#app');main.innerHTML='';
  document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='home'){
-  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
+  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de '+SEC+' secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
   const grid=dom('div','home');
   for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
    card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
   const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
   g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
-  const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques : chaque bonne réponse colorie une case et fait apparaître un dessin. ${PIXELS.length} dessins à découvrir pour entretenir mes tables.</p>`);
-  pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFait(d)===100).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
+  const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques pour entretenir mes tables : chaque bonne réponse colorie une case. ${PIXELS.length} dessins : des petits de 25 cases, des moyens de 36 cases et des grands projets de 100 cases.</p>`);
+  pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFini(d)).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
   main.append(grid,monTravail());return;}
  if(VIEW.page==='grille'){grille(main);return;}
  if(VIEW.page==='px'){pixelArts(main);return;}

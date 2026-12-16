@@ -110,7 +110,7 @@ window.APPLICATIONS_ELEVES = [
     section: "automatismes",
     resume: "Les tables d’addition, de soustraction et de multiplication, par cœur et sans les doigts : défi d’une minute et ceintures.",
     theme: "Calcul mental",
-    description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10, à savoir par cœur. Pour chaque table : je l’apprends, je la récite en cachant les résultats, je m’entraîne avec de l’aide, puis le défi d’une minute. Ma grille devient verte case par case quand la réponse vient vite, on gagne des ceintures de la blanche à la noire, et 34 coloriages magiques en pixel art entretiennent les tables.",
+    description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10, à savoir par cœur. Pour chaque table : je l’apprends, je la récite en cachant les résultats, je m’entraîne avec de l’aide, puis le défi d’une minute. Ma grille devient verte case par case quand la réponse vient vite deux jours différents, on gagne des ceintures de la blanche à la noire, et 58 coloriages magiques en pixel art entretiennent les tables.",
     parties: ["1. Additions", "2. Soustractions", "3. Multiplications", "4. Ma grille", "5. Pixel arts"],
     url: "apps/tables-calcul-mental.html"
   },
