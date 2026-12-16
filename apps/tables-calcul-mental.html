@@ -448,7 +448,292 @@ function grille(main){
 
 /* ---------- 5. Pixel arts : coloriages magiques (dessins originaux de 25, 36 ou 100 cases) ---------- */
 const PIXELS=[{"id":"p-coeur","nom":"Le cœur","theme":"Petits dessins","pal":{".":"#ffe0f0","R":"#e53935"},"px":[".R.R.","RRRRR","RRRRR",".RRR.","..R.."]},{"id":"p-etoile","nom":"L’étoile","theme":"Petits dessins","pal":{".":"#2a2357","Y":"#ffd23f"},"px":["..Y..","YYYYY",".YYY.",".YYY.","Y...Y"]},{"id":"p-pomme","nom":"La pomme","theme":"Petits dessins","pal":{".":"#d6f0ff","B":"#7b4a2a","G":"#43a047","R":"#e53935","W":"#ffffff"},"px":["..BG.","RRRRR","RWRRR","RRRRR",".RRR."]},{"id":"p-fleur","nom":"La fleur","theme":"Petits dessins","pal":{".":"#d6f0ff","P":"#f48fb1","Y":"#ffd23f","G":"#43a047"},"px":[".P.P.","PPYPP",".PGP.","..G..",".GGG."]},{"id":"p-maison","nom":"La maison","theme":"Petits dessins","pal":{".":"#d6f0ff","R":"#d9302c","W":"#f3e0c2","B":"#7b4a2a"},"px":["..R..",".RRR.","RRRRR",".WBW.",".WBW."]},{"id":"p-sapin","nom":"Le sapin","theme":"Petits dessins","pal":{".":"#e8f1ff","Y":"#ffd23f","G":"#2e7d32","R":"#e53935","B":"#7b4a2a"},"px":["..Y..",".GGG.","GGRGG","GGGGG","..B.."]},{"id":"p-poisson","nom":"Le poisson","theme":"Petits dessins","pal":{".":"#5aa9e6","O":"#f29a3a","K":"#1a1530"},"px":[".....",".OO.O","OKOOO",".OO.O","....."]},{"id":"p-smiley","nom":"Le sourire","theme":"Petits dessins","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530"},"px":[".YYY.","YKYKY","YYYYY","YKKKY",".YYY."]},{"id":"p-soleil","nom":"Le soleil","theme":"Petits dessins","pal":{".":"#9fd3f5","Y":"#ffd23f","O":"#f29a3a"},"px":["Y.Y.Y",".OOO.","YOOOY",".OOO.","Y.Y.Y"]},{"id":"p-cerises","nom":"Les cerises","theme":"Petits dessins","pal":{".":"#fff2b3","G":"#43a047","R":"#e53935"},"px":["...GG","..G.G",".G..G","RR.RR","RR.RR"]},{"id":"p-bateau","nom":"Le bateau","theme":"Petits dessins","pal":{".":"#9fd3f5","R":"#e53935","W":"#ffffff","B":"#7b4a2a","S":"#1f6fb2"},"px":["..R..","..WW.","..WWW","BBBBB",".BBB."]},{"id":"p-chat","nom":"Le chat","theme":"Petits dessins","pal":{".":"#c8ecc0","O":"#f29a3a","K":"#1a1530","P":"#f6a6b8"},"px":["O...O","OOOOO","OKOKO","OOPOO",".OOO."]},{"id":"m-papillon","nom":"Le papillon","theme":"Dessins moyens","pal":{".":"#d6f0ff","P":"#c86dd7","Y":"#ffd23f","K":"#1a1530"},"px":["PP..PP","PYKKYP",".PKKP.",".PKKP.","PYKKYP","PP..PP"]},{"id":"m-fraise","nom":"La fraise","theme":"Dessins moyens","pal":{".":"#fff2b3","G":"#43a047","R":"#e53935","Y":"#ffe066"},"px":["..GG..",".RGGR.","RRYRRR","RRRRYR",".RYRR.","..RR.."]},{"id":"m-fusee","nom":"La fusée","theme":"Dessins moyens","pal":{".":"#14123a","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["..RR..",".WWWW.",".WCCW.",".WWWW.","RWWWWR","R.OO.R"]},{"id":"m-eclair","nom":"L’éclair","theme":"Dessins moyens","pal":{".":"#2a2357","Y":"#ffd23f"},"px":["...YY.","..YY..",".YYYY.","...YY.","..YY..",".YY..."]},{"id":"m-arbre","nom":"L’arbre","theme":"Dessins moyens","pal":{".":"#d6f0ff","G":"#43a047","R":"#e53935","B":"#7b4a2a"},"px":[".GGGG.","GGGGGG","GGRGGR",".GGGG.","..BB..","..BB.."]},{"id":"m-cupcake","nom":"Le petit gâteau","theme":"Dessins moyens","pal":{".":"#d6f0ff","R":"#e53935","P":"#f48fb1","T":"#f2c46d"},"px":["..R...",".PPPP.","PPPPPP",".TTTT.",".TTTT.","..TT.."]},{"id":"m-tortue","nom":"La tortue","theme":"Dessins moyens","pal":{".":"#9fd3f5","L":"#7cc576","D":"#2e7d32","G":"#a5d66f"},"px":["..LL..",".DDDD.","LDGGDL",".DGGD.","LDDDDL","......"]},{"id":"m-oiseau","nom":"L’oiseau","theme":"Dessins moyens","pal":{".":"#d6f0ff","B":"#3f6fd1","K":"#1a1530","O":"#f29a3a"},"px":["...BB.","..BBKO","BBBBB.",".BBBB.","..BB..","..O.O."]},{"id":"m-cadeau","nom":"Le cadeau","theme":"Dessins moyens","pal":{".":"#fff2b3","R":"#e53935","B":"#3f6fd1"},"px":[".R..R.","..RR..","BBRRBB","BBRRBB","BBRRBB","BBRRBB"]},{"id":"m-trophee","nom":"La coupe","theme":"Dessins moyens","pal":{".":"#d6f0ff","Y":"#ffd23f","B":"#7b4a2a"},"px":["YYYYYY","YYYYYY",".YYYY.","..YY..","..YY..",".BBBB."]},{"id":"m-neige","nom":"Le bonhomme de neige","theme":"Dessins moyens","pal":{".":"#9fd3f5","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":[".KKKK.","WKWWKW","WWOOWW",".WWWW.","WWWWWW",".WWWW."]},{"id":"m-ballon","nom":"Le ballon","theme":"Dessins moyens","pal":{".":"#d6f0ff","R":"#e53935","W":"#ffffff","K":"#1a1530"},"px":[".RRRR.","RWRRRR","RRRRRR",".RRRR.","..RR..","...K.."]},{"id":"chat","nom":"Le chat ninja","theme":"Animaux","pal":{".":"#bfe3f7","O":"#f29a3a","R":"#d9302c","K":"#1a1530","Y":"#ffd23f","P":"#f6a6b8","W":"#ffffff"},"px":[".O......O.","OOO....OOO","OOOOOOOOOO","RRRRRRRRRR","OOOOOOOOOO","OYKOOOOKYO","OOOOPPOOOO","OWWOKKOWWO",".OWWWWWWO.","..OOOOOO.."]},{"id":"renard","nom":"Le renard","theme":"Animaux","pal":{".":"#8fd19e","F":"#ef7d22","W":"#ffffff","K":"#1a1530"},"px":["F........F","FF......FF","FFFFFFFFFF","FFFFFFFFFF","FKFFFFFFKF","WFFFFFFFFW","WWFFFFFFWW",".WWWWWWWW.","..WWKKWW..","...WWWW..."]},{"id":"panda","nom":"Le panda","theme":"Animaux","pal":{".":"#bfe8c4","K":"#1a1530","W":"#ffffff","P":"#f6a6b8"},"px":["KK......KK","KKWWWWWWKK",".WWWWWWWW.","WKKKWWKKKW","WKWKWWKWKW","WWKKWWKKWW","WWWWKKWWWW","PWWWWWWWWP",".WWKWWKWW.","..WWKKWW.."]},{"id":"grenouille","nom":"La grenouille","theme":"Animaux","pal":{".":"#bfe3f7","G":"#4caf50","W":"#ffffff","K":"#1a1530","P":"#f6a6b8"},"px":[".GGG..GGG.","GWWKGGWWKG","GWWKGGWWKG","GGGGGGGGGG","GPGGGGGGPG","GKGGGGGGKG","GGKKKKKKGG","GGGGGGGGGG",".GGGGGGGG.","..GG..GG.."]},{"id":"poussin","nom":"Le poussin","theme":"Animaux","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530","O":"#f28c28"},"px":["....YY....","...YYYY...","..YYYYYY..","..YKYYKY..","..YYOOYY..",".YYYOOYYY.","YYYYYYYYYY",".YYYYYYYY.","..YYYYYY..","...O..O..."]},{"id":"poisson","nom":"Le poisson","theme":"Animaux","pal":{".":"#5aa9e6","O":"#f29a3a","Y":"#ffe066","W":"#ffffff","K":"#1a1530"},"px":["..........","...OOO...O","..OOOYO.OO",".OWOOYOOOO","OOKOOYOOO.","OOOOOYOOO.",".OOOOYOOOO","..OOOYO.OO","...OOO...O",".........."]},{"id":"lapin","nom":"Le lapin","theme":"Animaux","pal":{".":"#c8ecc0","W":"#ffffff","P":"#f6a6b8","K":"#1a1530"},"px":["..WP..PW..","..WP..PW..","..WP..PW..",".WWWWWWWW.","WWKWWWWKWW","WWWWPPWWWW","WPWWWWWWPW","WWWWKKWWWW",".WWWWWWWW.","..WWWWWW.."]},{"id":"cochon","nom":"Le cochon","theme":"Animaux","pal":{".":"#fff2b3","P":"#f7a8b8","R":"#e07a93","K":"#1a1530"},"px":[".PP....PP.","PPPPPPPPPP","PPPPPPPPPP","PPKPPPPKPP","PPPPPPPPPP","PPPRRRRRPP","PPPRKRKRPP","PPPRRRRRPP",".PPPPPPPP.","..PPPPPP.."]},{"id":"hibou","nom":"Le hibou","theme":"Animaux","pal":{".":"#2a2357","B":"#8a5a3b","W":"#ffffff","K":"#1a1530","O":"#f2a33a","T":"#e9c9a0","Y":"#ffd23f"},"px":["BB......BB","BBBBBBBBBB","BWWWBBWWWB","BWKWBBWKWB","BWWWOOWWWB","BBBBOOBBBB","BTTTTTTTTB","BTBTBTBTBB",".BBBBBBBB.","..O....O.."]},{"id":"pingouin","nom":"Le pingouin","theme":"Animaux","pal":{".":"#cfeaff","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":["...KKKK...","..KKKKKK..",".KWWWWWWK.",".KWKWWKWK.",".KWWOOWWK.","KKWWWWWWKK","KKWWWWWWKK",".KWWWWWWK.","..KWWWWK..","..OO..OO.."]},{"id":"tortue","nom":"La tortue","theme":"Animaux","pal":{".":"#bfe3f7","D":"#2e7d32","G":"#7cc576","L":"#b5e48c","K":"#1a1530","S":"#f3d9a4"},"px":["..........","..........","..DDDD....",".DGGGGD...","DGDGGDGDLL","DGGDDGGDLK","DDDDDDDDL.",".L.L.L.L..","..........","SSSSSSSSSS"]},{"id":"pieuvre","nom":"La pieuvre","theme":"Animaux","pal":{".":"#1f6fb2","P":"#c86dd7","W":"#ffffff","K":"#1a1530"},"px":["...PPPP...","..PPPPPP..",".PPPPPPPP.",".PWKPPWKP.",".PPPPPPPP.",".PPPPPPPP.","P.P.PP.P.P","P.P.PP.P.P",".P.P..P.P.",".........."]},{"id":"coccinelle","nom":"La coccinelle","theme":"Animaux","pal":{".":"#a8dd9b","K":"#1a1530","R":"#e53935"},"px":["..........","..K....K..","...KKKK...","..RRKKRR..",".RKRKKRKR.",".RRRKKRRR.",".RKRKKRKR.",".RRRKKRRR.","..RRKKRR..",".........."]},{"id":"chien","nom":"Le chien","theme":"Animaux","pal":{".":"#d6f0ff","B":"#7b4a2a","T":"#e2b77a","K":"#1a1530","R":"#e85a71"},"px":["..........","BB.TTTT.BB","BBTTTTTTBB","BBTKTTKTBB","BBTTTTTTBB","B.TTKKTT.B","..TTTTTT..","..TTRRTT..","...TTTT...",".........."]},{"id":"baleine","nom":"La baleine","theme":"Animaux","pal":{".":"#9fd3f5","W":"#ffffff","B":"#3f6fd1","K":"#1a1530","L":"#cfe0ff","S":"#5aa9e6"},"px":["..........",".W.W......","..W.......","..BBBBB...",".BBBBBBB.B","BBKBBBBBBB","BLLLLLBBB.",".LLLLBB...","..........","SSSSSSSSSS"]},{"id":"lion","nom":"Le lion","theme":"Animaux","pal":{".":"#ffe9a8","M":"#c96a1b","Y":"#f7c948","K":"#1a1530"},"px":[".MMMMMMMM.","MMMMMMMMMM","MMYYYYYYMM","MYKYYYYKYM","MYYYYYYYYM","MYYYKKYYYM","MMYYYYYYMM",".MMYYYYMM.","..MMMMMM..",".........."]},{"id":"souris","nom":"La souris","theme":"Animaux","pal":{".":"#fff2b3","G":"#a7adbb","P":"#f6a6b8","K":"#1a1530","D":"#6b6f8a"},"px":[".GG....GG.","GPPG..GPPG","GPPGGGGPPG",".GGGGGGGG.",".GKGGGGKG.",".GGGGGGGG.","..GGPPGG..",".D.GGGG.D.","..D.GG.D..",".........."]},{"id":"crabe","nom":"Le crabe","theme":"Animaux","pal":{".":"#f3d9a4","R":"#e53935","K":"#1a1530"},"px":[".R......R.","RR......RR",".R.K..K.R.",".R.R..R.R.","..RRRRRR..",".RRRRRRRR.","RRRRRRRRRR",".RRRRRRRR.","R.R....R.R",".........."]},{"id":"koala","nom":"Le koala","theme":"Animaux","pal":{".":"#c8ecc0","G":"#9aa3b5","P":"#f6a6b8","K":"#1a1530"},"px":["GG......GG","GPGGGGGGPG","GGGGGGGGGG",".GGGGGGGG.",".GKGGGGKG.",".GGGKKGGG.",".GGGKKGGG.","..GGGGGG..","...GGGG...",".........."]},{"id":"slime","nom":"Le slime","theme":"Créatures","pal":{".":"#ffe0f0","G":"#4cc38a","L":"#b8f2d2","K":"#1a1530"},"px":["..........","..........","....GG....","...GLLG...","..GLGGGG..",".GGKGGKGG.","GGGKGGKGGG","GGGGGGGGGG","GGGGKKGGGG",".GGGGGGGG."]},{"id":"fantome","nom":"Le fantôme","theme":"Créatures","pal":{".":"#3b2a6b","W":"#ffffff","K":"#1a1530"},"px":["...WWWW...","..WWWWWW..",".WWWWWWWW.",".WKKWWKKW.",".WKKWWKKW.",".WWWWWWWW.",".WWWKKWWW.",".WWWWWWWW.",".WWWWWWWW.",".WW.WW.WW."]},{"id":"robot","nom":"Le robot","theme":"Créatures","pal":{".":"#fff2b3","G":"#9aa3b5","C":"#39b8ff","K":"#1a1530","R":"#e53935"},"px":["....RR....","....GG....",".GGGGGGGG.",".GCCGGCCG.",".GCCGGCCG.",".GGGGGGGG.",".GKKKKKKG.",".GGGGGGGG.","..G....G..",".GG....GG."]},{"id":"vaisseau","nom":"Le vaisseau","theme":"Créatures","pal":{".":"#14123a","Y":"#ffd23f","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["Y...RR....","...RWWR..Y","...WCCW...","..WWCCWW..","..WWWWWW.Y",".RWWWWWWR.","RRWWWWWWRR","R.WW..WW.R","..OY..YO..","Y..O..O..."]},{"id":"dragon","nom":"Le petit dragon","theme":"Créatures","pal":{".":"#ffd9c2","Y":"#ffd23f","G":"#43a047","L":"#c5e86c","W":"#ffffff","K":"#1a1530","R":"#e53935"},"px":[".Y......Y.",".YG....GY.","..GGGGGG..",".GGGGGGGG.",".GWKGGWKG.",".GGGGGGGG.",".GGKGGKGG.","..GLLLLG..","R.GLLLLG.R","..GG..GG.."]},{"id":"chevalier","nom":"Le chevalier","theme":"Créatures","pal":{".":"#d6f0ff","R":"#e53935","S":"#b0b7c6","K":"#1a1530","Y":"#ffd23f"},"px":["....RR....","...RRRR...","..SSSSSS..",".SSSSSSSS.",".SKKKKKKS.",".SSSSSSSS.",".SSKSKSSS.",".SSSSSSSS.","..SSSSSS..",".YYYYYYYY."]},{"id":"champignon","nom":"Le champignon","theme":"Créatures","pal":{".":"#c8ecc0","R":"#e53935","W":"#ffffff","T":"#f3e0c2"},"px":["...RRRR...",".RRRWWRRR.","RWWRRRRWWR","RWWRRRRWWR","RRRRWWRRRR",".RRRRRRRR.","..TTTTTT..","..TTTTTT..","..TTTTTT..","...TTTT..."]},{"id":"manette","nom":"La manette","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#2b2d42","W":"#ffffff","R":"#e53935","B":"#3f6fd1","G":"#43a047","Y":"#ffd23f"},"px":["..........","..........",".KKKKKKKK.","KKWKKKKRKK","KWWWKKBKGK","KKWKKKKYKK","KKKKKKKKKK","KKK....KKK",".K......K.",".........."]},{"id":"casque","nom":"Le casque audio","theme":"Jeux et musique","pal":{".":"#ffe0f0","K":"#2b2d42","R":"#e53935"},"px":["...KKKK...","..K....K..",".K......K.",".K......K.","K........K","RR......RR","RR......RR","RR......RR",".R......R.",".........."]},{"id":"guitare","nom":"La guitare","theme":"Jeux et musique","pal":{".":"#fff2b3","K":"#1a1530","B":"#7b4a2a","O":"#e8742a"},"px":["....KK....","....BB....","....BB....","....BB....","...OBBO...","..OOOOOO..","..OOKKOO..",".OOOKKOOO.",".OOOOOOOO.","..OOOOOO.."]},{"id":"note","nom":"La note de musique","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#3b2a6b"},"px":["....KKKKKK","....KKKKKK","....K....K","....K....K","....K....K","....K....K","..KKK..KKK",".KKKK.KKKK",".KKK..KKK.",".........."]},{"id":"pizza","nom":"La pizza","theme":"Nourriture et sport","pal":{".":"#d6f0ff","T":"#c7853f","Y":"#ffd23f","R":"#d9302c"},"px":["TTTTTTTTTT",".YYRYYYRY.","..YYYYYY..","..YYRYYY..","...YYYY...","...YRYY...","....YY....","....YY....","..........",".........."]},{"id":"glace","nom":"La glace","theme":"Nourriture et sport","pal":{".":"#d6f0ff","R":"#e53935","P":"#f7a8c4","B":"#7b4a2a","O":"#e9b15f"},"px":["....RR....","..PPPPPP..",".PPPPPPPP.","..BBBBBB..",".BBBBBBBB.","..OOOOOO..","...OOOO...","...OOOO...","....OO....","....OO...."]},{"id":"donut","nom":"Le donut","theme":"Nourriture et sport","pal":{".":"#fff2b3","P":"#f48fb1","T":"#d9a066","Y":"#ffd23f","B":"#3f6fd1","G":"#43a047","R":"#e53935"},"px":["..........","...PPPP...","..PYPPBP..",".PPPPPPGP.",".PRP..PPP.",".PPP..PYP.",".TPPPPPPT.","..TTTTTT..","..........",".........."]},{"id":"basket","nom":"Le ballon de basket","theme":"Nourriture et sport","pal":{".":"#d6f0ff","O":"#ef7d22","K":"#1a1530"},"px":["...OOOO...",".OOOKOOOO.",".OOOKOOOO.","OOOOKOOOOO","KKKKKKKKKK","OOOOKOOOOO","OOOOKOOOOO",".OOOKOOOO.",".OOOKOOOO.","...OOOO..."]}];
-const pxN=d=>d.px.length,pxT=d=>pxN(d)*pxN(d);
+PIXELS.push(...[
+ {
+  "id": "flash32-0",
+  "theme": "Pixel Flash",
+  "nom": "Le cristal de vie",
+  "univers": "Jeux vidéo",
+  "px": [
+   "....+......+....",
+   "..###...+..###..",
+   ".##ww##..##ww##.",
+   "#wwrrrw##wrrrrr#",
+   "#wrrppprrrrpprr#",
+   "#wrppprrrrppprr#",
+   "#rrpprrrrrrrrre#",
+   "#rrrrrrrrrrrree#",
+   ".#rrrrrrrrrree#.",
+   "..#rrrrrrrree#..",
+   "...#rrrrrree#...",
+   "....#rrrree#..+.",
+   "..+..#rree#.....",
+   "......#ee#...+..",
+   ".+.....##.......",
+   "....+......+...."
+  ],
+  "pal": {
+   ".": "#9382ff",
+   "+": "#fff197",
+   "#": "#201a38",
+   "w": "#fffbea",
+   "r": "#fa404b",
+   "p": "#ff83c2",
+   "e": "#ad1949"
+  }
+ },
+ {
+  "id": "flash32-1",
+  "theme": "Pixel Flash",
+  "nom": "Le micro de scène",
+  "univers": "K-pop",
+  "px": [
+   "..+.......####..",
+   ".......###wwww#.",
+   ".+....#wwddddd#.",
+   ".....#wdadadadd#",
+   "...+.#wadddadad#",
+   ".....#dadadaddd#",
+   "..+..##dadaddd#.",
+   "....#vp##ddd##..",
+   "...#vpvpp###..+.",
+   "..#vpvvpv#......",
+   ".#vpvvpv#...+...",
+   ".#ppvpv#..+.....",
+   "..#vvv#.......+.",
+   ".#####.....++...",
+   ".#........+.....",
+   "..######........"
+  ],
+  "pal": {
+   ".": "#ed8ddf",
+   "+": "#fff197",
+   "#": "#201a38",
+   "w": "#fffbea",
+   "d": "#a395c9",
+   "a": "#413365",
+   "v": "#9649de",
+   "p": "#ff83c2"
+  }
+ },
+ {
+  "id": "flash32-2",
+  "theme": "Pixel Flash",
+  "nom": "La caméra rétro",
+  "univers": "Streaming",
+  "px": [
+   ".+.....+........",
+   "...###...####...",
+   "..#ssw#.#sssw#..",
+   ".##############.",
+   "#wwwwwwwwwwrrrr#",
+   "#wdddd####doooo#",
+   "#aaaa#wwww#yyyy#",
+   "#aaa#wd####w#gg#",
+   "#aaa#w#ccbb#wbb#",
+   "#aaa#w#cwbv#wvv#",
+   "#aaa#d#bbvv#daa#",
+   "#aaaa#d####daaa#",
+   "#dddddd####dddd#",
+   ".##############.",
+   "...+.......+....",
+   "........+......."
+  ],
+  "pal": {
+   ".": "#61dce9",
+   "+": "#fff197",
+   "#": "#201a38",
+   "s": "#7898be",
+   "w": "#fffbea",
+   "r": "#fa404b",
+   "d": "#a395c9",
+   "o": "#ff8738",
+   "a": "#413365",
+   "y": "#ffd241",
+   "g": "#17b989",
+   "c": "#48e6ff",
+   "b": "#5459c5",
+   "v": "#9649de"
+  }
+ },
+ {
+  "id": "flash32-3",
+  "theme": "Pixel Flash",
+  "nom": "Le ninja de la lune",
+  "univers": "Animé",
+  "px": [
+   "....+....yyyyy..",
+   "........yywwwyy.",
+   "..+.#######wwwwy",
+   "...#aabbbba##wwy",
+   "..#abbbbbbbb#wwy",
+   ".#abbbbbbbbbb#yy",
+   ".#bbbbbbbbbbb#y.",
+   ".#ddddwwdddddd#.",
+   ".#dddwaawddddd#.",
+   ".#ffffwwffffff#.",
+   ".#foo##ff##oof#.",
+   "..#f#wwffww#f#..",
+   "rrr#bbbbbbbb#...",
+   ".rre#aaaaaa#..+.",
+   ".r###rrrrrr###..",
+   ".#abbbeeeebbba#."
+  ],
+  "pal": {
+   ".": "#ec7155",
+   "+": "#fff197",
+   "y": "#ffd241",
+   "w": "#fffbea",
+   "#": "#201a38",
+   "a": "#413365",
+   "b": "#5459c5",
+   "d": "#a395c9",
+   "f": "#ffcd94",
+   "o": "#ff8738",
+   "r": "#fa404b",
+   "e": "#ad1949"
+  }
+ },
+ {
+  "id": "flash32-4",
+  "theme": "Pixel Flash",
+  "nom": "Le petit panda roux",
+  "univers": "Kawaii",
+  "px": [
+   "....+......+....",
+   ".###........###.",
+   "#www##....##www#",
+   "#weerr####rreew#",
+   "#werroooooorrew#",
+   ".#rooyooooyoor#.",
+   ".#roowwoowwoor#.",
+   "#rooowwoowwooor#",
+   "#ro##oooooo##or#",
+   "#ow##owwwwo##wo#",
+   "#wwwoww##wwowww#",
+   ".#wwwww##wwwww#.",
+   "..#www#ww#www#..",
+   "...##wwwwww##...",
+   "..+..######..+..",
+   ".......++......."
+  ],
+  "pal": {
+   ".": "#7be0b8",
+   "+": "#fff197",
+   "#": "#201a38",
+   "w": "#fffbea",
+   "e": "#ad1949",
+   "r": "#fa404b",
+   "o": "#ff8738",
+   "y": "#ffd241"
+  }
+ },
+ {
+  "id": "flash32-5",
+  "theme": "Pixel Flash",
+  "nom": "La sneaker collector",
+  "univers": "Basket",
+  "px": [
+   "...+.......+....",
+   ".......+........",
+   "..####.......+..",
+   ".#rrrr#..+......",
+   ".#rwww##........",
+   ".#rweerr#....+..",
+   ".#rwwwerr#......",
+   ".#rrrwwerr##....",
+   ".#rrrwwwerrr##..",
+   ".#rrwwwbbrrrrr#.",
+   ".#rwwwbbbbwwww#.",
+   ".#wwwwwwwwwwww#.",
+   "..#ddddddddddd#.",
+   "...###########..",
+   "..+..........+..",
+   ".......+........"
+  ],
+  "pal": {
+   ".": "#69adfb",
+   "+": "#fff197",
+   "#": "#201a38",
+   "r": "#fa404b",
+   "w": "#fffbea",
+   "e": "#ad1949",
+   "b": "#5459c5",
+   "d": "#a395c9"
+  }
+ },
+ {
+  "id": "flash32-6",
+  "theme": "Pixel Flash",
+  "nom": "Le familier de minuit",
+  "univers": "Magie",
+  "px": [
+   "..+.......yyyy..",
+   "...##....yywwy..",
+   "...#a#..yywwwyy.",
+   "...#ab###wwwwyy.",
+   "...#abaaa###wy#.",
+   "...#aaaaaaa###b#",
+   "..#aabaaaaaaaab#",
+   "..#ayyyaaaayyya#",
+   "..#ay#yaaaay#ya#",
+   "..#ayyyaaaayyya#",
+   "..#aaappwppaaa#.",
+   "...#aaaaaaaaa#..",
+   "....#rrrrrrr#...",
+   "...#aabyybaa#..#",
+   "...#aaayaaaa###b",
+   "...###########.."
+  ],
+  "pal": {
+   ".": "#ae7aff",
+   "+": "#fff197",
+   "y": "#ffd241",
+   "#": "#201a38",
+   "w": "#fffbea",
+   "a": "#413365",
+   "b": "#5459c5",
+   "p": "#ff83c2",
+   "r": "#fa404b"
+  }
+ },
+ {
+  "id": "flash32-7",
+  "theme": "Pixel Flash",
+  "nom": "Le visiteur de l’espace",
+  "univers": "Cinéma",
+  "px": [
+   "...+......+.....",
+   "......####......",
+   "....##gllg##....",
+   "...#glwlllgg#...",
+   "..#glwlllllgg#..",
+   "..#glllllllgg#..",
+   "..#g##llll##g#..",
+   "..#g#b#ll#b#g#..",
+   "...#g##ll##g#...",
+   "....#ggllgg#....",
+   "..#####gg#####..",
+   ".#wwdd####ddww#.",
+   "#dddbbbbbbbbddd#",
+   ".##cccccccccc##.",
+   "...##########...",
+   ".+...+.....+...."
+  ],
+  "pal": {
+   ".": "#8478e0",
+   "+": "#fff197",
+   "#": "#201a38",
+   "g": "#17b989",
+   "l": "#a2ed55",
+   "w": "#fffbea",
+   "b": "#5459c5",
+   "d": "#a395c9",
+   "c": "#48e6ff"
+  }
+ }
+]);
+const pxN=d=>d.px.length,pxT=d=>d.univers?32:pxN(d)*pxN(d);
 const pxEtat=d=>(ST.px[d.id]||'').padEnd(pxT(d),'0');
 const pxFait=d=>(pxEtat(d).match(/1/g)||[]).length;
 const pxFini=d=>pxFait(d)===pxT(d);
@@ -456,21 +741,21 @@ const PAR_JOUR=25,grand=d=>pxN(d)===10; /* les grands projets de 100 cases : 25 
 const pxAuj=d=>ST.pxj&&ST.pxj.d===JOUR()?(ST.pxj.n[d.id]||0):0;
 function pxCompte(d){if(!ST.pxj||ST.pxj.d!==JOUR())ST.pxj={d:JOUR(),n:{}};ST.pxj.n[d.id]=(ST.pxj.n[d.id]||0)+1;}
 const pxPause=d=>grand(d)&&!pxFini(d)&&pxAuj(d)>=PAR_JOUR;
-function pxGrille(d,cls,cur){const e=pxEtat(d),n=pxN(d);let h=`<div class="${cls}" style="grid-template-columns:repeat(${n},1fr)">`;for(let k=0;k<n*n;k++){const r=Math.floor(k/n),c=k%n,on=e[k]==='1';h+=`<i data-k="${k}"${on?` style="background:${d.pal[d.px[r][c]]}"`:''}${k===cur?' class="cur"':''}></i>`;}return h+'</div>';}
+function pxGrille(d,cls,cur){const e=pxEtat(d),n=pxN(d);let h=`<div class="${cls}" style="grid-template-columns:repeat(${n},1fr)">`;for(let k=0;k<n*n;k++){const r=Math.floor(k/n),c=k%n,zone=d.univers?Math.floor(r/2)*4+Math.floor(c/4):k,on=e[zone]==='1';h+=`<i data-k="${zone}" data-pixel="${k}"${on?` style="background:${d.pal[d.px[r][c]]}"`:''}${zone===cur?' class="cur"':''}></i>`;}return h+'</div>';}
 const PXOPS=[['mix','Tout mélangé'],['add','Additions'],['sub','Soustractions'],['mul','Multiplications']];
 function pxFait1(op,rap,der){const o=op==='mix'?pick(OPSL):op;return trouer(rap.prend()||tirer(FACTS[o],der));}
-const PXGR=[['Petits dessins','Petits dessins : 25 cases',d=>pxN(d)===5],['Dessins moyens','Dessins moyens : 36 cases',d=>pxN(d)===6],['Grands projets','Grands projets : 100 cases, 25 par jour',grand]];
+const PXGR=[['Pixel Flash','Pixel Flash · 32 calculs, 8 pixels par réponse',d=>!!d.univers],['Petits dessins','Petits dessins : 25 cases',d=>pxN(d)===5],['Dessins moyens','Dessins moyens : 36 cases',d=>pxN(d)===6],['Grands projets','Grands projets : 100 cases, 25 par jour',grand]];
 function pixelArts(main){
  main.append(dom('h2','ttl','<span>5. Pixel arts</span>'));
  const d=PIXELS.find(x=>x.id===VIEW.pxId);
  if(!d){
-  main.append(dom('div','retenir','<b>Coloriage magique</b>Je choisis un dessin. Chaque bonne réponse colorie une case, et le dessin apparaît. Un petit dessin se fait en 2 ou 3 minutes. Un grand projet de 100 cases se colorie en plusieurs jours, 25 cases par jour. Ma progression est gardée.'));
+  main.append(dom('div','retenir','<b>Coloriage magique</b>Je choisis un dessin. Chaque bonne réponse révèle une case ou un bloc de huit pixels dans Pixel Flash. Un petit dessin se fait en 2 ou 3 minutes. Un grand projet de 100 cases se colorie en plusieurs jours, 25 cases par jour. Ma progression est gardée.'));
   const ch=dom('div','levels');ch.append(dom('span','lab','Les calculs :'));for(const[k,l]of PXOPS)ch.append(button(l,()=>{VIEW.pxOp=k;render();},VIEW.pxOp===k?'on':''));main.append(ch);
   for(const[,titre,test]of PXGR){
    main.append(dom('h3','',esc(titre)));const liste=PIXELS.filter(test);
    const themes=[...new Set(liste.map(x=>x.theme))];
    for(const th of themes){if(themes.length>1)main.append(dom('h4','',esc(th)));const gal=dom('div','galerie');
-    for(const x of liste.filter(y=>y.theme===th)){const n=pxFait(x),T=pxT(x),b=dom('button','pxcard',pxGrille(x,'pxmini',-1)+`<span>${n===T?esc(x.nom):pxPause(x)?`${n} / ${T} · demain`:n?`${n} / ${T}`:'Dessin mystère'}</span>`);b.type='button';if(n===T)b.classList.add('fini');
+    for(const x of liste.filter(y=>y.theme===th)){const n=pxFait(x),T=pxT(x),b=dom('button','pxcard',pxGrille(x,'pxmini',-1)+`<span>${n===T?esc(x.nom):pxPause(x)?`${n} / ${T} · demain`:n?`${n} / ${T}`:esc(x.univers||'Dessin mystère')}</span>`);b.type='button';if(n===T)b.classList.add('fini');
      b.addEventListener('click',()=>{VIEW.pxId=x.id;render();const c=document.querySelector('#app .card');if(c)c.scrollIntoView({block:'start'});});gal.append(b);}
     main.append(gal);}}
   return;}
@@ -494,13 +779,13 @@ function pixelArts(main){
   const e=pxEtat(d),restes=[];for(let k=0;k<T;k++)if(e[k]!=='1')restes.push(k);
   if(!restes.length)return fin();
   if(pxPause(d))return pause();
-  const k=pick(restes);dessine(k);droite.innerHTML='';prog.innerHTML=`<span>Cases coloriées : <b>${T-restes.length}</b> / ${T}</span>`+(grand(d)?`<span>Aujourd’hui : <b>${pxAuj(d)}</b> / ${PAR_JOUR}</span>`:'');droite.append(prog);
+  const k=pick(restes);dessine(k);droite.innerHTML='';prog.innerHTML=`<span>${d.univers?'Zones révélées':'Cases coloriées'} : <b>${T-restes.length}</b> / ${T}</span>`+(grand(d)?`<span>Aujourd’hui : <b>${pxAuj(d)}</b> / ${PAR_JOUR}</span>`:'');droite.append(prog);
   const f=pxFait1(VIEW.pxOp,rap,der),t0=Date.now(),fb=dom('div','fb');der=f.key;let recopie=false;
   saisie(droite,f,(v,c)=>{
    if(recopie){if(v===f.ans){c.bloque(true);c.marque('good');setTimeout(question,300);}else{c.marque('bad');c.secoue();setTimeout(()=>{c.vider();},400);}return;}
    c.bloque(true);
    if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');if(grand(d))pxCompte(d);save();
-    const cell=gauche.querySelector(`[data-k="${k}"]`);if(cell){cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(k/pxN(d))][k%pxN(d)]];cell.classList.add('pop');}
+    for(const cell of gauche.querySelectorAll(`[data-k="${k}"]`)){const pixel=Number(cell.dataset.pixel);cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(pixel/pxN(d))][pixel%pxN(d)]];cell.classList.add('pop');}
     setTimeout(question,350);}
    else{noter(f,'e');rap.ajoute(f);c.marque('bad');c.secoue();corrige(fb,f);recopie=true;setTimeout(()=>{c.bloque(false);c.vider();},500);}});
   droite.append(fb,pad);}
@@ -550,7 +835,7 @@ function render(liste){
    card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
   const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
   g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
-  const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques pour entretenir mes tables : chaque bonne réponse colorie une case. ${PIXELS.length} dessins : des petits de 25 cases, des moyens de 36 cases et des grands projets de 100 cases.</p>`);
+  const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques pour entretenir mes tables : chaque bonne réponse dévoile une partie du dessin. ${PIXELS.length} dessins : 8 Pixel Flash en 32 calculs, des petits de 25 cases, des moyens de 36 cases et des grands projets de 100 cases.</p>`);
   pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFini(d)).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
   main.append(grid,monTravail());return;}
  if(VIEW.page==='grille'){grille(main);return;}
