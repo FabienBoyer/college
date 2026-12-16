@@ -222,7 +222,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
 function button(label,fn,cls='btn'){const b=dom('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
 const TACTILE=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
-const VITE=TACTILE?5000:4000,SEC=VITE/1000; /* « rapide » : juste en moins de 4 s (5 s sur écran tactile, pour le temps de frappe) */
+const VITE=TACTILE?5000:4000,SEC=VITE/1000;
+const estRapide=(question,ms)=>ms<=VITE+(question.base?1000:0);
 const JOUR=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);};
 const AVANCE=70; /* à partir de la ceinture bleue : des calculs à trous */
 const MINUS='−',TIMES='×';
@@ -258,11 +259,22 @@ ST.f=ST.f||{add:{},sub:{},mul:{}};ST.j=ST.j||{};ST.px=ST.px||{};ST.rec=ST.rec||{
 for(const op of ['add','sub','mul']){ST.f[op]=ST.f[op]||{};ST.j[op]=ST.j[op]||{};}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
 function noter(f,c){f=f.base||f;const keys=[f.key],d=JOUR();if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
- for(const k of keys){ST.f[f.op][k]=((ST.f[f.op][k]||'')+c).slice(-3);
-  const j=ST.j[f.op];if(c==='v'){if(!j[k])j[k]=[d,d];else j[k][1]=d;}else delete j[k];} /* jours de la première et de la dernière réussite rapide d'affilée */
+ for(const k of keys){
+  const hist=ST.f[f.op][k]||'',j=ST.j[f.op];
+  const acquis=j[k]&&j[k][1]>j[k][0];
+  ST.f[f.op][k]=(hist+c).slice(-3);
+  if(c==='v'){
+   if(!j[k])j[k]=[d,d];else j[k][1]=d;
+  }else if(c!=='l'||!acquis||hist.endsWith('l'))delete j[k];
+ }
  ST.n++;save();}
-/* La dernière réponse compte : e erreur, l juste mais lente, n juste et rapide (à confirmer un autre jour), v acquis (rapide deux jours différents) */
-function etat(f){f=f.base||f;const c=(ST.f[f.op][f.key]||'').slice(-1);if(c!=='v')return c;const j=ST.j[f.op][f.key];return j&&j[1]>j[0]?'v':'n';}
+/* Les dates restent valides après une seule lenteur sur un acquis. */
+function etat(f){
+ f=f.base||f;
+ const c=(ST.f[f.op][f.key]||'').slice(-1),j=ST.j[f.op][f.key];
+ if((c==='v'||c==='l')&&j&&j[1]>j[0])return 'v';
+ return c==='v'?'n':c;
+}
 const aConfirmer=f=>{f=f.base||f;const j=ST.j[f.op][f.key];return etat(f)==='n'&&j&&j[1]<JOUR();};
 function nbVert(op){return FACTS[op].filter(f=>etat(f)==='v').length;}
 function record(op){let m=0;for(const k in ST.rec)if(k.startsWith(op+'|'))m=Math.max(m,ST.rec[k]);return m;}
@@ -356,7 +368,7 @@ function aide(panel,op,F,liste){
   const ctl=saisie(gauche,f,(v,c)=>{
    if(v===f.ans){c.marque('good');c.bloque(true);
     if(recopie){fb.className='fb ok';fb.textContent='C’est bien ça. Ce calcul revient un peu plus loin.';setTimeout(()=>{i++;suivant();},900);return;}
-    const rapide=Date.now()-t0<=VITE;
+    const rapide=estRapide(f,Date.now()-t0);
     if(!it.revoir){noter(f,rapide?'v':'l');res.push(rapide?'v':'l');}
     if(rapide)effet(jeu,'plus','+1',R(140,230),R(0,20));fb.className='fb ok';fb.textContent=rapide?'Juste, et rapide !':'Juste !';
     setTimeout(()=>{i++;suivant();},rapide?600:900);return;}
@@ -369,7 +381,7 @@ function aide(panel,op,F,liste){
  function fin(){ACTIF=null;dessineDots();
   const v=res.filter(x=>x==='v').length,ok=res.filter(x=>x!=='e').length;
   gauche.innerHTML='';pad.remove();
-  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de ${SEC} secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
+  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (${SEC} secondes ou moins).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
   gauche.append(button('Une autre série',()=>aide(panel,op,F,liste)),button('Voir ma grille',()=>{VIEW.gop=op;go('grille');},'btn light'));}
  suivant();
 }
@@ -381,7 +393,7 @@ function defi(panel,op,F){
  const rk=op+'|'+F.id,rec=ST.rec[rk]||0;
  const fp=FACTS[op].filter(F.test),pasSus=fp.filter(f=>['','e'].includes(etat(f))).length;
  if(pasSus>fp.length/2)panel.append(dom('p','fb warn',`Conseil : le défi sert à aller plus vite sur ce que je sais déjà. ${pasSus} calculs de « ${esc(F.label)} » ne sont pas encore sus : je commence par « J’apprends ma table » et « Je m’entraîne avec de l’aide ».`));
- panel.append(dom('p','',`<b>Défi : 1 minute.</b> Je réponds au plus grand nombre de calculs, sans aide. Chaque réponse juste rapporte 1 point. Si je me trompe, je recopie la bonne réponse avant de continuer.`+(nbVert(op)>=AVANCE?` Ceinture bleue ou plus : certains calculs ont un nombre caché, comme 6 ${TIMES} … = 42.`:'')),
+ panel.append(dom('p','',`<b>Défi : 1 minute.</b> Je réponds au plus grand nombre de calculs, sans aide. Chaque réponse juste rapporte 1 point. Si je me trompe, je recopie la bonne réponse avant de continuer.`+(nbVert(op)>=AVANCE?` Ceinture bleue ou plus : certains calculs ont un nombre caché, comme 6 ${TIMES} … = 42. Tu as alors ${SEC+1} secondes au lieu de ${SEC} pour une réponse rapide.`:'')),
   dom('p','small',rec?`Mon record sur « ${esc(F.label)} » : ${rec} point${rec>1?'s':''}. Je peux le battre !`:'Je n’ai pas encore de record ici.'));
  panel.append(button('C’est parti !',()=>{lancer(panel,op,F);panel.scrollIntoView({behavior:'smooth',block:'start'});},'btn go'));
 }
@@ -397,7 +409,7 @@ function lancer(panel,op,F){
   saisie(gauche,f,(v,c)=>{
    if(recopie){if(v===f.ans){c.bloque(true);c.marque('good');setTimeout(question,300);}else{c.marque('bad');c.secoue();setTimeout(()=>{c.vider();},400);}return;}
    c.bloque(true);
-   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');pts++;serie++;best=Math.max(best,serie);c.marque('good');majScore();score.querySelector('b').classList.add('pop');jeu.classList.toggle('aura',serie>=5);effet(jeu,'plus','+1',R(140,230),R(0,20));if(serie>=5&&serie%5===0)effet(jeu,'combo',`Combo ×${serie} !`,R(10,60),R(50,90));setTimeout(question,250);}
+   if(v===f.ans){noter(f,estRapide(f,Date.now()-t0)?'v':'l');pts++;serie++;best=Math.max(best,serie);c.marque('good');majScore();score.querySelector('b').classList.add('pop');jeu.classList.toggle('aura',serie>=5);effet(jeu,'plus','+1',R(140,230),R(0,20));if(serie>=5&&serie%5===0)effet(jeu,'combo',`Combo ×${serie} !`,R(10,60),R(50,90));setTimeout(question,250);}
    else{noter(f,'e');serie=0;jeu.classList.remove('aura');erreurs.push(f.base||f);rap.ajoute(f);c.marque('bad');c.secoue();corrige(fb,f);recopie=true;majScore();setTimeout(()=>{c.bloque(false);c.vider();},500);}});
   gauche.append(fb);}
  function fin(){if(fini)return;fini=true;ACTIF=null;pad.remove();
@@ -419,7 +431,7 @@ function grille(main){
  const tabs=dom('div','subtabs');for(const o of ['add','sub','mul'])tabs.append(button(OPS[o].court,()=>{VIEW.gop=o;render();},o===op?'on':''));main.append(tabs);
  const card=dom('div','card');main.append(card);
  const nv=nbVert(op);
- card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>vert clair</b> quand j’y réponds juste <b>en moins de ${SEC} secondes</b>, puis <b>verte</b> quand je réussis encore vite <b>un autre jour</b> : là, je la sais vraiment. Elle se reperd si je me trompe ou si je suis trop lent. Objectif : la ceinture noire, 100 cases vertes !`));
+ card.append(dom('p','',`Une réponse juste en <b>${SEC} secondes ou moins</b> rend la case vert clair. Pour un calcul à trou, tu as <b>${SEC+1} secondes</b>. Réussis encore vite un autre jour pour passer au vert foncé. Une fois acquise, la case reste verte après une réponse juste mais lente. Elle change de couleur après <b>deux réponses lentes de suite au même calcul</b> ou <b>une erreur</b>. Objectif : la ceinture noire, 100 cases vertes !`));
  card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases vertes · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
  card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="n"></i>juste et vite, à confirmer un autre jour</span><span><i class="v"></i>je sais : vite, deux jours différents</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
  const g=GR[op];let h=`<table class="gr"><tr><th class="coin">${g.coin}</th>`;for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
@@ -775,7 +787,7 @@ function pixelArts(main){
   saisie(droite,f,(v,c)=>{
    if(recopie){if(v===f.ans){c.bloque(true);c.marque('good');setTimeout(question,300);}else{c.marque('bad');c.secoue();setTimeout(()=>{c.vider();},400);}return;}
    c.bloque(true);
-   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');if(grand(d))pxCompte(d);save();
+   if(v===f.ans){noter(f,estRapide(f,Date.now()-t0)?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');if(grand(d))pxCompte(d);save();
     for(const cell of gauche.querySelectorAll(`[data-k="${k}"]`)){const pixel=Number(cell.dataset.pixel);cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(pixel/pxN(d))][pixel%pxN(d)]];cell.classList.add('pop');}
     setTimeout(question,350);}
    else{noter(f,'e');rap.ajoute(f);c.marque('bad');c.secoue();corrige(fb,f);recopie=true;setTimeout(()=>{c.bloque(false);c.vider();},500);}});
@@ -820,7 +832,7 @@ function render(liste){
  ACTIF=null;const main=$('#app');main.innerHTML='';
  document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='home'){
-  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de '+SEC+' secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
+  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en '+SEC+' secondes ou moins. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
   const grid=dom('div','home');
   for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
    card.style.setProperty("--part",nbVert(op)+"%");card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
