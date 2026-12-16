@@ -123,12 +123,31 @@ table.gr td.sel{outline:3px solid var(--ink);outline-offset:1px}
 .legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.4em 0 .8em;font-size:.92rem}
 .legende span{display:inline-flex;align-items:center;gap:6px}
 .legende i{display:inline-block;width:18px;height:18px;border-radius:4px;border:1.5px solid #d3d9e6;background:#e6eaf2}
-.legende i.v{background:linear-gradient(135deg,#e8503a 0 33%,#ffd23f 33% 66%,#3f6fd1 66%);border-color:#999}.legende i.l{background:#fff1d6;border:3px solid var(--g-orange)}.legende i.e{background:#fde3e0;border:3px solid var(--g-rouge)}
+.legende i.v{background:var(--g-vert);border-color:var(--g-vert)}.legende i.l{background:#fff1d6;border:3px solid var(--g-orange)}.legende i.e{background:#fde3e0;border:3px solid var(--g-rouge)}
 .mystere{font-weight:700;color:var(--ink);margin:.2em 0}
 .bravo{background:var(--okbg);color:#123d28;border-radius:8px;padding:.5em .8em;font-weight:700;margin:.4em 0}
 .mini{display:grid;grid-template-columns:repeat(10,9px);gap:1px;margin:.2em 0 .6em}
 .mini i{width:9px;height:9px;background:#d9deea;border-radius:1px}
 .info{min-height:1.8em;color:var(--ink);font-size:1.05rem}
+
+/* Pixel arts */
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:.3em 0 1em}
+.pxcard{font:inherit;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;background:#fff;border:2px solid #d3d9e6;border-radius:10px;cursor:pointer;color:var(--ink)}
+.pxcard:hover{border-color:var(--ink2)}
+.pxcard.fini{border-color:var(--ok);font-weight:700}
+.pxmini,.pxbig{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#d3d9e6;border:1px solid #d3d9e6}
+.pxmini{width:90px}
+.pxmini i,.pxbig i{aspect-ratio:1;background:#eef1f7;display:block}
+.pxbig{width:min(360px,86vw);gap:2px;border-width:2px;border-radius:6px;overflow:hidden}
+.pxbig i.cur{outline:3px solid var(--ink2);outline-offset:-3px;animation:clign 1s ease-in-out infinite}
+@keyframes clign{50%{background:#c9d5f2}}
+.pxhaut{margin:-6px 0 10px}
+.pxjeu{grid-template-columns:auto minmax(0,1fr)}
+@media (max-width:640px){.pxjeu{grid-template-columns:1fr;gap:10px}.pxjeu>div:first-child{justify-self:center}.pxbig{width:min(230px,60vw)}.pxjeu .qbox{font-size:1.9rem;margin:0}.pxjeu .pad button{height:50px}}
+body.dojo main>h3{color:#fff}
+body.dojo .pxcard{border:3px solid #111;box-shadow:3px 3px 0 #111}
+body.dojo .pxcard.fini{border-color:#111;background:#fff3c4}
+body.dojo .pxbig{border:3px solid #111}
 /* Mon travail */
 .suivi{margin-top:18px}
 .suivi h2{color:var(--red);font-size:1.2rem;margin:0 0 .5em}
@@ -198,7 +217,7 @@ body.dojo .jeu{position:relative}
 body:not(.dojo) .dojo-only{display:none}
 @media (max-width:600px){.subtabs button,.levels button{font-size:.85rem;padding:.3em .75em;min-height:40px}.subtabs,.levels{gap:6px}body.dojo header h1{font-size:1.7rem}.theme-btn{float:none;margin:0 0 10px 0}}
 [hidden]{display:none!important}
-</style></head><body><div class="wrap"><header><button type="button" class="theme-btn" id="theme">Thème</button><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Mes tables : calcul mental</span></h1><p>Additions, soustractions et multiplications : je réponds de tête, sans compter sur mes doigts.</p><nav aria-label="Parties de l’application"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="add">1. Additions</button><button type="button" data-page="sub">2. Soustractions</button><button type="button" data-page="mul">3. Multiplications</button><button type="button" data-page="grille">4. Ma grille</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div>
+</style></head><body><div class="wrap"><header><button type="button" class="theme-btn" id="theme">Thème</button><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Mes tables : calcul mental</span></h1><p>Additions, soustractions et multiplications : je réponds de tête, sans compter sur mes doigts.</p><nav aria-label="Parties de l’application"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="add">1. Additions</button><button type="button" data-page="sub">2. Soustractions</button><button type="button" data-page="mul">3. Multiplications</button><button type="button" data-page="grille">4. Ma grille</button><button type="button" data-page="px">5. Pixel arts</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div>
 <script>
 (()=>{
 'use strict';
@@ -239,7 +258,7 @@ function fam(op,id){return famList(op).find(x=>x.id===id)||famList(op)[0];}
 /* ---------- Mémoire : chaque fait garde ses 3 dernières réponses (v rapide, l lente, e erreur) ---------- */
 const KEY='tables-6e-suivi';
 let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-ST.f=ST.f||{add:{},sub:{},mul:{}};ST.rec=ST.rec||{};ST.n=ST.n||0;
+ST.f=ST.f||{add:{},sub:{},mul:{}};ST.px=ST.px||{};ST.rec=ST.rec||{};ST.n=ST.n||0;
 for(const op of ['add','sub','mul'])ST.f[op]=ST.f[op]||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
 function noter(f,c){const keys=[f.key];if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
@@ -339,7 +358,7 @@ function aide(panel,op,F,liste){
  function fin(){ACTIF=null;dessineDots();
   const v=res.filter(x=>x==='v').length,ok=res.filter(x=>x!=='e').length;
   gauche.innerHTML='';pad.remove();
-  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées dans ma grille.</p>`));
+  gauche.append(dom('div','bilan',`<p><span class="gros">${ok} / ${N_AIDE}</span><br>justes du premier coup, dont <b>${v}</b> rapide${v>1?'s':''} (moins de 4 secondes).</p><p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes dans ma grille.</p>`));
   gauche.append(button('Une autre série',()=>aide(panel,op,F,liste)),button('Voir ma grille',()=>{VIEW.gop=op;go('grille');},'btn light'));}
  suivant();
 }
@@ -373,22 +392,11 @@ function lancer(panel,op,F){
   const vus=[...new Map(erreurs.map(f=>[f.key,f])).values()];
   gauche.innerHTML='';
   gauche.append(dom('div','bilan',`<p><span class="gros">${pts} point${pts>1?'s':''}</span><br><span class="puissance dojo-only">Niveau de puissance : <b>${pts*100+best*10}</b></span><br>${nouveau?'<span class="record">Nouveau record !</span>':rec?`Mon record : ${rec}.`:''}${best>=5?` Ma plus longue série : ${best} réponses justes d’affilée.`:''}</p>`+
-   (vus.length?`<p>Les calculs à revoir :</p><ul class="erreurs">${vus.map(f=>`<li>${esc(f.text)} = ${f.ans}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo !</p>')+`<p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées.</p>`));
+   (vus.length?`<p>Les calculs à revoir :</p><ul class="erreurs">${vus.map(f=>`<li>${esc(f.text)} = ${f.ans}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo !</p>')+`<p>${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes.</p>`));
   gauche.append(button('Rejouer',()=>lancer(panel,op,F),'btn go'));
   if(vus.length)gauche.append(button('Réviser mes erreurs avec de l’aide',()=>{VIEW.mode='aide';render(vus);},'btn light'));}
  majScore();question();
 }
-
-/* ---------- Dessins cachés (pixel art original, 10 × 10) : une case gagnée prend la couleur du dessin ---------- */
-const DESSINS={
- add:{nom:'Le chat ninja',pal:{B:'#bfe3f7',O:'#f29a3a',R:'#d9302c',K:'#1a1530',Y:'#ffd23f',P:'#f6a6b8',W:'#ffffff'},px:[
-  'BOBBBBBBOB','OOOBBBBOOO','OOOOOOOOOO','RRRRRRRRRR','OOOOOOOOOO','OYKOOOOKYO','OOOOPPOOOO','OWWOKKOWWO','BOWWWWWWOB','BBOOOOOOBB']},
- sub:{nom:'Le renard',pal:{G:'#8fd19e',F:'#ef7d22',W:'#ffffff',K:'#1a1530'},px:[
-  'FGGGGGGGGF','FFGGGGGGFF','FFFFFFFFFF','FFFFFFFFFF','FKFFFFFFKF','WFFFFFFFFW','WWFFFFFFWW','GWWWWWWWWG','GGWWKKWWGG','GGGWWWWGGG']},
- mul:{nom:'Le panda',pal:{B:'#bfe8c4',K:'#1a1530',W:'#ffffff',P:'#f6a6b8'},px:[
-  'KKBBBBBBKK','KKWWWWWWKK','BWWWWWWWWB','WKKKWWKKKW','WKWKWWKWKW','WWKKWWKKWW','WWWWKKWWWW','PWWWWWWWWP','BWWKWWKWWB','BBWWKKWWBB']}};
-const pixel=(op,r,c)=>{const d=DESSINS[op];return d.pal[d.px[r-1][c-1]];};
-function miniDessin(op){let h='<div class="mini" aria-hidden="true">';for(let r=1;r<=10;r++)for(let c=1;c<=10;c++){const v=etat(makeFact(op,r,c))==='v';h+=`<i${v?` style="background:${pixel(op,r,c)}"`:''}></i>`;}return h+'</div>';}
 
 /* ---------- Ma grille ---------- */
 const GR={add:{coin:'+',lig:'Ligne : le premier nombre. Colonne : le nombre ajouté.'},sub:{coin:MINUS,lig:'Ligne : le nombre enlevé. Colonne : le résultat.'},mul:{coin:TIMES,lig:'Ligne : le premier nombre. Colonne : le deuxième nombre.'}};
@@ -398,20 +406,63 @@ function grille(main){
  const tabs=dom('div','subtabs');for(const o of ['add','sub','mul'])tabs.append(button(OPS[o].court,()=>{VIEW.gop=o;render();},o===op?'on':''));main.append(tabs);
  const card=dom('div','card');main.append(card);
  const nv=nbVert(op);
- card.append(dom('p','',`Chaque case est un calcul. Quand j’y réponds juste <b>en moins de 4 secondes</b>, la case est gagnée : elle se colorie et un <b>dessin caché</b> apparaît peu à peu. Si je me trompe ou si je suis trop lent, elle se reperd. Objectif : le dessin complet et la ceinture noire !`));
- card.append(nv===100?dom('p','bravo',`Bravo ! Dessin complet : ${esc(DESSINS[op].nom)}.`):dom('p','mystere',`Dessin mystère : ${nv} case${nv>1?'s':''} sur 100 découvertes.`));
- card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases gagnées · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
- card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>case gagnée : je sais, et vite</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
+ card.append(dom('p','',`Chaque case est un calcul. Elle devient <b>verte</b> dès que j’y réponds juste <b>en moins de 4 secondes</b>. Elle se reperd si je me trompe ou si je suis trop lent. Objectif : la ceinture noire, 100 cases vertes !`));
+ card.append(dom('p','',`${ceintureHTML(op)} · <b>${nv} / 100</b> cases vertes · record au défi : ${record(op)||'pas encore'}`),dom('div','',ceinturesHTML(op)));
+ card.append(dom('div','legende','<span><i></i>pas encore vu</span><span><i class="v"></i>je sais, et vite</span><span><i class="l"></i>juste, mais trop lent</span><span><i class="e"></i>erreur la dernière fois</span>'));
  const g=GR[op];let h=`<table class="gr"><tr><th class="coin">${g.coin}</th>`;for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
- for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}"${e==='v'?` style="background:${pixel(op,r,c)};border-color:${pixel(op,r,c)}"`:''}></td>`;}h+='</tr>';}
+ for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const f=makeFact(op,r,c),e=etat(f);h+=`<td class="${e}" data-k="${r},${c}" aria-label="${esc(f.text)}">${e==='v'&&op!=='sub'?f.ans:''}</td>`;}h+='</tr>';}
  const wrap=dom('div','grwrap',h+'</table>');card.append(dom('p','small',g.lig+' Je touche une case pour voir son calcul.'),wrap);
  const info=dom('div','info');card.append(info);
  wrap.addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;wrap.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');
   const [r,c]=td.dataset.k.split(',').map(Number),f=makeFact(op,r,c),s=etat(f);
-  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'case gagnée : je le sais, et vite.',l:'juste, mais trop lent la dernière fois.',e:'erreur la dernière fois.'}[s]);});
+  info.textContent=`${f.text} = ${f.ans} : `+({'':'pas encore vu.',v:'je le sais, et vite.',l:'juste, mais trop lent la dernière fois.',e:'erreur la dernière fois.'}[s]);});
  const a_revoir=FACTS[op].filter(f=>['e','l'].includes(etat(f))),blancs=FACTS[op].filter(f=>etat(f)==='');
  if(a_revoir.length)card.append(button(`Réviser mes ${a_revoir.length} cases rouges et orange`,()=>{VIEW.page=op;VIEW.mode='aide';render(a_revoir);window.scrollTo({top:0});}));
  if(blancs.length)card.append(button(`Découvrir mes ${blancs.length} cases blanches`,()=>{VIEW.page=op;VIEW.mode='aide';render(blancs);window.scrollTo({top:0});},'btn light'));
+}
+
+
+/* ---------- 5. Pixel arts : coloriages magiques (dessins originaux 10 × 10) ---------- */
+const PIXELS=[{"id":"chat","nom":"Le chat ninja","theme":"Animaux","pal":{".":"#bfe3f7","O":"#f29a3a","R":"#d9302c","K":"#1a1530","Y":"#ffd23f","P":"#f6a6b8","W":"#ffffff"},"px":[".O......O.","OOO....OOO","OOOOOOOOOO","RRRRRRRRRR","OOOOOOOOOO","OYKOOOOKYO","OOOOPPOOOO","OWWOKKOWWO",".OWWWWWWO.","..OOOOOO.."]},{"id":"renard","nom":"Le renard","theme":"Animaux","pal":{".":"#8fd19e","F":"#ef7d22","W":"#ffffff","K":"#1a1530"},"px":["F........F","FF......FF","FFFFFFFFFF","FFFFFFFFFF","FKFFFFFFKF","WFFFFFFFFW","WWFFFFFFWW",".WWWWWWWW.","..WWKKWW..","...WWWW..."]},{"id":"panda","nom":"Le panda","theme":"Animaux","pal":{".":"#bfe8c4","K":"#1a1530","W":"#ffffff","P":"#f6a6b8"},"px":["KK......KK","KKWWWWWWKK",".WWWWWWWW.","WKKKWWKKKW","WKWKWWKWKW","WWKKWWKKWW","WWWWKKWWWW","PWWWWWWWWP",".WWKWWKWW.","..WWKKWW.."]},{"id":"grenouille","nom":"La grenouille","theme":"Animaux","pal":{".":"#bfe3f7","G":"#4caf50","W":"#ffffff","K":"#1a1530","P":"#f6a6b8"},"px":[".GGG..GGG.","GWWKGGWWKG","GWWKGGWWKG","GGGGGGGGGG","GPGGGGGGPG","GKGGGGGGKG","GGKKKKKKGG","GGGGGGGGGG",".GGGGGGGG.","..GG..GG.."]},{"id":"poussin","nom":"Le poussin","theme":"Animaux","pal":{".":"#d6f0ff","Y":"#ffd23f","K":"#1a1530","O":"#f28c28"},"px":["....YY....","...YYYY...","..YYYYYY..","..YKYYKY..","..YYOOYY..",".YYYOOYYY.","YYYYYYYYYY",".YYYYYYYY.","..YYYYYY..","...O..O..."]},{"id":"poisson","nom":"Le poisson","theme":"Animaux","pal":{".":"#5aa9e6","O":"#f29a3a","Y":"#ffe066","W":"#ffffff","K":"#1a1530"},"px":["..........","...OOO...O","..OOOYO.OO",".OWOOYOOOO","OOKOOYOOO.","OOOOOYOOO.",".OOOOYOOOO","..OOOYO.OO","...OOO...O",".........."]},{"id":"lapin","nom":"Le lapin","theme":"Animaux","pal":{".":"#c8ecc0","W":"#ffffff","P":"#f6a6b8","K":"#1a1530"},"px":["..WP..PW..","..WP..PW..","..WP..PW..",".WWWWWWWW.","WWKWWWWKWW","WWWWPPWWWW","WPWWWWWWPW","WWWWKKWWWW",".WWWWWWWW.","..WWWWWW.."]},{"id":"cochon","nom":"Le cochon","theme":"Animaux","pal":{".":"#fff2b3","P":"#f7a8b8","R":"#e07a93","K":"#1a1530"},"px":[".PP....PP.","PPPPPPPPPP","PPPPPPPPPP","PPKPPPPKPP","PPPPPPPPPP","PPPRRRRRPP","PPPRKRKRPP","PPPRRRRRPP",".PPPPPPPP.","..PPPPPP.."]},{"id":"hibou","nom":"Le hibou","theme":"Animaux","pal":{".":"#2a2357","B":"#8a5a3b","W":"#ffffff","K":"#1a1530","O":"#f2a33a","T":"#e9c9a0","Y":"#ffd23f"},"px":["BB......BB","BBBBBBBBBB","BWWWBBWWWB","BWKWBBWKWB","BWWWOOWWWB","BBBBOOBBBB","BTTTTTTTTB","BTBTBTBTBB",".BBBBBBBB.","..O....O.."]},{"id":"pingouin","nom":"Le pingouin","theme":"Animaux","pal":{".":"#cfeaff","K":"#1a1530","W":"#ffffff","O":"#f29a3a"},"px":["...KKKK...","..KKKKKK..",".KWWWWWWK.",".KWKWWKWK.",".KWWOOWWK.","KKWWWWWWKK","KKWWWWWWKK",".KWWWWWWK.","..KWWWWK..","..OO..OO.."]},{"id":"tortue","nom":"La tortue","theme":"Animaux","pal":{".":"#bfe3f7","D":"#2e7d32","G":"#7cc576","L":"#b5e48c","K":"#1a1530","S":"#f3d9a4"},"px":["..........","..........","..DDDD....",".DGGGGD...","DGDGGDGDLL","DGGDDGGDLK","DDDDDDDDL.",".L.L.L.L..","..........","SSSSSSSSSS"]},{"id":"pieuvre","nom":"La pieuvre","theme":"Animaux","pal":{".":"#1f6fb2","P":"#c86dd7","W":"#ffffff","K":"#1a1530"},"px":["...PPPP...","..PPPPPP..",".PPPPPPPP.",".PWKPPWKP.",".PPPPPPPP.",".PPPPPPPP.","P.P.PP.P.P","P.P.PP.P.P",".P.P..P.P.",".........."]},{"id":"coccinelle","nom":"La coccinelle","theme":"Animaux","pal":{".":"#a8dd9b","K":"#1a1530","R":"#e53935"},"px":["..........","..K....K..","...KKKK...","..RRKKRR..",".RKRKKRKR.",".RRRKKRRR.",".RKRKKRKR.",".RRRKKRRR.","..RRKKRR..",".........."]},{"id":"chien","nom":"Le chien","theme":"Animaux","pal":{".":"#d6f0ff","B":"#7b4a2a","T":"#e2b77a","K":"#1a1530","R":"#e85a71"},"px":["..........","BB.TTTT.BB","BBTTTTTTBB","BBTKTTKTBB","BBTTTTTTBB","B.TTKKTT.B","..TTTTTT..","..TTRRTT..","...TTTT...",".........."]},{"id":"baleine","nom":"La baleine","theme":"Animaux","pal":{".":"#9fd3f5","W":"#ffffff","B":"#3f6fd1","K":"#1a1530","L":"#cfe0ff","S":"#5aa9e6"},"px":["..........",".W.W......","..W.......","..BBBBB...",".BBBBBBB.B","BBKBBBBBBB","BLLLLLBBB.",".LLLLBB...","..........","SSSSSSSSSS"]},{"id":"lion","nom":"Le lion","theme":"Animaux","pal":{".":"#ffe9a8","M":"#c96a1b","Y":"#f7c948","K":"#1a1530"},"px":[".MMMMMMMM.","MMMMMMMMMM","MMYYYYYYMM","MYKYYYYKYM","MYYYYYYYYM","MYYYKKYYYM","MMYYYYYYMM",".MMYYYYMM.","..MMMMMM..",".........."]},{"id":"souris","nom":"La souris","theme":"Animaux","pal":{".":"#fff2b3","G":"#a7adbb","P":"#f6a6b8","K":"#1a1530","D":"#6b6f8a"},"px":[".GG....GG.","GPPG..GPPG","GPPGGGGPPG",".GGGGGGGG.",".GKGGGGKG.",".GGGGGGGG.","..GGPPGG..",".D.GGGG.D.","..D.GG.D..",".........."]},{"id":"crabe","nom":"Le crabe","theme":"Animaux","pal":{".":"#f3d9a4","R":"#e53935","K":"#1a1530"},"px":[".R......R.","RR......RR",".R.K..K.R.",".R.R..R.R.","..RRRRRR..",".RRRRRRRR.","RRRRRRRRRR",".RRRRRRRR.","R.R....R.R",".........."]},{"id":"koala","nom":"Le koala","theme":"Animaux","pal":{".":"#c8ecc0","G":"#9aa3b5","P":"#f6a6b8","K":"#1a1530"},"px":["GG......GG","GPGGGGGGPG","GGGGGGGGGG",".GGGGGGGG.",".GKGGGGKG.",".GGGKKGGG.",".GGGKKGGG.","..GGGGGG..","...GGGG...",".........."]},{"id":"slime","nom":"Le slime","theme":"Créatures","pal":{".":"#ffe0f0","G":"#4cc38a","L":"#b8f2d2","K":"#1a1530"},"px":["..........","..........","....GG....","...GLLG...","..GLGGGG..",".GGKGGKGG.","GGGKGGKGGG","GGGGGGGGGG","GGGGKKGGGG",".GGGGGGGG."]},{"id":"fantome","nom":"Le fantôme","theme":"Créatures","pal":{".":"#3b2a6b","W":"#ffffff","K":"#1a1530"},"px":["...WWWW...","..WWWWWW..",".WWWWWWWW.",".WKKWWKKW.",".WKKWWKKW.",".WWWWWWWW.",".WWWKKWWW.",".WWWWWWWW.",".WWWWWWWW.",".WW.WW.WW."]},{"id":"robot","nom":"Le robot","theme":"Créatures","pal":{".":"#fff2b3","G":"#9aa3b5","C":"#39b8ff","K":"#1a1530","R":"#e53935"},"px":["....RR....","....GG....",".GGGGGGGG.",".GCCGGCCG.",".GCCGGCCG.",".GGGGGGGG.",".GKKKKKKG.",".GGGGGGGG.","..G....G..",".GG....GG."]},{"id":"vaisseau","nom":"Le vaisseau","theme":"Créatures","pal":{".":"#14123a","Y":"#ffd23f","R":"#e53935","W":"#e8ecf5","C":"#39b8ff","O":"#ff8a1f"},"px":["Y...RR....","...RWWR..Y","...WCCW...","..WWCCWW..","..WWWWWW.Y",".RWWWWWWR.","RRWWWWWWRR","R.WW..WW.R","..OY..YO..","Y..O..O..."]},{"id":"dragon","nom":"Le petit dragon","theme":"Créatures","pal":{".":"#ffd9c2","Y":"#ffd23f","G":"#43a047","L":"#c5e86c","W":"#ffffff","K":"#1a1530","R":"#e53935"},"px":[".Y......Y.",".YG....GY.","..GGGGGG..",".GGGGGGGG.",".GWKGGWKG.",".GGGGGGGG.",".GGKGGKGG.","..GLLLLG..","R.GLLLLG.R","..GG..GG.."]},{"id":"chevalier","nom":"Le chevalier","theme":"Créatures","pal":{".":"#d6f0ff","R":"#e53935","S":"#b0b7c6","K":"#1a1530","Y":"#ffd23f"},"px":["....RR....","...RRRR...","..SSSSSS..",".SSSSSSSS.",".SKKKKKKS.",".SSSSSSSS.",".SSKSKSSS.",".SSSSSSSS.","..SSSSSS..",".YYYYYYYY."]},{"id":"champignon","nom":"Le champignon","theme":"Créatures","pal":{".":"#c8ecc0","R":"#e53935","W":"#ffffff","T":"#f3e0c2"},"px":["...RRRR...",".RRRWWRRR.","RWWRRRRWWR","RWWRRRRWWR","RRRRWWRRRR",".RRRRRRRR.","..TTTTTT..","..TTTTTT..","..TTTTTT..","...TTTT..."]},{"id":"manette","nom":"La manette","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#2b2d42","W":"#ffffff","R":"#e53935","B":"#3f6fd1","G":"#43a047","Y":"#ffd23f"},"px":["..........","..........",".KKKKKKKK.","KKWKKKKRKK","KWWWKKBKGK","KKWKKKKYKK","KKKKKKKKKK","KKK....KKK",".K......K.",".........."]},{"id":"casque","nom":"Le casque audio","theme":"Jeux et musique","pal":{".":"#ffe0f0","K":"#2b2d42","R":"#e53935"},"px":["...KKKK...","..K....K..",".K......K.",".K......K.","K........K","RR......RR","RR......RR","RR......RR",".R......R.",".........."]},{"id":"guitare","nom":"La guitare","theme":"Jeux et musique","pal":{".":"#fff2b3","K":"#1a1530","B":"#7b4a2a","O":"#e8742a"},"px":["....KK....","....BB....","....BB....","....BB....","...OBBO...","..OOOOOO..","..OOKKOO..",".OOOKKOOO.",".OOOOOOOO.","..OOOOOO.."]},{"id":"note","nom":"La note de musique","theme":"Jeux et musique","pal":{".":"#d6f0ff","K":"#3b2a6b"},"px":["....KKKKKK","....KKKKKK","....K....K","....K....K","....K....K","....K....K","..KKK..KKK",".KKKK.KKKK",".KKK..KKK.",".........."]},{"id":"pizza","nom":"La pizza","theme":"Nourriture et sport","pal":{".":"#d6f0ff","T":"#c7853f","Y":"#ffd23f","R":"#d9302c"},"px":["TTTTTTTTTT",".YYRYYYRY.","..YYYYYY..","..YYRYYY..","...YYYY...","...YRYY...","....YY....","....YY....","..........",".........."]},{"id":"glace","nom":"La glace","theme":"Nourriture et sport","pal":{".":"#d6f0ff","R":"#e53935","P":"#f7a8c4","B":"#7b4a2a","O":"#e9b15f"},"px":["....RR....","..PPPPPP..",".PPPPPPPP.","..BBBBBB..",".BBBBBBBB.","..OOOOOO..","...OOOO...","...OOOO...","....OO....","....OO...."]},{"id":"donut","nom":"Le donut","theme":"Nourriture et sport","pal":{".":"#fff2b3","P":"#f48fb1","T":"#d9a066","Y":"#ffd23f","B":"#3f6fd1","G":"#43a047","R":"#e53935"},"px":["..........","...PPPP...","..PYPPBP..",".PPPPPPGP.",".PRP..PPP.",".PPP..PYP.",".TPPPPPPT.","..TTTTTT..","..........",".........."]},{"id":"basket","nom":"Le ballon de basket","theme":"Nourriture et sport","pal":{".":"#d6f0ff","O":"#ef7d22","K":"#1a1530"},"px":["...OOOO...",".OOOKOOOO.",".OOOKOOOO.","OOOOKOOOOO","KKKKKKKKKK","OOOOKOOOOO","OOOOKOOOOO",".OOOKOOOO.",".OOOKOOOO.","...OOOO..."]}];
+const pxEtat=d=>(ST.px[d.id]||'').padEnd(100,'0');
+const pxFait=d=>(pxEtat(d).match(/1/g)||[]).length;
+function pxGrille(d,cls,cur){const e=pxEtat(d);let h=`<div class="${cls}">`;for(let k=0;k<100;k++){const r=Math.floor(k/10),c=k%10,on=e[k]==='1';h+=`<i data-k="${k}"${on?` style="background:${d.pal[d.px[r][c]]}"`:''}${k===cur?' class="cur"':''}></i>`;}return h+'</div>';}
+const PXOPS=[['mix','Tout mélangé'],['add','Additions'],['sub','Soustractions'],['mul','Multiplications']];
+function pxFait1(op){const o=op==='mix'?pick(OPSL):op;return tirer(FACTS[o]);}
+function pixelArts(main){
+ main.append(dom('h2','ttl','<span>5. Pixel arts</span>'));
+ const d=PIXELS.find(x=>x.id===VIEW.pxId);
+ if(!d){
+  main.append(dom('div','retenir','<b>Coloriage magique</b>Je choisis un dessin. Chaque bonne réponse colorie une case. 100 cases, et le dessin apparaît ! Ma progression est gardée : je peux arrêter et reprendre plus tard.'));
+  const ch=dom('div','levels');ch.append(dom('span','lab','Les calculs :'));for(const[k,l]of PXOPS)ch.append(button(l,()=>{VIEW.pxOp=k;render();},VIEW.pxOp===k?'on':''));main.append(ch);
+  for(const th of [...new Set(PIXELS.map(x=>x.theme))]){
+   main.append(dom('h3','',esc(th)));const gal=dom('div','galerie');
+   for(const x of PIXELS.filter(y=>y.theme===th)){const n=pxFait(x),b=dom('button','pxcard',pxGrille(x,'pxmini',-1)+`<span>${n===100?esc(x.nom):n?`${n} / 100`:'Dessin mystère'}</span>`);b.type='button';if(n===100)b.classList.add('fini');
+    b.addEventListener('click',()=>{VIEW.pxId=x.id;render();const c=document.querySelector('#app .card');if(c)c.scrollIntoView({block:'start'});});gal.append(b);}
+   main.append(gal);}
+  return;}
+ const card=dom('div','card');main.append(card);
+ const haut=dom('div','pxhaut');haut.append(button('← Tous les dessins',()=>{VIEW.pxId=null;render();},'btn light'));card.append(haut);
+ const jeu=dom('div','jeu pxjeu'),gauche=dom('div'),droite=dom('div'),pad=clavier();jeu.append(gauche,droite);card.append(jeu);
+ const prog=dom('p','score');
+ function dessine(cur){gauche.innerHTML=pxGrille(d,'pxbig',cur);}
+ function fin(){ACTIF=null;dessine(-1);droite.innerHTML='';
+  droite.append(dom('div','bilan',`<p><span class="gros">Bravo !</span><br>C’est <b>${esc(d.nom.charAt(0).toLowerCase()+d.nom.slice(1))}</b>.</p>`));
+  const suiv=PIXELS.find(x=>pxFait(x)<100);
+  if(suiv)droite.append(button('Dessin suivant',()=>{VIEW.pxId=suiv.id;render();},'btn go'));
+  droite.append(button('Tous les dessins',()=>{VIEW.pxId=null;render();},'btn light'),button('Le recommencer',()=>{delete ST.px[d.id];save();render();},'btn light'));}
+ function question(){
+  const e=pxEtat(d),restes=[];for(let k=0;k<100;k++)if(e[k]!=='1')restes.push(k);
+  if(!restes.length)return fin();
+  const k=pick(restes);dessine(k);droite.innerHTML='';prog.innerHTML=`<span>Cases coloriées : <b>${100-restes.length}</b> / 100</span>`;droite.append(prog);
+  const f=pxFait1(VIEW.pxOp),t0=Date.now(),fb=dom('div','fb');
+  saisie(droite,f,(v,c)=>{c.bloque(true);
+   if(v===f.ans){noter(f,Date.now()-t0<=VITE?'v':'l');c.marque('good');const a=pxEtat(d).split('');a[k]='1';ST.px[d.id]=a.join('');save();
+    const cell=gauche.querySelector(`[data-k="${k}"]`);if(cell){cell.classList.remove('cur');cell.style.background=d.pal[d.px[Math.floor(k/10)][k%10]];cell.classList.add('pop');}
+    setTimeout(question,350);}
+   else{noter(f,'e');c.marque('bad');c.secoue();fb.className='fb ko';fb.textContent=`${f.text} = ${f.ans}`+(f.op==='sub'?` (${lien(f)})`:'');setTimeout(question,1600);}});
+  droite.append(fb,pad);}
+ question();
 }
 
 /* ---------- Mon travail : code pour le professeur ---------- */
@@ -423,7 +474,7 @@ function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let 
 function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(PREFIX)||s.length!==PREFIX.length+18)return null;
  const b=s.slice(PREFIX.length,-2);if(somme(b)!==parseInt(s.slice(-2),36))return null;const v=b.match(/.{2}/g).map(x=>parseInt(x,36));
  return{date:new Date(Date.UTC(2026,0,1)+v[0]*864e5),ops:{add:[v[1],v[2]],sub:[v[3],v[4]],mul:[v[5],v[6]]},n:v[7]*10};}
-function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases gagnées</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
+function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases vertes</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
 function monTravail(){const sec=dom('section','card suivi');const c=code();
  const d={ops:Object.fromEntries(OPSL.map(op=>[op,[nbVert(op),record(op)]])),n:ST.n};
  sec.innerHTML=`<h2>Mon travail</h2>${tableau(d)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
@@ -433,7 +484,7 @@ function monTravail(){const sec=dom('section','card suivi');const c=code();
  const $s=k=>sec.querySelector(`[data-s="${k}"]`);
  $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
  $s('read').addEventListener('click',()=>{const x=decode($s('in').value);$s('out').innerHTML=x?`<p>Code créé le ${x.date.toLocaleDateString('fr-FR')}.</p>`+tableau(x):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
- let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},rec:{},n:0};save();render();});
+ let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},rec:{},n:0,px:{}};save();render();});
  return sec;}
 
 /* ---------- Thème : Dojo (par défaut) ou Cahier ---------- */
@@ -445,20 +496,23 @@ appliqueTheme();
 function effet(zone,cls,txt,x,y){if(!DOJO())return;const n=dom('span','fx '+cls,esc(txt));n.style.left=x+'px';n.style.top=y+'px';zone.append(n);setTimeout(()=>n.remove(),1100);}
 
 /* ---------- Pages ---------- */
-const VIEW={page:'home',mode:'exemple',fam:{add:'tout',sub:'tout',mul:'tout'},gop:'add'};
-function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
+const VIEW={page:'home',mode:'exemple',fam:{add:'tout',sub:'tout',mul:'tout'},gop:'add',pxId:null,pxOp:'mix'};
+function go(id){if(id==='px'&&VIEW.page!=='px')VIEW.pxId=null;VIEW.page=id;render();window.scrollTo({top:0});}
 function render(liste){
  ACTIF=null;const main=$('#app');main.innerHTML='';
  document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='home'){
-  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je fais apparaître les dessins cachés de ma grille.'));
+  main.append(dom('div','retenir','<b>Pourquoi ?</b><span class="dojo-only">Bienvenue au dojo des tables ! Ici, on s’entraîne pour devenir plus rapide que ses doigts, et on gagne des ceintures, de la blanche à la noire. </span>Compter sur ses doigts prend du temps et fait faire des erreurs. Les tables, on les <strong>sait</strong> : la réponse vient de tête, en moins de 4 secondes. Pour y arriver : j’apprends mes tables par cœur, je m’entraîne un peu chaque jour, et je colorie ma grille en vert.'));
   const grid=dom('div','home');
   for(const op of OPSL){const o=OPS[op],card=dom('section','card',`<h2>${o.title}</h2><p>${o.desc}</p>`);
-   card.append(dom('div','',miniDessin(op)),dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases gagnées${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
-  const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables. Chaque case gagnée fait apparaître un morceau d’un dessin caché : un pour chaque opération.</p>');
+   card.append(dom('p','st',`${ceintureHTML(op)} · ${nbVert(op)} / 100 cases vertes${record(op)?' · record : '+record(op):''}`),button('Commencer',()=>go(op)));grid.append(card);}
+  const g=dom('section','card','<h2>4. Ma grille</h2><p>Les 300 calculs des tables, en couleurs : ce que je sais vite, ce qui me ralentit, mes erreurs. Je révise les cases qui ne sont pas vertes.</p>');
   g.append(button('Voir ma grille',()=>go('grille')));grid.append(g);
+  const pxc=dom('section','card',`<h2>5. Pixel arts</h2><p>Des coloriages magiques : chaque bonne réponse colorie une case et fait apparaître un dessin. ${PIXELS.length} dessins à découvrir pour entretenir mes tables.</p>`);
+  pxc.append(dom('p','st',`${PIXELS.filter(d=>pxFait(d)===100).length} / ${PIXELS.length} dessins découverts`),button('Colorier',()=>{VIEW.pxId=null;go('px');}));grid.append(pxc);
   main.append(grid,monTravail());return;}
  if(VIEW.page==='grille'){grille(main);return;}
+ if(VIEW.page==='px'){pixelArts(main);return;}
  const op=VIEW.page,o=OPS[op],F=fam(op,VIEW.fam[op]);
  main.append(dom('h2','ttl','<span>'+o.title+'</span>'));
  const bar=dom('div','subtabs');for(const[k,l]of[['exemple','J’apprends ma table'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul : défi 1 minute']])bar.append(button(l,()=>{VIEW.mode=k;render();},VIEW.mode===k?'on':''));main.append(bar);
