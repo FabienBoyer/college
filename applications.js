@@ -99,8 +99,8 @@ window.APPLICATIONS_ELEVES = [
     ajout: "2026-12-14",
     niveau: "6e",
     theme: "Nombres et calculs",
-    description: "Le vocabulaire des opérations, le calcul astucieux, les additions à trou, poser une addition ou une soustraction, les ordres de grandeur, multiplier par 10 ou par 0,1, la multiplication posée, les durées et des problèmes. Le chapitre se termine par deux D.S. blancs.",
-    parties: ["Cours", "1. Vocabulaire", "2. Calcul astucieux", "3. Additions à trou", "4. Poser", "5. Ordres de grandeur", "6. × 10 ; × 0,1", "7. Multiplication posée", "8. Durées", "9. Problèmes", "10. D.S. blanc"],
+    description: "Le vocabulaire des opérations, le calcul astucieux, les additions à trou, poser une addition ou une soustraction, les ordres de grandeur, multiplier par 10 ou par 0,1, la multiplication posée, le calcul en ligne (décomposer et distribuer), les durées et des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Vocabulaire", "2. Calcul astucieux", "3. Additions à trou", "4. Poser", "5. Ordres de grandeur", "6. × 10 ; × 0,1", "7. Multiplication posée", "8. Calculer en ligne", "9. Durées", "10. Problèmes", "11. D.S. blanc"],
     url: "apps/additions-soustractions-multiplications.html"
   },
   {

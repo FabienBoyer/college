@@ -194,7 +194,8 @@ table.tab td.nm{text-align:left}
 .seyes .pose{font-size:1.25rem;line-height:32px}.seyes .pose tr.ret td{line-height:1}
 .note-venir{font-size:.9rem;color:var(--muted);margin:.2em 0 1em}
 .pose .dc{border:1.5px solid #b8322a;border-radius:50%;padding:0 .14em;margin:0 -.05em}.pose td.nt{color:#b8322a;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:.62em;text-align:left;padding-left:.9em;min-width:7em;line-height:1.2}
-</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 5 : Additions, soustractions et multiplications</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="vocab">1. Vocabulaire</button><button type="button" data-page="astuce">2. Calcul astucieux</button><button type="button" data-page="trou">3. Additions à trou</button><button type="button" data-page="poser">4. Poser</button><button type="button" data-page="grandeur">5. Ordres de grandeur</button><button type="button" data-page="dix">6. × 10 ; × 0,1</button><button type="button" data-page="mult">7. Multiplication posée</button><button type="button" data-page="durees">8. Durées</button><button type="button" data-page="pb">9. Problèmes</button><button type="button" data-page="ds">10. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><template id="course-source"><section data-mod="vocab"><h3>1. Additions et soustractions : le vocabulaire</h3>
+.eqs{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.3em;font-family:"STIX Two Text",Cambria,serif;font-size:1.08rem;line-height:32px;margin:0 0 8px}.eqs>span{white-space:nowrap}.eqs>span.d{padding-top:32px}.dev{position:relative;display:inline-block;white-space:nowrap}.dev svg{position:absolute;left:0;top:-30px;width:100%;height:32px;overflow:visible;pointer-events:none}.dv-m{color:#b8322a;border:1.5px solid #b8322a;border-radius:50%;padding:0 .2em;margin:0 .05em}.big .dev{margin-top:30px}.model-e .dev,.fb .dev{margin-top:28px}
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 5 : Additions, soustractions et multiplications</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="vocab">1. Vocabulaire</button><button type="button" data-page="astuce">2. Calcul astucieux</button><button type="button" data-page="trou">3. Additions à trou</button><button type="button" data-page="poser">4. Poser</button><button type="button" data-page="grandeur">5. Ordres de grandeur</button><button type="button" data-page="dix">6. × 10 ; × 0,1</button><button type="button" data-page="mult">7. Multiplication posée</button><button type="button" data-page="ligne">8. Calculer en ligne</button><button type="button" data-page="durees">9. Durées</button><button type="button" data-page="pb">10. Problèmes</button><button type="button" data-page="ds">11. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><template id="course-source"><section data-mod="vocab"><h3>1. Additions et soustractions : le vocabulaire</h3>
 <div class="retenir"><b>À retenir</b><ul><li>Quand on ajoute deux quantités d’une même grandeur, on effectue une <strong>addition</strong>. Le résultat s’appelle <strong>la somme</strong> ; les nombres utilisés sont <strong>les termes</strong>.</li><li>Quand on enlève une quantité à une autre, on effectue une <strong>soustraction</strong>. Le résultat s’appelle <strong>la différence</strong> ; les nombres utilisés sont aussi <strong>les termes</strong>.</li></ul></div>
 <p>On n’additionne que des quantités de la même grandeur, dans la même unité. Les minutes et les secondes ne sont pas la même unité : on convertit d’abord.</p>
 <div class="seyes"><h4>Exemples</h4><p>2 min + 15 s = 120 s + 15 s = 135 s</p><p>5 tiers + 9 tiers = 14 tiers</p></div>
@@ -229,11 +230,16 @@ table.tab td.nm{text-align:left}
 <div class="retenir"><b>À retenir</b><ul><li>On pose la multiplication <strong>sans s’occuper des virgules</strong> : on aligne les nombres à droite.</li><li>On multiplie le nombre du haut par le chiffre des unités, puis par le chiffre des dizaines en décalant d’un rang, et on additionne.</li><li>Pour prévoir la virgule, on <strong>entoure chaque chiffre après la virgule</strong> dans les deux facteurs, et on écrit le total à droite de l’opération : le produit a autant de chiffres après la virgule.</li></ul></div>
 <div class="seyes"><h4>Exemple · 3,25 × 4,7</h4><div id="cours-mult"></div><p>On entoure 2 chiffres dans 3,25 et 1 chiffre dans 4,7 : 2 + 1 = 3, le produit a 3 chiffres après la virgule.</p><p>3,25 × 4,7 = <span class="box">15,275</span></p></div>
 <p>On vérifie avec un ordre de grandeur : 3 × 5 = 15.</p></section>
-<section data-mod="durees"><h3>8. Durées</h3>
+<section data-mod="ligne"><h3>8. Multiplier « en ligne », sans poser l’opération</h3>
+<div class="retenir"><b>À retenir</b><ul><li>Si le nombre décimal n’a qu’un seul chiffre non nul, on multiplie sans la virgule, puis on place la virgule : le produit a le même nombre de chiffres après la virgule.</li><li>Sinon, on <strong>décompose</strong> le nombre décimal en unités, dixièmes, centièmes, et on multiplie <strong>chaque morceau</strong> par l’autre nombre (les flèches rouges). Puis on additionne les résultats. C’est la <strong>distributivité</strong> de la multiplication.</li></ul></div>
+<div class="seyes"><h4>Exemples · un seul chiffre non nul</h4><p>a) 5 × 6 = 30 ; 1 chiffre après la virgule, donc 5 × 0,6 = <span class="box">3,0</span></p><p>b) 8 × 9 = 72 ; 1 chiffre après la virgule, donc 8 × 0,9 = <span class="box">7,2</span></p><p>c) 9 × 6 = 54 ; 1 chiffre après la virgule, donc 9 × 0,6 = <span class="box">5,4</span></p></div>
+<div class="seyes"><h4>Exemple · 1,09 × 4</h4><p>1,09 × 4, c’est (1 unité + 9 centièmes) × 4 :</p><p>1 × 4 unités + 9 × 4 centièmes = 4 unités 36 centièmes = <span class="box">4,36</span></p></div>
+<div class="seyes"><h4>Exemples · en décomposant</h4><div id="cours-ligne"></div></div></section>
+<section data-mod="durees"><h3>9. Durées</h3>
 <div class="retenir"><b>À retenir</b>1 h = 60 min et 1 min = 60 s. On ajoute les heures avec les heures et les minutes avec les minutes ; 60 min font 1 h de plus.</div>
 <div class="seyes"><h4>Exemple · ajouter des durées</h4><p>2 h 40 min + 1 h 35 min = 3 h 75 min</p><p>2 h 40 min + 1 h 35 min = 3 h + 1 h 15 min</p><p>2 h 40 min + 1 h 35 min = <span class="box">4 h 15 min</span></p></div>
 <div class="seyes"><h4>Exemple · durée entre deux horaires, de 14 h 35 à 16 h 10</h4><p>De 14 h 35 à 15 h 00 : 25 min</p><p>De 15 h 00 à 16 h 10 : 1 h 10 min</p><p>25 min + 1 h 10 min = <span class="box">1 h 35 min</span></p></div></section>
-<section data-mod="pb"><h3>9. Problèmes</h3>
+<section data-mod="pb"><h3>10. Problèmes</h3>
 <div class="retenir"><b>À retenir</b><ul><li>On fait une <strong>addition</strong> pour trouver un total.</li><li>On fait une <strong>soustraction</strong> pour trouver un écart, ou ce qui reste.</li><li>On fait une <strong>multiplication</strong> quand une même quantité se répète.</li></ul></div>
 <p>On fait une phrase de réponse, avec l’unité.</p></section></template><script>(() => {
 'use strict';
@@ -483,7 +489,33 @@ function multPosee(kind){return example=>{
   {guide:true,q:`On pose la multiplication sans s’occuper des virgules. Combien vaut ${A} × ${B} ?`,a:raw,hint:'Multiplie le nombre du haut par chaque chiffre du nombre du bas, en commençant par les unités. Décale d’un rang pour les dizaines.',corr:`${A} × ${B} = ${fmt(raw)}.`});
  tasks.push({q:`${q} = …`,a:res,hint:nd?`Place la virgule dans ${raw} pour avoir ${nd} chiffre${nd>1?'s':''} après la virgule.`:'Multiplie par le chiffre des unités, puis par le chiffre des dizaines en décalant d’un rang, et additionne.',corr:`${q} = ${fmt(res)}.`});
  return {n:a+b,head:`<p>Pose et calcule.</p><p class="big">${q}</p>`,table:poseMul(a,b,false),tasks,correction:poseMul(a,b)+lines([`${q} = ${box(fmt(res))}`])};}}
-/* =================== 8. Durées =================== */
+/* =================== 8. Calculer en ligne : un seul chiffre non nul, ou décomposer (distributivité) ===================
+   Rédaction du cahier : (2 + 0,7) × 6 avec le multiplicateur entouré en rouge et une flèche rouge vers chaque morceau. */
+const virg=(raw,p)=>{if(!p)return String(raw);const t=String(raw).padStart(p+1,'0');return t.slice(0,-p)+','+t.slice(-p);};
+const pl1=n=>`${n} chiffre${n>1?'s':''} après la virgule`;
+function dev(parts,k){return `<span class="dev">(${parts.map(p=>`<span class="dv-t">${fmt(p)}</span>`).join(' + ')}) × <span class="dv-m">${fmt(k)}</span></span>`;}
+function eqs(lhs,rhs){return `<div class="eqs">`+rhs.map((r,i)=>{const d=/class="dev"/.test(r)?' class="d"':'';return `<span${d}>${i?'':lhs}</span><span${d}>= ${r}</span>`;}).join('')+'</div>';}
+function devLines(x,k,boxed=true,lab=''){const [i,d='']=x.split(','),parts=[i,...[...d].map((c,j)=>'0,'+'0'.repeat(j)+c).filter(p=>!/^0,0*0$/.test(p))];
+ const prods=parts.map(p=>mul(p,k)),res=mul(x,k);
+ return {parts,prods,res,html:eqs(`${lab}${fmt(x)} × ${fmt(k)}`,[dev(parts,k),parts.map(p=>`${fmt(p)} × ${fmt(k)}`).join(' + '),prods.map(fmt).join(' + '),boxed?box(fmt(res)):fmt(res)])};}
+function unChiffre(example){
+ const k=example?8:R(2,9),d=example?9:R(2,9),p=example?1:pick([1,1,2]),x=virg(d,p),raw=k*d,res=mul(String(k),x),first=example||R(0,1);
+ const q=first?`${k} × ${fmt(x)}`:`${fmt(x)} × ${k}`,w=fmt(virg(raw,p)),fin=w===fmt(res)?box(w):`${w} = ${box(fmt(res))}`;
+ return {n:k+x,head:`<p>Calcule en ligne, sans poser l’opération.</p><p class="big">${q}</p>`,tasks:[
+  {guide:true,q:`On calcule sans la virgule : ${k} × ${d} = …`,a:String(raw),hint:`C’est la table de ${k}.`,corr:`${k} × ${d} = ${raw}.`},
+  {guide:true,q:`Combien y a-t-il de chiffres après la virgule dans ${fmt(x)} ?`,a:String(p),hint:`Compte les chiffres écrits après la virgule dans ${fmt(x)}, même les zéros.`,corr:`${fmt(x)} a ${pl1(p)} : le produit aussi.`},
+  {q:`${q} = …`,a:res,hint:`Place la virgule dans ${raw} pour avoir ${pl1(p)}. Ajoute un zéro devant s’il manque un chiffre.`,corr:`${q} = ${w}${w===fmt(res)?'':' = '+fmt(res)}.`}],
+  correction:lines([`${k} × ${d} = ${raw} ; ${pl1(p)}, donc ${q} = ${fin}`])};
+}
+function decomp(n){return example=>{
+ const k=String(example?(n===2?9:6):R(n===2?3:2,9)),x=example?(n===2?'1,4':'3,86'):(n===2?`${R(1,9)},${R(1,9)}`:`${R(1,9)},${R(1,9)}${R(1,9)}`);
+ const L=devLines(x,k),[i]=x.split(','),rest=L.parts.slice(1),q=`${fmt(x)} × ${k}`;
+ const unites=n===2?`${i} unité${i>1?'s':''} et ${x.slice(-1)} dixième${x.slice(-1)>1?'s':''}`:`${i} unité${i>1?'s':''}, ${x.slice(-2,-1)} dixième${x.slice(-2,-1)>1?'s':''} et ${x.slice(-1)} centième${x.slice(-1)>1?'s':''}`;
+ const tasks=[{guide:true,q:`On décompose : ${fmt(x)} = ${[i,...rest.slice(0,-1)].map(fmt).join(' + ')} + …`,a:rest[rest.length-1],hint:`${fmt(x)}, c’est ${unites}.`,corr:`${fmt(x)} = ${L.parts.map(fmt).join(' + ')}, donc ${q} = ${dev(L.parts,k)}.`}];
+ L.parts.forEach((p,j)=>{const dp=dec(p),dg=p.replace(/^0,0*/,'');tasks.push({guide:true,q:`On multiplie chaque morceau par ${k}. ${fmt(p)} × ${k} = …`,a:L.prods[j],hint:dp?`${dg} × ${k} = ${Number(dg)*Number(k)}, puis ${pl1(dp)}.`:`C’est la table de ${k}.`,corr:`${fmt(p)} × ${k} = ${fmt(L.prods[j])}.`});});
+ tasks.push({q:`${q} = …`,a:L.res,hint:`Additionne les résultats : ${L.prods.map(fmt).join(' + ')}.`,corr:`${L.prods.map(fmt).join(' + ')} = ${fmt(L.res)}, donc ${q} = ${fmt(L.res)}.`});
+ return {n:x+k,head:`<p>Calcule en ligne, sans poser l’opération : décompose ${fmt(x)}.</p><p class="big">${q}</p>`,tasks,correction:L.html};}}
+/* =================== 9. Durées =================== */
 const hm=(m)=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${String(r).padStart(2,'0')} min`:`${h} h`):`${r} min`;};
 const hor=(m)=>`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`;
 function dureeConv(example){
@@ -513,7 +545,7 @@ function dureeEntre(example){
   {q:`Le film dure ${Math.floor(tot/60)} h … min`,a:String(tot%60),hint:'Ce sont les minutes qui restent.',corr:`Le film dure ${hm(tot)}.`}],
   correction:lines([`De ${hor(s)} à ${hor(nh)} : ${p1} min`,`De ${hor(nh)} à ${hor(e)} : ${hm(p2)}`,`${p1} min + ${hm(p2)} = ${hm(tot)}`,`Le film dure ${box(hm(tot))}.`])};
 }
-/* =================== 9. Problèmes =================== */
+/* =================== 10. Problèmes =================== */
 const PRN=['Léa','Noah','Inès','Hugo','Jade','Malo','Lina','Sacha','Zoé','Nolan'];
 const OPCH=['une addition','une soustraction','une multiplication'];
 function pbAchat(example){
@@ -549,8 +581,9 @@ const MODULES={
  grandeur:{title:'5. Ordres de grandeur',desc:'Prévoir un résultat avec des nombres ronds, repérer une erreur, et calculer une soustraction de tête.',retain:'On remplace chaque nombre par un nombre rond proche pour se faire une idée du résultat, avant de poser l’opération.',types:[['Trouver un ordre de grandeur',ordre],['Repérer une erreur',erreur],['Calcul mental expert',expert]]},
  dix:{title:'6. Multiplier par 10 ; par 0,1',desc:'Multiplier un nombre par 10, 100 ou 1 000, et par 0,1 ; 0,01 ou 0,001.',retain:'× 10, × 100, × 1 000 : le nombre devient 10, 100, 1 000 fois plus grand ; la virgule se décale de 1, 2, 3 rangs vers la droite. × 0,1, × 0,01, × 0,001 : il devient 10, 100, 1 000 fois plus petit ; la virgule se décale vers la gauche.',types:[['× 10, 100, 1 000',par10('grand')],['× 0,1 ; 0,01 ; 0,001',par10('petit')],['Le nombre manquant',par10trou]]},
  mult:{title:'7. Multiplication posée',desc:'Poser une multiplication d’entiers, puis de décimaux, en plaçant la virgule à la fin.',retain:'On pose la multiplication sans s’occuper des virgules. Le produit a autant de chiffres après la virgule que les deux facteurs réunis.',types:[['Deux entiers',multPosee('ent')],['Un décimal × un entier',multPosee('dec')],['Deux décimaux',multPosee('2dec')]]},
- durees:{title:'8. Durées',desc:'Convertir des heures en minutes, ajouter des durées et calculer la durée entre deux horaires.',retain:'1 h = 60 min et 1 min = 60 s. Quand on ajoute des durées, 60 min font 1 h de plus. Pour trouver une durée, on va d’abord jusqu’à l’heure pile.',types:[['Convertir',dureeConv],['Ajouter des durées',dureeAdd],['Entre deux horaires',dureeEntre]]},
- pb:{title:'9. Problèmes',desc:'Choisir la bonne opération, puis calculer : achats, rendu de monnaie, quantités répétées, écarts.',retain:'On ajoute pour un total, on soustrait pour un écart ou ce qui reste, on multiplie quand une même quantité se répète.',types:[['Achats et monnaie',pbAchat],['Plusieurs fois le même prix',pbFois],['Un écart',pbEcart]]}};
+ ligne:{title:'8. Calculer en ligne',desc:'Multiplier un nombre décimal par un entier sans poser l’opération : avec un seul chiffre non nul, ou en décomposant le nombre (distributivité).',retain:'5 × 0,6 : 5 × 6 = 30 ; 1 chiffre après la virgule, donc 5 × 0,6 = 3,0. Pour 2,7 × 6, on décompose 2,7 et on multiplie chaque morceau par 6 : (2 + 0,7) × 6 = 2 × 6 + 0,7 × 6 = 12 + 4,2 = 16,2.',types:[['Un seul chiffre non nul',unChiffre],['Décomposer : unités et dixièmes',decomp(2)],['Décomposer : jusqu’aux centièmes',decomp(3)]]},
+ durees:{title:'9. Durées',desc:'Convertir des heures en minutes, ajouter des durées et calculer la durée entre deux horaires.',retain:'1 h = 60 min et 1 min = 60 s. Quand on ajoute des durées, 60 min font 1 h de plus. Pour trouver une durée, on va d’abord jusqu’à l’heure pile.',types:[['Convertir',dureeConv],['Ajouter des durées',dureeAdd],['Entre deux horaires',dureeEntre]]},
+ pb:{title:'10. Problèmes',desc:'Choisir la bonne opération, puis calculer : achats, rendu de monnaie, quantités répétées, écarts.',retain:'On ajoute pour un total, on soustrait pour un écart ou ce qui reste, on multiplie quand une même quantité se répète.',types:[['Achats et monnaie',pbAchat],['Plusieurs fois le même prix',pbFois],['Un écart',pbEcart]]}};
 
 /* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app). */
 function makeSuivi(app,prefix,modules){
@@ -599,7 +632,8 @@ function dsKeep(paper,key){const els=()=>[...paper.querySelectorAll('input,selec
  ['input','change','click'].forEach(ev=>paper.addEventListener(ev,save));
  return ()=>{dead=true;try{localStorage.removeItem(key);}catch(e){}};}
 const PH={num:'Nombre',exact:'Nombre'};
-const SUIVI=makeSuivi('operations-6e','OP',Object.entries(MODULES).map(([k,m])=>[k,m.title]));
+/* Ordre fixe pour le code professeur : la partie « Calculer en ligne » (ajoutée le 17/12) est en dernier, pour que les anciens codes restent lisibles. */
+const SUIVI=makeSuivi('operations-6e','OP',['vocab','astuce','trou','poser','grandeur','dix','mult','durees','pb','ligne'].map(k=>[k,MODULES[k].title]));
 const VIEW={page:'home',mode:'exemple',lv:Object.fromEntries(Object.keys(MODULES).map(k=>[k,0]))};
 function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
 function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}
@@ -646,7 +680,7 @@ A:[
   W('b) Dans 7 × 8 = 56, les nombres 7 et 8 sont :','les facteurs',['les termes','les facteurs'],'<p>b) Dans une multiplication, les nombres multipliés sont les facteurs.</p>'),
   W('c) 5 cm × 9 cm = 45 …','cm²',['cm','cm²'],'<p>c) Une longueur fois une longueur donne une aire : 5 cm × 9 cm = 45 cm².</p>'),
   C('d) 3 min + 40 s = … s','220',lines(['d) 3 min + 40 s = 180 s + 40 s','3 min + 40 s = 220 s']))]},
- {title:'Calculer astucieusement',pts:3,head:'<p>Calcule astucieusement. Sur ta feuille, écris les étapes.</p>',items:[
+ {title:'Calculer astucieusement',pts:2,head:'<p>Calcule astucieusement. Sur ta feuille, écris les étapes.</p>',items:[
   C('a) A = 27,4 + 8 + 2,6','38',lines(['a) A = 27,4 + 8 + 2,6','A = 27,4 + 2,6 + 8','A = 30 + 8','A = 38'])),
   C('b) B = 36 + 19 + 4 + 11','70',lines(['b) B = 36 + 19 + 4 + 11','B = 36 + 4 + 19 + 11','B = 40 + 30','B = 70'])),
   C('c) C = 52 − 14 − 9','29',lines(['c) On calcule de gauche à droite.','C = 52 − 14 − 9','C = 38 − 9','C = 29']))]},
@@ -658,12 +692,16 @@ A:[
   C('1. b) 83 − 26,45','56,55',pose('−',['83','26,45'],'56,55')+'<p>83 − 26,45 = 56,55</p>'),
   W('2. Un ordre de grandeur de 694,2 + 211,9 est :','900',['90','900','9 000'],'<p>2. 694,2 ≈ 700 et 211,9 ≈ 200, donc 700 + 200 = 900.</p>'),
   W('3. Le résultat d’Éva est-il juste ?','Non',['Oui','Non'],'<p>3. 27,7 + 18,6 = 46,3 : on ne retrouve pas 45,3. Le résultat est faux ; le bon résultat est 26,7.</p>')]},
- {title:'Multiplier par 10 ; par 0,1',pts:3,head:'<p>Calcule de tête.</p>',items:[
+ {title:'Multiplier par 10 ; par 0,1',pts:2,head:'<p>Calcule de tête.</p>',items:[
   C('a) 6,28 × 100 =','628'),C('b) 0,7 × 1 000 =','700'),C('c) 45,1 × 0,1 =','4,51'),C('d) 38 × 0,01 =','0,38'),
   W('e) 2,9 × … = 0,029','0,01',['10','100','0,1','0,01','0,001'],'<p>e) La virgule s’est décalée de 2 rangs vers la gauche : 2,9 × 0,01 = 0,029.</p>')]},
  {title:'Multiplication posée',pts:2,head:'<p>Pose et calcule.</p>',items:[
   C('a) 64 × 27','1728',poseMul('64','27')+'<p>64 × 27 = 1 728</p>'),
   C('b) 4,6 × 3,8','17,48',poseMul('4,6','3,8')+'<p>4,6 × 3,8 = 17,48 (1 + 1 = 2 chiffres après la virgule)</p>')]},
+ {title:'Calculer en ligne',pts:2,head:'<p>Calcule en ligne, sans poser l’opération. Sur ta feuille, écris les étapes.</p>',items:[
+  C('a) 7 × 0,8 =','5,6','<p>a) 7 × 8 = 56 ; 1 chiffre après la virgule, donc 7 × 0,8 = 5,6</p>'),
+  C('b) 3,4 × 7 =','23,8',devLines('3,4','7',false,'b) ').html),
+  C('c) 5,27 × 3 =','15,81',devLines('5,27','3',false,'c) ').html)]},
  {title:'Durées',pts:2,head:'<p>Complète.</p>',items:[
   C('a) 2 h 20 min = … min','140',lines(['a) 2 h 20 min = 2 × 60 min + 20 min','2 h 20 min = 140 min'])),
   FILL('b) 1 h 50 min + 2 h 25 min =','{} h {} min',['4','15'],lines(['b) 1 h 50 min + 2 h 25 min = 3 h 75 min','1 h 50 min + 2 h 25 min = 3 h + 1 h 15 min','1 h 50 min + 2 h 25 min = 4 h 15 min']))]},
@@ -676,7 +714,7 @@ B:[
   W('b) Dans 12 × 6 = 72, le nombre 72 est :','le produit',MOTS3,'<p>b) Le résultat d’une multiplication est le produit.</p>'),
   W('c) 4 × 7 m = 28 …','m',['m','m²'],'<p>c) 4 × 7 m, c’est 7 m répété 4 fois : le résultat est une longueur, 28 m.</p>'),
   C('d) 2 kg + 350 g = … g','2350',lines(['d) 2 kg + 350 g = 2 000 g + 350 g','2 kg + 350 g = 2 350 g']))]},
- {title:'Calculer astucieusement',pts:3,head:'<p>Calcule astucieusement. Sur ta feuille, écris les étapes.</p>',items:[
+ {title:'Calculer astucieusement',pts:2,head:'<p>Calcule astucieusement. Sur ta feuille, écris les étapes.</p>',items:[
   C('a) A = 13,8 + 25 + 6,2','45',lines(['a) A = 13,8 + 25 + 6,2','A = 13,8 + 6,2 + 25','A = 20 + 25','A = 45'])),
   C('b) B = 0,3 + 5,8 + 1,7 + 2,2','10',lines(['b) B = 0,3 + 5,8 + 1,7 + 2,2','B = 0,3 + 1,7 + 5,8 + 2,2','B = 2 + 8','B = 10'])),
   C('c) C = 70 − 25 − 15','30',lines(['c) On calcule de gauche à droite.','C = 70 − 25 − 15','C = 45 − 15','C = 30']))]},
@@ -688,23 +726,27 @@ B:[
   C('1. b) 400 − 137,8','262,2',pose('−',['400','137,8'],'262,2')+'<p>400 − 137,8 = 262,2</p>'),
   C('2. a) Combien faut-il ajouter à 28,3 pour obtenir 30 ?','1,7','<p>2. a) 28,3 + 1,7 = 30</p>'),
   C('2. b) 64 − 28,3 =','35,7',lines(['2. b) 64 − 28,3 = 65,7 − 30','64 − 28,3 = 35,7']))]},
- {title:'Multiplier par 10 ; par 0,1',pts:3,head:'<p>Calcule de tête.</p>',items:[
+ {title:'Multiplier par 10 ; par 0,1',pts:2,head:'<p>Calcule de tête.</p>',items:[
   C('a) 0,52 × 10 =','5,2'),C('b) 3,06 × 1 000 =','3060'),C('c) 712 × 0,001 =','0,712'),C('d) 5,4 × 0,01 =','0,054'),
   W('e) 0,83 × … = 83','100',['10','100','0,1','0,01','0,001'],'<p>e) La virgule s’est décalée de 2 rangs vers la droite : 0,83 × 100 = 83.</p>')]},
  {title:'Multiplication posée',pts:2,head:'<p>Pose et calcule.</p>',items:[
   C('a) 125 × 34','4250',poseMul('125','34')+'<p>125 × 34 = 4 250</p>'),
   C('b) 0,75 × 2,4','1,8',poseMul('0,75','2,4')+'<p>0,75 × 2,4 = 1,800 = 1,8 (2 + 1 = 3 chiffres après la virgule)</p>')]},
+ {title:'Calculer en ligne',pts:2,head:'<p>Calcule en ligne, sans poser l’opération. Sur ta feuille, écris les étapes.</p>',items:[
+  C('a) 6 × 0,07 =','0,42','<p>a) 6 × 7 = 42 ; 2 chiffres après la virgule, donc 6 × 0,07 = 0,42</p>'),
+  C('b) 6,8 × 4 =','27,2',devLines('6,8','4',false,'b) ').html),
+  C('c) 2,43 × 5 =','12,15',devLines('2,43','5',false,'c) ').html)]},
  {title:'Durées',pts:2,head:'<p>Complète.</p>',items:[
   C('a) 3 h 05 min = … min','185',lines(['a) 3 h 05 min = 3 × 60 min + 5 min','3 h 05 min = 185 min'])),
   FILL('b) Un train part à 9 h 40 et arrive à 11 h 15. Le trajet dure','{} h {} min',['1','35'],lines(['b) De 9 h 40 à 10 h 00 : 20 min','De 10 h 00 à 11 h 15 : 1 h 15 min','20 min + 1 h 15 min = 1 h 35 min']))]},
  {title:'Problème',pts:2,head:'<p>Un ticket de cinéma coûte 7,85 €. Hugo achète 4 tickets et paie avec un billet de 50 €.</p>',items:[
   C('a) Les 4 tickets coûtent (en €) :','31,4',lines(['a) 7,85 € × 4 = 31,40 €'])),
   C('b) On lui rend (en €) :','18,6',lines(['b) 50 € − 31,40 € = 18,60 €','On rend 18,60 € à Hugo.']))]}]};
-const CS=$('#course-source').content;CS.querySelector('#cours-poses').innerHTML=pose('+',['8925,9','87,11'],add('8925,9','87,11'))+'<p>8 925,9 + 87,11 = 9 013,01</p>'+pose('−',['76','18,2'],'57,8')+'<p>76 − 18,2 = 57,8</p>';CS.querySelector('#cours-mult').innerHTML=poseMul('3,25','4,7');
+const CS=$('#course-source').content;CS.querySelector('#cours-poses').innerHTML=pose('+',['8925,9','87,11'],add('8925,9','87,11'))+'<p>8 925,9 + 87,11 = 9 013,01</p>'+pose('−',['76','18,2'],'57,8')+'<p>76 − 18,2 = 57,8</p>';CS.querySelector('#cours-mult').innerHTML=poseMul('3,25','4,7');CS.querySelector('#cours-ligne').innerHTML=devLines('2,7','6',true,'e) ').html+devLines('8,65','2',true,'f) ').html;
 function dsNote(n,total){return String(Math.round(n*2)/2).replace('.',',')+' / '+String(total).replace('.',',');}
 
 function renderDS(){
- const main=$('#app');main.append(dom('h2','ttl','<span>10. D.S. blanc</span>'));const bar=dom('div','subtabs');const variant=VIEW.variant||'A';for(const v of ['A','B'])bar.append(button('Sujet '+v,()=>{VIEW.variant=v;render();},variant===v?'on':''));bar.append(button('Imprimer le sujet',()=>window.print(),'btn light'));main.append(bar);
+ const main=$('#app');main.append(dom('h2','ttl','<span>11. D.S. blanc</span>'));const bar=dom('div','subtabs');const variant=VIEW.variant||'A';for(const v of ['A','B'])bar.append(button('Sujet '+v,()=>{VIEW.variant=v;render();},variant===v?'on':''));bar.append(button('Imprimer le sujet',()=>window.print(),'btn light'));main.append(bar);
  const exos=DS[variant],total=exos.reduce((s,e)=>s+e.pts,0);
  const paper=dom('div','card ds');paper.append(dom('h3','ds-title','D.S. blanc · Additions, soustractions et multiplications · Sujet '+variant),dom('p','','Durée : 45 minutes. Calculatrice interdite. Rédige toutes tes réponses sur une feuille. Le D.S. est noté sur '+total+' points.'),dom('p','consigne','Quand tu as fini, recopie tes résultats dans les cases, puis vérifie.'));main.append(paper);const controls=[],corrs=[];
  exos.forEach((ex,ei)=>{
@@ -727,12 +769,23 @@ function render(){
  const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Additions, soustractions et multiplications</span>'),dom('div','card',$('#course-source').innerHTML));return;}
  if(VIEW.page==='ds'){renderDS();return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Avant de poser une opération, on cherche un ordre de grandeur du résultat. On aligne les virgules pour additionner ou soustraire ; on les oublie pour multiplier, puis on place la virgule du produit.'),dom('p','note-venir','Les parties 6 à 9 correspondent aux prochaines séances : tu peux les faire dès maintenant ou après les avoir vues en classe.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>10. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Avant de poser une opération, on cherche un ordre de grandeur du résultat. On aligne les virgules pour additionner ou soustraire ; on les oublie pour multiplier, puis on place la virgule du produit.'),dom('p','note-venir','Les parties 9 et 10 correspondent aux prochaines séances : tu peux les faire dès maintenant ou après les avoir vues en classe.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>11. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const part=$('#course-source').content.querySelector(`[data-mod="${VIEW.page}"]`);if(part){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');det.append(part.cloneNode(true));main.append(det);}main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
  const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
 }
+/* Flèches de la distributivité : du multiplicateur entouré vers chaque morceau, recalculées à chaque affichage. */
+let devN=0;
+function drawDev(el){const r=el.getBoundingClientRect();if(!r.width)return;let svg=el.querySelector(':scope>svg');
+ if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');el.prepend(svg);}
+ const m=el.querySelector('.dv-m').getBoundingClientRect(),xm=m.left+m.width/2-r.left,id='dvh'+(++devN);let h=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8322a"/></marker></defs>`;
+ el.querySelectorAll('.dv-t').forEach(t=>{const b=t.getBoundingClientRect(),xt=b.left+b.width/2-r.left,yt=30+(b.top-r.top)-1,ym=30+(m.top-r.top)-1,top=Math.max(1,Math.min(yt,ym)-14-Math.min(10,Math.abs(xm-xt)*.08));
+  h+=`<path d="M${xm} ${ym} C${xm} ${top} ${xt} ${top} ${xt} ${yt}" fill="none" stroke="#b8322a" stroke-width="1.5" marker-end="url(#${id})"/>`;});
+ svg.innerHTML=h;}
+const drawAllDev=()=>document.querySelectorAll('.dev').forEach(drawDev);let devRaf=0;const devSoon=()=>{cancelAnimationFrame(devRaf);devRaf=requestAnimationFrame(drawAllDev);};
+new MutationObserver(ms=>{if(ms.some(m=>!(m.target.closest&&m.target.closest('.dev'))))devSoon();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+addEventListener('resize',devSoon);if(document.fonts)document.fonts.ready.then(devSoon);
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
 })();
 </script><script>
