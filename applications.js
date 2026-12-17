@@ -199,7 +199,6 @@ window.APPLICATIONS_ELEVES = [
   {
     numero: 4,
     titre: "Pythagore et racine carrée",
-    ajout: "2026-12-03",
     niveau: "4e",
     theme: "Géométrie",
     description: "Les carrés et les racines carrées, l’hypoténuse, puis le théorème de Pythagore pour calculer une longueur dans un triangle rectangle, avec la rédaction du cahier, et des problèmes à plusieurs triangles. Un des D.S. blancs a la même forme que le D.S. de la classe.",
