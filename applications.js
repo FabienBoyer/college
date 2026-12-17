@@ -226,6 +226,16 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/fractions-1.html"
   },
   {
+    numero: 7,
+    titre: "Pythagore (2)",
+    ajout: "2026-12-17",
+    niveau: "4e",
+    theme: "Géométrie",
+    description: "Démontrer qu’un triangle est rectangle ou non quand on connaît ses trois longueurs : repérer le plus grand côté, comparer les carrés, puis conclure avec la réciproque ou la contraposée du théorème de Pythagore. Des problèmes à deux triangles et deux D.S. blancs.",
+    parties: ["Cours", "1. Repérer", "2. Comparer", "3. Démontrer", "4. Problèmes", "5. D.S. blanc"],
+    url: "apps/pythagore-2.html"
+  },
+  {
     titre: "Révisions des épreuves communes n° 1",
     titreCourt: "Révisions n° 1",
     ajout: "2026-12-01",

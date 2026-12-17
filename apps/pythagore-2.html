@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 7 : Pythagore (2) – Je prépare mon D.S.</title>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#7a3f98; --margin:#cfb5df;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text); background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible", "STIX Two Text", "Segoe UI", system-ui, sans-serif;
+}
+.m,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.m{font-size:1.08em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700;letter-spacing:.2px}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);
+  padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em;color:var(--text)}
+.home .card{display:flex;flex-direction:column}.home .card>button,.home .card>.btn{margin-top:auto;align-self:flex-start}.home .card p.suivi-st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted,#5b6478)}.home .card p.suivi-st+button,.home .card p.suivi-st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.consigne{margin:.2em 0 .6em}
+.question{margin:.6em 0;font-weight:700;color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:6px auto 4px}
+.step{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--line);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.step.done{border-left-color:var(--ok)}
+.step.missed{border-left-color:#e0a63a}
+.step-n{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.step-q{margin:.15em 0 .45em}
+.step-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.25em .35em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+select.bad{border-color:var(--ko)}
+.fb{margin-top:.5em;border-radius:6px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:#123d28;padding:.45em .7em}
+.fb.ko{background:var(--kobg);color:#5c1712;padding:.45em .7em}
+.fb.warn{background:var(--warnbg);color:#4a3300;padding:.45em .7em}
+.fb .btn{margin-top:.5em}
+.model-a{color:var(--ink);font-weight:700;margin:.2em 0}
+.model-e{color:var(--text);background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.corrige{margin:1em 0;border:2px solid var(--ink);border-radius:8px;padding:.7em 1em;background:#fff;color:var(--ink)}
+.corrige h4{margin:0 0 .4em;color:var(--red)}
+.corrige p{margin:.3em 0}
+.box{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:.1em .5em;margin-top:.2em;font-weight:700}
+.small{font-size:.9rem;color:var(--muted)}
+/* Correction sur papier Seyès (grands carreaux : interligne 8 px, ligne principale tous les 32 px) */
+.seyes{margin:1em 0;position:relative;color:#1d3a8a;background-color:#fff;border:1px solid #d6ddec;border-radius:4px;
+  padding:32px 18px 32px 64px;font-family:"Playwrite FR Moderne","Segoe Script","Comic Sans MS",cursive;font-size:15px;line-height:32px;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),
+    repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 var(--sy,6px)}
+.seyes h4{margin:0 0 32px;color:var(--red);font-weight:400;font-size:17px;line-height:32px;display:inline-block;border-bottom:1.5px solid var(--red);line-height:30px}
+.seyes p{margin:0;line-height:32px}
+.seyes b{font-weight:600}
+.seyes .m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.38em}.seyes p i.m{font-size:1em}
+.seyes .box{border-color:#1d3a8a;font-weight:400;line-height:26px;margin:3px 0}
+.ds-tools{margin:0 0 6px}
+.ds-exo{border-top:2px solid var(--line);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--red);margin:.6em 0 .3em}
+.ds-title{color:var(--ink);font-size:1.25rem;margin:.8em 0 .2em}
+.ds-part h3{margin:1.2em 0 .1em;color:var(--ink);font-size:1.15rem;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+.ds-ans{background:#f6f8fe;border:2px solid var(--ink2);border-radius:8px;padding:.5em .8em;margin:.8em 0}
+.ds-ans b{color:var(--ink)}
+.okm{color:var(--ok);font-weight:700}.kom{color:var(--ko);font-weight:700}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav,footer,.btn,.ds-tools,.ds-ans,.ds-corr,header,.levels,.ds>.consigne,.ds>h2{display:none!important}
+  .ds-title{margin-top:0}
+  .card{box-shadow:none;border:none;padding:0}.card::before{display:none}
+  .ds-exo{break-inside:avoid;border-top:1px solid #999}
+  .ds-part{break-after:avoid}
+  svg.fig{max-width:430px}
+}
+.grille{margin:.8em 0;border:2px solid var(--ok);border-radius:8px;padding:.6em .9em;background:#f3faf6}
+.grille h4{margin:0 0 .2em;color:var(--ok)}
+.grille-item{display:flex;gap:.6em;align-items:flex-start;margin:.3em 0;cursor:pointer}
+.grille-item input{margin-top:.35em;width:1.1em;height:1.1em}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.9rem}
+footer button{font:inherit;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}}
+[hidden]{display:none!important}.eq-input{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.35rem .5rem;border:2px solid #cfd8ea;border-radius:6px;max-width:100%;width:11em}.step-a select{max-width:100%;white-space:normal}.step-q{display:block}.home{margin-bottom:1rem}.step select{min-height:44px}.step .btn{min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}.seyes{overflow-x:auto}.seyes p{font-family:"STIX Two Text",Cambria,serif;font-size:1.08rem}footer a{color:var(--ink)}@media print{.subtabs,.eq-input,.step button,.fb{display:none!important}.step-q:after{content:' …………………………………………………………';display:block}.ds-exo{break-inside:avoid}.step{border:0;padding:.15rem 0}.card{padding:0}.seyes{background:white;padding:1rem}}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}.back-home:hover{background:#eef2fb}.back-home:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+i.m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.ds-item{margin:.8em 0}.ds-q{margin:.1em 0 .35em}.ds-ans{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.3em 0 .6em;padding:.4em .7em}.ds-ans .eq-input{width:9em}.ds-corr{margin-top:.8em}.aide{background:#f6f8fe;border-left:3px solid var(--ink2);padding:.3em .6em;color:var(--text);margin:.2em 0 .5em}.exo-head p{margin-top:0}
+details.cours-part{background:var(--card);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}details.cours-part>summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}details.cours-part[open]>summary{margin-bottom:.4em}details.cours-part h3:first-child{margin-top:.4em}
+@media print{.ds-q{break-after:avoid}.ds-item{margin:.5em 0}}.ds-part{color:var(--red);border-bottom:2px solid var(--red);display:inline-block;margin:1.2em 0 .2em}
+h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
+.seyes .small{font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+.retenir b:not(:first-child){display:inline;color:inherit;margin:0}
+
+/* Pythagore (2) */
+.rappel-sujet{display:none}
+.attention{border-left:4px solid var(--red);padding:.5em .8em;background:#faf0fc}.attention strong{color:var(--red)}
+.lesson section+section{margin-top:24px;border-top:2px solid var(--line)}.lesson h3{margin-top:.65em;font-size:1.33em}.lesson h3,.ds-exo h3{break-after:avoid}
+.ds-ans .step-a{width:100%}.suivi-code{max-width:100%;overflow-wrap:anywhere}.suivi-t{table-layout:fixed}.suivi-t td,.suivi-t th{overflow-wrap:anywhere}.suivi-t th:first-child{width:42%}
+.jump407 .btn{font-size:.9em;padding:.35em .6em}.step-q{line-height:1.9}
+.seyes p{font-size:1.12rem}.ds-q small{color:var(--muted)}
+@media(max-width:600px){.home{grid-template-columns:1fr}.wrap{padding:0 10px}.step{padding:.7em}.card{min-width:0;padding:16px 10px 20px 21px}.card:before{left:10px}.suivi-t{font-size:.9em}.suivi .suivi-t th,.suivi .suivi-t td{padding:.25em}.seyes{padding:24px 6px 24px 23px;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}.seyes p{font-size:1rem}nav button{padding:.42em .6em;font-size:.95em}.levels button,.subtabs button{padding:.35em .65em}nav{gap:4px}.seyes h4{margin-bottom:16px}.suivi-code{font-size:.95rem}.step-a .eq-input{min-width:0}.step-a{max-width:100%}.btn{max-width:100%}}
+@page{size:A4;margin:13mm}
+@media print{.resultat,.jump407,.ds-tools,.subtabs,.ttl,.ds-ans,.ds-corr,.btn,.consigne,.ds-item .ds-ans,header,footer{display:none!important}.card,.wrap,main{padding:0;margin:0;max-width:none}.seyes,.seyes p,.seyes h4,.seyes{background:none}.lesson .retenir{break-inside:avoid}.ds{font-size:11.5pt}.ds .ds-item{margin:5pt 0}.ds .ds-exo{margin:8pt 0}.ds-exo h3{margin-top:4pt}.ds-part{display:block;break-after:avoid;margin:.5em 0}.ds .ds-exo:nth-last-of-type(3){break-before:page}.ds>h2.ds-title{display:block!important;margin:0 0 .45em;color:var(--red);font-size:16pt}.rappel-sujet{display:block!important;color:var(--ink);font-weight:bold;font-size:10pt}.ds-title{margin:0}.ds p{margin:4pt 0}.ds .ds-q{break-after:auto}.lesson section{break-before:page}.lesson section:first-child{break-before:auto}.lesson svg{max-height:75pt}}
+@media print{.ds-ans{display:none!important}.lesson h4{break-after:avoid}.lesson .seyes{padding:.45em .9em}.lesson section+section{margin-top:0;border-top:none}}
+@media print{
+ .lesson{font-size:11.5pt;line-height:1.35}
+ .lesson .seyes{margin:6pt 0;padding:5pt 10pt;font-size:10pt}
+ .lesson .seyes h4{font-size:11pt;padding:0 2pt;margin:0 0 3pt;line-height:1.5}
+ .lesson .seyes p{margin:0;padding:2pt 0;line-height:1.35;font-size:11pt}
+ .lesson .seyes .box{line-height:1.2;padding:.1em .33em;margin:0}
+ .lesson h3{margin:0 0 8pt}.lesson h4.cahier{margin:8pt 0 4pt}
+ .lesson p,.lesson .retenir{margin:5pt 0}
+ .lesson .retenir,.lesson .attention{padding:5pt 8pt}
+}
+@media print{
+ .ds .ds-item{margin:8pt 0}
+ .ds .ds-q small{white-space:nowrap}
+}
+
+.geo{margin:8px auto 16px;text-align:center;break-inside:avoid}
+svg.fig.sketch{max-width:365px}
+.vertex{fill:var(--ink);font-style:italic}
+.geo figcaption{font-size:.88rem;color:var(--muted)}
+blockquote{border-left:4px solid var(--margin);margin:1em .2em;padding:.6em 1em;color:var(--ink);background:#faf4fc}
+.seyes .box{max-width:100%;overflow-wrap:break-word}
+.seyes p{overflow-wrap:break-word}
+.step-a .eq-input,.ds-ans .eq-input{width:auto;min-width:0;max-width:100%;padding:.46em .6em;font-size:1.04rem}
+.step-a input.eq-input{width:9em}
+.ds-title:focus{outline:none}
+@media print{
+ .ds .sketch{max-height:110pt}
+ .geo{margin:4pt auto}
+ .geo figcaption{font-size:9pt}
+ .lesson .seyes p{font-size:11.5pt;line-height:1.45}
+ .seyes p i.m{white-space:nowrap}
+ .lesson .seyes .box{line-height:1.45}
+}
+.joint{display:grid;grid-template-columns:1fr;width:100%;justify-items:start}
+.joint label{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:4px;justify-content:space-between;width:100%;max-width:510px}
+@media print{.lesson svg.fig.sketch{max-height:120pt}.ds svg.fig.sketch{max-height:139pt}.ds .ds-q small{font-size:9pt}.lesson [data-mod="pb"] svg.fig.sketch{max-height:114pt}}
+
+.root407{white-space:nowrap;display:inline}
+.root407>span{border-top:1.2px solid currentColor;padding:0 .12em}
+.phrases407{display:grid;gap:.45em;width:100%}
+.phrases407 label{display:flex;align-items:flex-start;gap:.55em;padding:.6em;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.phrases407 label:has(:checked){border-color:var(--ink2);background:#f2f6ff}
+.phrases407 input{width:18px;height:18px;flex-shrink:0;accent-color:var(--ink)}
+@media print{.lesson .seyes p{padding:1pt 0;line-height:1.38}.lesson [data-mod="pb"] svg.fig.sketch{max-height:125pt}.seyes .root407{display:inline-block}}
+</style>
+</head><body>
+<div class="wrap"><header>
+<a class="back-home" href="../4e/">← Toutes les applications</a>
+<h1><span>Chapitre 7 : Pythagore (2)</span></h1>
+<p>Le triangle est-il rectangle ? · Je prépare mon D.S. de fin de chapitre.</p>
+<nav aria-label="Parcours du chapitre"></nav></header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div>
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fix=n=>Math.round(n*1e6)/1e6;
+/* Nombres à la française : virgule décimale, espace fine entre les classes de trois chiffres (25 000). */
+const fmt=n=>{const v=Math.abs(n)<1e-12?0:fix(n),neg=v<0,[i,d]=String(Math.abs(v)).split('.');const g=i.length>=4?i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):i;return (neg?'−':'')+g+(d?','+d:'');};
+function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+function button(label,fn,cls='btn'){const b=dom('button',cls,esc(label));b.type='button';b.addEventListener('click',fn);return b;}
+const lines=a=>a.map(l=>`<p>${l}</p>`).join('');
+
+/* Outils du chapitre */
+const box=s=>`<span class="box">${s}</span>`;
+function makeSuivi(app,prefix,modules){
+ const KEY=app+'-suivi',B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ st.m=st.m||{};st.ds=st.ds||{};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+ const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
+ const nf=x=>String(x).replace('.',',');
+ const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
+ function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);
+  modules.forEach(([k],i)=>{const r=st.m[k];if(r&&r[0])b+=String(i)+'M'+B36(r[0])+B36(r[1]);});
+  Object.keys(st.ds).sort().forEach(s=>{const d=st.ds[s];b+='D'+s+B36(Math.round(d.n*2))+B36(Math.round(d.max*2));});
+  return (prefix+b+B36(sum(b))).match(/.{1,6}/g).join('-');}
+ function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(prefix)||s.length<prefix.length+4)return null;
+  const b=s.slice(prefix.length,-2);if(sum(b)!==parseInt(s.slice(-2),36))return null;
+  const out={date:new Date(Date.UTC(2026,0,1)+parseInt(b.slice(0,2),36)*864e5),m:{},ds:{}};
+  for(let i=2;i+6<=b.length;i+=6){const e=b.slice(i,i+6);
+   if(e[0]==='D')out.ds[e[1]]={n:parseInt(e.slice(2,4),36)/2,max:parseInt(e.slice(4,6),36)/2};
+   else{const mod=modules[+e[0]];if(!mod||e[1]!=='M')return null;out.m[mod[0]]=[parseInt(e.slice(2,4),36),parseInt(e.slice(4,6),36)];}}
+  return out;}
+ function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
+  const ds=Object.keys(d.ds).sort().map(s=>`${DS_LABEL[s]||'Sujet '+s} : ${nf(d.ds[s].n)} / ${nf(d.ds[s].max)}`).join(' ; ');
+  return `<table class="suivi-t"><tr><th>Rubrique</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${rows}</table><p>Dernière note provisoire au D.S. blanc : ${ds||'pas encore de D.S. vérifié'}.</p>`;}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:var(--red);font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed #1d3a8a;border-radius:8px;background:#fff;margin:.3em .5em .3em 0}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}.suivi input[type=text]{font:inherit;padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;min-width:0;width:16em;max-width:100%}.suivi .suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}.suivi .suivi-bad{color:#b8322a}';document.head.append(c);}
+ return {
+  done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
+  ds(s,n,max){st.ds[s]={n:Math.round(n*2)/2,max};save();},
+  status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
+  box(){const sec=document.createElement('section');sec.className='card suivi';const c=code();
+   sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait dans « Je m’entraîne seul », rubrique par rubrique, et ma dernière note provisoire au D.S. blanc.</p>${table(st)}
+    <p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
+    <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
+    <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${prefix}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
+    <p class="suivi-st">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+   const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+   $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
+   $s('read').addEventListener('click',()=>{const d=decode($s('in').value);$s('out').innerHTML=d?`<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>`+table(d):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
+   let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{}};save();render();});
+   return sec;}
+ };
+}
+// Les longueurs sont stockées en dixièmes. Les tests portent sur des entiers.
+const M=s=>`<i class="m">${s}</i>`,sq=x=>x*x,measure=x=>fmt(x/10),area=x=>fmt(x/100);
+const seg=(a,b)=>[a,b].sort().join(''),S=s=>'['+M(s)+']',pow=s=>M(s)+'²';
+const DS_LABEL={A:'Sujet A',B:'Sujet B'},yn=['Oui','Non'];
+const direct='Théorème de Pythagore',rec='Réciproque',contra='Contraposée',laws=[direct,rec,contra];
+const names=['ABC','EFG','HJK','KLM','MNP','RST','UVX','DEF','BCD','PQR','STU','ACD'];
+function triangle(name,r,a,b,c,unit='cm'){
+ const [p,q]=[...name].filter(v=>v!==r),A=seg(r,p),B=seg(r,q),H=seg(p,q);
+ if(!(c>a&&c>b&&a+b>c&&a>0&&b>0))throw Error('Triangle invalide');
+ const left=sq(c),right=sq(a)+sq(b),ok=left===right;
+ return {name,r,p,q,A,B,H,a,b,c,unit,left,right,ok,law:ok?rec:contra,sides:{[A]:a,[B]:b,[H]:c},verdict:ok?'Rectangle en '+r:'Non rectangle'}
+}
+const expressions=t=>[pow(t.H),pow(t.A)+' + '+pow(t.B)];
+const choices=t=>[...[...t.name].map(x=>'Rectangle en '+x),'Non rectangle'];
+const explain=(t,s)=>`<div class="retenir"><b>${t}</b>${s}</div>`;
+const copy=(t,...rows)=>`<div class="seyes"><h4>${t}</h4>${lines(rows)}</div>`;
+const warn=s=>`<p class="attention"><strong>Attention.</strong> ${s}</p>`;
+function givens(t,mixed=false){
+ const sides=Object.keys(t.sides).sort();
+ return sides.map((s,i)=>M(s)+' = '+(mixed&&i===1?fmt(t.sides[s])+' mm':measure(t.sides[s])+' '+t.unit)).join(', ')
+}
+// Une seule échelle pour les deux axes. Les étiquettes sont placées à l’extérieur.
+function figure(raw,labels,description,linked=false){
+ const keys=Object.keys(raw),n=keys.length,pt=i=>raw[keys[(i+n)%n]];
+ const X=keys.map(k=>raw[k][0]),Y=keys.map(k=>raw[k][1]);
+ const x0=Math.min(...X),y0=Math.min(...Y),dx=Math.max(...X)-x0,dy=Math.max(...Y)-y0;
+ const scale=Math.min(288/dx,205/dy),height=dy*scale+78;
+ const at=([x,y])=>[(x-x0-dx/2)*scale+180,(y-y0)*scale+39];
+ const order=Math.sign(keys.reduce((s,k,i)=>s+pt(i)[0]*pt(i+1)[1]-pt(i)[1]*pt(i+1)[0],0));
+ const unit=(x,y)=>[x/Math.hypot(x,y),y/Math.hypot(x,y)];
+ const normal=i=>unit(order*(pt(i+1)[1]-pt(i)[1]),order*(pt(i)[0]-pt(i+1)[0]));
+ const atKey=k=>at(raw[k]);
+ let body=`<polygon data-order="${keys.join('')}" points="${keys.map(atKey).join(' ')}" fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2.1" stroke-linejoin="round"/>`;
+ if(linked){
+  const [x,y]=atKey('A'),near=k=>{const [u,v]=atKey(k);return unit(u-x,v-y)};
+  const [u,v]=near('B'),[w,z]=near('C'),d=11;
+  body+=`<polyline points="${atKey('B')} ${atKey('C')}" stroke="#7a3f98" stroke-width="2.2"/><polyline data-right="A" points="${x+d*u},${y+d*v} ${x+d*(u+w)},${y+d*(v+z)} ${x+d*w},${y+d*z}" stroke="#1d3a8a" fill="none" stroke-width="1.7"/>`
+ }
+ keys.forEach((v,i)=>{
+  const [x,y]=at(pt(i)),[u,w]=at(pt(i+1)),[nx,ny]=normal(i),[px,py]=normal(i-1),[ex,ey]=unit(nx+px,ny+py);
+  const midX=(x+u)/2+nx*16,midY=(y+w)/2+ny*16,key=seg(v,keys[(i+1)%n]);
+  let angle=Math.atan2(w-y,u-x)*180/Math.PI;
+  if(angle>90)angle-=180;if(angle< -90)angle+=180;
+  body+=`<text x="${x+(linked&&v==='B'?12:ex*19)}" y="${y+(linked&&v==='B'?-18:ey*19)+6}" class="vertex" font-size="19">${v}</text><text data-side="${key}" transform="translate(${midX} ${midY}) rotate(${angle})" y="5" font-size="16">${labels[key]}</text>`
+ });
+ return `<figure class="geo"><svg class="fig sketch" viewBox="0 0 360 ${height}" role="img" aria-label="${description}" text-anchor="middle" fill="#1d3a8a">${body}</svg><figcaption>Utilise les longueurs indiquées pour justifier ta réponse.</figcaption></figure>`
+}
+function sketch(t,mixed=false,flip=false){
+ // Projection du sommet opposé sur le plus grand côté.
+ const u=(sq(t.a)+sq(t.c)-sq(t.b))/(2*t.c),v=Math.sqrt(sq(t.a)-sq(u));
+ const theta=(flip?-1:1)*(t.name.indexOf(t.r)+1)*0.18;
+ const rotate=(x,y)=>[x*Math.cos(theta)-y*Math.sin(theta),x*Math.sin(theta)+y*Math.cos(theta)];
+ const pts={[t.p]:rotate(0,0),[t.q]:rotate(t.c,0),[t.r]:rotate(u,-v)},labels={};
+ Object.keys(t.sides).sort().forEach((s,i)=>labels[s]=mixed&&i===1?fmt(t.sides[s])+' mm':measure(t.sides[s])+' '+t.unit);
+ return figure(pts,labels,`Triangle ${t.name}. ${givens(t,mixed).replace(/<[^>]*>/g,'')}`)
+}
+function doubleFig(a,b,x,y){
+ // Les sommets A et D se trouvent de part et d’autre de [BC].
+ const h=Math.hypot(a,b),d=(sq(h)+sq(x)-sq(y))/(2*h);
+ const pts={A:[-a*b/h,a*a/h],B:[0,0],D:[Math.sqrt(x*x-d*d),d],C:[0,h]};
+ return figure(pts,{AB:a+' cm',AC:b+' cm',BD:x+' cm',CD:y+' cm'},`Triangles ABC et BCD de côté commun BC. Seul l’angle BAC est codé droit. AB = ${a} cm, AC = ${b} cm, BD = ${x} cm et CD = ${y} cm.`,true)
+}
+
+const conv=t=>{let key=Object.keys(t.sides).sort()[1];return M(key)+' = '+t.sides[key]+' mm = '+measure(t.sides[key])+' cm'};
+const mult=(v,u)=>`${measure(v)} ${u} × ${measure(v)} ${u}`;
+const squared=(z,u)=>area(z)+' '+u+'²';
+const radical=(z,u)=>`<span class="root407">√<span>${squared(z,u)}</span></span>`;
+function directProof(t){
+ const {name,r,H,A,B,a,b,c,unit:u}=t,h=pow(H),v=sq(c);
+ if(!t.ok)throw Error('Le triangle doit être rectangle.');
+ return [`Je sais que le triangle ${M(name)} est rectangle en ${M(r)}.`,
+ 'Le théorème de Pythagore me permet d’écrire :',
+ `${h} = ${pow(A)} + ${pow(B)}`,
+ `D’où : ${h} = ${mult(a,u)} + ${mult(b,u)}`,
+ `${h} = ${squared(sq(a),u)} + ${squared(sq(b),u)}`,
+ `${h} = ${squared(v,u)}`,
+ `${M(H)} est une longueur, donc la seule solution possible est ${M(H)} = ${radical(v,u)}.`,
+ box(`${M(H)} = ${measure(c)} ${u}`)]
+}
+function calculations(t){
+ const [x,y]=expressions(t),u=t.unit;
+ return [`${x} = ${mult(t.c,u)} = ${squared(t.left,u)}`,`${y} = ${mult(t.a,u)} + ${mult(t.b,u)}`,`= ${squared(sq(t.a),u)} + ${squared(sq(t.b),u)} = ${squared(t.right,u)}`]
+}
+
+const intro=t=>`Dans le triangle ${M(t.name)}, le plus grand côté est ${S(t.H)}.`;
+const relation=t=>expressions(t).join(t.ok?' = ':' ≠ ');
+function proof(t,mixed=false){
+ return [...(mixed?[conv(t)]:[]),intro(t),...calculations(t),`Donc ${relation(t)}.`,
+ `D’après la ${t.law.toLowerCase()} du théorème de Pythagore,`,
+ box(`le triangle ${M(t.name)} ${t.ok?'est rectangle en '+M(t.r):'n’est pas rectangle'}.`)]
+}
+function task(q,a,corr,hint='',options=null,err=''){
+ return {q,a,corr,hint,options,err}
+}
+const rich=s=>esc(s).replace(/\b[A-Z]{1,3}\b/g,v=>M(v));
+const response=t=>t.values?t.values.map(fmt).join(' et ')+' · '+rich(t.a):typeof t.a==='number'?fmt(t.a):rich(t.a);
+function check(t,v){
+ const invalid=msg=>({invalid:true,msg}),bad=msg=>({ok:false,msg}),good={ok:true};
+ if(t.values){
+  const n=t.values.length;
+  if(!Array.isArray(v)||v.length!==n+1||!v[n])return invalid('Complète les calculs et la conclusion.');
+  const checks=t.values.map((a,i)=>check({a},v[i]));
+  if(checks.some(r=>r.invalid))return invalid('Saisis les nombres sans unité et choisis ta réponse.');
+  const j=checks.findIndex(r=>!r.ok);
+  if(j===n-1)return bad('Reprends la somme des deux autres carrés.');
+  if(j>=0)return bad('Reprends le carré du plus grand côté'+(n===3?' du triangle '+(j===0?'ABC':'RST'):'')+'.');
+  return v[n]===t.a?good:bad('Tes calculs sont justes. Vérifie ta conclusion.');
+ }
+ const raw=String(v??'').trim();
+ if(!raw)return invalid('Complète ta réponse avant de valider.');
+ if(t.options)return raw===t.a?good:bad(t.err);
+ const s=raw.replace(/[\u202f\u00a0]/g,'').replace(',','.');
+ if(!/^\d+(?:\.\d+)?$/.test(s)||s.length>32)return invalid('Écris un nombre positif sans unité. Utilise une virgule pour les décimaux.');
+ const [u,d='']=s.split('.');
+ return BigInt(u+d)*100n===BigInt(Math.round(t.a*100))*10n**BigInt(d.length)?good:bad(t.err)
+}
+const MODULES={};
+function module407(id,tab,title,desc,retain,levels,gen){
+ MODULES[id]={tab,title,desc,retain,levels:levels.map((a,i)=>[i+1,(i+1)+'. '+a]),gen}
+}
+function autonomous(o,id,level){
+ const final={...o.tasks.at(-1)};
+ if(o.second){
+  final.values=[o.data.left/100,o.second.left/100,o.data.right/100];final.unit='cm';
+  final.labels=['Carré du plus grand côté de '+M('ABC'),'Carré du plus grand côté de '+M('RST'),'Somme commune des deux autres carrés'];
+  final.q='Donne les trois résultats, puis choisis la conclusion.';
+ }else if(id==='test'||id==='preuve'&&level===3||id==='pb'){
+  final.values=[o.data.left/100,o.data.right/100];final.unit=o.data.unit;
+  final.labels=['Carré du plus grand côté','Somme des deux autres carrés'];
+  if(id==='test')final.q='Compare les deux résultats dans l’ordre indiqué. Choisis le signe = ou ≠.';
+  if(id==='pb'&&level===3)final.q='Pour le triangle '+M('BCD')+', donne les deux résultats et conclus.';
+ }
+ return final
+}
+const exercise=(head,tasks,rows,t)=>({head,tasks,correction:lines(rows),data:t});
+
+
+const whole=[[30,40,50],[60,80,100],[50,120,130],[80,150,170],[90,120,150],[120,160,200],[90,400,410],[100,240,260],[180,240,300],[200,210,290]];
+const decimals=[[15,20,25],[24,32,40],[18,24,30],[36,48,60],[45,60,75],[25,60,65],[42,56,70],[48,55,73],[51,68,85],[60,63,87]];
+function randomTri(decimal=false,ok=!!R(0,1)){
+ let [a,b,c]=pick(decimal?decimals:whole);
+ if(!ok){const step=decimal?1:10;c+=pick([-step,step].filter(d=>c+d>Math.max(a,b)&&c+d<a+b))}
+ if(R(0,1))[a,b]=[b,a];
+ const n=pick(names);return triangle(n,pick([...n]),a,b,c)
+}
+function data(t,mix=false,fig=false){
+ return fig?`<p>Observe les longueurs indiquées sur la figure.</p>`+sketch(t,mix,t.r===t.name[0]):
+ `<p>Dans le triangle ${M(t.name)}, on donne ${givens(t,mix)}.</p>`
+}
+const longest=t=>task(`Quel est le plus grand côté du triangle ${M(t.name)} ?`,`[${t.H}]`,`Le plus grand côté est ${S(t.H)}. Il mesure ${measure(t.c)} ${t.unit}.`,'Compare les longueurs dans la même unité.',Object.keys(t.sides).sort().map(k=>'['+k+']'),'La taille du trait sur le dessin ne suffit pas.');
+const vertex=t=>task('Si ce triangle est rectangle, en quel sommet peut se trouver l’angle droit ?',t.r,`Le sommet ${M(t.r)} est le seul qui n’appartient pas au côté ${S(t.H)}.`,'Cherche la lettre absente du nom du plus grand côté.',[...t.name]);
+function convert(t){
+ const s=Object.keys(t.sides).sort()[1];
+ return task(`Combien mesure ${M(s)} en centimètres ?`,t.sides[s]/10,conv(t)+'.','Un centimètre correspond à dix millimètres.',null,'Pour passer des millimètres aux centimètres, divise par 10.')
+}
+function pairTask(t){
+ const keys=Object.keys(t.sides).sort();
+ const str=k=>k+'² et '+keys.filter(x=>x!==k).map(x=>x+'²').join(' + ');
+ return task('Quelles expressions faut-il comparer ?',str(t.H),`On garde le carré du plus grand côté à part. On compare ${expressions(t).join(' et ')}.`,'Ne suppose pas que le triangle est rectangle.',keys.map(str))
+}
+function nums(t){
+ const [x,y]=expressions(t),rows=calculations(t);
+ return [task(`Calcule ${x} en ${t.unit}².`,t.left/100,rows[0]+'.','Multiplie la longueur du plus grand côté par elle-même.',null,'Élever au carré ne signifie pas doubler.'),
+ task(`Calcule ${y} en ${t.unit}².`,t.right/100,rows.slice(1).join(' ')+'.','Calcule chaque carré avant de les additionner.',null,'Il faut additionner les deux carrés. Ne calcule pas le carré de la somme.')]
+}
+const compare=t=>task(`Quel signe faut-il écrire entre ${expressions(t).join(' et ')} ?`,t.ok?'=':'≠',`${area(t.left)} ${t.ok?'=':'≠'} ${area(t.right)}, donc ${relation(t)}.`,'Compare les deux résultats exacts, sans les arrondir.',['=','≠'],'Deux nombres proches peuvent être différents.');
+const law=t=>task('Quel résultat permet de conclure ?',t.law,t.ok?'Les carrés vérifient l’égalité. La réciproque établit que le triangle est rectangle.':'L’égalité de Pythagore n’est pas vérifiée. On utilise la contraposée.','L’égalité est-elle vérifiée ?',laws,'Le théorème de Pythagore suppose que le triangle est déjà reconnu rectangle.');
+const verdict=t=>task(`Quelle est ta conclusion pour le triangle ${M(t.name)} ?`,t.verdict,t.ok?`Le sommet ${M(t.r)} est opposé au plus grand côté ${S(t.H)}. C’est le sommet de l’angle droit.`:'Le carré du plus grand côté diffère de la somme des deux autres carrés. Aucun des angles n’est droit.','Utilise les calculs, puis vérifie la position du sommet.',choices(t),'Vérifie l’égalité et le sommet opposé au plus grand côté.');
+const stages=t=>[longest(t),...nums(t),compare(t),law(t),verdict(t)];
+module407('lire','Repérer','Repérer le plus grand côté','Lire un schéma, retrouver le sommet opposé et choisir les deux expressions à comparer.',
+'Avant tout calcul, écris les longueurs dans la même unité. Repère le plus grand côté. Si le triangle est rectangle, l’angle droit est au sommet opposé.',
+['Le côté','Le sommet opposé','Les deux expressions'],(l,m)=>{
+ const t=m?[null,triangle('ABC','B',60,80,100),triangle('RST','T',50,110,130),triangle('MNP','M',90,120,150)][l]:randomTri(l===3);
+ const rows=[intro(t)];
+ if(l===1)rows[0]=box(rows[0]);
+ if(l===2)rows.push(`Le sommet opposé à ${S(t.H)} est ${box(M(t.r))}.`);
+ if(l===3)rows.push('Je dois comparer '+box(expressions(t).join(' et '))+'.');
+ return exercise(data(t,false,l!==3),[longest(t),...(l===2?[vertex(t)]:l===3?[pairTask(t)]:[])],rows,t)
+});
+module407('test','Comparer','Comparer les carrés','Faire deux calculs séparés avec des longueurs entières, décimales ou données dans des unités différentes.',
+'Calcule d’une part le carré du plus grand côté et d’autre part la somme des deux autres carrés. Garde les valeurs exactes jusqu’à la comparaison.',
+['Des entiers','Des décimaux','Deux unités'],(l,m)=>{
+ const t=m?[null,triangle('DEF','E',80,150,170),triangle('ABC','A',42,56,71),triangle('KLM','M',25,60,65)][l]:randomTri(l>1);
+ const mix=l===3;
+ return exercise(data(t,mix)+'<p>Écris les deux calculs sur ta feuille, puis compare les résultats.</p>',[...(mix?[convert(t)]:[]),longest(t),...nums(t),compare(t)],[...(mix?[conv(t)]:[]),intro(t),...calculations(t),box(relation(t))],t)
+});
+module407('preuve','Démontrer','Démontrer et rédiger','Choisir la propriété qui convient, repérer une erreur dans une copie et rédiger une preuve complète.',
+'Si l’égalité est vérifiée, la réciproque permet de conclure et de nommer le sommet de l’angle droit. Sinon, la contraposée permet de prouver que le triangle n’est pas rectangle.',
+['Quelle propriété ?','Corriger une copie','Preuve complète'],(l,m)=>{
+ const t=m?[null,triangle('ABC','C',120,160,200),triangle('EFG','E',90,120,150),triangle('RST','S',45,60,76)][l]:randomTri(l===3&&!!R(0,1));
+ if(l===1){
+  if(!m&&R(0,2)===0){
+   const q=`Le triangle ${M(t.name)} est rectangle en ${M(t.r)}. On connaît ${M(t.A)} et ${M(t.B)}. On veut calculer ${M(t.H)}.`;
+   return exercise(q,[task('Quel résultat permet d’écrire une égalité pour calculer la longueur manquante ?',direct,'L’angle droit fait partie des données. Le théorème de Pythagore permet de calculer une longueur.','Relis ce qui est connu au départ.',laws)],[`Je sais que le triangle ${M(t.name)} est rectangle en ${M(t.r)}.`,'Le théorème de Pythagore me permet d’écrire :',box(expressions(t).join(' = '))],null)
+  }
+  return exercise(data(t)+`<p>On a déjà vérifié que ${relation(t)}. On cherche à savoir si le triangle est rectangle.</p>`,[law(t)],proof(t),t)
+ }
+ if(l===2){
+  const wrong=m?0:R(0,2);
+  const claims=[`« Je compare ${pow(t.A)} et ${pow(t.H)} + ${pow(t.B)}. »`,
+  `« Pour calculer la somme des carrés, je fais (${measure(t.a)} + ${measure(t.b)})². »`,
+  `« Je vois un angle droit en ${M(t.r)} sur mon dessin, donc le triangle est rectangle. »`];
+  const options=['Léa n’a pas mis le plus grand côté à part.','Léa a calculé le carré de la somme.','Léa a fait confiance au dessin.'];
+  const diagnosis=task('Quelle erreur a-t-elle commise ?',options[wrong],[`Il faut calculer à part le carré de ${M(t.H)}, car ${S(t.H)} est le plus grand côté.`,'Calcule séparément les deux carrés avant de les additionner.','Un angle qui semble droit sur le dessin doit être justifié.'][wrong],'Vérifie ce que Léa utilise pour commencer son raisonnement.',options);
+  return exercise(data(t)+`<blockquote>Léa écrit ${claims[wrong]}</blockquote><p>Explique son erreur et rédige une preuve correcte sur ta feuille.</p>`,[longest(t),diagnosis],[diagnosis.corr,...proof(t)],t)
+ }
+ return exercise(data(t)+`<p>Le triangle ${M(t.name)} est-il rectangle ? Justifie ta réponse et précise le sommet éventuel de l’angle droit.</p>`,stages(t),proof(t),t)
+});
+
+
+function linked([a,b,x,y]){
+ const z=a*a+b*b,c=Math.sqrt(z),t=triangle('BCD','B',c*10,x*10,y*10);
+ const head=`Le triangle ${M('ABC')} est rectangle en ${M('A')}. On donne ${M('AB')} = ${a} cm, ${M('AC')} = ${b} cm, ${M('BD')} = ${x} cm et ${M('CD')} = ${y} cm.${doubleFig(a,b,x,y)}`;
+ const rows=directProof(triangle('ABC','A',a*10,b*10,c*10));
+ const tasks=[task('Quelle longueur manque pour étudier le triangle '+M('BCD')+' ?', 'BC', 'Le côté '+S('BC')+' appartient aux deux triangles.','Repère le côté commun aux deux triangles.',['AB','BC','BD']),
+ task('Calcule '+pow('BC')+' en cm².',z,rows.slice(2,6).join('<br>')+'.','Dans le triangle rectangle, commence par écrire l’égalité de Pythagore.'),
+ task('Déduis-en '+M('BC')+' en cm.',c,rows[6]+' '+rows[7],'Cherche la racine carrée positive.'),...stages(t)];
+ return {t,head,tasks,rows}
+}
+const linkedSets=[[6,8,24,26],[6,8,24,25],[3,4,12,13],[3,4,12,14],[9,12,8,17],[9,12,8,18],[12,16,21,29],[12,16,21,30]];
+module407('pb','Problèmes','Résoudre des problèmes','Vérifier un angle sur un chantier, départager deux triangles ou enchaîner deux raisonnements.',
+'Commence par nommer le triangle utile. Si une longueur manque, cherche si un autre triangle déjà connu permet de la calculer. Termine par une phrase qui répond à la question.',
+['Sur le chantier','Deux triangles','Un côté commun'],(l,m)=>{
+ if(l===1){
+  const u=m?[30,40,50]:pick([[60,80,100],[60,80,101],[30,40,49],[30,40,50],[15,20,25],[15,20,26],[24,32,40],[24,32,39]]);
+  const t=triangle('PQR','P',...u,'m');
+  return exercise(`Deux cordeaux partent du piquet ${M('P')} vers deux piquets ${M('Q')} et ${M('R')}. On donne les distances exactes ${givens(t)}. Les deux cordeaux sont-ils perpendiculaires ? Justifie.`,
+  [...stages(t).slice(0,-1),task('Les deux cordeaux forment-ils un angle droit ?',t.ok?'Oui':'Non','Il faut déterminer si le triangle est rectangle en '+M('P')+'.','Repère le sommet commun aux deux cordeaux.',yn)],
+  [...proof(t),`Les deux cordeaux ${t.ok?'sont':'ne sont pas'} perpendiculaires.`],t)
+ }
+ if(l===2){
+  // Les deux côtés les plus courts sont identiques dans les deux triangles.
+  const [a,b,c]=m?[150,200,250]:pick(whole);
+  const deviations=[-10,10,20].filter(d=>c+d>Math.max(a,b)&&c+d<a+b);
+  const mode=m?1:R(0,3),d=pick(deviations),e=deviations.length===1||R(0,2)===0?d:pick(deviations.filter(x=>x!==d));
+  const u=triangle('ABC','B',a,b,c+(mode&1?0:d));
+  const v=triangle('RST','T',a,b,c+(mode&2?0:m?10:e));
+  const options=['Aucun','ABC seulement','RST seulement','Les deux'];
+  const answers=['Aucun des deux triangles n’est rectangle.',`Seul le triangle ${M('ABC')} est rectangle.`,`Seul le triangle ${M('RST')} est rectangle.`,'Les deux triangles sont rectangles.'];
+  const sum=nums(u)[1];
+  sum.q=`Calcule ${expressions(u)[1]} en cm². Cette somme est aussi égale à ${expressions(v)[1]}.`;
+  const pair=exercise(`<p>On considère deux triangles ${M('ABC')} et ${M('RST')}.</p>`+data(u)+data(v)+'<p>Pour chacun, démontre s’il est rectangle ou non. Précise le sommet de chaque angle droit trouvé.</p>',
+  [longest(u),longest(v),sum,nums(u)[0],nums(v)[0],task('Quels triangles sont rectangles ?',options[mode],answers[mode],'Compare chaque carré à la même somme.',options)],
+  [...proof(u),...proof(v),answers[mode]],u);
+  pair.second=v;return pair
+ }
+
+ const g=linked(m?linkedSets[4]:pick(linkedSets));
+ return exercise(g.head+'<p>Le triangle '+M('BCD')+' est-il rectangle ? Justifie.</p>',g.tasks,[...g.rows,...proof(g.t)],g.t)
+});
+
+
+function course(){
+ const a=triangle('ABC','B',70,240,250),b=triangle('RST','T',70,240,260);
+ const d=triangle('DEF','D',36,48,61);
+ const g=linked([3,4,12,13]);
+ const lessons={
+ lire:explain('Le point de départ',`On connaît les trois longueurs d’un triangle. On cherche si l’un de ses angles est droit. Commence par exprimer toutes les longueurs dans la même unité.`)+
+ `<p>Dans le triangle ${M('ABC')}, on donne ${givens(a)}.</p>`+sketch(a)+
+ copy('Quel angle pourrait être droit ?',`${M('AB')} &lt; ${M('BC')} &lt; ${M('AC')}`,intro(a),`Le sommet opposé à ${S('AC')} est ${M('B')}.`,`Si le triangle est rectangle, il l’est en ${M('B')}.`)+
+ warn('Le dessin sert à repérer les côtés. Il ne prouve rien sur les angles. On appellera le plus grand côté « hypoténuse » seulement après avoir établi que le triangle est rectangle.')+
+ explain('Le lien avec le chapitre 4',`Quand on sait déjà que le triangle ${M('ABC')} est rectangle en ${M('B')}, le théorème de Pythagore donne ${relation(a)}. Ici, c’est cette égalité qu’il faut vérifier.`),
+ test:explain('Deux calculs indépendants','Calcule à part le carré du plus grand côté. Sur une autre ligne, additionne les carrés des deux autres longueurs. Compare ensuite les résultats exacts.')+
+ `<p>Dans le triangle ${M('DEF')}, on donne ${givens(d,true)}.</p>`+
+ copy('Tout exprimer en centimètres',conv(d),intro(d),...calculations(d),box(relation(d)))+
+ warn(`${pow('DE')} + ${pow('DF')} et (${M('DE')} + ${M('DF')})² donnent des résultats différents. Dans cet exemple, 3,6² + 4,8² = 36 alors que (3,6 + 4,8)² = 70,56.`)+
+ explain('Pourquoi garder toutes les décimales ?',`Pour des longueurs de 3 cm, 4 cm et 5,01 cm, on obtient 25 cm² et 25,1001 cm². Arrondir les deux résultats à l’unité ferait disparaître la différence.`),
+ preuve:explain('La réciproque du théorème de Pythagore',`Si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle. L’angle droit est opposé au plus grand côté.<br>Si, dans un triangle ${M('ABC')}, ${pow('BC')} = ${pow('AB')} + ${pow('AC')}, alors ${M('ABC')} est rectangle en ${M('A')}.`)+
+ `<p>Le triangle ${M(a.name)} est-il rectangle ? On donne ${givens(a)}.</p>`+copy('Quand l’égalité est vraie',...proof(a))+
+ explain('La contraposée du théorème de Pythagore',`Si le carré du plus grand côté est différent de la somme des carrés des deux autres côtés, alors le triangle n’est pas rectangle.<br>Si, dans un triangle ${M('ABC')} dont ${S('BC')} est le plus grand côté, ${pow('BC')} ≠ ${pow('AB')} + ${pow('AC')}, alors ${M('ABC')} n’est pas rectangle.`)+
+ `<p>Le triangle ${M(b.name)} est-il rectangle ? On donne ${givens(b)}.</p>`+copy('Quand l’égalité est fausse',...proof(b)),
+ pb:explain('Choisir son outil','Un angle droit est donné dans le premier triangle. On peut donc calculer la longueur du côté commun. Dans le second triangle, il faut déterminer si un angle est droit.')+
+ `<p>${g.head.split('<figure')[0]} Le triangle ${M('BCD')} est-il rectangle ?</p>`+doubleFig(3,4,12,13)+
+ copy('Calculer la longueur commune',...g.rows)+copy('Étudier le second triangle',...proof(g.t))+
+ warn(`Le codage de l’angle droit en ${M('A')} concerne le triangle ${M('ABC')}. Il ne donne aucune information directe sur les angles du triangle ${M('BCD')}.`)
+ };
+ return groups.map(g=>`<section><h3>${g.title}</h3><div data-mod="${g.keys[0]}" id="lecon-${g.keys[0]}">${lessons[g.keys[0]]}</div></section>`).join('')
+}
+
+
+function dsData(variant){
+ const list=[];
+ const put=(title,head,items)=>list.push({title,head,items,pts:items.reduce((s,t)=>s+t.w,0)});
+ const item=(q,a,rows,w=1,opts=null)=>({...task(q,a,rows.join('<br>'),'',opts),w});
+ const conclusion=(letter,t,w,mix=false)=>item(`${letter}) Le triangle ${M(t.name)} est-il rectangle ? Rédige une preuve et précise le sommet éventuel de l’angle droit.`,t.verdict,proof(t,mix),w,choices(t));
+ const property=(letter,t)=>item(letter+') Nomme la propriété qui justifie ta conclusion.',t.law,[box(t.law+' du théorème de Pythagore')],1,laws);
+ if(variant==='A'){
+ put('Automatismes','Réponds aux quatre questions.',[
+ item('a) Calcule 11².',121,['11² = 11 × 11 = '+box('121')]),
+ item('b) Calcule √196.',14,['14² = 196','√196 = '+box('14')]),
+ item('c) Convertis 83 mm en centimètres.',8.3,['83 mm = '+box('8,3 cm')]),
+ item(`d) Dans le triangle ${M('XYZ')}, quel sommet est opposé au côté ${S('XZ')} ?`,'Y',[`Le sommet opposé à ${S('XZ')} est ${box(M('Y'))}.`],1,['X','Y','Z'])]);
+ const t=triangle('KLM','L',160,300,340);
+ put('Lire une figure',`Voici un schéma du triangle ${M(t.name)}.`+sketch(t),[
+ item('a) Nomme le plus grand côté.', '[KM]',[box(intro(t))],1,['[KL]','[KM]','[LM]']),
+ conclusion('b',t,3)]);
+ const u=triangle('RST','R',66,88,111);
+ put('Des unités différentes',data(u,true),[
+ item(`a) Exprime ${M('RT')} en centimètres.`,8.8,[box(conv(u))]),
+ conclusion('b',u,2,true),property('c',u)]);
+ const v=triangle('EFG','G',280,450,530);
+ put('Le bon sommet',data(v)+`Hugo affirme que le triangle ${M('EFG')} est rectangle en ${M('E')}.`,[
+ item('a) Sans calculer de carré, explique pourquoi Hugo se trompe. Quel sommet pourrait convenir ?','G',[intro(v),`L’angle droit ne pourrait être qu’en ${box(M('G'))}.`],1,['E','F','G']),
+ conclusion('b',v,2)]);
+ const g=linked([12,35,84,91]);
+ put('Un côté commun',g.head,[item('a) Calcule '+M('BC')+' en centimètres. Justifie.',37,g.rows,2),conclusion('b',g.t,3)]);
+ }else{
+ put('Calcul mental et vocabulaire','Réponds aux quatre questions.',[
+ item('a) Quel nombre positif a pour carré 169 ?',13,['13 × 13 = 169','√169 = '+box('13')]),
+ item('b) Calcule 2² + 7².',53,['2² + 7² = 4 + 49 = '+box('53')]),
+ item('c) Calcule 0,9².',0.81,['0,9² = 0,9 × 0,9 = '+box('0,81')]),
+ item(`d) On sait que ${M('HIJ')} est rectangle en ${M('H')}. Nomme son hypoténuse.`,'[IJ]',[`L’hypoténuse, opposée à ${M('H')}, est ${box(S('IJ'))}.`],1,['[HI]','[HJ]','[IJ]'])]);
+ const t=triangle('MNP','M',130,140,150);
+ put('La copie de Nora',data(t)+`Nora écrit « ${pow('MN')} + ${pow('MP')} = (13 + 14)² = 729 ».`,[
+ item('a) Explique son erreur et donne la valeur correcte de '+pow('MN')+' + '+pow('MP')+' en cm².',365,['Nora a calculé le carré de la somme des longueurs.',...calculations(t).slice(1),box(expressions(t)[1]+' = 365 cm²')],1.5),
+ conclusion('b',t,2.5)]);
+ const u=triangle('ABC','C',330,560,650);
+ put('Deux droites',`On place trois points ${M('A')}, ${M('B')} et ${M('C')} tels que ${givens(u,true)}.`,[
+ item(`a) Les droites (${M('AC')}) et (${M('BC')}) sont-elles perpendiculaires ? Justifie.`,'Oui',[...proof(u,true),`Les droites (${M('AC')}) et (${M('BC')}) sont perpendiculaires.`],3,yn),
+ property('b',u)]);
+ const v=triangle('DEF','D',200,480,520),w=triangle('JKL','K',200,480,510);
+ put('Deux plaques triangulaires',`Un atelier reçoit deux plaques triangulaires. La première a pour dimensions ${givens(v)}. La seconde a pour dimensions ${givens(w)}.`,[
+ item('a) Chaque plaque a deux côtés de 20 cm et de 48 cm. Calcule 20² + 48².',2704,[...calculations(v).slice(1),box(expressions(v)[1]+' = 2 704 cm²')]),
+ item('b) Quelle plaque possède un angle droit ? Étudie les deux plaques et justifie chaque conclusion.','La première',[...proof(v),...proof(w),'Seule la première plaque possède un angle droit.'],3,['La première','La seconde','Les deux','Aucune'])]);
+ const z=triangle('PQR','P',42,144,151,'m');
+ put('Tracer un terrain',`Deux lignes droites partent du point ${M('P')} vers les repères ${M('Q')} et ${M('R')}. Les distances sont exactes. On a ${givens(z)}.`,[
+ item('a) Les deux lignes forment-elles un angle droit ? Justifie.','Non',[...proof(z),'Les deux lignes ne forment pas un angle droit.'],2,yn),
+ item(`b) On plante un repère ${M('S')} tel que ${M('PS')} = 14,4 m et tel que le triangle ${M('PQS')} soit rectangle en ${M('P')}. Calcule la distance ${M('QS')} en mètres. Justifie.`,15,directProof(triangle('PQS','P',42,144,150,'m')),2)]);
+ }
+ return list
+}
+
+
+function renderDS(){
+ const v=VIEW.variant||'A',main=$('#app'),key='pythagore-2-ds-'+v;
+ const list=dsData(v),total=list.reduce((s,e)=>s+e.pts,0);
+ const bar=dom('div','subtabs');
+ for(const k of ['A','B'])bar.append(button(DS_LABEL[k],()=>{VIEW.variant=k;render()},v===k?'on':''));
+ const prime=dom('div','ds-tools');
+ function restart(){
+   try{localStorage.removeItem(key)}catch{}
+   render();
+   const title=$('.ds-title');
+   title.tabIndex=-1;
+   title.focus({preventScroll:true});
+   title.scrollIntoView({block:'start'})
+ }
+ let armed=false;
+ const clear=button('Effacer mes réponses',()=>{
+   if(!armed){armed=true;clear.textContent='Cliquer encore pour effacer le sujet '+v;return}
+   restart()
+ },'btn light');
+ prime.append(button('Imprimer le sujet',()=>window.print(),'btn light'),clear);
+ const paper=dom('div','card ds',`<h2 class="ds-title">4e · D.S. blanc · Pythagore (2) · Sujet ${v}</h2><p><b>50 minutes · Calculatrice autorisée en partie 2 uniquement</b> · Note sur <b>20</b>. Rédige sur ta feuille. Garde des valeurs exactes. Justifie tes réponses à partir de l’exercice 2. Fais apparaître les deux calculs séparément.</p><p class="consigne">Quand tu as fini, saisis uniquement tes résultats, sans les unités.</p>`);
+ main.append(dom('h2','ttl','<span>5. D.S. blanc</span>'),bar,prime,paper);
+ let stored=[];try{stored=JSON.parse(localStorage.getItem(key))||[]}catch{}
+ const fields=[],corrections=[];
+ list.forEach((e,idx)=>{
+  if(idx<2)paper.append(dom('h3','ds-part',idx?'Partie 2 · Avec calculatrice · 40 min':'Partie 1 · Sans calculatrice · 10 min'));
+  const sect=dom('section','ds-exo',`<h3>Exercice ${idx+1} · ${e.title} (${e.pts} points)</h3><div>${e.head}</div>`);if(idx===2)sect.prepend(dom('div','rappel-sujet','4e · Pythagore (2) · Sujet '+v+' · Suite'));paper.append(sect);
+  const sol=dom('div','seyes ds-corr',`<h4>Correction de l’exercice ${idx+1}</h4>`);sol.hidden=true;corrections.push(sol);
+  e.items.forEach((t,k)=>{
+   const row=dom('div','ds-item',`<div class="ds-q">${t.q} <small>(${fmt(t.w)} pt${t.w>1?'s':''})</small></div>`),ans=dom('div','ds-ans');
+   const field=control(t,'Exercice '+(idx+1)+', question '+(k+1));
+   const i=fields.length;field.restore(stored[i]);fields.push({t,ans,field});
+   ans.append(field.el);row.append(ans);sect.append(row);
+   t.corr.split('<br>').forEach((line,j)=>sol.append(dom('p','',(!j?'<b>'+('abcde'[k])+') </b>':'')+line)))
+  });sect.append(sol)
+ });
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(o=>o.field.read())))}catch{}};
+ paper.addEventListener('input',save);paper.addEventListener('change',save);
+ const verify=button('Vérifier mes résultats et afficher la correction',()=>{
+  let score=0,empty=0;for(const {t,ans,field} of fields){
+   const v=field.read(),r=check(t,v),blank=Array.isArray(v)?v.length===0||v.every(x=>!x.trim()):!v.trim();
+   if(blank)empty++;
+   if(r.ok)score+=t.w;
+   field.lock();ans.append(dom('span',r.ok?'okm':'kom',r.ok?'Juste.':(blank?'Sans réponse. ':r.invalid?r.msg+' ':'')+'Réponse attendue '+response(t)+'.'))
+  }
+  corrections.forEach(s=>s.hidden=false);SUIVI.ds(v,score,total);
+  const result=dom('div','corrige resultat',`<b>Note provisoire · ${fmt(score)} / ${total}</b><p>${empty?empty+' réponse(s) manquante(s). ':''}Seuls les résultats sont vérifiés. Compare ta rédaction aux corrections sous chaque exercice.</p>`);
+  result.append(button('Effacer mes réponses et recommencer ce sujet',restart,'btn light'));
+  verify.replaceWith(result);paper.prepend(dom('div','corrige resultat',`<b>Note provisoire · ${fmt(score)} / ${total}</b> · Relis les corrections ci-dessous.`));
+  const grid=dom('div','grille resultat','<b>Sur ma copie, j’ai…</b>');
+  for(const s of ['exprimé les longueurs dans la même unité','identifié le plus grand côté avant de comparer les carrés','posé les deux calculs séparément et comparé leurs valeurs exactes','nommé la propriété utilisée et précisé le sommet de chaque angle droit démontré','répondu à la question par une phrase'])grid.append(dom('label','grille-item','<input type="checkbox">'+s));
+  result.append(grid);result.scrollIntoView({block:'nearest'})
+ });paper.append(verify)
+}
+
+
+
+const SUIVI=makeSuivi('pythagore-2','PY7',Object.entries(MODULES).map(([k,o])=>[k,o.title]));
+if(location.protocol==='file:')$('.back-home').href='https://fabienboyer.github.io/college/4e/';
+const VIEW={page:'home',mode:'exemple',level:1,variant:'A'};
+function go(page){if(page!==VIEW.page){VIEW.level=1;VIEW.mode='exemple'}VIEW.page=page;render();window.scrollTo(0,0)}
+function control(t,name){
+ const el=dom('div','step-a'),inputs=[];
+ function input(tag,lab,ph){
+ const e=dom(tag,'eq-input');if(tag==='input'){e.type='text';e.autocomplete='off';e.maxLength=55;e.spellcheck=false;e.placeholder=ph}
+ e.setAttribute('aria-label',lab);inputs.push(e);el.append(e);return e
+ }
+ let read=()=>inputs[0].value,restore=v=>{if(v!==undefined)inputs.forEach((e,i)=>e.value=(Array.isArray(v)?v[i]:v)??'')};
+ if(t.values){
+  el.classList.add('joint');
+  for(const label of t.labels){
+   const lab=dom('label','','<span>'+label+' (en '+t.unit+'²)</span>');
+   const e=input('input',lab.textContent,'Nombre');e.inputMode='decimal';lab.append(e);el.append(lab)
+  }
+  read=()=>inputs.map(e=>e.value)
+ }
+ if(t.options&&t.options.some(x=>x.length>29)){
+  const group=dom('div','phrases407');group.setAttribute('role','radiogroup');group.setAttribute('aria-label',name);
+  for(const opt of t.options){
+   const label=dom('label'),radio=document.createElement('input');radio.type='radio';radio.name=name;radio.value=opt;label.append(radio,dom('span','',rich(opt)));group.append(label);
+  }
+  el.append(group);read=()=>group.querySelector(':checked')?.value||'';
+ }else if(t.options){
+  let s=input('select',name);s.append(new Option('Choisir…',''));for(let v of t.options)s.append(new Option(v,v))
+ }else {const e=input('input',name,'Nombre');e.inputMode='decimal'}
+ return {el,read,lock:()=>el.querySelectorAll('input,button,select').forEach(e=>e.disabled=true),restore}
+}
+function renderExercise(panel,o){
+ const alone=VIEW.mode==='seul',model=VIEW.mode==='exemple';
+ if(alone)panel.append(dom('p','small','Rédige sur ton cahier, puis saisis tes résultats sans les unités.'));
+ panel.append(dom('div','exo-head',o.head));
+ const final=alone?autonomous(o,VIEW.page,VIEW.level):null;
+ let allFirst=true,steps=alone?[final]:o.tasks;
+ function next(i){
+  if(i===steps.length){
+   panel.append(dom('div','seyes','<h4>Correction rédigée</h4>'+o.correction));
+   if(!model)panel.append(button('Nouvel exercice',()=>{render();$('.exo-head').scrollIntoView({block:'center'})}));
+   if(!alone)panel.append(button(model?'Je m’entraîne avec de l’aide':'Je m’entraîne seul',()=>{VIEW.mode=model?'aide':'seul';render();$('.subtabs').scrollIntoView({block:'start'})},'btn light'));
+   else if(VIEW.level<MODULES[VIEW.page].levels.length)panel.append(button('Niveau suivant',()=>{VIEW.level++;render();$('.levels').scrollIntoView({block:'start'})},'btn light'));
+   panel.append(button('Sommaire',()=>go('home'),'btn light'));panel.lastChild.scrollIntoView({block:'nearest'});return
+  }
+  const t=steps[i],row=dom('div','step',(alone?'':`<div class="step-n">Étape ${i+1} sur ${steps.length}</div>`)+`<div class="step-q">${t.q}</div>`);
+  panel.append(row);
+  const advance=button(i+1===steps.length?'Voir la rédaction':model?'Étape suivante':'Continuer',()=>{advance.remove();next(i+1)});
+  if(model){row.classList.add('done');row.append(dom('div','model-a',t.answerHtml||response(t)),dom('div','model-e',t.corr),advance)}
+  else{
+   if(!alone&&t.hint)row.append(dom('p','small aide','<b>Aide</b> · '+t.hint));
+   let tries=0,field=control(t,'Réponse à l’étape '+(i+1)),fb=dom('div','fb');fb.setAttribute('aria-live','polite');
+   const submit=button('Valider',()=>{
+    const r=check(t,field.read());fb.className='fb warn';
+    if(r.invalid){fb.textContent=r.msg;return}
+    if(!r.ok)allFirst=false;
+    if(!r.ok&&++tries<2){fb.textContent=(r.msg||'Vérifie ton raisonnement sur le cahier.')+' Fais un deuxième essai.';return}
+    field.lock();row.classList.add(r.ok?'done':'missed');
+    fb.className='fb '+(r.ok?'ok':'ko');
+    fb.innerHTML='<b>'+(r.ok?'C’est juste.':'Réponse attendue '+(t.answerHtml||response(t))+(String(t.a).endsWith('.')?'':'.'))+'</b> '+t.corr;
+    if(alone)SUIVI.done(VIEW.page,allFirst);
+    row.append(advance);advance.scrollIntoView({block:'nearest'})
+   });
+   field.el.append(submit);field.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submit.click()}});
+   row.append(field.el,fb)
+  }
+  if(i>0)row.scrollIntoView({block:'nearest'})
+ }
+ next(0)
+}
+const modes=[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']];
+function tabs(arr,active,cb,cls='subtabs'){
+ const b=dom('div',cls);for(const [id,title] of arr){const t=button(title,()=>cb(id),active===id?'on':'');t.setAttribute('aria-pressed',String(active===id));b.append(t)}return b
+}
+const groups=Object.entries(MODULES).map(([k,m],i)=>({keys:[k],tab:(i+1)+'. '+m.tab,title:(i+1)+'. '+m.title,desc:m.desc}));
+const content=course(),last={};
+function render(){
+ const main=$('#app');main.replaceChildren();const group=groups.find(g=>g.keys.includes(VIEW.page)),tab=group?group.keys[0]:VIEW.page;
+ for(const b of document.querySelectorAll('nav button')){const on=b.dataset.page===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+ if(VIEW.page==='home'){
+  main.append(dom('div','retenir','<b>À retenir</b>Au chapitre 4, tu savais que le triangle était rectangle et tu cherchais une longueur. Ici, tu connais les trois longueurs. À toi de démontrer si le triangle est rectangle.'));
+  const grid=dom('div','home');
+  for(const m of groups){const id=m.keys[0];
+   const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p><p class="suivi-st">${m.keys.map(k=>(m.keys.length>1?MODULES[k].tab+' · ':'')+SUIVI.status(k)).join('<br>')}</p>`);
+   card.append(button('Commencer',()=>go(id)));grid.append(card)
+  }
+  const ds=dom('section','card','<h2>5. D.S. blanc</h2><p>Deux sujets de 50 minutes. Les 10 premières minutes se font sans calculatrice, puis tu peux l’utiliser. Rédige sur ta feuille, vérifie tes résultats et compare ta rédaction à la correction.</p>');
+  ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return
+ }
+ if(VIEW.page==='ds')return renderDS();
+ if(VIEW.page==='cours'){
+  const card=dom('div','card lesson',content);
+  const links=dom('div','jump407');
+  for(const m of groups)links.append(button(m.tab,()=>card.querySelector('#lecon-'+m.keys[0]).scrollIntoView(),'btn light'));
+  for(const [id,m] of Object.entries(MODULES)){
+   card.querySelector('#lecon-'+id).append(button('M’entraîner',()=>go(id)),button('Retour au début du cours',()=>window.scrollTo(0,0),'btn light'))
+  }
+  main.append(dom('h2','ttl','<span>Cours · Pythagore (2)</span>'),links,button('Imprimer le cours',()=>window.print(),'btn light'),card);return
+ }
+ const m=MODULES[VIEW.page];
+ main.append(dom('h2','ttl','<span>'+group.title+'</span>'));
+ main.append(tabs(modes,VIEW.mode,v=>{VIEW.mode=v;render()}));
+ if(VIEW.mode!=='seul'){
+  const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');let tmp=dom('div','',content);
+  det.append(tmp.querySelector('[data-mod="'+VIEW.page+'"]'));main.append(det,dom('div','retenir','<b>À retenir</b>'+m.retain))
+ }
+ main.append(tabs(m.levels,VIEW.level,v=>{VIEW.level=v;render()},'levels'));
+ const panel=dom('div','card exercice');main.append(panel);
+ let o,k=VIEW.page+VIEW.level;
+ for(let i=0;i<15;i++){o=m.gen(VIEW.level,VIEW.mode==='exemple');if(VIEW.mode==='exemple'||last[k]!==o.head)break}
+ last[k]=o.head;renderExercise(panel,o)
+}
+for(const [id,name] of [['home','Sommaire'],['cours','Cours'],...groups.map(g=>[g.keys[0],g.tab]),['ds','5. D.S. blanc']]){
+ const b=button(name,()=>go(id),'');b.dataset.page=id;$('nav').append(b)
+}
+
+render();
+
+
+})();
+</script>
+<script>
+/* Charte : dans le texte courant, la lettre x (seule ou après un chiffre : 3x, x²),
+   la lettre f seule et g, h, p suivies d'une parenthèse sont des lettres mathématiques.
+   On les affiche en italique STIX pour ne pas confondre x avec le signe ×.
+   Le texte déjà en italique (<i>), le SVG et les champs de saisie ne sont pas touchés. */
+(() => {
+  "use strict";
+  const RE = /(^|[^\p{L}\p{M}])(x|f|[ghp](?=\())(?![\p{L}\p{M}])/gu;
+  const SKIP = "i, em, svg, code, pre, script, style, textarea, select, option, title, [contenteditable], .no-math";
+  function fix(text) {
+    const parent = text.parentElement;
+    if (!parent || parent.closest(SKIP)) return;
+    const value = text.data;
+    RE.lastIndex = 0;
+    if (!RE.test(value)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    value.replace(RE, (all, before, letter, offset) => {
+      const start = offset + before.length;
+      if (start > last) frag.append(value.slice(last, start));
+      const i = document.createElement("i");
+      i.className = "m";
+      i.textContent = letter;
+      frag.append(i);
+      last = start + letter.length;
+      return all;
+    });
+    if (last < value.length) frag.append(value.slice(last));
+    text.replaceWith(frag);
+  }
+  function scan(root) {
+    if (root.nodeType === Node.TEXT_NODE) { fix(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") fix(r.target);
+      else r.addedNodes.forEach(scan);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+</body></html>
