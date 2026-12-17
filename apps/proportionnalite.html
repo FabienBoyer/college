@@ -1,0 +1,759 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chapitre 5 : Proportionnalité – Je prépare mon D.S.</title><link rel="stylesheet" href="../fonts/polices.css"><style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#7a3f98; --margin:#cfb5df;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text); background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible", "STIX Two Text", "Segoe UI", system-ui, sans-serif;
+}
+.m,.frac,.ang,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.m{font-size:1.08em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700;letter-spacing:.2px}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);
+  padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em;color:var(--text)}
+.home .card{display:flex;flex-direction:column}.home .card>button,.home .card>.btn{margin-top:auto;align-self:flex-start}.home .card p.suivi-st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted,#5b6478)}.home .card p.suivi-st+button,.home .card p.suivi-st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.consigne{margin:.2em 0 .6em}
+.question{margin:.6em 0;font-weight:700;color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:6px auto 4px}
+.step{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--line);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.step.done{border-left-color:var(--ok)}
+.step.missed{border-left-color:#e0a63a}
+.step-n{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.step-q{margin:.15em 0 .45em}
+.step-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{font:inherit;text-align:left;background:#fff;color:var(--text);border:2px solid #cfd8ea;border-radius:8px;padding:.45em .8em;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink2)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.col{flex-direction:column;align-items:stretch}
+.col>.btn{align-self:flex-start}
+.numf{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
+.numf input{font:inherit;font-family:"STIX Two Text",Cambria,serif;font-size:1.1em;width:6.2em;padding:.3em .45em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.numf input:focus{outline:none;border-color:var(--ink2)}
+.numf input.bad{border-color:var(--ko)}
+.unit{color:var(--muted)}
+select{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.25em .35em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+select.bad{border-color:var(--ko)}
+.fb{margin-top:.5em;border-radius:6px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:#123d28;padding:.45em .7em}
+.fb.ko{background:var(--kobg);color:#5c1712;padding:.45em .7em}
+.fb.warn{background:var(--warnbg);color:#4a3300;padding:.45em .7em}
+.fb .btn{margin-top:.5em}
+.model-a{color:var(--ink);font-weight:700;margin:.2em 0}
+.model-e{color:var(--text);background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.corrige{margin:1em 0;border:2px solid var(--ink);border-radius:8px;padding:.7em 1em;background:#fff;color:var(--ink)}
+.corrige h4{margin:0 0 .4em;color:var(--red)}
+.corrige p{margin:.3em 0}
+.box{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:.1em .5em;margin-top:.2em;font-weight:700}
+.endmsg{margin:.8em 0 .2em;font-weight:700;color:var(--ink)}
+table.tab{border-collapse:collapse;margin:.4em 0;font-size:.97em}
+table.tab th,table.tab td{border:1.5px solid var(--ink2);padding:.3em .6em;text-align:center}
+table.tab th{font-weight:400;color:var(--ink)}
+.rankrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.2em 0}
+.rankrow .rn{min-width:8.5em}
+.rankrow label{display:inline-flex;gap:4px;align-items:center;color:var(--muted)}
+.homorow{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+.pool,.answer{display:flex;flex-direction:column;gap:6px;width:100%}
+.answer:empty{display:none}
+.answer .opt{border-color:var(--ok);background:var(--okbg)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:1.02em;line-height:1.2}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.ang{position:relative;display:inline-block;padding:0 .04em}
+.ang::before{content:"";position:absolute;left:6%;right:6%;top:-.12em;height:.42em;border:1.4px solid currentColor;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+.ang.one::before{left:-4%;right:-4%}
+.codebox{font-family:"STIX Two Text",Cambria,serif;font-size:1.6rem;letter-spacing:.08em;color:var(--ink);background:#fff;border:2px dashed var(--ink);border-radius:8px;padding:.3em .7em;display:inline-block;margin:.3em 0}
+.stats td,.stats th{text-align:left}
+.small{font-size:.9rem;color:var(--muted)}
+/* Correction sur papier Seyès (grands carreaux : interligne 8 px, ligne principale tous les 32 px) */
+.seyes{margin:1em 0;position:relative;color:#1d3a8a;background-color:#fff;border:1px solid #d6ddec;border-radius:4px;
+  padding:32px 18px 32px 64px;font-family:"Playwrite FR Moderne","Segoe Script","Comic Sans MS",cursive;font-size:15px;line-height:32px;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),
+    repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 var(--sy,6px)}
+.seyes h4{margin:0 0 32px;color:var(--red);font-weight:400;font-size:17px;line-height:32px;display:inline-block;border-bottom:1.5px solid var(--red);line-height:30px}
+.seyes p{margin:0;line-height:32px}
+.seyes p:has(.frac){line-height:64px;padding:16px 0}
+.seyes .frac{line-height:1.15;vertical-align:middle}
+.seyes b{font-weight:600}
+.seyes .m,.seyes .ang{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.38em}
+.seyes .frac{font-size:1.3em}
+.seyes .frac .m{font-size:1em}.seyes .op{color:#b8322a}.seyes p.verif{text-decoration:underline;text-underline-offset:4px}.seyes p i.m{font-size:1em}
+.seyes .box{border-color:#1d3a8a;font-weight:400;line-height:26px;margin:3px 0}
+.ds-tools{margin:0 0 6px}
+.ds-exo{border-top:2px solid var(--line);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--red);margin:.6em 0 .3em}
+.ds-title{color:var(--ink);font-size:1.25rem;margin:.8em 0 .2em}
+.ds-part h3{margin:1.2em 0 .1em;color:var(--ink);font-size:1.15rem;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+.ds-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:.2em 0;color:var(--muted)}
+.ds-info span{font-weight:700;color:var(--ink)}
+.ds-ans{background:#f6f8fe;border:2px solid var(--ink2);border-radius:8px;padding:.5em .8em;margin:.8em 0}
+.ds-ans b{color:var(--ink)}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.35em 0}
+.ds-lab{min-width:2.5em}
+.ds-radios{display:inline-flex;flex-wrap:wrap;gap:8px}
+.ds-radios label{border:2px solid #cfd8ea;border-radius:8px;padding:.15em .6em;background:#fff;cursor:pointer}
+.ds-radios label.good{border-color:var(--ok);background:var(--okbg)}
+.okm{color:var(--ok);font-weight:700}.kom{color:var(--ko);font-weight:700}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav,footer,.btn,.ds-tools,.ds-ans,.ds-corr,header,.levels,.ds>.consigne,.ds>h2{display:none!important}
+  .ds-title{margin-top:0}
+  .card{box-shadow:none;border:none;padding:0}.card::before{display:none}
+  .ds-exo{break-inside:avoid;border-top:1px solid #999}
+  .ds-part{break-after:avoid}
+  svg.fig{max-width:430px}
+}
+.cl-line{margin:.35em 0;line-height:2.3}
+.blankw{position:relative;display:inline-block}
+.blank{font:inherit;min-width:3.2em;padding:.05em .5em;border:2px dashed var(--ink2);border-radius:6px;background:#f6f8fe;color:var(--ink);cursor:pointer}
+.blank.good,.cl-num.good{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.blank.bad,.cl-num.bad{border-style:solid;border-color:var(--ko);background:var(--kobg)}
+.blank.fixed,.cl-num.fixed{border-style:solid;border-color:#e0a63a;background:#fff4d6}
+.cl-num{width:4.5em!important}
+.blank-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #cfd8ea;border-radius:8px;padding:6px;box-shadow:0 8px 24px -8px rgba(29,58,138,.45);min-width:max-content;max-width:min(560px,86vw);line-height:1.4}
+.blank-menu .opt{white-space:normal}
+.grille{margin:.8em 0;border:2px solid var(--ok);border-radius:8px;padding:.6em .9em;background:#f3faf6}
+.grille h4{margin:0 0 .2em;color:var(--ok)}
+.grille-item{display:flex;gap:.6em;align-items:flex-start;margin:.3em 0;cursor:pointer}
+.grille-item input{margin-top:.35em;width:1.1em;height:1.1em}
+.grille-msg{font-weight:700;color:var(--ok);margin:.3em 0 0}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.9rem}
+footer button{font:inherit;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}}
+[hidden]{display:none!important}.eq-input{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.35rem .5rem;border:2px solid #cfd8ea;border-radius:6px;max-width:100%;width:11em}.step-a select{max-width:100%;white-space:normal}.step-q{display:block}.home{margin-bottom:1rem}.step select{min-height:44px}.step .btn{min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}.seyes{overflow-x:auto}.seyes p{font-family:"STIX Two Text",Cambria,serif;font-size:1.08rem}footer a{color:var(--ink)}@media print{.subtabs,.eq-input,.step button,.fb{display:none!important}.step-q:after{content:' …………………………………………………………';display:block}.ds-exo{break-inside:avoid}.step{border:0;padding:.15rem 0}.card{padding:0}.seyes{background:white;padding:1rem}}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}.back-home:hover{background:#eef2fb}.back-home:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+i.m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.ds-item{margin:.8em 0}.ds-q{margin:.1em 0 .35em}.ds-ans{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.3em 0 .6em;padding:.4em .7em}.ds-ans .eq-input{width:9em}.ds-corr{margin-top:.8em}.aide{background:#f6f8fe;border-left:3px solid var(--ink2);padding:.3em .6em;color:var(--text);margin:.2em 0 .5em}.exo-head p{margin-top:0}
+details.cours-part{background:var(--card);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}details.cours-part>summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}details.cours-part[open]>summary{margin-bottom:.4em}details.cours-part h3:first-child{margin-top:.4em}
+@media print{.ds-q{break-after:avoid}.ds-item{margin:.5em 0}}
+.rac{white-space:nowrap}.rac>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+svg.fig.tri{max-width:340px}.ds-part{color:var(--red);border-bottom:2px solid var(--red);display:inline-block;margin:1.2em 0 .2em}svg.fig text.pt{font-family:"STIX Two Text",Cambria,serif;font-style:italic;font-size:19px;fill:#1d3a8a}svg.fig text.lg{font-family:"STIX Two Text",Cambria,serif;font-size:16px;fill:#1b2333}
+.seyes .mg{position:absolute;left:4px;width:44px;font-family:"Atkinson Hyperlegible",sans-serif;font-size:10px;line-height:32px;color:#b8322a;overflow:visible;white-space:nowrap}
+h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
+.seyes .small{font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+.scroll-x{overflow-x:auto;margin:.2em 0 .8em}.sqtab th,.sqtab td{min-width:2.2em;font-family:"STIX Two Text",Cambria,serif}.enc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:.4em 0}.hp{margin:.8em 0}.hp summary{cursor:pointer;font-weight:700;color:var(--ink)}.hp[open] summary{margin-bottom:.5em}.racf{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;margin:0 .05em}.racs{width:.8em;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.racb{border-top:1.4px solid currentColor;padding:.12em .1em 0 .12em}
+.c-r{color:#b8322a}.c-o{color:#c0601a}.c-v{color:#1f7a4d}b.c-r,b.c-o,b.c-v{color:inherit}.retenir b.c-r{color:#b8322a}.retenir b.c-o{color:#c0601a}.retenir b.c-v{color:#1f7a4d}
+table.tab th.lbl{text-align:left;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:.92em;color:var(--ink);background:#f6f8fe}table.tab td{font-family:"STIX Two Text",Cambria,serif;min-width:3em}table.tab td.q{color:var(--red);font-weight:700}
+.seyes table.tab{line-height:1.3;background:#fff;margin:0 0 32px}.seyes .scroll-x{margin:0}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:.4em 0}svg.fig.graph{max-width:360px}svg.fig text.tk{font-family:"STIX Two Text",Cambria,serif;font-size:12px;fill:#1b2333}svg.fig text.tt{font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;font-weight:700;fill:#1d3a8a}
+.retenir b:not(:first-child){display:inline;color:inherit;margin:0}.ds-group{margin:.6em 0 .1em;color:var(--ink);font-weight:700}.step-q .scroll-x{margin:.4em 0}
+</style></head><body><div class="wrap"><header><a class="back-home" href="../4e/">← Toutes les applications</a><h1><span>Chapitre 5 : Proportionnalité</span></h1><p>Je prépare mes évaluations du chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="tab">1. Tableaux</button><button type="button" data-page="graph">2. Graphiques</button><button type="button" data-page="q4">3. Quatrième proportionnelle</button><button type="button" data-page="ech">4. Échelles</button><button type="button" data-page="ds">5. D.S. blanc</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div><template id="course-source"></template><script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fix=n=>Math.round(n*1e6)/1e6;
+/* Nombres à la française : virgule décimale, espace fine entre les classes de trois chiffres (25 000). */
+const fmt=n=>{const v=Math.abs(n)<1e-12?0:fix(n),neg=v<0,[i,d]=String(Math.abs(v)).split('.');const g=i.length>=4?i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):i;return (neg?'−':'')+g+(d?','+d:'');};
+/* Réponse saisie : on accepte « 12 », « 12 € », « 2,5 kg », « 25 000 ». */
+function parseNum(v){let s=String(v).trim().replace(/\s/g,'').replace(/−/g,'-').replace(',','.').replace(/^(≈|=)/,'').replace(/(€|mm|cm|dm|km|kg|mL|m|g|L|personnes|figurines)(²|³|2|3)?$/i,'');while(/^\(.*\)$/.test(s))s=s.slice(1,-1);if(!s)return null;return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):null;}
+function correct(v,a){if(typeof a==='number'){const n=parseNum(v);return n!==null&&Math.abs(n-a)<1e-8;}return String(v).trim().toLocaleLowerCase('fr')===String(a).toLocaleLowerCase('fr');}
+const answer=t=>t.answerHtml||(typeof t.a==='number'?fmt(t.a):esc(t.a));
+function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+function button(label,fn,cls='btn'){const b=dom('button',cls,esc(label));b.type='button';b.addEventListener('click',fn);return b;}
+const lines=a=>a.map(l=>`<p>${l}</p>`).join('');
+
+/* Outils du chapitre */
+const box=s=>`<span class="box">${s}</span>`;
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const dec=x=>{const s=String(fix(x));return s.includes('.')?s.split('.')[1].length:0;};
+/* Tableau : une colonne d'intitulés, puis les valeurs. null = case à trouver. */
+function tabHtml(l1,l2,r1,r2,o={}){const c=v=>v===null?`<td class="q">${o.q||'?'}</td>`:`<td>${typeof v==='number'?fmt(v):v}</td>`;
+ return `<div class="scroll-x"><table class="tab">${l1!==null?`<tr><th class="lbl">${l1}</th>${r1.map(c).join('')}</tr><tr><th class="lbl">${l2}</th>${r2.map(c).join('')}</tr>`:`<tr>${r1.map(c).join('')}</tr><tr>${r2.map(c).join('')}</tr>`}</table></div>`;}
+/* Pas de graduation agréable : 1, 2, 5, 10, 20… */
+function niceStep(x){const p=10**Math.floor(Math.log10(x)),m=x/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+
+/* Graphique dans un repère : grille, axes, graduations, points marqués par des croix.
+   kind : prop (droite par l'origine), affine (droite qui ne passe pas par l'origine), curve (courbe), scatter (points non alignés). */
+function graphSvg(o){
+ const W=330,H=250,L=46,B=36,T=26,Rm=18,sx=(W-L-Rm)/o.xmax,sy=(H-T-B)/o.ymax,X=x=>L+x*sx,Y=y=>H-B-y*sy,f=n=>n.toFixed(1);
+ let g='';
+ for(let x=o.xstep;x<=o.xmax+1e-9;x+=o.xstep)g+=`<line x1="${f(X(x))}" y1="${f(Y(0))}" x2="${f(X(x))}" y2="${f(Y(o.ymax))}" stroke="#dbe3f3" stroke-width="1"/>`;
+ for(let y=o.ystep;y<=o.ymax+1e-9;y+=o.ystep)g+=`<line x1="${f(X(0))}" y1="${f(Y(y))}" x2="${f(X(o.xmax))}" y2="${f(Y(y))}" stroke="#dbe3f3" stroke-width="1"/>`;
+ g+=`<line x1="${X(0)}" y1="${f(Y(0))}" x2="${f(X(o.xmax)+10)}" y2="${f(Y(0))}" stroke="#1b2333" stroke-width="1.6"/><polygon points="${f(X(o.xmax)+12)},${f(Y(0))} ${f(X(o.xmax)+4)},${f(Y(0)-4)} ${f(X(o.xmax)+4)},${f(Y(0)+4)}" fill="#1b2333"/>`;
+ g+=`<line x1="${X(0)}" y1="${f(Y(0))}" x2="${X(0)}" y2="${f(Y(o.ymax)-10)}" stroke="#1b2333" stroke-width="1.6"/><polygon points="${X(0)},${f(Y(o.ymax)-12)} ${X(0)-4},${f(Y(o.ymax)-4)} ${X(0)+4},${f(Y(o.ymax)-4)}" fill="#1b2333"/>`;
+ const xe=o.xlabEvery||1,ye=o.ylabEvery||1;let i=0;
+ for(let x=o.xstep;x<=o.xmax+1e-9;x+=o.xstep){i++;if(i%xe===0)g+=`<text x="${f(X(x))}" y="${f(Y(0)+15)}" class="tk" text-anchor="middle">${fmt(fix(x))}</text>`;}
+ i=0;for(let y=o.ystep;y<=o.ymax+1e-9;y+=o.ystep){i++;if(i%ye===0)g+=`<text x="${f(X(0)-6)}" y="${f(Y(y))}" class="tk" text-anchor="end" dominant-baseline="central">${fmt(fix(y))}</text>`;}
+ g+=`<text x="${f(X(0)-6)}" y="${f(Y(0)+13)}" class="tk" text-anchor="end">0</text>`;
+ if(o.xlab)g+=`<text x="${f(X(o.xmax))}" y="${H-4}" class="tk" text-anchor="end">${o.xlab}</text>`;
+ if(o.ylab)g+=`<text x="${X(0)+8}" y="${T-12}" class="tk" text-anchor="start">${o.ylab}</text>`;
+ const col='#b8322a';
+ if(o.kind==='prop'||o.kind==='affine'||o.kind==='curve'){
+  const fn=o.f,xEnd=o.xmax;let pts=[];const n=o.kind==='curve'?60:1;
+  for(let j=0;j<=n;j++){const x=o.x0??0;const xx=x+(xEnd-x)*j/n,yy=fn(xx);if(yy>o.ymax+1e-9){/* on coupe au bord haut */ if(o.kind!=='curve'){const xc=o.kind==='prop'?o.ymax/o.k:(o.ymax-o.b)/o.k;pts.push([xc,o.ymax]);}break;}pts.push([xx,yy]);}
+  if(o.kind!=='curve'&&pts.length===1){const xc=o.kind==='prop'?o.ymax/o.k:(o.ymax-o.b)/o.k;pts.push([Math.min(xEnd,xc),fn(Math.min(xEnd,xc))]);}
+  g+=`<polyline points="${pts.map(p=>f(X(p[0]))+','+f(Y(p[1]))).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>`;
+ }
+ for(const [x,y] of (o.pts||[])){const cx=X(x),cy=Y(y);g+=`<path d="M${f(cx-4)} ${f(cy-4)}L${f(cx+4)} ${f(cy+4)}M${f(cx-4)} ${f(cy+4)}L${f(cx+4)} ${f(cy-4)}" stroke="#1d3a8a" stroke-width="2"/>`;}
+ if(o.title)g+=`<text x="${W/2}" y="14" class="tk tt" text-anchor="middle">${o.title}</text>`;
+ return `<svg class="fig graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt||'Graphique dans un repère'}">${g}</svg>`;
+}
+
+/* ---------- 1. Reconnaître un tableau de proportionnalité ---------- */
+const TAB_CTX=[
+ {l1:'Masse de fraises (kg)',l2:'Prix payé (€)',prop:true,ks:[3.5,4,4.5,6,5.5],xs:[1,2,3,4,5,6,8,10],f:(x,k)=>k*x,why:'On paie toujours le même prix pour 1 kg.'},
+ {l1:'Nombre de cahiers',l2:'Prix payé (€)',prop:true,ks:[1.5,2.5,1.2,3.5],xs:[2,3,4,5,6,8,10,12],f:(x,k)=>k*x,why:'Chaque cahier coûte le même prix.'},
+ {l1:'Côté du carré (cm)',l2:'Périmètre du carré (cm)',prop:true,ks:[4],xs:[1,2,3,5,6,7,9,10],f:(x,k)=>4*x,why:'Le périmètre d’un carré, c’est toujours 4 fois son côté.'},
+ {l1:'Nombre de personnes',l2:'Farine (g)',prop:true,ks:[50,60,75,80],xs:[2,3,4,5,6,8,10],f:(x,k)=>k*x,why:'Il faut la même quantité de farine pour chaque personne.'},
+ {l1:'Nombre de séances',l2:'Prix payé (€)',prop:false,ks:[6,5,4],xs:[1,2,4,5,8,10],f:(x,k)=>20+k*x,why:'Il y a 20 € d’inscription à payer en plus des séances.',ctx:'Au club de sport, on paie 20 € d’inscription, puis un prix fixe par séance.'},
+ {l1:'Côté du carré (cm)',l2:'Aire du carré (cm²)',prop:false,ks:[1],xs:[1,2,3,4,5,6,8,10],f:x=>x*x,why:'L’aire d’un carré, c’est côté × côté : on ne multiplie pas toujours par le même nombre.'},
+ {l1:'Distance en taxi (km)',l2:'Prix de la course (€)',prop:false,ks:[2,1.5,2.5],xs:[2,4,5,8,10],f:(x,k)=>4+k*x,why:'Il y a 4 € de prise en charge à payer en plus des kilomètres.',ctx:'Un taxi fait payer 4 € de prise en charge, puis un prix fixe par kilomètre.'},
+ {l1:'Âge de l’enfant (ans)',l2:'Taille (cm)',prop:false,ks:[1],xs:[1,2,4],f:x=>({1:75,2:87,4:102}[x]),why:'La taille augmente avec l’âge, mais un enfant de 4 ans ne mesure pas 4 fois la taille d’un bébé de 1 an.'}
+];
+const KS_NUM=[1.5,2.5,3,4,0.5,1.2,0.8,2.4,3.5,6,7,1.6,0.6];
+function tabData(level,example){
+ if(example&&level===1)return {l1:null,xs:[5,8,14],ys:[12,19.2,33.6],prop:true,k:2.4};
+ if(example)return {...TAB_CTX[6],xs:[2,5,10],ys:[7,11.5,19],prop:false,k:1.5};
+ if(level===1){
+  for(;;){const k=pick(KS_NUM),xs=shuffle([2,3,4,5,6,7,8,9,10,12,15,20]).slice(0,3).sort((a,b)=>a-b),prop=R(0,1)===1;let ys=xs.map(x=>fix(k*x));
+   if(!prop){const j=R(1,2),d=pick([0.1,0.2,0.5,-0.1,-0.2]);ys[j]=fix((k+d)*xs[j]);}
+   if(ys.every(y=>dec(y)<=2&&y>0)&&ys.every(y=>dec(y)<=2))return {l1:null,xs,ys,prop,k};}
+ }
+ for(;;){const c=pick(TAB_CTX),k=pick(c.ks),xs=shuffle(c.xs).slice(0,3).sort((a,b)=>a-b),ys=xs.map(x=>fix(c.f(x,k)));
+  if(ys.map((y,i)=>fix(y/xs[i])).every(q=>dec(q)<=2))return {...c,xs,ys,k};}
+}
+function tabExercise(level=1,example=false){
+ if(level===3)return prodExercise(example);
+ const D=tabData(level,example),{xs,ys}=D,qs=xs.map((x,i)=>fix(ys[i]/x)),prop=qs.every(q=>Math.abs(q-qs[0])<1e-9);
+ const tab=tabHtml(D.l1,D.l2,xs,ys);
+ const nm=['1re','2e','3e'];
+ const tasks=xs.map((x,i)=>({q:`Dans la ${nm[i]} colonne, calcule le quotient de la 2<sup>e</sup> ligne par la 1<sup>re</sup> ligne : ${frac(fmt(ys[i]),fmt(x))}.`,a:qs[i],hint:`Divise ${fmt(ys[i])} par ${fmt(x)} à la calculatrice : ${fmt(ys[i])} ÷ ${fmt(x)}.`,corr:`${fmt(ys[i])} ÷ ${fmt(x)} = ${fmt(qs[i])}.`}));
+ const other=prop?fix(qs[0]+pick([0.5,1,-0.5].filter(d=>qs[0]+d>0))):qs.find(q=>Math.abs(q-qs[0])>1e-9);
+ const o=prop?[`Oui, et le coefficient est ${fmt(qs[0])}`,`Oui, et le coefficient est ${fmt(other)}`,'Non, ce n’est pas un tableau de proportionnalité']:['Non, ce n’est pas un tableau de proportionnalité',`Oui, et le coefficient est ${fmt(qs[0])}`,`Oui, et le coefficient est ${fmt(other)}`];
+ tasks.push({q:'Ce tableau est-il un tableau de proportionnalité ?',qAlone:'Ce tableau est-il un tableau de proportionnalité ? Si oui, quel est le coefficient de proportionnalité ?',options:o,a:o[0],
+  hint:'Si les trois quotients sont égaux, c’est un tableau de proportionnalité, et ce quotient est le coefficient. Sinon, ce n’en est pas un.',
+  corr:prop?`Les trois quotients sont égaux à ${fmt(qs[0])} : on multiplie toujours par ${fmt(qs[0])}.${D.why?' '+D.why:''}`:`Les quotients ne sont pas tous égaux.${D.why?' '+D.why:''}`});
+ const head=(D.l1===null?'<p>Voici un tableau de nombres.</p>':`<p>${D.ctx||''} On a relevé les valeurs suivantes.</p>`)+tab+'<p>Ce tableau est-il un tableau de proportionnalité ?</p>';
+ const L=xs.map((x,i)=>`${frac(fmt(ys[i]),fmt(x))} = ${fmt(qs[i])}`);
+ L.push(prop?`Les quotients sont tous égaux, donc c’est un tableau de proportionnalité.`:`Les quotients ne sont pas tous égaux, donc ce n’est pas un tableau de proportionnalité.`);
+ if(prop)L.push(box(`Coefficient de proportionnalité : × ${fmt(qs[0])}`));
+ return {head,tasks,correction:lines(L)};
+}
+
+
+/* Niveau 3 : l'égalité des produits dans un tableau à deux colonnes. */
+function prodExercise(example){
+ let a,c,b,d,prop;
+ if(example){a=6;c=15;b=8.4;d=21;prop=true;}
+ else for(;;){a=R(2,12);c=R(2,20);if(a===c)continue;const k=pick(KS_NUM);b=fix(k*a);prop=R(0,1)===1;d=prop?fix(k*c):fix((k+pick([0.1,0.2,-0.1,0.5]))*c);if(dec(b)<=2&&dec(d)<=2&&d>0)break;}
+ const p1=fix(a*d),p2=fix(b*c),o=['Oui, les produits sont égaux','Non, les produits ne sont pas égaux'];
+ return {head:`<p>Voici un tableau à deux colonnes.</p>${tabHtml(null,null,[a,c],[b,d])}<p>Avec l’égalité des produits, dis si c’est un tableau de proportionnalité.</p>`,tasks:[
+  {q:`Calcule le produit des nombres en diagonale ${fmt(a)} × ${fmt(d)}.`,a:p1,hint:'Utilise la calculatrice si besoin.',corr:`${fmt(a)} × ${fmt(d)} = ${fmt(p1)}.`},
+  {q:`Calcule l’autre produit en diagonale ${fmt(b)} × ${fmt(c)}.`,a:p2,hint:'Utilise la calculatrice si besoin.',corr:`${fmt(b)} × ${fmt(c)} = ${fmt(p2)}.`},
+  {q:'Ce tableau est-il un tableau de proportionnalité ?',qAlone:'Avec l’égalité des produits, ce tableau est-il un tableau de proportionnalité ?',options:prop?o:[o[1],o[0]],a:prop?o[0]:o[1],hint:'Dans un tableau de proportionnalité, les deux produits en diagonale sont égaux.',corr:prop?'Les produits sont égaux, donc c’est un tableau de proportionnalité.':'Les produits ne sont pas égaux, donc ce n’est pas un tableau de proportionnalité.'}],
+  correction:lines([`${fmt(a)} × ${fmt(d)} = ${fmt(p1)}`,`${fmt(b)} × ${fmt(c)} = ${fmt(p2)}`,prop?`Les produits sont égaux, donc c’est un tableau de proportionnalité.`:box(`${fmt(p1)} ≠ ${fmt(p2)}`)+' donc ce n’est pas un tableau de proportionnalité.'])};
+}
+
+/* ---------- 2. Reconnaître sur un graphique ---------- */
+function graphSpec(kind){
+ const xmax=pick([8,10]),xstep=1;
+ if(kind==='prop'){const k=pick([0.5,1,1.5,2,2.5,3,4,5]),ystep=niceStep(k*xmax/7),ymax=Math.ceil(k*xmax/ystep)*ystep;return {kind,k,xmax,xstep,ystep,ymax,f:x=>k*x,pts:[2,4,6,8].map(x=>[x,k*x])};}
+ if(kind==='affine'){const k=pick([0.5,1,1.5,2,3]),ystep=niceStep(k*xmax/7),b=ystep*R(1,3),ymax=Math.ceil((k*xmax+b)/ystep)*ystep;return {kind,k,b,xmax,xstep,ystep,ymax,f:x=>k*x+b,pts:[0,2,4,6,8].map(x=>[x,k*x+b])};}
+ if(kind==='curve'){const top=pick([50,80,100,200]),c=top/(xmax*xmax),ystep=niceStep(top/7),ymax=Math.ceil(top/ystep)*ystep;return {kind,xmax,xstep,ystep,ymax,f:x=>c*x*x,pts:[2,4,6,8].map(x=>[x,c*x*x])};}
+ const k=pick([1,2,3,5]),ystep=niceStep(k*xmax/7),ymax=Math.ceil((k*xmax+ystep)/ystep)*ystep,dd=[0,1,-1,1].map(d=>d*ystep*.5+(R(0,1)?ystep*.5:0));
+ return {kind:'scatter',xmax,xstep,ystep,ymax,pts:[2,4,6,8].map((x,i)=>[x,Math.max(ystep/2,k*x+dd[i])])};
+}
+const G_OPTS=['Oui : les points sont alignés sur une droite qui passe par l’origine du repère','Non : les points sont alignés, mais la droite ne passe pas par l’origine du repère','Non : les points ne sont pas alignés'];
+const G_ANS={prop:0,affine:1,curve:2,scatter:2};
+const G_CTX=[{xl:'Masse (kg)',yl:'Prix (€)',ks:[1.5,2,2.5,3,4],what:'le prix de pommes de terre en fonction de leur masse',X:'masse',Y:'le prix',Q:'Quel est le prix',ux:'kg',uy:'€',far:[20,25,30]},
+ {xl:'Nombre de tickets',yl:'Prix (€)',ks:[1.5,2,2.5,3,4],what:'le prix payé en fonction du nombre de tickets de bus achetés',X:'nombre de tickets',Y:'le prix',Q:'Quel est le prix',ux:'tickets',uy:'€',far:[20,25,30]},
+ {xl:'Volume (L)',yl:'Masse (kg)',ks:[0.5,1.5,2,2.5],what:'la masse d’un liquide en fonction de son volume',X:'volume',Y:'la masse',Q:'Quelle est la masse',ux:'L',uy:'kg',far:[20,30,40]}];
+function graphExercise(level=1,example=false){
+ if(level===1){
+  const kind=example?'curve':pick(['prop','prop','affine','curve','scatter']);
+  let S=graphSpec(kind);
+  if(example)S={kind:'curve',xmax:8,xstep:1,ystep:100,ymax:800,f:x=>4/3*Math.PI*x**3,pts:[[1,4.19],[2,33.5],[3,113.1],[4,268.1],[5,523.6]],xlab:'Rayon (cm)',ylab:'Volume (cm³)',ylabEvery:2};
+  const fig=graphSvg({...S,alt:'Graphique à étudier'}),a=G_OPTS[G_ANS[S.kind]];
+  const aligned=S.kind==='prop'||S.kind==='affine',origin=S.kind==='prop'||S.kind==='curve';
+  return {head:(example?'<p>C’est la courbe de l’exercice du brevet fait en classe : le volume d’une boule en fonction de son rayon.</p>':'<p>Observe le graphique ci-dessous.</p>')+fig+'<p>Ce graphique représente-t-il une situation de proportionnalité ?</p>',tasks:[
+   {q:'Les points sont-ils alignés (sur une droite) ?',options:['Oui','Non'],a:aligned?'Oui':'Non',hint:'Pose une règle sur les points : sont-ils tous sur une même droite ?',corr:aligned?'Oui, les points sont sur une même droite.':S.kind==='curve'?'Non, les points sont sur une courbe, pas sur une droite.':'Non, on ne peut pas tracer une droite qui passe par tous les points.'},
+   {q:'Le tracé passe-t-il par l’origine du repère, le point de coordonnées (0 ; 0) ?',options:['Oui','Non'],a:origin?'Oui':'Non',hint:'L’origine est le point en bas à gauche, là où les deux axes se coupent.',corr:origin?'Oui, il part de l’origine du repère.':S.kind==='affine'?'Non, la droite coupe l’axe vertical au-dessus de l’origine.':'Non, rien ne passe par l’origine du repère.'},
+   {q:'Ce graphique représente-t-il une situation de proportionnalité ?',options:G_OPTS,a,hint:'Il faut les deux conditions à la fois : des points alignés ET une droite qui passe par l’origine.',corr:a+'.'}],
+   correction:lines([aligned?'Les points sont alignés.':'Les points ne sont pas alignés.',aligned?(origin?'La droite passe par l’origine du repère.':'La droite ne passe pas par l’origine du repère.'):'',S.kind==='prop'?'Donc ce graphique représente une situation de proportionnalité.':'Donc ce graphique ne représente pas une situation de proportionnalité.'].filter(Boolean))};
+ }
+ /* Niveau 2 : lire sur une droite qui passe par l'origine, puis calculer au-delà du graphique. */
+ const c=example?G_CTX[0]:pick(G_CTX),k=example?2.5:pick(c.ks),xmax=10,ystep=k,ymax=k*xmax;
+ const x0=example?4:pick([2,4,6,8]),y0=fix(k*x0),x1=example?20:pick(c.far),y1=fix(k*x1);
+ const fig=graphSvg({kind:'prop',k,xmax,xstep:1,ystep,ymax,f:x=>k*x,pts:[[x0,y0]],xlab:c.xl,ylab:c.yl,ylabEvery:2,alt:'Droite qui passe par l’origine'});
+ return {head:`<p>Le graphique représente ${c.what}. C’est une droite qui passe par l’origine : c’est une situation de proportionnalité.</p>${fig}<p>${c.Q} pour ${fmt(x1)} ${c.ux} ?</p>`,tasks:[
+  {q:`Lis sur le graphique ${c.Y} pour ${fmt(x0)} ${c.ux} (le point marqué d’une croix). Réponds en ${c.uy}.`,a:y0,hint:`Pars de ${fmt(x0)} sur l’axe horizontal, monte jusqu’à la droite, puis va à gauche lire la valeur sur l’axe vertical. Une graduation vaut ${fmt(ystep)}.`,corr:`Pour ${fmt(x0)} ${c.ux}, on lit ${fmt(y0)} ${c.uy}.`},
+  {q:`Quel est le coefficient de proportionnalité, c’est-à-dire ${c.Y} pour 1 ${c.ux==='tickets'?'ticket':c.ux} ?`,a:k,hint:`Divise ${fmt(y0)} par ${fmt(x0)}.`,corr:`${frac(fmt(y0),fmt(x0))} = ${fmt(k)}. Le coefficient est ${fmt(k)}.`},
+  {q:`Le point pour ${fmt(x1)} ${c.ux} n’est pas sur le graphique. Calcule ${c.Y} pour ${fmt(x1)} ${c.ux}, en ${c.uy}.`,qAlone:`Calcule ${c.Y} pour ${fmt(x1)} ${c.ux}, en ${c.uy}.`,a:y1,hint:`Multiplie ${fmt(x1)} par le coefficient ${fmt(k)}.`,corr:`${fmt(x1)} × ${fmt(k)} = ${fmt(y1)}, donc ${fmt(y1)} ${c.uy}.`}],
+  correction:lines([`Sur le graphique, on lit : ${fmt(x0)} ${c.ux} → ${fmt(y0)} ${c.uy}.`,`Coefficient : ${frac(fmt(y0),fmt(x0))} = ${fmt(k)}`,`${fmt(x1)} × ${fmt(k)} = ${fmt(y1)}`,box(`${fmt(y1)} ${c.uy} pour ${fmt(x1)} ${c.ux}`)])};
+}
+
+/* ---------- 3. Calculer une quatrième proportionnelle ---------- */
+const Q_CTX=[
+ {l1:'Masse de pommes (kg)',l2:'Prix (€)',ks:[2.4,1.8,3.5,2.5,3.2],xs:[2,3,4,5,6,8,10],u:'€'},
+ {l1:'Nombre de cahiers',l2:'Prix (€)',ks:[1.5,2.5,1.2,3.4],xs:[2,3,4,5,6,7,8,9,10,12],u:'€'},
+ {l1:'Nombre de personnes',l2:'Farine (g)',ks:[60,75,50,80,45],xs:[2,3,4,5,6,8,10],u:'g'},
+ {l1:'Essence (L)',l2:'Prix (€)',ks:[1.8,1.9,1.7],xs:[10,15,20,25,30,40,45,50],u:'€'},
+ {l1:'Durée (min)',l2:'Eau écoulée (L)',ks:[12,15,8,6.5],xs:[2,3,4,5,6,10],u:'L'}
+];
+/* Case vide en (i,j) dans [[a,c],[b,d]] : x = (voisin de la même ligne × voisin de la même colonne) ÷ nombre en diagonale. */
+function rule3(M,i,j){const p=M[i][1-j],q=M[1-i][j],r=M[1-i][1-j];return {p,q,r,prod:fix(p*q),x:fix(p*q/r)};}
+function q4Exercise(level=1,example=false){
+ const c=example?Q_CTX[2]:pick(Q_CTX),k=example?75:pick(c.ks);
+ let [a,cc]=example?[4,6]:shuffle(c.xs).slice(0,2);
+ if(level===1&&!example){let g=0;while(new Set([a,cc,fix(k*a),fix(k*cc)]).size<4&&g++<50)[a,cc]=shuffle(c.xs).slice(0,2);if(new Set([a,cc,fix(k*a),fix(k*cc)]).size<4)return q4Exercise(level,example);}
+ if(level===3&&!example){const m=pick([2,3,4,5,10]);a=pick(c.xs.filter(x=>x<=12));cc=a*m;}
+ if(level===3&&example){a=4;cc=12;}
+ const M=[[a,cc],[fix(k*a),fix(k*cc)]];
+ if(level===1){
+  const [i,j]=example?[1,1]:pick([[0,0],[0,1],[1,0],[1,1]]),R3=rule3(M,i,j),u=i===1?c.u:'';
+  const r1=M[0].map((v,jj)=>i===0&&jj===j?null:v),r2=M[1].map((v,jj)=>i===1&&jj===j?null:v);
+  const o=[`(${fmt(R3.p)} × ${fmt(R3.q)}) ÷ ${fmt(R3.r)}`,`(${fmt(R3.p)} × ${fmt(R3.r)}) ÷ ${fmt(R3.q)}`,`(${fmt(R3.q)} × ${fmt(R3.r)}) ÷ ${fmt(R3.p)}`];
+  return {head:`<p>Ce tableau est un tableau de proportionnalité. Calcule la valeur manquante <i class="m">x</i> avec la règle de 3.</p>${tabHtml(c.l1,c.l2,r1,r2,{q:'<i class="m">x</i>'})}`,tasks:[
+   {q:'Quel calcul fais-tu avec la règle de 3 ?',options:o,a:o[0],hint:`On multiplie les deux nombres voisins de la case vide (sur la même ligne et dans la même colonne), puis on divise par le nombre qui est en diagonale de la case vide : ici ${fmt(R3.r)}.`,corr:`Les voisins de la case vide sont ${fmt(R3.p)} et ${fmt(R3.q)} ; le nombre en diagonale est ${fmt(R3.r)}.`},
+   {q:`Calcule d’abord le produit ${fmt(R3.p)} × ${fmt(R3.q)}.`,a:R3.prod,hint:'Utilise la calculatrice si besoin.',corr:`${fmt(R3.p)} × ${fmt(R3.q)} = ${fmt(R3.prod)}.`},
+   {q:`Divise ce produit par ${fmt(R3.r)}. Combien vaut <i class="m">x</i> ?`,qAlone:'Combien vaut <i class="m">x</i> ?',a:R3.x,hint:`Calcule ${fmt(R3.prod)} ÷ ${fmt(R3.r)}.`,corr:`${fmt(R3.prod)} ÷ ${fmt(R3.r)} = ${fmt(R3.x)}.`}],
+   correction:lines([`<span class="c-r">Avec la règle de 3 :</span>`,`<i class="m">x</i> = ${frac(fmt(R3.p)+' × '+fmt(R3.q),fmt(R3.r))}`,`<i class="m">x</i> = ${frac(fmt(R3.prod),fmt(R3.r))}`,box(`<i class="m">x</i> = ${fmt(R3.x)}${u?' '+u:''}`)])};
+ }
+ if(level===2){
+  const top=example?false:R(0,2)===0;/* top : la case vide est sur la 1re ligne, on divise par le coefficient */
+  const r1=[a,top?null:cc],r2=[M[1][0],top?M[1][1]:null],x=top?cc:M[1][1];
+  return {head:`<p>Ce tableau est un tableau de proportionnalité. Calcule la valeur manquante <i class="m">x</i> avec le coefficient de proportionnalité.</p>${tabHtml(c.l1,c.l2,r1,r2,{q:'<i class="m">x</i>'})}`,tasks:[
+   {q:`Par quel nombre multiplie-t-on pour passer de la 1<sup>re</sup> ligne à la 2<sup>e</sup> ligne ? Calcule ${frac(fmt(M[1][0]),fmt(a))}.`,a:k,hint:`Divise ${fmt(M[1][0])} par ${fmt(a)}.`,corr:`${fmt(M[1][0])} ÷ ${fmt(a)} = ${fmt(k)} : le coefficient est ${fmt(k)}.`},
+   top?{q:`Pour revenir de la 2<sup>e</sup> ligne à la 1<sup>re</sup>, on divise par ${fmt(k)}. Combien vaut <i class="m">x</i> ?`,qAlone:'Combien vaut <i class="m">x</i> ?',a:x,hint:`Calcule ${fmt(M[1][1])} ÷ ${fmt(k)}.`,corr:`${fmt(M[1][1])} ÷ ${fmt(k)} = ${fmt(x)}.`}
+      :{q:`Multiplie ${fmt(cc)} par le coefficient. Combien vaut <i class="m">x</i> ?`,qAlone:'Combien vaut <i class="m">x</i> ?',a:x,hint:`Calcule ${fmt(cc)} × ${fmt(k)}.`,corr:`${fmt(cc)} × ${fmt(k)} = ${fmt(x)}.`}],
+   correction:lines([`<span class="c-o">Avec le coefficient de proportionnalité :</span>`,`${frac(fmt(M[1][0]),fmt(a))} = ${fmt(k)}, donc on multiplie par ${fmt(k)} pour passer de la 1<sup>re</sup> à la 2<sup>e</sup> ligne.`,top?`<i class="m">x</i> = ${fmt(M[1][1])} ÷ ${fmt(k)}`:`<i class="m">x</i> = ${fmt(cc)} × ${fmt(k)}`,box(`<i class="m">x</i> = ${fmt(x)}${top?'':' '+c.u}`)])};
+ }
+ if(level===3){
+  const add=!example&&R(0,1)===1;
+  if(add){let a2;do a2=pick(c.xs);while(a2===a);const s=a+a2,b1=fix(k*a),b2=fix(k*a2),x=fix(b1+b2);
+   return {head:`<p>Ce tableau est un tableau de proportionnalité. Calcule la valeur manquante <i class="m">x</i> avec les propriétés de linéarité.</p>${tabHtml(c.l1,c.l2,[a,a2,s],[b1,b2,null],{q:'<i class="m">x</i>'})}`,tasks:[
+    {q:`Calcule ${fmt(a)} + ${fmt(a2)}. Que remarques-tu ?`,a:s,hint:'Additionne les deux premières valeurs de la 1re ligne, puis compare avec la 3e colonne.',corr:`${fmt(a)} + ${fmt(a2)} = ${fmt(s)} : la 3<sup>e</sup> colonne est la somme des deux premières.`},
+    {q:`On additionne donc aussi les deux premières valeurs de la 2<sup>e</sup> ligne. Combien vaut <i class="m">x</i> ?`,qAlone:'Combien vaut <i class="m">x</i> ?',a:x,hint:`Calcule ${fmt(b1)} + ${fmt(b2)}.`,corr:`${fmt(b1)} + ${fmt(b2)} = ${fmt(x)}.`}],
+    correction:lines([`<span class="c-v">Avec les propriétés de linéarité :</span>`,`${fmt(a)} + ${fmt(a2)} = ${fmt(s)} (on additionne les colonnes)`,`<i class="m">x</i> = ${fmt(b1)} + ${fmt(b2)}`,box(`<i class="m">x</i> = ${fmt(x)} ${c.u}`)])};}
+  const m=fix(cc/a),x=fix(M[1][0]*m);
+  return {head:`<p>Ce tableau est un tableau de proportionnalité. Calcule la valeur manquante <i class="m">x</i> avec les propriétés de linéarité.</p>${tabHtml(c.l1,c.l2,[a,cc],[M[1][0],null],{q:'<i class="m">x</i>'})}`,tasks:[
+   {q:`Par combien multiplie-t-on ${fmt(a)} pour obtenir ${fmt(cc)} ?`,a:m,hint:`Calcule ${fmt(cc)} ÷ ${fmt(a)}.`,corr:`${fmt(a)} × ${fmt(m)} = ${fmt(cc)} : on passe d’une colonne à l’autre en multipliant par ${fmt(m)}.`},
+   {q:`On multiplie donc aussi ${fmt(M[1][0])} par ${fmt(m)}. Combien vaut <i class="m">x</i> ?`,qAlone:'Combien vaut <i class="m">x</i> ?',a:x,hint:`Calcule ${fmt(M[1][0])} × ${fmt(m)}.`,corr:`${fmt(M[1][0])} × ${fmt(m)} = ${fmt(x)}.`}],
+   correction:lines([`<span class="c-v">Avec les propriétés de linéarité :</span> (colonnes : × ${fmt(m)})`,`<i class="m">x</i> = ${fmt(M[1][0])} × <span class="op">${fmt(m)}</span>`,box(`<i class="m">x</i> = ${fmt(x)} ${c.u}`)])};
+ }
+ return pbExercise(example);
+}
+
+/* Niveau 4 : un problème rédigé comme dans le cahier : on justifie la proportionnalité, on fait le tableau, puis la règle de 3. */
+const WRONG_WHY=['Quand une grandeur augmente, l’autre augmente aussi.','On ajoute toujours le même nombre.'];
+const PB=[
+ ()=>{const k=pick([2.4,1.6,2.8,3.2]),a=pick([2,3,4]),c=pick([5,6,7,9].filter(x=>x!==a));return {txt:`Au marché, ${a} kg de pommes coûtent ${fmt(fix(k*a))} €. Combien coûtent ${c} kg de pommes ?`,why:'Le prix payé est proportionnel à la masse : on paie toujours le même prix pour 1 kg.',just:'Le prix payé est proportionnel à la masse de pommes achetée.',l1:'Masse (kg)',l2:'Prix (€)',M:[[a,c],[fix(k*a),null]],u:'€',ans:'Les pommes coûtent'};},
+ ()=>{const k=pick([75,50,60]),a=pick([4,6]),c=pick([10,3,8,9].filter(x=>x!==a));return {txt:`Pour faire un gâteau pour ${a} personnes, il faut ${fmt(k*a)} g de farine. Quelle masse de farine faut-il pour ${c} personnes ?`,why:'La masse de farine est proportionnelle au nombre de personnes : il en faut autant pour chaque personne.',just:'La masse de farine est proportionnelle au nombre de personnes.',l1:'Nombre de personnes',l2:'Farine (g)',M:[[a,c],[k*a,null]],u:'g',ans:'Il faut'};},
+ ()=>{const [n,rho]=pick([['du fer',7.8],['du cuivre',8.9],['du verre',2.5],['de l’argent',10.5]]),v=pick([20,25,30,40,12]);return {txt:`La masse volumique ${n} est égale à ${fmt(rho)} g/cm³. Quelle est la masse d’un objet ${n.replace('du ','en ').replace('de l’','en ')} de ${v} cm³ ?`,why:'La masse volumique est un coefficient de proportionnalité entre le volume et la masse : la masse est proportionnelle au volume.',just:'La masse volumique est un coefficient de proportionnalité : la masse est proportionnelle au volume.',l1:'Volume (cm³)',l2:'Masse (g)',M:[[1,v],[rho,null]],u:'g',ans:'L’objet pèse'};},
+ ()=>{const k=pick([0.15,0.12,0.1]),a=pick([10,20,12]),c=pick([30,45,50,25].filter(x=>x!==a));return {txt:`Au CDI, ${a} photocopies coûtent ${fmt(fix(k*a))} €. Combien coûtent ${c} photocopies ?`,why:'Le prix payé est proportionnel au nombre de photocopies : chaque photocopie coûte le même prix.',just:'Le prix payé est proportionnel au nombre de photocopies.',l1:'Nombre de photocopies',l2:'Prix (€)',M:[[a,c],[fix(k*a),null]],u:'€',ans:'Les photocopies coûtent'};}
+];
+function pbExercise(example){
+ const P=example?{txt:'Pour faire un gâteau pour 4 personnes, il faut 300 g de farine. Quelle masse de farine faut-il pour 10 personnes ?',why:'La masse de farine est proportionnelle au nombre de personnes : il en faut autant pour chaque personne.',just:'La masse de farine est proportionnelle au nombre de personnes.',l1:'Nombre de personnes',l2:'Farine (g)',M:[[4,10],[300,null]],u:'g',ans:'Il faut'}:pick(PB)();
+ const R3=rule3(P.M,1,1),o=[P.why,...WRONG_WHY],oc=[`(${fmt(R3.p)} × ${fmt(R3.q)}) ÷ ${fmt(R3.r)}`,`(${fmt(R3.p)} × ${fmt(R3.r)}) ÷ ${fmt(R3.q)}`,`(${fmt(R3.q)} × ${fmt(R3.r)}) ÷ ${fmt(R3.p)}`];
+ const tab=tabHtml(P.l1,P.l2,P.M[0],P.M[1],{q:'…'});
+ return {head:`<p>${P.txt}</p>`,tasks:[
+  {q:'Pourquoi peut-on utiliser un tableau de proportionnalité ?',options:o,a:o[0],hint:'« Quand l’une augmente, l’autre augmente aussi » ne suffit pas : il faut que l’on multiplie toujours par le même nombre.',corr:o[0]},
+  {q:`On fait le tableau de proportionnalité :${tab}Quel calcul fais-tu avec la règle de 3 ?`,options:oc,a:oc[0],hint:`On multiplie les deux nombres voisins de la case vide, puis on divise par le nombre en diagonale : ${fmt(R3.r)}.`,corr:`On multiplie ${fmt(R3.p)} par ${fmt(R3.q)}, puis on divise par ${fmt(R3.r)}.`},
+  {q:`Calcule la réponse, en ${P.u}.`,qAlone:`Quelle est la réponse, en ${P.u} ?`,a:R3.x,hint:`Calcule ${fmt(R3.p)} × ${fmt(R3.q)} = ${fmt(R3.prod)}, puis divise par ${fmt(R3.r)}.`,corr:`${frac(fmt(R3.p)+' × '+fmt(R3.q),fmt(R3.r))} = ${fmt(R3.x)}.`}],
+  correction:`<p>${P.just}</p><p>On en déduit le tableau de proportionnalité suivant :</p>${tab}`+lines([`<span class="c-r">Avec la règle de 3 :</span>`,`${frac(fmt(R3.p)+' × '+fmt(R3.q),fmt(R3.r))} = ${frac(fmt(R3.prod),fmt(R3.r))} = ${fmt(R3.x)}`,box(`${P.ans} ${fmt(R3.x)} ${P.u}.`)])};
+}
+
+/* ---------- 4. Échelles ---------- */
+const SCALES=[[200,'m'],[500,'m'],[1000,'m'],[2000,'m'],[10000,'km'],[25000,'km'],[50000,'km'],[100000,'km'],[250000,'km']];
+const toU=(cm,u)=>fix(u==='m'?cm/100:cm/100000);
+const fromU=(v,u)=>fix(u==='m'?v*100:v*100000);
+const convHint=u=>u==='m'?'1 m = 100 cm : pour passer des cm aux m, on divise par 100.':'1 km = 1 000 m = 100 000 cm : pour passer des cm aux km, on divise par 100 000.';
+const convHint2=u=>u==='m'?'1 m = 100 cm : pour passer des m aux cm, on multiplie par 100.':'1 km = 100 000 cm : pour passer des km aux cm, on multiplie par 100 000.';
+const echF=n=>frac('1',fmt(n));
+function echExercise(level=1,example=false){
+ const [n,u]=example?[25000,'km']:pick(SCALES);
+ if(level===1){
+  const real=toU(n,u),o=[`1 cm sur le plan représente ${fmt(n)} cm en réalité`,`1 cm sur le plan représente ${fmt(n)} m en réalité`,`${fmt(n)} cm sur le plan représentent 1 cm en réalité`];
+  return {head:`<p>Un plan est à l’échelle ${echF(n)}.</p><p>Que représente 1 cm sur ce plan, en ${u} ?</p>`,tasks:[
+   {q:`Que signifie l’échelle ${echF(n)} ?`,options:o,a:o[0],hint:'Dans une échelle, le numérateur est la distance sur le plan et le dénominateur la distance réelle, dans la même unité.',corr:`L’échelle ${echF(n)} signifie que 1 cm sur le plan représente ${fmt(n)} cm en réalité. Les deux distances sont dans la même unité.`},
+   {q:`Convertis ${fmt(n)} cm en ${u}.`,qAlone:`1 cm sur le plan représente combien de ${u} en réalité ?`,a:real,hint:convHint(u),corr:`${fmt(n)} cm = ${fmt(real)} ${u}.`}],
+   correction:lines([`L’échelle ${echF(n)} : 1 cm sur le plan représente ${fmt(n)} cm en réalité.`,`${fmt(n)} cm = ${fmt(real)} ${u}`,box(`1 cm sur le plan représente ${fmt(real)} ${u}.`)])};
+ }
+ /* Distances sur le plan : on choisit d puis on calcule la distance réelle, pour que tout tombe juste. */
+ let d=example?6.4:pick([2,3,4,5,6,7,8,9,12,2.5,3.5,4.5,7.5,1.5,4.2,6.8]);
+ const Dcm=fix(d*n),D=toU(Dcm,u);
+ const tab=(r1,r2)=>tabHtml('Distance sur le plan (cm)','Distance réelle (cm)',r1,r2,{q:'<i class="m">x</i>'});
+ if(level===2){
+  return {head:`<p>Sur une carte à l’échelle ${echF(n)}, deux villages sont à ${fmt(d)} cm l’un de l’autre.</p><p>Quelle est la distance réelle entre les deux villages, en ${u} ?</p>`,tasks:[
+   {q:`On fait un tableau de proportionnalité, en cm :${tab([1,d],[n,null])}Calcule <i class="m">x</i>, la distance réelle en cm.`,a:Dcm,hint:`Avec la règle de 3 : (${fmt(d)} × ${fmt(n)}) ÷ 1.`,corr:`<i class="m">x</i> = ${fmt(d)} × ${fmt(n)} = ${fmt(Dcm)} cm.`},
+   {q:`Convertis ${fmt(Dcm)} cm en ${u}.`,qAlone:`Quelle est la distance réelle, en ${u} ?`,a:D,hint:convHint(u),corr:`${fmt(Dcm)} cm = ${fmt(D)} ${u}.`}],
+   correction:`<p>Les distances sur la carte sont proportionnelles aux distances réelles.</p>${tab([1,d],[n,null])}`+lines([`<i class="m">x</i> = ${frac(fmt(d)+' × '+fmt(n),'1')} = ${fmt(Dcm)} cm`,`${fmt(Dcm)} cm = ${fmt(D)} ${u}`,box(`Les deux villages sont à ${fmt(D)} ${u}.`)])};
+ }
+ if(level===3){
+  return {head:`<p>On veut tracer un plan à l’échelle ${echF(n)}. En réalité, deux points sont à ${fmt(D)} ${u} l’un de l’autre.</p><p>À quelle distance faut-il les placer sur le plan, en cm ?</p>`,tasks:[
+   {q:`Convertis d’abord ${fmt(D)} ${u} en cm.`,a:Dcm,hint:convHint2(u),corr:`${fmt(D)} ${u} = ${fmt(Dcm)} cm.`},
+   {q:`On fait un tableau de proportionnalité, en cm :${tab([1,null],[n,Dcm])}Calcule <i class="m">x</i>, la distance sur le plan en cm.`,qAlone:'À quelle distance faut-il placer les deux points sur le plan, en cm ?',a:d,hint:`Avec la règle de 3 : (1 × ${fmt(Dcm)}) ÷ ${fmt(n)}.`,corr:`<i class="m">x</i> = ${fmt(Dcm)} ÷ ${fmt(n)} = ${fmt(d)} cm.`}],
+   correction:lines([`${fmt(D)} ${u} = ${fmt(Dcm)} cm`])+tab([1,null],[n,Dcm])+lines([`<i class="m">x</i> = ${frac('1 × '+fmt(Dcm),fmt(n))} = ${fmt(d)} cm`,box(`Sur le plan, on place les points à ${fmt(d)} cm.`)])};
+ }
+ d=example?5:pick([2,3,4,5,6,8,2.5,1.5]);const Dc=fix(d*n),Dv=toU(Dc,u);
+ return {head:`<p>Sur une carte, ${fmt(d)} cm représentent ${fmt(Dv)} ${u} en réalité.</p><p>Quelle est l’échelle de cette carte ?</p>`,tasks:[
+  {q:`Convertis ${fmt(Dv)} ${u} en cm.`,a:Dc,hint:convHint2(u),corr:`${fmt(Dv)} ${u} = ${fmt(Dc)} cm.`},
+  {q:`L’échelle s’écrit ${frac('1','<i class="m">n</i>')}. Sur le plan, 1 cm représente <i class="m">n</i> cm en réalité. Calcule ${frac(fmt(Dc),fmt(d))} pour trouver <i class="m">n</i>.`,qAlone:`L’échelle s’écrit ${frac('1','<i class="m">n</i>')}. Combien vaut <i class="m">n</i> ?`,a:n,hint:`Divise ${fmt(Dc)} par ${fmt(d)}.`,corr:`${fmt(Dc)} ÷ ${fmt(d)} = ${fmt(n)}, donc 1 cm représente ${fmt(n)} cm.`}],
+  correction:lines([`${fmt(Dv)} ${u} = ${fmt(Dc)} cm`,`échelle = ${frac('distance sur le plan','distance réelle')} = ${frac(fmt(d),fmt(Dc))} = ${echF(n)}`,box(`L’échelle de la carte est ${echF(n)}.`)]),};
+}
+
+/* Cours : repris de la séance du 17/12 (exercice 3 du brevet 2026) et de l'ancien cours de 4e, scindé par notion. */
+function course(){
+ const gP=graphSvg({kind:'prop',k:1.5,xmax:8,xstep:1,ystep:2,ymax:12,f:x=>1.5*x,pts:[[2,3],[4,6],[6,9],[8,12]],title:'Graphique 1',alt:'Graphique 1 : droite qui passe par l’origine'});
+ const gA=graphSvg({kind:'affine',k:1,b:3,xmax:8,xstep:1,ystep:2,ymax:12,f:x=>x+3,pts:[[0,3],[2,5],[4,7],[6,9],[8,11]],title:'Graphique 2',alt:'Graphique 2 : droite qui ne passe pas par l’origine'});
+ const gC=graphSvg({kind:'curve',xmax:8,xstep:1,ystep:100,ymax:800,f:x=>4/3*Math.PI*x**3,pts:[[2,33.5],[4,268.1],[5,523.6]],xlab:'Rayon (cm)',ylab:'Volume (cm³)',ylabEvery:2,title:'Graphique 3 (brevet 2026)',alt:'Graphique 3 : la courbe du volume d’une boule'});
+ return `<section data-mod="tab"><h3>1. Reconnaître un tableau de proportionnalité</h3>
+<div class="retenir"><b>Définition</b>Deux grandeurs sont <b>proportionnelles</b> quand on passe des valeurs de l’une aux valeurs de l’autre en multipliant toujours par le même nombre. Ce nombre s’appelle le <b>coefficient de proportionnalité</b>.</div>
+<div class="retenir"><b>Méthode</b>Dans chaque colonne, on calcule le quotient de la 2<sup>e</sup> ligne par la 1<sup>re</sup> ligne.<ul><li>Si tous les quotients sont égaux, c’est un tableau de proportionnalité. Le quotient est le coefficient.</li><li>S’il y a deux quotients différents, ce n’est pas un tableau de proportionnalité. On peut s’arrêter.</li></ul></div>
+${tabHtml(null,null,[5,8,14],[12,19.2,33.6])}
+<div class="seyes"><h4>Exemple 1</h4><p>${frac('12','5')} = 2,4</p><p>${frac('19,2','8')} = 2,4</p><p>${frac('33,6','14')} = 2,4</p><p>Les quotients sont tous égaux, donc c’est un tableau de proportionnalité.</p><p><span class="box">Coefficient de proportionnalité : × 2,4</span></p></div>
+${tabHtml(null,null,[8,12,20],[12,18,32])}
+<div class="seyes"><h4>Exemple 2</h4><p>${frac('12','8')} = 1,5</p><p>${frac('18','12')} = 1,5</p><p>${frac('32','20')} = 1,6</p><p>Les quotients ne sont pas tous égaux, donc ce n’est pas un tableau de proportionnalité.</p></div>
+<h4 class="cahier">L’égalité des produits</h4>
+<div class="retenir"><b>Propriété</b>Si le tableau ci-dessous est un tableau de proportionnalité, alors les produits en diagonale sont égaux : <i class="m">a</i> × <i class="m">d</i> = <i class="m">b</i> × <i class="m">c</i>.${tabHtml(null,null,['<i class="m">a</i>','<i class="m">c</i>'],['<i class="m">b</i>','<i class="m">d</i>'])}</div>
+<div class="seyes"><h4>Démonstration</h4><p>Le tableau est un tableau de proportionnalité, donc les quotients sont égaux :</p><p>${frac('<i class="m">b</i>','<i class="m">a</i>')} = ${frac('<i class="m">d</i>','<i class="m">c</i>')}</p><p>On multiplie les deux membres par <span class="op"><i class="m">a</i> × <i class="m">c</i></span> :</p><p>${frac('<i class="m">b</i>','<i class="m">a</i>')} × <span class="op"><i class="m">a</i> × <i class="m">c</i></span> = ${frac('<i class="m">d</i>','<i class="m">c</i>')} × <span class="op"><i class="m">a</i> × <i class="m">c</i></span></p><p><i class="m">b</i> × <i class="m">c</i> = <i class="m">d</i> × <i class="m">a</i></p><p><span class="box"><i class="m">a</i> × <i class="m">d</i> = <i class="m">b</i> × <i class="m">c</i></span></p></div>
+<p>Si les deux produits ne sont pas égaux, ce n’est pas un tableau de proportionnalité. C’est un moyen rapide de le prouver.</p>
+${tabHtml(null,null,[4,10],[9,22])}
+<div class="seyes"><h4>Exemple</h4><p>4 × 22 = 88</p><p>9 × 10 = 90</p><p><span class="box">88 ≠ 90</span> donc ce n’est pas un tableau de proportionnalité.</p></div>
+<div class="retenir"><b>Attention</b>« Quand une grandeur augmente, l’autre augmente aussi » ne suffit pas. Au taxi, le prix augmente avec la distance, mais il y a une prise en charge : 10 km ne coûtent pas 2 fois le prix de 5 km.</div></section>
+<section data-mod="graph"><h3>2. Reconnaître la proportionnalité sur un graphique</h3>
+<div class="retenir"><b>Propriété</b>Une situation de proportionnalité est représentée par des points <b>alignés</b> sur une droite qui <b>passe par l’origine</b> du repère.</div>
+<div class="graphs">${gP}${gA}${gC}</div>
+<div class="seyes"><h4>Exemple 3</h4><p>Graphique 1 : les points sont alignés sur une droite qui passe par l’origine. C’est une situation de proportionnalité.</p><p>Graphique 2 : les points sont alignés, mais la droite ne passe pas par l’origine. Ce n’est pas une situation de proportionnalité.</p><p>Graphique 3 : la courbe passe par l’origine, mais ce n’est pas une droite. Le volume d’une boule n’est pas proportionnel à son rayon.</p></div></section>
+<section data-mod="q4"><h3>3. Calculer une quatrième proportionnelle</h3>
+<p>Dans un tableau de proportionnalité, on connaît trois nombres et on cherche le quatrième. Il y a trois méthodes. La règle de 3 marche toujours : c’est la méthode sûre.</p>
+<div class="retenir"><b class="c-r">① La règle de 3</b>On multiplie les deux nombres voisins de la case vide (sur la même ligne et dans la même colonne), puis on divise par le nombre qui est en diagonale de la case vide.${tabHtml(null,null,['<i class="m">a</i>','<i class="m">c</i>'],['<i class="m">b</i>',null],{q:'<i class="m">x</i>'})}<i class="m">x</i> = ${frac('<i class="m">b</i> × <i class="m">c</i>','<i class="m">a</i>')}</div>
+<p class="small">La règle de 3 vient de l’égalité des produits : <i class="m">a</i> × <i class="m">x</i> = <i class="m">b</i> × <i class="m">c</i>, donc <i class="m">x</i> = ${frac('<i class="m">b</i> × <i class="m">c</i>','<i class="m">a</i>')}.</p>
+<div class="retenir"><b class="c-o">② Le coefficient de proportionnalité</b>On calcule le nombre par lequel on multiplie pour passer d’une ligne à l’autre, puis on multiplie par ce nombre.</div>
+<div class="retenir"><b class="c-v">③ Les propriétés de linéarité</b>Si on multiplie une colonne par un nombre, on obtient une autre colonne. Si on additionne deux colonnes, on obtient une autre colonne.</div>
+<h4 class="cahier">Exemple : la recette</h4>
+<p><i>Pour 4 personnes, il faut 300 g de farine. Quelle masse de farine faut-il pour 12 personnes ?</i></p>
+${tabHtml('Nombre de personnes','Farine (g)',[4,12],[300,null],{q:'<i class="m">x</i>'})}
+<div class="seyes"><h4>Exemple 4</h4><p><span class="c-r">① Avec la règle de 3 :</span> <i class="m">x</i> = ${frac('12 × 300','4')} = ${frac('3 600','4')} = 900</p><p><span class="c-o">② Avec le coefficient :</span> ${frac('300','4')} = 75, donc <i class="m">x</i> = 12 × 75 = 900</p><p><span class="c-v">③ Avec la linéarité :</span> 12 = 4 × <span class="op">3</span>, donc <i class="m">x</i> = 300 × <span class="op">3</span> = 900</p><p><span class="box">Il faut 900 g de farine.</span></p></div>
+<h4 class="cahier">Exercice fait en classe : brevet 2026, exercice 3</h4>
+<p><i>Une boule en plastique a un volume de 65 cm³. Sachant que la masse volumique de ce plastique est égale à 0,9 g/cm³, calculer la masse d’une boule.</i></p>
+<div class="seyes"><h4>Bien rédigé (argumentation à retenir)</h4><p>La masse volumique est un coefficient de proportionnalité liant volume et masse : il y a donc <u>proportionnalité</u> entre la masse et le volume. On en déduit le tableau de proportionnalité suivant :</p>${tabHtml('Volume (cm³)','Masse (g)',[1,65],[0.9,null],{q:'…'})}<p class="small">Coefficient de proportionnalité : × 0,9 g/cm³ (de la 1<sup>re</sup> à la 2<sup>e</sup> ligne).</p><p>On obtient alors :</p><p><span class="c-r">① avec la règle de 3</span> : <i class="m">m</i> = ${frac('65 × 0,9','1')} = <span class="box">58,5 g</span></p><p><span class="c-o">② avec le coefficient de proportionnalité</span> (× 0,9) : <i class="m">m</i> = 65 × 0,9 = <span class="box">58,5 g</span></p><p><span class="c-v">③ avec les propriétés de linéarité</span> (colonnes : × 65) : <i class="m">m</i> = 0,9 × <span class="op">65</span> = <span class="box">58,5 g</span></p></div>
+<div class="retenir"><b>Grandeurs quotients</b>vitesse = ${frac('distance','temps')} ; masse volumique ρ = ${frac('masse','volume')}</div>
+<div class="retenir"><b>Rédaction d’un problème</b><ol><li>Je justifie : « Il y a proportionnalité entre … et … ».</li><li>Je fais le tableau de proportionnalité.</li><li>Je calcule avec la règle de 3, et je conclus par une phrase.</li></ol></div></section>
+<section data-mod="ech"><h3>4. Échelles</h3>
+<div class="retenir"><b>Définition</b>Sur un plan ou une carte à l’échelle, les distances sur le plan sont proportionnelles aux distances réelles. L’échelle est le coefficient de proportionnalité :<br>échelle = ${frac('distance sur le plan','distance réelle')} (les deux distances dans la même unité).</div>
+<p>Une carte à l’échelle ${frac('1','25 000')} : 1 cm sur la carte représente 25 000 cm en réalité, soit 250 m.</p>
+<div class="retenir"><b>Conversions</b>1 m = 100 cm ; 1 km = 1 000 m = 100 000 cm.</div>
+<h4 class="cahier">Calculer une distance réelle</h4>
+<p><i>Sur une carte à l’échelle 1/25 000, deux villages sont à 6,4 cm l’un de l’autre. Quelle est la distance réelle ?</i></p>
+${tabHtml('Distance sur la carte (cm)','Distance réelle (cm)',[1,6.4],[25000,null],{q:'<i class="m">x</i>'})}
+<div class="seyes"><h4>Exemple 5</h4><p><i class="m">x</i> = ${frac('6,4 × 25 000','1')} = 160 000 cm</p><p>160 000 cm = 1,6 km</p><p><span class="box">Les villages sont à 1,6 km l’un de l’autre.</span></p></div>
+<h4 class="cahier">Calculer une distance sur le plan</h4>
+<p><i>Sur la même carte, à quelle distance faut-il placer deux points distants de 2 km en réalité ?</i></p>
+<div class="seyes"><h4>Exemple 6</h4><p>2 km = 200 000 cm</p><p><i class="m">x</i> = ${frac('1 × 200 000','25 000')} = 8 cm</p><p><span class="box">Il faut les placer à 8 cm.</span></p></div>
+<h4 class="cahier">Trouver l’échelle</h4>
+<p><i>Sur une carte, 5 cm représentent 2,5 km. Quelle est l’échelle ?</i></p>
+<div class="seyes"><h4>Exemple 7</h4><p>2,5 km = 250 000 cm</p><p>échelle = ${frac('5','250 000')} = ${frac('1','50 000')}</p><p><span class="box">L’échelle est ${frac('1','50 000')}.</span></p></div></section>`;
+}
+
+const MODULES={
+ tab:{title:'1. Reconnaître un tableau de proportionnalité',desc:'Calculer les quotients colonne par colonne, ou utiliser l’égalité des produits, puis dire si le tableau est un tableau de proportionnalité.',retain:'On calcule, dans chaque colonne, le quotient de la 2<sup>e</sup> ligne par la 1<sup>re</sup>. Si tous les quotients sont égaux, c’est un tableau de proportionnalité et ce quotient est le coefficient. Dans un tableau de proportionnalité, les produits en diagonale sont égaux.',gen:tabExercise,levels:[[1,'1. Un tableau de nombres'],[2,'2. Une situation'],[3,'3. L’égalité des produits']]},
+ graph:{title:'2. Reconnaître sur un graphique',desc:'Dire si un graphique représente une situation de proportionnalité, puis lire une valeur et trouver le coefficient sur une droite qui passe par l’origine.',retain:'Une situation de proportionnalité est représentée par des points alignés sur une droite qui passe par l’origine du repère. Il faut les deux conditions.',gen:graphExercise,levels:[[1,'1. Proportionnel ou non ?'],[2,'2. Lire et calculer']]},
+ q4:{title:'3. Calculer une quatrième proportionnelle',desc:'Les trois méthodes du cahier : la règle de 3, le coefficient de proportionnalité et les propriétés de linéarité, puis des problèmes rédigés.',retain:'Règle de 3 : on multiplie les deux nombres voisins de la case vide, puis on divise par le nombre en diagonale. Dans un problème, on justifie d’abord la proportionnalité, puis on fait le tableau.',gen:q4Exercise,levels:[[1,'1. La règle de 3'],[2,'2. Le coefficient'],[3,'3. La linéarité'],[4,'4. Un problème']]},
+ ech:{title:'4. Échelles',desc:'Comprendre une échelle, calculer une distance réelle ou une distance sur le plan, puis trouver l’échelle d’une carte.',retain:'Échelle = distance sur le plan ÷ distance réelle, dans la même unité. 1/25 000 : 1 cm sur le plan représente 25 000 cm en réalité. 1 m = 100 cm et 1 km = 100 000 cm.',gen:echExercise,levels:[[1,'1. Comprendre l’échelle'],[2,'2. Distance réelle'],[3,'3. Distance sur le plan'],[4,'4. Trouver l’échelle']]}
+};
+
+/* D.S. blancs : deux sujets pour l'évaluation de mi-séquence (A, B : parties 1 à 3) et deux pour l'évaluation de fin
+   de chapitre (C, D : tout le chapitre). Nombres absents du cours et des exemples ; les sujets d'une même évaluation
+   n'ont ni les mêmes tableaux, ni les mêmes graphiques, ni les mêmes problèmes. */
+const DS_LABEL={A:'Mi-séquence · sujet A',B:'Mi-séquence · sujet B',C:'Fin de chapitre · sujet A',D:'Fin de chapitre · sujet B'};
+function dsData(variant){
+ const num=(q,a,c,w)=>({q,a,corr:lines(c),w});
+ const opt=(q,options,a,c,w)=>({q,options,a,corr:lines(c),w});
+ const yn=(q,a,c,w)=>opt(q,['Oui','Non'],a,c,w);
+ const quot=(xs,ys)=>xs.map((x,i)=>`${frac(fmt(ys[i]),fmt(x))} = ${fmt(fix(ys[i]/x))}`);
+ const r3=(name,p,q,r,u)=>{const v=fix(p*q/r);return [`<i class="m">${name}</i> = ${frac(fmt(p)+' × '+fmt(q),fmt(r))} = ${frac(fmt(fix(p*q)),fmt(r))}`,box(`<i class="m">${name}</i> = ${fmt(v)}${u?' '+u:''}`)];};
+ const WHY_G=['La droite ne passe pas par l’origine du repère.','Les points ne sont pas alignés.','La droite ne monte pas assez vite.'];
+ const graphs=specs=>`<div class="graphs">${specs.map((s,i)=>graphSvg({...s,title:'Graphique '+(i+1),alt:'Graphique '+(i+1)})).join('')}</div>`;
+ if(variant==='A'||variant==='B'){
+  const A=variant==='A';
+  const T1=A?[[6,9,15],[14.4,21.6,36]]:[[4,7,10],[10,17.5,26]],T2=A?[[5,8,12],[17.5,28,40.8]]:[[3,8,11],[5.4,14.4,19.8]];
+  const P1=A,P2=!A;/* le tableau 1 est proportionnel dans A, le tableau 2 dans B */
+  const ex1={title:'Tableaux de proportionnalité',pts:4,head:`<p>Pour chaque tableau, dis si c’est un tableau de proportionnalité. Sur ta feuille, justifie avec des calculs : les quotients pour les tableaux 1 et 2, l’égalité des produits pour le tableau 3.</p><p><b>Tableau 1</b></p>${tabHtml(null,null,...T1)}<p><b>Tableau 2</b></p>${tabHtml(null,null,...T2)}<p><b>Tableau 3</b></p>${A?tabHtml(null,null,[5,13],[7.5,19.5]):tabHtml(null,null,[8,11],[9.6,13.1])}`,items:A?[
+    yn('Le tableau 1 est-il un tableau de proportionnalité ?','Oui',[...quot(...T1),'Les quotients sont tous égaux : c’est un tableau de proportionnalité.'],1),
+    num('Quel est le coefficient de proportionnalité du tableau 1 ?',2.4,['Le coefficient est 2,4.'],1),
+    yn('Le tableau 2 est-il un tableau de proportionnalité ?','Non',[...quot(...T2),'Les quotients ne sont pas tous égaux : ce n’est pas un tableau de proportionnalité.'],1),
+    yn('Avec l’égalité des produits, le tableau 3 est-il un tableau de proportionnalité ?','Oui',['Tableau 3 : 5 × 19,5 = 97,5 et 7,5 × 13 = 97,5','Les produits sont égaux, donc c’est un tableau de proportionnalité.'],1)]:[
+    yn('Le tableau 1 est-il un tableau de proportionnalité ?','Non',[...quot(...T1),'Les quotients ne sont pas tous égaux : ce n’est pas un tableau de proportionnalité.'],1),
+    yn('Le tableau 2 est-il un tableau de proportionnalité ?','Oui',[...quot(...T2),'Les quotients sont tous égaux : c’est un tableau de proportionnalité.'],1),
+    num('Quel est le coefficient de proportionnalité du tableau 2 ?',1.8,['Le coefficient est 1,8.'],1),
+    yn('Avec l’égalité des produits, le tableau 3 est-il un tableau de proportionnalité ?','Non',['Tableau 3 : 8 × 13,1 = 104,8 et 9,6 × 11 = 105,6',box('104,8 ≠ 105,6')+' donc ce n’est pas un tableau de proportionnalité.'],1)]};
+  const G=A?[{kind:'affine',k:2,b:2,xmax:8,xstep:1,ystep:2,ymax:18,f:x=>2*x+2,pts:[[0,2],[2,6],[4,10],[6,14],[8,18]]},
+             {kind:'prop',k:2.5,xmax:8,xstep:1,ystep:2,ymax:20,ylabEvery:2,f:x=>2.5*x,pts:[[2,5],[4,10],[6,15],[8,20]]},
+             {kind:'scatter',xmax:8,xstep:1,ystep:2,ymax:16,pts:[[2,3],[4,8],[6,10],[8,15]]}]
+          :[{kind:'curve',xmax:8,xstep:1,ystep:10,ymax:80,f:x=>1.25*x*x,pts:[[2,5],[4,20],[6,45],[8,80]]},
+             {kind:'affine',k:1.5,b:4,xmax:8,xstep:1,ystep:2,ymax:16,f:x=>1.5*x+4,pts:[[0,4],[2,7],[4,10],[6,13],[8,16]]},
+             {kind:'prop',k:3,xmax:8,xstep:1,ystep:4,ymax:24,f:x=>3*x,pts:[[2,6],[4,12],[6,18],[8,24]]}];
+  const pg=A?'Graphique 2':'Graphique 3';
+  const ex2={title:'Graphiques',pts:3,head:`<p>Observe les trois graphiques.</p>${graphs(G)}`,items:A?[
+    opt('Quel graphique représente une situation de proportionnalité ?',['Graphique 1','Graphique 2','Graphique 3'],pg,['Graphique 2 : les points sont alignés sur une droite qui passe par l’origine du repère. C’est une situation de proportionnalité.'],1),
+    opt('Pourquoi le graphique 1 ne représente-t-il pas une situation de proportionnalité ?',WHY_G,WHY_G[0],['Graphique 1 : les points sont alignés, mais la droite ne passe pas par l’origine du repère.'],1),
+    opt('Pourquoi le graphique 3 ne représente-t-il pas une situation de proportionnalité ?',WHY_G,WHY_G[1],['Graphique 3 : les points ne sont pas alignés.'],1)]:[
+    opt('Quel graphique représente une situation de proportionnalité ?',['Graphique 1','Graphique 2','Graphique 3'],pg,['Graphique 3 : les points sont alignés sur une droite qui passe par l’origine du repère. C’est une situation de proportionnalité.'],1),
+    opt('Pourquoi le graphique 1 ne représente-t-il pas une situation de proportionnalité ?',WHY_G,WHY_G[1],['Graphique 1 : la courbe passe par l’origine, mais ce n’est pas une droite : les points ne sont pas alignés.'],1),
+    opt('Pourquoi le graphique 2 ne représente-t-il pas une situation de proportionnalité ?',WHY_G,WHY_G[0],['Graphique 2 : les points sont alignés, mais la droite ne passe pas par l’origine du repère.'],1)]};
+  const X='<i class="m">x</i>',Y='<i class="m">y</i>',Z='<i class="m">z</i>';
+  const ex3=A?{title:'Quatrième proportionnelle',pts:6,head:`<p>Les tableaux suivants sont des tableaux de proportionnalité. Calcule les valeurs manquantes. Sur ta feuille, écris tes calculs.</p><div class="enc-cols"><div>${tabHtml(null,null,[3,7],[8.4,X])}</div><div>${tabHtml(null,null,[12,Y],[30,45])}</div><div>${tabHtml(null,null,[2.5,4],[Z,14])}</div></div>`,items:[
+    num(`<span class="m">${X} = …</span>`,19.6,r3('x',7,8.4,3),2),num(`<span class="m">${Y} = …</span>`,18,r3('y',12,45,30),2),num(`<span class="m">${Z} = …</span>`,8.75,r3('z',2.5,14,4),2)]}
+   :{title:'Quatrième proportionnelle',pts:6,head:`<p>Les tableaux suivants sont des tableaux de proportionnalité. Calcule les valeurs manquantes. Sur ta feuille, écris tes calculs.</p><div class="enc-cols"><div>${tabHtml(null,null,[5,9],[13,X])}</div><div>${tabHtml(null,null,[16,40],[Y,15])}</div><div>${tabHtml(null,null,[0.8,Z],[6,21])}</div></div>`,items:[
+    num(`<span class="m">${X} = …</span>`,23.4,r3('x',9,13,5),2),num(`<span class="m">${Y} = …</span>`,6,r3('y',16,15,40),2),num(`<span class="m">${Z} = …</span>`,2.8,r3('z',0.8,21,6),2)]};
+  const ex4=A?{title:'L’imprimante 3D',pts:7,head:'<p>Au collège, une imprimante 3D fabrique des figurines en plastique. La masse volumique de ce plastique est égale à 1,25 g/cm³. Une figurine a un volume de 48 cm³.</p><p>1. Explique pourquoi on peut utiliser un tableau de proportionnalité. 2. Calcule la masse d’une figurine. 3. Une bobine contient 1 kg de plastique. Combien de figurines entières peut-on imprimer avec une bobine ?</p>',items:[
+    opt('1. Pourquoi peut-on utiliser un tableau de proportionnalité ?',['La masse volumique est un coefficient de proportionnalité : la masse est proportionnelle au volume.',...WRONG_WHY],'La masse volumique est un coefficient de proportionnalité : la masse est proportionnelle au volume.',['La masse volumique est un coefficient de proportionnalité liant volume et masse : il y a donc proportionnalité entre la masse et le volume.'],2),
+    {q:'2. La masse d’une figurine, en g :',a:60,corr:`<p>On en déduit le tableau de proportionnalité suivant :</p>${tabHtml('Volume (cm³)','Masse (g)',[1,48],[1.25,null],{q:'…'})}`+lines([`<i class="m">m</i> = ${frac('48 × 1,25','1')} = 60`,box('Une figurine pèse 60 g.')]),w:2.5},
+    {q:'3. Le nombre de figurines entières :',a:16,corr:lines(['1 kg = 1 000 g'])+tabHtml('Masse (g)','Nombre de figurines',[60,1000],[1,null],{q:'…'})+lines([`${frac('1 000 × 1','60')} ≈ 16,7`,'On ne peut imprimer que des figurines entières.',box('On peut imprimer 16 figurines.')]),w:2.5}]}
+   :{title:'La pâte à crêpes',pts:7,head:'<p>Pour faire de la pâte à crêpes pour 6 personnes, il faut 420 g de farine et 1,2 L de lait.</p><p>1. Explique pourquoi on peut utiliser un tableau de proportionnalité. 2. Quelle masse de farine faut-il pour 10 personnes ? 3. Quel volume de lait faut-il pour 10 personnes ? 4. Avec 1,4 kg de farine, pour combien de personnes peut-on faire de la pâte ?</p>',items:[
+    opt('1. Pourquoi peut-on utiliser un tableau de proportionnalité ?',['Les quantités sont proportionnelles au nombre de personnes : il en faut autant pour chaque personne.',...WRONG_WHY],'Les quantités sont proportionnelles au nombre de personnes : il en faut autant pour chaque personne.',['Les quantités de farine et de lait sont proportionnelles au nombre de personnes.'],2),
+    {q:'2. La masse de farine pour 10 personnes, en g :',a:700,corr:tabHtml('Nombre de personnes','Farine (g)',[6,10],[420,null],{q:'…'})+lines([`${frac('10 × 420','6')} = ${frac('4 200','6')} = 700`,box('Il faut 700 g de farine.')]),w:2},
+    {q:'3. Le volume de lait pour 10 personnes, en L :',a:2,corr:tabHtml('Nombre de personnes','Lait (L)',[6,10],[1.2,null],{q:'…'})+lines([`${frac('10 × 1,2','6')} = ${frac('12','6')} = 2`,box('Il faut 2 L de lait.')]),w:1.5},
+    {q:'4. Le nombre de personnes avec 1,4 kg de farine :',a:20,corr:lines(['1,4 kg = 1 400 g'])+tabHtml('Nombre de personnes','Farine (g)',[6,null],[420,1400],{q:'…'})+lines([`${frac('6 × 1 400','420')} = ${frac('8 400','420')} = 20`,box('On peut faire de la pâte pour 20 personnes.')]),w:1.5}]};
+  return [ex1,ex2,ex3,ex4];
+ }
+ const C=variant==='C';
+ const ex1={title:'Situations de proportionnalité',pts:3,head:'<p>Pour a) et b), dis si les deux grandeurs sont proportionnelles et justifie en une phrase sur ta feuille. Pour c), écris tes calculs.</p>',items:C?[
+   yn('a) Un croissant coûte 1,10 €. Le prix payé est-il proportionnel au nombre de croissants achetés ?','Oui',['a) Oui : chaque croissant coûte le même prix, on multiplie toujours par 1,10.'],1),
+   yn('b) Une plateforme de vidéos fait payer 10 € d’inscription, puis 8 € par mois. Le prix payé est-il proportionnel au nombre de mois ?','Non',['b) Non : il faut payer les 10 € d’inscription en plus. Pour 1 mois on paie 18 €, pour 2 mois 26 € et non 36 €.'],1),
+   yn(`c) Avec l’égalité des produits, dis si ce tableau est un tableau de proportionnalité.${tabHtml(null,null,[7,12],[9.8,16.9])}`,'Non',['c) 7 × 16,9 = 118,3 et 9,8 × 12 = 117,6',box('118,3 ≠ 117,6')+' donc ce n’est pas un tableau de proportionnalité.'],1)]:[   yn('a) À la station, le prix d’un litre d’essence est fixe. Le prix payé est-il proportionnel au nombre de litres ?','Oui',['a) Oui : chaque litre coûte le même prix.'],1),
+   yn('b) Un taxi fait payer 3,50 € de prise en charge, puis 1,90 € par kilomètre. Le prix de la course est-il proportionnel à la distance ?','Non',['b) Non : il faut payer la prise en charge en plus. Pour 1 km on paie 5,40 €, pour 2 km 7,30 € et non 10,80 €.'],1),
+   yn(`c) Avec l’égalité des produits, dis si ce tableau est un tableau de proportionnalité.${tabHtml(null,null,[6,14],[10.5,24.5])}`,'Oui',['c) 6 × 24,5 = 147 et 10,5 × 14 = 147','Les produits sont égaux, donc c’est un tableau de proportionnalité.'],1)]};
+ const g=C?{k:4.5,ystep:3,ymax:36,xl:'Masse (kg)',yl:'Prix (€)',x0:4,y0:18,x1:15,y1:67.5,what:'le prix payé, en €, en fonction de la masse de cerises achetée, en kg',Q:'le prix de 4 kg de cerises, en €',Q2:'le prix de 15 kg de cerises, en €',u:'€',c2:'Pour 4 kg, on lit 18 €.'}
+  :{k:12,ystep:12,ymax:96,xl:'Durée (min)',yl:'Volume (L)',x0:3,y0:36,x1:25,y1:300,what:'le volume d’eau, en L, versé dans une piscine en fonction de la durée de remplissage, en min',Q:'le volume d’eau versé en 3 minutes, en L',Q2:'le volume d’eau versé en 25 minutes, en L',u:'L',c2:'Pour 3 min, on lit 36 L.'};
+ const ex2={title:'Lire un graphique',pts:3,head:`<p>Le graphique représente ${g.what}.</p>${graphSvg({kind:'prop',k:g.k,xmax:8,xstep:1,ystep:g.ystep,ymax:g.ymax,f:x=>g.k*x,pts:[[g.x0,g.y0]],xlab:g.xl,ylab:g.yl,ylabEvery:C?2:1,alt:'Droite qui passe par l’origine'})}`,items:[
+   opt('a) Ce graphique représente-t-il une situation de proportionnalité ?',G_OPTS,G_OPTS[0],['a) Les points sont alignés sur une droite qui passe par l’origine du repère : c’est une situation de proportionnalité.'],1),
+   num(`b) Lis sur le graphique ${g.Q}.`,g.y0,['b) '+g.c2],1),
+   num(`c) Calcule ${g.Q2}.`,g.y1,[`c) Coefficient : ${frac(fmt(g.y0),fmt(g.x0))} = ${fmt(g.k)}`,`${fmt(g.x1)} × ${fmt(g.k)} = ${fmt(g.y1)}`,box(`${fmt(g.y1)} ${g.u}`)],1)]};
+ const t=C?{l1:'Nombre de stylos',l2:'Prix (€)',x:[6,18,24,10],p:7.2,k:1.2,m:3}:{l1:'Nombre de places de concert',l2:'Prix (€)',x:[4,12,16,7],p:34,k:8.5,m:3};
+ const A3=fix(t.p*t.m),B3=fix(t.p+A3),C3=fix(t.x[3]*t.p/t.x[0]);
+ const ex3={title:'Trois méthodes',pts:5,head:`<p>Le prix payé est proportionnel au nombre de ${C?'stylos':'places'}.</p>${tabHtml(t.l1,t.l2,t.x,[t.p,'<i class="m">a</i>','<i class="m">b</i>','<i class="m">c</i>'])}<p>a) Calcule <i class="m">a</i> avec les propriétés de linéarité (multiplication). b) Calcule <i class="m">b</i> avec les propriétés de linéarité (addition). c) Calcule <i class="m">c</i> avec la règle de 3.</p>`,items:[
+   num('<span class="m"><i class="m">a</i> = …</span>',A3,[`a) ${t.x[1]} = ${t.x[0]} × <span class="op">${t.m}</span>, donc <i class="m">a</i> = ${fmt(t.p)} × <span class="op">${t.m}</span> = ${fmt(A3)}`],1.5),
+   num('<span class="m"><i class="m">b</i> = …</span>',B3,[`b) ${t.x[2]} = ${t.x[0]} + ${t.x[1]}, donc <i class="m">b</i> = ${fmt(t.p)} + ${fmt(A3)} = ${fmt(B3)}`],1.5),
+   num('<span class="m"><i class="m">c</i> = …</span>',C3,['c) '+r3('c',t.x[3],t.p,t.x[0])[0],box(`<i class="m">c</i> = ${fmt(C3)} €`)],2)]};
+ const ex4={title:'Échelles',pts:5,head:C?`<p>Une carte de randonnée est à l’échelle ${frac('1','20 000')}.</p><p>a) Que représente 1 cm sur la carte, en m ? b) Sur la carte, le refuge est à 7,5 cm du parking. Quelle est la distance réelle, en km ? c) Le lac est à 3,6 km du parking. À quelle distance du parking est-il sur la carte, en cm ?</p>`:`<p>Une carte routière est à l’échelle ${frac('1','200 000')}.</p><p>a) Que représente 1 cm sur la carte, en km ? b) Sur la carte, deux villes sont à 4,5 cm l’une de l’autre. Quelle est la distance réelle, en km ? c) Sur une autre carte, 4 cm représentent 400 m. L’échelle de cette carte s’écrit ${frac('1','<i class="m">n</i>')} : combien vaut <i class="m">n</i> ?</p>`,items:C?[
+   num('a) 1 cm sur la carte représente, en m :',200,['a) 1 cm sur la carte représente 20 000 cm en réalité, soit 200 m.'],1),
+   num('b) La distance réelle, en km :',1.5,['b)'])  ,
+   num('c) La distance sur la carte, en cm :',18,['c)'])]:[
+   num('a) 1 cm sur la carte représente, en km :',2,['a) 1 cm sur la carte représente 200 000 cm en réalité, soit 2 km.'],1),
+   num('b) La distance réelle, en km :',9,['b)']),
+   num('c) <i class="m">n</i> = …',10000,['c)'])]};
+ /* corrections détaillées des échelles */
+ if(C){ex4.items[1].corr=`<p>b)</p>${tabHtml('Carte (cm)','Réel (cm)',[1,7.5],[20000,null],{q:'…'})}`+lines([`${frac('7,5 × 20 000','1')} = 150 000 cm`,'150 000 cm = 1,5 km',box('Le refuge est à 1,5 km du parking.')]);ex4.items[1].w=2;
+  ex4.items[2].corr=lines(['c) 3,6 km = 360 000 cm'])+tabHtml('Carte (cm)','Réel (cm)',[1,null],[20000,360000],{q:'…'})+lines([`${frac('1 × 360 000','20 000')} = 18 cm`,box('Sur la carte, le lac est à 18 cm du parking.')]);ex4.items[2].w=2;}
+ else{ex4.items[1].corr=`<p>b)</p>${tabHtml('Carte (cm)','Réel (cm)',[1,4.5],[200000,null],{q:'…'})}`+lines([`${frac('4,5 × 200 000','1')} = 900 000 cm`,'900 000 cm = 9 km',box('Les deux villes sont à 9 km l’une de l’autre.')]);ex4.items[1].w=2;
+  ex4.items[2].corr=lines(['c) 400 m = 40 000 cm',`échelle = ${frac('4','40 000')} = ${frac('1','10 000')}`,box('<i class="m">n</i> = 10 000 : l’échelle est 1/10 000.')]);ex4.items[2].w=2;}
+ const ex5=C?{title:'Le cube en aluminium',pts:4,head:'<p>La masse volumique de l’aluminium est égale à 2,7 g/cm³.</p><p>a) Calcule le volume d’un cube en aluminium de 4 cm d’arête. b) Calcule la masse de ce cube. c) Une plaque en aluminium pèse 540 g. Quel est son volume ?</p>',items:[
+   num('a) Le volume du cube, en cm³ :',64,['a) V = 4 × 4 × 4 = 64 cm³'],1),
+   {q:'b) La masse du cube, en g :',a:172.8,corr:'<p>b) La masse volumique est un coefficient de proportionnalité : la masse est proportionnelle au volume.</p>'+tabHtml('Volume (cm³)','Masse (g)',[1,64],[2.7,null],{q:'…'})+lines([`<i class="m">m</i> = ${frac('64 × 2,7','1')} = 172,8`,box('Le cube pèse 172,8 g.')]),w:2},
+   {q:'c) Le volume de la plaque, en cm³ :',a:200,corr:tabHtml('Volume (cm³)','Masse (g)',[1,null],[2.7,540],{q:'…'})+lines([`c) V = ${frac('1 × 540','2,7')} = 200`,box('La plaque a un volume de 200 cm³.')]),w:1}]}
+  :{title:'La peinture',pts:4,head:'<p>Un pot de 2,5 L de peinture permet de peindre 30 m² de mur. La surface peinte est proportionnelle au volume de peinture.</p><p>a) Quelle surface peut-on peindre avec 4 L ? b) Quel volume de peinture faut-il pour peindre 75 m² ?</p>',items:[
+   {q:'a) La surface, en m² :',a:48,corr:tabHtml('Peinture (L)','Surface (m²)',[2.5,4],[30,null],{q:'…'})+lines([`a) ${frac('4 × 30','2,5')} = ${frac('120','2,5')} = 48`,box('On peut peindre 48 m².')]),w:2},
+   {q:'b) Le volume de peinture, en L :',a:6.25,corr:tabHtml('Peinture (L)','Surface (m²)',[2.5,null],[30,75],{q:'…'})+lines([`b) ${frac('2,5 × 75','30')} = ${frac('187,5','30')} = 6,25`,box('Il faut 6,25 L de peinture.')]),w:2}]};
+ return [ex1,ex2,ex3,ex4,ex5];
+}
+
+/* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app).
+   On compte les exercices finis dans « Je m'entraîne seul » (et ceux réussis sans erreur),
+   et la dernière note provisoire de chaque D.S. blanc. Le code résume ce travail pour le professeur. */
+function makeSuivi(app,prefix,modules){
+ const KEY=app+'-suivi',B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ st.m=st.m||{};st.ds=st.ds||{};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+ const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
+ const nf=x=>String(x).replace('.',',');
+ const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
+ function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);
+  modules.forEach(([k],i)=>{const r=st.m[k];if(r&&r[0])b+=String(i)+'M'+B36(r[0])+B36(r[1]);});
+  Object.keys(st.ds).sort().forEach(s=>{const d=st.ds[s];b+='D'+s+B36(Math.round(d.n*2))+B36(Math.round(d.max*2));});
+  return (prefix+b+B36(sum(b))).match(/.{1,6}/g).join('-');}
+ function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(prefix)||s.length<prefix.length+4)return null;
+  const b=s.slice(prefix.length,-2);if(sum(b)!==parseInt(s.slice(-2),36))return null;
+  const out={date:new Date(Date.UTC(2026,0,1)+parseInt(b.slice(0,2),36)*864e5),m:{},ds:{}};
+  for(let i=2;i+6<=b.length;i+=6){const e=b.slice(i,i+6);
+   if(e[0]==='D')out.ds[e[1]]={n:parseInt(e.slice(2,4),36)/2,max:parseInt(e.slice(4,6),36)/2};
+   else{const mod=modules[+e[0]];if(!mod||e[1]!=='M')return null;out.m[mod[0]]=[parseInt(e.slice(2,4),36),parseInt(e.slice(4,6),36)];}}
+  return out;}
+ function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
+  const ds=Object.keys(d.ds).sort().map(s=>`${DS_LABEL[s]||'Sujet '+s} : ${nf(d.ds[s].n)} / ${nf(d.ds[s].max)}`).join(' ; ');
+  return `<table class="suivi-t"><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${rows}</table><p>Dernière note provisoire au D.S. blanc : ${ds||'pas encore de D.S. vérifié'}.</p>`;}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:#7a3f98;font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed #1d3a8a;border-radius:8px;background:#fff;margin:.3em .5em .3em 0}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}.suivi input[type=text]{font:inherit;padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;min-width:0;width:16em;max-width:100%}.suivi .suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}.suivi .suivi-bad{color:#b8322a}';document.head.append(c);}
+ return {
+  done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
+  ds(s,n,max){st.ds[s]={n:Math.round(n*2)/2,max};save();},
+  status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
+  box(){const sec=document.createElement('section');sec.className='card suivi';const c=code();
+   sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait dans « Je m’entraîne seul », partie par partie, et ma dernière note provisoire au D.S. blanc.</p>${table(st)}
+    <p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
+    <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
+    <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${prefix}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
+    <p class="suivi-st">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+   const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+   $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
+   $s('read').addEventListener('click',()=>{const d=decode($s('in').value);$s('out').innerHTML=d?`<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>`+table(d):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
+   let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{}};save();sec.replaceWith(this.box());});
+   return sec;}
+ };
+}
+const SUIVI=makeSuivi('proportionnalite','PR',[['tab','1. Reconnaître un tableau'],['graph','2. Reconnaître sur un graphique'],['q4','3. Quatrième proportionnelle'],['ech','4. Échelles']]);
+const VIEW={page:'home',mode:'exemple',level:1};
+function go(id){if(id!==VIEW.page)VIEW.level=1;VIEW.page=id;render();window.scrollTo({top:0});}
+function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}
+/* Modelage : toutes les étapes, avec la réponse et l'explication. Pratique guidée : les mêmes étapes, avec l'aide affichée.
+   Pratique autonome : la question finale seulement. Dans les deux pratiques : deux essais, puis la correction. */
+function renderExercise(parent,ex){
+ const alone=VIEW.mode==='seul';
+ if(alone)parent.append(dom('p','small','Écris les étapes du calcul sur ton cahier, puis saisis seulement ta réponse.'));
+ parent.append(dom('div','exo-head',ex.head));const box=dom('div','steps');parent.append(box);
+ const tasks=alone?[ex.tasks.at(-1)]:ex.tasks;
+ let step=0,allFirst=true;
+ function next(){
+  if(step>=tasks.length){if(alone)SUIVI.done(VIEW.page,allFirst);parent.append(dom('div','seyes','<h4>Correction rédigée</h4>'+ex.correction));parent.append(button('Nouvel exercice',render));return;}
+  const t=tasks[step++],q=alone&&t.qAlone?t.qAlone:t.q;const single=tasks.length===1;const row=dom('div','step',(single?'':`<div class="step-n">Étape ${step} sur ${tasks.length}</div>`)+`<div class="step-q">${q}</div>`);box.append(row);
+  if(VIEW.mode==='exemple'){row.classList.add('done');row.append(dom('div','model-a',answer(t)),dom('div','model-e',t.corr));row.append(button(step<tasks.length?'Étape suivante':'Voir la rédaction',()=>{row.querySelector('button').remove();next();}));return;}
+  if(VIEW.mode==='aide'&&t.hint)row.append(dom('p','small aide','<b>Aide :</b> '+t.hint));
+  const area=dom('div','step-a'),feedback=dom('div','fb');feedback.setAttribute('aria-live','polite');row.append(area,feedback);let input;
+  if(t.options){input=dom('select');input.append(new Option('Choisir une réponse',''));for(const o of (t.options.length>2?shuffle(t.options):t.options))input.append(new Option(o,o));}
+  else {input=dom('input');input.type='text';input.className='eq-input';input.autocomplete='off';input.inputMode='text';input.placeholder='Nombre';}
+  input.setAttribute('aria-label','Réponse à l’étape '+step);let tries=0;
+  const valid=button('Valider',()=>{
+   if(!input.value.trim()){feedback.className='fb warn';feedback.textContent='Donne une réponse avant de valider.';return;}
+   if(!t.options&&parseNum(input.value)===null){feedback.className='fb warn';feedback.textContent='Écris un nombre, par exemple 12 ou 2,5.';return;}
+   const ok=correct(input.value,t.a);tries++;if(!ok)allFirst=false;
+   if(!ok&&tries<2){feedback.className='fb warn';feedback.textContent=VIEW.mode==='aide'&&t.hint?'Ce n’est pas encore juste. Relis l’aide, puis fais un deuxième essai.':'Ce n’est pas encore juste. Vérifie tes calculs, puis fais un deuxième essai.';input.classList.add('bad');return;}
+   input.classList.remove('bad');input.disabled=true;valid.disabled=true;row.classList.add(ok?'done':'missed');feedback.className='fb '+(ok?'ok':'ko');feedback.innerHTML=`<b>${ok?'C’est juste.':'La bonne réponse est '+answer(t)+'.'}</b> ${t.corr}`;row.append(button('Continuer',()=>{row.querySelectorAll('button').forEach(b=>b.remove());next();}));
+  });input.addEventListener('keydown',e=>{if(e.key==='Enter')valid.click();});area.append(input,valid);
+ }
+ next();
+}
+function dsKeep(paper,key){const els=()=>[...paper.querySelectorAll('input,select,textarea')].filter(e=>!['button','hidden','submit'].includes(e.type));
+ try{const v=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(v))els().forEach((e,i)=>{if(i>=v.length)return;if(e.type==='radio'||e.type==='checkbox')e.checked=!!v[i];else e.value=v[i]==null?'':v[i];});}catch(e){}
+ let dead=false;const save=()=>setTimeout(()=>{if(dead)return;try{localStorage.setItem(key,JSON.stringify(els().map(e=>e.type==='radio'||e.type==='checkbox'?e.checked:e.value)));}catch(e){}},0);
+ ['input','change','click'].forEach(ev=>paper.addEventListener(ev,save));
+ return ()=>{dead=true;try{localStorage.removeItem(key);}catch(e){}};}
+function dsNote(n,total){return String(Math.round(n*2)/2).replace('.',',')+' / '+total;}
+function renderDS(){
+ const main=$('#app');main.append(dom('h2','ttl','<span>5. D.S. blanc</span>'));const variant=VIEW.variant||'A';
+ for(const [lab,vs] of [['Évaluation de mi-séquence (parties 1 à 3)',['A','B']],['Évaluation de fin de chapitre (tout le chapitre)',['C','D']]]){
+  main.append(dom('p','ds-group',lab));const bar=dom('div','subtabs');for(const v of vs)bar.append(button(DS_LABEL[v].split(' · ')[1].replace('sujet','Sujet'),()=>{VIEW.variant=v;render();},variant===v?'on':''));main.append(bar);}
+ main.append(button('Imprimer le sujet',()=>window.print(),'btn light'));
+ const exos=dsData(variant),total=exos.reduce((s,e)=>s+e.pts,0),mid=variant==='A'||variant==='B';
+ const paper=dom('div','card ds');paper.append(dom('h3','ds-title','D.S. blanc · Proportionnalité · '+DS_LABEL[variant]),dom('p','',(mid?'Ce sujet porte sur les parties 1 à 3 : reconnaître la proportionnalité dans un tableau et sur un graphique, et calculer une quatrième proportionnelle. Durée conseillée 30 minutes.':'Ce sujet porte sur tout le chapitre, échelles comprises. Durée conseillée 55 minutes.')+' La calculatrice est autorisée. Rédige toutes tes réponses sur une feuille : les calculs, le tableau de proportionnalité et une phrase de conclusion. Le D.S. est noté sur '+total+' points.'),dom('p','consigne','Quand tu as fini, écris seulement les résultats dans les cases, puis vérifie.'));main.append(paper);const controls=[],corrs=[];
+ const LET='abcdefghijkl';
+ exos.forEach((ex,ei)=>{
+  const block=dom('section','ds-exo',`<h3>Exercice ${ei+1} · ${ex.title} <span class="small">(${String(ex.pts).replace('.',',')} points)</span></h3>${ex.head}`);paper.append(block);
+  ex.items.forEach((t,qi)=>{
+   const id=`ds-${ei}-${qi}`,row=dom('div','ds-item'),ans=dom('div','ds-ans');row.append(dom('div','ds-q',t.q),ans);block.append(row);let get,fields;
+   if(t.options){const g=dom('div','ds-radios');g.setAttribute('role','radiogroup');g.setAttribute('aria-label','Réponse '+(ei+1)+(ex.items.length>1?LET[qi]:''));for(const o of t.options){const l=dom('label'),r=dom('input');r.type='radio';r.name=id;r.value=o;l.append(r);l.insertAdjacentHTML('beforeend',' '+o);g.append(l);}ans.append(g);get=()=>{const c=g.querySelector('input:checked');return c?c.value:'';};fields=[...g.querySelectorAll('input')];}
+   else{const lab=dom('label','ds-lab','Résultat'),input=dom('input','eq-input');input.type='text';input.id=id;input.autocomplete='off';input.placeholder='Nombre';lab.htmlFor=input.id;ans.append(lab,input);get=()=>input.value;fields=[input];}
+   controls.push({t,ans,get,fields,w:t.w??ex.pts/ex.items.length});
+  });
+  const corr=dom('div','seyes ds-corr');corr.hidden=true;corr.innerHTML=`<h4>Correction de l’exercice ${ei+1}</h4>`+ex.items.filter(t=>t.corr).map(t=>t.corr).join('');block.append(corr);corrs.push(corr);
+ });
+ const clear=dsKeep(paper,'proportionnalite-ds-'+variant);
+ const end=button('Vérifier mes résultats et afficher la correction',()=>{let score=0,note=0;setTimeout(()=>SUIVI.ds(variant,note,total));for(const{t,ans,get,fields,w}of controls){const ok=correct(get(),t.a);if(ok){score++;note+=w;}fields.forEach(f=>f.disabled=true);if(t.options)ans.querySelectorAll('label').forEach(l=>{if(l.querySelector('input').value===t.a)l.classList.add('good');});ans.append(dom('span',ok?'okm':'kom',ok?' Juste.':' La bonne réponse est '+answer(t)+'.'));}corrs.forEach(c=>c.hidden=false);
+  const sum=dom('div','corrige',`<b>Note provisoire : ${dsNote(note,total)}</b> (${score} résultat${score>1?'s':''} juste${score>1?'s':''} sur ${controls.length}).<p>Cette note ne compte que tes résultats. Ta vraie note dépend aussi de ta rédaction : la phrase qui justifie la proportionnalité, le tableau, les calculs et la phrase de conclusion. Compare ta feuille avec la correction de chaque exercice.</p>`);sum.append(button('Effacer mes réponses et recommencer',()=>{clear();render();window.scrollTo({top:0});},'btn light'));end.replaceWith(sum);paper.prepend(dom('div','corrige',`<b>Note provisoire : ${dsNote(note,total)}</b> (${score} sur ${controls.length} résultats justes). La correction est sous chaque exercice, et le détail en bas de la page.`));});
+ paper.append(end);
+}
+function render(){
+ const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
+ if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Proportionnalité</span>'),dom('div','card',$('#course-source').innerHTML));return;}
+ if(VIEW.page==='ds'){renderDS();return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Deux grandeurs sont proportionnelles quand on multiplie toujours par le même nombre, le coefficient de proportionnalité. Pour calculer une valeur manquante, la règle de 3 marche toujours.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>5. D.S. blanc</h2><p>Deux sujets pour l’évaluation de mi-séquence (parties 1 à 3) et deux sujets pour l’évaluation de fin de chapitre. Tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
+ const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
+ if(VIEW.mode!=='seul'){const part=$('#course-source').content.querySelector(`[data-mod="${VIEW.page}"]`);if(part){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');det.append(part.cloneNode(true));main.append(det);}main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
+ if(mod.levels){const levels=dom('div','levels');for(const[n,label]of mod.levels)levels.append(button(label,()=>{VIEW.level=n;render();},VIEW.level===n?'on':''));main.append(levels);}
+ const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.gen(VIEW.level,VIEW.mode==='exemple'));
+}
+$('#course-source').innerHTML=course();
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
+})();
+</script>
+<script>
+/* Charte : dans le texte courant, la lettre x (seule ou après un chiffre : 3x, x²),
+   la lettre f seule et g, h, p suivies d'une parenthèse sont des lettres mathématiques.
+   On les affiche en italique STIX pour ne pas confondre x avec le signe ×.
+   Le texte déjà en italique (<i>), le SVG et les champs de saisie ne sont pas touchés. */
+(() => {
+  "use strict";
+  const RE = /(^|[^\p{L}\p{M}])(x|f|[ghp](?=\())(?![\p{L}\p{M}])/gu;
+  const SKIP = "i, em, svg, code, pre, script, style, textarea, select, option, title, [contenteditable], .no-math";
+  function fix(text) {
+    const parent = text.parentElement;
+    if (!parent || parent.closest(SKIP)) return;
+    const value = text.data;
+    RE.lastIndex = 0;
+    if (!RE.test(value)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    value.replace(RE, (all, before, letter, offset) => {
+      const start = offset + before.length;
+      if (start > last) frag.append(value.slice(last, start));
+      const i = document.createElement("i");
+      i.className = "m";
+      i.textContent = letter;
+      frag.append(i);
+      last = start + letter.length;
+      return all;
+    });
+    if (last < value.length) frag.append(value.slice(last));
+    text.replaceWith(frag);
+  }
+  function scan(root) {
+    if (root.nodeType === Node.TEXT_NODE) { fix(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") fix(r.target);
+      else r.addedNodes.forEach(scan);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body></html>

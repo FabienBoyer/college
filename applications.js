@@ -47,13 +47,13 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-16";
+window.MISE_A_JOUR = "2026-12-17";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
  * « Chapitre en cours ». Mettre le numero du chapitre, ou supprimer la ligne.
  */
-window.CHAPITRE_EN_COURS = { "6e": 5, "4e": 4, "3e": 5 };
+window.CHAPITRE_EN_COURS = { "6e": 5, "4e": 5, "3e": 5 };
 
 window.APPLICATIONS_ELEVES = [
   {
@@ -205,6 +205,16 @@ window.APPLICATIONS_ELEVES = [
     description: "Les carrés et les racines carrées, l’hypoténuse, puis le théorème de Pythagore pour calculer une longueur dans un triangle rectangle, avec la rédaction du cahier, et des problèmes à plusieurs triangles. Un des D.S. blancs a la même forme que le D.S. de la classe.",
     parties: ["Cours", "1. Carrés et racines", "2. Hypoténuse", "3. Calculer l’hypoténuse", "4. Calculer un côté", "5. Problèmes", "6. D.S. blanc"],
     url: "apps/pythagore.html"
+  },
+  {
+    numero: 5,
+    titre: "Proportionnalité",
+    ajout: "2026-12-17",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Reconnaître la proportionnalité dans un tableau et sur un graphique, calculer une quatrième proportionnelle avec la règle de 3, le coefficient ou la linéarité, puis les échelles. Deux D.S. blancs pour l’évaluation de mi-séquence et deux pour la fin du chapitre.",
+    parties: ["Cours", "1. Tableaux", "2. Graphiques", "3. Quatrième proportionnelle", "4. Échelles", "5. D.S. blanc"],
+    url: "apps/proportionnalite.html"
   },
   {
     titre: "Révisions des épreuves communes n° 1",
