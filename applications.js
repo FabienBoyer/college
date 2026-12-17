@@ -216,6 +216,16 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/proportionnalite.html"
   },
   {
+    numero: 6,
+    titre: "Fractions (1)",
+    ajout: "2026-12-17",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Le quotient et le signe d’une fraction, les fractions égales et la simplification, puis comparer, ranger et encadrer. Additionner et soustraire des fractions, avec des nombres relatifs, et résoudre des problèmes. Deux D.S. blancs sans calculatrice.",
+    parties: ["Cours", "1. Quotients et signes", "2. Égalités et simplification", "3. Comparer et encadrer", "4. Additionner", "5. Soustraire", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fractions-1.html"
+  },
+  {
     titre: "Révisions des épreuves communes n° 1",
     titreCourt: "Révisions n° 1",
     ajout: "2026-12-01",

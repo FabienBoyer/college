@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 6 : Fractions (1) – Je prépare mon D.S.</title>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#7a3f98; --margin:#cfb5df;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text); background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible", "STIX Two Text", "Segoe UI", system-ui, sans-serif;
+}
+.m,.frac,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.m{font-size:1.08em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700;letter-spacing:.2px}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);
+  padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em;color:var(--text)}
+.home .card{display:flex;flex-direction:column}.home .card>button,.home .card>.btn{margin-top:auto;align-self:flex-start}.home .card p.suivi-st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted,#5b6478)}.home .card p.suivi-st+button,.home .card p.suivi-st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.consigne{margin:.2em 0 .6em}
+.question{margin:.6em 0;font-weight:700;color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:6px auto 4px}
+.step{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--line);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.step.done{border-left-color:var(--ok)}
+.step.missed{border-left-color:#e0a63a}
+.step-n{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.step-q{margin:.15em 0 .45em}
+.step-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{font:inherit;text-align:left;background:#fff;color:var(--text);border:2px solid #cfd8ea;border-radius:8px;padding:.45em .8em;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink2)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.col{flex-direction:column;align-items:stretch}
+.col>.btn{align-self:flex-start}
+.unit{color:var(--muted)}
+select{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.25em .35em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+select.bad{border-color:var(--ko)}
+.fb{margin-top:.5em;border-radius:6px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:#123d28;padding:.45em .7em}
+.fb.ko{background:var(--kobg);color:#5c1712;padding:.45em .7em}
+.fb.warn{background:var(--warnbg);color:#4a3300;padding:.45em .7em}
+.fb .btn{margin-top:.5em}
+.model-a{color:var(--ink);font-weight:700;margin:.2em 0}
+.model-e{color:var(--text);background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.corrige{margin:1em 0;border:2px solid var(--ink);border-radius:8px;padding:.7em 1em;background:#fff;color:var(--ink)}
+.corrige h4{margin:0 0 .4em;color:var(--red)}
+.corrige p{margin:.3em 0}
+.box{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:.1em .5em;margin-top:.2em;font-weight:700}
+.endmsg{margin:.8em 0 .2em;font-weight:700;color:var(--ink)}
+
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:1.02em;line-height:1.2}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.small{font-size:.9rem;color:var(--muted)}
+/* Correction sur papier Seyès (grands carreaux : interligne 8 px, ligne principale tous les 32 px) */
+.seyes{margin:1em 0;position:relative;color:#1d3a8a;background-color:#fff;border:1px solid #d6ddec;border-radius:4px;
+  padding:32px 18px 32px 64px;font-family:"Playwrite FR Moderne","Segoe Script","Comic Sans MS",cursive;font-size:15px;line-height:32px;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),
+    repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 var(--sy,6px)}
+.seyes h4{margin:0 0 32px;color:var(--red);font-weight:400;font-size:17px;line-height:32px;display:inline-block;border-bottom:1.5px solid var(--red);line-height:30px}
+.seyes p{margin:0;line-height:32px}
+.seyes p:has(.frac){line-height:64px;padding:16px 0}
+.seyes .frac{line-height:1.15;vertical-align:middle}
+.seyes b{font-weight:600}
+.seyes .m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.38em}
+.seyes .frac{font-size:1.3em}
+.seyes .frac .m{font-size:1em}.seyes p.verif{text-decoration:underline;text-underline-offset:4px}.seyes p i.m{font-size:1em}
+.seyes .box{border-color:#1d3a8a;font-weight:400;line-height:26px;margin:3px 0}
+.ds-tools{margin:0 0 6px}
+.ds-exo{border-top:2px solid var(--line);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--red);margin:.6em 0 .3em}
+.ds-title{color:var(--ink);font-size:1.25rem;margin:.8em 0 .2em}
+.ds-part h3{margin:1.2em 0 .1em;color:var(--ink);font-size:1.15rem;border-bottom:2px solid var(--ink);padding-bottom:.15em}
+.ds-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:.2em 0;color:var(--muted)}
+.ds-info span{font-weight:700;color:var(--ink)}
+.ds-ans{background:#f6f8fe;border:2px solid var(--ink2);border-radius:8px;padding:.5em .8em;margin:.8em 0}
+.ds-ans b{color:var(--ink)}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.35em 0}
+.ds-lab{min-width:2.5em}
+.okm{color:var(--ok);font-weight:700}.kom{color:var(--ko);font-weight:700}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav,footer,.btn,.ds-tools,.ds-ans,.ds-corr,header,.levels,.ds>.consigne,.ds>h2{display:none!important}
+  .ds-title{margin-top:0}
+  .card{box-shadow:none;border:none;padding:0}.card::before{display:none}
+  .ds-exo{break-inside:avoid;border-top:1px solid #999}
+  .ds-part{break-after:avoid}
+  svg.fig{max-width:430px}
+}
+.blank-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #cfd8ea;border-radius:8px;padding:6px;box-shadow:0 8px 24px -8px rgba(29,58,138,.45);min-width:max-content;max-width:min(560px,86vw);line-height:1.4}
+.blank-menu .opt{white-space:normal}
+.grille{margin:.8em 0;border:2px solid var(--ok);border-radius:8px;padding:.6em .9em;background:#f3faf6}
+.grille h4{margin:0 0 .2em;color:var(--ok)}
+.grille-item{display:flex;gap:.6em;align-items:flex-start;margin:.3em 0;cursor:pointer}
+.grille-item input{margin-top:.35em;width:1.1em;height:1.1em}
+.grille-msg{font-weight:700;color:var(--ok);margin:.3em 0 0}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.9rem}
+footer button{font:inherit;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}}
+[hidden]{display:none!important}.eq-input{font:inherit;font-family:"STIX Two Text",Cambria,serif;padding:.35rem .5rem;border:2px solid #cfd8ea;border-radius:6px;max-width:100%;width:11em}.step-a select{max-width:100%;white-space:normal}.step-q{display:block}.home{margin-bottom:1rem}.step select{min-height:44px}.step .btn{min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}.seyes{overflow-x:auto}.seyes p{font-family:"STIX Two Text",Cambria,serif;font-size:1.08rem}footer a{color:var(--ink)}@media print{.subtabs,.eq-input,.step button,.fb{display:none!important}.step-q:after{content:' …………………………………………………………';display:block}.ds-exo{break-inside:avoid}.step{border:0;padding:.15rem 0}.card{padding:0}.seyes{background:white;padding:1rem}}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}.back-home:hover{background:#eef2fb}.back-home:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+i.m{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.ds-item{margin:.8em 0}.ds-q{margin:.1em 0 .35em}.ds-ans{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.3em 0 .6em;padding:.4em .7em}.ds-ans .eq-input{width:9em}.ds-corr{margin-top:.8em}.aide{background:#f6f8fe;border-left:3px solid var(--ink2);padding:.3em .6em;color:var(--text);margin:.2em 0 .5em}.exo-head p{margin-top:0}
+details.cours-part{background:var(--card);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}details.cours-part>summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}details.cours-part[open]>summary{margin-bottom:.4em}details.cours-part h3:first-child{margin-top:.4em}
+@media print{.ds-q{break-after:avoid}.ds-item{margin:.5em 0}}.ds-part{color:var(--red);border-bottom:2px solid var(--red);display:inline-block;margin:1.2em 0 .2em}svg.fig text.pt{font-family:"STIX Two Text",Cambria,serif;font-style:italic;font-size:19px;fill:#1d3a8a}svg.fig text.lg{font-family:"STIX Two Text",Cambria,serif;font-size:16px;fill:#1b2333}
+h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
+.seyes .small{font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+.scroll-x{overflow-x:auto;margin:.2em 0 .8em}.hp{margin:.8em 0}.hp summary{cursor:pointer;font-weight:700;color:var(--ink)}.hp[open] summary{margin-bottom:.5em}
+.c-r{color:#b8322a}b.c-r{color:inherit}.retenir b.c-r{color:#b8322a}.seyes .scroll-x{margin:0}svg.fig text.tk{font-family:"STIX Two Text",Cambria,serif;font-size:12px;fill:#1b2333}svg.fig text.tt{font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;font-weight:700;fill:#1d3a8a}
+.retenir b:not(:first-child){display:inline;color:inherit;margin:0}.ds-group{margin:.6em 0 .1em;color:var(--ink);font-weight:700}.step-q .scroll-x{margin:.4em 0}
+
+/* Fractions (1) */
+.rappel-sujet{display:none}
+.frac{min-width:1em}.expression{font-size:1.35em;text-align:center;color:var(--ink);font-weight:600;line-height:2.1;margin:.7em 0}
+.vis{text-align:center;color:var(--ink);margin:12px auto}.fig.bande{max-width:330px}.fig.droite{max-width:460px}
+.attention{border-left:4px solid var(--red);padding:.5em .8em;background:#faf0fc}.attention strong{color:var(--red)}
+.lesson section+section{margin-top:24px;border-top:2px solid var(--line)}.lesson h3{margin-top:.65em;font-size:1.33em}.lesson h3,.ds-exo h3{break-after:avoid}
+.pool406,.picked{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;width:100%}.picked{padding:.45em .65em;color:var(--ink);background:#f4f6fb;min-height:60px;border-radius:6px}
+.pool406 .opt{min-width:3.4em;text-align:center}.pair input,.ds-ans .pair input{width:5.4em;min-width:0}.pair{max-width:100%}
+.ds-ans .step-a{width:100%}.suivi-code{max-width:100%;overflow-wrap:anywhere}.suivi-t{table-layout:fixed}.suivi-t td,.suivi-t th{overflow-wrap:anywhere}.suivi-t th:first-child{width:42%}
+.jump406 .btn{font-size:.9em;padding:.35em .6em}.frac{font-variant-numeric:lining-nums}.step-q{line-height:1.9}.ds .frac{margin-block:4px}
+.seyes p{font-size:1.12rem}.ds-q small{color:var(--muted)}.c-r{color:#ab3028}
+@media(max-width:600px){.home{grid-template-columns:1fr}.wrap{padding:0 10px}.step{padding:.7em}.card{min-width:0;padding:16px 10px 20px 21px}.card:before{left:10px}.suivi-t{font-size:.9em}.suivi .suivi-t th,.suivi .suivi-t td{padding:.25em}.seyes{padding:24px 6px 24px 23px;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}.seyes p{font-size:1rem}.seyes .frac{font-size:1.08em}.seyes p:has(.frac){padding:0}.pair input,.ds-ans .pair input{width:4em}nav button{padding:.42em .6em;font-size:.95em}.levels button,.subtabs button{padding:.35em .65em}nav{gap:4px}.seyes h4{margin-bottom:16px}.suivi-code{font-size:.95rem}.step-a .eq-input{min-width:0}.step-a{max-width:100%}.btn{max-width:100%}}
+@page{size:A4;margin:13mm}
+@media print{.resultat,.jump406,.ds-tools,.subtabs,.ttl,.ds-ans,.ds-corr,.btn,.consigne,.ds-item .ds-ans,header,footer{display:none!important}.card,.wrap,main{padding:0;margin:0;max-width:none}.seyes,.seyes p,.seyes h4,.seyes p:has(.frac){break-inside:avoid;line-height:1.5;padding:.3em;margin:.2em 0}.seyes{background:none}.lesson .retenir{break-inside:avoid}.ds{font-size:11.5pt}.ds .ds-item{margin:5pt 0}.ds .ds-exo{margin:8pt 0}.ds-exo h3{margin-top:4pt}.ds-part{display:block;break-after:avoid;margin:.5em 0}.ds .ds-exo:nth-last-of-type(3){break-before:page}.ds>h2.ds-title{display:block!important;margin:0 0 .45em;color:var(--red);font-size:16pt}.rappel-sujet{display:block!important;color:var(--ink);font-weight:bold;font-size:10pt}.ds-title{margin:0}.ds p{margin:4pt 0}.ds .ds-q{break-after:auto}.lesson section{break-before:page}.lesson section:first-child{break-before:auto}.lesson svg{max-height:75pt}}
+.rubriques{display:flex;flex-wrap:wrap;gap:.45em;margin:.4em 0 .85em;border-bottom:2px solid var(--margin)}
+.rubriques button{font:inherit;font-weight:bold;color:var(--red);background:var(--card);border:1px solid var(--margin);border-radius:8px 8px 0 0;padding:.45em .82em;cursor:pointer}
+.rubriques button.on{background:var(--red);color:white;border-color:var(--red)}
+@media screen and (max-width:680px){
+.rubriques button{padding:.35em .6em}
+}
+@media print{.ds-ans,.rubriques{display:none!important}.lesson h4{break-after:avoid}.lesson .seyes{padding:.45em .9em}.lesson section+section{margin-top:0;border-top:none}}
+@media print{
+ .lesson{font-size:11.5pt;line-height:1.35}
+ .lesson .seyes{margin:6pt 0;padding:5pt 10pt;font-size:10pt}
+ .lesson .seyes h4{font-size:11pt;padding:0 2pt;margin:0 0 3pt;line-height:1.5}
+ .lesson .seyes p,.lesson .seyes p:has(.frac){margin:0;padding:2pt 0;line-height:1.35;font-size:11pt}
+ .lesson .seyes .frac{font-size:1.13em}
+ .lesson .seyes .box{line-height:1.2;padding:.1em .33em;margin:0}
+ .lesson h3{margin:0 0 8pt}.lesson h4.cahier{margin:8pt 0 4pt}
+ .lesson .vis,.lesson p,.lesson .expression,.lesson .retenir{margin:5pt 0}
+ .lesson .retenir,.lesson .attention{padding:5pt 8pt}
+ .lesson [data-mod="equal"] .vis{display:inline-block;width:49%;margin:1pt 0}
+ .lesson [data-mod="equal"] svg{width:93%}
+}
+@media print{
+ .ds .ds-item{margin:8pt 0}
+ .ds .ds-q small{white-space:nowrap}
+ .ds .ds-q .expression{margin:6pt 0}
+ .ds .ds-q .expression+small{display:block;text-align:center}
+}
+</style>
+</head><body>
+<div class="wrap"><header>
+<a class="back-home" href="../4e/">← Toutes les applications</a>
+<h1><span>Chapitre 6 : Fractions (1)</span></h1>
+<p>Comparer, additionner et soustraire · Je prépare mon D.S. de fin de chapitre.</p>
+<nav aria-label="Parcours du chapitre"></nav></header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer></div>
+<script>
+(() => {
+'use strict';
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fix=n=>Math.round(n*1e6)/1e6;
+/* Nombres à la française : virgule décimale, espace fine entre les classes de trois chiffres (25 000). */
+const fmt=n=>{const v=Math.abs(n)<1e-12?0:fix(n),neg=v<0,[i,d]=String(Math.abs(v)).split('.');const g=i.length>=4?i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):i;return (neg?'−':'')+g+(d?','+d:'');};
+function dom(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+function button(label,fn,cls='btn'){const b=dom('button',cls,esc(label));b.type='button';b.addEventListener('click',fn);return b;}
+const lines=a=>a.map(l=>`<p>${l}</p>`).join('');
+
+/* Outils du chapitre */
+const box=s=>`<span class="box">${s}</span>`;
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+function makeSuivi(app,prefix,modules){
+ const KEY=app+'-suivi',B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ st.m=st.m||{};st.ds=st.ds||{};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+ const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
+ const nf=x=>String(x).replace('.',',');
+ const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
+ function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);
+  modules.forEach(([k],i)=>{const r=st.m[k];if(r&&r[0])b+=String(i)+'M'+B36(r[0])+B36(r[1]);});
+  Object.keys(st.ds).sort().forEach(s=>{const d=st.ds[s];b+='D'+s+B36(Math.round(d.n*2))+B36(Math.round(d.max*2));});
+  return (prefix+b+B36(sum(b))).match(/.{1,6}/g).join('-');}
+ function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(prefix)||s.length<prefix.length+4)return null;
+  const b=s.slice(prefix.length,-2);if(sum(b)!==parseInt(s.slice(-2),36))return null;
+  const out={date:new Date(Date.UTC(2026,0,1)+parseInt(b.slice(0,2),36)*864e5),m:{},ds:{}};
+  for(let i=2;i+6<=b.length;i+=6){const e=b.slice(i,i+6);
+   if(e[0]==='D')out.ds[e[1]]={n:parseInt(e.slice(2,4),36)/2,max:parseInt(e.slice(4,6),36)/2};
+   else{const mod=modules[+e[0]];if(!mod||e[1]!=='M')return null;out.m[mod[0]]=[parseInt(e.slice(2,4),36),parseInt(e.slice(4,6),36)];}}
+  return out;}
+ function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
+  const ds=Object.keys(d.ds).sort().map(s=>`${DS_LABEL[s]||'Sujet '+s} : ${nf(d.ds[s].n)} / ${nf(d.ds[s].max)}`).join(' ; ');
+  return `<table class="suivi-t"><tr><th>Rubrique</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${rows}</table><p>Dernière note provisoire au D.S. blanc : ${ds||'pas encore de D.S. vérifié'}.</p>`;}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:var(--red);font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed #1d3a8a;border-radius:8px;background:#fff;margin:.3em .5em .3em 0}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}.suivi input[type=text]{font:inherit;padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;min-width:0;width:16em;max-width:100%}.suivi .suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}.suivi .suivi-bad{color:#b8322a}';document.head.append(c);}
+ return {
+  done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
+  ds(s,n,max){st.ds[s]={n:Math.round(n*2)/2,max};save();},
+  status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
+  box(){const sec=document.createElement('section');sec.className='card suivi';const c=code();
+   sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait dans « Je m’entraîne seul », rubrique par rubrique, et ma dernière note provisoire au D.S. blanc.</p>${table(st)}
+    <p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
+    <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
+    <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${prefix}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
+    <p class="suivi-st">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+   const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+   $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
+   $s('read').addEventListener('click',()=>{const d=decode($s('in').value);$s('out').innerHTML=d?`<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>`+table(d):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
+   let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{}};save();render();});
+   return sec;}
+ };
+}
+
+const F=(a,b)=>frac(...[a,b].map(x=>typeof x==='number'?fmt(x):x));
+const f=([a,b])=>F(a,b);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function reduce(a,b){if(!b)throw Error('Dénominateur nul');let g=gcd(a,b)*Math.sign(b);return [a/g,b/g]}
+const show=([a,b])=>b===1?fmt(a):F(a,b);
+const val=(a,b)=>show(reduce(a,b));
+const par=n=>n<0?'('+fmt(n)+')':fmt(n);
+const yes=yes=>yes?'Oui':'Non';
+const yn=['Oui','Non'],ops=['<','=','>'];
+const cmp=(a,b)=>a<b?'<':a>b?'>':'=';
+const M=s=>`<i class="m">${s}</i>`;
+const explain=(t,s)=>`<div class="retenir"><b>${t}</b>${s}</div>`;
+const copy=(t,...rows)=>`<div class="seyes"><h4>${t}</h4>${lines(rows)}</div>`;
+const eq=s=>`<p class="expression">${s}</p>`;
+const colored=(s,c='r')=>`<span class="c-${c}">${s}</span>`;
+const by=(a,b,k)=>F(fmt(a)+colored(' × '+k),fmt(b)+colored(' × '+k));
+const primes=n=>{let t=[];for(let i=2;i<=n;i++)while(n%i===0){t.push(i);n/=i}return t.join(' × ')||'1'};
+const divline=(a,b)=>{let g=gcd(a,b);return f([a,b])+(g>1?' = '+F(fmt(a)+' ÷ '+g,fmt(b)+' ÷ '+g):'')+(g>1||b===1?' = '+val(a,b):'')};
+function bar(x,b,caption='',y=0){
+ const w=312/b;
+ let s=`<svg role="img" aria-label="${x} parts bleues et ${y} parts vertes sur ${b} parts égales" class="fig bande" viewBox="0 0 320 38">`;
+ for(let j=0;j<b;j++)s+=`<rect x="${4+w*j}" y="4" width="${w}" height="30" fill="${j<x?'#c3d6ff':j<x+y?'#b9e8d0':'#fff'}" stroke="#264997" stroke-width="1.2"/>`;
+ return `<div class="vis">${caption}${s}</svg></div>`
+}
+function axis(left,den,n,mark=true){
+ let s=`<svg role="img" aria-label="Unité partagée en ${den} intervalles égaux${mark?', M sur la graduation numéro '+(n-left*den)+' après '+fmt(left):''}" class="fig droite" viewBox="0 0 348 86"><path d="M5 42 H341 l-9 -5 m9 5 l-9 5" stroke="#1d3a8a" fill="none" stroke-width="2"/>`;
+ for(let i=0;i<=den;i++){
+ let x=25+296*i/den,y=i===0||i===den?13:7;
+ s+=`<path d="M${x} ${42-y} v${2*y}" stroke="#1d3a8a" stroke-width="2"/>`;
+ if(i===0||i===den)s+=`<text x="${x}" y="75" text-anchor="middle" fill="#1d3a8a" font-size="18">${fmt(left+i/den)}</text>`;
+ if(mark&&i===n-left*den)s+=`<circle cx="${x}" cy="42" r="4" fill="#b8322a"/><text text-anchor="middle" x="${x}" y="24" font-style="italic" font-size="17" fill="#b8322a">M</text>`}
+ return s+'</svg>'
+}
+// Les réponses sont comparées par égalité des produits en arithmétique exacte. La forme est contrôlée séparément.
+function parse(v){
+ let s=String(v).trim().replace(/[−–]/g,'-').replace(/⁄/g,'/').replace(',','.');
+ if(s.length>55||!s)return null;
+ let m=s.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+ if(m)return {a:BigInt(m[1]),b:BigInt(m[2]),type:'frac'};
+ m=s.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+ if(!m)return null;
+ return {a:BigInt(m[1]+m[2]+(m[3]||'')),b:10n**BigInt((m[3]||'').length),type:m[3]?'dec':'int'};
+}
+const response=t=>t.answerHtml||responseValue(t);
+const responseValue=t=>t.kind==='pair'?t.a.map(fmt).join(' et '):t.kind==='order'?t.a.map(f).join(' &lt; '):Array.isArray(t.a)?(t.kind==='signed'?f(t.a):show(t.a)):typeof t.a==='number'?fmt(t.a):esc(t.a);
+function check(t,v){
+ const invalid=msg=>({invalid:true,msg}),bad=msg=>({ok:false,msg}),good={ok:true};
+ if(t.kind==='pair'||t.kind==='order'){
+  if(!Array.isArray(v)||v.length!==t.a.length||v.some(x=>x===''))return invalid('Complète toute la réponse.');
+  if(t.kind==='order')return v.every((x,i)=>x===t.a[i].join('/'))?good:bad('Reprends tes comparaisons deux à deux. Pense au signe des nombres.');
+  const p=v.map(parse);
+  if(p.some(r=>!r||r.type!=='int'))return invalid('Il faut deux nombres entiers.');
+  if(p[1].a-p[0].a!==1n)return bad('Les deux bornes doivent se suivre dans l’ordre croissant.');
+  return p.every((r,i)=>r.a===BigInt(t.a[i]))?good:bad(t.err)
+ }
+ if(!String(v).trim())return invalid('Donne une réponse avant de valider.');
+ if(t.options)return String(v)===t.a?good:bad(t.err);
+ const r=parse(v);
+ if(!r)return invalid('Écris un nombre seul, par exemple −3, 0,25 ou −2/5.');
+ if(r.b===0n)return invalid('Le dénominateur ne peut pas être nul.');
+ const [a,b]=Array.isArray(t.a)?t.a:[t.a,1];
+ if(r.a*BigInt(b)!==BigInt(a)*r.b){
+  if(r.a*BigInt(b)===-BigInt(a)*r.b)return bad('La distance à zéro est bonne. Vérifie le signe.');
+  if(t.errCase){const msg=t.errCase(r);if(msg)return bad(msg)}
+  return bad(t.err)
+ }
+ if(t.kind==='decimal'&&r.type==='frac')return invalid('La valeur est juste. Donne son écriture décimale.');
+ if(t.kind==='int'&&r.type!=='int')return invalid('La valeur est juste. Écris-la sous forme d’un entier.');
+ if(t.kind==='signed'&&(r.type!=='frac'||r.b!==BigInt(b)))return invalid('La valeur est juste. Conserve le dénominateur positif demandé et saisis une fraction.');
+ if(t.kind==='simple'||t.kind==='fraction'){
+  if(r.b<0n)return invalid('La valeur est juste. Écris ta fraction avec un dénominateur positif.');
+  if(r.type==='dec')return invalid('La valeur est juste. Donne une fraction ou un entier.');
+  if(t.kind==='simple'&&(r.b!==BigInt(b)||r.a!==BigInt(a)))return invalid('La valeur est juste. Simplifie encore ta fraction.');
+ }
+ return good
+}
+function task(q,a,corr,hint='',extra={}){
+ return {q,a,corr,hint,kind:Array.isArray(a)?'simple':'int',...extra}
+}
+const choice=(q,a,options,corr,hint,err)=>task(q,a,corr,hint,{kind:'choice',options,err});
+const ex=(head,tasks,...work)=>({head,tasks,correction:lines(work)});
+const simple='Donne une fraction irréductible de dénominateur positif ou un entier.';
+const DS_LABEL={A:'Sujet A',B:'Sujet B'};
+const MODULES={};
+function module406(id,tab,title,desc,retain,levels,gen){
+ MODULES[id]={tab,title,desc,retain,levels:levels.map((a,i)=>[i+1,(i+1)+'. '+a]),gen(l,m){
+   for(let i=0;i<100;i++){
+     const item=gen(l,m);
+     if(!reserved(item.head+item.correction+item.tasks.map(t=>t.q+t.corr+response(t)).join('')))return item;
+     if(m)break;
+   }
+   throw Error('Vérifier les données du sujet et de la partie '+id);
+ }}
+}
+const coprime=(lo=2,hi=12)=>{let a,b;do{b=R(lo,hi);a=R(1,b+3)}while(gcd(a,b)!==1);return [a,b]};
+const decpairs=[[3,4],[7,8],[9,5],[11,4],[13,20],[17,8],[7,2],[9,20],[23,5],[13,4]];
+
+
+// Écritures de la copie. Le texte explicatif des étapes reste indépendant.
+const divide=(a,b,k)=>F(fmt(a)+colored(' ÷ '+k),fmt(b)+colored(' ÷ '+k));
+function simplified(a,b){
+ const g=gcd(a,b);
+ return (g>1?F(a,b)+' = '+divide(a,b,g)+' = ':'')+box(val(a,b))
+}
+function change(a,b,h){
+ return b===h?F(a,b):F(a,b)+' = '+by(a,b,h/b)+' = '+F(a*h/b,h)
+}
+function compareWork(a,b,c,d,final=true){
+ const h=lcm(b,d),u=a*h/b,v=c*h/d,s=esc(cmp(u,v)),rows=[];
+ if(b!==h)rows.push(change(a,b,h));
+ if(d!==h)rows.push(change(c,d,h));
+ rows.push(fmt(u)+' '+s+' '+fmt(v));
+ if(final)rows.push(box(F(a,b)+' '+s+' '+F(c,d)));
+ return rows
+}
+function boundsWork(n,b){
+ const k=Math.floor(n/b);
+ return [`${fmt(k*b)} &lt; ${fmt(n)} &lt; ${fmt((k+1)*b)}`,box(`${fmt(k)} &lt; ${F(n,b)} &lt; ${fmt(k+1)}`)]
+}
+function wholeMinus(k,x,b){
+ return [`${k} − ${F(x,b)} = ${F(k*b,b)} − ${F(x,b)}`,`= ${F(k*b+' − '+x,b)} = ${simplified(k*b-x,b)}`]
+}
+function writtenCalc(a,b,c,d,sub){
+ const h=lcm(b,d),u=a*h/b,v=Math.abs(c)*h/d,op=(sub?c>=0:c<0)?' − ':' + ',n=op===' − '?u-v:u+v;
+ const terms=(x,y)=>x+op+y;
+ const w=[F(a,b)+(sub?' − ':' + ')+(c<0?'('+F(c,d)+')':F(c,d))];
+ if(c<0)w.push('= '+terms(F(a,b),F(-c,d)));
+ if(b!==d){
+  w.push('= '+terms(b===h?F(a,b):by(a,b,h/b),d===h?F(Math.abs(c),d):by(Math.abs(c),d,h/d)));
+  w.push('= '+terms(F(u,h),F(v,h)))
+ }
+ w.push('= '+F(fmt(u)+op+v,h));
+ w.push('= '+simplified(n,h));
+ return w
+}
+// Ces données sont réservées aux énoncés des sujets. Les entiers isolés peuvent réapparaître.
+const reservedPairs=new Set('17/11 13/17 11/13 96/144 11/15 13/18 47/8 7/16 5/24 11/14 13/21 11/16 7/24 7/20 11/30 4/15 9/14 11/21 2/13 14/26 21/39 105/165 17/12 13/16 19/24 19/25 6/25 13/50 16/24 19/30'.split(' '));
+function reserved(html){
+ const pairs=html.replaceAll('−','').matchAll(/class="frac"><span>(\d+)<\/span><span>(\d+)<\/span>/g);
+ return Array.from(pairs,m=>m[1]+'/'+m[2]).some(p=>reservedPairs.has(p))
+}
+
+
+
+module406('quot','Quotients','Comprendre un quotient','Passer du partage à la fraction, compléter un produit et distinguer un nombre exact de son arrondi.',
+'Le quotient de '+M('a')+' par '+M('b')+', avec '+M('b')+' ≠ 0, est le nombre qui, multiplié par '+M('b')+', donne '+M('a')+'.',
+['Un partage','Le facteur manquant','Exact ou approché ?'],(l,m)=>{
+ if(l===1){
+ let [a,b]=m?[7,3]:pick([[5,3],[7,4],[11,6],[9,4],[13,5],[5,4],[13,6],[15,8],[11,3],[17,6]]);
+ const k=Math.floor(a/b),r=a%b;
+ return ex(`Un club partage exactement ${a} m de ruban entre ${b} équipes. Chacune reçoit la même longueur.`,[
+ task('Combien de mètres entiers peut-on déjà donner à chaque équipe ?',k,`${a} = ${b} × ${k} + ${r}. Chaque équipe reçoit d’abord ${k} m.`,'Cherche le plus grand multiple du nombre d’équipes qui ne dépasse pas la longueur disponible.'),
+ task('Combien de mètres reste-t-il à partager ?',r,`Il reste ${a} − ${b*k} = ${r} m à répartir.`,'Retire les mètres déjà distribués.'),
+ task('Quelle longueur exacte, en mètres, reçoit chaque équipe ? Écris une fraction.',[a,b],`Chaque équipe reçoit ${k} + ${F(r,b)} = ${F(a,b)} m. En réunissant les ${b} parts, on retrouve ${a} m.`,'Divise la longueur totale par le nombre d’équipes.',{kind:'fraction',err:'As-tu bien divisé la longueur par le nombre d’équipes ?'})],`${a} = ${k} × ${b} + ${r}`, `${a} ÷ ${b} = ${k} + ${F(r,b)} = ${F(a,b)}`,`Chaque équipe reçoit ${box(F(a,b)+' m')}.`)
+ }
+ if(l===2){
+ let [a,b]=m?[11,7]:coprime(3,12);if(!m&&R(0,1))a=-a;
+ return ex('Le carré représente un nombre.'+eq(`${b} × □ = ${fmt(a)}`),[
+ choice('Quelle division donne le facteur manquant ?',fmt(a)+' ÷ '+b,[fmt(a)+' ÷ '+b,b+' ÷ '+par(a)],`Je divise le produit ${fmt(a)} par le facteur connu ${b}.`,'Essaie d’abord avec 3 × □ = 12.'),
+ task('Quel nombre exact remplace le carré ? '+simple,[a,b],`${b} × ${F(a,b)} = ${fmt(a)}. Le nombre cherché est ${F(a,b)}.`,'Utilise la définition du quotient.')],`${b} × □ = ${fmt(a)}`,`□ = ${fmt(a)} ÷ ${b} = ${box(F(a,b))}`)
+ }
+ const exact=m?false:!!R(0,1),[a,b]=exact?pick(decpairs.filter(([a,b])=>(100*a)%b===0)):m?[5,6]:pick([[2,3],[4,3],[5,3],[1,6],[7,6],[11,6],[8,3],[1,3],[7,3]]),c=Math.round(a/b*100);
+ return ex('Lina écrit'+eq(`${F(a,b)} = ${fmt(c/100)}`),[
+ task(`Calcule ${b} × ${fmt(c/100)}. Écris un nombre décimal.`,[b*c,100],`${b} × ${fmt(c/100)} = ${fmt(b*c/100)}.`,'Multiplie le nombre écrit à droite par le dénominateur.',{kind:'decimal',answerHtml:fmt(b*c/100)}),
+ choice('Le signe = est-il correct ? Justifie sur ta feuille.',yes(exact),yn,exact?`Je retrouve ${a}. C’est donc la valeur exacte.`:`Je ne retrouve pas ${a}. Il faut écrire ${F(a,b)} ≈ ${fmt(c/100)}.`,'Le produit doit être exactement égal au numérateur.')],`${b} × ${fmt(c/100)} = ${fmt(b*c/100)}${exact?'':' ≠ '+a}`,box(`${F(a,b)} ${exact?'=':'≠'} ${fmt(c/100)}`))
+});
+module406('sign','Signes','Placer le signe d’une fraction','Repérer le signe d’un quotient, puis écrire la fraction avec un dénominateur positif.',
+'Deux nombres non nuls de même signe ont un quotient positif. S’ils sont de signes contraires, leur quotient est négatif. Zéro divisé par un nombre non nul vaut zéro.',
+['Deux signes','Un signe devant la fraction','Opposé'],(l,m)=>{
+ let [a,b]=m?[7,9]:coprime(),x=m?(l===1?-a:a):pick([-a,a]),y=m?-b:pick([-b,b]);
+ let flip=l>1?-1:1, z=x*Math.sign(y)*flip;
+ const given=l===2?'−'+F(x,y):F(x,y),intro=l===3?'On cherche l’opposé de ce nombre.':'On veut réécrire ce nombre.';
+ return ex(intro+eq(given),[
+ choice('Quel est le signe du quotient du numérateur par le dénominateur ?',x*y<0?'Négatif':'Positif',['Positif','Négatif'],`${fmt(x)} et ${fmt(y)} ${x*y<0?'sont de signes contraires':'ont le même signe'}. Le quotient est ${x*y<0?'négatif':'positif'}.`,'Observe uniquement le numérateur et le dénominateur.'),
+ task(`Écris ${l===3?'l’opposé du nombre affiché':'le nombre affiché'} sous forme de fraction de dénominateur ${b}.`,[z,b],`${l===3?'L’opposé de '+given+' est ':given+' = '}${F(z,b)}. ${l>1?'Prendre l’opposé inverse le signe du quotient.':'Le signe du quotient apparaît au numérateur.'}`,l>1?'Prends ensuite l’opposé du quotient.':'Le dénominateur demandé est positif.',{kind:'signed'})],(l===3?'−('+given+')':given)+' = '+box(F(z,b)))
+});
+module406('equal','Égalités','Reconnaître des fractions égales','Compléter une égalité et vérifier si deux écritures représentent le même nombre.',
+'Multiplier ou diviser le numérateur et le dénominateur par un même nombre non nul conserve le quotient.',
+['Multiplier','Diviser','Vérifier une égalité'],(l,m)=>{
+ let [a,b]=m?[3,5]:coprime(3,11);if(!m&&R(0,1))a=-a;
+ let k=m?4:R(2,9),u=a*k,v=b*k;
+ if(l===3){
+ const alt=m?u+1:pick([u,u,u-1,u+1]),left=a*v,right=b*alt;
+ return ex('Ces deux fractions sont-elles égales ?'+eq(F(a,b)+' et '+F(alt,v)),[
+ task(`Calcule ${fmt(a)} × ${v}.`,left,`${fmt(a)} × ${v} = ${fmt(left)}.`,'Multiplie le premier numérateur par le second dénominateur.'),
+ task(`Calcule ${b} × ${par(alt)}.`,right,`${b} × ${par(alt)} = ${fmt(right)}.`,'Calcule le second produit en diagonale.'),
+ choice('Les fractions sont-elles égales ?',yes(left===right),yn,`Les produits sont ${left===right?'égaux':'différents'}, donc ${F(a,b)} ${left===right?'=':'≠'} ${F(alt,v)}.`,'Compare les deux produits.')],`${fmt(a)} × ${v} = ${fmt(left)}`,`${b} × ${par(alt)} = ${fmt(right)}`,box(`${F(a,b)} ${left===right?'=':'≠'} ${F(alt,v)}`))
+ }
+ return ex('Complète cette égalité.'+eq(l===1?`${F(a,b)} = ${F('□',v)}`:`${F(u,v)} = ${F(a,'□')}`),[
+ task(l===1?'Par quel entier multiplie-t-on le dénominateur ?':'Par quel entier divise-t-on le numérateur ?',k,l===1?`${b} × ${k} = ${v}.`:`${fmt(u)} ÷ ${k} = ${fmt(a)}.`,'Cherche le facteur qui permet de passer du nombre de gauche à celui de droite.'),
+ task('Quel entier remplace le carré ?',l===1?u:b,l===1?`${F(a,b)} = ${by(a,b,k)} = ${F(u,v)}.`:`${F(u,v)} = ${F(fmt(u)+' ÷ '+k,v+' ÷ '+k)} = ${F(a,b)}.`,'Fais la même opération en haut et en bas.')],l===1?`${F(a,b)} = ${by(a,b,k)} = ${box(F(u,v))}`:`${F(u,v)} = ${divide(u,v,k)} = ${box(F(a,b))}`)
+});
+module406('simpl','Simplifier','Simplifier une fraction','Utiliser un diviseur commun, puis les facteurs premiers du chapitre 3 pour obtenir une fraction irréductible.',
+'Une fraction est irréductible si le numérateur et le dénominateur n’ont aucun diviseur commun positif autre que 1. On simplifie des facteurs, jamais les termes d’une somme.',
+['Un facteur donné','Jusqu’au bout','Facteurs premiers'],(l,m)=>{
+ let [a,b]=m?[5,7]:coprime(3,10),k=m?[0,3,6,18][l]:pick(l===1?[2,3,5,10]:l===2?[4,6,8,9,10,12]:[12,15,18,20,24,28,30]),u=a*k,v=b*k;
+ if(l>1&&(m||R(0,1)))u=-u;
+ let q=reduce(u,v),j=l===1?k:[2,3,5].find(i=>k%i===0);
+ return ex(`Rends cette fraction irréductible. ${l===1?'Utilise le diviseur '+k+'.':l===3?'Décompose les nombres en facteurs premiers sur ta feuille.':''}`+eq(F(u,v)),[
+ ...(l===3?[task(`Combien de facteurs 2 apparaissent dans la décomposition de ${Math.abs(u)} ?`,primes(Math.abs(u)).split(' × ').filter(s=>s==='2').length,`${Math.abs(u)} = ${primes(Math.abs(u))} et ${v} = ${primes(v)}.`,'Divise par 2 aussi longtemps que le quotient est entier.')]:[]),
+ task(l===3?'Quel est le plus grand diviseur commun positif des deux nombres ?':`Quel numérateur obtiens-tu en divisant par ${j} ?`,l===3?k:u/j,l===3?`En regroupant les facteurs premiers communs avec leurs répétitions, on obtient ${k}.`:`${fmt(u)} ÷ ${j} = ${fmt(u/j)} et ${v} ÷ ${j} = ${v/j}.`,l===3?'Repère les facteurs présents des deux côtés et multiplie ceux que tu peux apparier.':'Conserve le signe du numérateur.'),
+ task(simple,q,`${divline(u,v)}. Les nombres ${Math.abs(q[0])} et ${q[1]} n’ont plus de facteur premier commun.`,'Vérifie les critères de divisibilité et conserve le signe du quotient.')],...(l===3?[`${Math.abs(u)} = ${primes(Math.abs(u))}`,`${v} = ${primes(v)}`,`${primes(k)} = ${k}`]:[]), simplified(u,v))
+});
+function comparePair(l,m){
+ let [b,d]=m?[6,9]:pick([[4,6],[6,9],[8,12],[10,15],[3,5],[5,6],[7,4],[9,12]]);
+ if(l===1)d=b;
+ let a=m?5:R(1,b+3),c=m?(l===1?4:7):R(1,d+3);
+ if(l===3||l===4){a=-a;c=-c}
+ let h=lcm(b,d),u=a*h/b,v=c*h/d;
+ const symbol=cmp(u,v),statement=`${F(a,b)} ${esc(symbol)} ${F(c,d)}`;
+ const tasks=[];
+ if(l!==1){
+ tasks.push(task('Quel est le plus petit multiple commun strictement positif des dénominateurs ?',h,`Le plus petit multiple commun positif de ${b} et ${d} est ${h}.`,'Liste les multiples non nuls de chaque dénominateur.'),
+ task(`Quel numérateur donne ${F(a,b)} avec ${h} au dénominateur ?`,u,`${F(a,b)} = ${F(u,h)} et ${F(c,d)} = ${F(v,h)}.`,'Multiplie les deux termes de la fraction par le même nombre.'))
+ }
+ if(l===4){
+ let w=m?5:R(1,5),r=[[a,b],[c,d],[w,h]];if(u===v)return comparePair(4,false);
+ const sorted=r.slice().sort(([x,y],[z,k])=>x*k-z*y);
+ tasks.push(task('Range les trois fractions dans l’ordre croissant.',sorted,`Au dénominateur ${h}, on compare les numérateurs. On a ${fmt(Math.min(u,v))} &lt; ${fmt(Math.max(u,v))} &lt; 0. Le nombre ${F(w,h)} est positif. Donc ${sorted.map(f).join(' &lt; ')}.`,'Clique d’abord sur la plus petite fraction.',{kind:'order',items:r}));
+ return ex('Range ces trois nombres du plus petit au plus grand.'+eq(r.map(f).join(' &nbsp; • &nbsp; ')),tasks,...compareWork(a,b,c,d,false),fmt(Math.min(u,v))+' &lt; '+fmt(Math.max(u,v))+' &lt; 0 &lt; '+w,box(sorted.map(f).join(' &lt; ')))
+ }
+
+ tasks.push(choice('Choisis le signe qui convient.',symbol,ops,`Comme ${fmt(u)} ${esc(symbol)} ${fmt(v)} et que le dénominateur commun est positif, ${statement}.`,'Compare les numérateurs des deux écritures de même dénominateur positif.',l===3?'Le nombre négatif le plus éloigné de zéro est le plus petit.':'Compare des parts de même taille.'));
+ return ex('Recopie et complète.'+eq(F(a,b)+' … '+F(c,d)),tasks,...compareWork(a,b,c,d))
+}
+module406('comp','Comparer','Comparer et ranger','Comparer des fractions de même dénominateur, de dénominateurs différents, puis des nombres négatifs. Ranger trois nombres.',
+'À dénominateur commun positif, les fractions sont rangées dans le même ordre que leurs numérateurs.',
+['Même dénominateur','Dénominateurs différents','Nombres négatifs','Ranger'],comparePair);
+module406('bounds','Encadrer','Encadrer entre deux entiers','Lire une abscisse et trouver deux entiers consécutifs qui encadrent une fraction positive ou négative.',
+'Sur une droite graduée, les nombres augmentent vers la droite. Pour encadrer un nombre négatif, on peut d’abord encadrer son opposé puis inverser l’ordre en changeant les signes.',
+['Droite graduée','Fraction positive','Fraction négative'],(l,m)=>{
+ let b=m?4:R(3,9),k=m?2:R(l===1?0:1,7),r=m?3:R(1,b-1),n=b*k+r;
+ if(l===1){
+ let a=m?1:R(-3,2),x=a*b+r;
+ return ex('Observe la droite graduée.'+axis(a,b,x),[
+ task('En combien d’intervalles égaux l’unité est-elle partagée ?',b,`Un pas vaut ${F(1,b)}.`,'Compte les intervalles entre les deux entiers, pas les traits.'),
+ task(`Quelle est l’abscisse de ${M('M')} ? Écris une fraction.`,reduce(x,b),`En partant de ${fmt(a)}, j’avance de ${r} graduations. L’abscisse de ${M('M')} vaut ${fmt(a)} + ${F(r,b)} = ${F(x,b)}.`,'Écris l’entier de gauche avec le dénominateur trouvé.',{kind:'fraction'})],`${M('x')}<sub>${M('M')}</sub> = ${fmt(a)} + ${F(r,b)} = ${F(fmt(a*b)+' + '+r,b)} = ${box(val(x,b))}`)
+ }
+ const sign=l===3?-1:1,L=sign>0?k:-k-1;
+ return ex('Encadre cette fraction entre deux entiers consécutifs.'+eq('… &lt; '+F(n*sign,b)+' &lt; …'),[
+ task(`Quel est le quotient entier de la division euclidienne de ${n} par ${b} ?`,k,`${n} = ${k} × ${b} + ${r}, avec 0 &lt; ${r} &lt; ${b}.`,'Cherche le multiple inférieur le plus proche.'),
+ task('Écris la borne de gauche, puis celle de droite.',[L,L+1],`${k} &lt; ${F(n,b)} &lt; ${k+1}.${sign<0?' En prenant les opposés, '+fmt(L)+' &lt; '+F(-n,b)+' &lt; '+fmt(L+1)+'.':''}`,sign<0?'Prends les opposés et change leur ordre.':'Le quotient entier donne la borne de gauche.',{kind:'pair',err:'Vérifie le sens des inégalités sur une droite graduée.'})],...boundsWork(n*sign,b),axis(L,b,n*sign))
+});
+
+
+function calc(a,b,c,d,sub){
+ const op=sub?'−':'+',h=lcm(b,d),u=a*h/b,v=c*h/d,n=sub?u-v:u+v;
+ const terms=(x,y,j,k)=>F(x,y)+' '+op+' '+(j<0?'('+F(j,k)+')':F(j,k));
+ const start=terms(a,b,c,d);
+ const work=writtenCalc(a,b,c,d,sub);
+ return {start,h,u,v,n,work,result:reduce(n,h)}
+}
+function operation(sub,l,m){
+ if(l===5)return integerOperation(sub,m);
+ let [b,d]=m?[[7,7],[4,12],[6,9],[8,6]][l-1]:l===1?[R(3,12),0]:l===2?pick([[3,6],[4,12],[5,15],[8,4],[12,6],[15,3],[7,14]]):pick([[6,9],[4,6],[10,15],[8,12],[5,6],[3,8],[6,15],[9,12]]);
+ if(!d)d=b;
+ let a=m?[5,3,5,3][l-1]:R(1,b+3),c=m?[3,5,7,5][l-1]:R(1,d+2);
+ if(l===4){a=m?-a:pick([a,-a]);c=sub?-c:pick([-c,a<0?c:-c])}
+ const {start,h,u,v,n,work,result}=calc(a,b,c,d,sub);
+ let tasks=[];
+ if(l===4&&sub)tasks.push(choice('Que faut-il faire pour soustraire la seconde fraction ?','Ajouter son opposé',['Ajouter son opposé','Ajouter cette fraction','Changer les deux signes'],'Soustraire un nombre, c’est ajouter son opposé.','Écris la règle avec deux nombres relatifs.'));
+ if(b!==d)tasks.push(task('Quel est le plus petit multiple commun strictement positif des dénominateurs ?',h,`${b} × ${h/b} = ${d} × ${h/d} = ${h}.`,'Écris les premiers multiples de chaque dénominateur.'));
+ for(const [x,y,z] of [[a,b,u],[c,d,v]])if(y!==h)tasks.push(task(`Pour ${F(x,y)}, quel numérateur correspond au dénominateur ${h} ?`,z,`${F(x,y)} = ${by(x,y,h/y)} = ${F(z,h)}.`,'Multiplie le numérateur par le même facteur que le dénominateur.'));
+ tasks.push(task(`Avant de simplifier, quel est le numérateur du résultat de dénominateur ${h} ?`,n,`${fmt(u)} ${sub?'−':'+'} ${par(v)} = ${fmt(n)}.`,'Conserve le dénominateur et calcule avec les numérateurs.'),
+ task('Calcule. '+simple,result,`On obtient ${F(n,h)}. Après simplification, le résultat est ${show(result)}.`,'Vérifie si les deux entiers ont un diviseur commun.',{errCase:r=>r.a*BigInt(b+d)===r.b*BigInt(a+(sub?-c:c))?'On n’additionne pas les dénominateurs. Commence par exprimer les deux nombres dans la même unité.':''}));
+ return ex('Calcule et simplifie si possible.'+eq(start),tasks,...work)
+}
+module406('add','Additionner','Additionner deux fractions','Additionner des parts de même taille, puis trouver un dénominateur commun et calculer avec des relatifs.',
+'On additionne les numérateurs une fois les fractions écrites avec le même dénominateur. On conserve ce dénominateur, puis on simplifie si possible.',
+['Même dénominateur','Un multiple','Cas général','Avec des relatifs','Avec un entier'],(l,m)=>operation(false,l,m));
+module406('sub','Soustraire','Soustraire deux fractions','Calculer une différence et reconnaître le cas où l’on soustrait un nombre négatif.',
+'Pour soustraire une fraction, on ajoute son opposé. Attention à l’ordre des termes et au signe du résultat.',
+['Même dénominateur','Un multiple','Cas général','Soustraire un négatif','Avec un entier'],(l,m)=>operation(true,l,m));
+function problem(l,m){
+ if(l===5)return challenge(m);
+ if(l===1){
+ const [a,b,c,d]=m?[1,3,1,4]:pick([[2,5,1,4],[3,8,1,6],[1,6,2,3],[1,4,3,10],[2,9,1,3],[3,10,2,5],[1,4,3,8],[1,5,1,3]]);
+ const {h,n,work,result}=calc(a,b,c,d,false);
+ return ex(`Pendant une randonnée, Sami parcourt ${F(a,b)} du trajet avant la première pause, puis encore ${F(c,d)} du trajet total entre la pause et le déjeuner. Il termine après le déjeuner.`,[
+ task('Quelle fraction du trajet a-t-il parcourue avant le déjeuner ? '+simple,result,work.join('<br>'),'Les deux fractions portent sur le trajet entier.'),
+ task(`Complète l’égalité 1 = ${F('□',h)}. Quel nombre remplace le carré ?`,h,`Le trajet entier correspond à ${F(h,h)}.`,'Un quotient de deux nombres égaux non nuls vaut 1.'),
+ task('Quelle fraction du trajet parcourt-il après le déjeuner ? '+simple,reduce(h-n,h),`Il reste 1 − ${F(n,h)} = ${divline(h-n,h)} du trajet.`,'Retire de 1 la part déjà parcourue.')],
+ ...work, ...wholeMinus(1,n,h),`Après le déjeuner, Sami parcourt ${box(val(h-n,h))} du trajet.`)
+ }
+ if(l===2){
+ let [a,b,c,d]=m?[5,8,7,12]:pick([[3,5,5,8],[5,6,7,9],[2,3,8,12],[7,10,5,7],[3,4,6,8],[4,7,5,9],[7,8,8,9]]);
+ const {u,v,h}=calc(a,b,c,d,true),winner=u>v?'Inès':u<v?'Jules':'Même proportion';
+ return ex(`Inès réussit ${a} tirs sur ${b} et Jules en réussit ${c} sur ${d}. Ils comparent leurs proportions de réussite.`,[
+ task('Donne la proportion de réussite d’Inès sous forme de fraction.',reduce(a,b),`Inès réussit ${F(a,b)} de ses tirs.`,'Le nombre de tentatives est le dénominateur.',{kind:'fraction'}),
+ task(`Combien de réussites sur ${h} donneraient la même proportion que Jules ?`,v,`${F(c,d)} = ${F(v,h)}.`,'Utilise une fraction égale.'),
+ choice('Qui a la meilleure proportion de réussite ?',winner,['Inès','Jules','Même proportion'],`${F(a,b)} = ${F(u,h)} et ${F(c,d)} = ${F(v,h)}. ${u===v?'Les proportions sont égales.':winner+' a la meilleure proportion de réussite.'}`,'Compare les deux fractions avec le même dénominateur.')],...compareWork(a,b,c,d),u===v?'Les proportions sont égales.':winner+' a la meilleure proportion de réussite.')
+ }
+ if(l===3){
+ const [a,b,c,d]=m?[3,4,1,8]:pick([[7,8,1,4],[4,5,1,10],[3,4,1,4],[9,10,1,5],[5,8,1,4],[3,5,1,10],[7,8,3,8]]);
+ const {u,v,h,result,work}=calc(a,b,c,d,true);
+ return ex(`Une bouteille contient ${F(a,b)} L de jus. Zoé verse ${F(c,d)} L dans un verre. Elle répartit ce qui reste dans des petites bouteilles de ${F(1,h)} L.`,[
+ task('Quelle quantité reste-t-il dans la bouteille, en litres ? '+simple,result,work.join('<br>'),'Les deux quantités sont exprimées en litres. Retire le contenu du verre.'),
+ task('Combien de petites bouteilles peut-elle remplir entièrement ?',u-v,`Il reste ${F(u-v,h)} L, soit ${u-v} fois ${F(1,h)} L. Elle remplit ${u-v} petites bouteilles.`,'Compte les parts de même taille que la contenance d’une petite bouteille.')],...work,`${F(u-v,h)} = ${u-v} × ${F(1,h)}`,`Zoé remplit ${box(fmt(u-v))} petites bouteilles.`)
+ }
+ const b=m?4:R(3,9),a=m?3:R(1,b-1),c=m?5:R(1,2*b-1);
+ const {h,n,result,work}=calc(-a,b,c,2*b,false);
+ return ex(`Une sonde est à ${F(a,b)} m sous la surface. Un treuil remonte la sonde de ${F(c,2*b)} m. La surface est à l’altitude 0 m.`,[
+ task('Quelle est l’altitude de départ en mètres ? '+simple,reduce(-a,b),`Le point de départ est sous la surface, son altitude est ${F(-a,b)} m.`,'Sous la surface, l’altitude est négative.'),
+ task('Quelle est l’altitude finale de la sonde en mètres ? '+simple,result,`L’altitude augmente. ${work.join('<br>')}`,'Ajoute la variation à l’altitude de départ.')],...work,`L’altitude finale de la sonde est ${box(val(n,h)+' m')}.`)
+}
+module406('pb','Problèmes','Résoudre des problèmes','Choisir une opération, comparer des proportions, interpréter un reste ou retrouver une position.',
+'Précise ce que représente l’unité. Deux fractions d’un même trajet peuvent s’ajouter si elles décrivent deux étapes distinctes. Si les unités diffèrent, commence par les identifier.',
+['Un trajet','Des tirs','Des bouteilles','Une sonde','À moi de choisir'],problem);
+
+
+function integerOperation(sub,m){
+ const [x,b]=m?[5,3]:coprime(3,10),k=m?2:R(1,5),op=sub?'−':'+',y=k*b,n=y+(sub?-x:x);
+ return ex('Calcule et simplifie si possible.'+eq(k+' '+op+' '+F(x,b)),[
+ task(`Quel numérateur faut-il pour écrire ${k} avec ${b} au dénominateur ?`,y,`${k} = ${F(y,b)}, car ${k} × ${b} = ${y}.`,'Combien de parts de ce type y a-t-il dans une unité ?'),
+ task('Calcule. '+simple,reduce(n,b),`${k} ${op} ${F(x,b)} = ${F(y,b)} ${op} ${F(x,b)} = ${divline(n,b)}.`,'Calcule avec les numérateurs et conserve le dénominateur commun.')],...(sub?wholeMinus(k,x,b):[`${k} + ${F(x,b)} = ${F(y,b)} + ${F(x,b)}`,`= ${F(y+' + '+x,b)} = ${box(val(n,b))}`]))
+}
+function challenge(m){
+ const [a,b,c,d]=m?[1,3,1,4]:pick([[1,4,1,3],[2,5,1,4],[1,6,3,8],[1,3,3,10],[2,9,1,4],[1,5,2,7],[1,6,1,4],[1,3,1,6]]);
+ const {n,h,result,work}=calc(a,b,c,d,false);
+ const t=m?1:R(0,2);
+ if(t===0){
+ const z=reduce(2*h-n,h);
+ return ex(`Deux gourdes de 1 L étaient pleines. Après la sortie, l’une contient ${F(a,b)} L et l’autre ${F(c,d)} L. Personne n’a renversé d’eau.`,[
+ task('Combien de litres reste-t-il en tout ? '+simple,result,work.join('<br>'),'Regroupe les volumes restants.'),
+ task('Combien de litres ont été bus ? '+simple,z,`Il y avait 2 L. On a bu 2 − ${F(n,h)} = ${show(z)} L.`,'Exprime le volume de départ avec le dénominateur commun.')],...work,...wholeMinus(2,n,h),`On a bu ${box(show(z)+' L')}.`)
+ }
+ if(t===1){
+ const s=cmp(2*n,h),ans=s==='>'?'Plus de la moitié':s==='<'?'Moins de la moitié':'Juste la moitié';
+ return ex(`La classe prépare une exposition. Les photos occupent ${F(a,b)} du panneau et les textes ${F(c,d)} du panneau. Aucune photo ne recouvre un texte.`,[
+ task('Quelle fraction du panneau est occupée ? '+simple,result,work.join('<br>'),'Les deux surfaces sont des parties du même panneau.'),
+ choice('Quelle place occupent les photos et les textes ensemble ? Justifie sur ta feuille.',ans,['Moins de la moitié','Juste la moitié','Plus de la moitié'],`${F(n,h)} ${esc(s)} ${F(1,2)} car ${F(2*n,2*h)} ${esc(s)} ${F(h,2*h)}. Conclusion : ${ans.toLowerCase()}.`,'Écris la part occupée et un demi avec le même dénominateur.')],...work,...compareWork(n,h,1,2),`Les photos et les textes occupent ${ans.toLowerCase()} du panneau.`)
+ }
+ const more=a*d>c*b,A=[a,b],B=[c,d],difference=more?calc(...A,...B,true):calc(...B,...A,true);
+ return ex(`Un atelier découpe une bande de ${f(A)} m. Une deuxième bande mesure ${f(B)} m. On veut que les deux bandes aient la même longueur. On coupe la plus longue.`,[
+ choice('Quelle bande faut-il raccourcir ?',more?'La première':'La deuxième',['La première','La deuxième'],`${f(more?A:B)} &gt; ${f(more?B:A)} car ${difference.u} &gt; ${difference.v} au dénominateur ${difference.h}.`,'Compare les deux longueurs.'),
+ task('Quelle longueur doit-on enlever, en mètres ? '+simple,difference.result,`${difference.work.join('<br>')} On enlève ${show(difference.result)} m.`,'Cherche l’écart entre les deux longueurs.')],...compareWork(a,b,c,d),...difference.work,`On enlève ${box(show(difference.result)+' m')}.`)
+}
+
+
+function course(){
+ const a=M('a'),b=M('b'),k=M('k');
+ const rule=s=>explain('Propriété',s),warn=s=>`<p class="attention"><strong>Attention.</strong> ${s}</p>`;
+ const notes={
+ quot:explain('Définition',`Le quotient de ${a} par ${b} est le nombre qui, multiplié par ${b}, donne ${a}. On doit avoir ${b} ≠ 0. Dans ${F(a,b)}, ${a} est le numérateur et ${b} le dénominateur.`)+
+ copy('Partager 7 mètres en trois parts égales',`7 ÷ 3 = 2 + ${F(1,3)} = ${box(F(7,3))}`,`3 × 2,33 = 6,99 ≠ 7`,`${F(7,3)} ≈ 2,33`)+
+ `<p>Un <b>nombre rationnel</b> est le quotient de deux entiers, le second étant non nul. Il n’a pas toujours une écriture décimale finie.</p>`+
+ warn(`${F(0,7)} = 0. On ne peut jamais diviser par zéro.`),
+ sign:rule('Deux nombres non nuls de même signe ont un quotient positif. Si les signes sont contraires, le quotient est négatif. Pour prendre son opposé, on change un seul signe.')+
+ copy('Où écrire le signe ?',`${F(7,-9)} = −${F(7,9)} = ${box(F(-7,9))}`,`${F(-7,-9)} = ${box(F(7,9))}`),
+ equal:rule('Multiplier ou diviser les deux termes d’une fraction par le même nombre non nul conserve sa valeur.')+
+ bar(2,3,F(2,3))+bar(8,12,F(8,12))+
+ copy('Les deux parties coloriées ont la même longueur',`${F(2,3)} = ${by(2,3,4)} = ${box(F(8,12))}`)+
+ explain('Égalité des produits','Comme au chapitre 5, on peut calculer les deux produits en diagonale. Si les produits sont égaux, les fractions sont égales. Sinon, elles sont différentes.')+
+ copy('Vérifier une égalité','5 × 21 = 105','7 × 15 = 105',box(F(5,7)+' = '+F(15,21))),
+ simpl:explain('Définition','Une fraction est <b>irréductible</b> si le numérateur et le dénominateur n’ont aucun diviseur commun positif autre que 1.')+
+ copy('Avec les facteurs premiers du chapitre 3','84 = 2 × 2 × 3 × 7','126 = 2 × 3 × 3 × 7','2 × 3 × 7 = 42',simplified(-84,126))+
+ warn(`On simplifie des facteurs. Dans ${F('3 + 5',3)}, on calcule d’abord la somme. On obtient ${F(8,3)}.`),
+ comp:rule('Une fois les fractions écrites avec le même dénominateur positif, il suffit de comparer leurs numérateurs.')+
+ copy('Avec deux nombres négatifs',...compareWork(-5,6,-7,9))+
+ `<p>Le plus petit des deux nombres négatifs est le plus éloigné de zéro. Les nombres augmentent vers la droite.</p>`,
+ bounds:explain('Méthode','Pour encadrer entre deux entiers consécutifs, on cherche les multiples du dénominateur juste avant et juste après le numérateur. Les bornes doivent se suivre.')+
+ copy('Deux nombres opposés',...boundsWork(17,5),...boundsWork(-17,5))+axis(-4,5,-17)+
+ warn(`Si la division tombe juste, on ne peut pas encadrer strictement entre deux entiers consécutifs. Par exemple 3 ≤ ${F(15,5)} &lt; 4.`),
+ add:rule('Lorsque les parts ont la même taille, on additionne les numérateurs et on garde le dénominateur. Sinon, on commence par chercher un dénominateur commun.')+
+ bar(2,7,'Deux septièmes en bleu, trois en vert',3)+
+ eq(`${F(2,7)} + ${F(3,7)} = ${F(5,7)}`)+
+ copy('Un dénominateur multiple de l’autre',...writtenCalc(3,4,5,12,false))+
+ copy('Avec des relatifs',...writtenCalc(-5,6,7,9,false))+
+ warn(`${F(1,2)} + ${F(1,2)} = 1. En additionnant aussi les dénominateurs, on trouverait ${F(2,4)}, soit seulement un demi !`),
+ sub:rule('Soustraire un nombre, c’est ajouter son opposé. Pour deux fractions de même dénominateur positif, on peut soustraire directement les numérateurs dans l’ordre donné.')+
+ copy('Un résultat négatif',...writtenCalc(3,4,5,6,true))+
+ copy('Soustraire un nombre négatif',...writtenCalc(-3,4,-5,6,true))+
+ copy('Avec un entier',...wholeMinus(2,5,3)),
+ pb:explain('Méthode','Repère le tout et précise l’unité. Note ce que représente chaque fraction. Choisis l’opération et termine par une phrase qui répond à la question.')+
+ `<p>Un club dispute un tournoi le week-end. Il joue ${F(1,5)} de ses matchs le samedi matin et le quart de tous ses matchs le samedi après-midi. Quelle fraction des matchs lui reste-t-il à jouer le dimanche ?</p>`+
+ copy('Les matchs du samedi',...writtenCalc(1,5,1,4,false))+bar(4,20,'Matin en bleu, après-midi en vert, dimanche en blanc',5)+
+ copy('Les matchs du dimanche',...wholeMinus(1,9,20),`Le club joue ${box(F(11,20))} de ses matchs le dimanche.`)+
+ warn('Un quart de tous les matchs et un quart des matchs restants correspondent à deux quantités différentes.')
+ };
+ return groups.map(g=>`<section><h3>${g.title}</h3>${g.keys.map(id=>`<div data-mod="${id}" id="lecon-${id}">${g.keys.length>1?'<h4 class="cahier">'+MODULES[id].title+'</h4>':''}${notes[id]}</div>`).join('')}</section>`).join('')
+}
+
+// Deux épreuves de 50 minutes, sans calculatrice. Les justifications restent sur la copie.
+function dsData(variant){
+ const A=variant==='A',exos=[];
+ const item=(q,a,rows,w=1,kind=Array.isArray(a)?'simple':'int',extra={})=>({...task(q,a,rows.join('<br>'),'',{kind,...extra}),w});
+ const put=(title,head,items)=>exos.push({title,head,items,pts:items.reduce((s,t)=>s+t.w,0)});
+ const routine=(q,a,line)=>item(q,a,[line+' = '+box(fmt(a))]);
+ const calculate=(label,a,b,c,d,sub,w)=>{const t=calc(a,b,c,d,sub);return item(label+') '+t.start,t.result,t.work,w)};
+ if(A){
+ put('Automatismes','Effectue les calculs mentalement. Pour la dernière question, écris les étapes sur ta feuille.',[
+ routine('a) (−63) ÷ (−9)',7,'(−63) ÷ (−9)'),
+ routine('b) 14 − 6 × 3',-4,'14 − 6 × 3 = 14 − 18'),
+ item('c) Donne le plus grand diviseur commun positif de 32 et 56.',8,['32 = 2 × 2 × 2 × 2 × 2','56 = 2 × 2 × 2 × 7','2 × 2 × 2 = '+box('8')]),
+ routine('d) Calcule 13².',169,'13² = 13 × 13'),
+ item(`e) Le triangle ${M('KLM')} est rectangle en ${M('L')}. On donne ${M('KL')} = 8 cm et ${M('LM')} = 15 cm. Calcule ${M('KM')} en cm.`,17,[
+ `Je sais que ${M('KLM')} est un triangle rectangle en ${M('L')}.`,
+ 'Le théorème de Pythagore me permet d’écrire que',
+ `${M('KM')}² = ${M('KL')}² + ${M('LM')}²`,
+ `${M('KM')}² = 8² + 15² = 64 + 225 = 289`,
+ `${M('KM')} = √289 = ${box('17 cm')}`])
+ ]);
+ put('Changer d’écriture','Recopie et complète. Détaille la simplification de la dernière fraction.',[
+ item('a) 11 × □ = 17. Donne la valeur exacte.',[17,11],['□ = 17 ÷ 11 = '+box(F(17,11))],1,'fraction'),
+ item(`b) Écris ${F(13,-17)} avec 17 au dénominateur.`,[-13,17],[F(13,-17)+' = '+box(F(-13,17))],1,'signed'),
+ item(`c) ${F(-11,13)} = ${F('□',39)}`,-33,[F(-11,13)+' = '+by(-11,13,3)+' = '+box(F(-33,39))]),
+ item(`d) Rends ${F(-96,144)} irréductible.`,[-2,3],['96 = 48 × 2','144 = 48 × 3',simplified(-96,144)])
+ ]);
+ put('Comparer et encadrer','Justifie chaque réponse par un calcul.',[
+ item(`a) Complète par &lt;, = ou &gt;. ${F(-11,15)} … ${F(-13,18)}`,'<',compareWork(-11,15,-13,18),1.5,'choice',{options:ops}),
+ item(`b) Encadre ${F(-47,8)} entre deux entiers consécutifs.`,[-6,-5],boundsWork(-47,8),1.5,'pair')
+ ]);
+ put('Calculer','Écris tes calculs et donne chaque résultat sous forme irréductible.',[
+ calculate('a',7,16,5,24,false,1),calculate('b',11,14,13,21,true,1.5),calculate('c',-11,16,-7,24,true,1.5)
+ ]);
+ put('La course d’orientation',`Le parcours comporte trois étapes. La première représente ${F(7,20)} de la distance totale et la deuxième ${F(11,30)} de cette même distance. Une élève affirme que la dernière étape représente plus de ${F(4,15)} du parcours. Justifie tes réponses.`,[
+ item('a) Quelle fraction irréductible de la distance totale représente la dernière étape ?',[17,60],[...writtenCalc(7,20,11,30,false),...wholeMinus(1,43,60),'La dernière étape représente '+box(F(17,60))+' du parcours.'],2.5),
+ item('b) L’élève a-t-elle raison ?','Oui',[...compareWork(17,60,4,15),'L’élève a raison.'],1.5,'choice',{options:yn})]);
+ }else{
+ put('Calcul mental','Réponds aux cinq questions.',[
+ routine('a) Complète. (−12) × □ = 84',-7,'□ = 84 ÷ (−12)'),
+ routine('b) Calcule la différence entre 9 et −17, dans cet ordre.',26,'9 − (−17) = 9 + 17'),
+ item('c) Quel est le plus petit multiple strictement positif commun à 14 et 21 ?',42,['14, 28, 42, 56, …','21, 42, 63, …','14 × 3 = 21 × 2 = '+box('42')]),
+ routine('d) Calcule √196.',14,'√196'),
+ routine('e) Sur une carte, 6 cm représentent 24 km. Quelle distance réelle, en km, représente 1 cm ?',4,'24 ÷ 6')
+ ]);
+ const order=[[-9,14],[-11,21],[2,13]],items=[order[1],order[2],order[0]];
+ put('Sur la droite des nombres','Les graduations sont régulièrement espacées.'+axis(-3,12,-31),[
+ item(`a) Donne l’abscisse de ${M('M')} sous forme de fraction irréductible.`,[-31,12],[`${M('x')}<sub>${M('M')}</sub> = −3 + ${F(5,12)} = ${F(-36,12)} + ${F(5,12)} = ${box(F(-31,12))}`],1.5),
+ item('b) Range ces nombres dans l’ordre croissant. Justifie ton classement.'+eq(items.map(f).join(' &nbsp; • &nbsp; ')),order,[...compareWork(-9,14,-11,21,false),F(-27,42)+' &lt; '+F(-22,42)+' &lt; 0 &lt; '+F(2,13),box(order.map(f).join(' &lt; '))],2.5,'order',{items})]);
+ put('Vrai ou faux ?','Examine les deux affirmations. Montre tous les calculs qui t’aident à trancher.',[
+ item(`a) Noé affirme que ${F(14,26)} et ${F(21,39)} représentent le même nombre. A-t-il raison ? Utilise l’égalité des produits.`,'Oui',['14 × 39 = 546','26 × 21 = 546',box(F(14,26)+' = '+F(21,39)),'Noé a raison.'],1.5,'choice',{options:yn}),
+ item(`b) Ana affirme que ${F(-105,-165)} est négatif. Corrige son erreur en donnant la fraction irréductible de dénominateur positif.`,[7,11],[F(-105,-165)+' = '+F(105,165),'105 = 3 × 5 × 7','165 = 3 × 5 × 11',simplified(105,165),'Le quotient est positif.'],2.5)
+ ]);
+ put('Corriger une copie et calculer','Justifie chaque résultat et simplifie-le autant que possible.',[
+ item(`a) Tom a écrit ${F(19,25)} − ${F(6,25)} = ${F(13,50)}. Explique son erreur et donne le résultat correct.`,[13,25],['Les parts sont des vingt-cinquièmes. On soustrait les numérateurs et on conserve 25 au dénominateur.',...writtenCalc(19,25,6,25,true)],1.5),
+ item('b) Calcule 3 − '+F(17,12)+'.',[19,12],wholeMinus(3,17,12),1),
+ calculate('c',13,16,-19,24,false,1.5)]);
+ put('Le défi des deux classes','En 4e A, 16 élèves sur 24 ont résolu une énigme. En 4e B, 19 élèves sur 30 l’ont résolue. Le délégué de 4e B affirme que sa classe a le meilleur taux de réussite car 19 est supérieur à 16.',[
+ item('a) Le délégué a-t-il raison ? Compare les deux proportions sur ta feuille.','Non',[F(16,24)+' = '+divide(16,24,8)+' = '+F(2,3),change(2,3,30),box(F(20,30)+' &gt; '+F(19,30)),'La proportion de réussite est plus grande en 4e A.'],1.5,'choice',{options:yn}),
+ item('b) Donne la différence positive entre ces deux proportions sous forme irréductible.',[1,30],[F(16,24)+' − '+F(19,30)+' = '+F(20,30)+' − '+F(19,30),'= '+box(F(1,30)),'Les deux proportions diffèrent de '+F(1,30)+'.'],1.5)
+ ]);
+ }
+ return exos
+}
+
+function renderDS(){
+ const v=VIEW.variant||'A',main=$('#app'),key='fractions-1-ds-'+v;
+ const list=dsData(v),total=list.reduce((s,e)=>s+e.pts,0);
+ const bar=dom('div','subtabs');
+ for(const k of ['A','B'])bar.append(button(DS_LABEL[k],()=>{VIEW.variant=k;render()},v===k?'on':''));
+ const prime=dom('div','ds-tools');
+ function restart(){
+   try{localStorage.removeItem(key)}catch{}
+   render();
+   const title=$('.ds-title');
+   title.tabIndex=-1;
+   title.focus({preventScroll:true});
+   title.scrollIntoView({block:'start'})
+ }
+ let armed=false;
+ const clear=button('Effacer mes réponses',()=>{
+   if(!armed){armed=true;clear.textContent='Cliquer encore pour effacer le sujet '+v;return}
+   restart()
+ },'btn light');
+ prime.append(button('Imprimer le sujet',()=>window.print(),'btn light'),clear);
+ const paper=dom('div','card ds',`<h2 class="ds-title">4e · D.S. blanc · Fractions (1) · Sujet ${v}</h2><p><b>Sans calculatrice pendant les 50 minutes</b> · Note sur <b>20</b>. Rédige sur ta feuille. Garde des valeurs exactes. Justifie tes réponses à partir de l’exercice 2. Écris les fractions avec un dénominateur positif.</p><p class="consigne">Quand tu as fini, saisis uniquement tes résultats, sans les unités. Utilise / pour écrire une fraction.</p>`);
+ main.append(dom('h2','ttl','<span>7. D.S. blanc</span>'),bar,prime,paper);
+ let stored=[];try{stored=JSON.parse(localStorage.getItem(key))||[]}catch{}
+ const fields=[],corrections=[];
+ list.forEach((e,idx)=>{
+  if(idx<2)paper.append(dom('h3','ds-part',idx?'Partie 2 · Raisonnement et calculs · 40 min':'Partie 1 · Automatismes · 10 min'));
+  const sect=dom('section','ds-exo',`<h3>Exercice ${idx+1} · ${e.title} (${e.pts} points)</h3><div>${e.head}</div>`);if(idx===2)sect.prepend(dom('div','rappel-sujet','4e · Fractions (1) · Sujet '+v+' · Suite'));paper.append(sect);
+  const sol=dom('div','seyes ds-corr',`<h4>Correction de l’exercice ${idx+1}</h4>`);sol.hidden=true;corrections.push(sol);
+  e.items.forEach((t,k)=>{
+   const row=dom('div','ds-item',`<div class="ds-q">${t.q} <small>(${fmt(t.w)} pt${t.w>1?'s':''})</small></div>`),ans=dom('div','ds-ans');
+   const field=control(t,'Exercice '+(idx+1)+', question '+(k+1));
+   const i=fields.length;field.restore(stored[i]);fields.push({t,ans,field});
+   ans.append(field.el);row.append(ans);sect.append(row);
+   t.corr.split('<br>').forEach((line,j)=>sol.append(dom('p','',(!j?'<b>'+('abcde'[k])+') </b>':'')+line)))
+  });sect.append(sol)
+ });
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(o=>o.field.read())))}catch{}};
+ paper.addEventListener('input',save);paper.addEventListener('change',save);
+ const verify=button('Vérifier mes résultats et afficher la correction',()=>{
+  let score=0,empty=0;for(const {t,ans,field} of fields){
+   const v=field.read(),r=check(t,v),blank=Array.isArray(v)?v.length===0||v.every(x=>!x.trim()):!v.trim();
+   if(blank)empty++;
+   if(r.ok)score+=t.w;
+   field.lock();ans.append(dom('span',r.ok?'okm':'kom',r.ok?'Juste.':(blank?'Sans réponse. ':r.invalid?r.msg+' ':'')+'Réponse attendue '+response(t)+'.'))
+  }
+  corrections.forEach(s=>s.hidden=false);SUIVI.ds(v,score,total);
+  const result=dom('div','corrige resultat',`<b>Note provisoire · ${fmt(score)} / ${total}</b><p>${empty?empty+' réponse(s) manquante(s). ':''}Seuls les résultats sont vérifiés. Compare ta rédaction aux corrections sous chaque exercice.</p>`);
+  result.append(button('Effacer mes réponses et recommencer ce sujet',restart,'btn light'));
+  verify.replaceWith(result);paper.prepend(dom('div','corrige resultat',`<b>Note provisoire · ${fmt(score)} / ${total}</b> · Relis les corrections ci-dessous.`));
+  const grid=dom('div','grille resultat','<b>Sur ma copie, j’ai…</b>');
+  for(const s of ['montré les étapes de simplification',v==='A'?'justifié ma comparaison et mon encadrement':'justifié le rangement et vérifié les produits en diagonale','écrit les fractions avec un dénominateur commun avant de calculer','répondu au problème par une phrase justifiée'])grid.append(dom('label','grille-item','<input type="checkbox">'+s));
+  result.append(grid);result.scrollIntoView({block:'nearest'})
+ });paper.append(verify)
+}
+
+
+
+const SUIVI=makeSuivi('fractions-1','F62',Object.entries(MODULES).map(([k,o])=>[k,o.title]));
+if(location.protocol==='file:')$('.back-home').href='https://fabienboyer.github.io/college/4e/';
+const VIEW={page:'home',mode:'exemple',level:1,variant:'A'};
+function go(page){if(page!==VIEW.page){VIEW.level=1;VIEW.mode='exemple'}VIEW.page=page;render();window.scrollTo(0,0)}
+function control(t,name){
+ const el=dom('div','step-a'),inputs=[];
+ function input(tag,lab,ph){
+ const e=dom(tag,'eq-input');if(tag==='input'){e.type='text';e.autocomplete='off';e.maxLength=55;e.spellcheck=false;e.placeholder=ph}
+ e.setAttribute('aria-label',lab);inputs.push(e);el.append(e);return e
+ }
+ let read=()=>inputs[0].value,restore=v=>{if(v!==undefined)inputs.forEach((e,i)=>e.value=(Array.isArray(v)?v[i]:v)??'')};
+ if(t.kind==='order'){
+  const choices=dom('div','pool406'),picked=dom('div','picked'),items=shuffle(t.items),order=[];
+  const undo=button('Annuler le dernier choix',()=>{order.pop();fill();el.dispatchEvent(new Event('input',{bubbles:true}))},'btn light');
+  function fill(){
+   choices.innerHTML='';for(const p of items){
+    let b=button('',()=>{order.push(p);fill();el.dispatchEvent(new Event('input',{bubbles:true}))},'opt');b.innerHTML=f(p);b.disabled=order.includes(p);
+    b.setAttribute('aria-label',fmt(p[0])+' sur '+p[1]);choices.append(b)
+   }
+   picked.innerHTML=order.length?order.map(f).join(' &lt; '):'Choisis d’abord le plus petit nombre.';
+   undo.disabled=!order.length;
+  }
+  el.append(choices,picked,undo);restore=v=>{if(Array.isArray(v)){for(const value of v){let p=items.find(a=>a.join('/')===value);if(p&&!order.includes(p))order.push(p)}fill()}};
+  fill();read=()=>order.map(a=>a.join('/'))
+ }else if(t.kind==='pair'){
+  input('input',name+' · borne inférieure','Entier');el.append(dom('span','','&lt; … &lt;'));input('input',name+' · borne supérieure','Entier');
+  el.classList.add('pair');read=()=>inputs.map(i=>i.value)
+ }else if(t.options){
+  let s=input('select',name);s.append(new Option('Choisir…',''));for(let v of t.options)s.append(new Option(v,v))
+ }else input('input',name,t.kind==='int'?'Entier':t.kind==='decimal'?'Nombre décimal':'Ex. −3/5');
+ return {el,read,lock:()=>el.querySelectorAll('input,button,select').forEach(e=>e.disabled=true),restore}
+}
+function renderExercise(panel,o){
+ const alone=VIEW.mode==='seul',model=VIEW.mode==='exemple';
+ if(alone)panel.append(dom('p','small','Écris tes étapes sur le cahier. Saisis seulement le résultat, sans unité. Utilise / pour écrire une fraction.'));
+ panel.append(dom('div','exo-head',o.head));
+ let allFirst=true,steps=alone?[o.tasks.at(-1)]:o.tasks;
+ function next(i){
+  if(i===steps.length){
+   panel.append(dom('div','seyes','<h4>Correction rédigée</h4>'+o.correction));
+   if(!model)panel.append(button('Nouvel exercice',()=>{render();$('.exo-head').scrollIntoView({block:'center'})}));
+   if(!alone)panel.append(button(model?'Je m’entraîne avec de l’aide':'Je m’entraîne seul',()=>{VIEW.mode=model?'aide':'seul';render();$('.subtabs').scrollIntoView({block:'start'})},'btn light'));
+   else if(VIEW.level<MODULES[VIEW.page].levels.length)panel.append(button('Niveau suivant',()=>{VIEW.level++;render();$('.levels').scrollIntoView({block:'start'})},'btn light'));
+   panel.append(button('Sommaire',()=>go('home'),'btn light'));panel.lastChild.scrollIntoView({block:'nearest'});return
+  }
+  const t=steps[i],row=dom('div','step',(alone?'':`<div class="step-n">Étape ${i+1} sur ${steps.length}</div>`)+`<div class="step-q">${t.q}</div>`);
+  panel.append(row);
+  const advance=button(i+1===steps.length?'Voir la rédaction':model?'Étape suivante':'Continuer',()=>{advance.remove();next(i+1)});
+  if(model){row.classList.add('done');row.append(dom('div','model-a',t.answerHtml||response(t)),dom('div','model-e',t.corr),advance)}
+  else{
+   if(!alone&&t.hint)row.append(dom('p','small aide','<b>Aide</b> · '+t.hint));
+   let tries=0,field=control(t,'Réponse à l’étape '+(i+1)),fb=dom('div','fb');fb.setAttribute('aria-live','polite');
+   const submit=button('Valider',()=>{
+    const r=check(t,field.read());fb.className='fb warn';
+    if(r.invalid){fb.textContent=r.msg;return}
+    if(!r.ok)allFirst=false;
+    if(!r.ok&&++tries<2){fb.textContent=(r.msg||'Vérifie ton raisonnement sur le cahier.')+' Fais un deuxième essai.';return}
+    field.lock();row.classList.add(r.ok?'done':'missed');
+    fb.className='fb '+(r.ok?'ok':'ko');
+    fb.innerHTML='<b>'+(r.ok?'C’est juste.':'Réponse attendue '+(t.answerHtml||response(t))+'.')+'</b> '+t.corr;
+    if(alone)SUIVI.done(VIEW.page,allFirst);
+    row.append(advance);advance.scrollIntoView({block:'nearest'})
+   });
+   field.el.append(submit);field.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submit.click()}});
+   row.append(field.el,fb)
+  }
+  if(i>0)row.scrollIntoView({block:'nearest'})
+ }
+ next(0)
+}
+const modes=[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']];
+function tabs(arr,active,cb,cls='subtabs'){
+ const b=dom('div',cls);for(const [id,title] of arr){const t=button(title,()=>cb(id),active===id?'on':'');t.setAttribute('aria-pressed',String(active===id));b.append(t)}return b
+}
+const groups=[
+ ['Quotients et signes','Quotients et signes',['quot','sign'],'Retrouver un facteur manquant, distinguer une valeur exacte d’un arrondi et déterminer le signe d’une fraction.'],
+ ['Égalités et simplification','Fractions égales et simplification',['equal','simpl'],'Changer d’écriture, vérifier une égalité et rendre une fraction irréductible.'],
+ ['Comparer et encadrer','Comparer, ranger et encadrer',['comp','bounds'],'Ordonner des nombres positifs et négatifs, lire une abscisse et encadrer entre deux entiers consécutifs.'],
+ ['Additionner','Additionner deux fractions',['add']],
+ ['Soustraire','Soustraire deux fractions',['sub']],
+ ['Problèmes','Résoudre des problèmes',['pb']]
+].map(([tab,title,keys,desc],i)=>({tab:(i+1)+'. '+tab,title:(i+1)+'. '+title,keys,desc:desc||MODULES[keys[0]].desc}));
+const content=course(),last={};
+function render(){
+ const main=$('#app');main.replaceChildren();const group=groups.find(g=>g.keys.includes(VIEW.page)),tab=group?group.keys[0]:VIEW.page;
+ for(const b of document.querySelectorAll('nav button')){const on=b.dataset.page===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+ if(VIEW.page==='home'){
+  main.append(dom('div','retenir','<b>À retenir</b>Pour comparer, additionner ou soustraire des fractions, on peut les écrire avec le même dénominateur positif. Entraîne-toi d’abord avec de l’aide, puis seul sur ton cahier.'));
+  const grid=dom('div','home');
+  for(const m of groups){const id=m.keys[0];
+   const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p><p class="suivi-st">${m.keys.map(k=>(m.keys.length>1?MODULES[k].tab+' · ':'')+SUIVI.status(k)).join('<br>')}</p>`);
+   card.append(button('Commencer',()=>go(id)));grid.append(card)
+  }
+  const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets de 50 minutes sans calculatrice. Rédige sur ta feuille, vérifie tes résultats et compare ta rédaction à la correction.</p>');
+  ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return
+ }
+ if(VIEW.page==='ds')return renderDS();
+ if(VIEW.page==='cours'){
+  const card=dom('div','card lesson',content);
+  const links=dom('div','jump406');
+  for(const m of groups)links.append(button(m.tab,()=>card.querySelector('#lecon-'+m.keys[0]).scrollIntoView(),'btn light'));
+  for(const [id,m] of Object.entries(MODULES)){
+   card.querySelector('#lecon-'+id).append(button('M’entraîner',()=>go(id)),button('Retour au début du cours',()=>window.scrollTo(0,0),'btn light'))
+  }
+  main.append(dom('h2','ttl','<span>Cours · Fractions (1)</span>'),links,button('Imprimer le cours',()=>window.print(),'btn light'),card);return
+ }
+ const m=MODULES[VIEW.page];
+ main.append(dom('h2','ttl','<span>'+group.title+'</span>'));
+ if(group.keys.length>1)main.append(tabs(group.keys.map(k=>[k,MODULES[k].tab]),VIEW.page,v=>{VIEW.page=v;VIEW.level=1;render()},'rubriques'));
+ main.append(tabs(modes,VIEW.mode,v=>{VIEW.mode=v;render()}));
+ if(VIEW.mode!=='seul'){
+  const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');let tmp=dom('div','',content);
+  det.append(tmp.querySelector('[data-mod="'+VIEW.page+'"]'));main.append(det,dom('div','retenir','<b>À retenir</b>'+m.retain))
+ }
+ main.append(tabs(m.levels,VIEW.level,v=>{VIEW.level=v;render()},'levels'));
+ const panel=dom('div','card exercice');main.append(panel);
+ let o,k=VIEW.page+VIEW.level;
+ for(let i=0;i<15;i++){o=m.gen(VIEW.level,VIEW.mode==='exemple');if(VIEW.mode==='exemple'||last[k]!==o.head)break}
+ last[k]=o.head;renderExercise(panel,o)
+}
+for(const [id,name] of [['home','Sommaire'],['cours','Cours'],...groups.map(g=>[g.keys[0],g.tab]),['ds','7. D.S. blanc']]){
+ const b=button(name,()=>go(id),'');b.dataset.page=id;$('nav').append(b)
+}
+render();
+
+
+})();
+</script>
+<script>
+/* Charte : dans le texte courant, la lettre x (seule ou après un chiffre : 3x, x²),
+   la lettre f seule et g, h, p suivies d'une parenthèse sont des lettres mathématiques.
+   On les affiche en italique STIX pour ne pas confondre x avec le signe ×.
+   Le texte déjà en italique (<i>), le SVG et les champs de saisie ne sont pas touchés. */
+(() => {
+  "use strict";
+  const RE = /(^|[^\p{L}\p{M}])(x|f|[ghp](?=\())(?![\p{L}\p{M}])/gu;
+  const SKIP = "i, em, svg, code, pre, script, style, textarea, select, option, title, [contenteditable], .no-math";
+  function fix(text) {
+    const parent = text.parentElement;
+    if (!parent || parent.closest(SKIP)) return;
+    const value = text.data;
+    RE.lastIndex = 0;
+    if (!RE.test(value)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    value.replace(RE, (all, before, letter, offset) => {
+      const start = offset + before.length;
+      if (start > last) frag.append(value.slice(last, start));
+      const i = document.createElement("i");
+      i.className = "m";
+      i.textContent = letter;
+      frag.append(i);
+      last = start + letter.length;
+      return all;
+    });
+    if (last < value.length) frag.append(value.slice(last));
+    text.replaceWith(frag);
+  }
+  function scan(root) {
+    if (root.nodeType === Node.TEXT_NODE) { fix(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") fix(r.target);
+      else r.addedNodes.forEach(scan);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+</body></html>
