@@ -132,8 +132,8 @@
   }
   const badgeNew = () => element("span", "badge-new", "Nouveau");
 
-  function chapterTile(item, current) {
-    const a = element("a", "chap" + (current ? " current" : ""));
+  function chapterTile(item, current, aVenir) {
+    const a = element("a", "chap" + (current ? " current" : aVenir ? " a-venir" : ""));
     a.href = item.href;
     const num = element("span", "chap-num");
     num.setAttribute("aria-hidden", "true");
@@ -220,7 +220,7 @@
       const section = sectionTitle("Mes chapitres", "chapitres");
       section.append(element("p", "level-intro", "Dans l’ordre du cours. Chaque chapitre contient le cours, les exercices et un D.S. blanc."));
       const grid = element("div", "chap-grid");
-      grid.append(...chapters.map((item) => chapterTile(item, item.numero === enCours)));
+      grid.append(...chapters.map((item) => chapterTile(item, item.numero === enCours, Number.isFinite(enCours) && item.numero > enCours)));
       section.append(grid);
       blocks.push(section);
     }
