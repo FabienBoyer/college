@@ -1,75 +1,96 @@
 /*
  * Espace professeur : ouvrir ou masquer les applications listées dans visibilite.json.
- * L'enregistrement écrit visibilite.json dans le dépôt par l'API de GitHub, avec le jeton
- * du professeur. Le jeton n'est jamais écrit dans le dépôt : il reste sur l'appareil.
+ * La connexion (mail et mot de passe) et l'enregistrement passent par Firebase. Le mot de passe se
+ * choisit avec un lien reçu par mail. Ce sont les règles de la base qui réservent l'écriture au
+ * compte du professeur : cette page ne fait qu'envoyer la demande.
  */
 (() => {
   "use strict";
-  const API = "https://api.github.com/repos/FabienBoyer/college";
-  const FICHIER = API + "/contents/visibilite.json";
-  const CLE_JETON = "college-prof-jeton";
-  const { CLE_PROF, ROOT } = window.MASQUE;
+  const { CLE_PROF, ROOT, SERVICE, charger, cleApp } = window.MASQUE;
+  const CLE_SESSION = "college-prof-session";
+  const COMPTE = "https://identitytoolkit.googleapis.com/v1/accounts:";
+  const SESSION = "https://securetoken.googleapis.com/v1/token";
   const $ = (id) => document.getElementById(id);
   const fiches = new Map(window.APPLICATIONS_ELEVES.filter((f) => f.url).map((f) => [f.url, f]));
 
-  let jeton = "";
+  let laissezPasser = "";        // valable une heure, renouvelé avec la session
+  let finValidite = 0;
   let enLigne = {};              // état publié
   const choix = new Map();       // changements pas encore enregistrés : url → true (ouverte) ou false
 
   function dire(texte, genre = "") { $("message").textContent = texte; $("message").className = genre; }
 
-  class Refus extends Error { constructor(statut) { super("GitHub " + statut); this.statut = statut; } }
-  async function github(url, options = {}) {
-    const reponse = await fetch(url, {
-      ...options, cache: "no-store",
-      headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + jeton }
-    });
-    if (!reponse.ok) throw new Refus(reponse.status);
-    return reponse.json();
+  class Refus extends Error {}
+  async function demander(url, options) {
+    const reponse = await fetch(url, { cache: "no-store", ...options });
+    const corps = await reponse.json().catch(() => ({}));
+    if (reponse.ok) return corps;
+    const code = corps.error && corps.error.message ? corps.error.message : String(corps.error || reponse.status);
+    throw new Refus(reponse.status === 401 ? "PERMISSION_DENIED" : code.split(" ")[0]);
   }
+  const compte = (action, corps) => demander(`${COMPTE}${action}?key=${SERVICE.cle}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Firebase-Locale": "fr" },
+    body: JSON.stringify(corps)
+  });
+  const SESSION_FINIE = /^(TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED|MISSING_REFRESH_TOKEN)$/;
   function expliquer(e) {
-    if (e.statut === 401) return "GitHub refuse ce jeton : il est mal copié, supprimé ou périmé.";
-    if (e.statut === 403 || e.statut === 404) return "Ce jeton n’a pas le droit de modifier le dépôt college. Vérifie le dépôt choisi et l’autorisation « Contents : Read and write ».";
-    if (e.statut === 409) return "Le fichier vient d’être modifié ailleurs. Réessaie.";
-    if (e.statut) return `GitHub a répondu par une erreur (${e.statut}). Réessaie plus tard.`;
-    return "GitHub ne répond pas. Vérifie la connexion à Internet, puis réessaie.";
-  }
-
-  const depuisBase64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
-  const versBase64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-  async function lire() {
-    const f = await github(FICHIER + "?t=" + Date.now());
-    return { sha: f.sha, contenu: JSON.parse(depuisBase64(f.content)) };
+    if (!(e instanceof Refus)) return "Le service ne répond pas. Vérifie la connexion à Internet, puis réessaie.";
+    const code = e.message;
+    if (/^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL)$/.test(code)) return "L’adresse ou le mot de passe est faux.";
+    if (code === "TOO_MANY_ATTEMPTS_TRY_LATER") return "Trop d’essais. Attends quelques minutes, puis réessaie.";
+    if (code === "PERMISSION_DENIED") return "Ce compte n’a pas le droit d’ouvrir ou de masquer les applications.";
+    if (SESSION_FINIE.test(code)) return "La session est terminée. Reconnecte-toi.";
+    return `Le service a répondu par une erreur (${code}). Réessaie plus tard.`;
   }
 
   /* ---------- Connexion ---------- */
-  function ranger(garder) {
-    localStorage.removeItem(CLE_JETON); sessionStorage.removeItem(CLE_JETON);
-    (garder ? localStorage : sessionStorage).setItem(CLE_JETON, jeton);
+  function ranger(session, garder) {
+    localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION);
+    (garder ? localStorage : sessionStorage).setItem(CLE_SESSION, session);
     localStorage.setItem(CLE_PROF, "1"); // les applications masquées s'ouvrent sur cet appareil
   }
   function oublier() {
-    jeton = "";
-    localStorage.removeItem(CLE_JETON); sessionStorage.removeItem(CLE_JETON); localStorage.removeItem(CLE_PROF);
+    laissezPasser = ""; finValidite = 0;
+    localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); localStorage.removeItem(CLE_PROF);
     choix.clear();
     document.querySelector("main").append($("message"));
-    $("tableau").hidden = true; $("connexion").hidden = false; $("jeton").value = "";
+    $("tableau").hidden = true; $("connexion").hidden = false; $("passe").value = "";
   }
-  async function entrer() {
-    const depot = await github(API);
-    if (!depot.permissions || !depot.permissions.push) throw new Refus(403);
-    enLigne = (await lire()).contenu.applications;
+  function noter(jeton, duree) { laissezPasser = jeton; finValidite = Date.now() + (Number(duree) - 60) * 1000; }
+  async function passer() {
+    if (Date.now() < finValidite) return laissezPasser;
+    const garder = localStorage.getItem(CLE_SESSION) !== null;
+    const session = localStorage.getItem(CLE_SESSION) || sessionStorage.getItem(CLE_SESSION) || "";
+    const r = await demander(`${SESSION}?key=${SERVICE.cle}`, {
+      method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: session })
+    });
+    noter(r.id_token, r.expires_in);
+    ranger(r.refresh_token, garder);
+    return laissezPasser;
   }
   $("connexion").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    jeton = $("jeton").value.trim();
     dire("Connexion…");
     try {
-      await entrer();
-      ranger($("rester").checked);
+      const r = await compte("signInWithPassword", { email: $("mail").value.trim(), password: $("passe").value, returnSecureToken: true });
+      noter(r.idToken, r.expiresIn);
+      enLigne = await charger();
+      ranger(r.refreshToken, $("rester").checked);
+      $("passe").value = "";
       afficher();
       dire("Connecté. Sur cet appareil, tu vois aussi les applications masquées.", "ok");
-    } catch (e) { jeton = ""; dire(expliquer(e), "erreur"); }
+    } catch (e) { dire(expliquer(e), "erreur"); }
+  });
+  $("recevoir").addEventListener("click", async () => {
+    if (!$("mail").reportValidity()) return;
+    dire("Envoi…");
+    try {
+      await compte("sendOobCode", { requestType: "PASSWORD_RESET", email: $("mail").value.trim() });
+      dire("Si cette adresse est celle du professeur, un mail vient de partir. Ouvre le lien, choisis ton mot de passe, puis reviens te connecter ici. Regarde aussi dans les indésirables.", "ok");
+    } catch (e) {
+      dire(e.message === "EMAIL_NOT_FOUND" ? "Cette adresse n’a pas de compte professeur." : expliquer(e), "erreur");
+    }
   });
   $("deconnexion").addEventListener("click", () => {
     oublier();
@@ -140,36 +161,34 @@
     return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
   }
   async function ecrire() {
-    const { sha, contenu } = await lire(); // on repart toujours de la version du dépôt
-    for (const [url, oui] of choix) contenu.applications[url] = oui ? aujourdhui() : false;
-    const titres = (oui) => [...choix].filter((c) => c[1] === oui).map(([u]) => `${fiches.get(u).niveau} ${fiches.get(u).titre}`);
-    const ouvrir = titres(true), masquer = titres(false);
-    const message = "Visibilité — " + [ouvrir.length && "ouvrir " + ouvrir.join(", "), masquer.length && "masquer " + masquer.join(", ")].filter(Boolean).join(" ; ");
-    await github(FICHIER, { method: "PUT", body: JSON.stringify({ message, sha, content: versBase64(JSON.stringify(contenu, null, 2) + "\n") }) });
-    return contenu.applications;
+    const envoi = {};
+    for (const [url, oui] of choix) envoi[cleApp(url)] = oui ? aujourdhui() : false;
+    await demander(`${SERVICE.base}/visibilite.json?auth=${await passer()}`, { method: "PATCH", body: JSON.stringify(envoi) });
+    for (const url of choix.keys()) enLigne[url] = envoi[cleApp(url)];
   }
   $("enregistrer").addEventListener("click", async () => {
     $("tableau").inert = true;
     dire("Enregistrement…");
     try {
-      let etat;
-      try { etat = await ecrire(); } catch (e) { if (e.statut !== 409) throw e; etat = await ecrire(); }
-      enLigne = etat;
+      await ecrire();
       choix.clear();
       afficher();
-      dire("C’est enregistré. Le changement arrive chez les élèves en quelques minutes.", "ok");
-    } catch (e) { dire(expliquer(e), "erreur"); }
+      dire("C’est enregistré. Les élèves voient le changement en rechargeant la page.", "ok");
+    } catch (e) {
+      if (e instanceof Refus && SESSION_FINIE.test(e.message)) oublier();
+      dire(expliquer(e), "erreur");
+    }
     $("tableau").inert = false;
   });
 
   /* ---------- Démarrage ---------- */
   (async () => {
-    jeton = localStorage.getItem(CLE_JETON) || sessionStorage.getItem(CLE_JETON) || "";
-    if (!jeton) { oublier(); return; }
+    localStorage.removeItem("college-prof-jeton"); sessionStorage.removeItem("college-prof-jeton"); // ancienne connexion
+    if (!SERVICE.cle || !SERVICE.base) { dire("La connexion n’est pas encore configurée.", "erreur"); return; }
+    if (!localStorage.getItem(CLE_SESSION) && !sessionStorage.getItem(CLE_SESSION)) { oublier(); return; }
     dire("Connexion…");
-    try { await entrer(); afficher(); dire(""); } catch (e) {
-      if (e.statut === 401) oublier();
-      else $("connexion").hidden = false;
+    try { await passer(); enLigne = await charger(); afficher(); dire(""); } catch (e) {
+      if (e instanceof Refus) oublier(); else $("connexion").hidden = false;
       dire(expliquer(e), "erreur");
     }
   })();

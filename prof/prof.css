@@ -1,13 +1,10 @@
 #connexion h2{margin:0 0 .4em;color:var(--ink);font-size:1.25rem}
 #connexion p{margin:0 0 14px}
 #connexion label{display:block;margin:0 0 6px;font-weight:700}
-#connexion input[type=password]{width:100%;max-width:520px;min-height:44px;padding:.5em .8em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+#connexion input[type=email],#connexion input[type=password]{margin-bottom:12px;width:100%;max-width:520px;min-height:44px;padding:.5em .8em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
 #connexion label.rester{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0;font-weight:400}
 #connexion .rester input{width:20px;height:20px;flex:none}
-#connexion details{margin-top:18px}
-#connexion summary{min-height:44px;display:list-item;padding:.5em 0;color:var(--ink);cursor:pointer}
-#connexion a{color:var(--ink)}
-#connexion li{margin-bottom:8px}
+#connexion .actions{display:flex;flex-wrap:wrap;gap:10px}
 
 .classe{margin-top:22px}
 .classe h2{margin:0 0 10px;color:var(--red);font-size:1.3rem}

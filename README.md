@@ -78,10 +78,21 @@ Une application absente de la liste est toujours visible.
 Une application masquée n’apparaît pas sur la page de sa classe et, par son adresse directe,
 elle affiche « Ce chapitre n’est pas encore ouvert ». Le dépôt étant public, c’est un masquage, pas une protection.
 
-La page `prof/` modifie `visibilite.json` par l’API de GitHub, avec un jeton personnel limité au dépôt
-`college` (autorisation « Contents : Read and write »). Le jeton reste sur l’appareil du professeur :
-ne jamais l’écrire dans le dépôt. Un appareil connecté voit aussi les applications masquées.
-Chaque enregistrement crée un commit sur GitHub : faire « Pull » dans GitHub Desktop avant de publier autre chose.
+La page `prof/` demande un mail et un mot de passe. Le compte et les ouvertures sont dans un projet Firebase
+(Authentication et Realtime Database) ; la clé et l’adresse de la base sont en tête de `masque.js`.
+Les ouvertures passent avant `visibilite.json`, qui donne la liste des applications masquables et l’état
+utilisé si Firebase ne répond pas. Un appareil connecté voit aussi les applications masquées.
+Ne jamais écrire dans le dépôt l’adresse mail ni le mot de passe du professeur.
+
+Règles de la base (l’identifiant du compte remplace `UID`) :
+
+```json
+{ "rules": { "visibilite": {
+  ".read": true,
+  ".write": "auth != null && auth.uid === 'UID'",
+  "$app": { ".validate": "newData.isBoolean() || (newData.isString() && newData.val().length === 10)" }
+} } }
+```
 
 Pour qu’une nouvelle application puisse être masquée :
 

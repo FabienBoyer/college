@@ -1,11 +1,13 @@
 /*
  * APPLICATIONS MASQUÉES
  *
- * visibilite.json (racine du site) liste les applications que le professeur ouvre ou masque :
+ * visibilite.json (racine du site) donne la liste des applications masquables et leur état de départ :
  *   "apps/thales-3e.html": false          → masquée
  *   "apps/thales-3e.html": "2027-01-18"   → ouverte aux élèves depuis cette date
  * Une application absente de cette liste est toujours visible.
- * Le fichier se modifie depuis la page prof/ (Espace professeur).
+ *
+ * Les ouvertures faites dans la page prof/ (Espace professeur) sont enregistrées dans une base
+ * Firebase et passent avant visibilite.json. Si Firebase ne répond pas, visibilite.json suffit.
  *
  * Ce script est chargé :
  * - par les pages de classe et l'accueil, avant page.js ;
@@ -19,21 +21,39 @@
   const script = document.currentScript;
   const ROOT = new URL(".", script.src); // dossier de masque.js = racine du site
   const CLE_PROF = "college-prof-mode";
+
+  // Projet Firebase. Ces deux valeurs sont publiques par nature : seules les règles de la base
+  // protègent l'écriture. Ne jamais mettre ici d'adresse mail ni de mot de passe.
+  const SERVICE = {
+    cle: "AIzaSyDqgKIbaWtX-KXTAzxa9FSY80cuc-Azloc",  // clé API Web
+    base: "https://college-prof-default-rtdb.europe-west1.firebasedatabase.app"  // adresse de la Realtime Database, sans / à la fin
+  };
+  const cleApp = (url) => url.replace(/^apps\//, "").replace(/\.html$/, ""); // "apps/thales-3e.html" → "thales-3e"
   let prof = false;
   try { prof = localStorage.getItem(CLE_PROF) === "1"; } catch { /* stockage bloqué */ }
 
-  async function charger() {
-    // L'heure dans l'adresse évite de relire une ancienne version gardée en mémoire.
-    const url = new URL("visibilite.json?t=" + Date.now(), ROOT);
+  async function lireJson(url, delai) {
     const stop = new AbortController();
-    const minuteur = setTimeout(() => stop.abort(), 6000);
+    const minuteur = setTimeout(() => stop.abort(), delai);
     try {
       const reponse = await fetch(url, { cache: "no-store", signal: stop.signal });
-      if (!reponse.ok) throw new Error("visibilite.json : " + reponse.status);
-      return (await reponse.json()).applications || {};
+      if (!reponse.ok) throw new Error(url + " : " + reponse.status);
+      return await reponse.json();
     } finally { clearTimeout(minuteur); }
   }
-  window.MASQUE = { charger, prof, CLE_PROF, ROOT };
+  async function charger() {
+    // L'heure dans l'adresse évite de relire une ancienne version gardée en mémoire.
+    const depart = lireJson(new URL("visibilite.json?t=" + Date.now(), ROOT), 6000);
+    const choix = SERVICE.base ? lireJson(SERVICE.base + "/visibilite.json", 3500).catch(() => null) : null;
+    const etat = { ...(await depart).applications };
+    const ouvertures = (await choix) || {};
+    for (const url of Object.keys(etat)) {
+      const v = ouvertures[cleApp(url)];
+      if (v !== undefined) etat[url] = v;
+    }
+    return etat;
+  }
+  window.MASQUE = { charger, cleApp, SERVICE, prof, CLE_PROF, ROOT };
 
   if (!("app" in script.dataset) || location.protocol === "file:") return;
 
