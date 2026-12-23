@@ -164,7 +164,7 @@
     document.querySelector(".barre").prepend($("message")); // toujours sous les yeux, même au milieu de la liste
     const urls = Object.keys(enLigne).filter((u) => fiches.has(u));
     $("listes").replaceChildren(...["6e", "4e", "3e"].flatMap((niveau) => {
-      const ici = urls.filter((u) => fiches.get(u).niveau === niveau).sort((a, b) => fiches.get(a).numero - fiches.get(b).numero);
+      const ici = urls.filter((u) => fiches.get(u).niveau === niveau).sort((a, b) => (fiches.get(a).numero ?? 99) - (fiches.get(b).numero ?? 99));
       if (!ici.length) return [];
       const s = el("section", "classe");
       s.dataset.niveau = niveau;
@@ -186,7 +186,7 @@
   }
   async function ecrire() {
     const envoi = {};
-    for (const [url, oui] of choix) envoi[cleApp(url)] = oui ? aujourdhui() : false;
+    for (const [url, oui] of choix) envoi[cleApp(url)] = oui && (window.MASQUE.depart[url] === true || aujourdhui()); // une ancienne application rouverte n'est pas « nouvelle »
     await demander(`${SERVICE.base}/visibilite.json?auth=${await passer()}`, { method: "PATCH", body: JSON.stringify(envoi) });
     for (const url of choix.keys()) enLigne[url] = envoi[cleApp(url)];
   }

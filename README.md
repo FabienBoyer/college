@@ -71,8 +71,9 @@ Les sujets de brevet sont rangés dans `brevets/`, les fiches de révision en PD
 
 ## Applications masquées et espace professeur
 
-`visibilite.json` liste les applications que le professeur ouvre ou masque : `false` pour une
-application masquée, sa date d’ouverture sinon (le badge « Nouveau » part de cette date).
+`visibilite.json` liste toutes les applications, ouvertes ou masquées : `true` pour une application
+ouverte au départ, `false` pour une application masquée. À l’ouverture, le site enregistre la date
+(le badge « Nouveau » part de cette date).
 Une application absente de la liste est toujours visible.
 
 Une application masquée n’apparaît pas sur la page de sa classe et, par son adresse directe,
@@ -97,6 +98,7 @@ Règles de la base (l’identifiant du compte remplace `UID`) :
 Pour qu’une nouvelle application puisse être masquée :
 
 1. Dans son `<head>`, après `<title>`, ajouter `<script src="../masque.js" data-app></script>`.
+   Avec `data-app="ouverte"` (applications ouvertes au départ), elle s’affiche sans attendre et reste ouverte en cas de panne.
 2. Dans `visibilite.json`, ajouter son adresse avec la valeur `false`.
 
 ## Compteur de visites

@@ -167,10 +167,11 @@
     const li = element("li", "bloc-row");
     const label = item.titreCourt || item.titre;
     // Une seule fiche dont le titre est celui de l'encadré : on n'écrit pas deux fois le titre.
-    if (label !== encadre.titre || isNew(item)) {
+    if (label !== encadre.titre || isNew(item) || item.masquee) {
       const name = element("p", "bloc-name");
       if (label !== encadre.titre) name.append(withSup(label));
       if (isNew(item)) name.append(label !== encadre.titre ? " " : "", badgeNew());
+      if (item.masquee) name.append(name.hasChildNodes() ? " " : "", element("span", "badge-masquee", "Masquée"));
       li.append(name);
     }
     if (item.resume) li.append(element("p", "bloc-resume", item.resume));

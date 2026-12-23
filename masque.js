@@ -2,6 +2,7 @@
  * APPLICATIONS MASQUÉES
  *
  * visibilite.json (racine du site) donne la liste des applications masquables et leur état de départ :
+ *   "apps/relatifs.html": true            → ouverte
  *   "apps/thales-3e.html": false          → masquée
  *   "apps/thales-3e.html": "2027-01-18"   → ouverte aux élèves depuis cette date
  * Une application absente de cette liste est toujours visible.
@@ -13,6 +14,8 @@
  * - par les pages de classe et l'accueil, avant page.js ;
  * - par chaque application de la liste, dans son <head>, avec l'attribut data-app :
  *   si elle est masquée, l'élève lit « Ce chapitre n'est pas encore ouvert ».
+ *   Avec data-app="ouverte", l'application s'affiche tout de suite, sans attendre la réponse,
+ *   et elle reste ouverte si la liste ne peut pas être lue.
  *
  * Le dépôt est public : c'est un masquage, pas une protection.
  */
@@ -46,6 +49,7 @@
     const depart = lireJson(new URL("visibilite.json?t=" + Date.now(), ROOT), 6000);
     const choix = SERVICE.base ? lireJson(SERVICE.base + "/visibilite.json", 3500).catch(() => null) : null;
     const etat = { ...(await depart).applications };
+    window.MASQUE.depart = { ...etat };
     const ouvertures = (await choix) || {};
     for (const url of Object.keys(etat)) {
       const v = ouvertures[cleApp(url)];
@@ -71,7 +75,8 @@
     #masque-prof a{color:#1d3a8a}
     @media print{#masque-prof{display:none}}`;
   document.head.append(style);
-  html.classList.add("masque-attente");
+  const ouverteParDefaut = script.dataset.app === "ouverte";
+  if (!ouverteParDefaut) html.classList.add("masque-attente");
 
   const page = new Promise((ok) => {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ok, { once: true }); else ok();
@@ -88,7 +93,7 @@
       b.addEventListener("click", () => location.reload());
       boite.append(b);
     }
-    const retour = document.querySelector("a.retour");
+    const retour = document.querySelector("a.retour, a.back-home");
     const lien = noeud("a", "← Toutes les applications");
     lien.href = retour ? retour.href : ROOT.href;
     boite.append(lien);
@@ -110,7 +115,7 @@
     await page;
     const cle = decodeURIComponent(location.pathname.slice(ROOT.pathname.length));
     if (erreur) {
-      if (!prof) fermer("La page n’a pas pu s’ouvrir", "Vérifie ta connexion à Internet, puis réessaie.", true);
+      if (!prof && !ouverteParDefaut) fermer("La page n’a pas pu s’ouvrir", "Vérifie ta connexion à Internet, puis réessaie.", true);
     } else if (etat[cle] === false) {
       if (prof) bandeauProf();
       else fermer("Ce chapitre n’est pas encore ouvert", "Ton professeur l’ouvrira quand la classe y arrivera.");
