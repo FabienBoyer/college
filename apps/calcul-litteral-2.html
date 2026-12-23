@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 10 : Calcul littéral (2) – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+mark{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#ffe98a;color:inherit;padding:0 .12em;border-radius:3px}
+.fleches{position:relative;display:inline-block;white-space:nowrap;padding-top:26px}
+.fleches.double{padding-bottom:26px}
+.fleches svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.saisie.large{width:13em}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+.programme{border:2px solid var(--marge);border-radius:8px;background:#fff;padding:.5em 1em;margin:.6em 0;max-width:430px}
+.programme b{color:var(--accent)}
+.programme ul{margin:.2em 0;padding-left:1.2em}
+.programmes{display:flex;flex-wrap:wrap;gap:14px}
+.programmes .programme{flex:1 1 230px}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+svg.figure{display:block;width:100%;max-width:430px;height:auto;margin:8px auto;font-family:var(--maths)}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes .fleches{padding-top:32px}
+.seyes .fleches.double{padding-bottom:32px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.programme,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 10 : Calcul littéral (2)</span></h1>
+  <p>Différence de deux carrés. Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ^2 → ²   * → ×   - → −   lettres en italique   [[…]] en rouge   {{…}} surligné */
+function maths(s) {
+  const nu = s.replace(/[[\]{}]/g, '');
+  const html = s.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>')
+    .replace(/\{\{/g, '<mark>').replace(/\}\}/g, '</mark>');
+  return `<span class="m${nu.length < 24 ? ' court' : ''}">${html}</span>`;
+}
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+
+/* Termes : [coefficient, degré] */
+const num = n => String(fix(n)).replace('.', ',');
+const par = n => n < 0 ? `(${num(n)})` : num(n);
+const mono = (c, d, v = 'x') => d === 0 ? num(c) : (Math.abs(c) === 1 ? (c < 0 ? '-' : '') : num(c)) + v + (d === 2 ? '^2' : '');
+const somme = (ts, v) => ts.map(([c, d], i) => i ? (c < 0 ? ' - ' : ' + ') + mono(Math.abs(c), d, v) : mono(c, d, v)).join('');
+
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Double distributivité : flèches du premier terme au-dessus, flèches du deuxième terme au-dessous.
+   Chaque parenthèse est donnée par ses deux termes, [coefficient, degré] ou texte. */
+const fleches2 = (A, B) => {
+  const signe = q => typeof q === 'string' ? q[0] : q[0] < 0 ? '-' : '+', corps = q => typeof q === 'string' ? q.replace(/^[+-] /, '') : mono(Math.abs(q[0]), q[1]);
+  const p = (L, f) => '(' + L.map((q, i) => (i ? maths(` ${signe(q)} `) : '') + `<span ${f(i)}>${maths(corps(q))}</span>`).join('') + ')';
+  return `<span class="fleches double m">${p(A, i => i ? 'data-de="bas"' : 'data-de')}${p(B, () => 'data-vers')}</span>`;
+};
+function tracerFleches(racine = document) {
+  for (const f of racine.querySelectorAll('.fleches')) {
+    f.querySelector('svg')?.remove();
+    const cadre = f.getBoundingClientRect();
+    if (!cadre.width) continue;
+    let d = '';
+    for (const depart of f.querySelectorAll('[data-de]')) {
+      const bas = depart.dataset.de === 'bas', s = bas ? -1 : 1;
+      const milieu = e => { const r = e.getBoundingClientRect(); return [r.left - cadre.left + r.width / 2, bas ? r.bottom - cadre.top + 2 : r.top - cadre.top - 2]; };
+      const [x1, y] = milieu(depart);
+      for (const e of f.querySelectorAll('[data-vers]')) {
+        const x2 = milieu(e)[0], h = Math.min(24, 10 + (x2 - x1) * .17), a = Math.atan2(2 * h, (x2 - x1) / 2);
+        const pointe = b => `M${x2} ${y}l${(-7 * Math.cos(b)).toFixed(1)} ${(-7 * s * Math.sin(b)).toFixed(1)}`;
+        d += `M${x1} ${y}Q${(x1 + x2) / 2} ${y - 2 * s * h} ${x2} ${y}` + pointe(a - .45) + pointe(a + .45);
+      }
+    }
+    f.insertAdjacentHTML('beforeend', `<svg width="${cadre.width}" height="${cadre.height}" aria-hidden="true"><path d="${d}" fill="none" stroke="#b8322a" stroke-width="1.7" stroke-linecap="round"/></svg>`);
+  }
+}
+addEventListener('resize', () => tracerFleches());
+addEventListener('beforeprint', () => tracerFleches());
+document.fonts?.ready.then(() => tracerFleches());
+
+/* =====================================================================
+   2. LECTURE ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Lit une expression tapée par l'élève. Chaque morceau porte son polynôme p = [c0, c1, c2, …].
+   Une écriture illisible déclenche une erreur dont le texte est montré à l'élève. */
+function lire(texte, v = 'x') {
+  const stop = msg => { throw new Error(msg); };
+  if (/\d\s+\d/.test(texte)) stop('Il manque un signe entre deux nombres.');
+  const s = texte.toLowerCase().replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/²/g, '^2').replace(/√\((\d+)\)/g, '√$1').replace(/,/g, '.').replace(/\s/g, '');
+  let i = 0;
+  const plus = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, j) => (a[j] || 0) + k * (b[j] || 0));
+  const mult = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, j) => b.forEach((y, k) => r[j + k] += x * y)); return r; };
+  function atome() {
+    let n;
+    const nb = /^\d+(\.\d+)?/.exec(s.slice(i, i + 12));
+    if (nb) { i += nb[0].length; n = { t: 'nombre', p: [+nb[0]] }; }
+    else if (/^√\d/.test(s.slice(i))) { const q = /^√(\d+)/.exec(s.slice(i)); i += q[0].length; n = { t: 'nombre', p: [Math.sqrt(+q[1])] }; }
+    else if (s[i] === '√') stop('Écris un nombre après le signe √.');
+    else if (s[i] === v) { i++; n = { t: 'lettre', p: [0, 1] }; }
+    else if (s[i] === '(') {
+      i++; const e = expression();
+      if (s[i++] !== ')') stop('Il manque une parenthèse fermante.');
+      n = { t: 'parenthese', dans: e, p: e.p };
+    }
+    else if (i >= s.length) stop('Ton expression n’est pas terminée.');
+    else if (/[a-z]/.test(s[i])) stop(`Utilise seulement la lettre $${v}$.`);
+    else stop('Je ne comprends pas cette écriture. Vérifie les signes et les parenthèses.');
+    if (s.startsWith('^2', i)) { i += 2; n = { t: 'carre', de: n, p: mult(n.p, n.p) }; }
+    else if (s[i] === '^') stop('Pour le carré, utilise la touche ².');
+    return n;
+  }
+  function produit() {
+    const f = [atome()]; let croix = false;
+    while (i < s.length && !'+-)'.includes(s[i])) {
+      if (s[i] === '*') {
+        i++; croix = true;
+        if (s[i] === '-') stop('Après le signe ×, mets le nombre négatif entre parenthèses.');
+      } else if (/[\d√]/.test(s[i])) stop(f.at(-1).t === 'nombre' ? 'Il manque un signe entre deux nombres.' : 'Écris le nombre devant la lettre ou devant la parenthèse.');
+      f.push(atome());
+    }
+    return f.length === 1 ? f[0] : { t: 'produit', f, croix, p: f.map(n => n.p).reduce(mult) };
+  }
+  function expression() {
+    const termes = []; let p = [0];
+    do {
+      let k = 1;
+      if (s[i] === '+' || s[i] === '-') k = s[i++] === '-' ? -1 : 1;
+      if (s[i] === '+' || s[i] === '-') stop('Deux signes se suivent. Mets le nombre négatif entre parenthèses.');
+      const n = produit();
+      termes.push({ k, n }); p = plus(p, n.p, k);
+    } while (s[i] === '+' || s[i] === '-');
+    return { t: 'somme', termes, p };
+  }
+  const e = expression();
+  if (i < s.length) stop('Vérifie les parenthèses.');
+  return e;
+}
+const memePoly = (a, b) => Array.from({ length: Math.max(a.length, b.length) }).every((_, i) => Math.abs((a[i] || 0) - (b[i] || 0)) < 1e-7);
+
+/* Défaut d'écriture d'une expression développée et réduite, ou null. */
+function defautReduit(e) {
+  const degres = [];
+  for (const { n } of e.termes) {
+    const lettre = q => q.t === 'lettre' ? 1 : q.t === 'carre' && q.de.t === 'lettre' ? 2 : 0;
+    let d;
+    if (n.t === 'nombre') d = 0;
+    else if (lettre(n)) d = lettre(n);
+    else if (n.t === 'produit' && n.f.length === 2 && n.f[0].t === 'nombre' && lettre(n.f[1])) {
+      if (n.croix) return 'croix';
+      if (n.f[0].p[0] === 1) return 'un';
+      d = lettre(n.f[1]);
+    } else return JSON.stringify(n).includes('parenthese') ? 'parenthese' : 'calcul';
+    if (degres.includes(d) || (n.p[d] === 0 && e.termes.length > 1)) return 'calcul';
+    degres.push(d);
+  }
+  return null;
+}
+/* Défaut d'écriture d'un produit factorisé au maximum, ou null.
+   Facteurs acceptés : un nombre, la lettre, et des parenthèses du premier degré (éventuellement au carré). */
+function defautProduit(e) {
+  if (e.termes.length > 1) return 'somme';
+  const n = e.termes[0].n, longue = q => q.t === 'parenthese' && q.dans.termes.length > 1;
+  if (n.t === 'parenthese' && !longue(n)) return defautProduit(n.dans);
+  const f = (n.t === 'produit' ? n.f : [n]).flatMap(q => q.t === 'carre' && longue(q.de) ? [q.de, q.de] : [q]), p = f.filter(longue);
+  if (!p.length || f.length === 1) return 'somme';
+  if (f.length - p.length > 1 && f.filter(q => q.t === 'nombre').length > 1 || p.some(q => defautReduit(q.dans))) return 'interieur';
+  if (p.some(q => !q.p[0] || Math.abs(q.p.reduce(gcd)) > 1)) return 'encore';
+  return p.some(q => q.p[2]) ? 'carres' : null;
+}
+const DEFAUTS = {
+  croix: ['avis', 'On n’écrit pas le signe × entre un nombre et une lettre. Supprime-le.'],
+  un: ['avis', 'On n’écrit pas le nombre 1 devant la lettre. Supprime-le.'],
+  parenthese: ['faux', 'Ton expression est égale à celle de l’énoncé, mais il reste des parenthèses. Développe.'],
+  calcul: ['faux', 'Ton expression est égale à celle de l’énoncé, mais elle n’est pas réduite. Regroupe les termes de la même famille.'],
+  somme: ['faux', 'Ton expression est égale à celle de l’énoncé, mais ce n’est pas un produit. Écris-la sous la forme d’une multiplication.'],
+  interieur: ['faux', 'Le début est juste. Termine les calculs, dans les parenthèses et devant les parenthèses.'],
+  encore: ['faux', 'C’est bien un produit égal à l’expression, mais les termes d’une parenthèse ont encore un facteur commun.'],
+  carres: ['faux', 'C’est bien un produit égal à l’expression, mais une parenthèse contient encore une différence de deux carrés. Factorise-la.']
+};
+
+/* Une question : { q, a, type, forme, aide, pourquoi, erreurs, defaut, options, v }
+   type « nombre », « expr » ou « choix ». forme (pour expr) : « reduite », « produit » ou « libre ».
+   erreurs : liste de [mauvaise réponse, explication]. avis : même chose, mais l'essai ne compte pas.
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a, ...o });
+const Qe = (q, a, o = {}) => ({ type: 'expr', forme: 'reduite', q, a, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = (msg) => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'nombre') {
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(/[−–—]/g, '-').replace(',', '.').replace(/^\((.*)\)$/, '$1');
+    if (!/^[+-]?\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+    if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+    return faux(e ? e[1] : +n === -t.a ? 'Vérifie le signe de ta réponse.' : '');
+  }
+  let e;
+  try { e = lire(s, t.v); } catch (x) { return { etat: 'avis', msg: x.message }; }
+  const conseil = (t.avis || []).find(r => memePoly(e.p, lire(r[0], t.v).p));
+  if (conseil) return { etat: 'avis', msg: conseil[1] };
+  if (!memePoly(e.p, lire(t.a, t.v).p)) {
+    const r = (t.erreurs || []).find(r => memePoly(e.p, lire(r[0], t.v).p));
+    return faux(r && r[1]);
+  }
+  const d = t.forme === 'reduite' ? defautReduit(e) : t.forme === 'produit' ? defautProduit(e) : null;
+  return d ? { etat: DEFAUTS[d][0], msg: DEFAUTS[d][1] } : { etat: 'juste' };
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${t.type === 'nombre' ? num(t.a) : t.a}$`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit le niveau et « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    expressions utilisées (pour ne jamais donner une expression des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   Dans toute l'app, a est surligné en jaune et b est écrit en rouge.
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+
+/* Un terme est [coefficient, degré] : t() l'écrit, carre() écrit son carré calculé, au2() écrit le terme « au carré ». */
+const t = q => mono(q[0], q[1]);
+const carre = q => mono(q[0] * q[0], 2 * q[1]);
+const au2 = s => /^(\d+|[a-z])$/.test(s) ? s + '^2' : `(${s})^2`;
+const jaune = s => /^(\d+|[a-z])$/.test(s) ? `{{${s}}}` : `{{(${s})}}`;
+const jaune2 = s => jaune(s) + '^2';
+const rouge2 = s => /^(\d+|[a-z])$/.test(s) ? `[[${s}]]^2` : `[[(${s})]]^2`;
+const lin = (a, b, v) => somme([[a, 1], [b, 0]], v);
+const CARRE_NB = 'Souviens-toi des carrés : $1$, $4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$, $100$, $121$ et $144$.';
+const sansSigne = s => [[`-${s}`, 'Donne ce terme sans son signe.']];
+
+/* ---------- 1. Reconnaître des carrés ---------- */
+function exoCarres(niveau, ex) {
+  if (niveau === 3) return exoNature(ex);
+  const k = ex ? (niveau === 1 ? 3 : 7) : R(2, 12), c = k * k;
+  if (niveau === 1) {
+    const e = `(${k}x)^2`, bon = `$${k}x * ${k}x$`;
+    const fin = Qe(`Écris $${e}$ sous forme réduite.`, `${c}x^2`, { erreurs: [[`${k}x^2`, `Le carré porte aussi sur $${k}$, car il est dans la parenthèse.`], [`${2 * k}x^2`, `Le carré de $${k}$ est $${k} * ${k}$ et non $2 * ${k}$.`], [`${c}x`, 'Il y a deux facteurs $x$, donc il faut écrire $x^2$.'], [`${2 * k}x`, 'Calculer un carré, ce n’est pas multiplier par $2$.']], aide: `Multiplie les nombres, puis les lettres.`, pourquoi: `$${k} * ${k} = ${c}$ et $x * x = x^2$, donc $${e} = ${c}x^2$.`, defaut: `Écris d’abord $${k}x * ${k}x$.` });
+    return {
+      cle: [e], enonce: `<p>Calcule $A = ${e}$.</p>`,
+      etapes: [
+        Qc('Quel produit faut-il écrire ?', bon, shuffle([bon, `$${k} * x * x$`, `$2 * ${k}x$`]), { aide: 'Le carré d’une expression, c’est cette expression multipliée par elle-même.', pourquoi: `La parenthèse contient $${k}x$. Je multiplie $${k}x$ par lui-même.`, defaut: 'Tout ce qui est dans la parenthèse est mis au carré.' }),
+        Qn(`Combien vaut $${k} * ${k}$ ?`, c, { erreurs: [[2 * k, `Tu as calculé $2 * ${k}$.`]], aide: `C’est le carré de $${k}$.`, pourquoi: `$${k} * ${k} = ${c}$.`, defaut: 'Revois ta table.' }), fin],
+      seul: [fin], copie: [`$A = ${e}$`, `$A = ${k}x * ${k}x$`, `$A = ${k} * ${k} * x * x$`, box(`$A = ${c}x^2$`)]
+    };
+  }
+  const e = `${c}x^2`;
+  const fin = Qe(`Complète l’égalité $${e} = (?)^2$. Quelle expression faut-il écrire dans la parenthèse ?`, `${k}x`, { avis: [[`-${k}x`, `Le carré de $-${k}x$ est aussi $${e}$, mais on choisit l’expression sans signe −.`]], erreurs: [[`${c}x`, `Le carré de $${c}x$ est $${c * c}x^2$. Cherche de quel nombre $${c}$ est le carré.`], [`${k}x^2`, 'Le carré est déjà écrit à l’extérieur de la parenthèse.'], [String(k), 'N’oublie pas la lettre $x$.']], aide: 'Le nombre et la lettre sont tous les deux au carré.', pourquoi: `$${c} = ${k}^2$ et $x^2$ est le carré de $x$, donc $${e} = (${k}x)^2$.`, defaut: 'Vérifie en calculant le carré de ta réponse.' });
+  return {
+    cle: [`(${k}x)^2`], enonce: `<p>Écris $A = ${e}$ sous la forme d’un carré.</p>`,
+    etapes: [Qn(`De quel nombre positif $${c}$ est-il le carré ?`, k, { erreurs: [[c / 2, `Tu as divisé par $2$. Cherche le nombre qui, multiplié par lui-même, donne $${c}$.`]], aide: `Cherche le nombre qui, multiplié par lui-même, donne $${c}$.`, pourquoi: `$${k} * ${k} = ${c}$.`, defaut: `Multiplie ta réponse par elle-même : tu dois trouver $${c}$.` }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = ${k} * ${k} * x * x$`, `$A = ${k}x * ${k}x$`, box(`$A = (${k}x)^2$`)]
+  };
+}
+const NAT = { oui: 'C’est une différence de deux carrés.', somme: 'C’est une somme de deux carrés.', bloc: 'C’est le carré d’une différence.', non: 'C’est une différence, mais le deuxième terme n’est pas un carré.' };
+function exoNature(ex) {
+  const type = ex ? 'oui' : pick(['oui', 'oui', 'oui', 'somme', 'bloc', 'non']), b = ex ? 8 : R(2, 11), a = ex ? 3 : pick([1, 1, 2, 3, 4, 5, 6, 8, 9]);
+  let A = [a, 1], B = [b, 0], e;
+  if (type === 'oui' && !ex && chance(.4)) [A, B] = [B, A];
+  if (type === 'oui') e = `${carre(A)} - ${carre(B)}`;
+  if (type === 'somme') e = `${carre(A)} + ${carre(B)}`;
+  if (type === 'bloc') e = `(${lin(a, -b)})^2`;
+  if (type === 'non') e = `${carre(A)} - ${b * b}x`;
+  const pq = {
+    oui: `$${carre(A)}$ est le carré de $${t(A)}$ et $${carre(B)}$ est le carré de $${t(B)}$. Il y a un signe − entre les deux.`,
+    somme: `$${carre(A)}$ et $${carre(B)}$ sont bien des carrés, mais il y a un signe + entre les deux.`,
+    bloc: 'La dernière opération est le carré. Il porte sur toute la parenthèse.',
+    non: `$${b * b}$ est un carré, mais $${b * b}x$ ne l’est pas : il faudrait $x^2$ et non $x$.` };
+  const q0 = Qc('Quelle phrase est vraie ?', NAT[type], Object.values(NAT), { aide: 'Regarde le signe entre les deux termes. Demande-toi ensuite si chaque terme est un carré.', pourquoi: pq[type], defaut: 'Regarde le signe entre les deux termes, puis vérifie chaque terme.' });
+  const suite = type !== 'oui' ? [] : [
+    Qe(`On écrit $A$ sous la forme $a^2 - b^2$. Combien vaut $a$ ?`, t(A), { avis: sansSigne(t(A)), erreurs: [[carre(A), `$${carre(A)}$, c’est $a^2$. On cherche $a$.`]], aide: `$a^2 = ${carre(A)}$. De quelle expression est-ce le carré ?`, pourquoi: `$${carre(A)} = ${au2(t(A))}$, donc $a = ${t(A)}$.`, defaut: `Mets ta réponse au carré : tu dois trouver $${carre(A)}$.` }),
+    Qe('Combien vaut $b$ ?', t(B), { avis: sansSigne(t(B)), erreurs: [[carre(B), `$${carre(B)}$, c’est $b^2$. On cherche $b$.`]], aide: `$b^2 = ${carre(B)}$. De quelle expression est-ce le carré ?`, pourquoi: `$${carre(B)} = ${au2(t(B))}$, donc $b = ${t(B)}$.`, defaut: `Mets ta réponse au carré : tu dois trouver $${carre(B)}$.` })];
+  return {
+    cle: [e], enonce: `<p>Observe l’expression $A = ${e}$.</p>`, etapes: [q0, ...suite], seul: [q0, ...suite],
+    copie: type === 'oui' ? [`$A = ${e}$`, `$A = ${jaune2(t(A))} - ${rouge2(t(B))}$`, box(`$a = ${t(A)}$ et $b = ${t(B)}$`)] : [`$A = ${e}$`, pq[type], box(NAT[type])]
+  };
+}
+
+/* ---------- 2. Développer (a + b)(a − b) ---------- */
+function exoDevelopper(niveau, ex) {
+  if (niveau === 4) return exoAvecOuSans(ex);
+  if (niveau === 5) return copieDevelopper(ex);
+  let A, B, e;
+  const b = ex ? [0, 5, 3, 6][niveau] : R(niveau === 1 ? 2 : 1, niveau === 1 ? 12 : 11), a = niveau === 1 ? 1 : ex ? [0, 0, 7, 5][niveau] : R(2, 10);
+  if (niveau < 3) { A = [a, 1]; B = [b, 0]; }
+  else if (ex || chance(.65)) { A = [b, 0]; B = [ex ? a : pick([1, 1, a]), 1]; }
+  else { A = [pick([1, a]), 1]; B = [b, 0]; e = `(${b} + ${t(A)})(${t(A)} - ${b})`; }
+  const p = `(${t(A)} + ${t(B)})`, m = `(${t(A)} - ${t(B)})`;
+  e ||= ex || chance(.6) ? p + m : m + p;
+  const r = `${carre(A)} - ${carre(B)}`, erreurs = [[`${carre(A)} + ${carre(B)}`, 'Il faut un signe − entre les deux carrés.'], [`${carre(B)} - ${carre(A)}`, 'Tu as inversé $a$ et $b$. $a$ est le terme qui a le même signe dans les deux parenthèses.']];
+  for (const [q, autre, ok] of [[A, B, true], [B, A, false]]) {
+    const met = s => ok ? `${s} - ${carre(autre)}` : `${carre(autre)} - ${s}`;
+    if (q[1] && q[0] > 1) erreurs.push([met(mono(q[0], 2)), `Le carré porte aussi sur $${q[0]}$ : $(${t(q)})^2 = ${carre(q)}$.`]);
+    if (!q[1]) erreurs.push([met(String(2 * q[0])), `Le carré de $${q[0]}$ est $${q[0]} * ${q[0]}$ et non $2 * ${q[0]}$.`], [met(String(q[0])), `N’oublie pas de mettre $${q[0]}$ au carré.`]);
+  }
+  const fin = Qe('Écris l’expression développée et réduite.', r, { erreurs, aide: 'Écris $a^2 - b^2$, puis calcule les deux carrés.', pourquoi: `$a^2 - b^2 = ${au2(t(A))} - ${au2(t(B))} = ${r}$.`, defaut: 'Le résultat est la différence des carrés de $a$ et de $b$.' });
+  const gros = [A, B].find(q => q[1] && q[0] > 1);
+  return {
+    cle: [e], enonce: `<p>Développe et réduis l’expression $A = ${e}$.</p>`,
+    etapes: [
+      Qe('On reconnaît le produit $(a + b)(a - b)$. Quel terme a le même signe dans les deux parenthèses ? C’est $a$.', t(A), { avis: sansSigne(t(A)), erreurs: [[t(B), 'Ce terme est ajouté dans une parenthèse et soustrait dans l’autre. C’est $b$.']], aide: 'Compare le signe de chaque terme dans les deux parenthèses.', pourquoi: `$${t(A)}$ a le même signe dans les deux parenthèses, donc $a = ${t(A)}$.`, defaut: 'Recopie un terme de la parenthèse.' }),
+      Qe('Quel terme est ajouté dans une parenthèse et soustrait dans l’autre ? C’est $b$.', t(B), { avis: sansSigne(t(B)), aide: 'C’est l’autre terme.', pourquoi: `$${t(B)}$ est ajouté dans une parenthèse et soustrait dans l’autre, donc $b = ${t(B)}$.`, defaut: 'Recopie l’autre terme de la parenthèse, sans son signe.' }),
+      ...(gros ? [Qe(`Combien vaut $(${t(gros)})^2$ ?`, carre(gros), { erreurs: [[mono(gros[0], 2), `Le carré porte aussi sur $${gros[0]}$.`], [mono(2 * gros[0], 2), `Le carré de $${gros[0]}$ est $${gros[0]} * ${gros[0]}$.`]], aide: `$(${t(gros)})^2 = ${t(gros)} * ${t(gros)}$.`, pourquoi: `$${t(gros)} * ${t(gros)} = ${carre(gros)}$.`, defaut: `Écris $${t(gros)} * ${t(gros)}$.` })] : []), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = ${jaune2(t(A))} - ${rouge2(t(B))}$`, box(`$A = ${r}$`)]
+  };
+}
+const OUI = 'Oui, c’est un produit $(a + b)(a - b)$.', NON = 'Non, il faut utiliser la double distributivité.';
+function exoAvecOuSans(ex) {
+  const type = ex ? 'dd' : pick(['id', 'id', 'dd', 'dd', 'carre']);
+  let b = ex ? 7 : R(2, 9) * pick([1, -1]), c = ex ? -2 : R(2, 9) * pick([1, -1]);
+  if (type === 'id') c = -b;
+  if (type === 'carre') { b = R(2, 9); c = b; if (chance(.4)) b = c = -b; }
+  if (type === 'dd' && Math.abs(b) === Math.abs(c)) return exoAvecOuSans(ex);
+  const e = type === 'carre' ? `(${lin(1, b)})^2` : `(${lin(1, b)})(${lin(1, c)})`, oui = type === 'id';
+  const produits = somme([[1, 2], [c, 1], [b, 1], [b * c, 0]]), r = oui ? `x^2 - ${b * b}` : somme([[1, 2], [b + c, 1], [b * c, 0]]);
+  const prod = `(${lin(1, b)})(${lin(1, c)})`, regle = 'On peut utiliser la propriété si les deux parenthèses contiennent les mêmes termes et si un seul des deux signes change.';
+  const q1 = Qc('Peut-on utiliser la propriété $(a + b)(a - b) = a^2 - b^2$ ?', oui ? OUI : NON, [OUI, NON], { aide: regle, defaut: regle,
+    pourquoi: oui ? `Les deux parenthèses contiennent $x$ et $${Math.abs(b)}$. Seul le signe devant $${Math.abs(b)}$ change.` : type === 'carre' ? `$${e} = ${prod}$. Le signe est le même dans les deux parenthèses.` : `Les nombres $${Math.abs(b)}$ et $${Math.abs(c)}$ sont différents.` });
+  const fin = Qe('Écris l’expression développée et réduite.', r, { erreurs: type === 'carre' ? [[`x^2 + ${b * b}`, 'Écris le carré comme un produit de deux parenthèses. Il y a quatre produits à calculer.'], [`x^2 - ${b * b}`, 'Les deux parenthèses ont le même signe. Ce n’est pas $(a + b)(a - b)$.']] : oui ? [[`x^2 + ${b * b}`, 'Il faut un signe − entre les deux carrés.'], [`x^2 - ${2 * Math.abs(b)}`, `Le carré de $${Math.abs(b)}$ n’est pas $2 * ${Math.abs(b)}$.`]] : [[`x^2 ${b * c < 0 ? '-' : '+'} ${Math.abs(b * c)}`, 'Tu as oublié les deux produits du milieu.'], [somme([[1, 2], [b + c, 1], [-b * c, 0]]), 'Vérifie le signe du dernier produit.']], aide: oui ? 'Écris $a^2 - b^2$.' : 'Regroupe les deux termes en $x$.', pourquoi: oui ? `$x^2 - ${Math.abs(b)}^2 = ${r}$.` : `Je regroupe les termes en $x$. J’obtiens $${r}$.`, defaut: oui ? 'Calcule la différence des deux carrés.' : 'Écris les quatre produits, puis réduis.' });
+  const mil = Qe(`${fleches2([[1, 1], [b, 0]], [[1, 1], [c, 0]])}<br>On calcule les quatre produits et on obtient $${produits}$. Combien vaut $${somme([[c, 1], [b, 1]])}$ ?`, mono(b + c, 1), { aide: 'Chaque terme garde le signe placé devant lui.', pourquoi: `$${somme([[c, 1], [b, 1]])} = ${mono(b + c, 1)}$.`, defaut: 'Calcule avec les nombres placés devant $x$.' });
+  return {
+    cle: [e], enonce: `<p>Développe et réduis l’expression $A = ${e}$.</p>`,
+    etapes: oui ? [q1, fin] : [q1, mil, fin], seul: [q1, fin],
+    copie: oui ? [`$A = ${e}$`, `$A = ${jaune2('x')} - ${rouge2(String(Math.abs(b)))}$`, box(`$A = ${r}$`)] : [...(type === 'carre' ? [`$A = ${e}$`] : []), `$A = $${fleches2([[1, 1], [b, 0]], [[1, 1], [c, 0]])}`, `$A = ${produits}$`, box(`$A = ${r}$`)]
+  };
+}
+/* Copies à corriger, pour développer et pour factoriser */
+function exoCopie(cas, verbe, forme) {
+  const qui = pick(PRENOMS), { e, faux, juste, erreur, autres, pourquoi, lignes } = cas, nom = s => s.replace('§', qui);
+  const etapes = [
+    Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, nom(erreur), shuffle([erreur, ...autres]).map(nom), { aide: 'Refais le calcul sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais le calcul toi-même, puis compare avec la copie.' }),
+    Qe(`Écris la réponse correcte. ${verbe} $${e}$.`, juste, { forme, erreurs: [[faux, `C’est la réponse ${de(qui)}, et elle est fausse.`]], aide: 'Écris d’abord les deux carrés, si l’expression s’y prête.', pourquoi: `La réponse correcte est $${juste}$.`, defaut: 'Détaille le calcul sur ton cahier.' })];
+  return { cle: [e], enonce: `<p>${qui} écrit :</p><blockquote>$${e} = ${faux}$</blockquote><p>Cette égalité est fausse.</p>`, etapes, seul: etapes, copie: [`$A = ${e}$`, ...lignes.map(l => `$A = ${l}$`), box(`$A = ${juste}$`)] };
+}
+function copieDevelopper(ex) {
+  const a = R(2, 9), b = R(3, 9), c = b * b;
+  const D = '§ a multiplié par $2$ au lieu de calculer un carré.', K = '§ a oublié de mettre au carré le nombre placé devant $x$.', S = '§ a écrit un signe + entre les deux carrés.', P = '§ a oublié deux des quatre produits.';
+  const cas = [
+    { e: `(x + ${b})(x - ${b})`, faux: `x^2 - ${2 * b}`, juste: `x^2 - ${c}`, erreur: D, autres: [K, S], pourquoi: `Le carré de $${b}$ est $${b} * ${b} = ${c}$. Ce n’est pas $${2 * b}$.`, lignes: [`{{x}}^2 - [[${b}]]^2`] },
+    { e: `(${a}x + ${b})(${a}x - ${b})`, faux: `${a}x^2 - ${c}`, juste: `${a * a}x^2 - ${c}`, erreur: K, autres: [D, S], pourquoi: `$(${a}x)^2 = ${a}x * ${a}x = ${a * a}x^2$. Le carré porte aussi sur $${a}$.`, lignes: [`{{(${a}x)}}^2 - [[${b}]]^2`] },
+    { e: `(x - ${b})(x + ${b})`, faux: `x^2 + ${c}`, juste: `x^2 - ${c}`, erreur: S, autres: [D, P], pourquoi: `Le produit de $-${b}$ par $${b}$ est négatif. On obtient une différence.`, lignes: [`{{x}}^2 - [[${b}]]^2`] },
+    { e: `(x + ${b})^2`, faux: `x^2 + ${c}`, juste: `x^2 + ${2 * b}x + ${c}`, erreur: P, autres: [D, K], pourquoi: `$(x + ${b})^2 = (x + ${b})(x + ${b})$. Il y a quatre produits, et les deux produits du milieu ne s’annulent pas.`, lignes: [`(x + ${b})(x + ${b})`, `x^2 + ${b}x + ${b}x + ${c}`] }];
+  return exoCopie(ex ? { e: '(6x + 1)(6x - 1)', faux: '6x^2 - 1', juste: '36x^2 - 1', erreur: K, autres: [D, S], pourquoi: '$(6x)^2 = 6x * 6x = 36x^2$. Le carré porte aussi sur $6$.', lignes: ['{{(6x)}}^2 - [[1]]^2'] } : pick(cas), 'Développe et réduis', 'reduite');
+}
+
+/* ---------- 3. Factoriser a² − b² ---------- */
+const signesPQ = s => [`(${s[0]} + ${s[1]})`, `(${s[0]} - ${s[1]})`];
+function etapesCarres(A, B) {
+  const q = (T, nom, rang) => Qe(`Le ${rang} terme est $${carre(T)}$. De quelle expression est-ce le carré ? C’est $${nom}$.`, t(T), { avis: sansSigne(t(T)), erreurs: [[carre(T), `$${carre(T)}$, c’est déjà le carré. Cherche l’expression qui a été mise au carré.`], ...(T[1] && T[0] > 1 ? [[mono(T[0] * T[0], 1), `Le carré de $${T[0] * T[0]}$ n’est pas $${T[0] * T[0]}$. Cherche de quel nombre $${T[0] * T[0]}$ est le carré.`]] : [])], aide: T[0] === 1 && T[1] ? '$x^2$ est le carré d’une lettre.' : CARRE_NB, pourquoi: `$${carre(T)}$ est le carré de $${t(T)}$, donc $${nom} = ${t(T)}$.`, defaut: `Mets ta réponse au carré : tu dois trouver $${carre(T)}$.` });
+  return [q(A, 'a', 'premier'), q(B, 'b', 'deuxième')];
+}
+function exoFactoriser(niveau, ex) {
+  if (niveau === 3) return exoFactPar(ex);
+  if (niveau === 4) return exoRacine(ex);
+  if (niveau === 5) return copieFactoriser(ex);
+  const b = ex ? [0, 7, 2][niveau] : R(1, 12), a = niveau === 1 ? 1 : ex ? 9 : R(2, 11);
+  if (niveau === 2 && gcd(a, b) > 1) return exoFactoriser(niveau, ex);
+  let A = [a, 1], B = [b, 0];
+  if (!ex && chance(.35)) [A, B] = [B, A];
+  const [p, m] = signesPQ([t(A), t(B)]), e = `${carre(A)} - ${carre(B)}`, r = p + m, erreurs = [
+    [`(${t(A)} - ${t(B)})^2`, 'Tu as écrit deux fois la même parenthèse. Il faut une somme et une différence.'],
+    [`(${t(B)} + ${t(A)})(${t(B)} - ${t(A)})`, 'Garde l’ordre de l’énoncé : $a$ est le terme dont on soustrait le carré de $b$.']];
+  for (const [i, T] of [A, B].entries()) if (T[0] > 1) { const n = mono(T[0] * T[0], T[1]), [x, y] = i ? [t(A), n] : [n, t(B)]; erreurs.push([`(${x} + ${y})(${x} - ${y})`, `Dans les parenthèses, on écrit $${t(T)}$, dont le carré est $${carre(T)}$.`]); }
+  const fin = Qe('Écris l’expression factorisée.', r, { forme: 'produit', erreurs, aide: 'Écris $(a + b)(a - b)$.', pourquoi: `$a^2 - b^2 = (a + b)(a - b)$, avec $a = ${t(A)}$ et $b = ${t(B)}$.`, defaut: 'Développe ta réponse pour vérifier : tu dois retrouver l’expression de départ.' });
+  return {
+    cle: [e], enonce: `<p>Factorise l’expression $A = ${e}$.</p>`, etapes: [...etapesCarres(A, B), fin], seul: [fin],
+    copie: [`$A = ${e}$`, `$A = ${jaune2(t(A))} - ${rouge2(t(B))}$`, box(`$A = ${r}$`), 'Vérification', `$${r} = ${au2(t(A))} - ${au2(t(B))}$`, `$${r} = ${e}$`]
+  };
+}
+function exoFactPar(ex) {
+  const k = ex ? 1 : pick([1, 1, 2]), c = ex ? 3 : R(1, 9) * pick([1, 1, -1]), b = ex ? 5 : R(2, 9);
+  if (Math.abs(c) === b || k === 2 && (c + b) % 2 === 0) return exoFactPar(ex);
+  const a = lin(k, c), P = lin(k, c + b), M = lin(k, c - b), e = `(${a})^2 - ${b * b}`, r = `(${P})(${M})`;
+  const fin = Qe('Écris l’expression factorisée.', r, { forme: 'produit', erreurs: [[`(${a})(${a} - ${b * b})`, `$${b * b}$ n’a pas de facteur $(${a})$. Écris $${b * b} = ${b}^2$.`], [`(${lin(k, c + b * b)})(${lin(k, c - b * b)})`, `Il faut écrire $${b}$ et non $${b * b}$ dans les parenthèses.`]], aide: 'Écris les deux parenthèses à la suite.', pourquoi: `$A = (${P})(${M})$.`, defaut: `Écris d’abord $(${a} + ${b})(${a} - ${b})$, puis réduis chaque parenthèse.` });
+  return {
+    cle: [e], enonce: `<p>Factorise l’expression $A = ${e}$.</p>`,
+    etapes: [
+      Qc(`On écrit $A$ sous la forme $a^2 - b^2$. Quelles sont les valeurs de $a$ et de $b$ ?`, `$a = ${a}$ et $b = ${b}$`, shuffle([`$a = ${a}$ et $b = ${b}$`, `$a = x$ et $b = ${b}$`, `$a = ${a}$ et $b = ${b * b}$`]), { aide: 'Le nombre $a$ est toute l’expression qui est mise au carré.', pourquoi: `Le carré porte sur toute la parenthèse, donc $a = ${a}$. De plus $${b * b} = ${b}^2$, donc $b = ${b}$.`, defaut: 'Regarde ce qui est mis au carré dans chaque terme.' }),
+      Qe(`Réduis la première parenthèse : $a + b = ${a} + ${b}$.`, P, { aide: 'Calcule seulement avec les nombres.', pourquoi: `$${a} + ${b} = ${P}$.`, defaut: 'Regroupe les nombres.' }),
+      Qe(`Réduis la deuxième parenthèse : $a - b = ${a} - ${b}$.`, M, { aide: 'Fais attention aux signes.', pourquoi: `$${a} - ${b} = ${M}$.`, defaut: 'Regroupe les nombres en faisant attention aux signes.' }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = {{(${a})}}^2 - [[${b}]]^2$`, `$A = ({{${a}}} + [[${b}]])({{${a}}} - [[${b}]])$`, box(`$A = ${r}$`)]
+  };
+}
+function exoRacine(ex) {
+  const c = ex ? 7 : pick([2, 3, 5, 6, 10, 11, 13, 14, 15, 17, 19, 21, 23, 26, 29, 30, 31, 35]), n = Math.floor(Math.sqrt(c)), e = `x^2 - ${c}`, r = `(x + √${c})(x - √${c})`, o = { forme: 'produit', racine: true };
+  const bon = `$${c} = (√${c})^2$`, fin = Qe('Écris l’expression factorisée.', r, { ...o, erreurs: [[`(x + ${c})(x - ${c})`, `Le carré de $${c}$ est $${c * c}$. Utilise $√${c}$.`]], aide: 'Écris $(a + b)(a - b)$. La touche √ se trouve à côté de la case.', pourquoi: `$a^2 - b^2 = (a + b)(a - b)$, avec $a = x$ et $b = √${c}$.`, defaut: `Le nombre positif dont le carré est $${c}$ s’écrit $√${c}$.` });
+  return {
+    cle: [e], enonce: `<p>Factorise l’expression $A = ${e}$.</p>`,
+    etapes: [
+      Qc(`Le nombre $${c}$ est-il le carré d’un nombre entier ?`, 'Non', ['Oui', 'Non'], { aide: `Compare $${c}$ avec les carrés que tu connais.`, pourquoi: `$${n}^2 = ${n * n}$ et $${n + 1}^2 = ${(n + 1) ** 2}$, donc $${c}$ se trouve entre deux carrés qui se suivent.`, defaut: `Calcule $${n}^2$ et $${n + 1}^2$.` }),
+      Qc(`Comment écrire $${c}$ sous la forme d’un carré ?`, bon, shuffle([bon, `$${c} = ${c}^2$`, `$${c} = (${num(c / 2)})^2$`]), { aide: 'La racine carrée d’un nombre positif est le nombre positif dont le carré est égal à ce nombre.', pourquoi: `Le carré de $√${c}$ est $${c}$.`, defaut: 'Pense à la racine carrée, que tu as utilisée avec le théorème de Pythagore.' }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = {{x}}^2 - [[(√${c})]]^2$`, box(`$A = ${r}$`)]
+  };
+}
+function copieFactoriser(ex) {
+  const b = R(2, 9), c = b * b; let a; do a = R(2, 9); while (gcd(a, b) > 1);
+  const B = '§ a écrit deux fois la même parenthèse.', N = '§ a gardé un carré dans les parenthèses.', I = '§ a inversé les deux termes.', F = '§ a cru que les deux termes étaient des carrés.';
+  const cas = [
+    { e: `x^2 - ${c}`, faux: `(x - ${b})^2`, juste: `(x + ${b})(x - ${b})`, erreur: B, autres: [N, I], pourquoi: `$(x - ${b})^2 = (x - ${b})(x - ${b})$. Il faut une somme et une différence.`, lignes: [`{{x}}^2 - [[${b}]]^2`] },
+    { e: `${a * a}x^2 - ${c}`, faux: `(${a * a}x + ${b})(${a * a}x - ${b})`, juste: `(${a}x + ${b})(${a}x - ${b})`, erreur: N, autres: [B, I], pourquoi: `$${a * a}x^2$ est le carré de $${a}x$. Il faut écrire $${a}x$ dans les parenthèses.`, lignes: [`{{(${a}x)}}^2 - [[${b}]]^2`] },
+    { e: `${c} - x^2`, faux: `(x + ${b})(x - ${b})`, juste: `(${b} + x)(${b} - x)`, erreur: I, autres: [B, F], pourquoi: `Le premier terme est $${c}$, donc $a = ${b}$ et $b = x$.`, lignes: [`{{${b}}}^2 - [[x]]^2`] },
+    { e: `x^2 - ${c}x`, faux: `(x + ${b})(x - ${b})`, juste: `x(x - ${c})`, erreur: F, autres: [B, I], pourquoi: `$${c}x$ n’est pas un carré. Il faut chercher un facteur commun, qui est $x$.`, lignes: [`{{x}} * x - {{x}} * ${c}`] }];
+  return exoCopie(ex ? { e: 'x^2 - 1', faux: '(x - 1)^2', juste: '(x + 1)(x - 1)', erreur: B, autres: [N, I], pourquoi: '$(x - 1)^2 = (x - 1)(x - 1)$. Il faut une somme et une différence.', lignes: ['{{x}}^2 - [[1]]^2'] } : pick(cas), 'Factorise', 'produit');
+}
+
+/* ---------- 4. Choisir une méthode ---------- */
+const FC = 'Je cherche un facteur commun.', DC = 'J’utilise la différence de deux carrés.';
+function exoMethode(niveau, ex) {
+  if (niveau === 2) return exoDeuxTemps(ex);
+  if (niveau === 3) return exoBrevet(ex);
+  const type = ex ? 'lettre' : pick(['carres', 'carres', 'lettre', 'nombre', 'par']);
+  const b = ex ? 5 : R(2, 9); let a = pick([1, 1, 2, 3, 4, 5, 7]), e, r, k, ligne, pq, etape = [];
+  while (gcd(a, b) > 1) a = R(1, 7);
+  if (type === 'carres') {
+    let A = [a, 1], B = [b, 0]; if (chance(.3)) [A, B] = [B, A];
+    e = `${carre(A)} - ${carre(B)}`; r = signesPQ([t(A), t(B)]).join(''); ligne = [`${jaune2(t(A))} - ${rouge2(t(B))}`]; etape = etapesCarres(A, B);
+    pq = 'Il n’y a pas de facteur commun, et les deux termes sont des carrés.';
+  } else if (type === 'lettre') { e = `x^2 - ${b * b}x`; k = 'x'; r = `x(x - ${b * b})`; ligne = [`{{x}} * x - {{x}} * ${b * b}`]; pq = `$x$ est un facteur commun. De plus, $${b * b}x$ n’est pas un carré.`; }
+  else if (type === 'nombre') { const g = R(2, 9), u = R(2, 9), v = R(2, 9); if (gcd(u, v) > 1) return exoMethode(niveau, ex); e = `${g * u}x - ${g * v}`; k = String(g); r = `${g}(${u}x - ${v})`; ligne = [`{{${g}}} * ${u}x - {{${g}}} * ${v}`]; pq = `$${g}$ est un facteur commun. De plus, $${g * u}x$ n’est pas un carré.`; }
+  else { const c = R(2, 9), d = R(2, 6), p = lin(1, b * pick([1, -1])); k = p; if (lin(1, c + d) === p || lin(1, c) === p) return exoMethode(niveau, ex); e = `(${p})(x + ${c}) + ${d}(${p})`; r = `(${p})(x + ${c + d})`; ligne = [`{{(${p})}}(x + ${c}) + ${d}{{(${p})}}`, `{{(${p})}}(x + ${c} + ${d})`]; pq = `La parenthèse $(${p})$ se trouve dans les deux termes.`; }
+  if (k) etape = [Qe('Quel est le facteur commun ? Choisis le plus grand possible.', k, { forme: 'libre', aide: 'Cherche ce qui se trouve dans les deux termes.', pourquoi: `Le facteur commun est $${k}$.`, defaut: 'Ce facteur doit se trouver dans chacun des deux termes.' })];
+  const q1 = Qc('Quelle méthode choisis-tu ?', k ? FC : DC, [FC, DC], { aide: 'Cherche d’abord un facteur commun. S’il n’y en a pas, regarde si les deux termes sont des carrés.', pourquoi: pq, defaut: 'Regarde si un même facteur se trouve dans les deux termes.' });
+  const fin = Qe('Écris l’expression factorisée.', r, { forme: 'produit', aide: k ? 'Écris le facteur commun devant une parenthèse.' : 'Écris $(a + b)(a - b)$.', pourquoi: `J’obtiens $${r}$.`, defaut: 'Développe ta réponse pour vérifier : tu dois retrouver l’expression de départ.' });
+  return { cle: [e], enonce: `<p>Factorise l’expression $A = ${e}$.</p>`, etapes: [q1, ...etape, fin], seul: [q1, fin], copie: [`$A = ${e}$`, ...ligne.map(l => `$A = ${l}$`), box(`$A = ${r}$`)] };
+}
+function exoDeuxTemps(ex) {
+  const k = ex ? 5 : pick([2, 3, 4, 5, 6, 7, 10]), b = ex ? 2 : R(1, 10), a = ex ? 1 : pick([1, 1, 1, 2, 3]);
+  if (gcd(a, b) > 1) return exoDeuxTemps(ex);
+  const d = `${mono(a * a, 2)} - ${b * b}`, e = `${k * a * a}x^2 - ${k * b * b}`, r = `${k}(${lin(a, b)})(${lin(a, -b)})`;
+  const fin = Qe('Écris l’expression factorisée le plus possible.', r, { forme: 'produit', aide: `Garde le facteur $${k}$ devant les deux parenthèses.`, pourquoi: `$${d} = ${au2(mono(a, 1))} - ${b}^2$, donc $A = ${r}$.`, erreurs: [[`(${lin(a, b)})(${lin(a, -b)})`, `N’oublie pas le facteur commun $${k}$.`]], defaut: 'Développe ta réponse pour vérifier : tu dois retrouver l’expression de départ.' });
+  return {
+    cle: [e], enonce: `<p>Factorise le plus possible l’expression $A = ${e}$.</p>`,
+    etapes: [
+      Qn(`Quel est le plus grand diviseur commun à $${k * a * a}$ et à $${k * b * b}$ ?`, k, { aide: 'On cherche toujours un facteur commun en premier.', pourquoi: `$${k * a * a} = ${k} * ${a * a}$ et $${k * b * b} = ${k} * ${b * b}$.`, defaut: 'Cherche dans les tables.' }),
+      Qe(`On écrit $A = ${k}(?)$. Qu’y a-t-il dans la parenthèse ?`, d, { aide: `Divise chaque terme par $${k}$.`, pourquoi: `$A = ${k} * ${mono(a * a, 2)} - ${k} * ${b * b}$, donc la parenthèse est $${d}$. C’est une différence de deux carrés.`, defaut: `Divise chaque terme par $${k}$.` }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = {{${k}}} * ${mono(a * a, 2)} - {{${k}}} * ${b * b}$`, `$A = ${k}(${d})$`, box(`$A = ${r}$`)]
+  };
+}
+function exoBrevet(ex) {
+  const p = ex ? 3 : R(2, 9) * pick([1, -1]), c = ex ? 4 : R(1, 9) * pick([1, 1, -1]);
+  if ((c - p) % 2 === 0 || Math.abs(c) === Math.abs(p)) return exoBrevet(ex);
+  const P = lin(1, p), M = lin(1, -p), C = lin(1, c), F = lin(2, c - p), d = `x^2 - ${p * p}`, e = `${d} + (${P})(${C})`, r = `(${P})(${F})`;
+  const fin = Qe('Écris l’expression factorisée.', r, { forme: 'produit', aide: `Écris $(${P})$ devant la parenthèse que tu viens de réduire.`, pourquoi: `J’obtiens $A = ${r}$.`, defaut: `Factorise d’abord $${d}$, puis cherche le facteur commun.` });
+  return {
+    cle: [e], enonce: `<p>On donne $A = ${e}$. Factorise $A$.</p>`,
+    etapes: [
+      Qe(`Factorise d’abord $${d}$.`, `(${P})(${M})`, { forme: 'produit', aide: 'C’est une différence de deux carrés.', pourquoi: `$${d} = x^2 - ${Math.abs(p)}^2 = (${P})(${M})$.`, defaut: 'Écris $(a + b)(a - b)$.' }),
+      Qe(`On obtient $A = (${P})(${M}) + (${P})(${C})$. Quel est le facteur commun ?`, P, { aide: 'Cherche la parenthèse qui se trouve dans les deux termes.', pourquoi: `La parenthèse $(${P})$ se trouve dans les deux termes.`, defaut: 'Cherche la parenthèse qui se répète.' }),
+      Qe(`Dans la deuxième parenthèse, il reste $${M} ${'+'} ${C}$. Réduis cette expression.`, F, { aide: 'Regroupe les $x$, puis les nombres.', pourquoi: `$${M} + ${C} = ${F}$.`, defaut: 'Regroupe les $x$, puis les nombres.' }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = {{(${P})}}(${M}) + {{(${P})}}(${C})$`, `$A = {{(${P})}}(${M} + ${C})$`, box(`$A = ${r}$`)]
+  };
+}
+
+/* ---------- 5. Calculer astucieusement ---------- */
+function exoCalcul(niveau, ex) {
+  if (niveau === 2) {
+    const S = ex ? 100 : pick([10, 20, 40, 50, 100, 100, 100, 200, 1000]), D = ex ? 6 : 2 * R(1, S === 10 ? 3 : S === 20 ? 6 : 15), m = (S + D) / 2, n = (S - D) / 2;
+    if (n < 2) return exoCalcul(niveau, ex);
+    const e = `${m}^2 - ${n}^2`, res = S * D;
+    const fin = Qn('Combien vaut $A$ ?', res, { erreurs: [[D * D, `Attention, $${m}^2 - ${n}^2$ n’est pas égal à $(${m} - ${n})^2$.`]], aide: `Il reste à calculer $${S} * ${D}$.`, pourquoi: `$${S} * ${D} = ${res}$.`, defaut: `Écris $(${m} + ${n}) * (${m} - ${n})$.` });
+    return {
+      cle: [e], enonce: `<p>Calcule $A = ${e}$ sans poser d’opération.</p>`,
+      etapes: [
+        Qn(`On factorise : $A = (${m} + ${n}) * (${m} - ${n})$. Combien vaut $${m} + ${n}$ ?`, S, { aide: 'Ce calcul doit donner un nombre simple.', pourquoi: `$${m} + ${n} = ${S}$.`, defaut: 'Refais cette addition.' }),
+        Qn(`Combien vaut $${m} - ${n}$ ?`, D, { aide: 'Fais la soustraction de tête.', pourquoi: `$${m} - ${n} = ${D}$.`, defaut: 'Refais cette soustraction.' }), fin],
+      seul: [fin], copie: [`$A = {{${m}}}^2 - [[${n}]]^2$`, `$A = (${m} + ${n}) * (${m} - ${n})$`, `$A = ${S} * ${D}$`, box(`$A = ${res}$`)]
+    };
+  }
+  const B = ex ? 100 : pick([20, 30, 40, 50, 60, 100, 100, 200]), d = ex ? 2 : R(1, B < 40 ? 3 : 7), res = B * B - d * d;
+  const u = ex || chance(.6) ? [B + d, B - d] : [B - d, B + d], e = u.join(' * ');
+  const fin = Qn('Combien vaut $A$ ?', res, { erreurs: [[B * B, `N’oublie pas de soustraire $${d}^2$.`], [B * B + d * d, 'C’est une différence : il faut soustraire le deuxième carré.'], [B * B - 2 * d, `$${d}^2 = ${d * d}$ et non $${2 * d}$.`]].filter(q => q[0] !== res), aide: `Il reste à calculer $${B * B} - ${d * d}$.`, pourquoi: `$${B * B} - ${d * d} = ${res}$.`, defaut: `Écris $A = ${B}^2 - ${d}^2$.` });
+  return {
+    cle: [e], enonce: `<p>Calcule $A = ${e}$ sans poser d’opération.</p>`,
+    etapes: [
+      Qn(`Les nombres $${u[0]}$ et $${u[1]}$ sont à égale distance d’un nombre simple. Quel est ce nombre ?`, B, { aide: 'Cherche le nombre rond qui se trouve au milieu.', pourquoi: `$${B}$ est au milieu de $${B - d}$ et de $${B + d}$. On prend $a = ${B}$.`, defaut: 'Cherche un nombre terminé par $0$.' }),
+      Qn(`On écrit $A = (${B} + b)(${B} - b)$. Combien vaut $b$ ?`, d, { aide: `Combien faut-il ajouter à $${B}$ pour obtenir $${B + d}$ ?`, pourquoi: `$${B + d} = ${B} + ${d}$ et $${B - d} = ${B} - ${d}$, donc $b = ${d}$.`, defaut: `C’est l’écart entre $${B}$ et $${B + d}$.` }),
+      Qn(`On a donc $A = ${B}^2 - ${d}^2$. Combien vaut $${B}^2$ ?`, B * B, { erreurs: [[2 * B, `Le carré de $${B}$ est $${B} * ${B}$.`]], aide: `$${B}^2 = ${B} * ${B}$. Compte bien les zéros.`, pourquoi: `$${B} * ${B} = ${B * B}$.`, defaut: 'Vérifie le nombre de zéros.' }), fin],
+    seul: [fin], copie: [`$A = ${e}$`, `$A = ({{${B}}} ${u[0] > u[1] ? '+' : '-'} [[${d}]]) * ({{${B}}} ${u[0] > u[1] ? '-' : '+'} [[${d}]])$`, `$A = {{${B}}}^2 - [[${d}]]^2$`, `$A = ${B * B} - ${d * d}$`, box(`$A = ${res}$`)]
+  };
+}
+
+/* ---------- 6. Problèmes ---------- */
+const it = s => s.replace(/-/g, '−').replace(/[a-zA-Z]/g, '<tspan font-style="italic">$&</tspan>');
+const svg = (l, h, corps, titre) => `<svg class="figure" viewBox="0 0 ${l} ${h}" style="max-width:${l}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const mot = (x, y, s, ancre = 'middle') => `<text x="${x}" y="${y}" text-anchor="${ancre}" font-size="18" fill="#1b2333">${it(s)}</text>`;
+/* Grand carré dont on enlève un petit carré en haut à droite */
+const carreTroue = (g, p) => svg(300, 232,
+  '<path d="M60 20H170V90H240V200H60Z" fill="#dfe8fb" stroke="#1d3a8a" stroke-width="2"/><path d="M170 20H240V90" fill="none" stroke="#1d3a8a" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+  mot(150, 223, g) + mot(48, 116, g, 'end') + mot(205, 60, p) + mot(150, 145, 'S'), `Un carré de côté ${g} dont on a enlevé un carré de côté ${p} dans un coin.`);
+/* Triangle rectangle : S sommet de l'angle droit, SU côté connu, UV hypoténuse */
+const triangle = ([S, U, V], cote, hyp) => svg(320, 190,
+  '<path d="M50 150H260L50 30Z" fill="#fff" stroke="#1d3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M50 136H64V150" fill="none" stroke="#b8322a" stroke-width="2"/>' +
+  mot(38, 160, S) + mot(274, 160, U) + mot(38, 30, V) + mot(150, 174, cote) + mot(172, 82, hyp, 'start'), `Triangle ${S}${U}${V} rectangle en ${S}, avec ${S}${U} égal à ${cote} et ${U}${V} égal à ${hyp}.`);
+
+function exoAire(ex) {
+  const a = ex ? 3 : R(2, 9), b = ex ? 7 : R(2, 11), x = ex ? 6 : R(2, 8);
+  if (gcd(a, b) > 1 || a * x <= b) return exoAire(ex);
+  const d = `${a * a}x^2 - ${b * b}`, r = `(${a}x + ${b})(${a}x - ${b})`, s = a * x + b, f = a * x - b;
+  const q1 = Qe('Exprime l’aire de la grande plaque carrée en fonction de $x$, en cm².', `${a * a}x^2`, { erreurs: [[`${a}x^2`, `Le côté mesure $${a}x$. Il faut mettre au carré le nombre $${a}$ et la lettre $x$.`], [`${4 * a}x`, 'C’est le périmètre. On cherche l’aire.']], aide: 'L’aire d’un carré est égale au carré de son côté.', pourquoi: `$(${a}x)^2 = ${a * a}x^2$.`, defaut: `Calcule $${a}x * ${a}x$.` });
+  const q2 = Qe('Exprime l’aire $S$ qui reste, sous forme développée et réduite.', d, { erreurs: [[`${a * a}x^2 - ${b}`, `L’aire du petit carré est $${b}^2$.`]], aide: 'On enlève l’aire du petit carré.', pourquoi: `L’aire du petit carré est $${b}^2 = ${b * b}$, donc $S = ${d}$.`, defaut: 'Soustrais l’aire du petit carré.' });
+  const q3 = Qe('Factorise $S$.', r, { forme: 'produit', aide: 'C’est une différence de deux carrés.', pourquoi: `$S = (${a}x)^2 - ${b}^2$, donc $S = ${r}$.`, defaut: 'Écris $(a + b)(a - b)$.' });
+  const q4 = Qn(`Calcule $S$ pour $x = ${x}$, en cm².`, s * f, { aide: 'Utilise la forme factorisée : les calculs sont plus simples.', pourquoi: `$S = (${a} * ${x} + ${b}) * (${a} * ${x} - ${b}) = ${s} * ${f} = ${s * f}$.`, defaut: `Remplace $x$ par $${x}$ dans la forme factorisée.` });
+  return {
+    cle: [d], enonce: `<p>Dans une plaque carrée de côté $${a}x$ cm, on découpe un carré de côté $${b}$ cm. On note $S$ l’aire qui reste.</p>${carreTroue(a + 'x', String(b))}`,
+    etapes: [q1, q2, q3, q4], seul: [q2, q3, q4],
+    copie: [`$S = (${a}x)^2 - ${b}^2$`, box(`$S = ${d}$`), `$S = {{(${a}x)}}^2 - [[${b}]]^2$`, box(`$S = ${r}$`), `Pour $x = ${x}$ :`, `$S = (${a} * ${x} + ${b}) * (${a} * ${x} - ${b})$`, `$S = ${s} * ${f}$`, `$S = ${s * f}$`, box(`L’aire qui reste est $${s * f}$ cm².`)]
+  };
+}
+function exoTriangle(ex) {
+  const n = ex ? ['A', 'C', 'B'] : pick([['A', 'C', 'B'], ['E', 'F', 'D'], ['K', 'L', 'M'], ['R', 'S', 'T']]), [S, U, V] = n;
+  const b = ex ? 5 : R(2, 9), c = ex ? 7 : b + R(1, 6), coef = ex ? 1 : pick([1, 1, 0]), a = R(2, 7);
+  if (!coef && gcd(a, b) > 1) return exoTriangle(ex);
+  const h = coef ? lin(1, c) : `${a}x`, e = `(${h})^2 - ${b * b}`, r = coef ? `(${lin(1, c + b)})(${lin(1, c - b)})` : `(${a}x + ${b})(${a}x - ${b})`;
+  const seg = (p, q) => [p, q].sort().join(''), hyp = seg(U, V), cote = seg(S, U), ch = seg(S, V), nom = [...n].sort().join('');
+  const bon = `$${hyp}^2 = ${cote}^2 + ${ch}^2$`;
+  const q1 = Qc('Quelle égalité donne le théorème de Pythagore ?', bon, shuffle([bon, `$${ch}^2 = ${cote}^2 + ${hyp}^2$`, `$${cote}^2 = ${ch}^2 + ${hyp}^2$`]), { aide: 'L’hypoténuse est le côté opposé à l’angle droit.', pourquoi: `Le triangle est rectangle en $${S}$, donc l’hypoténuse est $[${hyp}]$.`, defaut: 'Repère d’abord l’hypoténuse.' });
+  const q2 = Qe(`Exprime $${ch}^2$ en fonction de $x$.`, e, { forme: 'libre', erreurs: [[`(${h})^2 + ${b * b}`, 'On cherche un côté de l’angle droit : il faut soustraire.'], [`(${h})^2 - ${b}`, `Il faut soustraire $${b}^2$.`]], aide: `$${ch}^2 = ${hyp}^2 - ${cote}^2$.`, pourquoi: `$${ch}^2 = ${hyp}^2 - ${cote}^2 = (${h})^2 - ${b * b}$.`, defaut: `Remplace $${hyp}$ et $${cote}$ par leurs valeurs, avec des parenthèses.` });
+  const q3 = Qe(`Factorise l’expression obtenue pour $${ch}^2$.`, r, { forme: 'produit', aide: `C’est une différence de deux carrés, avec $a = ${h}$ et $b = ${b}$.`, pourquoi: `$${ch}^2 = (${h} + ${b})(${h} - ${b})$` + (coef ? `, donc $${ch}^2 = ${r}$.` : '.'), defaut: 'Écris $(a + b)(a - b)$, puis réduis chaque parenthèse.' });
+  return {
+    cle: [e], enonce: `<p>Le triangle $${nom}$ est rectangle en $${S}$. On donne $${hyp} = ${h}$ et $${cote} = ${b}$, où $x$ est un nombre positif${coef ? '' : ` tel que $${h}$ est supérieur à $${b}$`}.</p>${triangle(n, String(b), h)}`,
+    etapes: [q1, q2, q3], seul: [q2, q3],
+    copie: [`Le triangle $${nom}$ est rectangle en $${S}$.`, 'D’après le théorème de Pythagore :', bon, `$(${h})^2 = ${b}^2 + ${ch}^2$`, `$${ch}^2 = {{(${h})}}^2 - [[${b}]]^2$`, ...(coef ? [`$${ch}^2 = (${h} + ${b})(${h} - ${b})$`] : []), box(`$${ch}^2 = ${r}$`)]
+  };
+}
+/* Programme : (x + b)(x − b) + c */
+function programme(b, c) {
+  return { e: `(x + ${b})(x - ${b})${c ? c < 0 ? ` - ${-c}` : ` + ${c}` : ''}`, r: somme([[1, 2], ...(c - b * b ? [[c - b * b, 0]] : [])]), val: n => n * n - b * b + c,
+    lignes: ['Choisir un nombre.', `Calculer la somme de ce nombre et de ${b}.`, `Calculer la différence entre le nombre de départ et ${b}.`, 'Multiplier les deux résultats.', c < 0 ? `Soustraire ${-c}.` : `Ajouter ${c}.`] };
+}
+const carteProg = p => `<div class="programme"><b>Programme de calcul</b><ul>${p.lignes.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+const CONCL = ['Le résultat est toujours le double du nombre de départ.', 'Le résultat est toujours le carré du nombre de départ.', 'On ne peut rien prévoir.'];
+function exoProgramme(ex) {
+  const b = ex ? 4 : R(2, 10), tour = ex || chance(.6), c = tour ? b * b : pick([-1, 1]) * R(1, 12), n = ex ? 6 : R(1, 9) * pick([1, 1, 1, -1]), p = programme(b, c);
+  if (Math.abs(n) === b) return exoProgramme(ex);
+  const u = n + b, v = n - b, reste = c < 0 ? `- ${-c}` : `+ ${c}`;
+  const q1 = Qn(`On choisit le nombre $${n}$. Quel résultat obtient-on ?`, p.val(n), { aide: 'Fais les opérations une par une, dans l’ordre du programme.', pourquoi: `$${n} + ${b} = ${u}$ et $${n} - ${b} = ${v}$. Ensuite, $${par(u)} * ${par(v)} = ${u * v}$ et $${u * v} ${reste} = ${p.val(n)}$.`.replace(/\$-/, '$-'), defaut: 'Reprends le programme ligne par ligne, en faisant attention aux signes.' });
+  const q2 = Qe('On note $x$ le nombre de départ. Écris le résultat du programme en fonction de $x$.', p.e, { forme: 'libre', aide: 'Mets chaque résultat intermédiaire entre parenthèses.', pourquoi: `Les deux résultats sont $x + ${b}$ et $x - ${b}$. J’obtiens $${p.e}$.`, defaut: 'As-tu mis des parenthèses avant de multiplier ?' });
+  const q3 = Qe('Développe et réduis cette expression.', p.r, { erreurs: [[`x^2 - ${b * b}`, 'N’oublie pas la dernière ligne du programme.']].filter(() => c), aide: `Le produit $(x + ${b})(x - ${b})$ est égal à une différence de deux carrés.`, pourquoi: `$x^2 - ${b * b} ${reste} = ${p.r}$.`, defaut: `Développe d’abord $(x + ${b})(x - ${b})$.` });
+  const q4 = tour ? [Qc('Que peux-tu conclure ?', CONCL[1], CONCL, { aide: 'Regarde l’expression réduite.', pourquoi: 'On a trouvé $x^2$ pour tous les nombres $x$.', defaut: 'Regarde l’expression réduite.' })] : [];
+  return {
+    cle: [p.e], enonce: `<p>Voici un programme de calcul.</p>${carteProg(p)}`,
+    etapes: [q1, q2, q3, ...q4], seul: [q1, { ...q3, q: 'On note $x$ le nombre de départ. Écris le résultat en fonction de $x$, sous forme développée et réduite.' }, ...q4],
+    copie: ['On note $x$ le nombre de départ et $A$ le résultat.', `$A = ${p.e}$`, `$A = {{x}}^2 - [[${b}]]^2 ${reste}$`, `$A = x^2 - ${b * b} ${reste}$`, box(`$A = ${p.r}$`), ...(tour ? [CONCL[1]] : []), 'Vérification', `Pour $x = ${n}$, le programme donne $${p.val(n)}$.`, `$${par(n)}^2${c - b * b ? c - b * b < 0 ? ` - ${b * b - c}` : ` + ${c - b * b}` : ''} = ${p.val(n)}$`]
+  };
+}
+function exoProuver(ex) {
+  const sym = ex || chance(.5), k = ex ? 1 : sym ? R(1, 6) : pick([2, 4, 6]), n0 = ex ? 7 : R(k + 1, 10), o = { v: 'n' };
+  const G = `n + ${k}`, D = sym ? `n - ${k}` : 'n', e = `(${G})^2 - ${au2(D)}`;
+  const S = sym ? '2n' : `2n + ${k}`, d = sym ? 2 * k : k, r = sym ? `${4 * k}n` : `${2 * k}n + ${k * k}`, m = sym ? 4 * k : 2 * k, f = sym ? '' : `${2 * k}(n + ${k / 2})`;
+  const v = (n0 + k) ** 2 - (sym ? n0 - k : n0) ** 2, D2 = sym ? `(${D})` : 'n';
+  const concl = q => `Le nombre $E$ est toujours un multiple de $${q}$.`, bon = concl(m), faux = concl(m + 1);
+  const q1 = Qe(`On factorise avec $a = ${G}$ et $b = ${D}$. Réduis $a + b = ${G} + ${D}$.`, S, { ...o, aide: 'Regroupe les $n$, puis les nombres.', pourquoi: `$${G} + ${D} = ${S}$.`, defaut: 'Regroupe les $n$, puis les nombres.' });
+  const q2 = Qn(`Réduis $a - b = ${G} - ${D2}$.`, d, { erreurs: sym ? [[0, `Attention, $-(n - ${k}) = -n + ${k}$.`]] : [], aide: sym ? `La parenthèse est précédée du signe −, donc $-(n - ${k}) = -n + ${k}$.` : 'Les $n$ s’annulent.', pourquoi: sym ? `$${G} - (${D}) = n + ${k} - n + ${k} = ${d}$.` : `$${G} - n = ${d}$.`, defaut: 'Les $n$ s’annulent. Vérifie les signes.' });
+  const q3 = Qe('Écris $E$ sous forme développée et réduite.', r, { ...o, aide: `$E = ${sym ? S : `(${S})`} * ${d}$.`, pourquoi: `$E = ${sym ? S : `(${S})`} * ${d} = ${r}$.`, defaut: 'Multiplie les deux résultats précédents.' });
+  const q4 = Qc('Que peux-tu conclure ?', bon, [bon, faux, `Le nombre $E$ est toujours impair.`], { aide: sym ? 'Regarde le nombre placé devant $n$.' : `Factorise $${r}$ par $${m}$.`, pourquoi: sym ? `$E = ${m} * n$ et $n$ est un nombre entier.` : `$E = ${r} = ${f}$ et $n + ${k / 2}$ est un nombre entier.`, defaut: 'Écris $E$ sous la forme d’un produit.' });
+  return {
+    cle: [e], enonce: `<p>Soit $n$ un nombre entier. On pose $E = ${e}$. Par exemple, pour $n = ${n0}$, on obtient $E = ${n0 + k}^2 - ${sym ? n0 - k : n0}^2 = ${v}$. Que peut-on prouver sur le nombre $E$ ?</p>`,
+    etapes: [q1, q2, q3, q4], seul: [q3, q4],
+    copie: [`$E = {{(${G})}}^2 - ${rouge2(D)}$`, `$E = (${G} + ${D})(${G} - ${D2})$`, `$E = ${sym ? S : `(${S})`} * ${d}$`, box(`$E = ${r}$`), ...(sym ? [`$E = ${m} * n$ et $n$ est un nombre entier.`] : [`$E = ${f}$ et $n + ${k / 2}$ est un nombre entier.`]), bon]
+  };
+}
+
+/* =====================================================================
+   4. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const cadre = (titre, corps) => `<div class="retenir"><b>${titre}</b>${/^<(p|ul|ol)/.test(corps) ? corps : `<p>${corps}</p>`}</div>`;
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = l => `<ol>${l.map(s => `<li>${s}</li>`).join('')}</ol>`;
+/* Démonstration par les aires : le carré troué devient un rectangle de côtés a + b et a − b. */
+const figureAires = () => svg(620, 250,
+  '<path d="M40 100H210V210H40Z" fill="#dfe8fb"/><path d="M40 40H150V100H40Z" fill="#ffe98a"/><path d="M150 40H210V100" fill="none" stroke="#1d3a8a" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M40 40H150V100H210V210H40Z M40 100H150" fill="none" stroke="#1d3a8a" stroke-width="2"/>' +
+  mot(125, 234, 'a') + mot(28, 130, 'a', 'end') + mot(180, 76, 'b') + mot(222, 76, 'b', 'start') + mot(95, 32, 'a - b') + mot(222, 160, 'a - b', 'start') +
+  '<path d="M284 192h44m-9 -7l9 7l-9 7" fill="none" stroke="#b8322a" stroke-width="2"/>' +
+  '<path d="M360 100H530V210H360Z" fill="#dfe8fb" stroke="#1d3a8a" stroke-width="2"/><path d="M530 100H590V210H530Z" fill="#ffe98a" stroke="#1d3a8a" stroke-width="2"/>' +
+  mot(445, 234, 'a') + mot(560, 234, 'b') + mot(475, 90, 'a + b') + mot(352, 160, 'a - b', 'end'), 'À gauche, un carré de côté a dont on a enlevé un carré de côté b. À droite, les deux morceaux forment un rectangle de côtés a + b et a − b.');
+
+const PARTIES = [
+  { id: 'car', onglet: 'Carrés', titre: 'Reconnaître des carrés', desc: 'Calculer le carré de $3x$, retrouver un carré, reconnaître une différence de deux carrés.',
+    retenir: '$(3x)^2 = 9x^2$ : le carré porte sur tout ce qui est dans la parenthèse. Une différence de deux carrés s’écrit $a^2 - b^2$.',
+    niveaux: ['Calculer un carré', 'Retrouver un carré', 'Différence de deux carrés ?'], gen: exoCarres,
+    cours: () => cadre('Carrés à connaître', '<p>$1^2 = 1$ ; $2^2 = 4$ ; $3^2 = 9$ ; $4^2 = 16$ ; $5^2 = 25$ ; $6^2 = 36$ ; $7^2 = 49$ ; $8^2 = 64$ ; $9^2 = 81$ ; $10^2 = 100$ ; $11^2 = 121$ ; $12^2 = 144$</p>') +
+      '<p>Le carré d’une expression, c’est cette expression multipliée par elle-même.</p>' +
+      seyes('Exemple 1', ['$A = (10x)^2$', '$A = 10x * 10x$', box('$A = 100x^2$')]) +
+      attention('$(10x)^2$ n’est pas égal à $10x^2$. Dans $10x^2$, le carré porte seulement sur $x$.') +
+      cadre('Différence de deux carrés', '<p>C’est une expression de la forme $a^2 - b^2$ : deux carrés, avec un signe − entre les deux.</p>') +
+      seyes('Exemple 2', ['$B = 100x^2 - 9$', '$B = {{(10x)}}^2 - [[3]]^2$', box('$a = 10x$ et $b = 3$')]) +
+      `<div class="defile"><table><tr><th>Expression</th><th>Est-ce une différence de deux carrés ?</th></tr><tr><td>$x^2 + 9$</td><td>Non, c’est une somme de deux carrés.</td></tr><tr><td>$x^2 - 9x$</td><td>Non, car $9x$ n’est pas un carré.</td></tr><tr><td>$(x - 3)^2$</td><td>Non, c’est le carré d’une différence.</td></tr></table></div>` },
+  { id: 'dev', onglet: 'Développer', titre: 'Développer $(a + b)(a - b)$', desc: 'Développer un produit comme $(x + 3)(x - 3)$ sans écrire les quatre produits.',
+    retenir: '$(a + b)(a - b) = a^2 - b^2$. Le terme $a$ a le même signe dans les deux parenthèses. Le terme $b$ est ajouté dans l’une et soustrait dans l’autre.',
+    niveaux: ['$(x + b)(x - b)$', 'Avec un nombre devant $x$', 'Dans un autre ordre', 'Avec ou sans la propriété ?', 'Corriger une copie'], gen: exoDevelopper,
+    cours: () => cadre('Propriété', '<p>Pour tous les nombres $a$ et $b$ : $(a + b)(a - b) = a^2 - b^2$.</p><p>Cette égalité s’appelle une identité remarquable.</p>') +
+      '<p>Pour la démontrer, on utilise la double distributivité.</p>' +
+      seyes('Démonstration', [`${fleches2(['a', '+ b'], ['a', '- b'])}`, '$= a * a - a * b + b * a - b * b$', '$(a + b)(a - b) = a^2 - ab + ab - b^2$', '$-ab + ab = 0$, donc les deux produits du milieu s’annulent.', box('$(a + b)(a - b) = a^2 - b^2$')]) +
+      cadre('Méthode', liste(['Je repère $a$, qui a le même signe dans les deux parenthèses, et $b$, qui est ajouté puis soustrait.', 'J’écris $a^2 - b^2$, avec des parenthèses si $a$ ou $b$ contient un nombre et une lettre.', 'Je calcule les deux carrés.'])) +
+      seyes('Exemple 1', ['$A = (x + 3)(x - 3)$', '$A = {{x}}^2 - [[3]]^2$', box('$A = x^2 - 9$')]) +
+      seyes('Exemple 2', ['$B = (2x + 9)(2x - 9)$', '$B = {{(2x)}}^2 - [[9]]^2$', box('$B = 4x^2 - 81$')]) +
+      seyes('Exemple 3', ['$C = (1 - 8x)(1 + 8x)$', '$C = {{1}}^2 - [[(8x)]]^2$', box('$C = 1 - 64x^2$')]) +
+      attention('$(x + 3)(x + 3)$ et $(x + 3)(x - 4)$ ne sont pas de la forme $(a + b)(a - b)$. Il faut alors utiliser la double distributivité.') },
+  { id: 'fac', onglet: 'Factoriser', titre: 'Factoriser $a^2 - b^2$', desc: 'Transformer une différence de deux carrés en un produit de deux parenthèses.',
+    retenir: '$a^2 - b^2 = (a + b)(a - b)$. Je cherche $a$ et $b$, puis j’écris une somme et une différence.',
+    niveaux: ['Sans nombre devant $x^2$', 'Avec un nombre devant $x^2$', 'Avec une parenthèse au carré', 'Avec une racine carrée', 'Corriger une copie'], gen: exoFactoriser,
+    cours: () => cadre('Propriété', '<p>Pour tous les nombres $a$ et $b$ : $a^2 - b^2 = (a + b)(a - b)$.</p><p>C’est la même propriété que pour développer, lue dans l’autre sens.</p>') +
+      `<p>On peut aussi voir cette propriété avec des aires. On enlève un carré de côté $b$ à un carré de côté $a$. L’aire qui reste est $a^2 - b^2$. En déplaçant le morceau jaune, on obtient un rectangle de côtés $a + b$ et $a - b$.</p>${figureAires()}` +
+      cadre('Méthode', liste(['Je vérifie que l’expression est une différence de deux carrés.', 'J’écris chaque terme sous la forme d’un carré pour trouver $a$ et $b$.', 'J’écris $(a + b)(a - b)$.', 'Je vérifie en développant.'])) +
+      seyes('Exemple 1', ['$A = x^2 - 121$', '$A = {{x}}^2 - [[11]]^2$', box('$A = (x + 11)(x - 11)$')]) +
+      seyes('Exemple 2', ['$B = 9x^2 - 16$', '$B = {{(3x)}}^2 - [[4]]^2$', box('$B = (3x + 4)(3x - 4)$')]) +
+      seyes('Exemple 3', ['$C = 25 - x^2$', '$C = {{5}}^2 - [[x]]^2$', box('$C = (5 + x)(5 - x)$')]) +
+      '<p>Le terme $a$ peut aussi être une parenthèse entière.</p>' +
+      seyes('Exemple 4', ['$D = (x + 1)^2 - 16$', '$D = {{(x + 1)}}^2 - [[4]]^2$', '$D = ({{x + 1}} + [[4]])({{x + 1}} - [[4]])$', box('$D = (x + 5)(x - 3)$')]) +
+      '<p>Si le nombre n’est pas le carré d’un nombre entier, on utilise sa racine carrée.</p>' +
+      seyes('Exemple 5', ['$E = x^2 - 22$', '$E = {{x}}^2 - [[(√22)]]^2$', box('$E = (x + √22)(x - √22)$')]) +
+      attention('Une somme de deux carrés, comme $x^2 + 16$, ne se factorise pas avec cette propriété.') },
+  { id: 'met', onglet: 'Choisir', titre: 'Choisir une méthode', desc: 'Choisir entre le facteur commun et la différence de deux carrés, ou utiliser les deux.',
+    retenir: 'Je cherche toujours un facteur commun en premier. Ensuite, je regarde s’il y a une différence de deux carrés.',
+    niveaux: ['Quelle méthode ?', 'Les deux méthodes à la suite', 'Une partie, puis tout'], gen: exoMethode,
+    cours: () => cadre('Méthode', liste(['Je cherche un facteur commun : un nombre, une lettre ou une parenthèse.', 'Je regarde s’il y a une différence de deux carrés.', 'Je vérifie que chaque parenthèse ne se factorise plus.'])) +
+      seyes('Exemple 1', ['$A = x^2 - 4x$', '$A = {{x}} * x - {{x}} * 4$', box('$A = x(x - 4)$')]) +
+      seyes('Exemple 2', ['$B = x^2 - 4$', '$B = {{x}}^2 - [[2]]^2$', box('$B = (x + 2)(x - 2)$')]) +
+      '<p>On peut avoir besoin des deux méthodes.</p>' +
+      seyes('Exemple 3', ['$C = 2x^2 - 50$', '$C = {{2}} * x^2 - {{2}} * 25$', '$C = 2(x^2 - 25)$', box('$C = 2(x + 5)(x - 5)$')]) +
+      '<p>Parfois, il faut factoriser une partie de l’expression pour faire apparaître un facteur commun.</p>' +
+      seyes('Exemple 4', ['$D = x^2 - 4 + (x + 2)(x + 7)$', '$D = {{(x + 2)}}(x - 2) + {{(x + 2)}}(x + 7)$', '$D = {{(x + 2)}}(x - 2 + x + 7)$', box('$D = (x + 2)(2x + 5)$')]) },
+  { id: 'cal', onglet: 'Calculer', titre: 'Calculer astucieusement', desc: 'Calculer de tête un produit comme $51 * 49$ ou une différence comme $53^2 - 47^2$.',
+    retenir: '$51 * 49 = (50 + 1) * (50 - 1) = 50^2 - 1^2$. Pour une différence de deux carrés, je factorise avant de calculer.',
+    niveaux: ['Calculer un produit', 'Calculer une différence de carrés'], gen: exoCalcul,
+    cours: () => '<p>La propriété permet de faire certains calculs sans poser d’opération.</p>' +
+      seyes('Exemple 1', ['$A = 51 * 49$', '$A = ({{50}} + [[1]]) * ({{50}} - [[1]])$', '$A = {{50}}^2 - [[1]]^2$', '$A = 2500 - 1$', box('$A = 2499$')]) +
+      seyes('Exemple 2', ['$B = 26^2 - 24^2$', '$B = (26 + 24) * (26 - 24)$', '$B = 50 * 2$', box('$B = 100$')]) +
+      attention('$26^2 - 24^2$ n’est pas égal à $(26 - 24)^2$, qui vaut $4$.') },
+  { id: 'prb', onglet: 'Problèmes', titre: 'Problèmes et preuves', desc: 'Utiliser la propriété avec une aire, un triangle rectangle, un programme de calcul ou une preuve.',
+    retenir: 'La forme développée sert à réduire et à comparer. La forme factorisée sert à calculer plus vite et à prouver qu’un nombre est un multiple d’un autre.',
+    niveaux: ['Une aire', 'Un triangle rectangle', 'Un programme de calcul', 'Prouver'], gen: (n, ex) => [exoAire, exoTriangle, exoProgramme, exoProuver][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je traduis l’énoncé par une expression, en mettant des parenthèses autour de chaque longueur ou de chaque résultat.', 'Je développe ou je factorise, selon la question posée.', 'Je conclus par une phrase.'])) +
+      '<p>On choisit un nombre. On calcule la somme de ce nombre et de 7, puis la différence entre ce nombre et 7. On multiplie les deux résultats, puis on ajoute 50. Que peut-on dire du résultat ?</p>' +
+      seyes('Exemple 1', ['On note $x$ le nombre de départ et $R$ le résultat.', '$R = (x + 7)(x - 7) + 50$', '$R = x^2 - 49 + 50$', box('$R = x^2 + 1$'), 'Le résultat est toujours égal au carré du nombre de départ, augmenté de $1$.']) +
+      '<p>Soit $n$ un nombre entier. On veut prouver que $(n + 8)^2 - n^2$ est toujours un multiple de $16$.</p>' +
+      seyes('Exemple 2', ['$E = {{(n + 8)}}^2 - [[n]]^2$', '$E = (n + 8 + n)(n + 8 - n)$', '$E = (2n + 8) * 8$', '$E = 16n + 64$', '$E = 16(n + 4)$', '$n + 4$ est un nombre entier.', box('$E$ est toujours un multiple de $16$.')]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const PRODUIT = { forme: 'produit' }, progA = programme(8, 64);
+const LIGNE4 = ['$x^2 + 81$ est une somme : la propriété ne s’applique pas.', 'Il fallait écrire $(x + 9)^2$.', 'Il fallait écrire $x(x + 81)$.'];
+const MULT16 = ['$K$ est toujours un multiple de $16$.', '$K$ est toujours un multiple de $5$.', '$K$ est toujours impair.'];
+const DS = {
+  A: [
+    { titre: 'Reconnaître des carrés', intro: '', qs: [
+      pt(1, Qe('Écris $(11x)^2$ sous forme réduite.', '121x^2'), ['$(11x)^2 = 11x * 11x$', box('$(11x)^2 = 121x^2$')]),
+      pt(1, Qc('Laquelle de ces expressions est une différence de deux carrés ?', '$9 - 64x^2$', ['$(x - 9)^2$', '$x^2 + 144$', '$9 - 64x^2$', '$x^2 - 64x$']), [box('$9 - 64x^2 = 3^2 - (8x)^2$')])] },
+    { titre: 'Développer', intro: '<p>Développe et réduis chaque expression.</p>', qs: [
+      pt(1, Qe('$A = (x + 12)(x - 12)$', 'x^2 - 144'), ['$A = {{x}}^2 - [[12]]^2$', box('$A = x^2 - 144$')]),
+      pt(1.5, Qe('$B = (6x - 5)(6x + 5)$', '36x^2 - 25'), ['$B = {{(6x)}}^2 - [[5]]^2$', box('$B = 36x^2 - 25$')]),
+      pt(1.5, Qe('$C = (2 + 7x)(2 - 7x)$', '4 - 49x^2'), ['$C = {{2}}^2 - [[(7x)]]^2$', box('$C = 4 - 49x^2$')]),
+      pt(1, Qe('$D = (x + 9)(x - 4)$', 'x^2 + 5x - 36'), ['$D = x^2 - 4x + 9x - 36$', box('$D = x^2 + 5x - 36$')])] },
+    { titre: 'Factoriser', intro: '<p>Factorise le plus possible chaque expression.</p>', qs: [
+      pt(1, Qe('$E = x^2 - 64$', '(x + 8)(x - 8)', PRODUIT), ['$E = {{x}}^2 - [[8]]^2$', box('$E = (x + 8)(x - 8)$')]),
+      pt(1.5, Qe('$F = 25x^2 - 36$', '(5x + 6)(5x - 6)', PRODUIT), ['$F = {{(5x)}}^2 - [[6]]^2$', box('$F = (5x + 6)(5x - 6)$')]),
+      pt(1, Qe('$G = x^2 - 36x$', 'x(x - 36)', PRODUIT), ['$G = {{x}} * x - {{x}} * 36$', box('$G = x(x - 36)$')]),
+      pt(1.5, Qe('$H = 3x^2 - 48$', '3(x + 4)(x - 4)', PRODUIT), ['$H = {{3}} * x^2 - {{3}} * 16$', '$H = 3(x^2 - 16)$', box('$H = 3(x + 4)(x - 4)$')]),
+      pt(2, Qe('$I = (x + 6)^2 - 49$', '(x + 13)(x - 1)', PRODUIT), ['$I = {{(x + 6)}}^2 - [[7]]^2$', '$I = (x + 6 + 7)(x + 6 - 7)$', box('$I = (x + 13)(x - 1)$')])] },
+    { titre: 'Calculer sans poser d’opération', intro: '<p>Fais apparaître la propriété utilisée.</p>', qs: [
+      pt(1.5, Qn('$J = 104 * 96$', 9984), ['$J = (100 + 4) * (100 - 4)$', '$J = 100^2 - 4^2$', '$J = 10000 - 16$', box('$J = 9984$')]),
+      pt(1.5, Qn('$K = 65^2 - 35^2$', 3000), ['$K = (65 + 35) * (65 - 35)$', '$K = 100 * 30$', box('$K = 3000$')])] },
+    { titre: 'Un programme de calcul', intro: carteProg(progA), qs: [
+      pt(1, Qn('On choisit le nombre 3. Quel résultat obtient-on ?', 9), ['$3 + 8 = 11$', '$3 - 8 = -5$', '$11 * (-5) = -55$', '$-55 + 64 = 9$', box('On obtient 9.')]),
+      pt(1.5, Qe('On note $x$ le nombre de départ. Écris le résultat en fonction de $x$, sous forme développée et réduite.', 'x^2'), ['$R = (x + 8)(x - 8) + 64$', '$R = x^2 - 64 + 64$', box('$R = x^2$')]),
+      pt(.5, Qc('Que peux-tu conclure ?', CONCL[1], CONCL), ['Pour tous les nombres $x$, on a $R = x^2$.', CONCL[1]])] }
+  ],
+  B: [
+    { titre: 'La copie de Nora', intro: '<p>Nora a écrit quatre égalités. Une seule est juste.</p><div class="defile"><table><tr><th>Ligne 1</th><td>$(x + 10)(x - 10) = x^2 - 20$</td></tr><tr><th>Ligne 2</th><td>$(4x)^2 = 4x^2$</td></tr><tr><th>Ligne 3</th><td>$49 - x^2 = (7 + x)(7 - x)$</td></tr><tr><th>Ligne 4</th><td>$x^2 + 81 = (x + 9)(x - 9)$</td></tr></table></div>', qs: [
+      pt(1, Qc('Quelle ligne est juste ?', 'La ligne 3', ['La ligne 1', 'La ligne 2', 'La ligne 3', 'La ligne 4']), ['$49 - x^2 = {{7}}^2 - [[x]]^2 = (7 + x)(7 - x)$', box('La ligne 3 est juste.')]),
+      pt(1, Qe('Corrige la ligne 1. Quelle est la forme développée et réduite de $(x + 10)(x - 10)$ ?', 'x^2 - 100'), ['$(x + 10)(x - 10) = {{x}}^2 - [[10]]^2$', box('$x^2 - 100$')]),
+      pt(1, Qe('Corrige la ligne 2. Quelle est la forme réduite de $(4x)^2$ ?', '16x^2'), ['$(4x)^2 = 4x * 4x$', box('$16x^2$')]),
+      pt(1, Qc('Quelle est l’erreur de Nora à la ligne 4 ?', LIGNE4[0], [LIGNE4[1], LIGNE4[0], LIGNE4[2]]), ['$(x + 9)(x - 9) = x^2 - 81$', box('$x^2 + 81$ n’est pas une différence de deux carrés.')])] },
+    { titre: 'Une plaque découpée', intro: `<p>Dans une plaque carrée de côté $5x$ cm, on découpe un carré de côté 8 cm. On note $S$ l’aire qui reste.</p>${carreTroue('5x', '8')}`, qs: [
+      pt(1, Qe('Exprime l’aire de la plaque avant la découpe en fonction de $x$, en cm².', '25x^2'), ['$(5x)^2 = 5x * 5x$', box('L’aire de la plaque est $25x^2$ cm².')]),
+      pt(1, Qe('Exprime $S$ en fonction de $x$, sous forme développée et réduite.', '25x^2 - 64'), ['$S = 25x^2 - 8^2$', box('$S = 25x^2 - 64$')]),
+      pt(1.5, Qe('Factorise $S$.', '(5x + 8)(5x - 8)', PRODUIT), ['$S = {{(5x)}}^2 - [[8]]^2$', box('$S = (5x + 8)(5x - 8)$')]),
+      pt(1.5, Qn('Calcule $S$ pour $x = 4$, en cm².', 336), ['$S = (5 * 4 + 8) * (5 * 4 - 8)$', '$S = 28 * 12$', box('L’aire qui reste est 336 cm².')])] },
+    { titre: 'Développer et factoriser', intro: '', qs: [
+      pt(1, Qe('Développe et réduis $A = (3x - 11)(3x + 11)$.', '9x^2 - 121'), ['$A = {{(3x)}}^2 - [[11]]^2$', box('$A = 9x^2 - 121$')]),
+      pt(1, Qe('Factorise $B = 64x^2 - 9$.', '(8x + 3)(8x - 3)', PRODUIT), ['$B = {{(8x)}}^2 - [[3]]^2$', box('$B = (8x + 3)(8x - 3)$')]),
+      pt(1.5, Qe('Factorise $C = (x - 7)(x + 3) + 6(x - 7)$.', '(x - 7)(x + 9)', PRODUIT), ['$C = {{(x - 7)}}(x + 3) + 6{{(x - 7)}}$', '$C = (x - 7)(x + 3 + 6)$', box('$C = (x - 7)(x + 9)$')]),
+      pt(1.5, Qe('Factorise le plus possible $D = 2x^2 - 72$.', '2(x + 6)(x - 6)', PRODUIT), ['$D = {{2}} * x^2 - {{2}} * 36$', '$D = 2(x^2 - 36)$', box('$D = 2(x + 6)(x - 6)$')])] },
+    { titre: 'Un triangle rectangle', intro: `<p>Le triangle $GHI$ est rectangle en $G$. On donne $HI = x + 2$ et $GH = 12$, où $x$ est un nombre supérieur à 10. Les longueurs sont en centimètres.</p>${triangle(['G', 'H', 'I'], '12', 'x + 2')}`, qs: [
+      pt(.5, Qe('Exprime $GI^2$ en fonction de $x$.', '(x + 2)^2 - 144', { forme: 'libre' }), ['Le triangle $GHI$ est rectangle en $G$.', 'D’après le théorème de Pythagore :', '$HI^2 = GH^2 + GI^2$', '$(x + 2)^2 = 12^2 + GI^2$', box('$GI^2 = (x + 2)^2 - 144$')]),
+      pt(1.5, Qe('Factorise l’expression obtenue pour $GI^2$.', '(x + 14)(x - 10)', PRODUIT), ['$GI^2 = {{(x + 2)}}^2 - [[12]]^2$', '$GI^2 = (x + 2 + 12)(x + 2 - 12)$', box('$GI^2 = (x + 14)(x - 10)$')]),
+      pt(1, Qn('On choisit $x = 11$. Calcule la longueur $GI$, en centimètres.', 5), ['$GI^2 = (11 + 14) * (11 - 10)$', '$GI^2 = 25 * 1$', '$GI^2 = 25$', box('$GI = 5$ cm')])] },
+    { titre: 'Une preuve', intro: '<p>Soit $n$ un nombre entier. On pose $K = (n + 4)^2 - (n - 4)^2$.</p>', qs: [
+      pt(1, Qn('Calcule $K$ pour $n = 5$.', 80), ['$K = 9^2 - 1^2$', '$K = 81 - 1$', box('$K = 80$')]),
+      pt(1.5, Qe('Écris $K$ sous la forme la plus simple possible.', '16n', { v: 'n' }), ['$K = (n + 4 + n - 4)(n + 4 - (n - 4))$', '$K = 2n * 8$', box('$K = 16n$')]),
+      pt(.5, Qc('Que peux-tu conclure ?', MULT16[0], [MULT16[1], MULT16[2], MULT16[0]]), ['$K = 16 * n$ et $n$ est un nombre entier.', MULT16[0]])] }
+  ]
+};
+/* Expressions réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(JSON.stringify(DS).match(/\$[^$]+\$/g).map(s => s.slice(1, -1).replace(/^[A-K] = /, '')).concat([progA.e, '(x + 2)^2 - 144']));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe calcul-litteral-2-)
+   ===================================================================== */
+const PREFIXE = 'calcul-litteral-2-', CODE = 'CLD';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression (avec petites touches) ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie' + (t.type === 'expr' ? ' large' : ''));
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: t.type === 'expr' ? 'Expression' : 'Nombre' });
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom);
+  el.append(i);
+  /* Ce que l'élève tape au clavier prend tout de suite l'allure des mathématiques. */
+  i.addEventListener('input', () => {
+    const fin = i.value.length - i.selectionEnd, v = i.value.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−');
+    if (v !== i.value) { i.value = v; i.setSelectionRange(v.length - fin, v.length - fin); }
+  });
+  const touches = dom('div', 'touches');
+  for (const c of t.type === 'expr' ? [t.v || 'x', '²', '+', '−', '(', ')', ...(t.racine ? ['√'] : [])] : ['−'])
+    touches.append(bouton(/[a-z]/.test(c) ? `$${c}$` : c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, ''));
+  touches.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', 'Écrire ' + b.textContent));
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+    tracerFleches(zone);
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e); tracerFleches(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    d.addEventListener('toggle', () => tracerFleches(d));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Calcul littéral (2) · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions, sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit les deux carrés avant de développer ou de factoriser', 'mis $3x$ entre parenthèses pour écrire son carré', 'cherché un facteur commun avant de factoriser', 'vérifié mes factorisations en développant', 'répondu aux problèmes par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+  tracerFleches();
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 6 : Symétrie axiale – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+
+.ang{position:relative;display:inline-block;padding:0 .04em;font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.08em;line-height:1.15}
+.ang::before{content:"";position:absolute;left:4%;right:4%;top:-.2em;height:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
+/* Figures */
+svg.figure{display:block;font-weight:400;overflow:visible;width:100%;height:auto;margin:10px auto;font-family:var(--maths);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;margin:0 0 16px}
+.figures figure{margin:0;text-align:center}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.demande svg.figure,.pourquoi svg.figure{margin:6px auto}
+.placer{width:100%}
+.placer svg.figure{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:4px auto}
+.placer svg.figure:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.placer.ferme svg.figure{cursor:default}
+.placer .consigne{margin:0;color:var(--gris);font-size:.95em;text-align:center}
+.options ol{margin:0;padding-left:1.2em}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie:not(.dessin),.placer .consigne,.placer .pose,.placer .solution,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-question,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:3pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .ds-saisie.dessin{border:0;padding:0;background:none}
+  .ang::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  svg.figure{max-width:6cm!important;margin:5pt auto;break-inside:avoid}
+  .ds-exo>:not(.ds-question){break-after:avoid}
+  .ds-exo:not(:has(.ds-question svg)){break-inside:avoid}
+  .ds-exo:not(:has(.ds-question svg)) svg.figure,.cours section:nth-of-type(2) svg.figure,.cours section:nth-of-type(5) svg.figure{max-width:9cm!important}
+  .cours section:nth-of-type(6) svg.figure{max-width:3.9cm!important}
+  .ds-exo .ds-question>div>svg.figure{max-width:5cm!important}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 6 : Symétrie axiale</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const num = n => String(fix(n)).replace('.', ',');
+const deci = (a, b) => R(a * 10, b * 10) / 10;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   Les noms de points (majuscules) restent droits, les lettres minuscules comme (d) sont en italique.
+   * → ×   - → −   ' → ′ (prime)   [[…]] en rouge */
+function maths(s) {
+  const html = s.replace(/\*/g, '×').replace(/-/g, '−').replace(/'/g, '′')
+    .replace(/[a-z]/g, '<i>$&</i>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  return `<span class="m${s.length < 24 ? ' court' : ''}">${html}</span>`;
+}
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const ang = n => `<span class="ang">${n.replace(/'/g, '′')}</span>`;
+const box = s => `<span class="box">${s}</span>`;
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+const carreaux = n => n > 1 ? `${n} carreaux` : `${n} carreau`;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', AXE = '#2f7a45', TRACE = '#c2661a', GRIS = '#8a93a8';
+const r1 = n => Math.round(n * 10) / 10;
+const rad = a => a * Math.PI / 180;
+const V = { plus: (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1]], moins: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  long: a => Math.hypot(...a), unit: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l]; },
+  /* direction d'angle a (degrés), l'axe des ordonnées de l'écran étant vers le bas */
+  dir: a => [Math.cos(rad(a)), -Math.sin(rad(a))], angle: v => Math.atan2(-v[1], v[0]) * 180 / Math.PI,
+  milieu: (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+  /* symétrique de p par rapport à la droite qui passe par o, de vecteur unitaire u */
+  sym: (p, o, u) => { const w = [p[0] - o[0], p[1] - o[1]], k = 2 * (w[0] * u[0] + w[1] * u[1]); return [o[0] + k * u[0] - w[0], o[1] + k * u[1] - w[1]]; } };
+
+const svg = (w, h, corps, titre = 'Figure', max = w) => `<svg class="figure" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (a, b, c = BLEU, l = 2, plus = '') => `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${c}" stroke-width="${l}" stroke-linecap="round" ${plus}/>`;
+const TIRETS = 'stroke-dasharray="5 5"';
+const poly = (ps, c = BLEU, plein = .12, plus = '') => `<polygon points="${ps.map(p => p.map(r1).join()).join(' ')}" fill="${c}" fill-opacity="${plein}" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" ${plus}/>`;
+const texte = (p, t, c = BLEU, taille = 18) => `<text x="${r1(p[0])}" y="${r1(p[1] + taille * .32)}" text-anchor="middle" font-size="${taille}" fill="${c}" stroke="#fffefa" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t.replace(/'/g, '′').replace(/\(d\)/, '(<tspan font-style="italic">d</tspan>)')}</text>`;
+/* Un point est une croix, comme sur le cahier. */
+const croix = (p, c = BLEU, l = 2) => trait([p[0] - 5, p[1] - 5], [p[0] + 5, p[1] + 5], c, l) + trait([p[0] - 5, p[1] + 5], [p[0] + 5, p[1] - 5], c, l);
+const point = (p, nom, vers = [0, -1], c = BLEU) => croix(p, c) + (nom ? texte(V.plus(p, V.unit(vers), 18).map(v => Math.max(12, v)), nom, c) : '');
+/* Petits traits de codage d'un segment ; carré d'un angle droit en h, entre les directions u et v. */
+const codage = (a, b, n, c = BLEU) => { const m = V.milieu(a, b), u = V.unit(V.moins(b, a)), t = [-u[1], u[0]]; let s = ''; for (let i = 0; i < n; i++) { const q = V.plus(m, u, (i - (n - 1) / 2) * 5); s += trait(V.plus(q, t, 6), V.plus(q, t, -6), c, 1.8); } return s; };
+const droit = (h, u, v, c = BLEU) => { const a = V.plus(h, u, 12), b = V.plus(a, v, 12), d = V.plus(h, v, 12); return `<path d="M${a.map(r1)}L${b.map(r1)}L${d.map(r1)}" fill="none" stroke="${c}" stroke-width="1.8"/>`; };
+const arc = (o, r, a1, a2, c = TRACE, plus = '') => { const p = V.plus(o, V.dir(a1), r), q = V.plus(o, V.dir(a2), r); return `<path d="M${p.map(r1)}A${r1(r)} ${r1(r)} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} ${a2 > a1 ? 0 : 1} ${q.map(r1)}" fill="none" stroke="${c}" stroke-width="2" ${plus}/>`; };
+
+/* ---------- Quadrillage ----------
+   Axe : { t, c } avec t = 'v' (x = c), 'h' (y = c), 'd' (descend vers la droite : x − y = c) ou 'm' (monte : x + y = c). */
+const PAS = 28, BORD = 22;
+const px = p => [BORD + p[0] * PAS, BORD + p[1] * PAS];
+const mir = (a, [x, y]) => a.t === 'v' ? [2 * a.c - x, y] : a.t === 'h' ? [x, 2 * a.c - y] : a.t === 'd' ? [y + a.c, x - a.c] : [a.c - y, a.c - x];
+const cote = (a, [x, y]) => a.t === 'v' ? x - a.c : a.t === 'h' ? y - a.c : a.t === 'd' ? x - y - a.c : x + y - a.c;
+const ecart = (a, p) => Math.abs(cote(a, p));
+const oblique = a => a.t === 'd' || a.t === 'm';
+/* point de l'axe atteint en suivant le quadrillage (à l'horizontale pour un axe oblique) */
+const surAxe = (a, [x, y]) => a.t === 'v' ? [a.c, y] : a.t === 'h' ? [x, a.c] : a.t === 'd' ? [y + a.c, y] : [a.c - y, y];
+const chemin = (a, p) => oblique(a) ? [p, surAxe(a, p), mir(a, p)] : [p, mir(a, p)];
+const loin = (a, p) => { const s = Math.sign(cote(a, p)) || 1; return a.t === 'v' ? [s, -.6] : a.t === 'h' ? [.6, s] : a.t === 'd' ? [s, -s] : [s, s]; };
+const memes = (a, b) => a.length === b.length && a.every(p => b.some(q => q[0] === p[0] && q[1] === p[1]));
+
+function quadrillage(f) {
+  const { n, m, axe } = f, W = 2 * BORD + n * PAS, H = 2 * BORD + m * PAS;
+  let s = '';
+  for (let i = 0; i <= n; i++) s += trait(px([i, 0]), px([i, m]), '#cfd6e6', 1);
+  for (let j = 0; j <= m; j++) s += trait(px([0, j]), px([n, j]), '#cfd6e6', 1);
+  for (const q of f.polys || []) s += poly(q.p.map(px), q.c || BLEU, q.plein ?? .12);
+  for (const q of f.lignes || []) s += `<polyline points="${q.p.map(p => px(p).map(r1).join()).join(' ')}" fill="none" stroke="${q.c || BLEU}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (axe) {
+    let a, b, e;
+    if (axe.t === 'v') [a, b, e] = [[axe.c, 0], [axe.c, m], [axe.c + .65, .35]];
+    else if (axe.t === 'h') [a, b, e] = [[0, axe.c], [n, axe.c], [n - .4, axe.c - .5]];
+    else {
+      const bords = []; for (let x = 0; x <= n; x++) { const y = axe.t === 'd' ? x - axe.c : axe.c - x; if (y >= 0 && y <= m) bords.push([x, y]); }
+      a = bords[0]; b = bords.at(-1); e = V.plus(b, axe.t === 'd' ? [-.25, -1.15] : [-.2, 1.25]);
+    }
+    s += trait(px(a), px(b), AXE, 3) + texte(px(e), '(d)', AXE);
+  }
+  for (const c of f.chemins || []) s += `<polyline points="${c.map(p => px(p).map(r1).join()).join(' ')}" fill="none" stroke="${TRACE}" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  for (const q of f.pts || []) s += point(px(q.p), q.n, q.v || (axe ? loin(axe, q.p) : [0, -1]), q.c || BLEU);
+  return svg(W, H, s + '<g class="pose"></g><g class="solution"></g>', 'Figure sur quadrillage');
+}
+const avecSolution = (f, sol) => quadrillage({ ...f, polys: [...f.polys || [], ...sol.polys || []], lignes: [...f.lignes || [], ...sol.lignes || []], chemins: [...f.chemins || [], ...sol.chemins || []], pts: [...f.pts || [], ...sol.pts || []] });
+
+/* ---------- Figures sans quadrillage ---------- */
+/* Un point A, un point A′, une droite (d). perp et mil disent si (d) est perpendiculaire à [AA′] et passe par son milieu. */
+function figDefinition({ A = 'A', B = "A'", H = '', perp = true, mil = true, th = 80, l = 78, N = '', nl = 95, cotes = [] }) {
+  const h = [190, 105], u = V.dir(th), w = V.dir(th - 90 + (perp ? 0 : 28)), a = V.plus(h, w, -l), b = V.plus(h, w, mil ? l : l * .55);
+  let s = trait(V.plus(h, u, 100), V.plus(h, u, -100), AXE, 3) + texte(V.plus(V.plus(h, u, 88), V.dir(th - 90), 20), '(d)', AXE);
+  if (N) { const n = V.plus(h, u, -nl * .8); s += trait(n, a, GRIS, 1.8) + trait(n, b, GRIS, 1.8) + point(n, N, V.dir(th - 90 - 40), AXE);
+    if (cotes[2]) s += texte(V.plus(V.milieu(n, a), V.dir(th + 135), 20), cotes[2], BLEU, 16); }
+  s += trait(a, b, TRACE, 2) + point(a, A, V.plus([0, 0], w, -1)) + point(b, B, w, ROUGE);
+  if (perp) s += droit(h, w, u);
+  s += codage(a, h, 2) + codage(h, b, mil ? 2 : 1);
+  if (H) s += texte(V.plus(h, V.unit(V.plus(V.plus([0, 0], u, -1), w, -1)), 19), H, AXE);
+  if (cotes[0]) s += texte(V.plus(V.milieu(a, h), u, 20), cotes[0], BLEU, 16);
+  if (cotes[1]) s += texte(V.plus(V.milieu(h, b), u, 20), cotes[1], ROUGE, 16);
+  return svg(380, 214, s, 'Deux points et une droite');
+}
+/* Construction au compas : « e » étapes déjà faites (0 à 3). faute : 'ecart' ou 'cote'. */
+function figCompas({ P = 'P', e = 3, th = 25, faute = '', max = 300 }) {
+  const h = [150, 112], u = V.dir(th), n = V.dir(th + 90), d = 62, k = 66, r = Math.hypot(d, k);
+  const p = V.plus(h, n, d), E = V.plus(h, u, -k), F = V.plus(h, u, k), r2 = faute === 'ecart' ? r * .84 : r;
+  const dd = Math.sqrt(r2 * r2 - k * k), q = faute === 'cote' ? p : V.plus(h, n, -(faute === 'ecart' ? Math.sqrt(Math.max(0, r2 * r2 - k * k)) : d));
+  let s = trait(V.plus(h, u, -135), V.plus(h, u, 135), AXE, 3) + texte(V.plus(V.plus(h, u, 122), n, 17), '(d)', AXE);
+  const vers = (o, x) => V.angle(V.moins(x, o));
+  if (e >= 1) { const a1 = vers(p, E), a2 = a1 + ((vers(p, F) - a1) % 360 + 360) % 360; s += arc(p, r, a1 - 14, a2 + 14); s += texte(V.plus(E, n, 17), 'E', BLEU, 16) + texte(V.plus(F, n, 17), 'F', BLEU, 16) + croix(E, BLEU, 1.6) + croix(F, BLEU, 1.6); }
+  if (e >= 2) for (const o of [E, F]) { const a = vers(o, q); s += arc(o, r2, a - 16, a + 16, BLEU); }
+  s += point(p, P, n);
+  if (e >= 3) s += croix(q, ROUGE) + texte(V.plus(q, n, faute === 'cote' ? 34 : -27), faute ? 'S' : P + "'", ROUGE);
+  return svg(300, 224, s, 'Construction au compas', max);
+}
+/* Construction à l'équerre. */
+function figEquerre({ P = 'P', e = 3, th = 20, cote: c = '', max = 300 }) {
+  const h = [150, 110], u = V.dir(th), n = V.dir(th + 90), d = 66, p = V.plus(h, n, d), q = V.plus(h, n, -d);
+  let s = trait(V.plus(h, u, -135), V.plus(h, u, 135), AXE, 3) + texte(V.plus(V.plus(h, u, 122), n, 17), '(d)', AXE);
+  if (e >= 1) s += trait(p, V.plus(h, n, -d - 26), TRACE, 2) + droit(h, u, n) + texte(V.plus(V.plus(h, u, -16), n, -13), 'H', AXE, 17);
+  if (c) s += texte(V.plus(V.milieu(p, h), u, 30), c, BLEU, 16);
+  if (e >= 3) s += codage(p, h, 2) + codage(h, q, 2);
+  s += point(p, P, V.plus(n, u, -.5));
+  if (e >= 3) s += point(q, P + "'", V.plus([0, 0], u, 1), ROUGE);
+  return svg(300, 222, s, 'Construction à l’équerre', max);
+}
+/* Triangle de côtés AB = c, BC = a, CA = b, et son symétrique. */
+function figTriangle({ noms, a, b, c, rot = 0, cotes = {}, angle = null, milieuDe = '' }) {
+  let A = [0, 0], B = [c, 0], ca = (b * b + c * c - a * a) / (2 * b * c), C = [b * ca, -b * Math.sqrt(1 - ca * ca)];
+  const g = V.dir(rot), tourne = p => [p[0] * g[0] - p[1] * g[1], p[0] * g[1] + p[1] * g[0]];
+  let t = [A, B, C].map(tourne);
+  const xs = t.map(p => p[0]), ys = t.map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = Math.min(118 / w, 150 / h);
+  const x0 = 170 - w * k, y0 = 30 + (150 - h * k) / 2;
+  t = t.map(p => [x0 + (p[0] - Math.min(...xs)) * k, y0 + (p[1] - Math.min(...ys)) * k]);
+  const o = [230, 0], u = [0, 1], t2 = t.map(p => V.sym(p, o, u)), G = V.plus(V.plus(t[0], t[1]), t[2]).map(v => v / 3), G2 = V.sym(G, o, u);
+  let s = trait([230, 6], [230, 232], AXE, 3) + texte([248, 226], '(d)', AXE) + poly(t) + poly(t2, ROUGE);
+  const paires = { [noms[0] + noms[1]]: [0, 1], [noms[1] + noms[2]]: [1, 2], [noms[2] + noms[0]]: [2, 0] };
+  for (const [n, l] of Object.entries(cotes)) { const [i, j] = paires[n], m = V.milieu(t[i], t[j]), w1 = V.unit(V.moins(t[j], t[i])); let v = [-w1[1], w1[0]];
+    if (v[0] * (m[0] - G[0]) + v[1] * (m[1] - G[1]) < 0) v = [-v[0], -v[1]];
+    s += texte(V.plus(m, v, 7 + Math.abs(v[0]) * l.length * 3.6 + Math.abs(v[1]) * 6), l, BLEU, 15); }
+  if (angle !== null) for (const [q, col] of [[t, BLEU], [t2, ROUGE]]) {
+    const S = q[angle], v = V.unit(V.moins(q[(angle + 1) % 3], S)), w2 = V.unit(V.moins(q[(angle + 2) % 3], S)); let a1 = V.angle(v), a2 = V.angle(w2), d = ((a2 - a1) % 360 + 540) % 360 - 180;
+    s += arc(S, 20, a1, a1 + d, col);
+  }
+  if (milieuDe) { const [i, j] = paires[milieuDe], m = V.milieu(t[i], t[j]), m2 = V.sym(m, o, u), v = V.unit(V.moins(G, m)); s += codage(t[i], m, 2) + codage(m, t[j], 2) + point(m, 'I', v) + point(m2, "I'", [-v[0], v[1]], ROUGE); }
+  t.forEach((p, i) => { const v = V.unit(V.moins(p, G)), v2 = V.unit(V.moins(t2[i], G2)); s += texte(V.plus(p, v, 15), noms[i]) + texte(V.plus(t2[i], v2, 16), noms[i] + "'", ROUGE); });
+  return svg(460, 240, s, 'Deux triangles symétriques');
+}
+
+/* ---------- Axes de symétrie d'un polygone ---------- */
+const regulier = (n, a0 = 90, r = 1) => Array.from({ length: n }, (_, i) => V.dir(a0 + 360 * i / n).map(v => v * r));
+const etoile = (n, r = .45) => Array.from({ length: 2 * n }, (_, i) => V.dir(90 + 180 * i / n).map(v => v * (i % 2 ? r : 1)));
+const FORMES = {
+  rectangle: [[-1.3, -.7], [1.3, -.7], [1.3, .7], [-1.3, .7]], losange: [[0, -1.2], [.75, 0], [0, 1.2], [-.75, 0]], carre: [[-1, -1], [1, -1], [1, 1], [-1, 1]],
+  isocele: [[0, -1.3], [.8, .8], [-.8, .8]], equilateral: regulier(3), parallelogramme: [[-.7, -.7], [1.4, -.7], [.7, .7], [-1.4, .7]],
+  trapeze: [[-.7, -.7], [.7, -.7], [1.3, .7], [-1.3, .7]], cerfvolant: [[0, -1], [.75, -.3], [0, 1.4], [-.75, -.3]], hexagone: regulier(6, 0), etoile5: etoile(5), etoile4: etoile(4, .38), 
+  croix: [[-.4, -1.2], [.4, -1.2], [.4, -.4], [1.2, -.4], [1.2, .4], [.4, .4], [.4, 1.2], [-.4, 1.2], [-.4, .4], [-1.2, .4], [-1.2, -.4], [-.4, -.4]],
+  fleche: [[0, -1.2], [1, -.1], [.4, -.1], [.4, 1.1], [-.4, 1.1], [-.4, -.1], [-1, -.1]], eclair: [[-.2, -1.2], [.8, -1.2], [.3, -.2], [.9, -.2], [-.5, 1.3], [-.1, .2], [-.7, .2]],
+  zed: [[-1, -1], [.4, -1], [.4, .4], [1, .4], [1, 1], [-.4, 1], [-.4, -.4], [-1, -.4]], sablier: [[-.9, -1.1], [.9, -1.1], [.25, 0], [.9, 1.1], [-.9, 1.1], [-.25, 0]],
+  /* réservées aux D.S. */
+  pentagone: regulier(5), octogone: regulier(8, 22.5), tee: [[-1.1, -1], [1.1, -1], [1.1, -.35], [.35, -.35], [.35, 1.1], [-.35, 1.1], [-.35, -.35], [-1.1, -.35]],
+  double: [[-1.6, 0], [-.8, -.8], [-.8, -.35], [.8, -.35], [.8, -.8], [1.6, 0], [.8, .8], [.8, .35], [-.8, .35], [-.8, .8]], moulin: [[-.3, -1.2], [.7, -1.2], [.3, -.3], [1.2, -.3], [1.2, .7], [.3, .3], [.3, 1.2], [-.7, 1.2], [-.3, .3], [-1.2, .3], [-1.2, -.7], [-.3, -.3]]
+};
+const proche = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6;
+const centre = f => { let S = 0, x = 0, y = 0; f.forEach((p, i) => { const q = f[(i + 1) % f.length], k = p[0] * q[1] - q[0] * p[1]; S += k; x += (p[0] + q[0]) * k; y += (p[1] + q[1]) * k; }); return [x / (3 * S), y / (3 * S)]; };
+/* Droites à essayer : celles qui passent par le centre de gravité et par un sommet ou un milieu de côté (angles de 0° à 180°). */
+const candidats = f => { const g = centre(f), t = []; f.forEach((p, i) => { for (const q of [p, V.milieu(p, f[(i + 1) % f.length])]) if (!proche(q, g)) { const a = Math.round((V.angle(V.moins(q, g)) + 360) % 180 * 1e4) / 1e4 % 180; if (!t.some(b => Math.abs(a - b) < .01)) t.push(a); } }); return t.sort((a, b) => a - b); };
+const plier = (f, a) => { const g = centre(f), u = V.dir(a); return f.map(p => V.sym(p, g, u)); };
+const estAxe = (f, a) => { const t = plier(f, a), n = f.length, d = f.findIndex(p => proche(p, t[0])); return d >= 0 && t.every((p, i) => proche(p, f[(d - i + 2 * n) % n])); };
+const axes = f => candidats(f).filter(a => estAxe(f, a));
+function figForme(f, { droites = [], nom = false, pli = null, marque = null, max = 230 } = {}) {
+  const g = centre(f), k = 58, c = [115, 108], pos = p => V.plus(c, V.moins(p, g), k), L = 104;
+  let s = poly(f.map(pos));
+  if (pli !== null) s += poly(plier(f, pli).map(pos), ROUGE, 0, TIRETS);
+  for (const a of droites) s += trait(V.plus(c, V.dir(a), L), V.plus(c, V.dir(a), -L), AXE, 2.6);
+  if (nom) s += texte(V.plus(V.plus(c, V.dir(droites[0]), L - 8), V.dir(droites[0] - 90), 17), '(d)', AXE);
+  if (marque !== null) { const p = pos(f[marque]); s += croix(p) + texte(V.plus(p, V.unit(V.moins(p, c)), 17), 'A'); }
+  return svg(230, 218, s, 'Figure', max);
+}
+const figCercle = (droites = []) => svg(230, 218, `<circle cx="115" cy="108" r="72" fill="${BLEU}" fill-opacity=".12" stroke="${BLEU}" stroke-width="2.2"/>` + droites.map(a => trait(V.plus([115, 108], V.dir(a), 98), V.plus([115, 108], V.dir(a), -98), AXE, 2.2)).join('') + point([115, 108], 'O', [1, -.7]), 'Cercle', 230);
+const rang = (...f) => `<div class="figures">${f.join('')}</div>`;
+const legende = (f, t) => `<figure>${f}<figcaption>${t}</figcaption></figure>`;
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options }
+   type « nombre », « choix » ou « placer » (points à poser sur les nœuds d'un quadrillage).
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+/* f : quadrillage ; depart : points dont on cherche les symétriques ; sol : dessin de la correction. */
+const Qp = (q, f, depart, sol, o = {}) => ({ type: 'placer', q, f, depart, a: depart.map(p => mir(f.axe, p)), sol, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  const vide = { choix: 'Choisis une réponse.', nombre: 'Écris ta réponse avant de valider.', placer: 'Touche le quadrillage pour placer ta réponse.' };
+  if (!s) return { etat: 'avis', vide: true, msg: vide[t.type] };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'nombre') {
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(cm²|cm|°|carreaux?)$/, '');
+    if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+    if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+    return faux(e && e[1]);
+  }
+  const pose = s.split(';').map(p => p.split(',').map(Number)), axe = t.f.axe;
+  if (pose.length < t.a.length) return { etat: 'avis', incomplet: true, msg: `Tu dois placer ${t.a.length} points. Tu en as placé ${pose.length}.` };
+  if (memes(pose, t.a)) return { etat: 'juste' };
+  const bons = pose.filter(p => t.a.some(q => q[0] === p[0] && q[1] === p[1])).length;
+  if (t.a.length > 1) return faux(bons ? `${pl(bons, 'point')} sur ${t.a.length} ${bons > 1 ? 'sont bien placés' : 'est bien placé'}. Vérifie les autres un par un.` : 'Aucun point n’est bien placé. Prends les sommets un par un et compte les carreaux.');
+  const [p] = pose, [d] = t.depart;
+  if (Math.sign(cote(axe, p)) === Math.sign(cote(axe, d))) return faux('Ton point est du même côté de $(d)$ que le point de départ. Il doit être de l’autre côté.');
+  if (!cote(axe, p)) return faux('Ton point est sur la droite $(d)$. Il doit être de l’autre côté, à la même distance.');
+  const enFace = axe.t === 'v' ? p[1] === d[1] : axe.t === 'h' ? p[0] === d[0] : axe.t === 'd' ? p[0] + p[1] === d[0] + d[1] : p[0] - p[1] === d[0] - d[1];
+  if (!enFace) return faux(oblique(axe) ? 'Ton point n’est pas en face du point de départ. Avance jusqu’à $(d)$, puis tourne et avance du même nombre de carreaux.' : 'Ton point n’est pas en face du point de départ. Suis la ligne du quadrillage qui est perpendiculaire à $(d)$.');
+  return faux(`Ton point est bien en face, mais il n’est pas à la bonne distance de $(d)$. Compte de nouveau les carreaux.`);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'nombre' ? `$${num(t.a)}$` : avecSolution(t.f, t.sol);
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, figure } :
+     cle     repères utilisés pour ne jamais redonner les nombres et les figures des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée ; figure : dessin placé au-dessus
+   ===================================================================== */
+const OUI = 'Oui', NON = 'Non';
+const LETTRES = ['P', 'K', 'R', 'L', 'T', 'G'];
+
+/* ---------- 1. Reconnaître deux figures symétriques ---------- */
+/* Formes sans axe de symétrie ; def : [sommet déplacé, déplacement] pour la version déformée. */
+const MOTIFS = {
+  F: { p: [[0, 0], [3, 0], [3, 1], [1, 1], [1, 2], [2, 2], [2, 3], [1, 3], [1, 5], [0, 5]], def: [1, [-1, 0]] },
+  equerre: { p: [[0, 0], [1, 0], [1, 3], [3, 3], [3, 4], [0, 4]], def: [3, [0, -1]] },
+  drapeau: { p: [[0, 0], [3, 0], [3, 2], [1, 2], [1, 5], [0, 5]], def: [2, [-1, 0]] },
+  voile: { p: [[0, 0], [3, 4], [0, 4]], def: [1, [-1, 0]] },
+  quatre: { p: [[0, 1], [2, 0], [3, 3], [1, 5]], def: [1, [-1, 1]] },
+  botte: { p: [[1, 0], [3, 0], [3, 4], [0, 4], [0, 3], [1, 3]], def: [1, [-1, 0]] },
+  /* réservées aux D.S. */
+  fanion: { p: [[0, 0], [3, 1], [1, 2], [1, 5], [0, 5]], def: [1, [-1, 0]] },
+  marche: { p: [[0, 0], [1, 0], [1, 2], [2, 2], [2, 5], [0, 5]], def: [3, [1, 0]] },
+  crochet: { p: [[0, 0], [3, 0], [3, 3], [2, 3], [2, 1], [0, 1]], def: [2, [0, 2]] }
+};
+const V1 = 'Oui, elles se superposent par pliage le long de $(d)$.', V2 = 'Non, la figure a glissé sans se retourner.', V3 = 'Non, la figure s’est retournée, mais elle n’est pas bien placée.', V4 = 'Non, la figure s’est retournée, mais elle est déformée.';
+/* cas : 'oui', 'glisse', 'decale' ou 'deforme' */
+function deuxFigures(motif, axe, cas, dec = [1, 0]) {
+  const M = MOTIFS[motif], obl = oblique(axe);
+  const place = q => obl ? (axe.t === 'd' ? [7 + q[0], q[1]] : [3 - q[0], q[1]]) : axe.t === 'v' ? [axe.c + 1 + q[0], 2 + q[1]] : [3 + q[1], axe.c + 1 + q[0]];
+  const p = M.p.map(place);
+  const def = M.p.map((q, i) => i === M.def[0] ? V.plus(q, M.def[1]) : q).map(place);
+  let q;
+  if (cas === 'glisse') q = p.map(a => V.plus(a, obl ? (axe.t === 'd' ? [-7, 5] : [7, 5]) : axe.t === 'v' ? [-5, 0] : [0, -5]));
+  else { q = (cas === 'deforme' ? def : p).map(a => mir(axe, a)); if (cas === 'decale') q = q.map(a => V.plus(a, dec)); }
+  /* sommet A à regarder : celui qui montre l'erreur, ou un sommet éloigné de l'axe */
+  let i = cas === 'deforme' ? M.def[0] : p.map((a, k) => k).filter(k => cas === 'oui' || !proche(mir(axe, p[k]), q[k])).sort((a, b) => ecart(axe, p[b]) - ecart(axe, p[a]))[0];
+  const f = { n: obl ? 10 : axe.t === 'v' ? 12 : 11, m: axe.t === 'v' ? 9 : 10, axe, polys: [{ p }, { p: q, c: ROUGE }], pts: [{ p: p[i], n: 'A' }, { p: q[i], n: 'M', c: ROUGE }] };
+  return { f, A: p[i], M: q[i], cas, motif };
+}
+const verdict = { oui: V1, glisse: V2, decale: V3, deforme: V4 };
+function exoReconnaitre(niveau, ex) {
+  const obl = niveau === 2, cas = ex ? 'decale' : pick(['oui', 'oui', 'glisse', 'decale', 'deforme']);
+  const axe = ex ? (obl ? { t: 'd', c: 0 } : { t: 'v', c: 6 }) : obl ? pick([{ t: 'd', c: 0 }, { t: 'm', c: 10 }]) : pick([{ t: 'v', c: 6 }, { t: 'h', c: 5 }]);
+  const motif = ex ? (obl ? 'equerre' : 'drapeau') : pick(['F', 'equerre', 'drapeau', 'voile', 'quatre', 'botte']);
+  const dec = obl ? [axe.t === 'd' ? 1 : -1, 0] : ex ? [-1, 0] : axe.t === 'v' ? pick([[-1, 0], [0, 1]]) : pick([[0, -1], [1, 0]]);
+  const { f, A, M } = deuxFigures(motif, axe, cas, dec);
+  const bon = cas === 'oui', dA = ecart(axe, A), dM = ecart(axe, M), S = mir(axe, A);
+  const enonce = `<p>Les deux figures sont-elles symétriques par rapport à la droite $(d)$ ? Le point $M$ correspond au point $A$.</p>${quadrillage(f)}`;
+  const montre = `<br>Le symétrique de $A$ est marqué en orange.` + avecSolution(f, { chemins: [chemin(axe, A)], pts: bon ? [] : [{ p: S, n: '', c: TRACE }] });
+  const fin = Qc('Que peux-tu conclure ?', verdict[cas], [V1, V2, V3, V4], { aide: 'Imagine que tu plies la feuille le long de $(d)$. Regarde le sens de la figure rouge, sa forme, puis sa place.', pourquoi: { oui: 'Chaque point de la figure bleue arrive sur le point correspondant de la figure rouge.', glisse: 'La figure rouge est dans le même sens que la figure bleue. Un pliage retourne la figure.', decale: 'La figure rouge a la bonne forme et le bon sens, mais $M$ n’est pas le symétrique de $A$.', deforme: 'La figure rouge n’a pas la même forme que la figure bleue. Un pliage ne change pas la forme.' }[cas], defaut: 'Observe de nouveau le sens, la forme et la place de la figure rouge.' });
+  let etapes;
+  if (!obl) {
+    const face = axe.t === 'v' ? A[1] === M[1] : A[0] === M[0];
+    etapes = [
+      Qn('À combien de carreaux de $(d)$ se trouve le point $A$ ?', dA, { aide: 'Compte les carreaux en suivant la ligne du quadrillage qui est perpendiculaire à $(d)$.', pourquoi: `Je compte ${carreaux(dA)} entre $A$ et $(d)$.` }),
+      Qn('À combien de carreaux de $(d)$ se trouve le point $M$ ?', dM, { aide: 'Compte de la même façon, de l’autre côté de $(d)$.', pourquoi: dA === dM ? `Je compte ${carreaux(dM)}. Les points $A$ et $M$ sont à la même distance de $(d)$.` : `Je compte ${carreaux(dM)}. Les points $A$ et $M$ ne sont pas à la même distance de $(d)$.` }),
+      Qc('La droite $(AM)$ est-elle perpendiculaire à $(d)$ ?', face ? OUI : NON, [OUI, NON], { aide: 'Les points $A$ et $M$ sont-ils sur une même ligne du quadrillage ?', pourquoi: (face ? '$A$ et $M$ sont sur une même ligne du quadrillage, perpendiculaire à $(d)$.' : '$A$ et $M$ ne sont pas sur une même ligne du quadrillage.') + (bon ? '' : montre) }), fin];
+  } else {
+    etapes = [
+      Qn('Pars du point $A$ et avance à l’horizontale jusqu’à la droite $(d)$. Combien de carreaux as-tu parcourus ?', dA, { aide: 'Suis la ligne horizontale du quadrillage qui passe par $A$.', pourquoi: `Je compte ${carreaux(dA)} entre $A$ et $(d)$.` }),
+      Qc(`Depuis la droite $(d)$, tourne et descends de ${carreaux(dA)}. Arrives-tu sur le point $M$ ?`, bon ? OUI : NON, [OUI, NON], { aide: 'Suis la ligne verticale du quadrillage et compte le même nombre de carreaux.', pourquoi: (bon ? 'J’arrive sur $M$ : le point $M$ est le symétrique de $A$.' : 'Je n’arrive pas sur $M$ : le point $M$ n’est pas le symétrique de $A$.') + montre }), fin];
+  }
+  return { cle: [`${motif}-${axe.t}-${cas}`], enonce, enonceSeul: `<p>Les deux figures sont-elles symétriques par rapport à la droite $(d)$ ?</p>${quadrillage({ ...f, pts: [] })}`, etapes, seul: [{ ...fin, q: 'Choisis la bonne réponse.' }],
+    figure: avecSolution(f, { chemins: [chemin(axe, A)], pts: bon ? [] : [{ p: S, n: '', c: TRACE }] }),
+    copie: bon ? ['Les deux figures se superposent par pliage le long de $(d)$.', box('Elles sont symétriques par rapport à $(d)$.')] : [{ glisse: 'La figure a glissé, elle ne s’est pas retournée.', decale: '$M$ n’est pas le symétrique de $A$ par rapport à $(d)$.', deforme: 'Les deux figures n’ont pas la même forme.' }[cas], box('Elles ne sont pas symétriques par rapport à $(d)$.')] };
+}
+
+/* ---------- 2. Symétrique d'un point : la définition ---------- */
+const D1 = n => `$${n}'$ est le symétrique de $${n}$ par rapport à $(d)$.`;
+function exoCodage(ex) {
+  const cas = ex ? 'milieu' : pick(['oui', 'perp', 'milieu']), n = ex ? 'A' : pick(['A', 'B', 'C', 'E']), th = ex ? 78 : R(55, 125), perp = cas !== 'milieu', mil = cas !== 'perp';
+  const c1 = `Oui, $(d)$ est la médiatrice de $[${n}M]$.`, c2 = `Non, $(d)$ n’est pas perpendiculaire à $[${n}M]$.`, c3 = `Non, $(d)$ ne passe pas par le milieu de $[${n}M]$.`, a = { oui: c1, perp: c3, milieu: c2 }[cas];
+  const enonce = `<p>Le point $M$ est-il le symétrique du point $${n}$ par rapport à la droite $(d)$ ? Utilise le codage de la figure.</p>${figDefinition({ A: n, B: 'M', perp, mil, th })}`;
+  return { cle: [cas + n], enonce, etapes: [
+    Qc(`La droite $(d)$ est-elle perpendiculaire au segment $[${n}M]$ ?`, perp ? OUI : NON, [OUI, NON], { aide: 'Cherche le petit carré qui code un angle droit.', pourquoi: perp ? 'Le petit carré code un angle droit.' : 'Aucun angle droit n’est codé sur la figure.' }),
+    Qc(`La droite $(d)$ passe-t-elle par le milieu du segment $[${n}M]$ ?`, mil ? OUI : NON, [OUI, NON], { aide: 'Compare les petits traits des deux morceaux du segment.', pourquoi: mil ? 'Les deux morceaux portent le même codage : ils ont la même longueur.' : 'Les deux morceaux ne portent pas le même codage.' }),
+    Qc(`Le point $M$ est-il le symétrique du point $${n}$ ?`, a, [c1, c2, c3], { aide: 'Il faut les deux conditions : être perpendiculaire et passer par le milieu.', pourquoi: cas === 'oui' ? 'Les deux conditions de la définition sont vérifiées.' : 'Une seule des deux conditions est vérifiée. Cela ne suffit pas.' })],
+    seul: [Qc('Choisis la bonne réponse.', a, [c1, c2, c3], { defaut: 'Vérifie les deux conditions, l’une après l’autre.' })],
+    copie: cas === 'oui' ? [`$(d)$ est perpendiculaire à $[${n}M]$ et passe par son milieu.`, `Donc $(d)$ est la médiatrice de $[${n}M]$.`, box(`$M$ est le symétrique de $${n}$ par rapport à $(d)$.`)] : [cas === 'perp' ? `$(d)$ ne passe pas par le milieu de $[${n}M]$.` : `$(d)$ n’est pas perpendiculaire à $[${n}M]$.`, `Donc $(d)$ n’est pas la médiatrice de $[${n}M]$.`, box(`$M$ n’est pas le symétrique de $${n}$ par rapport à $(d)$.`)] };
+}
+function exoLongueur(ex) {
+  const n = ex ? 'A' : pick(['A', 'B', 'C', 'E']), l = ex ? 3.5 : deci(1.5, 8.5), sens = ex ? 0 : R(0, 1), t = fix(2 * l), th = ex ? 80 : R(60, 120), P = n + "'";
+  const fig = c => figDefinition({ A: n, B: P, H: 'H', th, cotes: c }), S = `[${n}${P}]`;
+  const enonce = `<p>Le point $${P}$ est le symétrique du point $${n}$ par rapport à la droite $(d)$. Le segment $${S}$ coupe $(d)$ au point $H$. On sait que $${sens ? n + P : n + 'H'} = ${num(sens ? t : l)}$ cm.</p>${fig(sens ? [] : [num(l) + ' cm'])}`;
+  const e1 = Qc(`Que représente le point $H$ pour le segment $${S}$ ?`, 'Son milieu', ['Son milieu', 'Une de ses extrémités', 'Un point quelconque'], { aide: `La droite $(d)$ est la médiatrice de $${S}$.`, pourquoi: `$(d)$ est la médiatrice de $${S}$, donc elle passe par son milieu.` });
+  const qH = Qn(`Quelle est la longueur $H${P}$, en cm ?`, l, { aide: 'Le milieu partage le segment en deux morceaux de même longueur.', erreurs: [[t, 'Tu as donné la longueur du segment entier.'], [2 * t, 'Il faut prendre la moitié, pas le double.']], pourquoi: `$H$ est le milieu de $${S}$, donc $H${P} = ${n}H = ${num(l)}$ cm.` });
+  const qT = sens ? Qn(`Quelle est la longueur $${n}H$, en cm ?`, l, { aide: `Prends la moitié de $${num(t)}$.`, erreurs: [[2 * t, 'Il faut prendre la moitié, pas le double.'], [t, 'Tu as donné la longueur du segment entier.']], pourquoi: `$${n}H$ est la moitié de $${n}${P}$. La moitié de $${num(t)}$ est $${num(l)}$.` })
+    : Qn(`Quelle est la longueur $${n}${P}$, en cm ?`, t, { aide: 'Ajoute les longueurs des deux morceaux.', erreurs: [[l, 'Tu as donné la longueur d’un seul morceau.']], pourquoi: `$${n}${P} = ${num(l)} + ${num(l)} = ${num(t)}$ cm.` });
+  return { cle: ['n' + l, 'n' + t], enonce, etapes: sens ? [e1, qT, qH] : [e1, qH, qT], seul: sens ? [qT, qH] : [qH, qT],
+    copie: [`$${P}$ est le symétrique de $${n}$ par rapport à $(d)$,`, `donc $(d)$ est la médiatrice de $${S}$,`, `donc $H$ est le milieu de $${S}$.`, ...sens ? [`$${n}H = H${P} = ${num(t)} ÷ 2$`, box(`$${n}H = H${P} = ${num(l)}$ cm`)] : [box(`$H${P} = ${n}H = ${num(l)}$ cm`), `$${n}${P} = 2 * ${num(l)}$`, box(`$${n}${P} = ${num(t)}$ cm`)]] };
+}
+function exoSurAxe(ex) {
+  const n = ex ? 'A' : pick(['A', 'B', 'C', 'E']), N = ex ? 'N' : pick(['N', 'S', 'U']), l = ex ? 6 : deci(2.5, 9.5), P = n + "'", th = ex ? 80 : R(65, 115);
+  const enonce = `<p>Le point $${P}$ est le symétrique du point $${n}$ par rapport à $(d)$. Le point $${N}$ est sur la droite $(d)$ et $${N}${n} = ${num(l)}$ cm.</p>${figDefinition({ A: n, B: P, th, N, cotes: ['', '', num(l) + ' cm'] })}`;
+  const q1 = Qc(`Que représente la droite $(d)$ pour le segment $[${n}${P}]$ ?`, 'Sa médiatrice', ['Sa médiatrice', 'Un rayon', 'Sa bissectrice'], { aide: 'Relis la définition du symétrique d’un point.', pourquoi: `C’est la définition : $${P}$ est le symétrique de $${n}$, donc $(d)$ est la médiatrice de $[${n}${P}]$.` });
+  const q2 = Qn(`Quelle est la longueur $${N}${P}$, en cm ?`, l, { aide: 'Un point de la médiatrice d’un segment est à égale distance des extrémités de ce segment.', erreurs: [[2 * l, `Tu as doublé la longueur. Ici, $${N}$ n’est pas entre $${n}$ et $${P}$.`]], pourquoi: `$${N}$ est sur la médiatrice de $[${n}${P}]$, donc $${N}${P} = ${N}${n} = ${num(l)}$ cm.` });
+  const o = [`C’est le point $${N}$ lui-même.`, `C’est le point $${n}$.`, `Le point $${N}$ n’a pas de symétrique.`];
+  const q3 = Qc(`Quel est le symétrique du point $${N}$ par rapport à $(d)$ ?`, o[0], o, { aide: `Si tu plies la feuille le long de $(d)$, le point $${N}$ bouge-t-il ?`, pourquoi: 'Un point de l’axe ne bouge pas quand on plie. Il est son propre symétrique.' });
+  return { cle: ['n' + l], enonce, etapes: [q1, q2, q3], seul: [q2, q3], copie: [`Je sais que $${N}$ appartient à $(d)$, la médiatrice de $[${n}${P}]$.`, 'Or, si un point appartient à la médiatrice d’un segment,', 'alors il est à égale distance des extrémités de ce segment.', box(`Donc $${N}${P} = ${N}${n} = ${num(l)}$ cm.`), `$${N}$ est sur l’axe : il est son propre symétrique.`] };
+}
+
+/* ---------- 3. Construire sur un quadrillage ---------- */
+function exoPoint(obl, ex) {
+  const n = ex ? 'P' : pick(LETTRES); let axe, p, N, M;
+  if (obl) {
+    N = M = 10; axe = ex ? { t: 'd', c: 0 } : pick([{ t: 'd', c: R(-1, 1) }, { t: 'm', c: R(9, 11) }]);
+    do p = ex ? [7, 3] : [R(1, 9), R(1, 9)]; while (ecart(axe, p) < 2 || ecart(axe, p) > 6 || mir(axe, p).some(v => v < 0 || v > 10));
+  } else {
+    N = 12; M = 9; axe = ex ? { t: 'v', c: 6 } : pick([{ t: 'v', c: R(5, 7) }, { t: 'h', c: R(4, 5) }]);
+    do p = ex ? [9, 4] : [R(1, 11), R(1, 8)]; while (ecart(axe, p) < 2 || mir(axe, p).some((v, i) => v < 0 || v > [12, 9][i]));
+  }
+  const d = ecart(axe, p), f = { n: N, m: M, axe, pts: [{ p, n }] }, q = mir(axe, p), bas = q[1] > p[1];
+  const place = Qp(`Place le point $${n}'$, symétrique du point $${n}$ par rapport à $(d)$.`, f, [p], { chemins: [chemin(axe, p)], pts: [{ p: q, n: n + "'", c: ROUGE }] }, {
+    aide: obl ? `Depuis $(d)$, tourne et ${bas ? 'descends' : 'monte'} du même nombre de carreaux.` : 'Continue tout droit de l’autre côté de $(d)$, du même nombre de carreaux.',
+    pourquoi: obl ? `J’avance de ${carreaux(d)} jusqu’à $(d)$, je tourne, puis je ${bas ? 'descends' : 'monte'} de ${carreaux(d)}.` : `$${n}$ et $${n}'$ sont tous les deux à ${carreaux(d)} de $(d)$, sur une même ligne perpendiculaire à $(d)$.` });
+  return { cle: [axe.t + p], enonce: `<p>Construis le symétrique du point $${n}$ par rapport à la droite $(d)$, à l’aide du quadrillage.</p>`,
+    etapes: [Qn((obl ? `Pars du point $${n}$ et avance à l’horizontale jusqu’à $(d)$.` : `Pars du point $${n}$ et avance jusqu’à $(d)$, sur la ligne perpendiculaire à $(d)$.`) + ` Combien de carreaux faut-il pour y arriver ?${quadrillage(f)}`, d, { aide: 'Compte les carreaux un par un, sans compter le point de départ.', erreurs: [[d + 1, 'Tu as compté les lignes du quadrillage. Compte les carreaux.']], pourquoi: `Il faut ${carreaux(d)} pour arriver sur $(d)$.` }), place],
+    seul: [place], figure: avecSolution(f, place.sol),
+    copie: [`Je vais de $${n}$ jusqu’à $(d)$ : ${carreaux(d)}.`, obl ? `Je tourne, puis je ${bas ? 'descends' : 'monte'} de ${carreaux(d)}.` : `Je continue de l’autre côté de $(d)$ : ${carreaux(d)}.`, box(`J’obtiens le point $${n}'$.`)] };
+}
+/* Moitiés de figures : [distance à l'axe, position le long de l'axe] */
+const MOITIES = {
+  fleche: [[0, 0], [3, 3], [1, 3], [1, 6], [0, 6]], maison: [[0, 0], [3, 2], [2, 2], [2, 6], [0, 6]], fusee: [[0, 0], [1, 2], [1, 4], [2, 6], [0, 5]], vase: [[0, 1], [2, 1], [1, 3], [3, 5], [1, 6], [0, 6]],
+  papillon: [[0, 2], [3, 0], [4, 2], [1, 3], [3, 6], [0, 4]], coupe: [[0, 0], [3, 0], [2, 3], [1, 4], [2, 6], [0, 6]], sapin: [[0, 0], [2, 3], [1, 3], [3, 6], [0, 6]],
+  /* réservées aux D.S. */
+  couronne: [[0, 3], [1, 1], [2, 3], [3, 0], [3, 6], [0, 6]], poisson: [[0, 0], [2, 2], [1, 4], [3, 6], [0, 5]]
+};
+/* Figures à côté d'un axe oblique, dans la zone x > y d'un quadrillage 10 × 10 */
+const OBLIQUES = { triangle: [[5, 1], [9, 2], [7, 5]], barque: [[4, 1], [9, 1], [8, 3], [5, 3]], cerf: [[6, 0], [8, 3], [7, 5], [5, 2]], coin: [[5, 0], [9, 0], [9, 4], [7, 2]], pointe: [[3, 1], [8, 0], [6, 4]], angle: [[4, 2], [7, 1], [9, 5]], /* D.S. */ voilier: [[4, 0], [8, 2], [8, 5], [6, 2]] };
+function figureMoitie(nom, axe, s, deb) {
+  const pos = ([d, k]) => axe.t === 'v' ? [axe.c + s * d, deb + k] : [deb + k, axe.c + s * d], p = MOITIES[nom].map(pos), hors = p.filter(q => cote(axe, q));
+  return { p, hors, f: { n: axe.t === 'v' ? 10 : 9, m: axe.t === 'v' ? 9 : 10, axe, lignes: [{ p }] }, sol: { lignes: [{ p: p.map(q => mir(axe, q)), c: ROUGE }] } };
+}
+function exoFigure(obl, ex) {
+  let nom, axe, p, hors, f, sol;
+  if (obl) {
+    nom = ex ? 'triangle' : pick(['barque', 'cerf', 'coin', 'pointe', 'angle']); const t = ex ? 'd' : pick(['d', 'm']); axe = t === 'd' ? { t, c: 0 } : { t, c: 10 };
+    p = OBLIQUES[nom].map(q => t === 'd' ? q : [10 - q[0], q[1]]); hors = p;
+    f = { n: 10, m: 10, axe, polys: [{ p }] }; sol = { polys: [{ p: p.map(q => mir(axe, q)), c: ROUGE }] };
+  } else {
+    nom = ex ? 'fleche' : pick(['maison', 'fusee', 'vase', 'papillon', 'coupe', 'sapin']); axe = ex ? { t: 'v', c: 5 } : pick([{ t: 'v', c: 5 }, { t: 'h', c: 5 }]);
+    ({ p, hors, f, sol } = figureMoitie(nom, axe, ex ? 1 : pick([-1, 1]), ex ? 2 : 2));
+  }
+  const A = hors.reduce((a, b) => ecart(axe, b) > ecart(axe, a) ? b : a), fA = { ...f, pts: [{ p: A, n: 'A' }] }, sur = p.length - hors.length, autres = hors.filter(q => q !== A);
+  const consigne = obl ? 'Construis le symétrique de la figure par rapport à la droite $(d)$.' : 'Complète la figure pour que la droite $(d)$ soit son axe de symétrie.';
+  const qA = Qp('Place le symétrique du point $A$.', fA, [A], { chemins: [chemin(axe, A)], pts: [{ p: mir(axe, A), n: "A'", c: ROUGE }] }, { aide: obl ? 'Avance à l’horizontale jusqu’à $(d)$, tourne, puis avance du même nombre de carreaux.' : 'Compte les carreaux entre $A$ et $(d)$, puis reporte-les de l’autre côté.', pourquoi: obl ? `J’avance de ${carreaux(ecart(axe, A))} jusqu’à $(d)$, je tourne, puis j’avance de ${carreaux(ecart(axe, A))}.` : `$A$ est à ${carreaux(ecart(axe, A))} de $(d)$. Je reporte ${carreaux(ecart(axe, A))} de l’autre côté.` });
+  const qT = Qp(`Place les symétriques des ${autres.length} autres sommets${sur ? ' qui ne sont pas sur $(d)$' : ''}.`, { ...fA, pts: [...fA.pts, { p: mir(axe, A), n: "A'", c: ROUGE }] }, autres, sol, { aide: 'Prends les sommets un par un. Touche un point déjà placé pour l’enlever.', pourquoi: 'Je relie ensuite les points dans le même ordre que sur la figure de départ.' });
+  const qS = Qn(`Combien de sommets de la figure bleue sont sur la droite $(d)$ ?${quadrillage(fA)}`, sur, { aide: 'Un point de l’axe est son propre symétrique : il n’y a rien à construire pour lui.', pourquoi: sur ? `Il y en a ${sur}. Ces points sont leurs propres symétriques.` : 'Il n’y en a aucun. Il faut construire le symétrique de chaque sommet.' });
+  return { cle: [nom + axe.t], enonce: `<p>${consigne}</p>`, etapes: [qS, qA, qT],
+    seul: [Qp(`Place les symétriques des ${hors.length} sommets${sur ? ' qui ne sont pas sur $(d)$' : ''}. Touche un point placé pour l’enlever.`, f, hors, sol, { pourquoi: 'Je relie les points dans le même ordre que sur la figure de départ.' })],
+    figure: avecSolution(f, sol), copie: ['Je construis le symétrique de chaque sommet.', ...sur ? ['Les sommets situés sur $(d)$ ne bougent pas.'] : [], box('Je relie les points dans le même ordre.')] };
+}
+
+/* ---------- 4. Construire avec les instruments ---------- */
+const E1 = n => `Je plante le compas en $${n}$ et je trace un arc qui coupe $(d)$ en deux points $E$ et $F$.`, E2 = 'Je garde le même écartement. Je plante le compas en $E$, puis en $F$, et je trace deux arcs de l’autre côté de $(d)$.', E3 = n => `Les deux arcs se coupent au point $${n}'$.`;
+function exoCompas(ex) {
+  const n = ex ? 'P' : pick(LETTRES), th = ex ? 25 : pick([-35, -25, -15, 15, 30, 40]), F = e => figCompas({ P: n, e, th });
+  const o1 = [`Sur le point $${n}$`, 'Sur un point de $(d)$', 'De l’autre côté de $(d)$'], o2 = ['Il doit couper $(d)$ en deux points.', 'Il doit seulement toucher $(d)$.', 'Il ne doit pas couper $(d)$.'], o3 = ['Aux points $E$ et $F$, avec le même écartement', 'Aux points $E$ et $F$, avec un autre écartement', `Encore au point $${n}$`], o4 = ['Au croisement des deux derniers arcs', 'Au milieu de $[EF]$', 'Sur la droite $(d)$'];
+  const faute = pick(['ecart', 'cote', '']);
+  const f1 = 'Sa construction est juste.', f2 = 'Le compas a changé d’écartement.', f3 = 'Les deux arcs sont tracés du mauvais côté de $(d)$.';
+  const prenom = pick(['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina']);
+  const ordre = [[E1(n), E2, E3(n)], [E2, E1(n), E3(n)], [E1(n), E3(n), E2]].map(l => `<ol>${l.map(x => `<li>${x}</li>`).join('')}</ol>`);
+  return { cle: [n + th + faute], enonce: `<p>Construis au compas le symétrique du point $${n}$ par rapport à la droite $(d)$.</p>${F(0)}`,
+    etapes: [
+      Qc('Où plantes-tu le compas pour commencer ?', o1[0], shuffle(o1), { aide: 'On part du point dont on cherche le symétrique.', pourquoi: `Je commence par le point $${n}$.` }),
+      Qc('Que doit faire l’arc de cercle que tu traces ?', o2[0], shuffle(o2), { aide: 'On a besoin de deux points sur la droite $(d)$.', pourquoi: `J’appelle $E$ et $F$ les deux points obtenus sur $(d)$.${F(1)}` }),
+      Qc('Où plantes-tu ensuite le compas ?', o3[0], shuffle(o3), { aide: 'L’écartement du compas ne change pas pendant toute la construction.', pourquoi: `Je trace un arc de centre $E$ et un arc de centre $F$, de l’autre côté de $(d)$, sans changer l’écartement.${F(2)}` }),
+      Qc(`Où se trouve le point $${n}'$ ?`, o4[0], shuffle(o4), { aide: 'Il faut un point qui est à la fois sur les deux arcs.', pourquoi: `Les deux arcs se coupent au point $${n}'$.${F(3)}` })],
+    enonceSeul: `<p>Trace sur ton cahier une droite $(d)$ et un point $${n}$ qui n’est pas sur $(d)$. Construis au compas le symétrique du point $${n}$ par rapport à $(d)$. Réponds ensuite aux deux questions.</p>`,
+    seul: [Qc('Dans quel ordre as-tu fait la construction ?', ordre[0], shuffle(ordre), { pourquoi: '', defaut: 'Reprends la construction depuis le début.', court: 'Les étapes sont rappelées dans la correction.' }),
+      Qc(`${prenom} a construit le point $S$. Que penses-tu de sa construction ?${figCompas({ P: n, e: 3, th, faute: faute || 'rien' })}`, { ecart: f2, cote: f3, '': f1 }[faute], [f1, f2, f3], { pourquoi: { ecart: 'Les arcs de centres $E$ et $F$ sont trop petits : $S$ est plus près de $(d)$ que le point de départ.', cote: 'Les arcs doivent se couper de l’autre côté de $(d)$. Ici, on retombe sur le point de départ.', '': 'L’écartement est resté le même et les arcs sont du bon côté.' }[faute], defaut: 'Compare les distances des deux points à la droite $(d)$.' })],
+    figure: F(3), copie: [E1(n), E2, E3(n), box(`$${n}'$ est le symétrique de $${n}$ par rapport à $(d)$.`)] };
+}
+function exoEquerre(ex) {
+  const n = ex ? 'P' : pick(LETTRES), l = ex ? 3 : deci(2, 7.5), th = ex ? 20 : pick([-35, -25, -15, 15, 30, 40]), F = e => figEquerre({ P: n, e, th, cote: e > 1 ? num(l) + ' cm' : '' });
+  const o1 = [`La perpendiculaire à $(d)$ qui passe par $${n}$`, `La parallèle à $(d)$ qui passe par $${n}$`, `N’importe quelle droite qui passe par $${n}$`];
+  const q = Qn(`On mesure $${n}H = ${num(l)}$ cm. À combien de centimètres du point $H$ faut-il placer le point $${n}'$ ?`, l, { aide: `Le point $H$ doit être le milieu de $[${n}${n}']$.`, erreurs: [[2 * l, `C’est la longueur $${n}${n}'$. On mesure ici à partir de $H$.`]], pourquoi: `$H$ est le milieu de $[${n}${n}']$, donc $H${n}' = ${num(l)}$ cm.${F(3)}` });
+  const qt = Qn(`Quelle est alors la longueur $${n}${n}'$, en cm ?`, 2 * l, { aide: 'Ajoute les longueurs des deux morceaux.', erreurs: [[l, 'C’est la longueur d’un seul morceau.']], pourquoi: `$${n}${n}' = 2 * ${num(l)} = ${num(2 * l)}$ cm.` });
+  return { cle: ['n' + l], enonce: `<p>Construis à l’équerre et à la règle le symétrique du point $${n}$ par rapport à la droite $(d)$.</p>${F(0)}`,
+    etapes: [Qc('Quelle droite traces-tu avec l’équerre ?', o1[0], shuffle(o1), { aide: `La droite $(d)$ sera la médiatrice de $[${n}${n}']$.`, pourquoi: `Je trace la perpendiculaire à $(d)$ qui passe par $${n}$. Elle coupe $(d)$ au point $H$.${F(1)}` }), q, qt],
+    enonceSeul: `<p>Trace sur ton cahier une droite $(d)$ et un point $${n}$ situé à $${num(l)}$ cm de $(d)$. Construis à l’équerre le symétrique du point $${n}$ par rapport à $(d)$. La perpendiculaire coupe $(d)$ au point $H$.</p>`,
+    seul: [{ ...q, q: `À combien de centimètres du point $H$ as-tu placé le point $${n}'$ ?` }, { ...qt, q: `Mesure le segment $[${n}${n}']$. Quelle longueur dois-tu trouver, en cm ?` }], figure: F(3),
+    copie: [`Je trace la perpendiculaire à $(d)$ qui passe par $${n}$.`, 'Elle coupe $(d)$ au point $H$.', `Je mesure $${n}H = ${num(l)}$ cm.`, `Je place $${n}'$ de l’autre côté de $(d)$ avec $H${n}' = ${num(l)}$ cm.`, box(`$${n}'$ est le symétrique de $${n}$ par rapport à $(d)$.`)] };
+}
+function exoDecomposer(ex) {
+  const r = ex ? 4 : deci(2, 7.5), cas = ex ? 'cercle' : pick(['segment', 'triangle', 'cercle', 'droite', 'quadri']);
+  const D = {
+    segment: ['le segment $[AB]$', 'les deux extrémités $A$ et $B$', 2, 'Je relie $A\'$ et $B\'$ à la règle.', 'Le symétrique du segment $[AB]$ est le segment $[A\'B\']$.'],
+    triangle: ['le triangle $ABC$', 'les trois sommets $A$, $B$ et $C$', 3, 'Je relie $A\'$, $B\'$ et $C\'$ à la règle.', 'Le symétrique du triangle $ABC$ est le triangle $A\'B\'C\'$.'],
+    quadri: ['le quadrilatère $ABCD$', 'les quatre sommets $A$, $B$, $C$ et $D$', 4, 'Je relie $A\'$, $B\'$, $C\'$ et $D\'$ à la règle, dans l’ordre.', 'Le symétrique de $ABCD$ est le quadrilatère $A\'B\'C\'D\'$.'],
+    droite: ['la droite $(AB)$', 'les deux points $A$ et $B$', 2, 'Je trace la droite qui passe par $A\'$ et $B\'$.', 'Le symétrique de la droite $(AB)$ est la droite $(A\'B\')$.'],
+    cercle: [`le cercle de centre $O$ et de rayon $${num(r)}$ cm`, 'le centre $O$', 1, `Je trace le cercle de centre $O'$ et de rayon $${num(r)}$ cm.`, `Le symétrique est le cercle de centre $O'$ et de rayon $${num(r)}$ cm.`] }[cas];
+  const fins = { segment: ['Je trace un cercle de centre $A\'$.'], triangle: ['Je trace un triangle quelconque qui passe par $A\'$.'], quadri: ['Je relie $A\'$, $C\'$, $B\'$ et $D\'$, dans cet ordre.'], droite: ['Je relie $A\'$ et $B\'$ par un segment et je m’arrête à ces points.'], cercle: [`Je trace le cercle de centre $O'$ et de rayon $${num(2 * r)}$ cm.`] }[cas].concat('Je décalque la figure sans la retourner.', D[3]);
+  const q1 = Qn(`Combien de points faut-il construire, au minimum, pour obtenir le symétrique de cette figure ?`, D[2], { aide: cas === 'cercle' ? 'Un cercle est donné par son centre et son rayon. Le rayon ne change pas.' : cas === 'droite' ? 'Une droite est définie par deux points.' : 'Pense aux points qui permettent de tracer la figure à la règle.', pourquoi: `Il suffit de construire ${D[2] > 1 ? 'les symétriques' : 'le symétrique'} de ${D[2]} point${D[2] > 1 ? 's' : ''} : ${D[1]}.` });
+  const q2 = Qc('Comment termines-tu la construction ?', D[3], shuffle(fins), { aide: 'Le symétrique a la même forme et les mêmes mesures que la figure de départ.', pourquoi: D[4] });
+  const q3 = cas === 'cercle' ? [Qn('Quel est le rayon du cercle symétrique, en cm ?', r, { aide: 'La symétrie axiale conserve les longueurs.', pourquoi: 'Le symétrique d’un cercle est un cercle de même rayon.' })] : [];
+  return { cle: cas === 'cercle' ? ['n' + r] : [cas], enonce: `<p>On veut construire le symétrique d’une figure par rapport à une droite $(d)$. La figure est ${D[0]}.</p>`, etapes: [q1, ...q3, q2], seul: [q1, q2, ...q3],
+    copie: [`Je construis ${D[2] > 1 ? 'les symétriques des points' : 'le symétrique du point'} $${{ segment: 'A$ et $B', droite: 'A$ et $B', triangle: 'A$, $B$ et $C', quadri: 'A$, $B$, $C$ et $D', cercle: 'O' }[cas]}$.`, D[3], box(D[4])] };
+}
+
+/* ---------- 5. Propriétés de la symétrie axiale ---------- */
+const NOMS = ['ABC', 'EFG', 'RST', 'KLM'];
+const triangle = ex => { let a, b, c; do [a, b, c] = ex ? [5, 6, 4] : [deci(3, 8), deci(3, 8), deci(3, 8)]; while (a + b < c + 1.2 || a + c < b + 1.2 || b + c < a + 1.2); return [a, b, c]; };
+const prime = n => [...n].map(c => c + "'").join('');
+const angleEn = (o, p, q) => Math.round(Math.acos((p * p + q * q - o * o) / (2 * p * q)) * 180 / Math.PI);
+function exoLongueurs(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), [a, b, c] = triangle(ex), L = { [N[0] + N[1]]: c, [N[1] + N[2]]: a, [N[2] + N[0]]: b }, k = ex ? N[0] + N[1] : pick(Object.keys(L)), per = fix(a + b + c);
+  const q1 = Qn(`Quelle est la longueur $${prime(k)}$, en cm ?`, L[k], { aide: `Le segment $[${prime(k)}]$ est le symétrique du segment $[${k}]$.`, defaut: 'Tu n’as pas choisi le bon côté du triangle de départ.', pourquoi: `La symétrie axiale conserve les longueurs, donc $${prime(k)} = ${k} = ${num(L[k])}$ cm.` });
+  const q2 = Qn(`Quel est le périmètre du triangle $${prime(N)}$, en cm ?`, per, { aide: 'Ajoute les longueurs des trois côtés.', erreurs: [[2 * per, 'Tu as compté les deux triangles. On demande le périmètre d’un seul triangle.']], defaut: 'Vérifie ton addition. Il faut ajouter trois longueurs.', pourquoi: `Les deux triangles ont le même périmètre : $${num(c)} + ${num(a)} + ${num(b)} = ${num(per)}$ cm.` });
+  return { cle: [a, b, c].map(v => 'n' + v), enonce: `<p>Le triangle $${prime(N)}$ est le symétrique du triangle $${N}$ par rapport à $(d)$.</p>${figTriangle({ noms: N, a, b, c, rot: ex ? 15 : R(-25, 40), cotes: Object.fromEntries(Object.entries(L).map(([n, l]) => [n, num(l) + ' cm'])) })}`,
+    etapes: [Qc(`Quel segment est le symétrique du segment $[${k}]$ ?`, `$[${prime(k)}]$`, shuffle(Object.keys(L)).map(n => `$[${prime(n)}]$`), { aide: `Le symétrique de $${k[0]}$ est $${k[0]}'$ et le symétrique de $${k[1]}$ est $${k[1]}'$.`, pourquoi: 'Je lis les extrémités : chaque lettre reçoit un prime.' }), q1, q2], seul: [q1, q2],
+    copie: ['La symétrie axiale conserve les longueurs.', box(`$${prime(k)} = ${k} = ${num(L[k])}$ cm`), `$${num(c)} + ${num(a)} + ${num(b)} = ${num(per)}$`, box(`Le périmètre de $${prime(N)}$ est $${num(per)}$ cm.`)] };
+}
+function exoAngles(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), [a, b, c] = triangle(ex), i = ex ? 1 : R(0, 2), m = [angleEn(a, b, c), angleEn(b, a, c), angleEn(c, a, b)][i], n3 = N[(i + 2) % 3] + N[i] + N[(i + 1) % 3], s = (a + b + c) / 2, S = Math.round(Math.sqrt(s * (s - a) * (s - b) * (s - c))), nom = n => ang(prime(n));
+  const o = [n3, N[i] + N[(i + 1) % 3] + N[(i + 2) % 3], N[(i + 1) % 3] + N[(i + 2) % 3] + N[i]];
+  const q1 = Qn(`Quelle est la mesure de l’angle ${nom(n3)}, en degrés ?`, m, { aide: `L’angle ${nom(n3)} est le symétrique de l’angle ${ang(n3)}.`, pourquoi: `La symétrie axiale conserve les mesures des angles, donc ${nom(n3)} $=$ ${ang(n3)} $= ${m}$°.` });
+  const q2 = Qn(`Quelle est l’aire du triangle $${prime(N)}$, en cm² ?`, S, { aide: 'Les deux triangles se superposent par pliage.', erreurs: [[2 * S, 'Tu as compté les deux triangles.']], pourquoi: `La symétrie axiale conserve les aires. L’aire est donc $${S}$ cm².` });
+  return { cle: ['g' + m], enonce: `<p>Le triangle $${prime(N)}$ est le symétrique du triangle $${N}$ par rapport à $(d)$. L’angle ${ang(n3)} mesure $${m}$° et l’aire du triangle $${N}$ est environ égale à $${S}$ cm².</p>${figTriangle({ noms: N, a, b, c, rot: ex ? 15 : R(-25, 40), angle: i })}`,
+    etapes: [Qc(`Quel angle est le symétrique de l’angle ${ang(n3)} ?`, nom(n3), shuffle(o).map(nom), { aide: `Le sommet de l’angle ${ang(n3)} est $${N[i]}$.`, pourquoi: `Le sommet $${N[i]}$ a pour symétrique $${N[i]}'$.` }), q1, q2], seul: [q1, q2],
+    copie: ['La symétrie axiale conserve les mesures des angles.', box(`${nom(n3)} $=$ ${ang(n3)} $= ${m}$°`), 'La symétrie axiale conserve les aires.', box(`L’aire de $${prime(N)}$ est environ $${S}$ cm².`)] };
+}
+function exoMilieu(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), [a, b, c] = triangle(ex), k = N[0] + N[1], l = fix(c / 2), S = `[${prime(k)}]`;
+  const o = [`$I'$ est le milieu de $${S}$.`, `$I'$ est sur la droite $(d)$.`, `$I'$ est le milieu de $[${N[0]}${N[0]}']$.`];
+  const q1 = Qc('Que peux-tu dire du point $I\'$ ?', o[0], shuffle(o), { aide: 'Imagine le pliage : où arrive le milieu du segment ?', pourquoi: 'Le symétrique du milieu d’un segment est le milieu du segment symétrique.' });
+  const q2 = Qn(`Quelle est la longueur $${N[0]}'I'$, en cm ?`, l, { aide: `$${prime(k)} = ${k} = ${num(c)}$ cm. Prends la moitié.`, erreurs: [[c, 'Tu as donné la longueur du segment entier.'], [2 * c, 'Il faut prendre la moitié, pas le double.']], pourquoi: `$${N[0]}'I' = ${num(c)} ÷ 2 = ${num(l)}$ cm.` });
+  const q3 = Qc(`Les points $${N[0]}'$, $I'$ et $${N[1]}'$ sont-ils alignés ?`, OUI, [OUI, NON], { aide: `Les points $${N[0]}$, $I$ et $${N[1]}$ sont alignés.`, pourquoi: 'La symétrie axiale conserve l’alignement.' });
+  return { cle: ['n' + c], enonce: `<p>Le triangle $${prime(N)}$ est le symétrique du triangle $${N}$ par rapport à $(d)$. Le point $I$ est le milieu du segment $[${k}]$ et $${k} = ${num(c)}$ cm. Le point $I'$ est le symétrique du point $I$.</p>${figTriangle({ noms: N, a, b, c, rot: ex ? 15 : R(-25, 40), milieuDe: k })}`, etapes: [q3, q1, q2], seul: [q1, q2],
+    copie: ['La symétrie axiale conserve l’alignement et les longueurs.', box(o[0]), `$${N[0]}'I' = ${num(c)} ÷ 2$`, box(`$${N[0]}'I' = ${num(l)}$ cm`)] };
+}
+function exoJustifier(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), k = N[0] + N[1], [a, b, c] = triangle(ex), t = ex ? 'l' : pick(['l', 'g', 'c']), m = angleEn(b, a, c), P1 = 'la symétrie axiale conserve les longueurs', P2 = 'la symétrie axiale conserve les mesures des angles', P3 = 'le symétrique d’un cercle est un cercle de même rayon', n3 = N;
+  const D = { l: [`le segment $[${prime(k)}]$ est le symétrique de $[${k}]$ et $${k} = ${num(c)}$ cm`, P1, `$${prime(k)} = ${num(c)}$ cm`], g: [`l’angle ${ang(prime(n3))} est le symétrique de l’angle ${ang(n3)} et ${ang(n3)} $= ${m}$°`, P2, `${ang(prime(n3))} $= ${m}$°`], c: [`le cercle de centre $O'$ est le symétrique du cercle de centre $O$, qui a pour rayon $${num(c)}$ cm`, P3, `le cercle de centre $O'$ a pour rayon $${num(c)}$ cm`] }[t];
+  const maj = s => s[0] === '<' || s[0] === '$' ? s : s[0].toUpperCase() + s.slice(1);
+  const q1 = Qc('Que mets-tu après « Je sais que » ?', maj(D[0]) + '.', shuffle([D[0], D[1], D[2]]).map(s => maj(s) + '.'), { aide: '« Je sais que » reprend ce que dit l’énoncé.', pourquoi: 'C’est l’information donnée par l’énoncé.', defaut: '« Je sais que » reprend l’énoncé, pas la propriété ni la conclusion.' });
+  const q2 = Qc('Quelle propriété du cours mets-tu après « Or » ?', maj(D[1]) + '.', shuffle([P1, P2, P3]).map(s => maj(s) + '.'), { aide: t === 'l' ? 'On cherche une longueur.' : t === 'g' ? 'On cherche la mesure d’un angle.' : 'La figure est un cercle.', pourquoi: 'La propriété sert de pont entre l’énoncé et la conclusion.' });
+  const autres = { l: [`$${prime(k)} = ${num(2 * c)}$ cm`, `$${k} = ${num(c)}$ cm`], g: [`${ang(prime(n3))} $= ${2 * m}$°`, `${ang(n3)} $= ${m}$°`], c: [`le cercle de centre $O'$ a pour rayon $${num(2 * c)}$ cm`, `le cercle de centre $O$ a pour rayon $${num(c)}$ cm`] }[t];
+  const q3 = Qc('Que peux-tu conclure après « Donc » ?', maj(D[2]) + '.', shuffle([D[2], ...autres]).map(s => maj(s) + '.'), { aide: 'La conclusion porte sur la figure symétrique.', pourquoi: 'J’ai répondu à la question posée.', defaut: 'Relis la question : la conclusion porte sur la figure symétrique.' });
+  return { cle: ['n' + c, t], enonce: `<p>On sait que ${D[0]}. ${{ l: `Démontre que $${prime(k)} = ${num(c)}$ cm.`, g: `Démontre que l’angle ${ang(prime(n3))} mesure $${m}$°.`, c: `Démontre que le rayon du cercle de centre $O'$ est $${num(c)}$ cm.` }[t]}</p>`, etapes: [q1, q2, q3], seul: [q1, q2, q3], copie: [`Je sais que ${D[0]}.`, `Or ${D[1]}.`, box(`Donc ${D[2]}.`)] };
+}
+
+/* ---------- 6. Axes de symétrie d'une figure ---------- */
+const NOMFORME = { rectangle: 'ce rectangle', losange: 'ce losange', carre: 'ce carré', isocele: 'ce triangle isocèle', equilateral: 'ce triangle équilatéral', parallelogramme: 'ce parallélogramme', trapeze: 'ce trapèze', cerfvolant: 'ce cerf-volant' };
+const nomForme = n => NOMFORME[n] || 'cette figure';
+function exoEstAxe(ex) {
+  const n = ex ? 'rectangle' : pick(['rectangle', 'losange', 'carre', 'isocele', 'equilateral', 'parallelogramme', 'parallelogramme', 'trapeze', 'cerfvolant', 'fleche', 'etoile5', 'hexagone', 'zed']), f = FORMES[n], bons = axes(f), non = candidats(f).filter(a => !bons.includes(a));
+  const oui = !ex && bons.length && (!non.length || chance(.5)), a = ex ? non[0] : pick(oui ? bons : non), t = plier(f, a), sommet = p => f.some(q => proche(p, q));
+  const choix = f.map((p, i) => i).filter(i => oui ? !proche(t[i], f[i]) : !sommet(t[i])), i = ex ? choix[0] : pick(choix);
+  const c1 = 'Oui, les deux parties se superposent.', c2 = 'Non, les deux parties ne se superposent pas.', montre = `<br>La figure pliée est en pointillés rouges.${figForme(f, { droites: [a], nom: true, pli: a, marque: i })}`;
+  return { cle: [n + a], enonce: `<p>La droite $(d)$ est-elle un axe de symétrie de ${nomForme(n)} ?</p>${figForme(f, { droites: [a], nom: true, marque: i })}`,
+    enonceSeul: `<p>La droite $(d)$ est-elle un axe de symétrie de ${nomForme(n)} ?</p>${figForme(f, { droites: [a], nom: true })}`,
+    etapes: [Qc('Imagine que tu plies la figure le long de $(d)$. Le sommet $A$ arrive-t-il sur un autre sommet ?', oui ? OUI : NON, [OUI, NON], { aide: 'Pars de $A$, perpendiculairement à $(d)$, et avance de la même distance de l’autre côté.', pourquoi: (oui ? 'Le sommet $A$ arrive sur un autre sommet.' : 'Le sommet $A$ n’arrive pas sur un autre sommet.') + montre }),
+      Qc('La droite $(d)$ est-elle un axe de symétrie de la figure ?', oui ? c1 : c2, [c1, c2], { aide: 'Tous les points de la figure doivent retomber sur la figure.', pourquoi: oui ? 'La figure pliée se superpose exactement à l’autre partie.' : 'Un seul sommet mal placé suffit : ce n’est pas un axe de symétrie.' })],
+    seul: [Qc('Choisis la bonne réponse.', oui ? c1 : c2, [c1, c2], { pourquoi: 'Regarde la figure pliée, en pointillés rouges, dans la correction.', defaut: 'Imagine le pliage le long de $(d)$. Regarde où arrive chaque sommet.' })], figure: figForme(f, { droites: [a], nom: true, pli: a }),
+    copie: oui ? ['Quand je plie le long de $(d)$, les deux parties se superposent.', box('$(d)$ est un axe de symétrie de la figure.')] : ['Quand je plie le long de $(d)$, les deux parties ne se superposent pas.', box('$(d)$ n’est pas un axe de symétrie de la figure.')] };
+}
+function exoCompter(ex) {
+  const n = ex ? 'losange' : pick(['fleche', 'croix', 'etoile5', 'etoile4', 'hexagone', 'sablier', 'eclair', 'zed', 'trapeze', 'cerfvolant', 'parallelogramme', 'carre', 'rectangle']), f = FORMES[n], t = axes(f), v = t.some(a => Math.abs(a - 90) < .01), h = t.some(a => a < .01), reste = t.length - v - h;
+  const q = Qn('Combien d’axes de symétrie cette figure a-t-elle en tout ?', t.length, { aide: 'Ajoute tous les axes que tu as trouvés.', pourquoi: t.length ? `La figure a ${t.length} axe${t.length > 1 ? 's' : ''} de symétrie.${figForme(f, { droites: t })}` : 'Aucun pliage ne superpose les deux parties. La figure n’a pas d’axe de symétrie.', defaut: 'Essaie des pliages verticaux, horizontaux, puis obliques.' });
+  return { cle: [n], enonce: `<p>Cherche tous les axes de symétrie de cette figure.</p>${figForme(f)}`, etapes: [
+    Qc('La figure a-t-elle un axe de symétrie vertical ?', v ? OUI : NON, [OUI, NON], { aide: 'La partie gauche se superpose-t-elle à la partie droite ?', pourquoi: v ? `La partie gauche se superpose à la partie droite.${figForme(f, { droites: [90] })}` : `La partie gauche ne se superpose pas à la partie droite.${figForme(f, { droites: [90], pli: 90 })}` }),
+    Qc('La figure a-t-elle un axe de symétrie horizontal ?', h ? OUI : NON, [OUI, NON], { aide: 'La partie haute se superpose-t-elle à la partie basse ?', pourquoi: h ? `La partie haute se superpose à la partie basse.${figForme(f, { droites: [0] })}` : `La partie haute ne se superpose pas à la partie basse.${figForme(f, { droites: [0], pli: 0 })}` }),
+    Qn('Combien d’axes de symétrie obliques la figure a-t-elle ?', reste, { aide: 'Essaie les droites qui passent par le centre et par un sommet, ou par le milieu d’un côté. Écris 0 s’il n’y en a pas.', pourquoi: reste ? `Je trouve ${reste} axe${reste > 1 ? 's' : ''} oblique${reste > 1 ? 's' : ''}.${figForme(f, { droites: t.filter(a => a > .01 && Math.abs(a - 90) > .01) })}` : 'Je ne trouve aucun axe oblique.' }), q],
+    seul: [q], figure: figForme(f, { droites: t }), copie: t.length ? [`Je trouve ${t.length} droite${t.length > 1 ? 's' : ''} de pliage.`, box(`La figure a ${t.length} axe${t.length > 1 ? 's' : ''} de symétrie.`)] : ['Aucun pliage ne superpose les deux parties.', box('La figure n’a pas d’axe de symétrie.')] };
+}
+const COMBIEN = ['Un seul', 'Deux', 'Trois', 'Quatre', 'Une infinité'];
+const USUELLES = {
+  rectangle: ['Un rectangle qui n’est pas un carré', 1, 'Les médiatrices de ses côtés', ['Ses deux diagonales', 'Ses diagonales et les médiatrices de ses côtés'], 'Un rectangle a deux axes de symétrie : les médiatrices de ses côtés.'],
+  losange: ['Un losange qui n’est pas un carré', 1, 'Ses deux diagonales', ['Les médiatrices de ses côtés', 'Une seule de ses diagonales'], 'Un losange a deux axes de symétrie : ses diagonales.'],
+  carre: ['Un carré', 3, 'Ses diagonales et les médiatrices de ses côtés', ['Seulement ses diagonales', 'Seulement les médiatrices de ses côtés'], 'Un carré a quatre axes de symétrie : ses deux diagonales et les médiatrices de ses côtés.'],
+  isocele: ['Un triangle isocèle qui n’est pas équilatéral', 0, 'La médiatrice de sa base', ['Les médiatrices de ses trois côtés', 'La droite qui porte sa base'], 'Un triangle isocèle a un axe de symétrie : la médiatrice de sa base.'],
+  equilateral: ['Un triangle équilatéral', 2, 'Les médiatrices de ses trois côtés', ['La médiatrice d’un seul côté', 'Les droites qui portent ses côtés'], 'Un triangle équilatéral a trois axes de symétrie : les médiatrices de ses côtés.'],
+  cercle: ['Un cercle', 4, 'Toutes les droites qui passent par son centre', ['Toutes les droites qui coupent le cercle', 'Deux droites perpendiculaires'], 'Un cercle a une infinité d’axes de symétrie : toutes les droites qui passent par son centre.']
+};
+const figUsuelle = (k, avec) => k === 'cercle' ? figCercle(avec ? [0, 30, 60, 90, 120, 150] : []) : figForme(FORMES[k], { droites: avec ? axes(FORMES[k]) : [] });
+function exoUsuelle(ex) {
+  const k = ex ? 'rectangle' : pick(['losange', 'carre', 'isocele', 'equilateral', 'cercle']), [nom, n, bon, faux, phrase] = USUELLES[k];
+  const q1 = Qc(`${nom} a combien d’axes de symétrie ?`, COMBIEN[n], COMBIEN, { aide: 'Imagine tous les pliages possibles, ou découpe la figure dans une feuille.', pourquoi: `Voici tous les axes de symétrie.${figUsuelle(k, true)}`, defaut: 'Essaie tous les pliages : les médiatrices des côtés, puis les diagonales.' });
+  const q2 = Qc('Quelles droites sont des axes de symétrie de cette figure ?', bon, shuffle([bon, ...faux]), { aide: 'Vérifie chaque proposition en imaginant le pliage.', pourquoi: phrase });
+  return { cle: [k], enonce: `<p>On étudie les axes de symétrie d’une figure usuelle. ${nom} est tracé ci-dessous.</p>${figUsuelle(k)}`, etapes: [q1, q2], seul: [q1, q2], figure: figUsuelle(k, true), copie: [box(phrase)] };
+}
+
+/* =====================================================================
+   5. PARTIES DU CHAPITRE ET COURS
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const demoPoint = (axe, p, n, m) => avecSolution({ n, m, axe, pts: [{ p, n: 'P' }] }, { chemins: [chemin(axe, p)], pts: [{ p: mir(axe, p), n: "P'", c: ROUGE }] });
+const demoF = () => { const { f, A } = deuxFigures('F', { t: 'v', c: 6 }, 'oui'); return quadrillage({ ...f, pts: [{ p: A, n: 'A' }, { p: mir(f.axe, A), n: "A'", c: ROUGE }] }); };
+const demoMoitie = () => { const { f, sol } = figureMoitie('fleche', { t: 'v', c: 5 }, 1, 2); return avecSolution(f, sol); };
+
+const PARTIES = [
+  { id: 'rec', onglet: 'Reconnaître', titre: 'Reconnaître deux figures symétriques', desc: 'Dire si deux figures se superposent par pliage, sur un quadrillage.',
+    retenir: 'Deux figures symétriques se superposent par pliage le long de l’axe. Elles ont la même forme, mais la figure est retournée.',
+    niveaux: ['Axe vertical ou horizontal', 'Axe en diagonale'], gen: exoReconnaitre,
+    cours: () => cadre('Définition', '<p>Deux figures sont symétriques par rapport à une droite si elles se superposent par pliage le long de cette droite.</p><p>Cette droite est appelée l’axe de symétrie.</p>') + demoF() +
+      seyes('Exemple', ['Les figures bleue et rouge se superposent', 'par pliage le long de $(d)$.', box('Elles sont symétriques par rapport à $(d)$.'), 'Le point $A\'$ est le symétrique du point $A$.']) +
+      attention('$A\'$ se lit « A prime ». Une figure qui glisse sans se retourner n’est pas une figure symétrique.') },
+  { id: 'def', onglet: 'Le symétrique d’un point', titre: 'Le symétrique d’un point', desc: 'Utiliser la médiatrice pour reconnaître un symétrique et pour calculer une longueur.',
+    retenir: 'Si $A\'$ est le symétrique de $A$ par rapport à $(d)$, alors $(d)$ est la médiatrice du segment $[AA\']$.',
+    niveaux: ['Lire le codage', 'Calculer une longueur', 'Un point de l’axe'], gen: (n, ex) => [exoCodage, exoLongueur, exoSurAxe][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Le symétrique d’un point $A$ par rapport à une droite $(d)$ est le point $A\'$ tel que la droite $(d)$ est la médiatrice du segment $[AA\']$.</p>') + figDefinition({ H: 'H' }) +
+      cadre('Rappel du chapitre 2', '<p>La médiatrice d’un segment est la droite qui est perpendiculaire à ce segment et qui passe par son milieu.</p>') +
+      '<p>$A\'$ est le symétrique de $A$ par rapport à $(d)$. Le segment $[AA\']$ coupe $(d)$ au point $H$ et $AH = 2,4$ cm.</p>' +
+      seyes('Exemple', ['$(d)$ est la médiatrice de $[AA\']$,', 'donc $H$ est le milieu de $[AA\']$.', box('$HA\' = AH = 2,4$ cm'), '$AA\' = 2 * 2,4$', box('$AA\' = 4,8$ cm')]) +
+      cadre('Propriété', '<p>Si un point appartient à l’axe, alors il est son propre symétrique.</p>') +
+      cadre('Conséquence', '<p>Si un point $N$ appartient à l’axe $(d)$, alors $NA = NA\'$, car $N$ est sur la médiatrice de $[AA\']$.</p>') },
+  { id: 'qua', onglet: 'Quadrillage', titre: 'Construire sur un quadrillage', desc: 'Placer le symétrique d’un point, puis d’une figure, en comptant les carreaux.',
+    retenir: 'Je compte les carreaux jusqu’à l’axe, puis je compte le même nombre de carreaux de l’autre côté. Si l’axe est en diagonale, je tourne en arrivant sur l’axe.',
+    niveaux: ['Un point', 'Un point, axe en diagonale', 'Compléter une figure', 'Une figure, axe en diagonale'], gen: (n, ex) => n < 3 ? exoPoint(n === 2, ex) : exoFigure(n === 4, ex),
+    cours: () => cadre('Méthode : l’axe est vertical ou horizontal', liste(['Je pars du point $P$ et je compte les carreaux jusqu’à $(d)$.', 'Je continue tout droit et je compte le même nombre de carreaux de l’autre côté de $(d)$.'])) + demoPoint({ t: 'v', c: 5 }, [8, 2], 10, 4) + '<p>Il faut 3 carreaux pour arriver sur $(d)$, puis 3 carreaux de l’autre côté.</p>' +
+      cadre('Méthode : l’axe est en diagonale', liste(['Je pars du point $P$ et j’avance à l’horizontale jusqu’à $(d)$, en comptant les carreaux.', 'Je tourne, puis je monte ou je descends du même nombre de carreaux, de l’autre côté de $(d)$.'])) + demoPoint({ t: 'm', c: 6 }, [6, 2], 8, 6) + '<p>Il faut 2 carreaux pour arriver sur $(d)$. Je tourne, puis je monte de 2 carreaux.</p>' +
+      cadre('Méthode : une figure', liste(['Je construis le symétrique de chaque sommet. Les sommets situés sur l’axe ne bougent pas.', 'Je relie les points dans le même ordre que sur la figure de départ.'])) + demoMoitie() },
+  { id: 'ins', onglet: 'Compas et équerre', titre: 'Construire avec le compas ou l’équerre', desc: 'Connaître les étapes de la construction, sur papier uni.',
+    retenir: 'Au compas, je garde le même écartement pendant toute la construction. À l’équerre, je trace la perpendiculaire à l’axe, puis je reporte la longueur.',
+    niveaux: ['Au compas', 'À l’équerre', 'Une figure'], gen: (n, ex) => [exoCompas, exoEquerre, exoDecomposer][n - 1](ex),
+    cours: () => cadre('Méthode : au compas', liste([E1('P'), E2, E3('P')])) + rang(...[1, 2, 3].map(e => legende(figCompas({ e, max: 270 }), `Étape ${e}`))) +
+      cadre('Pourquoi cela fonctionne', '<p>Les longueurs $EP$, $EP\'$, $FP$ et $FP\'$ sont égales, car l’écartement du compas n’a pas changé. Les points $E$ et $F$ sont donc sur la médiatrice de $[PP\']$. Cette médiatrice est la droite $(d)$.</p>') +
+      cadre('Méthode : à l’équerre', liste(['Je trace la perpendiculaire à $(d)$ qui passe par $P$. Elle coupe $(d)$ au point $H$.', 'Je mesure la longueur $PH$.', 'Je place $P\'$ de l’autre côté de $(d)$, avec $HP\' = PH$.'])) + figEquerre({}) +
+      cadre('Méthode : une figure', '<p>Pour construire le symétrique d’une figure, je construis les symétriques des points utiles.</p><ul><li>Pour un segment, ce sont ses extrémités.</li><li>Pour une droite, ce sont deux de ses points.</li><li>Pour un polygone, ce sont ses sommets.</li><li>Pour un cercle, c’est son centre. Je garde le même rayon.</li></ul>') },
+  { id: 'pro', onglet: 'Propriétés', titre: 'Utiliser les propriétés de la symétrie axiale', desc: 'Trouver une longueur, un angle, un périmètre ou une aire, et justifier.',
+    retenir: 'La symétrie axiale conserve les longueurs, l’alignement, les mesures des angles, les périmètres et les aires.',
+    niveaux: ['Longueurs et périmètre', 'Angles et aire', 'Milieu', 'Justifier'], gen: (n, ex) => [exoLongueurs, exoAngles, exoMilieu, exoJustifier][n - 1](ex),
+    cours: () => cadre('Propriétés', '<ul><li>Le symétrique d’une droite est une droite. La symétrie axiale conserve l’alignement.</li><li>Le symétrique d’un segment est un segment de même longueur.</li><li>Le symétrique d’un cercle est un cercle de même rayon. Les centres des deux cercles sont symétriques.</li><li>La symétrie axiale conserve les mesures des angles, les périmètres et les aires.</li></ul>') +
+      '<p>Le triangle $A\'B\'C\'$ est le symétrique du triangle $ABC$ par rapport à $(d)$. On sait que $AB = 4,5$ cm.</p>' + figTriangle({ noms: 'ABC', a: 5.5, b: 6.5, c: 4.5, rot: 15, cotes: { AB: '4,5 cm' } }) +
+      seyes('Exemple', ['Je sais que $[A\'B\']$ est le symétrique de $[AB]$ et $AB = 4,5$ cm.', 'Or la symétrie axiale conserve les longueurs.', box('Donc $A\'B\' = 4,5$ cm.')]) +
+      cadre('Remarque', '<p>Le symétrique du milieu d’un segment est le milieu du segment symétrique.</p>') },
+  { id: 'axe', onglet: 'Axes d’une figure', titre: 'Trouver les axes de symétrie d’une figure', desc: 'Reconnaître un axe de symétrie, compter les axes, connaître ceux des figures usuelles.',
+    retenir: 'Une droite est un axe de symétrie d’une figure si les deux parties de la figure se superposent par pliage le long de cette droite.',
+    niveaux: ['Est-ce un axe ?', 'Compter les axes', 'Les figures usuelles'], gen: (n, ex) => [exoEstAxe, exoCompter, exoUsuelle][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Une droite est un axe de symétrie d’une figure si les deux parties de la figure se superposent par pliage le long de cette droite.</p>') +
+      cadre('Les figures à connaître', '<p>Une figure peut avoir un axe de symétrie, plusieurs axes, ou aucun.</p>') +
+      rang(...Object.keys(USUELLES).map(k => legende(figUsuelle(k, true), USUELLES[k][4]))) +
+      attention(`Les diagonales d’un rectangle ne sont pas des axes de symétrie. Si je plie le long d’une diagonale, les deux parties ne se superposent pas.`) + figForme(FORMES.rectangle, { droites: [candidats(FORMES.rectangle).find(a => a > 5 && a < 85)], pli: candidats(FORMES.rectangle).find(a => a > 5 && a < 85) }) +
+      cadre('Déjà vu', '<p>La bissectrice d’un angle est l’axe de symétrie de cet angle. La médiatrice d’un segment est un axe de symétrie de ce segment.</p>') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const dsFig = (motif, axe, cas, dec) => quadrillage({ ...deuxFigures(motif, axe, cas, dec).f, pts: [] });
+const dsPoint = (n, axe, p, N, M) => Qp(`Place le point $${n}'$, symétrique du point $${n}$ par rapport à $(d)$.`, { n: N, m: M, axe, pts: [{ p, n }] }, [p], { chemins: [chemin(axe, p)], pts: [{ p: mir(axe, p), n: n + "'", c: ROUGE }] });
+const dsMoitie = (nom, axe, s) => { const { f, hors, sol } = figureMoitie(nom, axe, s, 2); return Qp(`Complète la figure pour que $(d)$ soit son axe de symétrie. Place les symétriques des ${hors.length} sommets qui ne sont pas sur $(d)$.`, f, hors, sol); };
+const dsOblique = () => { const p = OBLIQUES.voilier, axe = { t: 'd', c: 0 }; return Qp('Construis le symétrique de la figure par rapport à $(d)$. Place les symétriques des 4 sommets.', { n: 10, m: 10, axe, polys: [{ p }] }, p, { polys: [{ p: p.map(q => mir(axe, q)), c: ROUGE }] }); };
+const VRAI = 'Vrai', FAUX = 'Faux';
+const figKite = (() => { const A = [40, 100], C = [330, 100], B = [150, 28], D = [150, 172]; return svg(380, 206, poly([A, B, C, D]) + trait([8, 100], [366, 100], AXE, 3) + texte([358, 84], '(d)', AXE) + texte([28, 84], 'A') + texte([150, 14], 'B') + texte([334, 82], 'C') + texte([150, 190], 'D') + texte([78, 48], '3,9 cm', BLEU, 15) + texte([256, 50], '6,8 cm', BLEU, 15), 'Quadrilatère ABCD d’axe (AC)'); })();
+const DS = {
+  A: [
+    { titre: 'Reconnaître', intro: '<p>Dans chaque cas, les deux figures sont-elles symétriques par rapport à la droite $(d)$ ?</p>', qs: [
+      pt(1, Qc(dsFig('fanion', { t: 'v', c: 6 }, 'glisse'), V2, [V1, V2, V3, V4]), ['La figure a glissé, elle ne s’est pas retournée.', box('Elles ne sont pas symétriques.')]),
+      pt(1, Qc(dsFig('crochet', { t: 'h', c: 5 }, 'oui'), V1, [V1, V2, V3, V4]), [box('Elles se superposent par pliage : elles sont symétriques.')]),
+      pt(1, Qc(dsFig('marche', { t: 'd', c: 0 }, 'decale', [1, 0]), V3, [V1, V2, V3, V4]), ['La figure rouge n’est pas à la bonne distance de $(d)$.', box('Elles ne sont pas symétriques.')])] },
+    { titre: 'Sur un quadrillage', intro: '<p>Réponds directement sur les quadrillages.</p>', qs: [
+      pt(1, dsPoint('G', { t: 'h', c: 4 }, [3, 7], 10, 8), ['$G$ est à 3 carreaux de $(d)$.', 'Je compte 3 carreaux de l’autre côté.']),
+      pt(1.5, dsPoint('L', { t: 'm', c: 9 }, [8, 6], 10, 9), ['J’avance de 5 carreaux à l’horizontale jusqu’à $(d)$.', 'Je tourne, puis je monte de 5 carreaux.']),
+      pt(2.5, dsMoitie('couronne', { t: 'v', c: 5 }, -1), ['Je construis le symétrique de chaque sommet.', 'Je relie les points dans le même ordre.'])] },
+    { titre: 'Un point et son symétrique', intro: `<p>Le point $R'$ est le symétrique du point $R$ par rapport à $(d)$. Le segment $[RR']$ coupe $(d)$ au point $H$. Le point $N$ est sur $(d)$. On sait que $RH = 4,7$ cm et $NR = 8,3$ cm.</p>${figDefinition({ A: 'R', B: "R'", H: 'H', th: 96, N: 'N', cotes: ['4,7 cm', '', '8,3 cm'] })}`, qs: [
+      pt(1, Qc('Que représente la droite $(d)$ pour le segment $[RR\']$ ?', 'Sa médiatrice', ['Sa médiatrice', 'Sa bissectrice', 'Son milieu']), ['$R\'$ est le symétrique de $R$ par rapport à $(d)$.', box('$(d)$ est la médiatrice de $[RR\']$.')]),
+      pt(1, Qn('Calcule la longueur $RR\'$, en cm.', 9.4), ['$H$ est le milieu de $[RR\']$.', '$RR\' = 2 * 4,7$', box('$RR\' = 9,4$ cm')]),
+      pt(1, Qn('Quelle est la longueur $NR\'$, en cm ?', 8.3), ['$N$ est sur la médiatrice de $[RR\']$,', 'donc $N$ est à égale distance de $R$ et de $R\'$.', box('$NR\' = 8,3$ cm')]),
+      pt(1, Qc('Quel est le symétrique du point $H$ par rapport à $(d)$ ?', 'Le point $H$', ['Le point $N$', 'Le point $H$', 'Le point $R\'$']), ['$H$ est sur l’axe.', box('$H$ est son propre symétrique.')])] },
+    { titre: 'Deux triangles', intro: `<p>Le triangle $E'F'G'$ est le symétrique du triangle $EFG$ par rapport à $(d)$. L’angle ${ang('EFG')} mesure $55$°.</p>${figTriangle({ noms: 'EFG', a: 7.4, b: 6.3, c: 5.8, rot: 20, cotes: { EF: '5,8 cm', FG: '7,4 cm', GE: '6,3 cm' }, angle: 1 })}`, qs: [
+      pt(1, Qn('Quelle est la longueur $E\'F\'$, en cm ?', 5.8), ['La symétrie axiale conserve les longueurs.', box('$E\'F\' = EF = 5,8$ cm')]),
+      pt(1, Qn(`Quelle est la mesure de l’angle ${ang("E'F'G'")}, en degrés ?`, 55), ['La symétrie axiale conserve les mesures des angles.', box(`${ang("E'F'G'")} $=$ ${ang('EFG')} $= 55$°`)]),
+      pt(1, Qn('Calcule le périmètre du triangle $E\'F\'G\'$, en cm.', 19.5), ['$5,8 + 7,4 + 6,3 = 19,5$', box('Le périmètre est $19,5$ cm.')]),
+      pt(1, Qc('Quelle propriété permet de répondre à la question a) ?', 'La symétrie axiale conserve les longueurs.', ['La symétrie axiale conserve les mesures des angles.', 'La symétrie axiale conserve les longueurs.', 'Un point de l’axe est son propre symétrique.']), [box('La symétrie axiale conserve les longueurs.')])] },
+    { titre: 'Axes de symétrie', intro: '', qs: [
+      pt(1, Qn(`Combien d’axes de symétrie cette figure a-t-elle ?${figForme(FORMES.pentagone)}`, 5), [box('La figure a 5 axes de symétrie.')]),
+      pt(1, Qn(`Combien d’axes de symétrie cette figure a-t-elle ?${figForme(FORMES.tee)}`, 1), [box('La figure a 1 axe de symétrie, vertical.')]),
+      pt(1, Qn(`Combien d’axes de symétrie cette figure a-t-elle ? Écris 0 si elle n’en a pas.${figForme(FORMES.moulin)}`, 0), ['Aucun pliage ne superpose les deux parties.', box('La figure n’a pas d’axe de symétrie.')]),
+      pt(1, Qc('Quels sont les axes de symétrie d’un rectangle qui n’est pas un carré ?', 'Les médiatrices de ses côtés', ['Ses diagonales', 'Les médiatrices de ses côtés', 'Ses diagonales et les médiatrices de ses côtés']), [box('Ce sont les médiatrices de ses côtés.')])] }
+  ],
+  B: [
+    { titre: 'La construction de Nora', intro: `<p>Nora construit au compas le symétrique du point $T$ par rapport à $(d)$. Voici le début de sa construction.</p>${figCompas({ P: 'T', e: 1, th: -20 })}`, qs: [
+      pt(1, Qc('Où doit-elle planter le compas maintenant ?', 'En $E$, puis en $F$', ['En $E$, puis en $F$', 'De nouveau en $T$', 'Au milieu de $[EF]$']), [box('Elle plante le compas en $E$, puis en $F$.')]),
+      pt(1, Qc('Que doit-elle faire de l’écartement du compas ?', 'Le garder', ['Le garder', 'Le doubler', 'Prendre la longueur $EF$']), [box('Elle garde le même écartement.')]),
+      pt(1, Qc('Que représentera la droite $(d)$ pour le segment $[TT\']$ ?', 'Sa médiatrice', ['Un rayon', 'Sa médiatrice', 'Une corde']), ['$ET = ET\'$ et $FT = FT\'$.', box('$(d)$ est la médiatrice de $[TT\']$.')])] },
+    { titre: 'Sur un quadrillage', intro: '<p>Réponds directement sur les quadrillages.</p>', qs: [
+      pt(1, dsPoint('K', { t: 'd', c: 1 }, [2, 7], 10, 9), ['J’avance de 6 carreaux à l’horizontale jusqu’à $(d)$.', 'Je tourne, puis je monte de 6 carreaux.']),
+      pt(2, dsMoitie('poisson', { t: 'h', c: 5 }, 1), ['Je construis le symétrique de chaque sommet.', 'Je relie les points dans le même ordre.']),
+      pt(2, dsOblique(), ['Pour chaque sommet, j’avance jusqu’à $(d)$, je tourne,', 'puis je descends du même nombre de carreaux.'])] },
+    { titre: 'Vrai ou faux ?', intro: '<p>Dans chaque cas, dis si l’affirmation est vraie ou fausse. Justifie sur ta feuille.</p>', qs: [
+      pt(1, Qc('Le symétrique d’un cercle de rayon $2,6$ cm est un cercle de rayon $5,2$ cm.', FAUX, [VRAI, FAUX]), ['Le symétrique d’un cercle est un cercle de même rayon.', box('Faux : son rayon est $2,6$ cm.')]),
+      pt(1, Qc('Si trois points sont alignés, alors leurs symétriques par rapport à une droite sont alignés.', VRAI, [VRAI, FAUX]), ['La symétrie axiale conserve l’alignement.', box('Vrai')]),
+      pt(1, Qc('Un rectangle et son symétrique par rapport à une droite ont la même aire.', VRAI, [VRAI, FAUX]), ['La symétrie axiale conserve les aires.', box('Vrai')]),
+      pt(1, Qc('Un losange qui n’est pas un carré a quatre axes de symétrie.', FAUX, [VRAI, FAUX]), ['Un losange a deux axes de symétrie : ses diagonales.', box('Faux')])] },
+    { titre: 'Un cerf-volant', intro: `<p>La droite $(d)$ passe par $A$ et $C$. C’est un axe de symétrie du quadrilatère $ABCD$. On sait que $AB = 3,9$ cm, $BC = 6,8$ cm et que l’angle ${ang('ABC')} mesure $108$°. La figure n’est pas à l’échelle.</p>${figKite}`, qs: [
+      pt(1, Qc('Quel est le symétrique du point $B$ par rapport à $(d)$ ?', 'Le point $D$', ['Le point $A$', 'Le point $C$', 'Le point $D$']), [box('Le symétrique de $B$ est $D$.')]),
+      pt(1, Qn('Quelle est la longueur $AD$, en cm ?', 3.9), ['$[AD]$ est le symétrique de $[AB]$.', 'Or la symétrie axiale conserve les longueurs.', box('Donc $AD = AB = 3,9$ cm.')]),
+      pt(2, Qn('Calcule le périmètre du quadrilatère $ABCD$, en cm.', 21.4), ['$CD = BC = 6,8$ cm', '$3,9 + 6,8 + 6,8 + 3,9 = 21,4$', box('Le périmètre de $ABCD$ est $21,4$ cm.')]),
+      pt(1, Qn(`Quelle est la mesure de l’angle ${ang('ADC')}, en degrés ?`, 108), ['La symétrie axiale conserve les mesures des angles.', box(`${ang('ADC')} $=$ ${ang('ABC')} $= 108$°`)])] },
+    { titre: 'Axes de symétrie', intro: '', qs: [
+      pt(1, Qn(`Combien d’axes de symétrie cette figure a-t-elle ?${figForme(FORMES.double, { max: 230 })}`, 2), [box('La figure a 2 axes de symétrie.')]),
+      pt(1, Qn(`Combien d’axes de symétrie cette figure a-t-elle ?${figForme(FORMES.octogone)}`, 8), ['4 droites passent par deux sommets opposés.', '4 droites passent par les milieux de deux côtés opposés.', box('La figure a 8 axes de symétrie.')]),
+      pt(1, Qc('Quelles droites sont des axes de symétrie d’un cercle ?', 'Toutes les droites qui passent par son centre', ['Toutes les droites qui coupent le cercle', 'Toutes les droites qui passent par son centre', 'Seulement deux de ses diamètres']), [box('Toutes les droites qui passent par son centre.')])] }
+  ]
+};
+/* Nombres et mesures réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['n4.7', 'n9.4', 'n8.3', 'n5.8', 'n7.4', 'n6.3', 'n2.6', 'n5.2', 'n3.9', 'n6.8', 'g55', 'g108', 'h3,7', 'm8,6', 'd2,7']);
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe symetrie-axiale-)
+   ===================================================================== */
+const PREFIXE = 'symetrie-axiale-', CODE = 'SYA';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression (avec petites touches) ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'placer') return champPlacer(t, nom, el);
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+/* Quadrillage à toucher : chaque point posé se cale sur le nœud le plus proche.
+   Au clavier : flèches pour se déplacer, Entrée ou Espace pour poser ou enlever un point. */
+function champPlacer(t, nom, el) {
+  const { n, m } = t.f, max = t.a.length, z = dom('div', 'placer', quadrillage(t.f) + '<p class="consigne"></p>');
+  const s = z.querySelector('svg'), pose = s.querySelector('.pose'), info = z.querySelector('.consigne');
+  let pts = [], curseur = null, ouvert = true;
+  s.setAttribute('tabindex', '0'); s.setAttribute('role', 'application'); s.setAttribute('aria-label', nom + '. Quadrillage : flèches pour se déplacer, Entrée pour poser un point.');
+  info.setAttribute('aria-live', 'polite');
+  const dessiner = msg => {
+    pose.innerHTML = pts.map(p => `<circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="10" fill="${ROUGE}" fill-opacity=".14"/>` + croix(px(p), ROUGE, 2.6)).join('') + (curseur ? `<circle cx="${px(curseur)[0]}" cy="${px(curseur)[1]}" r="11" fill="none" stroke="${TRACE}" stroke-width="2"/>` : '');
+    info.innerHTML = tx(msg || (max > 1 ? `Points placés : ${pts.length} sur ${max}.` : pts.length ? 'Touche un autre endroit pour déplacer ton point.' : 'Touche le quadrillage pour placer le point.'));
+  };
+  const toucher = p => {
+    if (!ouvert) return;
+    const i = pts.findIndex(q => proche(p, q)); let msg = '';
+    if (i >= 0) pts.splice(i, 1);
+    else if (max === 1) pts = [p];
+    else if (pts.length === max) msg = `Tu as déjà placé ${max} points. Touche un point pour l’enlever.`;
+    else pts.push(p);
+    dessiner(msg); z.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  s.addEventListener('click', e => {
+    const c = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / c.width, borne = (v, a) => Math.min(a, Math.max(0, Math.round((v * k - BORD) / PAS)));
+    curseur = null; toucher([borne(e.clientX - c.left, n), borne(e.clientY - c.top, m)]);
+  });
+  s.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!ouvert || !d && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (!curseur) { curseur = [Math.round(n / 2), Math.round(m / 2)]; return dessiner(); }
+    if (d) { curseur = [Math.min(n, Math.max(0, curseur[0] + d[0])), Math.min(m, Math.max(0, curseur[1] + d[1]))]; dessiner(); } else toucher(curseur);
+  });
+  dessiner(); el.append(z);
+  return { el, lire: () => pts.map(p => p.join()).join(';'), remettre: v => { pts = v ? v.split(';').map(p => p.split(',').map(Number)) : []; dessiner(); },
+    /* La correction se dessine sur le quadrillage de l'élève ; ses points restent visibles. */
+    fermer: () => { if (!ouvert) return; ouvert = false; curseur = null; dessiner(); info.remove(); z.classList.add('ferme'); s.removeAttribute('tabindex'); s.setAttribute('role', 'img');
+      const c = dom('div', '', avecSolution(t.f, t.sol)).querySelector('svg'); c.querySelector('.pose').innerHTML = memes(pts, t.a) ? '' : pose.innerHTML.replaceAll(ROUGE, GRIS); s.innerHTML = c.innerHTML; } };
+}
+
+const attendue = t => t.type === 'placer' ? 'La correction est tracée sur le quadrillage. Tes points sont en gris.' : t.court || (t.type === 'choix' ? `La réponse attendue est : ${t.a}` : `La réponse attendue est ${reponse(t)}.`);
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (mode === 'seul' && o.figure && !o.seul.some(t => t.type === 'placer' || /<svg/.test(t.pourquoi || ''))) zone.append(dom('div', '', o.figure));
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : attendue(t)}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', o.seul[0].type === 'placer' ? 'Réponds directement sur le quadrillage.' : 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Symétrie axiale · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille. Prévois ta règle, ton équerre et ton compas.</p><p class="ecran">Quand tu as terminé, réponds sous les questions. Écris les nombres sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    /* le barème suit la question, avant la figure s’il y en a une */
+    const bareme = q => { const k = q.q.search(/<(svg|div)/), t = `<small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small>`; return k < 0 ? `${q.q} ${t}` : `${q.q.slice(0, k)} ${t}${q.q.slice(k)}`; };
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${bareme(q)}</div>`), z = dom('div', 'ds-saisie' + (q.type === 'placer' ? ' dessin' : '')), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide && !f.r.incomplet);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}${attendue(q)}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['compté les carreaux pour chaque sommet, sans oublier de tourner quand l’axe est en diagonale', 'laissé mes traits de construction', 'cité la propriété utilisée : la symétrie axiale conserve les longueurs ou les angles', 'écrit l’unité de chaque longueur', 'imaginé le pliage avant de tracer un axe de symétrie'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

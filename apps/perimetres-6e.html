@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 11 : Périmètres – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.uni{white-space:nowrap}
+.rouge{color:#b8322a;font-weight:600}
+
+/* Figures */
+svg.figure{display:block;font-weight:400;overflow:visible;width:100%;height:auto;margin:10px auto;font-family:var(--maths);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;margin:0 0 16px}
+.figures figure{margin:0;text-align:center}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.demande svg.figure,.pourquoi svg.figure{margin:6px auto}
+.options ol{margin:0;padding-left:1.2em}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+table.centre th,table.centre td{text-align:center;min-width:2.8em}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-question,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:3pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  svg.figure{max-width:6cm!important;margin:5pt auto;break-inside:avoid}
+  .ds-exo>:not(.ds-question){break-after:avoid}
+  .ds-exo:not(:has(.ds-question svg)){break-inside:avoid}
+  .ds-exo:not(:has(.ds-question svg)) svg.figure{max-width:9cm!important}
+  .ds-exo:not(:has(.ds-question svg)) svg.figure[aria-label^=Roue]{max-width:4.2cm!important}
+  .cours .figures svg.figure{max-width:4.6cm!important}
+  .cours p{padding-top:3pt}
+  .figures figure{break-inside:avoid}
+  .ds-exo .ds-question>div>svg.figure{max-width:6.5cm!important}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 11 : Périmètres</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const ESP = '\u00a0';
+const num = n => { const [e, d] = String(fix(n)).split('.'); return e.replace(/\B(?=(\d{3})+$)/g, ESP) + (d ? ',' + d : ''); };
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   Les noms de points (majuscules) restent droits ; les lettres minuscules et les lettres P, D, R, L écrites seules sont en italique.
+   * → ×   - → −   ' → ′ (prime)   [[…]] en rouge */
+function maths(s) {
+  const html = s.replace(/\*/g, '×').replace(/-/g, '−').replace(/'/g, '′')
+    .replace(/[a-z]/g, '<i>$&</i>').replace(/(?<![A-Z])[PDRL](?![A-Z])/g, '<i>$&</i>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  return `<span class="m${s.length < 24 ? ' court' : ''}">${html}</span>`;
+}
+/* une espace insécable sépare un nombre de son unité */
+const tx = s => String(s).replace(/(\d)\$ (?=(?:km|hm|dam|dm|cm|mm|m|€|unités?)(?![a-zé]))/g, '$1$\u00a0').replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const box = s => `<span class="box">${s}</span>`;
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', AXE = '#2f7a45', TRACE = '#c2661a', GRIS = '#8a93a8';
+const r1 = n => Math.round(n * 10) / 10;
+const rad = a => a * Math.PI / 180;
+const V = { plus: (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1]], moins: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  long: a => Math.hypot(...a), unit: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l]; },
+  /* direction d'angle a (degrés), l'axe des ordonnées de l'écran étant vers le bas */
+  dir: a => [Math.cos(rad(a)), -Math.sin(rad(a))], angle: v => Math.atan2(-v[1], v[0]) * 180 / Math.PI,
+  milieu: (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+
+const svg = (w, h, corps, titre = 'Figure', max = w) => `<svg class="figure" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (a, b, c = BLEU, l = 2, plus = '') => `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${c}" stroke-width="${l}" stroke-linecap="round" ${plus}/>`;
+const TIRETS = 'stroke-dasharray="5 5"';
+const poly = (ps, c = BLEU, plein = .12, plus = '') => `<polygon points="${ps.map(p => p.map(r1).join()).join(' ')}" fill="${c}" fill-opacity="${plein}" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" ${plus}/>`;
+const texte = (p, t, c = BLEU, taille = 18) => `<text x="${r1(p[0])}" y="${r1(p[1] + taille * .32)}" text-anchor="middle" font-size="${taille}" fill="${c}" stroke="#fffefa" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t.replace(/'/g, '′').replace(/\(d\)/, '(<tspan font-style="italic">d</tspan>)')}</text>`;
+/* Un point est une croix, comme sur le cahier. */
+const croix = (p, c = BLEU, l = 2) => trait([p[0] - 5, p[1] - 5], [p[0] + 5, p[1] + 5], c, l) + trait([p[0] - 5, p[1] + 5], [p[0] + 5, p[1] - 5], c, l);
+const point = (p, nom, vers = [0, -1], c = BLEU) => croix(p, c) + (nom ? texte(V.plus(p, V.unit(vers), 18).map(v => Math.max(12, v)), nom, c) : '');
+/* Petits traits de codage d'un segment ; carré d'un angle droit en h, entre les directions u et v. */
+const codage = (a, b, n, c = BLEU) => { const m = V.milieu(a, b), u = V.unit(V.moins(b, a)), t = [-u[1], u[0]]; let s = ''; for (let i = 0; i < n; i++) { const q = V.plus(m, u, (i - (n - 1) / 2) * 5); s += trait(V.plus(q, t, 6), V.plus(q, t, -6), c, 1.8); } return s; };
+const droit = (h, u, v, c = BLEU) => { const a = V.plus(h, u, 12), b = V.plus(a, v, 12), d = V.plus(h, v, 12); return `<path d="M${a.map(r1)}L${b.map(r1)}L${d.map(r1)}" fill="none" stroke="${c}" stroke-width="1.8"/>`; };
+const arc = (o, r, a1, a2, c = TRACE, plus = '') => { const p = V.plus(o, V.dir(a1), r), q = V.plus(o, V.dir(a2), r); return `<path d="M${p.map(r1)}A${r1(r)} ${r1(r)} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} ${a2 > a1 ? 0 : 1} ${q.map(r1)}" fill="none" stroke="${c}" stroke-width="2" ${plus}/>`; };
+
+/* ---------- Polygone ----------
+   pts : { A: [x, y], … } (y vers le haut) ; contour : noms des sommets dans l'ordre ; segs : segments tracés à l'intérieur ;
+   droits : angles droits ; cod : [[segment, nombre de traits]] ; cotes : { AB: '5 cm' } (« ? » est en rouge). */
+function figP({ pts, contour = Object.keys(pts).join(''), segs = [], droits = [], cod = [], cotes = {}, w = 320, h = 236, titre = 'Figure' }) {
+  const n = Object.keys(pts), v = Object.values(pts), xs = v.map(p => p[0]), ys = v.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), dx = Math.max(...xs) - x0, dy = y1 - Math.min(...ys), mx = 62, my = 36;
+  const k = Math.min((w - 2 * mx) / dx, (h - 2 * my) / dy), P = {}; n.forEach(l => P[l] = [mx + (pts[l][0] - x0) * k, my + (y1 - pts[l][1]) * k]);
+  const S = [...contour], suivant = S.map((a, i) => [a, S[(i + 1) % S.length]]);
+  /* sens de parcours du contour, pour écrire les longueurs à l'extérieur */
+  const sens = Math.sign(suivant.reduce((s, [a, b]) => s + P[a][0] * P[b][1] - P[b][0] * P[a][1], 0));
+  let s = poly(S.map(l => P[l])) + segs.map(t => trait(P[t[0]], P[t[1]], BLEU, 1.8)).join('');
+  for (const a of droits) s += droit(P[a[1]], V.unit(V.moins(P[a[0]], P[a[1]])), V.unit(V.moins(P[a[2]], P[a[1]])));
+  for (const [t, i] of cod) s += codage(P[t[0]], P[t[1]], i);
+  for (const [t, l] of Object.entries(cotes)) {
+    const dedans = segs.includes(t), e = suivant.find(([a, b]) => t === a + b || t === b + a) || [t[0], t[1]], u = V.unit(V.moins(P[e[1]], P[e[0]])), q = [u[1] * sens, -u[0] * sens];
+    s += texte(V.plus(V.milieu(P[t[0]], P[t[1]]), dedans ? V.unit([Math.abs(q[0]), -Math.abs(q[1])]) : q, dedans ? 9 + Math.abs(q[0]) * l.length * 3.7 + Math.abs(q[1]) * 5 : 11 + Math.abs(q[0]) * l.length * 3.7 + Math.abs(q[1]) * 5), l, l === '?' ? ROUGE : BLEU, 15);
+  }
+  S.forEach((l, i) => {
+    const a = V.unit(V.moins(P[S[(i + 1) % S.length]], P[l])), b = V.unit(V.moins(P[S[(i + S.length - 1) % S.length]], P[l])), e = V.plus(a, b);
+    s += texte(V.plus(P[l], V.unit([-e[0], -e[1]]), 16), l);
+  });
+  return svg(r1(dx * k + 2 * mx), r1(dy * k + 2 * my), s, titre);
+}
+const angleEn = (o, a, b) => Math.acos((a * a + b * b - o * o) / (2 * a * b)) * 180 / Math.PI;
+const parAngle = (o, a, l) => [o[0] + l * Math.cos(rad(a)), o[1] + l * Math.sin(rad(a))];
+/* Triangle de noms N dont les trois côtés sont connus ; quadrilatère de noms N (côtés et diagonale [N1 N3] connus). */
+const triangle = (N, ab, bc, ca) => ({ [N[0]]: [0, 0], [N[1]]: [ab, 0], [N[2]]: parAngle([0, 0], angleEn(bc, ab, ca), ca) });
+const quadri = (N, ab, bc, cd, da, bd) => { const B = [ab, 0]; return { [N[0]]: [0, 0], [N[1]]: B, [N[2]]: parAngle(B, 180 - angleEn(da, ab, bd) - angleEn(cd, bc, bd), bc), [N[3]]: parAngle([0, 0], angleEn(bd, ab, da), da) }; };
+const cotesDe = N => [...N].map((a, i) => a + N[(i + 1) % N.length]);
+const coins = N => [...N].map((a, i) => N[(i + N.length - 1) % N.length] + a + N[(i + 1) % N.length]);
+const figRect = (N, L, l, cotes, o = {}) => figP({ pts: { [N[0]]: [0, 0], [N[1]]: [L, 0], [N[2]]: [L, l], [N[3]]: [0, l] }, droits: coins(N), cotes, w: 320, h: 210, titre: (L === l ? 'Carré ' : 'Rectangle ') + N, ...o });
+const figCarre = (N, cotes, o = {}) => figRect(N, 1, 1, cotes, { cod: cotesDe(N).map(s => [s, 1]), w: 260, h: 210, ...o });
+/* Figure en L : ABCDEF, les côtés [CD] et [DE] forment le coin rentrant. */
+const figL = (ab, bc, ef, fa, cotes) => figP({ pts: { A: [0, 0], B: [ab, 0], C: [ab, bc], D: [ef, bc], E: [ef, fa], F: [0, fa] }, droits: ['FAB', 'ABC', 'BCD', 'CDE', 'DEF', 'EFA'], cotes, w: 380, h: 270, titre: 'Figure ABCDEF' });
+
+/* ---------- Figure formée de carreaux ---------- */
+function mesurer(m) {
+  const plein = (i, j) => m[i]?.[j] === 'X'; let hor = 0, ver = 0, aire = 0; const bords = [];
+  m.forEach((l, i) => [...l].forEach((c, j) => { if (c !== 'X') return; aire++;
+    if (!plein(i - 1, j)) { hor++; bords.push([j, i, j + 1, i]); } if (!plein(i + 1, j)) { hor++; bords.push([j, i + 1, j + 1, i + 1]); }
+    if (!plein(i, j - 1)) { ver++; bords.push([j, i, j, i + 1]); } if (!plein(i, j + 1)) { ver++; bords.push([j + 1, i, j + 1, i + 1]); } }));
+  return { hor, ver, aire, bords };
+}
+function figCarreaux(m) {
+  const c = 30, n = Math.max(m[0].length, 4) + 2, l = m.length + 2, X = v => 12 + v * c, { bords } = mesurer(m); let s = '';
+  for (let i = 0; i <= n; i++) s += trait([X(i), X(0)], [X(i), X(l)], '#c9d3ee', 1);
+  for (let j = 0; j <= l; j++) s += trait([X(0), X(j)], [X(n), X(j)], '#c9d3ee', 1);
+  m.forEach((r, i) => [...r].forEach((v, j) => { if (v === 'X') s += `<rect x="${X(j + 1)}" y="${X(i + 1)}" width="${c}" height="${c}" fill="${BLEU}" fill-opacity=".12"/>`; }));
+  for (const [a, b, d, e] of bords) s += trait([X(a + 1), X(b + 1)], [X(d + 1), X(e + 1)], BLEU, 2.8);
+  const y = X(l) + 16; s += trait([X(0), y], [X(1), y], ROUGE, 2.8) + trait([X(0), y - 5], [X(0), y + 5], ROUGE, 2) + trait([X(1), y - 5], [X(1), y + 5], ROUGE, 2) + texte([X(1) + 40, y], '1 unité', ROUGE, 15);
+  return svg(X(n) + 12, y + 14, s, 'Figure sur quadrillage');
+}
+
+/* ---------- Cercles et figures arrondies ---------- */
+/* mode « d » : un diamètre est tracé ; mode « r » : un rayon est tracé. */
+function figDisque(mode, t, R0 = 78, nom = 'Disque') {
+  const O = [R0 + 14, R0 + 14], a = V.dir(mode === 'd' ? 0 : 25), A = V.plus(O, a, R0), B = V.plus(O, a, -R0);
+  return svg(2 * R0 + 28, 2 * R0 + 28, `<circle cx="${O[0]}" cy="${O[1]}" r="${R0}" fill="${BLEU}" fill-opacity=".12" stroke="${BLEU}" stroke-width="2.4"/>` + trait(mode === 'd' ? B : O, A, TRACE, 2.4) + croix(O) + texte(V.plus(O, [-4, mode === 'd' ? 20 : 18]), 'O', BLEU, 17) + texte(V.plus(V.milieu(O, A), mode === 'd' ? [-R0 / 2, -16] : [-8, -17]), t, TRACE, 16), nom);
+}
+/* Rectangle L sur d prolongé par un ou deux demi-disques de diamètre d (L = 0 : demi-disque seul). */
+function figArrondie(L, d, deux, tL, td) {
+  const k = Math.min(250 / (L + (deux ? d : d / 2)), 130 / d), r = d * k / 2, x0 = 60 + (deux ? r : 0), x1 = x0 + L * k, y0 = 34, y1 = y0 + 2 * r, A = `A${r1(r)} ${r1(r)} 0 0 `;
+  let s = `<path d="M${r1(x0)} ${y0}H${r1(x1)}${A}1 ${r1(x1)} ${r1(y1)}H${r1(x0)}${deux ? `${A}1 ${r1(x0)} ${y0}` : 'Z'}" fill="${BLEU}" fill-opacity=".12" stroke="${BLEU}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if (L) s += trait([x1, y0], [x1, y1], GRIS, 1.6, TIRETS) + (deux ? trait([x0, y0], [x0, y1], GRIS, 1.6, TIRETS) : '') + texte([(x0 + x1) / 2, y0 - 16], tL, BLEU, 15) + texte([(x0 + x1) / 2, y1 + 16], tL, BLEU, 15);
+  s += L && deux ? texte([x0 + 30, (y0 + y1) / 2], td, BLEU, 15) : texte([x0 - 32, (y0 + y1) / 2], td, BLEU, 15);
+  return svg(r1(x1 + r + 24), r1(y1 + 34), s, L ? 'Rectangle et demi-disque' : 'Demi-disque');
+}
+/* Le tour du cercle déroulé : un peu plus de trois diamètres. */
+function figDeroule() {
+  const d = 84, y = 128, x = n => 18 + n * d, fin = 18 + Math.PI * d; let s = `<circle cx="60" cy="56" r="42" fill="${BLEU}" fill-opacity=".12" stroke="${BLEU}" stroke-width="3"/>` + trait([18, 56], [102, 56], TRACE, 2.6) + texte([60, 42], '1 diamètre', TRACE, 14) + trait([18, y], [fin, y], BLEU, 3) + texte([205, 100], 'le cercle déroulé', BLEU, 15);
+  for (let i = 0; i < 3; i++) s += trait([x(i) + 1.5, y + 18], [x(i + 1) - 1.5, y + 18], TRACE, 3) + texte([x(i + .5), y + 34], '1 diamètre', TRACE, 14);
+  for (const v of [x(0), x(1), x(2), x(3)]) s += trait([v, y - 7], [v, y + 24], GRIS, 1.4);
+  return svg(300, 176, s + trait([fin, y - 7], [fin, y + 7], GRIS, 1.4), 'Un cercle déroulé mesure un peu plus de trois diamètres', 380);
+}
+/* Barre partagée en morceaux : t = [[texte, longueur], …] */
+function figBarre(t, total) {
+  const W = 300, somme = t.reduce((s, p) => s + p[1], 0); let x = 14, s = '';
+  for (const [l, p] of t) { const c = p / somme * W; s += `<rect x="${r1(x)}" y="34" width="${r1(c)}" height="34" fill="${BLEU}" fill-opacity=".12" stroke="${BLEU}" stroke-width="2"/>` + texte([x + c / 2, 51], l, l === '?' ? ROUGE : BLEU, 15); x += c; }
+  return svg(W + 28, 76, s + `<path d="M14 28V20H${14 + W}V28" fill="none" stroke="${TRACE}" stroke-width="1.8"/>` + texte([14 + W / 2, 10], total, TRACE, 15), 'Schéma en barre');
+}
+const rang = (...f) => `<div class="figures">${f.join('')}</div>`;
+const legende = (f, t) => `<figure>${f}<figcaption>${t}</figcaption></figure>`;
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  const vide = { choix: 'Choisis une réponse.', nombre: 'Écris ta réponse avant de valider.' };
+  if (!s) return { etat: 'avis', vide: true, msg: vide[t.type] };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(mm|cm|dm|dam|hm|km|m|€)$/, '');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${num(t.a)}$`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, figure } :
+     cle     repères utilisés pour ne jamais redonner les nombres des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée ; figure : dessin placé au-dessus
+   ===================================================================== */
+const OUI = 'Oui', NON = 'Non', PI = 3.14;
+const NOMS = ['EFG', 'RST', 'MNP', 'KLM', 'IJK', 'DEF', 'STU'], NOMS4 = ['EFGH', 'MNPQ', 'RSTU', 'IJKL', 'DEFG'];
+const dec = (a, b) => R(a * 10, b * 10) / 10;
+const cleN = (c, ...t) => c + t.map(fix).sort((a, b) => a - b).join('-');
+const som = t => fix(t.reduce((a, b) => a + b, 0));
+const plus = t => t.map(num).join(' + ');
+const long = (n, u) => `$${num(n)}$ ${u}`;
+const eg = (s, u) => `$${s}$${u ? ' ' + u : ''}`;
+const VIRG = d => Number.isInteger(d) ? `Calcule $314 * ${d}$, puis place la virgule.` : 'Pose la multiplication.';
+const EXACT = 'Prends $3,14$ pour valeur approchée de $π$.';
+
+/* ---------- 1. Unités de longueur ---------- */
+const UNITES = { km: 1e6, m: 1e3, dm: 100, cm: 10, mm: 1 }, NOM = { km: 'kilomètre', m: 'mètre', dm: 'décimètre', cm: 'centimètre', mm: 'millimètre' };
+function exoConvertir(ex) {
+  const [u, v] = ex ? ['m', 'cm'] : pick([['m', 'cm'], ['cm', 'mm'], ['km', 'm'], ['cm', 'm'], ['mm', 'cm'], ['m', 'km'], ['m', 'mm'], ['dm', 'cm']]), k = Math.max(UNITES[u], UNITES[v]) / Math.min(UNITES[u], UNITES[v]), mul = UNITES[u] > UNITES[v];
+  const a = ex ? 3.5 : mul ? pick([dec(1.1, 9.9), R(2, 19), k > 10 ? R(105, 995) / 100 : dec(1.1, 9.9)]) : k === 1000 ? R(12, 495) * 10 : k === 100 ? R(12, 950) : R(12, 250), b = fix(mul ? a * k : a / k), [g, p] = mul ? [u, v] : [v, u];
+  const M = `Je multiplie par $${num(k)}$.`, D = `Je divise par $${num(k)}$.`;
+  const q1 = Qn(`Complète l’égalité : $1$ ${g} $=$ … ${p}.`, k, { aide: 'Utilise le tableau des unités du cours.', erreurs: [10, 100, 1000].filter(n => n !== k).map(n => [n, 'Compte les colonnes entre les deux unités dans le tableau.']), pourquoi: `$1$ ${g} $= ${num(k)}$ ${p}` });
+  const q2 = Qc(`Que fais-tu pour passer des ${NOM[u]}s aux ${NOM[v]}s ?`, mul ? M : D, [M, D], { aide: `Le ${NOM[v]} est une unité plus ${mul ? 'petite' : 'grande'} que le ${NOM[u]}. Il en faut donc ${mul ? 'plus' : 'moins'}.`, pourquoi: `Le ${NOM[v]} est plus ${mul ? 'petit' : 'grand'} que le ${NOM[u]} : le nombre de ${NOM[v]}s est plus ${mul ? 'grand' : 'petit'}.` });
+  const q3 = Qn(`Convertis ${long(a, u)} en ${v}.`, b, { aide: `Calcule $${num(a)} ${mul ? '*' : '÷'} ${num(k)}$.`, erreurs: [[mul ? a / k : a * k, `Tu as fait l’opération inverse. Le ${NOM[v]} est plus ${mul ? 'petit' : 'grand'} que le ${NOM[u]}.`]], defaut: `Vérifie par quel nombre il faut ${mul ? 'multiplier' : 'diviser'}.`, pourquoi: `$${num(a)} ${mul ? '*' : '÷'} ${num(k)} = ${num(b)}$` });
+  return { cle: ['u' + a + u], enonce: `<p>Convertis ${long(a, u)} en ${v}.</p>`, etapes: [q1, q2, q3], seul: [q3], copie: [`$1$ ${g} $= ${num(k)}$ ${p}`, `$${num(a)} ${mul ? '*' : '÷'} ${num(k)} = ${num(b)}$`, box(`${long(a, u)} $=$ ${long(b, v)}`)] };
+}
+function exoAjouter(ex) {
+  const [u, v] = ex ? ['m', 'cm'] : pick([['m', 'cm'], ['cm', 'mm'], ['km', 'm']]), k = UNITES[u] / UNITES[v], a = ex ? 2.4 : dec(1.2, 9.8), b = ex ? 75 : v === 'mm' ? R(12, 89) : v === 'cm' ? R(15, 95) : R(15, 95) * 10, c = fix(a * k), s = c + b;
+  const q1 = Qn(`Convertis ${long(a, u)} en ${v}.`, c, { aide: `$1$ ${u} $= ${num(k)}$ ${v}`, pourquoi: `$${num(a)} * ${num(k)} = ${num(c)}$` });
+  const q2 = Qn(`Quelle est la longueur totale, en ${v} ?`, s, { aide: `Ajoute ${long(c, v)} et ${long(b, v)}.`, erreurs: [[a + b, `Tu as ajouté des ${NOM[u]}s et des ${NOM[v]}s. Convertis d’abord ${long(a, u)} en ${v}.`]], pourquoi: `$${num(c)} + ${num(b)} = ${num(s)}$` });
+  const objet = u === 'km' ? ['Un chemin est formé de deux parties. Elles mesurent', 'ce chemin'] : ['On met bout à bout deux rubans. Ils mesurent', 'l’ensemble'];
+  return { cle: ['u' + a + u + b], enonce: `<p>${objet[0]} ${long(a, u)} et ${long(b, v)}. Calcule la longueur de ${objet[1]}, en ${v}.</p>`, etapes: [
+    Qc('Peut-on ajouter directement les deux nombres ?', NON, [OUI, NON], { aide: 'Compare les unités des deux longueurs.', pourquoi: `Les unités sont différentes : je convertis d’abord les ${NOM[u]}s en ${NOM[v]}s.`, defaut: `Les deux longueurs ne sont pas dans la même unité.` }), q1, q2], seul: [q2],
+    copie: [`${long(a, u)} $=$ ${long(c, v)}`, `$${num(c)} + ${num(b)} = ${num(s)}$`, box(`La longueur totale est ${long(s, v)}.`)] };
+}
+
+/* ---------- 2. Faire le tour ---------- */
+const FORMES = [['XXX', 'X..'], ['XX.', '.XX'], ['X..', 'XXX', '..X'], ['XXXX', 'X..X'], ['XXX', 'XXX', 'X..'], ['XXXX', 'XX..'], ['XXXX', 'X...', 'X...'], ['XXXX', 'XXXX', 'X..X'], ['XXXX', '.XX.'], ['XXXXX', '.X.X.'], ['XXX', 'XX.', 'X..'], ['XXXXX', 'XX...']];
+function exoCarreaux(ex) {
+  let m = ex ? ['XXXX', 'XX..', 'X...'] : pick(FORMES);
+  if (!ex) { if (chance(.5)) m = m.map(l => [...l].reverse().join('')); if (chance(.5)) m = [...m].reverse(); if (chance(.5)) m = [...m[0]].map((_, j) => m.map(l => l[j]).join('')); }
+  const { hor, ver, aire } = mesurer(m), p = hor + ver, un = n => `${n} unités`;
+  const q3 = Qn('Quel est le périmètre de la figure, en unités ?', p, { aide: `Ajoute $${hor}$ et $${ver}$.`, erreurs: [[aire, 'Tu as compté les carreaux à l’intérieur. Le périmètre est la longueur du tour.']], defaut: 'Pars d’un sommet et fais tout le tour, sans oublier de trait.', pourquoi: `$${hor} + ${ver} = ${p}$` });
+  return { cle: ['f' + m.join('/')], enonce: `<p>Calcule le périmètre de la figure bleue. L’unité de longueur est le côté d’un carreau.</p>${figCarreaux(m)}`, etapes: [
+    Qn('Combien mesurent, en tout, les traits horizontaux du contour, en unités ?', hor, { aide: 'Un trait horizontal est couché. Compte ceux du haut, puis ceux du bas.', pourquoi: `Les traits horizontaux mesurent ${un(hor)} en tout.` }),
+    Qn('Combien mesurent, en tout, les traits verticaux du contour, en unités ?', ver, { aide: 'Un trait vertical est debout. Compte ceux de gauche, puis ceux de droite.', pourquoi: `Les traits verticaux mesurent ${un(ver)} en tout.` }), q3], seul: [q3],
+    copie: [`$${hor} + ${ver} = ${p}$`, box(`Le périmètre de la figure est ${un(p)}.`)] };
+}
+function exoCotes(ex) {
+  const tri = !ex && chance(.35), N = ex ? 'ABCD' : pick(tri ? NOMS : NOMS4), S = cotesDe(N), J = v => ex ? v : fix(v + R(-4, 4) / 10); let l, bd = 0, fig;
+  if (tri) { l = pick([[5, 6, 7], [7, 5, 4], [6, 4, 5]]).map(J); fig = figP({ pts: triangle(N, ...l), cotes: Object.fromEntries(S.map((s, i) => [s, num(l[i]) + ' cm'])), titre: 'Triangle ' + N }); }
+  else { const b = ex ? [6, 4, 5, 3.5, 7] : pick([[5, 5, 6, 4.5, 7], [5, 3.5, 4, 4.8, 6], [6, 4, 5, 3.5, 7]]).map(J); bd = b[4]; l = b.slice(0, 4); const diag = N[1] + N[3], avec = ex || chance(.6); if (!avec) bd = 0;
+    fig = figP({ pts: quadri(N, ...b), segs: avec ? [diag] : [], cotes: { ...Object.fromEntries(S.map((s, i) => [s, num(l[i]) + ' cm'])), ...avec ? { [diag]: num(bd) + ' cm' } : {} }, w: 340, h: 260, titre: 'Quadrilatère ' + N }); }
+  const p = som(l), bon = `$${S.join(' + ')}$`, faux2 = bd ? `$${[...S, N[1] + N[3]].join(' + ')}$` : `$${S.slice(0, -1).join(' + ')}$`;
+  const q1 = Qc(`Quel calcul donne le périmètre de $${N}$ ?`, bon, shuffle([bon, faux2, tri ? `$${S.join(' * ')}$` : `$${S.slice(0, 2).join(' + ')}$`]), { aide: 'Suis le contour avec ton doigt, sans passer à l’intérieur.', defaut: bd ? 'Le périmètre est la longueur du tour. La diagonale n’est pas sur le contour.' : 'Il faut ajouter tous les côtés.', pourquoi: bd ? `La diagonale $[${N[1]}${N[3]}]$ est à l’intérieur : elle ne compte pas.` : 'J’ajoute les longueurs de tous les côtés.' });
+  const q2 = Qn(`Quel est le périmètre de $${N}$, en cm ?`, p, { aide: `Calcule $${plus(l)}$.`, erreurs: bd ? [[p + bd, 'Tu as ajouté la diagonale. Elle n’est pas sur le contour.']] : [[som(l.slice(0, -1)), 'Tu as oublié un côté.']], defaut: 'Vérifie que tu as ajouté chaque côté une seule fois.', pourquoi: `$${plus(l)} = ${num(p)}$` });
+  return { cle: [cleN('p', ...l)], enonce: `<p>Calcule le périmètre du ${tri ? 'triangle' : 'quadrilatère'} $${N}$.</p>${fig}`, etapes: [q1, q2], seul: [q2], copie: [`$P = ${S.join(' + ')}$`, `$P = ${plus(l)}$`, box(eg(`P = ${num(p)}`, 'cm'))] };
+}
+/* Figures codées : chaque longueur n'est écrite qu'une fois. */
+function figCodee(t, N, a, b) {
+  const S = cotesDe(N), h = (c, d) => Math.sqrt(c * c - d * d), c = (...l) => l.map(num).map(s => s + ' cm');
+  if (t === 'i') return figP({ pts: triangle(N, b, a, a), cod: [[S[1], 2], [S[2], 2]], cotes: { [S[0]]: c(b)[0], [S[2]]: c(a)[0] } });
+  if (t === 'e') return figP({ pts: triangle(N, a, a, a), cod: S.map(s => [s, 1]), cotes: { [S[0]]: c(a)[0] } });
+  if (t === 'l') return figP({ pts: { [N[0]]: [0, 0], [N[1]]: [a * .86, -a * .51], [N[2]]: [a * 1.72, 0], [N[3]]: [a * .86, a * .51] }, cod: S.map(s => [s, 1]), cotes: { [S[0]]: c(a)[0] } });
+  if (t === 'c') { const d = Math.min(a, b) * .85; return figP({ pts: { [N[0]]: [-h(a, d), 0], [N[1]]: [0, -d], [N[2]]: [h(b, d), 0], [N[3]]: [0, d] }, cod: [[S[0], 1], [S[3], 1], [S[1], 2], [S[2], 2]], cotes: { [S[0]]: c(a)[0], [S[1]]: c(b)[0] }, w: 340 }); }
+  return figP({ pts: { [N[0]]: [0, 0], [N[1]]: [a, 0], [N[2]]: [a, a], [N[3]]: [a / 2, a + h(b, a / 2)], [N[4]]: [0, a] }, cod: [[S[0], 1], [S[1], 1], [S[4], 1], [S[2], 2], [S[3], 2]], cotes: { [S[0]]: c(a)[0], [S[2]]: c(b)[0] }, w: 340, h: 280 });
+}
+function exoCodage(ex) {
+  const t = ex ? 'c' : pick(['i', 'e', 'l', 'c', 'm']), N = ex ? 'ABCD' : { i: pick(NOMS), e: pick(NOMS), l: pick(NOMS4), c: pick(NOMS4), m: 'KLMNP' }[t]; let [a, b] = ex ? [3, 5] : [dec(3, 6), dec(3, 6)];
+  if (t === 'i') b = fix(a + pick([-1.2, -.8, 1.3, 1.7])); if (t === 'c' && Math.abs(a - b) < 1) b = fix(a + 2.2); if (t === 'm') { a = dec(4, 6); b = fix(a - pick([.8, 1.1, 1.4])); }
+  const [na, nb] = { i: [2, 1], e: [3, 0], l: [4, 0], c: [2, 2], m: [3, 2] }[t], l = [...Array(na).fill(a), ...Array(nb).fill(b)], p = som(l), nom = { i: 'triangle', e: 'triangle', l: 'quadrilatère', c: 'quadrilatère', m: 'polygone' }[t];
+  const combien = (x, n) => Qn(`Combien de côtés mesurent ${long(x, 'cm')} ?`, n, { aide: 'Compte les côtés qui portent le même codage que celui dont la longueur est écrite.', pourquoi: n > 1 ? `${n} côtés portent le même codage : ils ont la même longueur.` : 'Un seul côté a cette longueur.' });
+  const calc = nb ? plus(l) : `${na} * ${num(a)}`;
+  const qp = Qn(`Quel est le périmètre du ${nom}, en cm ?`, p, { aide: `Calcule $${calc}$.`, erreurs: [[nb ? a + b : a, 'Tu as compté chaque longueur une seule fois. Regarde le codage.']], defaut: 'Écris la longueur de chaque côté sur la figure avant de calculer.', pourquoi: `$${calc} = ${num(p)}$` });
+  return { cle: ['q' + t + a + '-' + b], enonce: `<p>Utilise le codage pour calculer le périmètre du ${nom} $${N}$.</p>${figCodee(t, N, a, b)}`, etapes: [combien(a, na), ...nb ? [combien(b, nb)] : [], qp], seul: [qp], copie: [`$P = ${calc}$`, box(eg(`P = ${num(p)}`, 'cm'))] };
+}
+
+/* ---------- 3. Carré et rectangle ---------- */
+function exoCarre(ex) {
+  const N = ex ? 'ABCD' : pick(NOMS4), u = ex ? 'cm' : pick(['cm', 'm']), c = ex ? 7 : chance(.4) ? R(6, 25) : pick([dec(1.2, 1.9), dec(2.1, 3.9), dec(4.1, 9.8)]), p = fix(4 * c), bon = `$4 * ${num(c)}$`;
+  const q1 = Qc('Quel calcul donne le périmètre du carré ?', bon, shuffle([bon, `$${num(c)} * ${num(c)}$`, `$2 * ${num(c)}$`]), { aide: 'Un carré a quatre côtés de même longueur.', pourquoi: `$${plus([c, c, c, c])}$, c’est $4 * ${num(c)}$.`, defaut: 'On fait le tour du carré : on parcourt quatre côtés.' });
+  const q2 = Qn(`Quel est le périmètre du carré, en ${u} ?`, p, { aide: `Calcule $4 * ${num(c)}$.`, erreurs: [[c * c, `Tu as calculé $${num(c)} * ${num(c)}$. Il faut multiplier par $4$, car le carré a quatre côtés.`], [2 * c, 'Tu as compté deux côtés. Le carré en a quatre.']], pourquoi: `$4 * ${num(c)} = ${num(p)}$` });
+  return { cle: ['k' + c], enonce: `<p>$${N}$ est un carré de côté ${long(c, u)}. Calcule son périmètre.</p>${figCarre(N, { [N.slice(0, 2)]: num(c) + ' ' + u })}`, etapes: [q1, q2], seul: [q2], copie: ['$P = 4 * c$', `$P = 4 * ${num(c)}$`, box(eg(`P = ${num(p)}`, u))] };
+}
+function exoRectangle(deux, ex) {
+  const N = ex ? 'ABCD' : pick(NOMS4); let u = 'cm', L, l, v, x;
+  if (deux) { [u, v] = ex ? ['cm', 'mm'] : pick([['cm', 'mm'], ['m', 'cm']]); const k = UNITES[u] / UNITES[v]; L = ex ? 6 : dec(4, 9); l = ex ? 3.5 : v === 'cm' ? R(105, 380) / 100 : dec(1.5, 3.9); x = fix(l * k); }
+  else { u = ex ? 'cm' : pick(['cm', 'm']); l = ex ? 5 : chance(.5) ? R(3, 14) : dec(1.5, 6.5); L = ex ? 8 : fix(l + (Number.isInteger(l) ? R(2, 12) : dec(1, 4))); }
+  const s = fix(L + l), p = fix(2 * s), tl = deux ? num(x) + ' ' + v : num(l) + ' ' + u;
+  const q0 = () => { const k = num(UNITES[u] / UNITES[v]); return Qn(`Convertis ${long(x, v)} en ${u}.`, l, { aide: `$1$ ${u} $= ${k}$ ${v}. Le ${NOM[u]} est plus grand que le ${NOM[v]} : on divise.`, pourquoi: `$${num(x)} ÷ ${k} = ${num(l)}$` }); };
+  const q1 = Qn('Calcule la somme de la longueur et de la largeur.', s, { aide: `Calcule $${num(L)} + ${num(l)}$.`, pourquoi: `$${num(L)} + ${num(l)} = ${num(s)}$. C’est la moitié du tour.` });
+  const q2 = Qn(`Quel est le périmètre du rectangle, en ${u} ?`, p, { aide: `Multiplie $${num(s)}$ par $2$.`, erreurs: [[s, 'Tu as calculé la moitié du tour. Il faut encore multiplier par $2$.'], [L * l, 'Tu as multiplié la longueur par la largeur. Pour le tour, on ajoute les côtés.'], ...deux ? [[2 * (L + x), 'Les deux longueurs ne sont pas dans la même unité. Convertis d’abord.']] : []], defaut: 'Ajoute la longueur et la largeur, puis multiplie par $2$.', pourquoi: `$2 * ${num(s)} = ${num(p)}$` });
+  return { cle: [cleN('r', L, l)], enonce: `<p>$${N}$ est un rectangle de longueur ${long(L, u)} et de largeur ${deux ? long(x, v) : long(l, u)}. Calcule son périmètre${deux ? `, en ${u}` : ''}.</p>${figRect(N, L, l, { [N.slice(0, 2)]: num(L) + ' ' + u, [N.slice(1, 3)]: tl })}`, etapes: [...deux ? [q0()] : [], q1, q2], seul: [q2],
+    copie: [...deux ? [`${long(x, v)} $=$ ${long(l, u)}`] : [], '$P = 2 * (L + l)$', `$P = 2 * (${num(L)} + ${num(l)})$`, `$P = 2 * ${num(s)}$`, box(eg(`P = ${num(p)}`, u))] };
+}
+
+/* ---------- 4. Trouver un côté ---------- */
+function exoCoteCarre(ex) {
+  const t = ex ? 'c' : pick(['c', 'c', 'e', 'l']), n = t === 'e' ? 3 : 4, u = ex ? 'cm' : pick(['cm', 'm']), c = ex ? 9 : chance(.5) ? R(4, 25) : dec(2.1, 9.9), p = fix(n * c), nom = { c: 'carré', e: 'triangle équilatéral', l: 'losange' }[t];
+  const q1 = Qn(`Combien de côtés de même longueur a un ${nom} ?`, n, { aide: { c: 'Pense au codage du carré.', e: '« Équilatéral » veut dire que tous les côtés sont égaux.', l: 'Un losange est un quadrilatère dont tous les côtés sont égaux.' }[t], pourquoi: `Un ${nom} a ${n} côtés de même longueur.` });
+  const q2 = Qn(`Quelle est la longueur d’un côté, en ${u} ?`, c, { aide: `Partage $${num(p)}$ en ${n} parts égales.`, erreurs: [[p * n, `Tu as multiplié par $${n}$. Ici, on connaît déjà le tour complet.`], [p / 2, 'Tu as divisé par $2$. Compte les côtés de la figure.']], defaut: `Calcule $${num(p)} ÷ ${n}$.`, pourquoi: `$${num(p)} ÷ ${n} = ${num(c)}$` });
+  return { cle: ['k' + c], enonce: `<p>Un ${nom} a pour périmètre ${long(p, u)}. Calcule la longueur d’un côté.</p>${figBarre(Array(n).fill(['?', 1]), num(p) + ' ' + u)}`, etapes: [q1, q2], seul: [q2], copie: [`$${num(p)} ÷ ${n} = ${num(c)}$`, box(`Un côté mesure ${long(c, u)}.`), 'Vérification', `$${n} * ${num(c)} = ${num(p)}$`] };
+}
+function exoCoteRect(ex) {
+  const u = ex ? 'cm' : pick(['cm', 'm']), l = ex ? 4 : chance(.6) ? R(3, 15) : dec(2.5, 8.5), L = ex ? 9 : fix(l + (Number.isInteger(l) ? R(2, 12) : dec(1, 5))), s = fix(L + l), p = 2 * s, on = ex || chance(.6), [k, i, mk, mi] = on ? [l, L, 'largeur', 'longueur'] : [L, l, 'longueur', 'largeur'];
+  const q1 = Qn('Calcule la moitié du périmètre.', s, { aide: `Calcule $${num(p)} ÷ 2$.`, pourquoi: `$${num(p)} ÷ 2 = ${num(s)}$. C’est la somme de la longueur et de la largeur.` });
+  const q2 = Qn(`Quelle est la ${mi} du rectangle, en ${u} ?`, i, { aide: `La longueur et la largeur font $${num(s)}$ ${u} en tout. Calcule $${num(s)} - ${num(k)}$.`, erreurs: [[p - k, `Tu as enlevé une seule ${mk} au périmètre. Calcule d’abord la moitié du périmètre.`], [p - 2 * k, `Tu as trouvé deux fois la ${mi}. Il reste à diviser par $2$.`], [s, 'C’est la moitié du périmètre : la longueur et la largeur ensemble.']], defaut: 'Calcule la moitié du périmètre, puis soustrais le côté connu.', pourquoi: `$${num(s)} - ${num(k)} = ${num(i)}$` });
+  return { cle: [cleN('r', L, l)], enonce: `<p>Un rectangle a pour périmètre ${long(p, u)} et pour ${mk} ${long(k, u)}. Calcule sa ${mi}.</p>`, etapes: [{ ...q1 }, { ...q2, q: q2.q + figBarre([[on ? '?' : num(L) + ' ' + u, L], [on ? num(l) + ' ' + u : '?', l]], num(s) + ' ' + u) }], seul: [q2],
+    copie: [`$${num(p)} ÷ 2 = ${num(s)}$`, `$${num(s)} - ${num(k)} = ${num(i)}$`, box(`La ${mi} du rectangle est ${long(i, u)}.`), 'Vérification', `$2 * (${num(L)} + ${num(l)}) = ${num(p)}$`] };
+}
+function exoCoteManquant(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), S = cotesDe(N), j = ex ? 2 : R(0, 2), l = ex ? [6.5, 4, 5.5] : pick([[6, 5, 4], [7, 5, 5.5], [5, 6, 6.5]]).map(v => fix(v + R(-7, 7) / 10)), p = som(l), autres = l.filter((_, i) => i !== j), s = som(autres), c = l[j];
+  const q1 = Qn('Calcule la somme des deux côtés connus.', s, { aide: `Calcule $${plus(autres)}$.`, pourquoi: `$${plus(autres)} = ${num(s)}$` });
+  const q2 = Qn(`Quelle est la longueur du côté $[${S[j]}]$, en cm ?`, c, { aide: `Les trois côtés font ${long(p, 'cm')} en tout. Calcule $${num(p)} - ${num(s)}$.`, erreurs: [[s, 'Tu as donné la somme des deux côtés connus. Soustrais-la du périmètre.'], [p + s, 'Le périmètre contient déjà les deux côtés connus. Il faut soustraire.']], defaut: 'Soustrais du périmètre la somme des deux côtés connus.', pourquoi: `$${num(p)} - ${num(s)} = ${num(c)}$` });
+  return { cle: [cleN('p', ...l)], enonce: `<p>Le triangle $${N}$ a pour périmètre ${long(p, 'cm')}. Calcule la longueur du côté $[${S[j]}]$.</p>${figP({ pts: triangle(N, ...l), cotes: Object.fromEntries(S.map((n, i) => [n, i === j ? '?' : num(l[i]) + ' cm'])), titre: 'Triangle ' + N })}`, etapes: [q1, q2], seul: [q2],
+    copie: [`$${plus(autres)} = ${num(s)}$`, `$${num(p)} - ${num(s)} = ${num(c)}$`, box(eg(`${S[j]} = ${num(c)}`, 'cm')), 'Vérification', `$${plus(l)} = ${num(p)}$`] };
+}
+
+/* ---------- 5. Longueur d'un cercle ---------- */
+const TOUCHE = (v, t = 1) => [Math.round(Math.PI * v * t * 100) / 100, 'Tu as utilisé la touche $π$ de la calculatrice. Ici, prends $3,14$.'];
+function exoCercle(rayon, ex) {
+  const u = ex ? 'cm' : pick(['cm', 'm']), r = ex ? 6 : pick([2, 3, 5, 7, 10, 20, 25, 50, 1.5, 2.5]), d = rayon ? 2 * r : ex ? 8 : pick([2, 3, 4, 5, 6, 7, 11, 12, 20, 40, 100, 1.5]), p = fix(PI * d), bon = `$π * ${num(d)}$`;
+  const q1 = rayon ? Qn(`Quel est le diamètre du cercle, en ${u} ?`, d, { aide: 'Le diamètre est le double du rayon.', erreurs: [[r, 'C’est le rayon. Le diamètre est deux fois plus long.']], pourquoi: `$2 * ${num(r)} = ${num(d)}$` })
+    : Qc('Quelle longueur l’énoncé donne-t-il ?', 'Le diamètre', ['Le rayon', 'Le diamètre'], { aide: 'Le segment tracé va d’un point du cercle à un autre, en passant par le centre.', pourquoi: 'Le segment passe par le centre et joint deux points du cercle : c’est un diamètre.' });
+  const q2 = Qc('Quelle est la longueur exacte du cercle ?', bon + ' ' + u, shuffle([bon, `$π * ${num(rayon ? r : 2 * d)}$`, `$π + ${num(d)}$`]).map(s => s + ' ' + u), { aide: 'On multiplie le diamètre par $π$.', pourquoi: `Le diamètre est ${long(d, u)}, donc $P = ${bon.slice(1)} ${u}.`, defaut: 'La longueur du cercle est $π *$ diamètre.' });
+  const q3 = Qn(`Quelle est la longueur approchée du cercle, en ${u} ? ${EXACT}`, p, { aide: VIRG(d), erreurs: [TOUCHE(d), ...rayon ? [[PI * r, 'Tu as multiplié le rayon par $3,14$. Calcule d’abord le diamètre.']] : [[PI * 2 * d, 'L’énoncé donne déjà le diamètre : il ne faut pas le doubler.'], [PI * d / 2, 'L’énoncé donne le diamètre : il ne faut pas le partager en deux.']], [3 * d, 'Tu as multiplié par $3$. C’est un ordre de grandeur : prends $3,14$.']], defaut: `Un ordre de grandeur est $3 * ${num(d)} = ${num(3 * d)}$. Refais le calcul.`, pourquoi: `$3,14 * ${num(d)} = ${num(p)}$` });
+  return { cle: ['d' + d], enonce: `<p>Un cercle a pour ${rayon ? 'rayon' : 'diamètre'} ${long(rayon ? r : d, u)}. Calcule sa longueur. Donne la valeur exacte, puis une valeur approchée. ${EXACT}</p>${figDisque(rayon ? 'r' : 'd', num(rayon ? r : d) + ' ' + u)}`, etapes: [q1, q2, q3], seul: [q2, q3],
+    copie: [...rayon ? [`$D = 2 * ${num(r)}$`, eg(`D = ${num(d)}`, u)] : [], '$P = π * D$', eg(`P = π * ${num(d)}`, u), `$P ≈ 3,14 * ${num(d)}$`, box(eg(`P ≈ ${num(p)}`, u)), 'Ordre de grandeur', `$3 * ${num(d)} = ${num(3 * d)}$`] };
+}
+function exoComparer(ex) {
+  const k = ex ? 3 : R(2, 6), d = ex ? 20 : pick([5, 10, 15, 20, 25, 30]), inv = !ex && chance(.35), a = fix(PI * d), D2 = d * k, A = fix(a * k), [d1, p1, d2, p2] = inv ? [D2, A, d, a] : [d, a, D2, A], op = inv ? '÷' : '*';
+  const q1 = Qn(`Par combien faut-il ${inv ? 'diviser' : 'multiplier'} le diamètre du cercle 1 pour obtenir celui du cercle 2 ?`, k, { aide: inv ? `$${d1} ÷$ … $= ${d2}$` : `$${d1} *$ … $= ${d2}$`, pourquoi: `$${d1} ${op} ${k} = ${d2}$` });
+  const q2 = Qn('Quelle est environ la longueur du cercle 2, en cm ?', p2, { aide: `La longueur est aussi ${inv ? 'divisée' : 'multipliée'} par $${k}$.`, erreurs: [[inv ? p1 - (d1 - d2) : p1 + (d2 - d1), `On ne fait pas d’addition ni de soustraction : le diamètre est ${inv ? 'divisé' : 'multiplié'} par $${k}$, la longueur aussi.`]], defaut: `La longueur du cercle est ${inv ? 'divisée' : 'multipliée'} par le même nombre que le diamètre.`, pourquoi: `$${num(p1)} ${op} ${k} = ${num(p2)}$` });
+  const f = (e, n) => legende(figDisque('d', e + ' cm', Math.max(34, 80 * e / D2)), `Cercle ${n}`);
+  return { cle: ['d' + d, 'd' + D2], enonce: `<p>Le cercle 1 a pour diamètre ${long(d1, 'cm')} et sa longueur est environ ${long(p1, 'cm')}. Le cercle 2 a pour diamètre ${long(d2, 'cm')}. Calcule la longueur approchée du cercle 2 sans utiliser $π$.</p>${rang(f(d1, 1), f(d2, 2))}`, etapes: [q1, q2], seul: [q1, q2], copie: [`$${d1} ${op} ${k} = ${d2}$`, `$${num(p1)} ${op} ${k} = ${num(p2)}$`, box(`Le cercle 2 mesure environ ${long(p2, 'cm')}.`)] };
+}
+
+/* ---------- 6. Figures composées ---------- */
+function exoEnL(ex) {
+  const u = ex ? 'cm' : pick(['cm', 'm']); let ab, bc, ef, fa; do { [ab, bc, ef, fa] = ex ? [10, 3, 4, 8] : [R(8, 18), R(3, 7), R(3, 8), R(7, 14)]; } while (ab - ef < 3 || fa - bc < 3 || !ex && ab - ef === fa - bc);
+  const cd = ab - ef, de = fa - bc, l = [ab, bc, cd, de, ef, fa], p = som(l), c = v => v + ' ' + u;
+  const q1 = Qn(`Quelle est la longueur du côté $[CD]$, en ${u} ?`, cd, { aide: '$EF + CD = AB$', pourquoi: `$${ab} - ${ef} = ${cd}$`, defaut: 'Compare les trois côtés horizontaux : $[AB]$, $[CD]$ et $[EF]$.' });
+  const q2 = Qn(`Quelle est la longueur du côté $[DE]$, en ${u} ?`, de, { aide: '$BC + DE = FA$', pourquoi: `$${fa} - ${bc} = ${de}$`, defaut: 'Compare les trois côtés verticaux : $[BC]$, $[DE]$ et $[FA]$.' });
+  const q3 = Qn(`Quel est le périmètre de la figure, en ${u} ?`, p, { aide: `Ajoute les six côtés : $${plus(l)}$.`, erreurs: [[ab + bc + ef + fa, 'Tu as ajouté seulement les côtés dont la longueur est écrite. Il manque $CD$ et $DE$.']], defaut: 'La figure a six côtés. Vérifie que tu les as tous ajoutés.', pourquoi: `$${plus(l)} = ${p}$` });
+  return { cle: ['l' + [ab, bc, ef, fa]], enonce: `<p>Tous les angles de la figure $ABCDEF$ sont droits. Calcule son périmètre.</p>${figL(ab, bc, ef, fa, { AB: c(ab), BC: c(bc), EF: c(ef), FA: c(fa) })}`, etapes: [q1, q2, q3], seul: [q1, q2, q3], copie: [`$CD = ${ab} - ${ef} = ${cd}$ ${u}`, `$DE = ${fa} - ${bc} = ${de}$ ${u}`, `$P = ${plus(l)}$`, box(eg(`P = ${p}`, u))] };
+}
+function exoDemi(ex) {
+  const u = ex ? 'cm' : pick(['cm', 'm']), d = ex ? 6 : pick([2, 4, 5, 10, 12, 20, 30]), t = fix(PI * d), a = fix(t / 2), p = fix(a + d);
+  const q1 = Qn(`Quelle est la longueur approchée du cercle entier, en ${u} ? ${EXACT}`, t, { aide: VIRG(d), erreurs: [TOUCHE(d)], pourquoi: `$3,14 * ${d} = ${num(t)}$` });
+  const q2 = Qn(`Quelle est la longueur approchée du demi-cercle, en ${u} ?`, a, { aide: 'Un demi-cercle est la moitié d’un cercle.', erreurs: [[t, 'C’est la longueur du cercle entier. Divise-la par $2$.'], TOUCHE(d, .5)], pourquoi: `$${num(t)} ÷ 2 = ${num(a)}$` });
+  const q3 = Qn(`Quel est le périmètre approché du demi-disque, en ${u} ?`, p, { aide: 'Le contour est formé du demi-cercle et du diamètre.', erreurs: [[a, 'Tu as oublié le diamètre : il fait partie du contour.'], [t + d, 'Tu as compté le cercle entier. Il n’y en a que la moitié.']], defaut: 'Fais le tour avec ton doigt : un demi-cercle, puis un diamètre.', pourquoi: `$${num(a)} + ${d} = ${num(p)}$` });
+  return { cle: ['d' + d], enonce: `<p>Calcule le périmètre approché de ce demi-disque de diamètre ${long(d, u)}. ${EXACT}</p>${figArrondie(0, d, false, '', d + ' ' + u)}`, etapes: [q1, q2, q3], seul: [q2, q3], copie: ['Longueur du demi-cercle', `$3,14 * ${d} ÷ 2 = ${num(t)} ÷ 2 = ${num(a)}$`, 'Périmètre du demi-disque', `$P ≈ ${num(a)} + ${d}$`, box(eg(`P ≈ ${num(p)}`, u))] };
+}
+function exoArrondie(ex) {
+  const u = ex ? 'cm' : pick(['cm', 'm']), deux = !ex && chance(.5), d = ex ? 4 : pick([2, 4, 5, 6, 10, 20]), L = ex ? 7 : d + R(2, 9), t = fix(PI * d), a = deux ? t : fix(t / 2), l = deux ? [L, L] : [L, L, d], p = fix(som(l) + a);
+  const O = { un: 'Deux longueurs, une largeur et un demi-cercle', quatre: 'Quatre côtés du rectangle et un demi-cercle', deux: 'Deux longueurs et deux demi-cercles', plein: 'Quatre côtés du rectangle et deux demi-cercles' };
+  const q1 = Qc('Quels traits forment le contour de la figure ?', deux ? O.deux : O.un, deux ? [O.plein, O.deux] : [O.quatre, O.un], { aide: 'Fais le tour avec ton doigt. Les traits en pointillés ne sont pas sur le contour.', pourquoi: `${deux ? 'Les deux traits' : 'Le trait'} en pointillés ${deux ? 'sont' : 'est'} à l’intérieur : ${deux ? 'ils ne comptent' : 'il ne compte'} pas.`, defaut: 'Les traits en pointillés sont à l’intérieur de la figure.' });
+  const q2 = Qn(`${deux ? 'Quelle est la longueur approchée des deux demi-cercles réunis' : 'Quelle est la longueur approchée du demi-cercle'}, en ${u} ? ${EXACT}`, a, { aide: deux ? 'Deux demi-cercles de même diamètre forment un cercle entier.' : `Calcule $3,14 * ${d}$, puis divise par $2$.`, erreurs: [deux ? [t / 2, 'C’est la longueur d’un seul demi-cercle.'] : [t, 'C’est la longueur du cercle entier. Divise-la par $2$.'], TOUCHE(d, deux ? 1 : .5)], pourquoi: deux ? `$3,14 * ${d} = ${num(t)}$` : `$3,14 * ${d} = ${num(t)}$ et $${num(t)} ÷ 2 = ${num(a)}$.` });
+  const q3 = Qn(`Quel est le périmètre approché de la figure, en ${u} ?`, p, { aide: `Ajoute les côtés droits et ${deux ? 'les deux demi-cercles' : 'le demi-cercle'}.`, erreurs: [[p + (deux ? 2 * d : d), 'Tu as compté un trait en pointillés. Il est à l’intérieur de la figure.'], [p - L, 'Le rectangle a deux longueurs sur le contour.'], ...deux ? [] : [[p - d, 'Tu as oublié la largeur de gauche.']]], defaut: 'Fais le tour avec ton doigt et écris chaque longueur.', pourquoi: `$${plus([...l, a])} = ${num(p)}$` });
+  return { cle: [`a${L}-${d}`], enonce: `<p>La figure est formée d’un rectangle et ${deux ? 'de deux demi-disques' : 'd’un demi-disque'} de diamètre ${long(d, u)}. Calcule son périmètre approché. ${EXACT}</p>${figArrondie(L, d, deux, L + ' ' + u, d + ' ' + u)}`, etapes: [q1, q2, q3], seul: [q2, q3],
+    copie: [deux ? 'Longueur des deux demi-cercles' : 'Longueur du demi-cercle', deux ? `$3,14 * ${d} = ${num(t)}$` : `$3,14 * ${d} ÷ 2 = ${num(t)} ÷ 2 = ${num(a)}$`, 'Périmètre de la figure', `$P ≈ ${plus([...l, a])}$`, box(eg(`P ≈ ${num(p)}`, u))] };
+}
+
+/* ---------- 7. Problèmes ---------- */
+function exoCloture(ex) {
+  const l = ex ? 15 : R(9, 28), L = ex ? 25 : l + R(3, 18), o = ex ? 4 : R(2, 5), e = ex ? 12 : R(6, 20), p = 2 * (L + l), g = p - o, prix = g * e, qui = ex ? 'Hugo' : pick(['Inès', 'Malo', 'Lina', 'Adam', 'Jade']);
+  const q1 = Qn('Quel est le périmètre du jardin, en m ?', p, { aide: `Calcule $2 * (${L} + ${l})$.`, erreurs: [[L + l, 'C’est la moitié du tour.'], [L * l, 'Tu as multiplié la longueur par la largeur. Le périmètre est la longueur du tour.']], pourquoi: `$2 * (${L} + ${l}) = 2 * ${L + l} = ${p}$` });
+  const q2 = Qn('Quelle longueur de grillage faut-il, en m ?', g, { aide: 'Il n’y a pas de grillage devant le portail.', erreurs: [[p, 'Tu n’as pas enlevé la largeur du portail.'], [p + o, 'Il ne faut pas de grillage devant le portail : on soustrait.']], pourquoi: `$${p} - ${o} = ${g}$` });
+  const q3 = Qn('Quel est le prix du grillage, en euros ?', prix, { aide: `Un mètre coûte $${e}$ €. Il faut ${long(g, 'm')} de grillage.`, erreurs: [[p * e, 'Tu as payé du grillage devant le portail.']], pourquoi: `$${g} * ${e} = ${num(prix)}$` });
+  return { cle: [cleN('r', L, l)], enonce: `<p>${qui} veut entourer de grillage un jardin rectangulaire de ${long(L, 'm')} de long et ${long(l, 'm')} de large. Un portail de ${long(o, 'm')} de large reste sans grillage. Le grillage coûte $${e}$ € le mètre. Calcule le prix du grillage.</p>`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: ['Périmètre du jardin', `$P = 2 * (${L} + ${l})$`, `$P = 2 * ${L + l}$`, eg(`P = ${p}`, 'm'), 'Longueur du grillage', `$${p} - ${o} = ${g}$ m`, 'Prix du grillage', `$${g} * ${e} = ${num(prix)}$`, box(`Le grillage coûte $${num(prix)}$ €.`)] };
+}
+function exoRoue(ex) {
+  const d = ex ? 70 : pick([30, 40, 45, 55, 60, 65, 75, 80]), n = ex ? 100 : pick([10, 20, 100, 200, 1000]), t = fix(PI * d), c = fix(t * n), m = fix(c / 100);
+  const q1 = Qn(`De combien de centimètres environ la roue avance-t-elle en un tour ? ${EXACT}`, t, { aide: `En un tour, la roue avance de la longueur de son cercle. Calcule $3,14 * ${d}$.`, erreurs: [TOUCHE(d), [PI * 2 * d, 'L’énoncé donne le diamètre, pas le rayon.']], pourquoi: `$3,14 * ${d} = ${num(t)}$` });
+  const q2 = Qn(`Quelle distance la roue parcourt-elle en $${num(n)}$ tours, en cm ?`, c, { aide: `Multiplie la longueur d’un tour par $${num(n)}$.`, pourquoi: `$${num(t)} * ${num(n)} = ${num(c)}$` });
+  const q3 = Qn('Quelle est cette distance, en m ?', m, { aide: '$1$ m $= 100$ cm', erreurs: [[c, 'C’est la distance en centimètres. Convertis-la en mètres.'], [c / 1000, '$1$ m $= 100$ cm : on divise par $100$.']], pourquoi: `$${num(c)} ÷ 100 = ${num(m)}$` });
+  return { cle: ['d' + d], enonce: `<p>Une roue de vélo${d > 55 ? '' : ' d’enfant'} a un diamètre de ${long(d, 'cm')}. Quelle distance parcourt-elle en $${num(n)}$ tours, en mètres ? ${EXACT}</p>`, etapes: [q1, q2, q3], seul: [q1, q3], copie: ['Longueur d’un tour', eg(`P = π * ${d}`, 'cm'), `$P ≈ 3,14 * ${d}$`, eg(`P ≈ ${num(t)}`, 'cm'), `Distance en $${num(n)}$ tours`, `$${num(t)} * ${num(n)} = ${num(c)}$ cm`, `$${num(c)} ÷ 100 = ${num(m)}$`, box(`La roue parcourt environ ${long(m, 'm')}.`)] };
+}
+function exoPiste(ex) {
+  const d = ex ? 30 : pick([20, 25, 35, 45, 50, 60]), L = ex ? 80 : pick([60, 65, 75, 85, 90, 100]), n = ex ? 5 : R(3, 9), a = fix(PI * d), p = fix(2 * L + a), T = fix(n * p), qui = ex ? 'Nora' : pick(['Tom', 'Sarah', 'Noé', 'Manon']);
+  const q1 = Qn(`Quelle est la longueur approchée des deux demi-cercles réunis, en m ? ${EXACT}`, a, { aide: `Ils forment un cercle entier de diamètre ${long(d, 'm')}.`, erreurs: [[a / 2, 'C’est la longueur d’un seul demi-cercle.'], TOUCHE(d)], pourquoi: `$3,14 * ${d} = ${num(a)}$` });
+  const q2 = Qn('Quelle est la longueur approchée d’un tour de piste, en m ?', p, { aide: 'Ajoute les deux lignes droites et les deux demi-cercles.', erreurs: [[L + a, 'Il y a deux lignes droites.'], [p + 2 * d, 'Les traits en pointillés ne font pas partie de la piste.']], pourquoi: `$${L} + ${L} + ${num(a)} = ${num(p)}$` });
+  const q3 = Qn(`Quelle est la distance totale pour $${n}$ tours, en m ?`, T, { aide: `Multiplie la longueur d’un tour par $${n}$.`, pourquoi: `$${n} * ${num(p)} = ${num(T)}$` });
+  return { cle: [`a${L}-${d}`], enonce: `<p>Une piste de course est formée de deux lignes droites de ${long(L, 'm')} et de deux demi-cercles de diamètre ${long(d, 'm')}. ${qui} fait $${n}$ tours. Quelle est la distance totale ? ${EXACT}</p>${figArrondie(L, d, true, L + ' m', d + ' m')}`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: ['Longueur des deux demi-cercles', `$3,14 * ${d} = ${num(a)}$ m`, 'Longueur d’un tour', `$P ≈ ${L} + ${L} + ${num(a)}$`, eg(`P ≈ ${num(p)}`, 'm'), 'Distance totale', `$${n} * ${num(p)} = ${num(T)}$`, box(`${qui} parcourt environ ${long(T, 'm')}.`)] };
+}
+
+/* =====================================================================
+   5. PARTIES DU CHAPITRE ET COURS
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const puces = t => `<ul>${t.map(l => `<li>${l}</li>`).join('')}</ul>`;
+const ligne = (t, b = 'td') => `<tr>${t.map(c => `<${b}>${c}</${b}>`).join('')}</tr>`;
+const tableau = l => `<div class="defile"><table class="centre">${ligne(l[0], 'th')}${l.slice(1).map(t => ligne(t)).join('')}</table></div>`;
+
+const PARTIES = [
+  { id: 'uni', onglet: 'Unités', titre: 'Convertir des longueurs', desc: 'Passer d’une unité de longueur à une autre et ajouter des longueurs.',
+    retenir: '$1$ km $= 1' + ESP + '000$ m, $1$ m $= 100$ cm et $1$ cm $= 10$ mm. Avant d’ajouter des longueurs, je les écris dans la même unité.',
+    niveaux: ['Convertir', 'Ajouter des longueurs'], gen: (n, ex) => [exoConvertir, exoAjouter][n - 1](ex),
+    cours: () => cadre('Les unités de longueur', '<p>L’unité de base est le mètre (m). Chaque unité est $10$ fois plus grande que celle qui est écrite à sa droite.</p>') +
+      tableau([['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], ['', '', '', '$3$', '$5$', '$0$', '']]) + '<p>Le tableau montre que $3,5$ m $= 350$ cm.</p>' +
+      cadre('À connaître par cœur', puces(['$1$ km $= 1' + ESP + '000$ m', '$1$ m $= 100$ cm', '$1$ cm $= 10$ mm'])) +
+      cadre('Méthode : convertir', puces(['Pour passer à une unité plus petite, je multiplie.', 'Pour passer à une unité plus grande, je divise.'])) +
+      seyes('Exemples', ['$3,5 * 100 = 350$', box('$3,5$ m $= 350$ cm'), '$64 ÷ 10 = 6,4$', box('$64$ mm $= 6,4$ cm')]) +
+      attention('Je n’ajoute jamais des mètres et des centimètres. Je convertis d’abord.') },
+  { id: 'tou', onglet: 'Faire le tour', titre: 'Calculer le périmètre d’un polygone', desc: 'Suivre le contour d’une figure et ajouter les longueurs des côtés.',
+    retenir: 'Le périmètre d’une figure est la longueur de son tour. Pour un polygone, j’ajoute les longueurs de tous les côtés.',
+    niveaux: ['Sur un quadrillage', 'Ajouter les côtés', 'Lire le codage'], gen: (n, ex) => [exoCarreaux, exoCotes, exoCodage][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Le périmètre d’une figure est la longueur que l’on parcourt quand on fait le tour de la figure.</p>') +
+      rang(legende(figCarreaux(['XXX', 'XX.']), 'Le tour mesure $10$ unités. Le périmètre est $10$ unités.')) + attention('Je compte les traits du contour, pas les carreaux de l’intérieur.') +
+      cadre('Le périmètre d’un polygone', '<p>J’ajoute les longueurs de tous les côtés, écrites dans la même unité.</p>') +
+      rang(legende(figP({ pts: triangle('ABC', 6, 5, 4), cotes: { AB: '6 cm', BC: '5 cm', CA: '4 cm' } }), '$P = AB + BC + CA$'), legende(figCodee('i', 'DEF', 6, 4), 'Le codage indique que $DF = EF$.')) +
+      seyes('Triangle ABC', ['$P = AB + BC + CA$', '$P = 6 + 5 + 4$', box('$P = 15$ cm')]) + seyes('Triangle DEF', ['$P = 6 + 6 + 4$', box('$P = 16$ cm')]) },
+  { id: 'rec', onglet: 'Carré et rectangle', titre: 'Calculer le périmètre d’un carré ou d’un rectangle', desc: 'Utiliser une formule au lieu d’ajouter les quatre côtés.',
+    retenir: 'Carré : $P = 4 * c$. Rectangle : $P = 2 * (L + l)$. Les longueurs sont dans la même unité.',
+    niveaux: ['Le carré', 'Le rectangle', 'Avec deux unités'], gen: (n, ex) => n === 1 ? exoCarre(ex) : exoRectangle(n === 3, ex),
+    cours: () => cadre('Le carré', '<p>Un carré a quatre côtés de même longueur $c$. Son périmètre est $c + c + c + c$, donc :</p><p>$P = 4 * c$</p>') + figCarre('ABCD', { AB: '3 cm' }) +
+      seyes('Exemple', ['$P = 4 * c$', '$P = 4 * 3$', box('$P = 12$ cm')]) +
+      cadre('Le rectangle', '<p>Un rectangle de longueur $L$ et de largeur $l$ a pour demi-périmètre $L + l$. Je multiplie par $2$ pour obtenir le tour complet :</p><p>$P = 2 * (L + l)$</p><p>On peut aussi calculer $P = 2 * L + 2 * l$.</p>') + figRect('EFGH', 7, 5, { EF: '7 cm', FG: '5 cm' }) +
+      seyes('Exemple', ['$P = 2 * (L + l)$', '$P = 2 * (7 + 5)$', '$P = 2 * 12$', box('$P = 24$ cm')]) + attention('Je calcule d’abord ce qui est entre les parenthèses.') },
+  { id: 'cot', onglet: 'Trouver un côté', titre: 'Trouver une longueur à partir du périmètre', desc: 'Le périmètre est connu : retrouver un côté.',
+    retenir: 'Je dessine une barre qui représente le périmètre. Pour un rectangle, je calcule d’abord la moitié du périmètre.',
+    niveaux: ['Des côtés égaux', 'Un rectangle', 'Un triangle'], gen: (n, ex) => [exoCoteCarre, exoCoteRect, exoCoteManquant][n - 1](ex),
+    cours: () => cadre('Un carré', '<p>Un carré a pour périmètre $20$ cm. Le tour est partagé en $4$ côtés égaux.</p>') + figBarre(Array(4).fill(['?', 1]), '20 cm') +
+      seyes('Exemple', ['$20 ÷ 4 = 5$', box('Un côté mesure $5$ cm.'), 'Vérification', '$4 * 5 = 20$']) +
+      cadre('Un rectangle', '<p>Un rectangle a pour périmètre $12$ cm et pour largeur $2$ cm. La moitié du périmètre est la somme de la longueur et de la largeur.</p>') + figBarre([['?', 4], ['2 cm', 2]], '6 cm') +
+      seyes('Exemple', ['$12 ÷ 2 = 6$', '$6 - 2 = 4$', box('La longueur mesure $4$ cm.'), 'Vérification', '$2 * (4 + 2) = 12$']) +
+      cadre('Un triangle', '<p>Un triangle a pour périmètre $17$ cm. Deux de ses côtés mesurent $6$ cm et $4$ cm. Je soustrais leur somme du périmètre.</p>') + figBarre([['6 cm', 6], ['4 cm', 4], ['?', 7]], '17 cm') +
+      seyes('Exemple', ['$6 + 4 = 10$', '$17 - 10 = 7$', box('Le troisième côté mesure $7$ cm.')]) },
+  { id: 'cer', onglet: 'Cercle', titre: 'Calculer la longueur d’un cercle', desc: 'Découvrir le nombre $π$ et l’utiliser avec un diamètre ou un rayon.',
+    retenir: 'La longueur d’un cercle est $P = π * D$, où $D$ est le diamètre. On prend souvent $π ≈ 3,14$.',
+    niveaux: ['Le diamètre est connu', 'Le rayon est connu', 'Comparer deux cercles'], gen: (n, ex) => n === 3 ? exoComparer(ex) : exoCercle(n === 2, ex),
+    cours: () => cadre('Rappel du chapitre 2', '<p>Le diamètre d’un cercle est le double de son rayon.</p>') +
+      cadre('Je mesure', '<p>J’entoure des objets ronds avec une ficelle, puis je mesure la ficelle. Voici des mesures possibles. Le quotient est arrondi au centième.</p>') +
+      tableau([['Objet', 'Diamètre', 'Tour', 'Tour ÷ diamètre'], ['Verre', '$7$ cm', '$22$ cm', '$3,14$'], ['Boîte', '$10$ cm', '$31,5$ cm', '$3,15$'], ['Assiette', '$25$ cm', '$78,5$ cm', '$3,14$'], ['Roue', '$60$ cm', '$188$ cm', '$3,13$']]) +
+      cadre('Je constate', '<p>Le tour mesure toujours un peu plus de trois fois le diamètre.</p>') + figDeroule() +
+      cadre('Propriété', '<p>Pour tous les cercles, le quotient de la longueur par le diamètre est le même nombre. Ce nombre s’appelle $π$ (on lit « pi »). Son écriture décimale ne se termine jamais : $π ≈ 3,14$.</p><p>La longueur d’un cercle de diamètre $D$ est $P = π * D$.</p><p>Avec le rayon $R$, on a aussi $P = 2 * π * R$.</p>') +
+      cadre('Vocabulaire', '<p>La longueur d’un cercle est aussi le périmètre du disque.</p>') +
+      '<p>Un cercle a pour rayon $2$ cm.</p>' + figDisque('r', '2 cm', 62) +
+      seyes('Exemple', ['$D = 2 * 2$', '$D = 4$ cm', '$P = π * D$', '$P = π * 4$ cm (valeur exacte)', '$P ≈ 3,14 * 4$', box('$P ≈ 12,56$ cm'), 'Ordre de grandeur', '$3 * 4 = 12$']) +
+      cadre('Multiplier le diamètre', '<p>Si je multiplie le diamètre d’un cercle par $2$, par $3$ ou par $10$, sa longueur est multipliée par le même nombre.</p>') },
+  { id: 'com', onglet: 'Figures composées', titre: 'Calculer le périmètre d’une figure composée', desc: 'Retrouver les longueurs qui manquent et reconnaître les traits du contour.',
+    retenir: 'Je fais le tour avec mon doigt et j’écris toutes les longueurs. Les traits à l’intérieur de la figure ne comptent pas.',
+    niveaux: ['Une figure en L', 'Le demi-disque', 'Rectangle et demi-disques'], gen: (n, ex) => [exoEnL, exoDemi, exoArrondie][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je choisis un point de départ et je fais le tour de la figure avec mon doigt.', 'J’écris la longueur de chaque trait du contour.', 'J’ajoute toutes ces longueurs.'])) +
+      cadre('Une figure en L', '<p>Les longueurs $CD$ et $DE$ ne sont pas écrites. Je les calcule avec les côtés opposés.</p>') + figL(9, 2, 5, 7, { AB: '9 cm', BC: '2 cm', EF: '5 cm', FA: '7 cm' }) +
+      seyes('Exemple', ['$CD = 9 - 5 = 4$ cm', '$DE = 7 - 2 = 5$ cm', '$P = 9 + 2 + 4 + 5 + 5 + 7$', box('$P = 32$ cm')]) +
+      cadre('Le demi-disque', '<p>Son contour est formé d’un demi-cercle et d’un diamètre.</p>') + figArrondie(0, 10, false, '', '10 cm') +
+      seyes('Exemple', ['Longueur du demi-cercle', '$3,14 * 10 ÷ 2 = 31,4 ÷ 2 = 15,7$', 'Périmètre du demi-disque', '$P ≈ 15,7 + 10$', box('$P ≈ 25,7$ cm')]) + attention('Je n’oublie pas le diamètre : il fait partie du contour.') },
+  { id: 'pro', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Clôturer un jardin, faire rouler une roue et courir sur une piste.',
+    retenir: 'Je fais un schéma, je cherche si le problème demande la longueur d’un tour, puis je réponds par une phrase.',
+    niveaux: ['Le jardin', 'La roue', 'La piste de course'], gen: (n, ex) => [exoCloture, exoRoue, exoPiste][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je fais un schéma et j’y écris les longueurs connues.', 'Je vérifie que toutes les longueurs sont dans la même unité.', 'Je calcule le périmètre.', 'Je relis la question : faut-il enlever une partie, multiplier ou convertir ?', 'Je réponds par une phrase.'])) +
+      cadre('La roue', '<p>Quand une roue fait un tour, elle avance de la longueur de son cercle.</p>') +
+      '<p>Le tour d’une piscine carrée de côté $8$ m est bordé d’une barrière. On laisse une ouverture de $2$ m.</p>' +
+      seyes('Exemple', ['$P = 4 * 8$', '$P = 32$ m', '$32 - 2 = 30$', box('La barrière mesure $30$ m.')]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VRAI = 'Vrai', FAUX = 'Faux';
+const DS = {
+  A: [
+    { titre: 'Unités de longueur', intro: '', qs: [
+      pt(1, Qn('Convertis $4,7$ m en cm.', 470), ['$4,7 * 100 = 470$', box('$4,7$ m $= 470$ cm')]),
+      pt(1, Qn('Convertis $860$ m en km.', .86), ['$860 ÷ 1' + ESP + '000 = 0,86$', box('$860$ m $= 0,86$ km')]),
+      pt(1, Qn('On met bout à bout deux planches. Elles mesurent $1,6$ m et $35$ cm. Calcule la longueur totale, en cm.', 195), ['$1,6$ m $= 160$ cm', '$160 + 35 = 195$', box('La longueur totale est $195$ cm.')])] },
+    { titre: 'Le tour des figures', intro: '<p>Calcule le périmètre de chaque figure, en cm.</p>', qs: [
+      pt(1.5, Qn(`Quadrilatère $ABCD$.${figP({ pts: quadri('ABCD', 6.3, 4.7, 5.2, 3.9, 7.1), segs: ['BD'], cotes: { AB: '6,3 cm', BC: '4,7 cm', CD: '5,2 cm', DA: '3,9 cm', BD: '7,1 cm' }, w: 340, h: 250, titre: 'Quadrilatère ABCD' })}`, 20.1), ['$P = AB + BC + CD + DA$', '$P = 6,3 + 4,7 + 5,2 + 3,9$', box('$P = 20,1$ cm')]),
+      pt(1.5, Qn(`Polygone $KLMNP$.${figCodee('m', 'KLMNP', 4.4, 3.2)}`, 19.6), ['$P = 4,4 + 4,4 + 4,4 + 3,2 + 3,2$', box('$P = 19,6$ cm')]),
+      pt(1, Qn('Rectangle de longueur $8,6$ cm et de largeur $4,4$ cm.', 26), ['$P = 2 * (L + l)$', '$P = 2 * (8,6 + 4,4)$', '$P = 2 * 13$', box('$P = 26$ cm')]),
+      pt(1, Qn('Carré de côté $6,7$ cm.', 26.8), ['$P = 4 * c$', '$P = 4 * 6,7$', box('$P = 26,8$ cm')])] },
+    { titre: 'Trouver une longueur', intro: '', qs: [
+      pt(1, Qn('Un carré a pour périmètre $34$ cm. Calcule la longueur d’un côté, en cm.', 8.5), ['$34 ÷ 4 = 8,5$', box('Un côté mesure $8,5$ cm.')]),
+      pt(2, Qn('Un rectangle a pour périmètre $46$ m et pour largeur $9$ m. Calcule sa longueur, en m.', 14), ['$46 ÷ 2 = 23$', '$23 - 9 = 14$', box('La longueur du rectangle est $14$ m.')]),
+      pt(1, Qn('Un triangle a pour périmètre $20$ cm. Deux de ses côtés mesurent $7,4$ cm et $5,8$ cm. Calcule la longueur du troisième côté, en cm.', 6.8), ['$7,4 + 5,8 = 13,2$', '$20 - 13,2 = 6,8$', box('Le troisième côté mesure $6,8$ cm.')])] },
+    { titre: 'Des cercles', intro: `<p>${EXACT}</p>`, qs: [
+      pt(1, Qc('Un cercle a pour diamètre $9$ cm. Quelle est sa longueur exacte ?', '$π * 9$ cm', ['$π * 4,5$ cm', '$π * 9$ cm', '$π * 18$ cm']), ['$P = π * D$', box('$P = π * 9$ cm')]),
+      pt(1, Qn('Calcule une valeur approchée de la longueur de ce cercle, en cm.', 28.26), ['$P ≈ 3,14 * 9$', box('$P ≈ 28,26$ cm')]),
+      pt(2, Qn('Un autre cercle a pour rayon $15$ cm. Calcule une valeur approchée de sa longueur, en cm.', 94.2), ['$D = 2 * 15$', '$D = 30$ cm', '$P ≈ 3,14 * 30$', box('$P ≈ 94,2$ cm')])] },
+    { titre: 'Le massif de fleurs', intro: `<p>Un massif de fleurs est formé d’un rectangle et d’un demi-disque de diamètre $8$ m. On veut poser une bordure tout autour. ${EXACT}</p>${figArrondie(12, 8, false, '12 m', '8 m')}`, qs: [
+      pt(1.5, Qn('Calcule la longueur approchée du demi-cercle, en m.', 12.56), ['$3,14 * 8 = 25,12$', '$25,12 ÷ 2 = 12,56$', box('Le demi-cercle mesure environ $12,56$ m.')]),
+      pt(1.5, Qn('Calcule le périmètre approché du massif, en m.', 44.56), ['$P ≈ 12 + 12 + 8 + 12,56$', box('$P ≈ 44,56$ m')]),
+      pt(1, Qn('La bordure est vendue en rouleaux de $10$ m. Combien de rouleaux faut-il acheter ?', 5), ['$4 * 10 = 40$ et $40 < 44,56$', '$5 * 10 = 50$ et $50 > 44,56$', box('Il faut acheter $5$ rouleaux.')])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux ?', intro: '<p>Dans chaque cas, dis si l’affirmation est vraie ou fausse. Justifie sur ta feuille.</p>', qs: [
+      pt(1, Qc('Une longueur de $750$ mm est égale à $7,5$ m.', FAUX, [VRAI, FAUX]), ['$750 ÷ 1' + ESP + '000 = 0,75$', '$750$ mm $= 0,75$ m', box('Faux')]),
+      pt(1, Qc('Un carré de côté $5,5$ cm et un rectangle de longueur $8$ cm et de largeur $3$ cm ont le même périmètre.', VRAI, [VRAI, FAUX]), ['Carré', '$P = 4 * 5,5 = 22$ cm', 'Rectangle', '$P = 2 * (8 + 3) = 2 * 11 = 22$ cm', box('Vrai')]),
+      pt(1, Qc('Un triangle équilatéral de côté $4,5$ cm a un périmètre plus grand que celui d’un carré de côté $3,5$ cm.', FAUX, [VRAI, FAUX]), ['Triangle équilatéral', '$P = 3 * 4,5 = 13,5$ cm', 'Carré', '$P = 4 * 3,5 = 14$ cm', '$13,5 < 14$', box('Faux')]),
+      pt(1, Qc('Quand on multiplie le diamètre d’un cercle par $4$, sa longueur est multipliée par $4$.', VRAI, [VRAI, FAUX]), ['La longueur du cercle est multipliée par le même nombre que son diamètre.', box('Vrai')])] },
+    { titre: 'Le plan de la salle', intro: `<p>Le sol d’une salle a la forme de la figure $ABCDEF$. Tous ses angles sont droits.</p>${figL(15, 4, 6, 11, { AB: '15 m', BC: '4 m', EF: '6 m', FA: '11 m' })}`, qs: [
+      pt(1, Qn('Calcule la longueur $CD$, en m.', 9), ['$CD = 15 - 6$', box('$CD = 9$ m')]),
+      pt(1, Qn('Calcule la longueur $DE$, en m.', 7), ['$DE = 11 - 4$', box('$DE = 7$ m')]),
+      pt(1.5, Qn('Calcule le périmètre de la salle, en m.', 52), ['$P = 15 + 4 + 9 + 7 + 6 + 11$', box('$P = 52$ m')]),
+      pt(1, Qc('Une autre salle est un rectangle de longueur $15$ m et de largeur $11$ m. A-t-elle le même périmètre ?', OUI, [OUI, NON]), ['$P = 2 * (15 + 11)$', '$P = 2 * 26$', '$P = 52$ m', box('Les deux salles ont le même périmètre.')])] },
+    { titre: 'La ficelle d’Inès', intro: '<p>Inès a une ficelle de $60$ cm. Elle l’utilise en entier pour faire le tour d’une figure.</p>', qs: [
+      pt(1, Qn('Elle forme un carré. Calcule la longueur d’un côté, en cm.', 15), ['$60 ÷ 4 = 15$', box('Un côté mesure $15$ cm.')]),
+      pt(1.5, Qn('Elle forme un rectangle de longueur $19$ cm. Calcule sa largeur, en cm.', 11), ['$60 ÷ 2 = 30$', '$30 - 19 = 11$', box('La largeur du rectangle est $11$ cm.')]),
+      pt(1.5, Qn('Elle forme un triangle isocèle dont la base mesure $14$ cm. Calcule la longueur de chacun des deux autres côtés, en cm.', 23), ['$60 - 14 = 46$', '$46 ÷ 2 = 23$', box('Les deux autres côtés mesurent $23$ cm.')])] },
+    { titre: 'La roue', intro: `<p>Une roue de vélo d’enfant a un diamètre de $50$ cm. ${EXACT}</p>${figDisque('d', '50 cm', 62, 'Roue de diamètre 50 cm')}`, qs: [
+      pt(1.5, Qn('De combien de centimètres environ la roue avance-t-elle en un tour ?', 157), ['$P = π * 50$ cm', '$P ≈ 3,14 * 50$', box('$P ≈ 157$ cm')]),
+      pt(1.5, Qn('Quelle distance parcourt-elle en $100$ tours, en m ?', 157), ['$157 * 100 = 15' + ESP + '700$ cm', '$15' + ESP + '700 ÷ 100 = 157$', box('La roue parcourt environ $157$ m.')]),
+      pt(1, Qn('Combien de tours fait-elle pour parcourir $314$ m ?', 200), ['$157 * 2 = 314$', '$100 * 2 = 200$', box('La roue fait environ $200$ tours.')])] },
+    { titre: 'La piste', intro: `<p>Une piste est formée de deux lignes droites de $70$ m et de deux demi-cercles de diamètre $40$ m. ${EXACT}</p>${figArrondie(70, 40, true, '70 m', '40 m')}`, qs: [
+      pt(1.5, Qn('Calcule la longueur approchée des deux demi-cercles réunis, en m.', 125.6), ['Les deux demi-cercles forment un cercle entier.', '$3,14 * 40 = 125,6$', box('Ils mesurent environ $125,6$ m.')]),
+      pt(1, Qn('Calcule la longueur approchée d’un tour de piste, en m.', 265.6), ['$P ≈ 70 + 70 + 125,6$', box('$P ≈ 265,6$ m')]),
+      pt(1, Qc('Malik fait trois tours. A-t-il parcouru plus de $800$ m ?', NON, [OUI, NON]), ['$3 * 265,6 = 796,8$', '$796,8 < 800$', box('Malik n’a pas parcouru plus de $800$ m.')])] }
+  ]
+};
+/* Nombres réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['u4.7m', 'u860m', 'u1.6m35', cleN('p', 6.3, 4.7, 5.2, 3.9), 'qm4.4-3.2', cleN('r', 8.6, 4.4), 'k6.7', 'k8.5', cleN('r', 14, 9), cleN('p', 7.4, 5.8, 6.8), 'd9', 'd30', 'd8', 'a12-8',
+  'k5.5', cleN('r', 8, 3), 'k3.5', 'k4.5', 'l15,4,6,11', cleN('r', 15, 11), 'k15', cleN('r', 19, 11), 'd50', 'd40', 'a70-40']);
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe perimetres-6e-)
+   ===================================================================== */
+const PREFIXE = 'perimetres-6e-', CODE = 'PER';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression (avec petites touches) ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+const attendue = t => t.court || (t.type === 'choix' ? `La réponse attendue est : ${t.a}` : `La réponse attendue est ${reponse(t)}.`);
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (mode === 'seul' && o.figure && !o.seul.some(t => /<svg/.test(t.pourquoi || ''))) zone.append(dom('div', '', o.figure));
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : attendue(t)}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Périmètres · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille. Écris tous tes calculs.</p><p class="ecran">Quand tu as terminé, réponds sous les questions. Écris les nombres sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    /* le barème suit la question, avant la figure s’il y en a une */
+    const bareme = q => { const k = q.q.search(/<(svg|div)/), t = `<small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small>`; return k < 0 ? `${q.q} ${t}` : `${q.q.slice(0, k)} ${t}${q.q.slice(k)}`; };
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${bareme(q)}</div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}${attendue(q)}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit toutes les longueurs dans la même unité avant de calculer', 'écrit la formule avant de remplacer par les nombres', 'compté seulement les traits du contour', 'écrit l’unité à la fin de chaque résultat', 'écrit ≈ quand le résultat est une valeur approchée'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

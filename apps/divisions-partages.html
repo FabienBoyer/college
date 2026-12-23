@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 7 : Divisions et partages – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+
+
+/* Figures : schémas en barres, balance, division posée */
+svg{font-family:var(--maths);font-weight:400;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+svg.figure{display:block;max-width:100%;height:auto;margin:10px auto}
+svg.pose{display:block;max-width:100%;margin:6px 0}
+.seyes svg.pose{margin:0}
+.demande svg,.pourquoi svg{margin:8px 0}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;margin:0 0 16px}
+.figures figure,.deux figure{margin:0}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px;margin:8px 0}
+table.rangs th,table.rangs td{text-align:center;padding:.3em .45em;font-weight:400}
+table.rangs tr:first-child th{font-size:.85em}
+table.rangs .virgule{border-left:4px solid var(--accent)}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  table.rangs th,table.rangs td{padding:.3em .2em}
+  table.rangs tr:first-child th{writing-mode:vertical-rl;transform:rotate(180deg);vertical-align:middle}
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,.figures,svg{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+ .seyes),.cours p:has(+ svg.figure),.cours svg.figure,.cours .retenir:has(+ svg.figure){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  svg.figure{max-width:9cm;margin:5pt auto}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 7 : Divisions et partages</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   * → ×   - → −   espace fine entre les classes de la partie entière   [[…]] en rouge */
+const classes = s => s.replace(/\d+(,\d+)?/g, n => { const [e, d] = n.split(','); return e.replace(/\B(?=(\d{3})+$)/g, '\u202f') + (d ? ',' + d : ''); });
+function maths(s) {
+  const html = classes(s).replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  return `<span class="m${s.length < 26 ? ' court' : ''}">${html}</span>`;
+}
+/* Une espace insécable précède : ; ? ! € et ». */
+const tx = s => String(s).replace(/ (?=[:;?!€»])/g, '\u00a0').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const num = n => String(fix(n)).replace('.', ',');
+const euros = n => `$${Number.isInteger(fix(n)) ? n : fix(n).toFixed(2).replace('.', ',')}$ €`;
+const box = s => `<span class="box">${s}</span>`;
+const pl = (n, mot) => `$${num(n)}$ ${mot}${n >= 2 ? 's' : ''}`;
+const maj = s => s[0].toUpperCase() + s.slice(1);
+const de = mot => /^[aeiouéœh]/i.test(mot) ? 'd’' + mot : 'de ' + mot;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', VERT = '#2f7a45', ORANGE = '#b45309', GRIS = '#8a93a8';
+const svg = (w, h, corps, titre, cls = 'figure') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (x1, y1, x2, y2, c = BLEU, l = 1.8, plus = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${l}" fill="none" ${plus}/>`;
+const texte = (x, y, t, c = BLEU, taille = 18, plus = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${taille}" fill="${c}" ${plus}>${classes(String(t))}</text>`;
+
+/* ---------- Division posée ----------
+   A : dividende, b : diviseur, dec : nombre de chiffres voulus après la virgule du quotient (0 : division euclidienne).
+   Chaque pas : { fin : rang du dernier chiffre utilisé, val : nombre à diviser, q : chiffre du quotient, p = q × b, r }. */
+function division(A, b, dec = 0) {
+  const [e, d = ''] = num(A).split(','), chiffres = (e + d.slice(0, dec)).padEnd(e.length + dec, '0'), n = chiffres.length;
+  const vrais = e.length + Math.min(d.length, dec), pas = [];
+  let i = 1;
+  while (i < e.length && +chiffres.slice(0, i) < b) i++;
+  let val = +chiffres.slice(0, i);
+  for (let f = i; ; f++) {
+    const q = Math.floor(val / b), r = val - q * b;
+    pas.push({ fin: f, val, q, p: q * b, r });
+    if (f === n || (r === 0 && f >= vrais)) break;
+    val = r * 10 + +chiffres[f];
+  }
+  const D = { A, b, dec, chiffres, entiers: e.length, vrais, pas, utiles: Math.max(vrais, pas.at(-1).fin), reste: pas.at(-1).r };
+  D.quotient = +ecritQuotient(D, pas.length).replace(',', '.');
+  return D;
+}
+/* Quotient écrit après k pas. La virgule est posée dès que l'on abaisse le chiffre des dixièmes. */
+function ecritQuotient(D, k) {
+  let s = '';
+  for (let i = 0; i < k; i++) { s += D.pas[i].q; if (D.pas[i].fin === D.entiers && D.pas[i + 1]) s += ','; }
+  return s;
+}
+/* Dessin de la division après k pas : soustractions écrites, chiffres abaissés en orange. */
+function poser(D, k = D.pas.length) {
+  const C = 17, L = 32, x = i => 26 + i * C, nb = D.utiles, xb = x(nb) + 8;
+  const ch = (i, y, c, col = BLEU, plus = '') => texte(x(i) + C / 2, y, c, col, 21, plus);
+  const nombre = (v, fin, y, col, plus) => [...String(v)].reverse().map((c, j) => ch(fin - 1 - j, y, c, col, plus)).join('');
+  let s = '', y = 23;
+  for (let i = 0; i < nb; i++) s += ch(i, y, D.chiffres[i], i < D.vrais ? BLEU : GRIS);
+  if (nb > D.entiers) s += texte(x(D.entiers), y, ',', BLEU, 21);
+  const large = Math.max(String(D.b).length, ecritQuotient(D, D.pas.length).length) * 11.5 + 16;
+  s += `<text x="${xb + 9}" y="${y}" font-size="21" fill="${BLEU}">${D.b}</text>` + trait(xb, 32, xb + large, 32);
+  s += `<text x="${xb + 9}" y="${y + L}" font-size="21" fill="${ROUGE}" font-weight="600">${ecritQuotient(D, k)}</text>`;
+  let ligne = false;
+  for (let i = 0; i < k; i++) {
+    const { fin, q, p, r } = D.pas[i], suivant = D.pas[i + 1];
+    if (q) {
+      const taille = Math.max(String(p).length, String(D.pas[i].val).length);
+      y += L; s += nombre(p, fin, y) + texte(x(fin - taille) - 7, y, '−', BLEU, 21) + trait(x(fin - taille) - 4, y + 9, x(fin) + 1, y + 9);
+      y += L; s += nombre(r, fin, y, suivant ? BLEU : VERT, suivant ? '' : 'font-weight="600"'); ligne = true;
+    }
+    if (suivant && ligne) s += ch(fin, y, D.chiffres[fin], ORANGE);
+  }
+  const h = Math.max(64, Math.ceil((y + 9) / 32) * 32);
+  return svg(xb + large + 6, h, trait(xb, 4, xb, h - 4) + s, `Division posée de ${num(D.A)} par ${D.b}`, 'pose');
+}
+
+/* ---------- Schéma en barres ----------
+   haut : ce que vaut la barre entière ; cases : textes des parts ; reste : texte du morceau qui reste. */
+function barres({ haut, cases, reste = null, bas = '' }) {
+  const W = 440, x0 = 10, larg = W - 20, c = reste === null ? larg / cases.length : larg / (cases.length + .55);
+  let s = `<rect x="${x0}" y="8" width="${larg}" height="36" fill="#e6ecfa" stroke="${BLEU}" stroke-width="1.8"/>` + texte(W / 2, 32, haut);
+  cases.forEach((t, i) => { s += `<rect x="${x0 + i * c}" y="44" width="${c}" height="36" fill="${t === '…' ? '#fff' : '#eef7f0'}" stroke="${BLEU}" stroke-width="1.8"/>` + texte(x0 + (i + .5) * c, 68, t, t === '?' ? ROUGE : BLEU); });
+  if (reste !== null) s += `<rect x="${x0 + cases.length * c}" y="44" width="${larg - cases.length * c}" height="36" fill="#fff4d6" stroke="${BLEU}" stroke-width="1.8" stroke-dasharray="5 4"/>` + texte(x0 + larg - c * .275, 68, reste, ORANGE);
+  if (bas) s += texte(W / 2, 104, bas, bas.includes('?') ? ROUGE : BLEU, 17);
+  return svg(W, bas ? 112 : 88, s, 'Schéma en barres');
+}
+const repete = (t, n) => n <= 9 ? Array(n).fill(t) : [t, t, t, '…', t];
+
+/* ---------- Balance en équilibre ---------- */
+function balance(k, poids, total) {
+  const boite = (x, y) => `<rect x="${x}" y="${y}" width="34" height="30" rx="3" fill="#eef7f0" stroke="${VERT}" stroke-width="2"/>` + texte(x + 17, y + 22, '?', ROUGE, 19);
+  const masse = (x, t) => { const w = Math.max(44, t.length * 9 + 14); return [w, `<path d="M${x + 6} 74h${w - 12}l6 30h${-w}z" fill="#e6ecfa" stroke="${BLEU}" stroke-width="1.8"/>` + texte(x + w / 2, 96, t, BLEU, 15)]; };
+  let s = '', x = 24;
+  for (let i = 0; i < k; i++) s += boite(x + (i % 3) * 37, i < 3 ? 74 : 43);
+  x += Math.min(k, 3) * 37 + 2;
+  if (poids) s += masse(x, `${poids} g`)[1];
+  const [w, m] = masse(0, `${total} g`);
+  s += `<g transform="translate(${338 - w / 2} 0)">${m}</g>`;
+  s += trait(12, 106, 212, 106, BLEU, 3) + trait(264, 106, 412, 106, BLEU, 3) + trait(112, 106, 112, 124) + trait(338, 106, 338, 124) + trait(112, 124, 338, 124, BLEU, 3) + `<path d="M225 124l-18 30h36z" fill="${BLEU}"/>`;
+  return svg(424, 160, s, `Balance en équilibre : à gauche ${k} boîtes identiques${poids ? ` et ${poids} grammes` : ''}, à droite ${total} grammes`).replace(/viewBox="[^"]+" width="424" height="160"/, k > 3 ? '$&' : 'viewBox="0 60 424 100" width="424" height="100"');
+}
+
+/* ---------- Tableau de numération : le chiffre des unités est en rouge ---------- */
+const RANGS = ['milliers', 'centaines', 'dizaines', 'unités', 'dixièmes', 'centièmes', 'millièmes'];
+function tableauRangs(lignes) {
+  /* on garde seulement les colonnes utiles, pour que le tableau tienne sur un téléphone */
+  const nbE = Math.max(...lignes.map(l => num(l[1]).split(',')[0].length)), nbD = Math.max(1, ...lignes.map(l => (num(l[1]).split(',')[1] || '').length));
+  const utile = (_, i) => i >= 4 - nbE && i <= 3 + nbD;
+  const corps = lignes.map(([nom, v]) => {
+    const [e, d = ''] = num(v).split(','), cells = Array(7).fill('');
+    [...e].forEach((c, i) => cells[3 - (e.length - 1) + i] = c); [...d].forEach((c, i) => cells[4 + i] = c);
+    /* rang du chiffre qui était celui des unités au départ */
+    const saut = Math.round(Math.log10(lignes[0][1] / v)), ici = 3 + saut;
+    return `<tr><th>$${nom}$</th>${cells.map((c, i) => !utile(c, i) ? '' : `<td class="${i === 4 ? 'virgule' : ''}">${c === '' ? '' : i === ici ? `$[[${c}]]$` : `$${c}$`}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="defile"><table class="rangs"><tr><th></th>${RANGS.map((r, i) => !utile(r, i) ? '' : `<th class="${i === 4 ? 'virgule' : ''}">${r}</th>`).join('')}</tr>${corps}</table></div>`;
+}
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options, figure }, type « nombre » ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(€|euros?|cm|mm|m|kg|g|L)$/i, '');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${num(t.a)}$`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle     calculs utilisés, pour ne jamais redonner ceux des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const cle = (a, b) => `${num(a)}÷${num(b)}`;
+const OUI = 'Oui', NON = 'Non';
+
+/* ---------- 1. Choisir la division ---------- */
+const PART = 'La valeur d’une part', NBPARTS = 'Le nombre de parts';
+function exoSens(ex) {
+  /* n parts de valeur v */
+  const n = ex ? 6 : R(3, 9), v = ex ? 7 : R(3, 12), t = n * v;
+  if (n === v) return exoSens(ex);
+  const valeur = [
+    [`On partage équitablement $${t}$ billes entre $${n}$ enfants. Combien de billes chaque enfant reçoit-il ?`, 'billes', `Chaque enfant reçoit $${v}$ billes.`],
+    [`Une corde de $${t}$ m est coupée en $${n}$ morceaux de même longueur. Combien de mètres mesure chaque morceau ?`, 'm', `Chaque morceau mesure $${v}$ m.`],
+    [`$${n}$ tickets de manège identiques coûtent $${t}$ € en tout. Combien d’euros coûte un ticket ?`, '€', `Un ticket coûte $${v}$ €.`]];
+  const nombre = [
+    [`On range $${t}$ œufs dans des boîtes de $${v}$ œufs. Combien de boîtes remplit-on ?`, 'œufs', `On remplit $${n}$ boîtes.`],
+    [`Un jardinier a $${t}$ plants de salade. Il plante des rangées de $${v}$ salades. Combien de rangées plante-t-il ?`, 'salades', `Il plante $${n}$ rangées.`],
+    [`Une place de cinéma coûte $${v}$ €. On a payé $${t}$ € en tout. Combien de places a-t-on achetées ?`, '€', `On a acheté $${n}$ places.`]];
+  const estPart = ex ? true : chance(.5), [enonce, unite, fin] = ex ? valeur[0] : pick(estPart ? valeur : nombre);
+  const b = estPart ? n : v, r = estPart ? v : n, calc = `$${t} ÷ ${b}$`;
+  const schema = barres(estPart ? { haut: `${t} ${unite}`, cases: repete('?', n), bas: `${n} parts égales` } : { haut: `${t} ${unite}`, cases: repete(String(v), n).map((c, i, l) => i === l.length - 2 ? '…' : c), bas: `? parts de ${v} ${unite}` });
+  const options = shuffle([calc, `$${t} * ${b}$`, `$${t} - ${b}$`]);
+  return {
+    cle: [cle(t, b)], enonce: `<p>${enonce}</p>`,
+    etapes: [
+      Qc('Que cherche-t-on ?', estPart ? PART : NBPARTS, [PART, NBPARTS], { aide: 'Demande-toi si l’énoncé donne déjà le nombre de parts.', pourquoi: (estPart ? `Je connais le nombre de parts, qui est $${n}$. Je cherche combien il y a dans une part.` : `Je connais la valeur d’une part, qui est $${v}$ ${unite}. Je cherche combien de parts on peut faire.`) + schema, defaut: 'Relis la question posée à la fin de l’énoncé.' }),
+      Qc('Quel calcul faut-il faire ?', calc, options, { aide: 'On partage une quantité en parts égales.', pourquoi: `Les parts sont égales et je connais le total, donc je fais une division : ${calc}.`, defaut: 'Les parts sont toutes égales et leur total est connu.' }),
+      Qn(`Combien vaut ${calc} ?`, r, { aide: `Cherche dans la table de $${b}$. Quel nombre faut-il multiplier par $${b}$ pour obtenir $${t}$ ?`, pourquoi: `$${b} * ${r} = ${t}$, donc $${t} ÷ ${b} = ${r}$.`, defaut: `Quand tu multiplies ta réponse par $${b}$, tu dois obtenir $${t}$.` })],
+    seul: [
+      Qc('Que cherche-t-on ?', estPart ? PART : NBPARTS, [PART, NBPARTS], { pourquoi: estPart ? 'Le nombre de parts est donné dans l’énoncé.' : 'La valeur d’une part est donnée dans l’énoncé.', defaut: 'Relis la question posée à la fin de l’énoncé.' }),
+      Qn('Quelle est la réponse au problème ?', r, { pourquoi: `$${t} ÷ ${b} = ${r}$.`, defaut: 'Vérifie avec une multiplication.' })],
+    copie: [`$${t} ÷ ${b} = ${r}$`, box(fin), `Vérification : $${b} * ${r} = ${t}$`]
+  };
+}
+function exoOperation(ex) {
+  const n = ex ? 8 : R(3, 9), v = ex ? 9 : R(4, 12), t = n * v, i = ex ? 0 : R(0, 5);
+  const m = v + n, bank = [
+    [`Dans une salle, il y a $${n}$ rangées de $${v}$ chaises. Combien de chaises y a-t-il en tout ?`, '*', n, v, t, `Il y a $${t}$ chaises.`],
+    [`Un album contient $${t}$ photos. Il y a $${v}$ photos sur chaque page. Combien de pages sont remplies ?`, '÷', t, v, n, `$${n}$ pages sont remplies.`],
+    [`Le professeur partage équitablement $${t}$ feuilles entre $${n}$ groupes. Combien de feuilles chaque groupe reçoit-il ?`, '÷', t, n, v, `Chaque groupe reçoit $${v}$ feuilles.`],
+    [`Un paquet contient $${v}$ biscuits. On achète $${n}$ paquets. Combien de biscuits a-t-on ?`, '*', v, n, t, `On a $${t}$ biscuits.`],
+    [`Un sac contient $${t}$ bonbons. On en mange $${v}$. Combien de bonbons reste-t-il ?`, '-', t, v, t - v, `Il reste $${t - v}$ bonbons.`],
+    [`Un ruban de $${t}$ cm est coupé en morceaux de $${v}$ cm. Combien de morceaux obtient-on ?`, '÷', t, v, n, `On obtient $${n}$ morceaux.`]];
+  const [enonce, op, a, b, r, fin] = bank[i], calc = `$${a} ${op} ${b}$`, [grand, petit] = [Math.max(a, b), Math.min(a, b)];
+  const options = shuffle([`$${op === '*' ? a : grand} * ${op === '*' ? b : petit}$`, `$${grand} ÷ ${petit}$`, `$${grand} - ${petit}$`]);
+  const pourquoi = { '*': `Une même quantité se répète et je cherche le total. Je fais une multiplication : ${calc}.`, '÷': `Je connais le total et les parts sont égales. Je fais une division : ${calc}.`, '-': `J’enlève une quantité. Je fais une soustraction : ${calc}.` }[op];
+  const qr = Qn(`Combien vaut ${calc} ?`, r, { aide: op === '÷' ? `Cherche dans la table de $${b}$.` : 'Calcule de tête ou sur ton cahier.', pourquoi: `$${a} ${op} ${b} = ${r}$.`, defaut: 'Refais ce calcul.' });
+  return {
+    cle: [cle(t, op === '÷' ? b : v), String(m)], enonce: `<p>${enonce}</p>`,
+    etapes: [
+      Qc('Connaît-on déjà le total ?', op === '*' ? 'Non, on le cherche.' : 'Oui, il est dans l’énoncé.', ['Oui, il est dans l’énoncé.', 'Non, on le cherche.'], { aide: 'Le total est la quantité entière, avant de partager ou d’enlever.', pourquoi: op === '*' ? `On cherche le total. L’énoncé donne $${n}$ fois la quantité $${v}$.` : `Le total est $${t}$.`, defaut: 'Relis l’énoncé et cherche la quantité entière.' }),
+      Qc('Quel calcul faut-il faire ?', calc, options, { aide: 'On multiplie quand une même quantité se répète. On divise quand on partage un total en parts égales.', pourquoi, defaut: 'Imagine la situation ou fais un schéma.' }), qr],
+    seul: [Qc('Quelle opération faut-il faire ?', { '*': 'Une multiplication', '÷': 'Une division', '-': 'Une soustraction' }[op], ['Une multiplication', 'Une division', 'Une soustraction'], { pourquoi, defaut: 'Imagine la situation ou fais un schéma.' }),
+      Qn('Quelle est la réponse au problème ?', r, { pourquoi: `$${a} ${op} ${b} = ${r}$.`, defaut: 'Vérifie ton opération et ton calcul.' })],
+    copie: [`$${a} ${op} ${b} = ${r}$`, box(fin)]
+  };
+}
+
+/* ---------- 2. Division euclidienne ---------- */
+const egalite = (a, b, q, r) => `$${a} = ${b} * ${q} + ${r}$`;
+function exoTete(ex) {
+  const b = ex ? 6 : R(3, 9), q = ex ? 8 : R(3, 10), r = ex ? 4 : R(0, b - 1), a = b * q + r;
+  const Q = Qn('Quel est le quotient ?', q, { erreurs: [[q + 1, `$${b} * ${q + 1} = ${b * (q + 1)}$, et ce nombre est plus grand que $${a}$.`], [q - 1, `On peut encore ajouter une fois $${b}$ sans dépasser $${a}$.`], [r, 'Tu as donné le reste.']].filter(e => e[0] !== q), aide: `Combien de fois faut-il prendre $${b}$ pour obtenir $${b * q}$ ?`, pourquoi: `$${b * q} = ${b} * ${q}$, donc le quotient est $${q}$.`, defaut: `Cherche dans la table de $${b}$.` });
+  const Rr = Qn('Quel est le reste ?', r, { erreurs: [[q, 'Tu as donné le quotient.']].filter(e => e[0] !== r), aide: `Calcule $${a} - ${b * q}$.`, pourquoi: `$${a} - ${b * q} = ${r}$, donc le reste est $${r}$. Je vérifie que $${r} < ${b}$.`, defaut: 'Le reste est ce qui manque au multiple pour arriver au dividende.' });
+  return {
+    cle: [cle(a, b)], enonce: `<p>Effectue de tête la division euclidienne de $${a}$ par $${b}$.</p>`,
+    etapes: [Qn(`Quel est le plus grand multiple de $${b}$ qui ne dépasse pas $${a}$ ?`, b * q, { erreurs: [[b * (q + 1), `Ce nombre dépasse $${a}$.`], [b * (q - 1), 'C’est un multiple, mais il y en a un plus grand.']], aide: `Récite la table de $${b}$ et arrête-toi avant de dépasser $${a}$.`, pourquoi: `$${b} * ${q} = ${b * q}$ et $${b} * ${q + 1} = ${b * (q + 1)}$, qui dépasse $${a}$. Je garde $${b * q}$.`, defaut: `Ce nombre doit être dans la table de $${b}$.` }), Q, Rr],
+    seul: [Q, Rr], copie: [egalite(a, b, q, r), `$${r} < ${b}$`, box(`Le quotient est $${q}$ et le reste est $${r}$.`)]
+  };
+}
+function exoLire(ex) {
+  const b = ex ? 7 : R(6, 12), q = ex ? 38 : R(13, 60), r = ex ? 5 : R(1, b - 1), a = b * q + r;
+  const e = egalite(a, b, q, r);
+  const paire = (d, o) => [
+    Qn(`On divise $${a}$ par $${d}$. Quel est le quotient ?`, o, { erreurs: [[d, 'Ce nombre est le diviseur.'], [r, 'Ce nombre est le reste.']], aide: `Dans l’égalité, le diviseur est $${d}$. Regarde par quel nombre il est multiplié.`, pourquoi: `Le diviseur $${d}$ est multiplié par $${o}$, donc le quotient est $${o}$.`, defaut: 'Lis l’égalité. Il n’y a aucun calcul à faire.' }),
+    Qn(`On divise $${a}$ par $${d}$. Quel est le reste ?`, r, { erreurs: [[o, 'Ce nombre est le quotient.']], aide: 'Le reste est le nombre que l’on ajoute à la fin.', pourquoi: `On ajoute $${r}$ et $${r} < ${d}$, donc le reste est $${r}$.`, defaut: 'Lis l’égalité. Il n’y a aucun calcul à faire.' })];
+  const [p1, p2] = [paire(b, q), paire(q, b)];
+  return {
+    cle: [cle(a, b), cle(a, q)], enonce: `<p>On donne l’égalité ${e}.</p><p>Sans poser d’opération, trouve le quotient et le reste de la division euclidienne de $${a}$ par $${b}$, puis de $${a}$ par $${q}$.</p>`,
+    etapes: [...p1, ...p2], seul: [...p1, ...p2],
+    copie: [e, `$${r} < ${b}$`, box(`Par $${b}$, le quotient est $${q}$ et le reste est $${r}$.`), `$${a} = ${q} * ${b} + ${r}$ et $${r} < ${q}$`, box(`Par $${q}$, le quotient est $${b}$ et le reste est $${r}$.`)]
+  };
+}
+function exoVraie(ex) {
+  const vraie = ex ? false : chance(.4), b = ex ? 6 : R(4, 9), q0 = ex ? 7 : R(3, 9), r0 = ex ? 9 : vraie ? R(1, b - 1) : R(b, 2 * b + 3), a = b * q0 + r0;
+  const q = Math.floor(a / b), r = a % b, e = egalite(a, b, q0, r0);
+  const verdict = Qc(`Cette égalité est-elle celle de la division euclidienne de $${a}$ par $${b}$ ?`, vraie ? OUI : NON, [OUI, NON], { aide: `Dans une division euclidienne, le reste est plus petit que le diviseur.`, pourquoi: vraie ? `$${r0} < ${b}$ : le reste est plus petit que le diviseur.` : `$${r0}$ n’est pas plus petit que $${b}$. On peut encore faire au moins une part de $${b}$.`, defaut: 'Compare le nombre ajouté à la fin et le diviseur.' });
+  const Q = Qn(`Quel est le quotient de la division euclidienne de $${a}$ par $${b}$ ?`, q, { erreurs: vraie ? [] : [[q0, `Avec ce quotient, le reste serait $${r0}$. Il est trop grand.`]], aide: vraie ? 'L’égalité donne directement la réponse.' : `Dans $${r0}$, combien de fois peux-tu encore prendre $${b}$ ? Ajoute ce nombre à $${q0}$.`, pourquoi: `$${b} * ${q} = ${b * q}$ et $${b} * ${q + 1} = ${b * (q + 1)}$, qui dépasse $${a}$. Le quotient est $${q}$.`, defaut: `Cherche le plus grand multiple de $${b}$ qui ne dépasse pas $${a}$.` });
+  const Rr = Qn('Quel est le reste ?', r, { aide: `Calcule $${a} - ${b * q}$.`, pourquoi: `$${a} - ${b * q} = ${r}$ et $${r} < ${b}$.`, defaut: `Le reste doit être plus petit que $${b}$.` });
+  return {
+    cle: [cle(a, b)], enonce: `<p>L’égalité ${e} est vraie.</p><p>Est-ce l’égalité de la division euclidienne de $${a}$ par $${b}$ ? Donne le quotient et le reste de cette division.</p>`,
+    etapes: [verdict, Q, Rr], seul: [verdict, Q, Rr],
+    copie: vraie ? [e, `$${r0} < ${b}$`, box('C’est bien la division euclidienne.'), `Le quotient est $${q}$ et le reste est $${r}$.`] : [`$${r0} ${r0 > b ? '>' : '='} ${b}$, donc ce n’est pas la division euclidienne.`, egalite(a, b, q, r), `$${r} < ${b}$`, box(`Le quotient est $${q}$ et le reste est $${r}$.`)]
+  };
+}
+
+/* ---------- 3 et 5. Poser une division ---------- */
+const multiples = b => Array.from({ length: 9 }, (_, i) => `$${b * (i + 1)}$`).join(' ; ');
+const rangDe = (D, i) => ['dixièmes', 'centièmes', 'millièmes'][i - D.entiers];
+/* Questions qui suivent la division posée, chiffre par chiffre. */
+function etapesPose(D, conclure = true) {
+  const { b, pas } = D, l = [];
+  if (!D.dec && String(D.A).length > 2) {
+    const s = D.chiffres, bon = s.slice(0, pas[0].fin), opts = [...new Set([s.slice(0, 1), s.slice(0, 2), s])];
+    if (!opts.includes(bon)) opts.splice(2, 0, bon);
+    l.push(Qc(`${poser(D, 0)}Quel nombre divise-t-on d’abord par $${b}$ ?`, `$${bon}$`, opts.map(o => `$${o}$`), { aide: `Prends les premiers chiffres de $${D.A}$, juste assez pour obtenir un nombre au moins égal à $${b}$.`, pourquoi: (bon.length > 1 ? `$${s.slice(0, bon.length - 1)}$ est plus petit que $${b}$, donc je prends un chiffre de plus.` : `$${bon}$ n’est pas plus petit que $${b}$, donc un seul chiffre suffit.`) + ` Je commence par $${bon}$.`, defaut: 'Prends le moins de chiffres possible, en partant de la gauche.' }));
+  }
+  pas.forEach((p, i) => {
+    const suiv = pas[i + 1], virg = suiv && p.fin === D.entiers, zero = !p.q;
+    const abaisse = suiv ? `j’abaisse le chiffre ${p.fin >= D.vrais ? `$0$ des ${rangDe(D, p.fin)}` : `$${D.chiffres[p.fin]}$`}` : '';
+    l.push(Qn(`${poser(D, i)}En $${p.val}$, combien de fois $${b}$ ?`, p.q, {
+      erreurs: zero ? [] : [[p.q + 1, `$${p.q + 1} * ${b} = ${p.p + b}$ dépasse $${p.val}$.`], [p.q - 1, `Il resterait $${p.r + b}$. C’est trop : on peut encore prendre une fois $${b}$.`]],
+      aide: b > 9 ? `Voici des multiples de $${b}$ : ${multiples(b)}.` : `Cherche dans la table de $${b}$. Si le nombre est plus petit que $${b}$, la réponse est 0.`,
+      pourquoi: zero ? `$${p.val}$ est plus petit que $${b}$, donc j’écris $0$ au quotient${virg ? ', puis la virgule' : ''}.${suiv ? ` Ensuite, ${abaisse}. J’obtiens $${suiv.val}$.` : ''}` : `$${p.q} * ${b} = ${p.p}$. J’écris $${p.q}$ au quotient et $${p.p}$ sous $${p.val}$.`,
+      defaut: `Cherche le plus grand multiple de $${b}$ qui ne dépasse pas $${p.val}$.` }));
+    if (zero && suiv) return;
+    if (suiv) l.push(Qn(`Calcule $${p.val} - ${p.p}$, puis abaisse le chiffre suivant${p.fin >= D.vrais ? `, qui est un $0$ ajouté au dividende` : `, qui est $${D.chiffres[p.fin]}$`}. Quel nombre obtiens-tu ?`, suiv.val, {
+      erreurs: suiv.val === p.r ? [] : [[p.r, 'N’oublie pas d’abaisser le chiffre suivant.']], aide: 'Écris le résultat de la soustraction, puis le chiffre abaissé juste à sa droite.',
+      pourquoi: `$${p.val} - ${p.p} = ${p.r}$. Puis ${abaisse} et j’obtiens $${suiv.val}$.` + (virg ? ' Je viens d’utiliser le chiffre des dixièmes : j’écris la virgule au quotient.' : ''), defaut: 'Refais la soustraction.' }));
+    else if (!zero || !D.dec) l.push(Qn(`Calcule $${p.val} - ${p.p}$. ${D.dec ? 'Que reste-t-il ?' : 'Quel est le reste de la division ?'}`, p.r, { aide: `Le reste doit être plus petit que $${b}$.`, pourquoi: `$${p.val} - ${p.p} = ${p.r}$${D.dec ? (p.r ? '. On pourrait continuer, mais on a assez de chiffres.' : '. La division est terminée.') : ` et $${p.r} < ${b}$. Il n’y a plus de chiffre à abaisser : la division est terminée.`}`, defaut: 'Refais la soustraction.' }));
+  });
+  if (conclure) l.push(Qn('Lis le résultat. Quel est le quotient ?', D.quotient, { aide: 'Le quotient est écrit sous le diviseur.', pourquoi: `${poser(D)}Le quotient est $${num(D.quotient)}$.`, defaut: 'Vérifie que tu n’as oublié ni un chiffre ni la virgule.' }));
+  return l;
+}
+function exoPoser(niveau, ex) {
+  let b, q, r;
+  if (niveau === 1) { b = ex ? 5 : R(3, 9); q = ex ? 147 : chance(.5) ? R(24, 99) : R(112, 199); r = ex ? 3 : R(0, b - 1); }
+  else if (niveau === 2) { b = ex ? 6 : R(3, 9); q = ex ? 104 : chance(.7) ? R(1, 3) * 100 + R(2, 9) : R(3, 9) * 10; r = ex ? 5 : R(1, b - 1); }
+  else { b = ex ? 14 : pick([11, 12, 13, 14, 15, 16, 18, 21, 22, 23, 25, 31, 32]); q = ex ? 53 : R(21, 79); r = ex ? 8 : R(1, b - 1); }
+  const a = b * q + r;
+  if (!ex && (/0/.test(q) !== (niveau === 2) || a < 100)) return exoPoser(niveau, ex);
+  const D = division(a, b), sansZero = +String(q).replace(/0/, '');
+  return {
+    cle: [cle(a, b)], enonce: `<p>Pose et effectue la division euclidienne de $${a}$ par $${b}$.</p>`,
+    etapes: etapesPose(D),
+    seul: [Qn('Quel est le quotient ?', q, { erreurs: niveau === 2 ? [[sansZero, 'Tu as oublié un zéro au quotient. Chaque chiffre abaissé donne un chiffre au quotient.']] : [], pourquoi: `$${b} * ${q} = ${b * q}$.`, defaut: b > 9 ? `Écris d’abord les multiples de $${b}$ sur ton brouillon.` : 'Vérifie chaque soustraction.' }), Qn('Quel est le reste ?', r, { pourquoi: `$${a} - ${b * q} = ${r}$ et $${r} < ${b}$.`, defaut: `Le reste doit être plus petit que $${b}$.` })],
+    copie: [poser(D), egalite(a, b, q, r), `$${r} < ${b}$`, box(`Le quotient est $${q}$ et le reste est $${r}$.`)]
+  };
+}
+
+/* ---------- 4. Diviser par 10, 100, 1 000 ---------- */
+const DEVIENT = { 10: 'dixièmes', 100: 'centièmes', 1000: 'millièmes' }, PLUSGRAND = { 10: 'dizaines', 100: 'centaines', 1000: 'milliers' };
+const ZERO = { 10: 1, 100: 2, 1000: 3 };
+/* Nombre au hasard dont le quotient par k n'a pas plus de trois chiffres après la virgule. */
+function nombrePour(k) {
+  const z = ZERO[k], d = R(0, 3 - z), chiffres = R(1, 3) + d;
+  let n = R(10 ** (chiffres - 1), 10 ** chiffres - 1);
+  if (d && n % 10 === 0) n++;
+  return fix(n / 10 ** d);
+}
+const decale = (a, k) => `La virgule se décale ${k === 10 ? 'd’un rang' : `de $${ZERO[k]}$ rangs`} vers la gauche.`;
+function exoDix(ex) {
+  const k = ex ? 100 : pick([10, 100, 1000]), a = ex ? 37.4 : nombrePour(k), r = fix(a / k), u = num(a).split(',')[0].at(-1);
+  if (a >= 10000 || num(r).split(',')[0].length > 4) return exoDix(ex);
+  const fin = Qn(`Combien vaut $${num(a)} ÷ ${k}$ ?`, r, { erreurs: [[fix(a * k), 'Tu as multiplié. Quand on divise, le nombre devient plus petit.'], [fix(a / k * 10), 'Il manque un rang.'], [fix(a / k / 10), 'Tu as décalé d’un rang de trop.']], aide: 'Place le chiffre des unités à son nouveau rang, puis les autres chiffres. Complète avec des zéros si une place est vide.', pourquoi: tableauRangs([[num(a), a], [`${num(a)} ÷ ${k}`, r]]) + decale(a, k), defaut: 'Compte de combien de rangs les chiffres se décalent.' });
+  return {
+    cle: [cle(a, k)], enonce: `<p>Calcule $${num(a)} ÷ ${k}$.</p>`,
+    etapes: [
+      Qc(`On divise par $${k}$. Le nombre devient-il plus grand ou plus petit ?`, `$${k}$ fois plus petit`, [`$${k}$ fois plus grand`, `$${k}$ fois plus petit`], { aide: 'On partage le nombre en parts égales.', pourquoi: `Diviser par $${k}$, c’est rendre le nombre $${k}$ fois plus petit.`, defaut: 'Pense à un partage.' }),
+      Qc(`Dans $${num(a)}$, le chiffre des unités est $${u}$. Que devient-il ?`, `Le chiffre des ${DEVIENT[k]}`, [...Object.values(DEVIENT), PLUSGRAND[k]].map(s => `Le chiffre des ${s}`), { aide: `Une unité partagée en $${k}$ donne un ${DEVIENT[k].slice(0, -1)}.`, pourquoi: `Le nombre devient $${k}$ fois plus petit, donc le chiffre des unités devient le chiffre des ${DEVIENT[k]}.`, defaut: 'Compte les zéros du diviseur.' }), fin],
+    seul: [fin], copie: [`$${num(a)} ÷ ${k} = $ ${box(`$${num(r)}$`)}`]
+  };
+}
+function exoLien(ex) {
+  const k = ex ? 10 : pick([10, 100, 1000]), type = ex ? 'x0' : pick(['x0', 'x0', '÷', 'x']), a = ex ? 52 : type === 'x' ? fix(R(11, 999) / 100) : nombrePour(k), petit = num(1 / k);
+  const r = fix(type === 'x' ? a * k : a / k), op = { x0: `${num(a)} * ${petit}`, '÷': `${num(a)} ÷ ${k}`, x: `${num(a)} * ${k}` }[type];
+  if (a >= 10000 || r >= 10000) return exoLien(ex);
+  const m1 = `Diviser par $${k}$`, m2 = `Multiplier par $${k}$`, m3 = `Multiplier par $${petit}$`, grand = type === 'x';
+  const Q1 = type === 'x0' ? Qc(`Multiplier par $${petit}$, c’est comme…`, m1.toLowerCase(), [m1, m2].map(s => s.toLowerCase()), { aide: `$${petit}$, c’est un ${DEVIENT[k].slice(0, -1)}.`, pourquoi: `$${petit}$, c’est un ${DEVIENT[k].slice(0, -1)}. Prendre un ${DEVIENT[k].slice(0, -1)} d’un nombre, c’est le diviser par $${k}$.`, defaut: `$${petit}$ est plus petit que $1$, donc le résultat sera plus petit que $${num(a)}$.` })
+    : Qc(`Le résultat sera-t-il plus grand ou plus petit que $${num(a)}$ ?`, grand ? 'Plus grand' : 'Plus petit', ['Plus grand', 'Plus petit'], { aide: `Regarde bien l’opération et le nombre $${k}$.`, pourquoi: grand ? `Multiplier par $${k}$, c’est rendre le nombre $${k}$ fois plus grand.` : `Diviser par $${k}$, c’est rendre le nombre $${k}$ fois plus petit. C’est comme ${m3.toLowerCase()}.`, defaut: 'Regarde le signe de l’opération.' });
+  const fin = Qn(`Combien vaut $${op}$ ?`, r, { erreurs: [[fix(grand ? a / k : a * k), grand ? 'Le résultat doit être plus grand que le nombre de départ.' : 'Le résultat doit être plus petit que le nombre de départ.']], aide: `Le chiffre des unités devient le chiffre des ${(grand ? PLUSGRAND : DEVIENT)[k]}.`, pourquoi: `Le chiffre des unités devient le chiffre des ${(grand ? PLUSGRAND : DEVIENT)[k]} : $${op} = ${num(r)}$.`, defaut: 'Compte de combien de rangs les chiffres se décalent.' });
+  return { cle: [cle(a, k), op], enonce: `<p>Calcule $${op}$.</p>`, etapes: [Q1, fin], seul: [fin], copie: [...(type === 'x0' ? [`$${op} = ${num(a)} ÷ ${k}$`] : []), `$${op} = $ ${box(`$${num(r)}$`)}`] };
+}
+function exoRetrouver(ex) {
+  const k = ex ? 100 : pick([10, 100, 1000]), a = ex ? 640 : nombrePour(k), r = fix(a / k), quoi = ex ? 'a' : pick(['a', 'k']);
+  if (a >= 10000) return exoRetrouver(ex);
+  const e = quoi === 'a' ? `? ÷ ${k} = ${num(r)}` : `${num(a)} ÷ ? = ${num(r)}`;
+  const Q1 = quoi === 'a' ? Qc('Quelle opération permet de retrouver le nombre de départ ?', `$${num(r)} * ${k}$`, [`$${num(r)} ÷ ${k}$`, `$${num(r)} * ${k}$`], { aide: 'La multiplication et la division sont deux opérations réciproques.', pourquoi: `Le nombre caché a été divisé par $${k}$. Pour le retrouver, je multiplie le résultat par $${k}$.`, defaut: 'Il faut faire le contraire de la division.' })
+    : Qc(`Dans $${num(a)}$, le chiffre des unités est $${num(a).split(',')[0].at(-1)}$. Que devient-il dans $${num(r)}$ ?`, `Le chiffre des ${DEVIENT[k]}`, Object.values(DEVIENT).map(s => `Le chiffre des ${s}`), { aide: 'Compare la place de la virgule dans les deux nombres.', pourquoi: `La virgule s’est décalée ${k === 10 ? 'd’un rang' : `de $${ZERO[k]}$ rangs`} vers la gauche. Le chiffre des unités est devenu le chiffre des ${DEVIENT[k]}.`, defaut: 'Compte les rangs un par un.' });
+  const sol = quoi === 'a' ? a : k;
+  const fin = Qn('Quel est le nombre caché ?', sol, { erreurs: quoi === 'a' ? [[fix(r / k), 'Le nombre de départ est plus grand que le résultat.']] : [], aide: quoi === 'a' ? `Calcule $${num(r)} * ${k}$.` : 'Choisis entre $10$, $100$ et $1000$.', pourquoi: `Vérification : $${num(a)} ÷ ${k} = ${num(r)}$.`, defaut: 'Remplace le point d’interrogation par ta réponse et vérifie l’égalité.' });
+  return { cle: [cle(a, k)], enonce: `<p>Trouve le nombre caché dans l’égalité $${e}$.</p>`, etapes: [Q1, fin], seul: [fin], copie: [`$${e}$`, ...(quoi === 'a' ? [`$${num(r)} * ${k} = ${num(a)}$`] : []), box(`Le nombre caché est $${num(sol)}$.`)] };
+}
+
+/* ---------- 5. Division décimale ---------- */
+function exoDecimale(niveau, ex) {
+  let a, b, dec;
+  if (niveau === 1) { b = ex ? 3 : R(3, 9); const q = ex ? 18.4 : chance(.6) ? R(21, 299) / 10 : R(111, 899) / 100; a = fix(b * q); dec = num(q).split(',')[1]?.length || 0; if (!dec || (num(a).split(',')[1] || '').length !== dec) return exoDecimale(niveau, ex); }
+  else if (niveau === 2) { b = ex ? 4 : pick([2, 4, 5, 6, 8]); const q = ex ? 5.75 : pick([R(11, 99) / 10, R(111, 999) / 100]); a = fix(b * q); const da = (num(a).split(',')[1] || '').length; dec = (num(q).split(',')[1] || '').length; if (da >= dec || a < 3) return exoDecimale(niveau, ex); }
+  else { b = ex ? 7 : pick([3, 6, 7, 9]); a = ex ? 25 : chance(.6) ? R(11, 80) : R(11, 199) / 10; dec = 2; if (Number.isInteger(fix(a * 100 / b)) || a < b) return exoDecimale(niveau, ex); }
+  const D = division(a, b, dec), q = D.quotient, calc = `${num(a)} ÷ ${b}`;
+  const estim = Math.floor(a / b), titre = `<p>Pose et effectue la division décimale de $${num(a)}$ par $${b}$.`;
+  if (niveau === 3) {
+    const arr = Math.round(q * 100 % 10) >= 5 ? fix(Math.floor(fix(q * 10)) / 10 + .1) : fix(Math.floor(fix(q * 10)) / 10), c = Math.round(q * 100) % 10;
+    const fin = Qn(`Quel est l’arrondi au dixième de $${calc}$ ?`, arr, { erreurs: [[c >= 5 ? fix(arr - .1) : fix(arr + .1), `Le chiffre des centièmes est $${c}$. Relis la règle des arrondis.`], [q, 'Garde un seul chiffre après la virgule.']], aide: 'Si le chiffre des centièmes est 0, 1, 2, 3 ou 4, on garde le chiffre des dixièmes. Sinon, on lui ajoute 1.', pourquoi: `Le chiffre des centièmes est $${c}$, donc $${calc} ≈ ${num(arr)}$.`, defaut: 'Regarde le chiffre des centièmes.' });
+    return {
+      cle: [cle(a, b)], enonce: `${titre} Calcule le quotient jusqu’aux centièmes, puis donne son arrondi au dixième.</p>`,
+      etapes: [...etapesPose(D), fin], seul: [Qn('Quel quotient obtiens-tu en t’arrêtant aux centièmes ?', q, { pourquoi: `Le reste n’est pas 0, donc $${num(q)}$ est une valeur approchée du quotient.`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' }), fin],
+      copie: [poser(D), `$${calc} ≈ ${num(q)}$`, box(`L’arrondi au dixième est $${num(arr)}$.`)]
+    };
+  }
+  const sansVirgule = +num(q).replace(',', '');
+  return {
+    cle: [cle(a, b)], enonce: `${titre} Donne la valeur exacte du quotient.</p>`,
+    etapes: [Qc('Entre quels nombres entiers se trouve le quotient ?', `Entre $${estim}$ et $${estim + 1}$`, shuffle([`Entre $${estim}$ et $${estim + 1}$`, `Entre $${estim * 10}$ et $${estim * 10 + 10}$`, ...(estim > 9 ? [`Entre $${Math.floor(estim / 10)}$ et $${Math.floor(estim / 10) + 1}$`] : [`Entre $${estim + 3}$ et $${estim + 4}$`])]), { aide: `Cherche combien de fois $${b}$ est contenu dans la partie entière, qui est $${Math.floor(a)}$.`, pourquoi: `$${b} * ${estim} = ${b * estim}$ et $${b} * ${estim + 1} = ${b * (estim + 1)}$. Je sais maintenant où sera la virgule.`, defaut: `Multiplie chaque nombre par $${b}$ et compare avec $${num(a)}$.` }), ...etapesPose(D)],
+    seul: [Qn(`Combien vaut $${calc}$ ?`, q, { erreurs: [[sansVirgule, 'Tu as oublié la virgule au quotient.'], [estim, 'La division n’est pas terminée. Abaisse le chiffre des dixièmes ou ajoute un zéro.']], pourquoi: `Vérification : $${b} * ${num(q)} = ${num(a)}$.`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' })],
+    copie: [poser(D), `$${calc} = $ ${box(`$${num(q)}$`)}`, `Vérification : $${b} * ${num(q)} = ${num(a)}$`]
+  };
+}
+
+/* ---------- 6. Nombres cachés ---------- */
+function exoProduit(ex) {
+  const b = ex ? 5 : chance(.8) ? R(3, 9) : pick([2, 4, 5]), dec = !ex && [2, 4, 5].includes(b) && chance(.5);
+  const x = ex ? 16 : dec ? pick([1.5, 2.5, 3.5, 4.5, 5.5, 7.5]) : R(6, 25), t = fix(b * x), avant = ex ? true : chance(.5);
+  const e = avant ? `${b} * ? = ${num(t)}` : `? * ${b} = ${num(t)}`, calc = `$${num(t)} ÷ ${b}$`;
+  const fin = Qn('Quel est le nombre caché ?', x, { erreurs: [[fix(t * b), 'Tu as multiplié. Le nombre caché est plus petit que le total.'], [fix(t - b), 'Tu as soustrait. Les parts sont égales : pense à une division.']], aide: `Calcule ${calc}.`, pourquoi: `${calc.slice(0, -1)} = ${num(x)}$. Vérification : $${b} * ${num(x)} = ${num(t)}$.`, defaut: `Quand tu multiplies ta réponse par $${b}$, tu dois obtenir $${num(t)}$.` });
+  const bon = ex ? 1 : R(1, 2), sch = [barres({ haut: num(t), cases: repete('?', b) }), barres({ haut: '?', cases: repete(num(t), b) })];
+  if (bon === 2) sch.reverse();
+  return {
+    cle: [cle(t, b), cle(t, x)], enonce: `<p>Trouve le nombre caché dans l’égalité $${e}$.</p>`,
+    etapes: [
+      Qc(`Quel schéma en barres correspond à l’égalité ?<div class="deux"><figure><figcaption>Schéma $1$</figcaption>${sch[0]}</figure><figure><figcaption>Schéma $2$</figcaption>${sch[1]}</figure></div>`, `Le schéma $${bon}$`, ['Le schéma $1$', 'Le schéma $2$'], { aide: `L’égalité dit que $${b}$ parts égales font $${num(t)}$ en tout.`, pourquoi: `$${b}$ parts égales valent $${num(t)}$ en tout. Le nombre caché est la valeur d’une part.`, defaut: `Le total est $${num(t)}$.` }),
+      Qc('Quelle opération donne le nombre caché ?', calc, shuffle([calc, `$${num(t)} * ${b}$`, `$${num(t)} - ${b}$`]), { aide: 'La multiplication et la division sont deux opérations réciproques.', pourquoi: `Je connais le total et le nombre de parts. Je divise : ${calc}.`, defaut: 'On cherche la valeur d’une part.' }), fin],
+    seul: [fin], copie: [`$${e}$`, `$${num(t)} ÷ ${b} = ${num(x)}$`, box(`Le nombre caché est $${num(x)}$.`), `Vérification : $${b} * ${num(x)} = ${num(t)}$`]
+  };
+}
+function exoPartage(ex) {
+  const b = ex ? 4 : R(3, 9), q = ex ? 15 : R(6, 20), t = b * q, total = ex ? true : chance(.6);
+  if (b === q) return exoPartage(ex);
+  const e = total ? `? ÷ ${b} = ${q}` : `${t} ÷ ? = ${q}`, sol = total ? t : b, bon = total ? `$${q} * ${b}$` : `$${t} ÷ ${q}$`;
+  const schema = total ? barres({ haut: '?', cases: repete(String(q), b), bas: `${b} parts de ${q}` }) : barres({ haut: String(t), cases: [q, '…', q].map(String), bas: `? parts de ${q}` });
+  const fin = Qn('Quel est le nombre caché ?', sol, { erreurs: total ? [[fix(q / b), 'Le nombre caché est le total. Il est plus grand que chaque part.']] : [[t * q, 'Le nombre caché est un nombre de parts. Il est plus petit que le total.']], aide: `Calcule ${bon}.`, pourquoi: `${bon.slice(0, -1)} = ${sol}$. Vérification : $${t} ÷ ${b} = ${q}$.`, defaut: 'Remplace le point d’interrogation par ta réponse et vérifie l’égalité.' });
+  return {
+    cle: [cle(t, b), cle(t, q)], enonce: `<p>Trouve le nombre caché dans l’égalité $${e}$.</p>`,
+    etapes: [
+      Qc(`${schema}Que représente le nombre caché ?`, total ? 'Le total' : NBPARTS, ['Le total', PART, NBPARTS], { aide: 'Dans une division, le total est écrit en premier. Il est divisé par l’autre nombre.', pourquoi: total ? `Le nombre caché est partagé en $${b}$ parts de $${q}$. C’est le total.` : `Le total $${t}$ est partagé en parts de $${q}$. Le nombre caché est le nombre de parts.`, defaut: 'Lis le schéma en barres.' }),
+      Qc('Quelle opération donne le nombre caché ?', bon, shuffle(total ? [bon, `$${q} ÷ ${b}$`, `$${q} + ${b}$`] : [bon, `$${t} * ${q}$`, `$${t} - ${q}$`]), { aide: total ? 'Une même quantité se répète.' : 'On cherche combien de parts on peut faire.', pourquoi: total ? `Il y a $${b}$ parts de $${q}$, donc je multiplie : ${bon}.` : `Je cherche combien il y a de parts de $${q}$ dans $${t}$, donc je divise : ${bon}.`, defaut: 'Regarde le schéma en barres.' }), fin],
+    seul: [fin], copie: [`$${e}$`, `${bon.slice(0, -1)} = ${sol}$`, box(`Le nombre caché est $${sol}$.`), `Vérification : $${t} ÷ ${b} = ${q}$`]
+  };
+}
+function exoBalance(ex) {
+  const k = ex ? 3 : R(2, 6), x = ex ? 150 : R(3, 24) * 10, c = ex ? 50 : pick([20, 50, 100, 150, 200]), t = k * x + c;
+  if (c === x) return exoBalance(ex);
+  const Q1 = Qn(`On enlève $${c}$ g de chaque côté. La balance reste en équilibre. Quelle masse reste-t-il à droite, en grammes ?`, t - c, { aide: `Calcule $${t} - ${c}$.`, pourquoi: `$${t} - ${c} = ${t - c}$. Il reste $${k}$ boîtes à gauche et $${t - c}$ g à droite.${balance(k, 0, t - c)}`, defaut: 'Refais la soustraction.' });
+  const Q2 = Qn('Quelle est la masse d’une boîte, en grammes ?', x, { erreurs: [[t - c, `C’est la masse des $${k}$ boîtes ensemble.`]], aide: `Les $${k}$ boîtes ont la même masse et pèsent $${t - c}$ g en tout. Fais une division.`, pourquoi: `$${t - c} ÷ ${k} = ${x}$. Vérification : $${k} * ${x} + ${c} = ${t}$.`, defaut: `Vérifie : $${k}$ boîtes et $${c}$ g doivent peser $${t}$ g.` });
+  return {
+    cle: [cle(t - c, k)], enonce: `<p>La balance est en équilibre. Les $${k}$ boîtes ont la même masse. Quelle est la masse d’une boîte ?</p>${balance(k, c, t)}`,
+    etapes: [Qc('Que peut-on dire des deux plateaux ?', 'Ils portent la même masse.', ['Ils portent la même masse.', 'Le plateau de droite est plus lourd.', 'On ne peut rien dire.'], { aide: 'Regarde si la balance penche.', pourquoi: `La balance est en équilibre. Les $${k}$ boîtes et la masse de $${c}$ g pèsent donc $${t}$ g en tout.`, defaut: 'La balance ne penche d’aucun côté.' }), Q1, Q2],
+    seul: [Q2], copie: [`$${t} - ${c} = ${t - c}$`, `$${t - c} ÷ ${k} = ${x}$`, box(`Une boîte pèse $${x}$ g.`), `Vérification : $${k} * ${x} + ${c} = ${t}$`]
+  };
+}
+
+/* ---------- 7. Problèmes ---------- */
+const INTERPRETE = ['Le quotient', 'Le quotient plus 1', 'Le reste', 'Le diviseur moins le reste'];
+function exoReste(ex) {
+  const cas = ex ? 1 : R(0, 3), b = ex ? 24 : pick([6, 8, 12, 15, 20, 24, 25, 30]), q = ex ? 13 : b < 10 ? R(21, 98) : R(11, 39), r = ex ? 9 : R(2, b - 2), a = b * q + r;
+  const d = pick([['roses', 'bouquet', 'bouquets', 'Un fleuriste a', 'Il prépare des bouquets de'], ['stylos', 'boîte', 'boîtes', 'Un magasin a', 'Il range ces stylos dans des boîtes de'], ['cartes', 'paquet', 'paquets', 'Un club a', 'Il fait des paquets de']]);
+  const [obj, un, des, debut, action] = d, f = un !== 'paquet' && un !== 'bouquet', deObj = de(obj);
+  const enonce = [
+    `${debut} $${a}$ ${obj}. ${action} $${b}$ ${obj}. Combien de ${des} ${f ? 'complètes' : 'complets'} peut-il faire ?`,
+    `$${a}$ élèves partent en sortie. Dans chaque car, il y a $${b}$ places pour les élèves. Combien de cars faut-il réserver ?`,
+    `${debut} $${a}$ ${obj}. ${action} $${b}$ ${obj}. Combien ${deObj} restera-t-il à la fin ?`,
+    `${debut} $${a}$ ${obj}. ${action} $${b}$ ${obj}. Combien ${deObj} manque-t-il pour faire ${f ? 'une' : 'un'} ${un} ${f ? 'complète' : 'complet'} de plus ?`][cas];
+  const rep = [q, q + 1, r, b - r][cas];
+  const phrase = [`Il peut faire $${q}$ ${des} ${f ? 'complètes' : 'complets'}.`, `Il faut réserver $${q + 1}$ cars.`, `Il restera $${r}$ ${obj}.`, `Il manque $${b - r}$ ${obj}.`][cas];
+  const raison = [`Le quotient est le nombre de ${des} ${f ? 'complètes' : 'complets'}.`, `$${q}$ cars sont pleins et il reste $${r}$ élèves. Il faut un car de plus pour eux.`, `Le reste est le nombre ${deObj} qui ne sont dans ${f ? 'aucune' : 'aucun'} ${un}.`, `Il reste $${r}$ ${obj} et il en faut $${b}$ : $${b} - ${r} = ${b - r}$.`][cas];
+  const D = division(a, b);
+  const fin = Qn('Quelle est la réponse au problème ?', rep, { erreurs: cas === 1 ? [[q, `Il resterait $${r}$ élèves sans place.`]] : cas === 3 ? [[r, `C’est le nombre ${deObj} qui restent. On demande combien il en manque.`]] : cas === 0 ? [[q + 1, `${f ? 'La dernière' : 'Le dernier'} ne serait pas ${f ? 'complète' : 'complet'}.`], [r, 'Tu as donné le reste.']] : [[q, `Tu as donné le nombre de ${des}.`]], aide: 'Relis la question et utilise le quotient ou le reste.', pourquoi: `${raison} ${phrase}`, defaut: 'Pose la division, puis relis la question.' });
+  return {
+    cle: [cle(a, b)], enonce: `<p>${enonce}</p>`,
+    etapes: [
+      Qn(`Pose la division euclidienne de $${a}$ par $${b}$ sur ton cahier. Quel est le quotient ?`, q, { aide: b > 9 ? `Voici des multiples de $${b}$ : ${multiples(b)}.` : `Utilise la table de $${b}$.`, pourquoi: poser(D) + `Le quotient est $${q}$.`, defaut: 'Vérifie chaque soustraction.' }),
+      Qn('Quel est le reste ?', r, { aide: `Le reste doit être plus petit que $${b}$.`, pourquoi: egalite(a, b, q, r) + ` et $${r} < ${b}$.`, defaut: 'Refais la dernière soustraction.' }),
+      Qc('Qu’est-ce qui répond à la question ?', INTERPRETE[cas], INTERPRETE, { aide: 'Imagine la situation. Demande-toi à quoi correspond ce qui reste.', pourquoi: raison, defaut: 'Relis bien la question de l’énoncé.' }), fin],
+    seul: [fin], copie: [poser(D), egalite(a, b, q, r), ...(cas === 1 ? [`$${q} + 1 = ${q + 1}$`] : cas === 3 ? [`$${b} - ${r} = ${b - r}$`] : []), box(phrase)]
+  };
+}
+function exoPrix(ex) {
+  const n = ex ? 6 : R(3, 9), cas = ex ? 0 : R(0, 3), [mn, mx] = [[120, 990], [60, 480], [110, 900], [75, 450]][cas];
+  const v = ex ? 4.35 : R(mn, mx) / 100, t = fix(n * v), u = [' €', ' m', ' kg', ' L'][cas];
+  if (!ex && (Number.isInteger(v) || n > 8 && cas === 3)) return exoPrix(ex);
+  const val = x => cas === 0 ? euros(x) : `$${num(x)}$${u}`;
+  const enonce = [`$${n}$ cahiers identiques coûtent ${val(t)} en tout. Quel est le prix d’un cahier ?`, `Une ficelle de ${val(t)} est coupée en $${n}$ morceaux de même longueur. Quelle est la longueur d’un morceau ?`, `$${n}$ sacs identiques pèsent ${val(t)} en tout. Quelle est la masse d’un sac ?`, `On verse ${val(t)} d’eau dans $${n}$ carafes. Chaque carafe reçoit la même quantité. Quelle quantité d’eau y a-t-il dans une carafe ?`][cas];
+  const phrase = [`Un cahier coûte ${val(v)}.`, `Un morceau mesure ${val(v)}.`, `Un sac pèse ${val(v)}.`, `Il y a ${val(v)} d’eau dans une carafe.`][cas], unite = ['en euros', 'en mètres', 'en kilogrammes', 'en litres'][cas], D = division(t, n, num(v).split(',')[1].length), calc = `$${num(t)} ÷ ${n}$`;
+  const fin = Qn(`Quelle est la réponse au problème, ${unite} ?`, v, { erreurs: [[+num(v).replace(',', ''), 'Tu as oublié la virgule au quotient.']], aide: `Pose la division décimale de $${num(t)}$ par $${n}$ sur ton cahier.`, pourquoi: `${poser(D)}${calc.slice(0, -1)} = ${num(v)}$. ${phrase}`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' });
+  const estim = Math.floor(v);
+  return {
+    cle: [cle(t, n)], enonce: `<p>${enonce}</p>`,
+    etapes: [Qc('Quel calcul faut-il faire ?', calc, shuffle([calc, `$${num(t)} * ${n}$`, `$${num(t)} - ${n}$`]), { aide: 'On connaît le total et le nombre de parts égales.', pourquoi: `Je cherche la valeur d’une part, donc je fais une division : ${calc}.${barres({ haut: classes(num(t)) + u, cases: repete('?', n) })}`, defaut: 'Les parts sont égales et leur total est connu.' }),
+      Qc('Quel est un ordre de grandeur du résultat ?', `Entre $${estim}$ et $${estim + 1}$`, shuffle([`Entre $${estim}$ et $${estim + 1}$`, `Entre $${estim * 10 + 10}$ et $${estim * 10 + 20}$`, `Entre $${estim + 4}$ et $${estim + 5}$`]), { aide: `Multiplie chaque nombre par $${n}$ et compare avec $${num(t)}$.`, pourquoi: `$${n} * ${estim} = ${n * estim}$ et $${n} * ${estim + 1} = ${n * (estim + 1)}$. Le résultat est entre $${estim}$ et $${estim + 1}$.`, defaut: `Multiplie chaque nombre par $${n}$.` }), fin],
+    seul: [fin], copie: [poser(D), `${calc.slice(0, -1)} = ${num(v)}$`, box(phrase)]
+  };
+}
+function exoDeuxEtapes(ex) {
+  const n = ex ? 4 : R(3, 8), v = ex ? 9.5 : R(21, 119) / 10, tot = fix(n * v), cas = ex ? 0 : R(0, 2), nom = ex ? 'Inès' : pick(PRENOMS);
+  if (!ex && Number.isInteger(v)) return exoDeuxEtapes(ex);
+  let l1, r1, phrase, enonce, q1, unite = 'en euros';
+  if (cas === 0) { const billet = tot < 20 ? 20 : tot < 50 ? 50 : 100, rendu = fix(billet - tot); if (rendu <= 0) return exoDeuxEtapes(ex);
+    enonce = `${nom} achète $${n}$ livres au même prix et paie avec un billet de $${billet}$ €. On lui rend ${euros(rendu)}. Quel est le prix d’un livre ?`; q1 = 'Quel est le prix des livres en tout, en euros ?'; l1 = `${billet} - ${num(rendu)}`; phrase = `Un livre coûte ${euros(v)}.`; }
+  if (cas === 1) { const p = fix(Math.min(tot - 1, R(30, 150) / 10)), g = fix(tot - p); if (p < 1) return exoDeuxEtapes(ex);
+    enonce = `$${n}$ amis achètent des pizzas pour ${euros(g)} et des boissons pour ${euros(p)}. Ils partagent équitablement la dépense. Combien chaque ami paie-t-il ?`; q1 = 'Quelle est la dépense totale, en euros ?'; l1 = `${num(g)} + ${num(p)}`; phrase = `Chaque ami paie ${euros(v)}.`; }
+  if (cas === 2) { const c = fix(R(5, 40) / 10); enonce = `Un ruban mesure $${num(fix(tot + c))}$ m. On enlève un morceau abîmé de $${num(c)}$ m, puis on coupe le reste en $${n}$ morceaux de même longueur. Quelle est la longueur d’un morceau ?`; q1 = 'Quelle longueur de ruban reste-t-il après avoir enlevé le morceau abîmé, en mètres ?'; l1 = `${num(fix(tot + c))} - ${num(c)}`; phrase = `Un morceau mesure $${num(v)}$ m.`; unite = 'en mètres'; }
+  const D = division(tot, n, 1);
+  const fin = Qn(`Quelle est la réponse au problème, ${unite} ?`, v, { erreurs: [[tot, 'C’est le résultat de la première étape. Il reste un partage à faire.']], aide: `Il faut maintenant partager $${num(tot)}$ en $${n}$ parts égales.`, pourquoi: `${poser(D)}$${num(tot)} ÷ ${n} = ${num(v)}$. ${phrase}`, defaut: 'Vérifie les deux calculs.' });
+  return {
+    cle: [cle(tot, n)], enonce: `<p>${enonce}</p>`,
+    etapes: [Qc('Peut-on faire la division tout de suite ?', 'Non, il faut d’abord un autre calcul.', ['Oui, on a déjà le total à partager.', 'Non, il faut d’abord un autre calcul.'], { aide: 'Cherche dans l’énoncé la quantité à partager en parts égales.', pourquoi: 'La quantité à partager n’est pas écrite dans l’énoncé. Je la calcule d’abord.', defaut: 'La quantité à partager est-elle écrite dans l’énoncé ?' }),
+      Qn(q1, tot, { aide: `Calcule $${l1}$.`, pourquoi: `$${l1} = ${num(tot)}$.`, defaut: 'Aligne bien les virgules et refais le calcul.' }), fin],
+    seul: [fin], copie: [`$${l1} = ${num(tot)}$`, `$${num(tot)} ÷ ${n} = ${num(v)}$`, box(phrase)]
+  };
+}
+
+/* =====================================================================
+   5. LES SEPT PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => /^<svg/.test(l) ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'sens', onglet: 'Partager', titre: 'Choisir la division', desc: 'Reconnaître un partage en parts égales et faire la différence avec les autres opérations.',
+    retenir: 'Je fais une division quand je connais le total et que les parts sont égales. Je cherche soit la valeur d’une part, soit le nombre de parts.',
+    niveaux: ['Valeur ou nombre de parts ?', 'Quelle opération ?'], gen: (n, ex) => [exoSens, exoOperation][n - 1](ex),
+    cours: () => cadre('À quoi sert une division ?', '<p>Une division sert à partager un total en parts égales. Il y a deux situations.</p><ul><li>Je connais le nombre de parts et je cherche <strong>la valeur d’une part</strong>.</li><li>Je connais la valeur d’une part et je cherche <strong>le nombre de parts</strong>.</li></ul>') +
+      '<p>On partage équitablement $30$ images entre $5$ enfants.</p>' + barres({ haut: '30 images', cases: repete('?', 5), bas: '5 parts égales' }) +
+      seyes('Exemple 1', ['Je cherche la valeur d’une part.', '$30 ÷ 5 = 6$', box('Chaque enfant reçoit $6$ images.')]) +
+      '<p>On range $30$ images dans des enveloppes de $10$ images.</p>' + barres({ haut: '30 images', cases: ['10', '…', '10'], bas: '? parts de 10 images' }) +
+      seyes('Exemple 2', ['Je cherche le nombre de parts.', '$30 ÷ 10 = 3$', box('On remplit $3$ enveloppes.')]) +
+      cadre('Propriété', '<p>La multiplication et la division sont deux opérations réciproques. Je vérifie une division avec une multiplication : $30 ÷ 5 = 6$ car $5 * 6 = 30$.</p>') +
+      attention('L’ordre compte dans une division. $30 ÷ 5$ et $5 ÷ 30$ ne sont pas égaux. On ne peut pas diviser par $0$.') },
+  { id: 'euc', onglet: 'Division euclidienne', titre: 'La division euclidienne', desc: 'Trouver un quotient et un reste, de tête ou en lisant une égalité.',
+    retenir: 'dividende = diviseur × quotient + reste. Le reste est toujours plus petit que le diviseur.',
+    niveaux: ['De tête', 'Lire une égalité', 'Est-ce la bonne égalité ?'], gen: (n, ex) => [exoTete, exoLire, exoVraie][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Effectuer la division euclidienne d’un nombre entier par un autre, c’est trouver deux nombres entiers, le <strong>quotient</strong> et le <strong>reste</strong>, tels que :</p><p><strong>dividende = diviseur × quotient + reste</strong></p><p>avec <strong>reste &lt; diviseur</strong>.</p>') +
+      '<p>On effectue la division euclidienne de $17$ par $5$.</p>' + barres({ haut: '17', cases: ['5', '5', '5'], reste: '2' }) +
+      seyes('Exemple', ['$5 * 3 = 15$ et $5 * 4 = 20$, qui dépasse $17$.', '$17 = 5 * 3 + 2$', '$2 < 5$', box('Le quotient est $3$ et le reste est $2$.')]) +
+      cadre('Vocabulaire', '<ul><li>$17$ est le dividende : c’est le nombre que l’on partage.</li><li>$5$ est le diviseur : c’est le nombre par lequel on divise.</li><li>$3$ est le quotient et $2$ est le reste.</li></ul>') +
+      attention('L’égalité $17 = 5 * 2 + 7$ est vraie, mais ce n’est pas celle de la division euclidienne, car $7 > 5$. On peut encore faire une part de $5$.') },
+  { id: 'pose', onglet: 'Poser', titre: 'Poser une division euclidienne', desc: 'Effectuer une division posée par un nombre à un chiffre, puis à deux chiffres.',
+    retenir: 'Je divise, je multiplie, je soustrais, j’abaisse le chiffre suivant. Chaque chiffre abaissé donne un chiffre au quotient, même si c’est un zéro.',
+    niveaux: ['Un diviseur à un chiffre', 'Un zéro au quotient', 'Un diviseur à deux chiffres'], gen: exoPoser,
+    cours: () => cadre('Méthode', liste(['Je prends les premiers chiffres du dividende, juste assez pour pouvoir diviser.', 'Je cherche combien de fois le diviseur est contenu dans ce nombre. J’écris ce chiffre au quotient.', 'Je multiplie, puis je soustrais.', 'J’abaisse le chiffre suivant et je recommence jusqu’au dernier chiffre.'])) +
+      '<p>On effectue la division euclidienne de $893$ par $13$. J’écris d’abord des multiples de $13$ : ' + multiples(13) + '.</p>' +
+      `<div class="figures">${[['Je divise d’abord $89$ par $13$. En $89$, il y a $6$ fois $13$, car $6 * 13 = 78$.', 0], ['J’écris $6$ au quotient. $89 - 78 = 11$. J’abaisse le $3$ et j’obtiens $113$.', 1], ['En $113$, il y a $8$ fois $13$, car $8 * 13 = 104$. J’écris $8$ au quotient. Il reste $9$.', 2]].map(([t, k]) => `<figure>${poser(division(893, 13), k)}<figcaption>${t}</figcaption></figure>`).join('')}</div>` +
+      seyes('Exemple 1', [poser(division(893, 13)), '$893 = 13 * 68 + 9$', '$9 < 13$', box('Le quotient est $68$ et le reste est $9$.')]) +
+      seyes('Exemple 2', [poser(division(618, 6)), '$618 = 6 * 103 + 0$', box('Le quotient est $103$ et le reste est $0$.')]) +
+      attention('Dans l’exemple 2, j’abaisse le $1$. En $1$, il y a $0$ fois $6$. J’écris $0$ au quotient avant d’abaisser le $8$. Sans ce zéro, on trouverait $13$, ce qui est faux.') },
+  { id: 'dix', onglet: '÷ 10 ; × 0,1', titre: 'Diviser par 10, 100 ou 1 000', desc: 'Décaler les chiffres sans poser d’opération et faire le lien avec × 0,1.',
+    retenir: 'Diviser par $10$, $100$ ou $1000$, c’est rendre le nombre $10$, $100$ ou $1000$ fois plus petit. Le chiffre des unités devient le chiffre des dixièmes, des centièmes ou des millièmes.',
+    niveaux: ['Diviser', 'Le lien avec × 0,1', 'Un nombre caché'], gen: (n, ex) => [exoDix, exoLien, exoRetrouver][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Quand on divise un nombre par $10$, $100$ ou $1000$, il devient $10$, $100$ ou $1000$ fois plus petit.</p><ul><li>Par $10$ : le chiffre des unités devient le chiffre des dixièmes.</li><li>Par $100$ : le chiffre des unités devient le chiffre des centièmes.</li><li>Par $1000$ : le chiffre des unités devient le chiffre des millièmes.</li></ul>') +
+      tableauRangs([['236,5', 236.5], ['236,5 ÷ 10', 23.65], ['236,5 ÷ 100', 2.365]]) +
+      seyes('Exemples', ['$236,5 ÷ 10 = 23,65$', '$236,5 ÷ 100 = 2,365$', '$8 ÷ 1000 = 0,008$', '$4500 ÷ 100 = 45$']) +
+      cadre('Lien avec la multiplication', '<ul><li>Multiplier par $0,1$, c’est diviser par $10$.</li><li>Multiplier par $0,01$, c’est diviser par $100$.</li><li>Multiplier par $0,001$, c’est diviser par $1000$.</li></ul>') +
+      seyes('Exemple', ['$93 * 0,01 = 93 ÷ 100$', `$93 * 0,01 = $ ${box('$0,93$')}`]) },
+  { id: 'dec', onglet: 'Division décimale', titre: 'La division décimale', desc: 'Continuer la division après la virgule, puis arrondir quand elle ne s’arrête pas.',
+    retenir: 'J’écris la virgule au quotient au moment où j’abaisse le chiffre des dixièmes. Je peux ajouter des zéros après la virgule du dividende.',
+    niveaux: ['Un nombre décimal', 'Ajouter des zéros', 'Arrondir le quotient'], gen: exoDecimale,
+    cours: () => cadre('Définition', '<p>Effectuer la division décimale de deux nombres, c’est trouver la valeur exacte ou une valeur approchée de leur quotient.</p>') +
+      cadre('Méthode', liste(['Je divise d’abord la partie entière.', 'J’écris la virgule au quotient au moment où j’abaisse le chiffre des dixièmes.', 'Je continue. S’il n’y a plus de chiffre à abaisser, j’ajoute un zéro après la virgule du dividende.', 'Je m’arrête quand le reste est $0$ ou quand j’ai assez de chiffres.'])) +
+      seyes('Exemple 1', [poser(division(75.8, 4, 2)), `$75,8 ÷ 4 = $ ${box('$18,95$')}`, 'Vérification : $4 * 18,95 = 75,8$']) +
+      '<p>Dans l’exemple 1, le zéro gris a été ajouté : $75,8 = 75,80$. La division s’arrête, donc $18,95$ est la valeur exacte du quotient.</p>' +
+      seyes('Exemple 2', ['Je calcule $4,9 ÷ 9$ jusqu’aux centièmes.', poser(division(4.9, 9, 2)), '$4,9 ÷ 9 ≈ 0,54$', box('L’arrondi au dixième est $0,5$.')]) +
+      '<p>Dans l’exemple 2, il reste toujours $4$ : la division ne s’arrête jamais. Je donne une valeur approchée. Le chiffre des centièmes est $4$, donc je garde le chiffre des dixièmes.</p>' +
+      attention('Avant de poser, je cherche entre quels nombres entiers se trouve le quotient. $4 * 18 = 72$ et $4 * 19 = 76$, donc $75,8 ÷ 4$ est entre $18$ et $19$. Cela permet de vérifier la virgule.') },
+  { id: 'cache', onglet: 'Nombres cachés', titre: 'Trouver un nombre caché', desc: 'Utiliser un schéma en barres ou une balance pour retrouver un nombre.',
+    retenir: 'Je fais un schéma en barres pour voir si le nombre caché est le total, la valeur d’une part ou le nombre de parts. Je vérifie toujours en remplaçant.',
+    niveaux: ['Dans un produit', 'Dans un partage', 'Avec une balance'], gen: (n, ex) => [exoProduit, exoPartage, exoBalance][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je fais un schéma en barres.', 'Je repère ce que représente le nombre caché.', 'Je choisis l’opération et je calcule.', 'Je vérifie en remplaçant le nombre caché par ma réponse.'])) +
+      '<p>Je cherche le nombre caché dans $4 * ? = 52$.</p>' + barres({ haut: '52', cases: repete('?', 4) }) +
+      seyes('Exemple 1', ['Le nombre caché est la valeur d’une part.', '$52 ÷ 4 = 13$', box('Le nombre caché est $13$.'), 'Vérification : $4 * 13 = 52$']) +
+      '<p>Je cherche le nombre caché dans $? ÷ 3 = 11$.</p>' + barres({ haut: '?', cases: repete('11', 3) }) +
+      seyes('Exemple 2', ['Le nombre caché est le total.', '$11 * 3 = 33$', box('Le nombre caché est $33$.'), 'Vérification : $33 ÷ 3 = 11$']) +
+      cadre('Avec une balance', '<p>Une balance en équilibre porte la même masse des deux côtés. Si j’enlève la même masse de chaque côté, elle reste en équilibre.</p>') +
+      balance(2, 100, 460) + seyes('Exemple 3', ['$460 - 100 = 360$', '$360 ÷ 2 = 180$', box('Une boîte pèse $180$ g.'), 'Vérification : $2 * 180 + 100 = 460$']) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes de partage', desc: 'Interpréter le quotient et le reste, partager un prix ou une longueur, enchaîner deux calculs.',
+    retenir: 'Après une division euclidienne, je relis la question. La réponse peut être le quotient, le quotient plus $1$, le reste, ou ce qu’il manque pour finir une part.',
+    niveaux: ['Utiliser le reste', 'Partager un nombre décimal', 'En deux étapes'], gen: (n, ex) => [exoReste, exoPrix, exoDeuxEtapes][n - 1](ex),
+    cours: () => cadre('Quelle division choisir ?', '<ul><li>On compte des objets que l’on ne peut pas couper : je fais une <strong>division euclidienne</strong>.</li><li>On partage un prix, une longueur ou une masse : je fais une <strong>division décimale</strong>.</li></ul>') +
+      '<p>Un fleuriste a reçu $260$ roses. Il prépare des corbeilles de $12$ roses chacune. Combien de corbeilles peut-il préparer ?</p>' +
+      seyes('Exemple 1', [poser(division(260, 12)), '$260 = 12 * 21 + 8$', '$8 < 12$', box('Il peut préparer $21$ corbeilles.')]) +
+      cadre('Relire la question', '<p>Avec les mêmes roses, la réponse change selon la question.</p><ul><li>Combien de roses reste-t-il ? Il en reste $8$. C’est le reste.</li><li>Combien de roses manque-t-il pour faire une corbeille de plus ? $12 - 8 = 4$, donc il en manque $4$.</li><li>Combien de vases de $12$ roses faut-il pour ranger toutes les roses ? $21 + 1 = 22$, donc il en faut $22$.</li></ul>') +
+      '<p>$5$ places de concert identiques coûtent $71$ €. Quel est le prix d’une place ?</p>' +
+      seyes('Exemple 2', [poser(division(71, 5, 1)), '$71 ÷ 5 = 14,2$', box('Une place coûte $14,20$ €.')]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const DS = {
+  A: [
+    { titre: 'Quotient et reste sans poser', intro: '', qs: [
+      pt(1, Qn('On effectue de tête la division euclidienne de $59$ par $8$. Quel est le quotient ?', 7), ['$59 = 8 * 7 + 3$', box('Le quotient est $7$.')]),
+      pt(1, Qn('Quel est le reste de cette division ?', 3), ['$3 < 8$', box('Le reste est $3$.')]),
+      pt(1, Qn('On sait que $1273 = 45 * 28 + 13$. Quel est le quotient de la division euclidienne de $1273$ par $45$ ?', 28), ['$1273 = 45 * 28 + 13$ et $13 < 45$', box('Le quotient est $28$.')]),
+      pt(1, Qn('Avec la même égalité, quel est le reste de la division euclidienne de $1273$ par $28$ ?', 13), ['$1273 = 28 * 45 + 13$ et $13 < 28$', box('Le reste est $13$.')])] },
+    { titre: 'Poser des divisions', intro: '<p>Pose et effectue chaque division sur ta feuille.</p>', qs: [
+      pt(1, Qn('Division euclidienne de $935$ par $4$. Quel est le quotient ?', 233), [poser(division(935, 4)), '$935 = 4 * 233 + 3$', box('Le quotient est $233$.')]),
+      pt(.5, Qn('Quel est le reste de cette division ?', 3), ['$3 < 4$', box('Le reste est $3$.')]),
+      pt(1, Qn('Division euclidienne de $868$ par $21$. Quel est le quotient ?', 41), [poser(division(868, 21)), '$868 = 21 * 41 + 7$', box('Le quotient est $41$.')]),
+      pt(.5, Qn('Quel est le reste de cette division ?', 7), ['$7 < 21$', box('Le reste est $7$.')]),
+      pt(2, Qn('Division décimale de $47,4$ par $6$. Quelle est la valeur exacte du quotient ?', 7.9), [poser(division(47.4, 6, 1)), `$47,4 ÷ 6 = $ ${box('$7,9$')}`])] },
+    { titre: 'Diviser sans poser', intro: '<p>Calcule.</p>', qs: [
+      pt(1, Qn('$58,3 ÷ 10$', 5.83), [`$58,3 ÷ 10 = $ ${box('$5,83$')}`]),
+      pt(1, Qn('$640 ÷ 1000$', .64), ['$640 ÷ 1000 = 0,640$', box('$0,64$')]),
+      pt(1, Qn('$7,2 ÷ 100$', .072), [`$7,2 ÷ 100 = $ ${box('$0,072$')}`])] },
+    { titre: 'Nombres cachés', intro: '', qs: [
+      pt(1, Qn('Trouve le nombre caché dans l’égalité $9 * ? = 117$.', 13), ['$117 ÷ 9 = 13$', box('Le nombre caché est $13$.')]),
+      pt(1, Qn('Trouve le nombre caché dans l’égalité $? ÷ 4 = 17$.', 68), ['$17 * 4 = 68$', box('Le nombre caché est $68$.')]),
+      pt(2, Qn(`La balance est en équilibre. Les $3$ boîtes ont la même masse. Quelle est la masse d’une boîte, en grammes ?`, 240, { figure: balance(3, 160, 880) }), ['$880 - 160 = 720$', '$720 ÷ 3 = 240$', box('Une boîte pèse $240$ g.')])] },
+    { titre: 'La sortie au musée', intro: '<p>$214$ élèves vont au musée. Chaque car a $48$ places pour les élèves.</p>', qs: [
+      pt(2, Qn('Combien de cars faut-il réserver ?', 5), [poser(division(214, 48)), '$214 = 48 * 4 + 22$', '$4$ cars sont pleins et il reste $22$ élèves.', '$4 + 1 = 5$', box('Il faut réserver $5$ cars.')]),
+      pt(1, Qn('Combien de places seront vides dans le dernier car ?', 26), ['$48 - 22 = 26$', box('Il y aura $26$ places vides.')]),
+      pt(1, Qn('Au musée, le professeur achète $8$ guides identiques pour $26$ €. Quel est le prix d’un guide, en euros ?', 3.25), [poser(division(26, 8, 2)), '$26 ÷ 8 = 3,25$', box('Un guide coûte $3,25$ €.')])] }
+  ],
+  B: [
+    { titre: 'La copie de Nora', intro: `<p>Nora a effectué deux divisions euclidiennes. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Division de $75$ par $8$</th><td>Le quotient est $8$ et le reste est $11$.</td></tr><tr><th>Division de $816$ par $8$</th><td>Le quotient est $12$ et le reste est $0$.</td></tr></table></div>`, qs: [
+      pt(1, Qc('Comment voit-on que la première réponse est fausse ?', 'Le reste est plus grand que le diviseur.', ['Le reste est plus grand que le quotient.', 'Le reste est plus grand que le diviseur.', 'Le reste n’est pas égal à $0$.']), ['$11 > 8$', box('Le reste est plus grand que le diviseur.')]),
+      pt(1, Qn('Quel est le quotient de la division euclidienne de $75$ par $8$ ?', 9), ['$75 = 8 * 9 + 3$', box('Le quotient est $9$.')]),
+      pt(1, Qn('Quel est le reste de cette division ?', 3), ['$3 < 8$', box('Le reste est $3$.')]),
+      pt(1, Qn('Pose la division euclidienne de $816$ par $8$. Quel est le quotient ?', 102), [poser(division(816, 8)), 'Nora a oublié le zéro au quotient.', box('Le quotient est $102$.')])] },
+    { titre: 'Les rubans', intro: '<p>Un ruban rouge de $31,2$ m est coupé en $8$ morceaux de même longueur. Un ruban vert de $135$ cm est coupé en morceaux de $15$ cm.</p>', qs: [
+      pt(1, Qc('Pour le ruban vert, que faut-il chercher ?', NBPARTS, [PART, NBPARTS, 'Le total']), ['On connaît la valeur d’une part, qui est $15$ cm.', box('On cherche le nombre de parts.')]),
+      pt(1, Qn('Combien de morceaux de ruban vert obtient-on ?', 9), ['$135 ÷ 15 = 9$', box('On obtient $9$ morceaux.')]),
+      pt(2, Qn('Quelle est la longueur d’un morceau de ruban rouge, en mètres ?', 3.9), [poser(division(31.2, 8, 1)), '$31,2 ÷ 8 = 3,9$', box('Un morceau mesure $3,9$ m.')])] },
+    { titre: 'Une division qui ne s’arrête pas', intro: '<p>Pose la division décimale de $23$ par $7$ et arrête-toi aux centièmes.</p>', qs: [
+      pt(2, Qn('Quel quotient obtiens-tu ?', 3.28), [poser(division(23, 7, 2)), box('$23 ÷ 7 ≈ 3,28$')]),
+      pt(1, Qn('Donne l’arrondi au dixième de ce quotient.', 3.3), ['Le chiffre des centièmes est $8$.', box('L’arrondi au dixième est $3,3$.')])] },
+    { titre: 'Dix, cent, mille', intro: '', qs: [
+      pt(1, Qn('Calcule $406 ÷ 100$.', 4.06), [`$406 ÷ 100 = $ ${box('$4,06$')}`]),
+      pt(1, Qn('Calcule $0,9 ÷ 10$.', .09), [`$0,9 ÷ 10 = $ ${box('$0,09$')}`]),
+      pt(1, Qn('Par quel nombre faut-il diviser $35$ pour obtenir le même résultat que $35 * 0,01$ ?', 100), ['$35 * 0,01 = 35 ÷ 100$', box('Il faut diviser par $100$.')]),
+      pt(1, Qn('Trouve le nombre caché dans l’égalité $? ÷ 1000 = 2,5$.', 2500), ['$2,5 * 1000 = 2500$', box('Le nombre caché est $2500$.')])] },
+    { titre: 'La fête du collège', intro: '<p>Pour la fête, les élèves ont préparé $350$ beignets. Ils les mettent dans des sachets de $12$.</p>', qs: [
+      pt(2, Qn('Combien de sachets complets peuvent-ils faire ?', 29), [poser(division(350, 12)), '$350 = 12 * 29 + 2$', box('Ils peuvent faire $29$ sachets complets.')]),
+      pt(.5, Qn('Combien de beignets reste-t-il ?', 2), [box('Il reste $2$ beignets.')]),
+      pt(1, Qn('Combien de beignets manque-t-il pour faire un sachet complet de plus ?', 10), ['$12 - 2 = 10$', box('Il manque $10$ beignets.')]),
+      pt(1.5, Qn('Pour la fête, on a dépensé $96,50$ € en tout, dont $11,50$ € de décorations. Le reste a servi à acheter $5$ nappes identiques. Quel est le prix d’une nappe, en euros ?', 17), ['$96,50 - 11,50 = 85$', '$85 ÷ 5 = 17$', box('Une nappe coûte $17$ €.')])] }
+  ]
+};
+/* Calculs réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([[59, 8], [1273, 45], [1273, 28], [935, 4], [868, 21], [47.4, 6], [58.3, 10], [640, 1000], [7.2, 100], [117, 9], [117, 13], [68, 4], [68, 17], [720, 3], [214, 48], [26, 8],
+  [75, 8], [816, 8], [135, 15], [31.2, 8], [23, 7], [406, 100], [0.9, 10], [35, 100], [2500, 1000], [350, 12], [85, 5]].map(([a, b]) => cle(a, b)).concat(`35 * 0,01`));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe divisions-partages-)
+   ===================================================================== */
+const PREFIXE = 'divisions-partages-', CODE = 'DIV';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Divisions et partages · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions, sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>${q.figure || ''}`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => { const nom = `<b>${'abcde'[j]})</b>`, [l, ...suite] = q.corr; return l.startsWith('<svg') ? [nom, l, ...suite] : [`${nom} ${l}`, ...suite]; })));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['posé mes divisions en alignant bien les chiffres', 'vérifié que le reste est plus petit que le diviseur', 'écrit l’égalité dividende = diviseur × quotient + reste', 'placé la virgule au quotient au bon moment', 'répondu à chaque problème par une phrase avec l’unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

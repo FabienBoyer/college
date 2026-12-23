@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 11 : Trigonométrie, longueurs et angles – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --chapeau:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.gp{display:inline-block;transform:scaleY(2);margin:0 .06em}
+.expression{font-size:1.3em;text-align:center;color:var(--encre);margin:.5em 0}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+.trous{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--maths);font-size:1.2rem;color:var(--encre)}
+.trous{gap:14px 28px}
+.trou{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.trous .frac{gap:5px}
+.trous .frac>span{padding:0 .2em 5px}
+.trous .frac>span:last-child{padding-bottom:0}
+.trous .saisie{width:3.6em;text-align:center;text-transform:uppercase;padding:.2em}
+figure{margin:10px 0}
+figure svg{display:block;width:100%;height:auto;font-family:var(--maths)}
+figure line{stroke:var(--encre);stroke-width:1.8;stroke-linecap:round}
+figure line.code{stroke:var(--faux);stroke-width:1.5}
+figure line.cote{stroke:var(--gris);stroke-width:1;marker-start:url(#fleche);marker-end:url(#fleche)}
+figure text{fill:var(--encre);text-anchor:middle;font-size:17px}
+figure .ital{font-style:italic}
+figure .mes{fill:var(--accent)}
+figure .pt{font-style:italic;font-size:19px}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;align-items:end}
+figure path{fill:none;stroke:var(--faux);stroke-width:1.5}
+.ang{position:relative;display:inline-block;padding:0 .04em}
+.ang::before{content:"";-webkit-print-color-adjust:exact;print-color-adjust:exact;position:absolute;left:4%;right:4%;top:calc(50% - .82em);height:.28em;background:currentColor;-webkit-mask:var(--chapeau) 0 0/100% 100% no-repeat;mask:var(--chapeau) 0 0/100% 100% no-repeat}
+figcaption{font-size:.9rem;color:var(--gris);margin-top:4px}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.op{color:var(--faux)}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  figure{break-inside:avoid;margin:4pt 0}
+  figure svg{width:auto;height:128pt}
+  blockquote{margin:4pt 0;padding:0 10pt}
+  .ds-exo{break-inside:avoid}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 11 : Trigonométrie, longueurs et angles</span></h1>
+  <p>Utiliser le cosinus, le sinus et la tangente pour calculer une longueur ou un angle · Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#5b6478"/></marker></defs></svg>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   ^ABC^ → angle   ~a~ → en rouge   * → ×   - → −   lettres en italique (sauf les unités) */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/(?<![a-z])[a-zA-Z](?![a-z])/g, '<i>$&</i>').replace(/~([^~]+)~/g, '<span class="op">$1</span>');
+  const html = s.replace(/\((‹[^›]*›)\)/g, '⟮$1⟯').split(/(‹[^›]*›|\^[A-Z]{3}\^)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : b[0] === '^' ? `<span class="ang">${f(b.slice(1, -1))}</span>` : f(b)).join('').replace(/⟮/g, '<span class="gp">(</span>').replace(/⟯/g, '<span class="gp">)</span>');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[?!:;»]|(?:cm|mm|m)(?:[ .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0');
+const box = s => `<span class="box">${s}</span>`;
+const fix = n => Math.round(n * 1e4) / 1e4;
+const num = n => String(fix(n)).replace('.', ',');
+
+const arrondi = (v, pas) => fix(Math.round(v / pas) * pas);
+const dixieme = v => arrondi(v, .1);
+
+/* =====================================================================
+   2. LE TRIANGLE RECTANGLE ET SA FIGURE
+   Dans le code, R est le sommet de l'angle droit, P est le sommet de l'angle étudié et Q est le troisième sommet.
+   hyp, opp et adj sont l'hypoténuse, le côté opposé et le côté adjacent, pour l'angle en P.
+   t.L : longueurs exactes. t.s : noms des côtés. t.ang : nom de l'angle en P. t.a : sa mesure en degrés.
+   ===================================================================== */
+const RAD = Math.PI / 180;
+const FN = { cos: ['adj', 'hyp'], sin: ['opp', 'hyp'], tan: ['opp', 'adj'] };
+const LE_FN = { cos: 'le cosinus', sin: 'le sinus', tan: 'la tangente' };
+const LE_ROLE = { hyp: 'l’hypoténuse', opp: 'le côté opposé', adj: 'le côté adjacent' };
+const val = (f, a) => Math[f](a * RAD), arc = (f, v) => Math['a' + f](v) / RAD;
+/* mot : nom du triangle. r et p : places de R et de P dans ce mot. m : { a, un côté } ou deux côtés. */
+function tri(mot, r, p, m, u = 'cm') {
+  let { a, hyp, opp, adj } = m;
+  if (a !== undefined) { hyp ??= opp !== undefined ? opp / val('sin', a) : adj / val('cos', a); opp ??= hyp * val('sin', a); adj ??= hyp * val('cos', a); }
+  else { opp ??= Math.sqrt(hyp ** 2 - adj ** 2); adj ??= Math.sqrt(hyp ** 2 - opp ** 2); hyp ??= Math.hypot(opp, adj); a = Math.atan2(opp, adj) / RAD; }
+  const q = 3 - r - p, nom = (i, j) => mot[Math.min(i, j)] + mot[Math.max(i, j)];
+  return { mot, r, p, u, a, L: { hyp, opp, adj }, n: { R: mot[r], P: mot[p], Q: mot[q] }, s: { hyp: nom(p, q), opp: nom(r, q), adj: nom(p, r) }, ang: mot[Math.min(r, q)] + mot[p] + mot[Math.max(r, q)] };
+}
+/* Le même triangle, étudié depuis l'autre angle aigu */
+const tourne = t => tri(t.mot, t.r, 3 - t.r - t.p, { hyp: t.L.hyp, opp: t.L.adj, adj: t.L.opp }, t.u);
+const rectangle = t => `Le triangle $${t.mot}$ est rectangle en $${t.n.R}$.`;
+const frac = (t, f) => `‹${t.s[FN[f][0]]}/${t.s[FN[f][1]]}›`;
+const fracN = (t, f) => `‹${num(t.L[FN[f][0]])}/${num(t.L[FN[f][1]])}›`;
+const formule = (t, f) => `$${f}(^${t.ang}^) = ${frac(t, f)}$`;
+const longueur = (t, k) => `$${t.s[k]} = ${num(t.L[k])}$ ${t.u}`;
+const mesure = t => `$^${t.ang}^ = ${num(t.a)}°$`;
+const fnDe = (k0, k) => Object.keys(FN).find(f => FN[f].includes(k0) && FN[f].includes(k));
+
+/* Petite boîte à dessin : traits, codages et étiquettes. note : nombre de chevauchements entre étiquettes et traits. */
+const V = (x, y) => ({ x, y }), plus = (a, b, t = 1) => V(a.x + b.x * t, a.y + b.y * t), moins = (a, b) => V(a.x - b.x, a.y - b.y);
+const unit = a => { const n = Math.hypot(a.x, a.y); return V(a.x / n, a.y / n); }, scal = (a, b) => a.x * b.x + a.y * b.y, mil = (a, b) => plus(a, moins(b, a), .5);
+const sansBalise = t => String(t).replace(/<[^>]*>/g, '');
+/* normale à [pq], du côté opposé au point r */
+const normale = (p, q, r) => { const d = unit(moins(q, p)), m = V(-d.y, d.x); return scal(m, moins(r, p)) > 0 ? V(-m.x, -m.y) : m; };
+function dessin() {
+  const traits = [], etiquettes = [], arcs = [], v = x => x.toFixed(1);
+  const boite = (c, w, h, t, cls) => etiquettes.push({ ...c, w, h, t, cls });
+  return {
+    trait(a, b, cls = '') { traits.push({ a, b, cls }); },
+    etiq(p, dir, d, t, cls = 'lg') { const w = cls === 'pt' ? 14 : sansBalise(t).length * 8, h = 17; boite(plus(p, dir, d + (Math.abs(dir.x) * w + Math.abs(dir.y) * h) / 2), w, h, t, cls); },
+    droit(p, a, b) { const u = unit(moins(a, p)), w = unit(moins(b, p)), x = plus(p, u, 11), y = plus(x, w, 11), z = plus(p, w, 11); this.trait(x, y, 'code'); this.trait(y, z, 'code'); },
+    angle(p, a, b, t) {
+      const u = unit(moins(a, p)), w = unit(moins(b, p)), r = 26, x = plus(p, u, r), y = plus(p, w, r), demi = Math.acos(scal(u, w)) / 2, bis = unit(plus(u, w));
+      arcs.push(`<path d="M${v(x.x)} ${v(x.y)}A${r} ${r} 0 0 ${u.x * w.y - u.y * w.x > 0 ? 1 : 0} ${v(y.x)} ${v(y.y)}"/>`);
+      if (!t) return;
+      const l = t.length * 8, h = 17, large = (Math.abs(bis.x) * l + Math.abs(bis.y) * h) / 2, haut = (Math.abs(bis.y) * l + Math.abs(bis.x) * h) / 2;
+      boite(plus(p, bis, Math.max(r + 5 + large, large * .7 + haut / Math.tan(demi) * .9)), l, h, t, 'mes');
+    },
+    note() {
+      let n = 0;
+      etiquettes.forEach((a, i) => {
+        for (const b of etiquettes.slice(i + 1)) if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 1 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 1) n += 3;
+        for (const s of traits) if (s.cls !== 'code') for (let k = 0; k <= 60; k++) { const p = plus(s.a, moins(s.b, s.a), k / 60); if (Math.abs(p.x - a.x) < a.w / 2 - 1 && Math.abs(p.y - a.y) < a.h / 2 - 3) { n++; break; } }
+      });
+      return n;
+    },
+    rendre(label, legende) {
+      const xs = etiquettes.flatMap(e => [e.x - e.w / 2, e.x + e.w / 2]).concat(traits.flatMap(s => [s.a.x, s.b.x])), ys = etiquettes.flatMap(e => [e.y - e.h / 2, e.y + e.h / 2]).concat(traits.flatMap(s => [s.a.y, s.b.y]));
+      const x0 = Math.min(...xs) - 5, y0 = Math.min(...ys) - 5, W = Math.max(...xs) - x0 + 5, H = Math.max(...ys) - y0 + 5;
+      const corps = traits.map(s => `<line x1="${v(s.a.x)}" y1="${v(s.a.y)}" x2="${v(s.b.x)}" y2="${v(s.b.y)}"${s.cls ? ` class="${s.cls}"` : ''}/>`).join('') + arcs.join('') + etiquettes.map(e => `<text x="${v(e.x)}" y="${v(e.y + 5.5)}" class="${e.cls}">${e.t}</text>`).join('');
+      return `<figure data-note="${this.note()}"><svg viewBox="${v(x0)} ${v(y0)} ${v(W)} ${v(H)}" style="max-width:${Math.round(W * 1.08)}px" role="img" aria-label="${label}">${corps}</svg>${legende ? `<figcaption>${legende}</figcaption>` : ''}</figure>`;
+    }
+  };
+}
+/* Figure d'un triangle rectangle, construite avec les vraies longueurs.
+   montre : { hyp: 1, opp: '?', adj: 'texte', P: 1, Q: '?' } ce qui est écrit sur la figure (1 : la vraie valeur ; P ou Q vide : un arc sans mesure).
+   o.pose : [RP] est horizontal et [RQ] est vertical (problèmes). o.fixe : première orientation qui convient.
+   o.petit : { r, noms, pm, mn } petit triangle PMN, M sur [PR], N sur [PQ]. o.oeil : hauteur des yeux au-dessus du sol. */
+function figure(t, montre = {}, o = {}) {
+  const { hyp, opp, adj } = t.L, texte = k => montre[k] === 1 ? `${num(t.L[k])} ${t.u}` : montre[k];
+  function dessiner(angle, miroir) {
+    const c = Math.cos(angle * RAD), s = Math.sin(angle * RAD), pose = (x, y) => { if (miroir) x = -x; return V(x * c - y * s, x * s + y * c); };
+    let P = { R: pose(0, 0), P: pose(-adj, 0), Q: pose(0, -opp) };
+    const l = Object.values(P), etendue = k => Math.max(...l.map(p => p[k])) - Math.min(...l.map(p => p[k])), e = Math.min(280 / etendue('x'), 200 / etendue('y'));
+    for (const k in P) P[k] = V(P[k].x * e, P[k].y * e);
+    const d = dessin(), G = V((P.R.x + P.P.x + P.Q.x) / 3, (P.R.y + P.P.y + P.Q.y) / 3);
+    d.trait(P.R, P.P); d.trait(P.R, P.Q); d.trait(P.P, P.Q); d.droit(P.R, P.P, P.Q);
+    const nAdj = normale(P.R, P.P, P.Q), nOpp = normale(P.R, P.Q, P.P), nHyp = normale(P.P, P.Q, P.R);
+    for (const k of 'RPQ') d.etiq(P[k], o.oeil && k === 'R' ? nOpp : o.oeil && k === 'P' ? V(-nOpp.x * .5, -.86) : unit(moins(P[k], G)), 4, t.n[k], 'pt');
+    if (montre.P !== undefined) d.angle(P.P, P.R, P.Q, montre.P === 1 ? num(t.a) + '°' : montre.P);
+    if (montre.Q !== undefined) d.angle(P.Q, P.R, P.P, montre.Q === 1 ? num(90 - t.a) + '°' : montre.Q);
+    if (montre.hyp) d.etiq(mil(P.P, P.Q), nHyp, 6, texte('hyp'));
+    if (montre.opp) d.etiq(mil(P.R, P.Q), nOpp, 7, texte('opp'));
+    if (o.petit) {
+      const M = plus(P.P, moins(P.R, P.P), o.petit.r), N = plus(P.P, moins(P.Q, P.P), o.petit.r);
+      d.trait(M, N); d.droit(M, P.P, N); d.etiq(M, nAdj, 4, o.petit.noms[0], 'pt'); d.etiq(N, nHyp, 4, o.petit.noms[1], 'pt');
+      if (o.petit.pm) d.etiq(mil(P.P, M), nAdj, 6, o.petit.pm);
+      if (o.petit.mn) d.etiq(mil(M, N), unit(moins(P.R, P.P)), 6, o.petit.mn);
+      if (montre.adj) { const a = plus(P.P, nAdj, 36), b = plus(P.R, nAdj, 36); d.trait(a, b, 'cote'); d.etiq(mil(a, b), nAdj, 4, texte('adj')); }
+    } else if (montre.adj) d.etiq(mil(P.R, P.P), nAdj, 7, texte('adj'));
+    if (o.oeil) {
+      const h = Math.max(o.oeil * e, 34), a = plus(P.P, V(0, 1), h), b = plus(P.R, V(0, 1), h);
+      d.trait(P.P, a); d.trait(P.R, b); d.trait(plus(a, unit(moins(a, b)), 12), plus(b, unit(moins(b, a)), 12)); d.droit(b, a, P.R);
+      d.etiq(mil(P.P, a), unit(moins(P.P, P.R)), 6, `${num(o.oeil)} m`); d.etiq(b, V(0, 1), 5, o.sol, 'pt');
+    }
+    return d;
+  }
+  let f = null, note = 0;
+  const angles = [0, 90, 180, -90, 30, -25, 150, 205, 65, -65, 115, -115], tours = o.pose ? [[0, false], [0, true]] : (o.fixe ? angles : shuffle(angles)).flatMap(a => [[a, false], [a, true]]);
+  for (const x of tours) { const g = dessiner(...x), n = g.note(); if (!f || n < note) { f = g; note = n; } if (!note) break; }
+  return f.rendre(`Triangle ${t.mot}, rectangle en ${t.n.R}`, o.legende);
+}
+/* Un mât, ou le milieu d'un toit : triangle de sommets A, B (sol) et C (en haut), H est le pied de la hauteur issue de C.
+   n : noms des points A, B, C, H. m : ce qui est écrit sur AC, CH, AH, HB, BC, et pour l'angle en B. */
+function figureMat(n, AH, CH, HB, m) {
+  const e = Math.min(320 / (AH + HB), 190 / CH), A = V(-AH * e, 0), B = V(HB * e, 0), C = V(0, -CH * e), H = V(0, 0), d = dessin(), bas = V(0, 1);
+  d.trait(A, B); d.trait(A, C); d.trait(B, C); d.trait(H, C); d.droit(H, B, C);
+  d.etiq(A, unit(V(-1, .5)), 4, n[0], 'pt'); d.etiq(B, unit(V(1, .5)), 4, n[1], 'pt'); d.etiq(C, V(0, -1), 3, n[2], 'pt'); d.etiq(H, bas, 4, n[3], 'pt');
+  if (m.AC) d.etiq(mil(A, C), normale(A, C, H), 6, m.AC); if (m.BC) d.etiq(mil(B, C), normale(B, C, H), 6, m.BC);
+  if (m.CH) d.etiq(mil(C, H), V(-1, 0), 6, m.CH); if (m.AH) d.etiq(mil(A, H), bas, 7, m.AH); if (m.HB) d.etiq(mil(H, B), bas, 7, m.HB);
+  if (m.B !== undefined) d.angle(B, H, C, m.B);
+  return d.rendre(`Triangle ${n[0]}${n[1]}${n[2]} et sa hauteur [${n[2]}${n[3]}]`);
+}
+
+/* Lignes des copies */
+const sg = (v, pas = .1) => Math.abs(v - arrondi(v, pas)) < 1e-9 ? '=' : '≈';
+const debut = t => [`Je sais que $${t.mot}$ est un triangle rectangle en $${t.n.R}$.`, `Je considère l’angle aigu $^${t.ang}^$.`, `$[${t.s.hyp}]$ est l’hypoténuse.`, `$[${t.s.opp}]$ est le côté opposé à $^${t.ang}^$.`, `$[${t.s.adj}]$ est le côté adjacent à $^${t.ang}^$.`];
+/* Tout ce qui sert à calculer le côté k quand on connaît l'angle et le côté k0 */
+function lien(t, k0, k) {
+  const f = fnDe(k0, k), haut = FN[f][0] === k, fa = `${f}(${num(t.a)}°)`, v = num(t.L[k0]), x = t.s[k], w = val(f, t.a);
+  const calculs = [`${v} * ${fa}`, `‹${v}/${fa}›`, `‹${fa}/${v}›`];
+  return { f, haut, fa, v, x, brut: t.L[k], bon: calculs[haut ? 0 : 1], calculs, inverse: haut ? t.L[k0] / w : t.L[k0] * w, avec: g => haut ? t.L[k0] * g : t.L[k0] / g };
+}
+function lignesLongueur(t, k0, k) {
+  const l = lien(t, k0, k), { x, v, fa } = l;
+  return [`$‹${fa}/1› = ${l.haut ? `‹${x}/${v}›` : `‹${v}/${x}›`}$`, ...(l.haut ? [`$${x} * 1 = ${v} * ${fa}$`] : [`$${x} * ${fa} = ${v} * 1$`, `$‹${x} * ${fa}/~${fa}~› = ‹${v}/~${fa}~›$`]), `$${x} = ${l.bon}$`, box(`$${x} ${sg(l.brut)} ${num(dixieme(l.brut))}$ ${t.u}`)];
+}
+const copieLongueur = (t, k0, k) => [...debut(t), `D’où : ${formule(t, fnDe(k0, k))}`, ...lignesLongueur(t, k0, k)];
+const lignesAngle = (t, f) => [`$${f}(^${t.ang}^) = ${fracN(t, f)}$`, `$^${t.ang}^ = arc${f}(${fracN(t, f)})$`, box(`$^${t.ang}^ ≈ ${Math.round(t.a)}°$`)];
+const copieAngle = (t, f) => [...debut(t), `D’où : ${formule(t, f)}`, ...lignesAngle(t, f)];
+const copiePythagore = (t, k) => {
+  const { s, L } = t, [a, b] = k === 'hyp' ? ['adj', 'opp'] : ['hyp', k === 'opp' ? 'adj' : 'opp'], op = k === 'hyp' ? '+' : '-', x = fix(L[a] ** 2), y = fix(L[b] ** 2), z = fix(L[k] ** 2);
+  return [`Je sais que $${t.mot}$ est un triangle rectangle en $${t.n.R}$.`, 'Le théorème de Pythagore me permet d’écrire que :', `$${s.hyp}² = ${s.adj}² + ${s.opp}²$`, ...(k === 'hyp' ? [] : [`$${s[k]}² = ${s[a]}² - ${s[b]}²$`]), `$${s[k]}² = ${num(L[a])}² ${op} ${num(L[b])}² = ${num(x)} ${op} ${num(y)} = ${num(z)}$`, `$${s[k]}$ est une longueur, donc $${s[k]} = √(${num(z)})$`, box(`$${s[k]} = ${num(L[k])}$ ${t.u}`)];
+};
+
+/* =====================================================================
+   3. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { type, q, a, u, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » : a est un nombre, u son unité, affichée à côté du champ. brut : valeur avant l'arrondi. pas : 1, 0,1 ou 0,01.
+   type « segment » : a est le nom d'un segment (AB ou BA). type « choix ».
+   type « rapports » : fractions à remplir avec des segments. t est le triangle et fs la liste des rapports (cos, sin, tan).
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, u, o = {}) => ({ type: 'nombre', q, a: fix(a), u, ...o });
+const Qa = (q, brut, u, pas, o = {}) => Qn(q, arrondi(brut, pas), u, { brut, pas, ...o });
+const Qs = (q, a, o = {}) => ({ type: 'segment', q, a, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+const Qr = (q, t, fs, o = {}) => ({ type: 'rapports', q, t, fs, ...o });
+const meme = (s, t) => [...s].sort().join('') === [...t].sort().join('');
+const RANGS = { 1: ['au degré', 'dixièmes'], .1: ['au dixième', 'centièmes'], .01: ['au centième', 'millièmes'] };
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' }), avis = msg => ({ etat: 'avis', msg });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'segment') {
+    s = s.toUpperCase().replace(/[^A-Z]/g, '');
+    if (s.length !== 2) return avis('Écris le nom d’un segment, avec deux lettres.');
+    if (meme(s, t.a)) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => meme(e[0], s));
+    return faux(e && e[1]);
+  }
+  if (t.type === 'rapports') return verifierRapports(t, s.split('|').map(x => x.toUpperCase().replace(/[^A-Z]/g, '')), faux, avis);
+  const unite = /\s*(cm|mm|m|°|degrés?)\.?$/i.exec(s);
+  if (unite) {
+    const lue = unite[1].toLowerCase().replace(/^d.*/, '°');
+    if (lue !== t.u) return avis(t.u ? `Donne ta réponse en ${t.u === '°' ? 'degrés' : t.u}.` : 'Écris seulement un nombre, sans unité.');
+    s = s.slice(0, unite.index);
+  }
+  const n = s.replace(/\s/g, '').replace(/[−–—]/g, '-').replace(',', '.');
+  if (!/^[+-]?\d+(\.\d+)?$/.test(n)) return avis('Écris seulement un nombre. Utilise la virgule pour un nombre décimal.');
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  if (t.brut !== undefined && Math.abs(n - t.brut) < t.pas) return Math.abs(n - arrondi(+n, t.pas)) > 1e-9 && Math.abs(n - t.brut) < t.pas * .101 ? avis(`Ton calcul est juste. Il reste à arrondir ${RANGS[t.pas][0]}.`)
+    : faux(`Ton calcul est presque juste, mais l’arrondi est faux. Regarde le chiffre des ${RANGS[t.pas][1]}. N’arrondis pas avant la fin du calcul.`);
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < (t.pas || .1) * .51);
+  return faux(e && e[1]);
+}
+function verifierRapports({ t, fs }, cases, faux, avis) {
+  if (cases.some(x => x.length !== 2)) return avis('Complète toutes les cases. Écris un segment dans chaque case, avec deux lettres.');
+  for (const [i, f] of fs.entries()) {
+    const lus = [cases[2 * i], cases[2 * i + 1]].map(x => Object.keys(t.s).find(k => meme(t.s[k], x))), [h, b] = FN[f], nom = `${LE_FN[f]} de $^${t.ang}^$`;
+    const inconnu = lus.findIndex(k => !k);
+    if (inconnu >= 0) return faux(`$[${cases[2 * i + inconnu]}]$ n’est pas un côté du triangle $${t.mot}$.`);
+    if (lus[0] === h && lus[1] === b) continue;
+    if (lus[0] === b && lus[1] === h) return faux(`Pour ${nom}, tu as écrit le rapport à l’envers. ${LE_ROLE[h][0].toUpperCase() + LE_ROLE[h].slice(1)} est au numérateur.`);
+    return faux(`Pour ${nom}, il faut ${LE_ROLE[h]} au numérateur et ${LE_ROLE[b]} au dénominateur. Vérifie quels sont ces deux côtés.`);
+  }
+  return { etat: 'juste' };
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'segment' ? `$[${t.a}]$` : t.type === 'rapports' ? t.fs.map(f => formule(t.t, f)).join(' ; ') : `$${num(t.a)}${t.u === '°' ? '°' : ''}$${t.u && t.u !== '°' ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, apres } :
+     cle    nombres utilisés (pour ne jamais donner un nombre des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+     apres  figure montrée seulement avec la correction
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const MOTS = ['ABC', 'RST', 'EFG', 'BUS', 'SKI', 'MER', 'TIR', 'VOL', 'PIC', 'GHK', 'LUT', 'CAR'];
+const majuscule = s => s[0].toUpperCase() + s.slice(1);
+/* Une valeur dont l'arrondi ne se discute pas */
+const net = (v, pas) => { const r = v / pas % 1; return r > .06 && r < .94 && Math.abs(r - .5) > .08; };
+/* L'arrondi de l'angle reste le même si l'élève garde trois décimales dans le quotient */
+const angleNet = (t, f) => net(t.a, 1) && Math.round(arc(f, arrondi(t.L[FN[f][0]] / t.L[FN[f][1]], .001))) === Math.round(t.a);
+function places() { const r = R(0, 2); return [r, pick([0, 1, 2].filter(i => i !== r))]; }
+const angleTire = () => { for (;;) { const a = R(24, 66); if (Math.abs(a - 45) > 3) return a; } };
+/* Un angle entier et un côté k0 donnés, pour calculer les côtés cherchés */
+function tirerAngleCote(k0, cherches, { min = 25, max = 140, u = 'cm', angles = angleTire, mot = pick(MOTS) } = {}) {
+  for (;;) {
+    const t = tri(mot, ...places(), { a: angles(), [k0]: R(min, max) / 10 }, u);
+    if (cherches.every(k => net(t.L[k], .1) && t.L[k] > 1.5 && t.L[k] < 200)) return t;
+  }
+}
+/* Deux côtés donnés, pour calculer l'angle */
+function tirerDeuxCotes(f, { min = 25, max = 140, u = 'cm', bornes = [24, 66], mot = pick(MOTS) } = {}) {
+  for (;;) {
+    const [h, b] = FN[f], x = R(min, max) / 10, y = R(min, max) / 10;
+    if (f !== 'tan' && x >= y * .97 || x === y) continue;
+    const t = tri(mot, ...places(), { [h]: x, [b]: y }, u);
+    if (t.a > bornes[0] && t.a < bornes[1] && Math.abs(t.a - 45) > 2 && angleNet(t, f)) return t;
+  }
+}
+const cles = (t, ks, angle) => [...ks.map(k => num(t.L[k])), ...(angle ? ['a' + num(t.a)] : [])];
+
+/* Questions qui reviennent souvent */
+const deA = t => `à l’angle $^${t.ang}^$`;
+const qHyp = t => Qs(`Quelle est l’hypoténuse du triangle $${t.mot}$ ?`, t.s.hyp, { aide: 'C’est le côté qui est en face de l’angle droit.', erreurs: [[t.s.opp, 'Ce côté est un côté de l’angle droit.'], [t.s.adj, 'Ce côté est un côté de l’angle droit.']], pourquoi: `L’angle droit est en $${t.n.R}$. Le côté en face est $[${t.s.hyp}]$.`, defaut: 'Écris un côté du triangle.' });
+const qOpp = t => Qs(`Quel est le côté opposé ${deA(t)} ?`, t.s.opp, { aide: `C’est le côté qui est en face de l’angle. Il ne passe pas par le sommet $${t.n.P}$.`, erreurs: [[t.s.hyp, 'Ce côté est l’hypoténuse.'], [t.s.adj, `Ce côté passe par $${t.n.P}$. Il est adjacent à l’angle.`]], pourquoi: `Le sommet de l’angle est $${t.n.P}$. Le côté qui ne passe pas par $${t.n.P}$ est $[${t.s.opp}]$.`, defaut: 'Écris un côté du triangle.' });
+const qAdj = t => Qs(`Quel est le côté adjacent ${deA(t)} ?`, t.s.adj, { aide: `Deux côtés passent par $${t.n.P}$. Le côté adjacent est celui qui n’est pas l’hypoténuse.`, erreurs: [[t.s.hyp, 'Ce côté passe par le sommet de l’angle, mais c’est l’hypoténuse.'], [t.s.opp, `Ce côté ne passe pas par $${t.n.P}$. Il est opposé à l’angle.`]], pourquoi: `$[${t.s.hyp}]$ et $[${t.s.adj}]$ passent par $${t.n.P}$. $[${t.s.hyp}]$ est l’hypoténuse, donc le côté adjacent est $[${t.s.adj}]$.`, defaut: 'Écris un côté du triangle.' });
+const ROLES = { hyp: 'C’est l’hypoténuse.', opp: 'C’est le côté opposé.', adj: 'C’est le côté adjacent.' };
+const qRole = (t, k, debutQ) => Qc(`${debutQ} $[${t.s[k]}]$. Quel est ce côté pour l’angle $^${t.ang}^$ ?`, ROLES[k], Object.values(ROLES), { aide: `L’angle droit est en $${t.n.R}$ et le sommet de l’angle étudié est $${t.n.P}$.`,
+  pourquoi: { hyp: `$[${t.s.hyp}]$ est en face de l’angle droit.`, opp: `$[${t.s.opp}]$ est en face de l’angle $^${t.ang}^$.`, adj: `$[${t.s.adj}]$ passe par $${t.n.P}$ et ce n’est pas l’hypoténuse.` }[k], defaut: 'Cherche d’abord l’hypoténuse. Regarde ensuite si le côté passe par le sommet de l’angle.' });
+const OPT_FN = { cos: 'Le cosinus', sin: 'Le sinus', tan: 'La tangente' };
+const qFn = (t, k0, k) => { const f = fnDe(k0, k), [h, b] = FN[f]; return Qc(`Quel rapport utilise-t-on avec l’angle $^${t.ang}^$ ?`, OPT_FN[f], Object.values(OPT_FN), { aide: 'Pense à CAH SOH TOA. Cherche le rapport qui contient les deux côtés utiles.', pourquoi: `Les deux côtés utiles sont ${LE_ROLE[h]} et ${LE_ROLE[b]}. On utilise ${LE_FN[f]}.`, defaut: `Les deux côtés utiles sont $[${t.s[k0]}]$ et $[${t.s[k]}]$. Trouve leur rôle pour cet angle.` }); };
+const qFormule = (t, f) => Qr(`Écris ${LE_FN[f]} de l’angle $^${t.ang}^$.`, t, [f], { aide: `Au numérateur, écris ${LE_ROLE[FN[f][0]]}. Au dénominateur, écris ${LE_ROLE[FN[f][1]]}.`, pourquoi: `$[${t.s[FN[f][0]]}]$ est ${LE_ROLE[FN[f][0]]} et $[${t.s[FN[f][1]]}]$ est ${LE_ROLE[FN[f][1]]}.` });
+const qCalcul = (t, k0, k) => { const l = lien(t, k0, k), e = c => `$${l.x} = ${c}$`; return Qc(`On a $‹${l.fa}/1› = ${l.haut ? `‹${l.x}/${l.v}›` : `‹${l.v}/${l.x}›`}$. Quel calcul donne $${l.x}$ ?`, e(l.bon), shuffle(l.calculs).map(e), {
+  aide: `Écris l’égalité des produits en diagonale.${l.haut ? '' : ` Divise ensuite les deux membres par $${l.fa}$.`}`, pourquoi: l.haut ? `Les produits en diagonale sont égaux, donc $${l.x} * 1 = ${l.v} * ${l.fa}$.` : `Les produits en diagonale sont égaux, donc $${l.x} * ${l.fa} = ${l.v} * 1$. On divise les deux membres par $${l.fa}$.`, defaut: 'Écris l’égalité des deux produits en diagonale.' }); };
+function qLongueur(t, k0, k, q) {
+  const l = lien(t, k0, k), autres = Object.keys(FN).filter(f => f !== l.f).map(f => [l.avec(val(f, t.a)), 'Tu as utilisé un autre rapport. Vérifie le rôle des deux côtés pour cet angle.']);
+  const inv = l.haut ? 'Tu as divisé. Il faut multiplier.' : k === 'hyp' ? 'L’hypoténuse est le plus long des trois côtés. Ici, il faut diviser.' : 'Tu as multiplié. Il faut diviser.';
+  return Qa(q || `Combien mesure $[${l.x}]$ ? Arrondis au dixième.`, l.brut, t.u, .1, { erreurs: [[l.inverse, inv], [l.avec(Math[l.f](t.a)), 'Ta calculatrice n’est pas en mode degré.'], ...autres],
+    aide: 'Effectue le calcul à la calculatrice, en mode degré. Arrondis au dixième.', pourquoi: `$${l.x} = ${l.bon}$, donc $${l.x} ${sg(l.brut)} ${num(dixieme(l.brut))}$ ${t.u}.`, defaut: 'Repère les côtés, écris le rapport avec les lettres, puis remplace par les nombres.' });
+}
+function qAngle(t, f, q) {
+  const v = t.L[FN[f][0]] / t.L[FN[f][1]], autres = Object.keys(FN).filter(g => g !== f && (g === 'tan' || v <= 1)).map(g => [arc(g, v), `Tu as utilisé ${LE_FN[g]}. Vérifie le rôle des deux côtés pour cet angle.`]);
+  return Qa(q || `Combien mesure l’angle $^${t.ang}^$ ? Arrondis au degré.`, t.a, '°', 1, { erreurs: [[90 - t.a, `C’est la mesure de l’autre angle aigu. Vérifie la place des côtés pour l’angle $^${t.ang}^$.`], ...autres, [v, `C’est la valeur ${{ cos: 'du cosinus', sin: 'du sinus', tan: 'de la tangente' }[f]}. Il faut encore trouver l’angle.`], [t.a * RAD, 'Ta calculatrice n’est pas en mode degré.']],
+    aide: `Sur la calculatrice, appuie sur la touche « seconde », puis sur la touche « ${f} ». Arrondis au degré.`, pourquoi: `$^${t.ang}^ = arc${f}(${fracN(t, f)})$, donc $^${t.ang}^ ≈ ${Math.round(t.a)}°$.`, defaut: 'Repère les deux côtés connus, choisis le rapport, puis utilise la calculatrice.' });
+}
+
+/* ---------- 1. Repérer ---------- */
+const lignesCotes = t => [`$[${t.s.opp}]$ est le côté opposé à $^${t.ang}^$.`, `$[${t.s.adj}]$ est le côté adjacent à $^${t.ang}^$.`];
+const triQuelconque = () => tri(pick(MOTS), ...places(), { a: angleTire(), hyp: 10 });
+function exoNommer(ex) {
+  const t = ex ? tri('ABC', 1, 0, { a: 33, hyp: 10 }) : triQuelconque(), qs = [qHyp(t), qOpp(t), qAdj(t)];
+  return { cle: [t.mot + t.ang], enonce: `<p>${rectangle(t)} On étudie l’angle $^${t.ang}^$, codé en rouge.</p>${figure(t, { P: '' }, { fixe: ex })}`, etapes: qs, seul: qs, copie: [`$[${t.s.hyp}]$ est l’hypoténuse du triangle $${t.mot}$.`, ...lignesCotes(t)] };
+}
+function exoChanger(ex) {
+  const t = ex ? tri('RST', 0, 1, { a: 58, hyp: 10 }) : triQuelconque(), v = tourne(t), qs = [qOpp(t), qAdj(t), qOpp(v), qAdj(v)];
+  return { cle: [t.mot + t.ang], enonce: `<p>${rectangle(t)} On étudie d’abord l’angle $^${t.ang}^$, puis l’angle $^${v.ang}^$.</p>${figure(t, {}, { fixe: ex })}`, etapes: qs, seul: qs, copie: [`$[${t.s.hyp}]$ est l’hypoténuse du triangle $${t.mot}$.`, ...lignesCotes(t), ...lignesCotes(v)] };
+}
+function exoSansFigure(ex) {
+  const t = ex ? tri('MER', 2, 0, { a: 40, hyp: 10 }) : triQuelconque(), qs = [qHyp(t), qOpp(t), qAdj(t)];
+  return { cle: [t.mot + t.ang], enonce: `<p>${rectangle(t)} On étudie l’angle $^${t.ang}^$. Fais un schéma à main levée, puis réponds.</p>`, etapes: qs, seul: qs, copie: [`$[${t.s.hyp}]$ est l’hypoténuse du triangle $${t.mot}$.`, ...lignesCotes(t)], apres: figure(t, { P: '' }, { fixe: ex, legende: 'Un schéma possible' }) };
+}
+
+/* ---------- 2. Cosinus, sinus, tangente ---------- */
+const TROIS = ['cos', 'sin', 'tan'];
+function exoEcrire(ex) {
+  const t = ex ? tri('EFG', 1, 2, { a: 35, hyp: 10 }) : triQuelconque();
+  return { cle: [t.mot + t.ang], enonce: `<p>${rectangle(t)} Écris le cosinus, le sinus et la tangente de l’angle $^${t.ang}^$.</p>${figure(t, { P: '' }, { fixe: ex })}`, etapes: [qHyp(t), qOpp(t), qAdj(t), ...TROIS.map(f => qFormule(t, f))],
+    seul: [Qr('Complète les trois rapports.', t, TROIS, { pourquoi: 'On retrouve CAH SOH TOA.' })], copie: [...debut(t), 'D’où :', ...TROIS.map(f => formule(t, f))] };
+}
+const QUI = { cos: 'C’est le cosinus de l’angle.', sin: 'C’est le sinus de l’angle.', tan: 'C’est la tangente de l’angle.', non: 'Ce n’est aucun des trois.' };
+function exoReconnaitre(ex) {
+  const t = ex ? tri('SKI', 1, 2, { a: 36, hyp: 10 }) : triQuelconque(), v = tourne(t), [h, b] = ex ? FN.sin : chance(.25) ? ['hyp', pick(['opp', 'adj'])] : pick([['opp', 'hyp'], ['adj', 'hyp'], ['opp', 'adj'], ['adj', 'opp']]), quotient = `$‹${t.s[h]}/${t.s[b]}›$`;
+  const nature = x => { const r = k => Object.keys(x.s).find(i => meme(x.s[i], t.s[k])), f = TROIS.find(f => FN[f][0] === r(h) && FN[f][1] === r(b)); return { f: f || 'non', h: r(h), b: r(b) }; };
+  const question = x => { const z = nature(x); return Qc(`Que calcule-t-on avec ${quotient} pour l’angle $^${x.ang}^$ ?`, QUI[z.f], Object.values(QUI), { aide: `Trouve le rôle de $[${t.s[h]}]$ et de $[${t.s[b]}]$ pour cet angle.`, pourquoi: `$[${t.s[h]}]$ est ${LE_ROLE[z.h]} et $[${t.s[b]}]$ est ${LE_ROLE[z.b]}.`, defaut: 'Trouve d’abord le rôle de chaque côté pour cet angle.' }); };
+  const ligne = x => { const z = nature(x); return z.f === 'non' ? `Pour l’angle $^${x.ang}^$, ${quotient} n’est ni le cosinus, ni le sinus, ni la tangente.` : formule(x, z.f); };
+  return { cle: [t.mot + t.s[h] + t.s[b]], enonce: `<p>${rectangle(t)} On écrit le quotient ${quotient}.</p>${figure(t, {}, { fixe: ex })}`, etapes: [question(t), question(v)], seul: [question(t), question(v)], copie: [ligne(t), ligne(v)] };
+}
+function exoChoisir(ex) {
+  const [k0, k] = ex ? ['adj', 'hyp'] : shuffle(['hyp', 'opp', 'adj']).slice(0, 2), t = ex ? tri('LUT', 1, 0, { a: 38, adj: 7 }) : tirerAngleCote(k0, [k]), f = fnDe(k0, k);
+  return { cle: cles(t, [k0], true), enonce: `<p>${rectangle(t)} On donne ${mesure(t)} et ${longueur(t, k0)}. On veut calculer $${t.s[k]}$. Quel rapport faut-il écrire ?</p>${figure(t, { P: 1, [k0]: 1, [k]: '?' }, { fixe: ex })}`,
+    etapes: [qRole(t, k0, 'On connaît'), qRole(t, k, 'On cherche'), qFn(t, k0, k), qFormule(t, f)], seul: [qFn(t, k0, k), qFormule(t, f)], copie: [...debut(t), `On connaît ${LE_ROLE[k0]} et on cherche ${LE_ROLE[k]}. On utilise ${LE_FN[f]}.`, box(formule(t, f))] };
+}
+function exoCalculatrice(ex) {
+  const fs = ex ? ['cos', 'tan', 'sin', 'tan'] : [...shuffle(TROIS).slice(0, 2), ...shuffle(TROIS).slice(0, 2)], qs = [], enonces = [], copie = [], cle = [];
+  fs.forEach((f, i) => {
+    let q;
+    if (i < 2) {
+      let a = ex ? [25, 72][i] : 0; while (!a || !ex && !net(val(f, a), .01)) a = R(8, 82);
+      const v = val(f, a), e = `${f}(${a}°)`; cle.push(f + a);
+      q = Qa(`Combien vaut $${e}$ ? Arrondis au centième.`, v, '', .01, { erreurs: [[Math[f](a), 'Ta calculatrice n’est pas en mode degré.'], ...TROIS.filter(g => g !== f).map(g => [val(g, a), `C’est la valeur de $${g}(${a}°)$.`])], aide: `Vérifie que la calculatrice est en mode degré. Tape $${e}$.`, pourquoi: `La calculatrice affiche $${num(Math.floor(v * 1e4) / 1e4)}…$, donc $${e} ≈ ${num(arrondi(v, .01))}$.`, defaut: 'Vérifie la touche utilisée et l’arrondi.' });
+      enonces.push(`$${e}$`); copie.push(`$${e} ≈ ${num(arrondi(v, .01))}$`);
+    } else {
+      let v, e, d; const fraction = i === 3;
+      do { if (fraction) { const [x, y] = ex ? [9, 4] : f === 'tan' ? [R(2, 15), R(2, 9)] : [R(1, 8), R(9, 13)]; v = x / y; e = `‹${x}/${y}›`; } else { v = ex ? .35 : f === 'tan' ? R(20, 450) / 100 : R(12, 95) / 100; e = num(v); } d = arc(f, v); } while (!ex && (!net(d, 1) || fraction && v % 1 === 0));
+      cle.push(f + e);
+      q = Qa(`On sait que $${f}(x) = ${e}$. Combien vaut $x$ ? Arrondis au degré.`, d, '°', 1, { erreurs: [[Math['a' + f](v), 'Ta calculatrice n’est pas en mode degré.'], ...TROIS.filter(g => g !== f && (g === 'tan' || v <= 1)).map(g => [arc(g, v), `Tu as utilisé la touche « ${g} ».`]), [val(f, v), `Tu as calculé le ${f} de ce nombre. Utilise la touche « seconde » avant la touche « ${f} ».`]], aide: `On connaît le résultat et on cherche l’angle. Appuie sur « seconde », puis sur « ${f} ».`, pourquoi: `$x = arc${f}(${e})$. La calculatrice affiche $${num(Math.floor(d * 100) / 100)}…$, donc $x ≈ ${Math.round(d)}°$.`, defaut: 'Utilise la touche « seconde », puis la bonne touche.' });
+      enonces.push(`$${f}(x) = ${e}$`); copie.push(`$${f}(x) = ${e}$, donc $x = arc${f}(${e})$ et $x ≈ ${Math.round(d)}°$`);
+    }
+    qs.push(q);
+  });
+  return { cle, enonce: `<p>Utilise la calculatrice, en mode degré.</p><ul><li>Donne une valeur arrondie au centième de ${enonces[0]} et de ${enonces[1]}.</li><li>Dans les deux égalités ${enonces[2]} et ${enonces[3]}, $x$ est la mesure d’un angle aigu. Trouve cette mesure, arrondie au degré.</li></ul>`, etapes: qs, seul: qs, copie };
+}
+
+/* ---------- 3. Équations ---------- */
+/* Équation x/v = f(a) (haut) ou v/x = f(a) (bas) */
+function equationTrigo(haut, v, f, a) {
+  const fa = `${f}(${a}°)`, w = val(f, a), sol = haut ? v * w : v / w, texte = `$${haut ? `‹x/${num(v)}›` : `‹${num(v)}/x›`} = ${fa}$`, bon = haut ? `$x = ${num(v)} * ${fa}$` : `$x = ‹${num(v)}/${fa}›$`;
+  const egal = [`$x * 1 = ${num(v)} * ${fa}$`, `$x * ${fa} = ${num(v)} * 1$`, `$x * ${num(v)} = 1 * ${fa}$`], juste = egal[haut ? 0 : 1];
+  const qEgal = Qc(`On écrit $${fa} = ‹${fa}/1›$. Quelle égalité de produits obtient-on ?`, juste, shuffle(egal), { aide: 'On multiplie en diagonale. Cherche le nombre qui est en diagonale de $x$.', pourquoi: `$x$ et $${haut ? 1 : fa}$ sont en diagonale. $${num(v)}$ et $${haut ? fa : 1}$ sont sur l’autre diagonale.`, defaut: 'Repère le nombre qui est en diagonale de $x$.' });
+  const qX = Qa('Combien vaut $x$ ? Arrondis au dixième.', sol, '', .1, { erreurs: [[haut ? v / w : v * w, haut ? 'Tu as divisé. Il faut multiplier.' : 'Tu as multiplié. Il faut diviser.'], [haut ? v * Math[f](a) : v / Math[f](a), 'Ta calculatrice n’est pas en mode degré.']], aide: haut ? 'Fais la multiplication à la calculatrice.' : `Divise les deux membres par $${fa}$.`, pourquoi: `${bon}, donc $x ≈ ${num(dixieme(sol))}$.`, defaut: 'Écris l’égalité des deux produits en diagonale.' });
+  return { texte, sol, qEgal, qX, copie: [texte, `$${haut ? `‹x/${num(v)}›` : `‹${num(v)}/x›`} = ‹${fa}/1›$`, juste, ...(haut ? [] : [`$‹x * ${fa}/~${fa}~› = ‹${num(v)}/~${fa}~›$`]), bon, box(`$x ≈ ${num(dixieme(sol))}$`)] };
+}
+function exoEquation(ex, haut) {
+  let v = haut ? 12 : 9, f = haut ? 'cos' : 'sin', a = haut ? 41 : 26;
+  if (!ex) do { v = R(3, 30) / pick([1, 1, 2]); f = pick(TROIS); a = R(15, 75); } while (v < 2 || !net(haut ? v * val(f, a) : v / val(f, a), .1));
+  const e = equationTrigo(haut, v, f, a);
+  return { cle: ['eq' + num(v), f + a], enonce: `<p>Résous l’équation. Donne la solution arrondie au dixième.</p><p class="expression">${e.texte}</p>`, etapes: [e.qEgal, e.qX], seul: [e.qX], copie: e.copie };
+}
+/* Équation E/a = b (haut) ou a/E = b (bas), avec E = p x + q et b la valeur décimale d'un cosinus, d'un sinus ou d'une tangente */
+function equationExpression(haut, p, q, a, b) {
+  const x = num, px = p === 1 ? 'x' : p + 'x', E = `${px} ${q > 0 ? '+' : '-'} ${x(Math.abs(q))}`, W = fix(haut ? a * b : a / b), sol = fix((W - q) / p), z = q > 0 ? `- ${x(q)}` : `+ ${x(-q)}`, F = haut ? `‹${E}/${x(a)}›` : `‹${x(a)}/${E}›`;
+  const egal = [`$(${E}) * 1 = ${x(a)} * ${x(b)}$`, `$(${E}) * ${x(b)} = ${x(a)} * 1$`, `$(${E}) * ${x(a)} = 1 * ${x(b)}$`], juste = egal[haut ? 0 : 1];
+  const fin = [`$${E} = ${x(W)}$`, `$${E} ~${z}~ = ${x(W)} ~${z}~$`, ...(p > 1 ? [`$${px} = ${x(W - q)}$`, `$‹${px}/~${p}~› = ‹${x(W - q)}/~${p}~›$`] : []), box(`$x = ${x(sol)}$`)];
+  return { E, W, sol, texte: `$${F} = ${x(b)}$`,
+    qEgal: Qc(`On écrit $${F} = ‹${x(b)}/1›$. Quelle égalité de produits obtient-on ?`, juste, shuffle(egal), { aide: `On multiplie en diagonale. On garde $${E}$ entre parenthèses.`, pourquoi: `$${E}$ et $${haut ? 1 : x(b)}$ sont en diagonale.`, defaut: `Repère le nombre qui est en diagonale de $${E}$.` }),
+    qBloc: Qn(`Combien vaut $${E}$ ?`, W, '', { aide: haut ? `Calcule $${x(a)} * ${x(b)}$.` : `Divise les deux membres par $${x(b)}$.`, erreurs: [[haut ? a / b : a * b, haut ? 'Tu as divisé. Il faut multiplier.' : 'Tu as multiplié. Il faut diviser.']], pourquoi: haut ? `$${E} = ${x(a)} * ${x(b)} = ${x(W)}$.` : `$${E} = ‹${x(a)}/${x(b)}› = ${x(W)}$.`, defaut: 'Écris l’égalité des deux produits en diagonale.' }),
+    qX: Qn('Combien vaut $x$ ?', sol, '', { aide: `On a $${E} = ${x(W)}$. ${q > 0 ? `Soustrais $${x(q)}$` : `Ajoute $${x(-q)}$`} aux deux membres${p > 1 ? `, puis divise par $${p}$` : ''}.`, erreurs: [[W, `C’est la valeur de $${E}$. On cherche $x$.`], [(W + q) / p, q > 0 ? 'Il faut soustraire le même nombre aux deux membres.' : 'Il faut ajouter le même nombre aux deux membres.']], pourquoi: `$${E} = ${x(W)}$, donc $${px} = ${x(W - q)}$${p > 1 ? ` et $x = ‹${x(W - q)}/${p}› = ${x(sol)}$` : ''}.`, defaut: `Trouve d’abord la valeur de $${E}$, puis calcule $x$.` }),
+    copie: [`$${F} = ‹${x(b)}/1›$`, juste, ...(haut ? [] : [`$‹(${E}) * ${x(b)}/~${x(b)}~› = ‹${x(a)}/~${x(b)}~›$`]), ...fin] };
+}
+const italique = E => E.replace('x', '<tspan class="ital">x</tspan>').replace('-', '−');
+function exoExpression(ex) {
+  let f = 'cos', haut = true, p = 1, q = 2, a = 15, b = .6;
+  if (!ex) for (;;) {
+    f = pick(TROIS); haut = chance(.55); p = pick([1, 1, 2, 3]); q = pick([-1, 1]) * R(1, 7); b = f === 'tan' ? pick([.5, .6, .75, .8, 1.25, 1.5, 1.6]) : pick([.5, .6, .7, .75, .8]); a = R(4, 25);
+    const W = haut ? a * b : a / b, s = (W - q) / p;
+    if (fix(W * 10) % 1 || fix(s * 10) % 1 || s < 1 || W < 2 || W > 40 || p > 1 && s % 1 || W === a) continue;
+    break;
+  }
+  const e = equationExpression(haut, p, q, a, b), [h, d] = FN[f], [kE, ka] = haut ? [h, d] : [d, h], t = tri(ex ? 'VOL' : pick(MOTS), ...(ex ? [1, 0] : places()), { [kE]: e.W, [ka]: a }), qs = [e.qEgal, e.qBloc, e.qX];
+  return { cle: ['ex' + num(a) + '/' + num(b)], enonce: `<p>${rectangle(t)} On sait que $${f}(^${t.ang}^) = ${num(b)}$, que $${t.s[ka]} = ${num(a)}$ cm et que $${t.s[kE]} = ${e.E}$, en centimètres. Calcule $x$.</p>${figure(t, { P: '', [ka]: 1, [kE]: italique(e.E) }, { fixe: ex })}`,
+    etapes: [qFormule(t, f), ...qs], seul: [e.qBloc, e.qX], copie: [...debut(t), `D’où : ${formule(t, f)}`, ...e.copie] };
+}
+
+/* ---------- 4. Calculer une longueur ---------- */
+function exoLongueur(t, k0, k, o = {}) {
+  const fig = figure(t, { P: 1, [k0]: 1, [k]: '?' }, { fixe: o.fixe, ...(o.sans ? { legende: 'Un schéma possible' } : {}) });
+  return { cle: cles(t, [k0], true), enonce: `<p>${rectangle(t)} On donne ${mesure(t)} et ${longueur(t, k0)}. Calcule $${t.s[k]}$. Arrondis au dixième.</p>${o.sans ? '<p>Commence par un schéma à main levée.</p>' : fig}`, ...(o.sans ? { apres: fig } : {}),
+    etapes: [qRole(t, k0, 'On connaît'), qRole(t, k, 'On cherche'), qFn(t, k0, k), qFormule(t, fnDe(k0, k)), qCalcul(t, k0, k), qLongueur(t, k0, k)], seul: [qFormuleLibre(t, fnDe(k0, k)), qLongueur(t, k0, k)], copie: copieLongueur(t, k0, k) };
+}
+const qFormuleLibre = (t, f) => qFn(t, ...FN[f]);
+const HAUTS = [['hyp', 'adj'], ['hyp', 'opp'], ['adj', 'opp']], BAS = [['adj', 'hyp'], ['opp', 'hyp'], ['opp', 'adj']];
+const exoMultiplier = ex => { const [k0, k] = ex ? HAUTS[1] : pick(HAUTS); return exoLongueur(ex ? tri('ABC', 0, 1, { a: 39, hyp: 12 }) : tirerAngleCote(k0, [k]), k0, k, { fixe: ex }); };
+const exoDiviser = ex => { const [k0, k] = ex ? BAS[0] : pick(BAS); return exoLongueur(ex ? tri('GHK', 1, 0, { a: 47, adj: 6 }) : tirerAngleCote(k0, [k], { max: 90 }), k0, k, { fixe: ex }); };
+const exoLongueurSans = ex => { const [k0, k] = ex ? BAS[2] : pick([...HAUTS, ...BAS]); return exoLongueur(ex ? tri('PIC', 1, 2, { a: 31, opp: 4.5 }) : tirerAngleCote(k0, [k], { max: 90 }), k0, k, { fixe: ex, sans: true }); };
+const copieEleve = l => `<blockquote>${l.map(x => `<p>${x}</p>`).join('')}</blockquote>`;
+let derniereErreur = -1;
+const autreErreur = n => { let e = R(0, n - 1); if (e === derniereErreur) e = (e + 1) % n; return derniereErreur = e; };
+function exoCopieLongueur(ex) {
+  /* 0 : opposé et adjacent confondus ; 1 : multiplication au lieu d'une division ; 2 : calculatrice en radians */
+  const type = ex ? 1 : autreErreur(3), qui = ex ? 'Jade' : pick(PRENOMS), [k0, k] = ex ? ['opp', 'hyp'] : type === 0 ? ['hyp', pick(['opp', 'adj'])] : type === 1 ? pick(BAS) : pick(HAUTS);
+  let t, l, v;
+  do { t = ex ? tri('BUS', 0, 2, { a: 33, opp: 5 }) : tirerAngleCote(k0, [k], { max: 90 }); l = lien(t, k0, k); v = [l.avec(val(l.f === 'cos' ? 'sin' : 'cos', t.a)), l.inverse, l.avec(Math[l.f](t.a))][type]; }
+  while (!ex && (Math.abs(v - l.brut) < .35 || Math.abs(v) > 60 || Math.abs(v) < .3 || type === 2 && v > 0));
+  const g = l.f === 'cos' ? 'sin' : 'cos', ga = `${g}(${num(t.a)}°)`, r = num(dixieme(v));
+  const tous = [`${qui} a confondu le côté opposé et le côté adjacent.`, `${qui} a multiplié au lieu de diviser.`, `${qui} n’a pas réglé sa calculatrice en mode degré.`];
+  const lignes = [[`$${g}(^${t.ang}^) = ‹${l.x}/${t.s[k0]}›$`, `$${l.x} = ${l.v} * ${ga}$`, `$${l.x} ≈ ${r}$ cm`], [formule(t, l.f), `$${l.x} = ${l.v} * ${l.fa}$`, `$${l.x} ≈ ${r}$ cm`], [formule(t, l.f), `$${l.x} = ${l.bon}$`, `$${l.x} ≈ ${r}$ cm`]][type];
+  const q1 = Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, tous[type], tous, { aide: 'Vérifie le rapport écrit avec les lettres, puis le calcul, puis le résultat.', pourquoi: [`Pour l’angle $^${t.ang}^$, $[${l.x}]$ est ${LE_ROLE[k]}. Il faut utiliser ${LE_FN[l.f]}.`, `La formule est juste, mais $${l.x}$ est au dénominateur. Il faut diviser par $${l.fa}$.`, 'La formule et le calcul sont justes. Mais une longueur ne peut pas être négative.'][type], defaut: 'Relis chaque ligne et compare avec la figure.' });
+  const q2 = qLongueur(t, k0, k, `Quelle est la bonne valeur de $${l.x}$ ? Arrondis au dixième.`); q2.erreurs.unshift([dixieme(v), `C’est la réponse ${de(qui)}. Elle est fausse.`]);
+  return { cle: cles(t, [k0], true), enonce: `<p>${rectangle(t)} On donne ${mesure(t)} et ${longueur(t, k0)}. On demande de calculer $${l.x}$.</p>${figure(t, { P: 1, [k0]: 1, [k]: '?' }, { fixe: ex })}<p>Voici la copie ${de(qui)}. Elle contient une erreur.</p>${copieEleve(lignes)}`,
+    etapes: [q1, qFormule(t, l.f), qCalcul(t, k0, k), q2], seul: [q1, q2], copie: copieLongueur(t, k0, k) };
+}
+
+/* ---------- 5. Calculer un angle ---------- */
+function etapesAngle(t, f) { const [h, b] = FN[f]; return [qRole(t, h, 'On connaît'), qRole(t, b, 'On connaît aussi'), qFn(t, h, b), qFormule(t, f), qAngle(t, f)]; }
+const enonceAngle = (t, f) => `<p>${rectangle(t)} On donne ${longueur(t, FN[f][0])} et ${longueur(t, FN[f][1])}.`;
+function exoAngle(ex) {
+  const f = ex ? 'sin' : pick(TROIS), t = ex ? tri('CAR', 0, 1, { opp: 7, hyp: 11 }) : tirerDeuxCotes(f), [h, b] = FN[f];
+  return { cle: cles(t, [h, b]), enonce: `${enonceAngle(t, f)} Calcule la mesure de l’angle $^${t.ang}^$. Arrondis au degré.</p>${figure(t, { P: '?', [h]: 1, [b]: 1 }, { fixe: ex })}`, etapes: etapesAngle(t, f), seul: [qFn(t, h, b), qAngle(t, f)], copie: copieAngle(t, f) };
+}
+const qAutre = t => { const v = tourne(t), a = Math.round(t.a); return Qn(`En déduire la mesure de l’angle $^${v.ang}^$, arrondie au degré.`, 90 - a, '°', { aide: 'Dans un triangle rectangle, la somme des deux angles aigus est égale à $90°$.', erreurs: [[180 - a, 'Il faut aussi enlever l’angle droit.'], [a, 'C’est la mesure du premier angle.']], pourquoi: `$90° - ${a}° = ${90 - a}°$.`, defaut: 'Soustrais le premier angle à $90°$.' }); };
+const copieAutre = t => { const v = tourne(t), a = Math.round(t.a); return ['La somme des deux angles aigus d’un triangle rectangle est égale à $90°$.', `$^${v.ang}^ ≈ 90° - ${a}°$`, box(`$^${v.ang}^ ≈ ${90 - a}°$`)]; };
+function exoDeuxAngles(ex) {
+  const f = ex ? 'cos' : pick(TROIS), t = ex ? tri('TIR', 1, 2, { adj: 4, hyp: 9 }) : tirerDeuxCotes(f), v = tourne(t), [h, b] = FN[f];
+  return { cle: cles(t, [h, b]), enonce: `${enonceAngle(t, f)} Calcule la mesure de l’angle $^${t.ang}^$, puis celle de l’angle $^${v.ang}^$. Arrondis au degré.</p>${figure(t, { P: '?', Q: '?', [h]: 1, [b]: 1 }, { fixe: ex })}`, etapes: [qFn(t, h, b), qFormule(t, f), qAngle(t, f), qAutre(t)], seul: [qAngle(t, f), qAutre(t)], copie: [...copieAngle(t, f), ...copieAutre(t)] };
+}
+function exoCopieAngle(ex) {
+  /* 0 : cosinus et sinus confondus ; 1 : la valeur du rapport est prise pour l'angle ; 2 : tangente renversée */
+  const type = ex ? 1 : autreErreur(3), qui = ex ? 'Hugo' : pick(PRENOMS), f = ex ? 'cos' : type === 2 ? 'tan' : pick(['cos', 'sin']), t = ex ? tri('EFG', 0, 1, { adj: 5, hyp: 7 }) : tirerDeuxCotes(f), [h, b] = FN[f], g = f === 'cos' ? 'sin' : 'cos';
+  const v = t.L[h] / t.L[b], tous = [`${qui} a confondu le côté opposé et le côté adjacent.`, `${qui} a donné la valeur du rapport à la place de la mesure de l’angle.`, `${qui} a écrit le rapport à l’envers.`];
+  const lignes = [[`$${g}(^${t.ang}^) = ${frac(t, f)} = ${fracN(t, f)}$`, `$^${t.ang}^ = arc${g}(${fracN(t, f)})$`, `$^${t.ang}^ ≈ ${Math.round(arc(g, v))}°$`], [`$${f}(^${t.ang}^) = ${frac(t, f)} = ${fracN(t, f)}$`, `$^${t.ang}^ ≈ ${num(arrondi(v, .1))}°$`], [`$tan(^${t.ang}^) = ‹${t.s[b]}/${t.s[h]}› = ‹${num(t.L[b])}/${num(t.L[h])}›$`, `$^${t.ang}^ ≈ ${Math.round(90 - t.a)}°$`]][type];
+  const q1 = Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, tous[type], tous, { aide: 'Vérifie le rapport, puis regarde ce qui est calculé.', pourquoi: [`Pour l’angle $^${t.ang}^$, $[${t.s[h]}]$ est ${LE_ROLE[h]}. Il faut utiliser ${LE_FN[f]}.`, `Le rapport est juste, mais il faut encore chercher l’angle avec la calculatrice. Un angle aussi petit ne correspond pas à la figure.`, 'Pour la tangente, le côté opposé est au numérateur.'][type], defaut: 'Relis chaque ligne et compare avec la figure.' });
+  return { cle: cles(t, [h, b]), enonce: `${enonceAngle(t, f)} On demande la mesure de l’angle $^${t.ang}^$, arrondie au degré.</p>${figure(t, { P: '?', [h]: 1, [b]: 1 }, { fixe: ex })}<p>Voici la copie ${de(qui)}. Elle contient une erreur.</p>${copieEleve(lignes)}`,
+    etapes: [q1, qFormule(t, f), qAngle(t, f, `Quelle est la bonne mesure de $^${t.ang}^$ ? Arrondis au degré.`)], seul: [q1, qAngle(t, f, `Quelle est la bonne mesure de $^${t.ang}^$ ? Arrondis au degré.`)], copie: copieAngle(t, f) };
+}
+
+/* ---------- 6. Problèmes ---------- */
+/* Dans les problèmes, [RP] est horizontal et [RQ] est vertical. */
+const entre = (a, b) => () => R(a, b);
+const SITUATIONS = [
+  { k0: 'hyp', k: 'opp', angles: entre(62, 74), min: 25, max: 70, t: t => `Une échelle $[${t.s.hyp}]$ est posée contre un mur vertical $[${t.s.opp}]$. Le sol est horizontal. L’échelle mesure $${num(t.L.hyp)}$ m et elle fait un angle de $${num(t.a)}°$ avec le sol.`, q: 'À quelle hauteur l’échelle touche-t-elle le mur ?', r: v => `L’échelle touche le mur à environ ${v} de hauteur.` },
+  { k0: 'adj', k: 'opp', angles: entre(28, 58), min: 80, max: 300, t: t => `Le soleil éclaire un arbre vertical $[${t.s.opp}]$. Sur le sol horizontal, l’ombre $[${t.s.adj}]$ de l’arbre mesure $${num(t.L.adj)}$ m. Les rayons du soleil font un angle de $${num(t.a)}°$ avec le sol.`, q: 'Quelle est la hauteur de l’arbre ?', r: v => `L’arbre mesure environ ${v}.` },
+  { k0: 'opp', k: 'hyp', angles: entre(26, 40), min: 15, max: 40, t: t => `Un toboggan droit $[${t.s.hyp}]$ part d’une plateforme. Le haut du toboggan est à $${num(t.L.opp)}$ m du sol. Le sol est horizontal et le toboggan fait un angle de $${num(t.a)}°$ avec le sol.`, q: 'Quelle est la longueur du toboggan ?', r: v => `Le toboggan mesure environ ${v}.` },
+  { k0: 'adj', k: 'hyp', angles: entre(42, 66), min: 30, max: 90, t: t => `Un câble tendu $[${t.s.hyp}]$ relie le haut d’un mât vertical $[${t.s.opp}]$ au sol. Le câble est fixé au sol à $${num(t.L.adj)}$ m du pied du mât. Le sol est horizontal et le câble fait un angle de $${num(t.a)}°$ avec le sol.`, q: 'Quelle est la longueur du câble ?', r: v => `Le câble mesure environ ${v}.` }];
+const COPIE_SOL = t => `$(${t.s.opp})$ est vertical et $(${t.s.adj})$ est horizontal, donc $${t.mot}$ est un triangle rectangle en $${t.n.R}$.`;
+const reponseM = (t, k) => `$${num(dixieme(t.L[k]))}$ m`;
+const enonceProbleme = (s, t) => `<p>${s.t(t)}</p><p>${s.q} Arrondis au dixième.</p>${figure(t, { P: 1, [s.k0]: 1, [s.k]: '?' }, { pose: true })}`;
+const copieProbleme = (s, t) => [COPIE_SOL(t), ...copieLongueur(t, s.k0, s.k).slice(1), s.r(reponseM(t, s.k))];
+function exoProbleme(ex) {
+  const s = ex ? SITUATIONS[2] : pick(SITUATIONS), t = ex ? tri('ABC', 1, 0, { a: 36, opp: 2 }, 'm') : tirerAngleCote(s.k0, [s.k], { u: 'm', ...s });
+  return { cle: cles(t, [s.k0], true), enonce: enonceProbleme(s, t), etapes: [qRole(t, s.k0, 'On connaît'), qRole(t, s.k, 'On cherche'), qFn(t, s.k0, s.k), qCalcul(t, s.k0, s.k), qLongueur(t, s.k0, s.k, s.q + ' Arrondis au dixième.')], seul: [qFn(t, s.k0, s.k), qLongueur(t, s.k0, s.k, s.q + ' Arrondis au dixième.')], copie: copieProbleme(s, t) };
+}
+const REGLES = [
+  { f: 'cos', bas: 65, haut: 75, bornes: [55, 82], tirage: () => ({ hyp: R(20, 60) / 10, adj: R(6, 28) / 10 }), t: t => `Une échelle $[${t.s.hyp}]$ de $${num(t.L.hyp)}$ m est posée contre un mur vertical. Le sol est horizontal. Le pied de l’échelle est à $${num(t.L.adj)}$ m du mur.`, regle: 'Pour éviter une chute, l’angle entre l’échelle et le sol doit être compris entre $65°$ et $75°$.', q: 'L’échelle est-elle bien placée ?', oui: 'Oui, elle est bien placée.', non: 'Non, elle est mal placée.' },
+  { f: 'sin', bas: 0, haut: 35, bornes: [25, 46], tirage: () => ({ hyp: R(30, 80) / 10, opp: R(15, 45) / 10 }), t: t => `Un toboggan droit $[${t.s.hyp}]$ mesure $${num(t.L.hyp)}$ m. Son point le plus haut est à $${num(t.L.opp)}$ m du sol horizontal.`, regle: 'Dans ce parc, l’angle entre le toboggan et le sol ne doit pas dépasser $35°$.', q: 'Le toboggan respecte-t-il la règle ?', oui: 'Oui, il respecte la règle.', non: 'Non, il ne respecte pas la règle.' },
+  { f: 'tan', bas: 30, haut: 40, bornes: [22, 50], tirage: () => ({ adj: R(30, 70) / 10, opp: R(15, 60) / 10 }), t: t => `Un toit $[${t.s.hyp}]$ est vu de côté. Il monte de $${num(t.L.opp)}$ m quand on avance horizontalement de $${num(t.L.adj)}$ m.`, regle: 'Pour poser des panneaux solaires, on veut un angle compris entre $30°$ et $40°$ avec l’horizontale.', q: 'Peut-on poser les panneaux sur ce toit ?', oui: 'Oui, on peut les poser.', non: 'Non, on ne peut pas les poser.' }];
+const conclure = (s, a) => a >= s.bas && a <= s.haut;
+function exoRegle(ex) {
+  const s = ex ? REGLES[0] : pick(REGLES);
+  let t = tri('ABC', 1, 0, { hyp: 4, adj: 1.4 }, 'm');
+  if (!ex) { const mot = pick(MOTS), pl = places(), oui = chance(.5); do t = tri(mot, ...pl, s.tirage(), 'm'); while (!(t.a > s.bornes[0] && t.a < s.bornes[1]) || !angleNet(t, s.f) || [s.bas, s.haut].some(b => Math.abs(t.a - b) < 1.6) || conclure(s, t.a) !== oui); }
+  const [h, b] = FN[s.f], ok = conclure(s, t.a), a = Math.round(t.a), compare = s.bas ? ok ? `$${s.bas} < ${a} < ${s.haut}$` : a > s.haut ? `$${a} > ${s.haut}$` : `$${a} < ${s.bas}$` : `$${a} ${ok ? '<' : '>'} ${s.haut}$`;
+  const qFin = Qc(s.q, ok ? s.oui : s.non, [s.oui, s.non], { aide: 'Compare la mesure de l’angle avec la règle donnée dans l’énoncé.', pourquoi: `${compare}.`, defaut: 'Relis la règle et compare avec ton angle.' });
+  return { cle: cles(t, [h, b]), enonce: `<p>${s.t(t)}</p><p>${s.regle} ${s.q}</p>${figure(t, { P: '?', [h]: 1, [b]: 1 }, { pose: true })}`, etapes: [qFn(t, h, b), qFormule(t, s.f), qAngle(t, s.f), qFin], seul: [qAngle(t, s.f), qFin], copie: [COPIE_SOL(t), ...copieAngle(t, s.f).slice(1), `${compare}. ${ok ? s.oui : s.non}`] };
+}
+const METHODES = ['J’utilise le théorème de Pythagore.', 'J’utilise le théorème de Thalès.', 'J’utilise la trigonométrie.'];
+const TRIPLETS = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [20, 21, 29]];
+let dernierGenre = -1;
+/* Longueur RQ avec le petit triangle PMN (théorème de Thalès) */
+function copieThales(t, M, N, pm, mn) {
+  const { P, R: r, Q } = t.n;
+  return [`Les droites $(${M}${N})$ et $(${r}${Q})$ sont perpendiculaires à $(${P}${r})$, donc elles sont parallèles.`, `Je sais que les points $${P}$, $${M}$, $${r}$ d’une part et les points $${P}$, $${N}$, $${Q}$ d’autre part sont alignés.`, 'Le théorème de Thalès me permet d’écrire que :', `$‹${P + M}/${P + r}› = ‹${P + N}/${P + Q}› = ‹${M + N}/${r + Q}›$`, `D’où : $‹${num(pm)}/${num(t.L.adj)}› = ‹${num(mn)}/${r + Q}›$`, `$${r + Q} = ‹${num(mn)} * ${num(t.L.adj)}/${num(pm)}›$`, box(`$${r + Q} = ${num(t.L.opp)}$ ${t.u}`)];
+}
+function exoMethode(ex) {
+  /* 0 : Pythagore ; 1 : Thalès ; 2 : trigonométrie, une longueur ; 3 : trigonométrie, un angle */
+  let g = ex ? 2 : R(0, 3); if (!ex) { if (g === dernierGenre) g = (g + 1) % 4; dernierGenre = g; }
+  const mot = pick(MOTS.filter(m => !/[MN]/.test(m)));
+  let t, q, copie, texte, montre, cle, o = { fixe: ex }, raison;
+  if (g === 0) {
+    const [x, y, z] = pick(TRIPLETS), e = pick([.2, .3, .4, .5, .6, .7, .9, 1]), k = pick(['hyp', 'opp', 'adj']), c = shuffle([x, y]).map(v => fix(v * e)), ks = ['hyp', 'opp', 'adj'].filter(i => i !== k);
+    t = tri(mot, ...places(), { opp: c[0], adj: c[1], hyp: fix(z * e) });
+    q = Qn(`Calcule $${t.s[k]}$.`, t.L[k], 'cm', { aide: `L’hypoténuse est $[${t.s.hyp}]$. Écris $${t.s.hyp}² = ${t.s.adj}² + ${t.s.opp}²$.`, erreurs: [[t.L[k] ** 2, `C’est le carré de $${t.s[k]}$. Il faut encore prendre la racine carrée.`]], pourquoi: `$${t.s[k]}² = ${num(t.L[k] ** 2)}$, donc $${t.s[k]} = ${num(t.L[k])}$ cm.`, defaut: 'Écris l’égalité de Pythagore avec les lettres.' });
+    texte = `On donne ${longueur(t, ks[0])} et ${longueur(t, ks[1])}. On cherche $${t.s[k]}$.`; montre = { [ks[0]]: 1, [ks[1]]: 1, [k]: '?' }; copie = copiePythagore(t, k); cle = cles(t, ks); raison = 'On connaît deux côtés d’un triangle rectangle et on cherche le troisième.';
+  } else if (g === 1) {
+    let r, a, b; do { r = pick([.25, .4, .5, .6, .75, .8]); a = R(8, 28) / 2; b = R(6, 24) / 2; } while (fix(a * r * 10) % 1 || fix(b * r * 10) % 1 || b / a < .5 || b / a > 1.5 || b * r < 2 || a * r < 2);
+    t = tri(mot, ...places(), { adj: a, opp: b }); const pm = fix(a * r), mn = fix(b * r), x = t.n.R + t.n.Q;
+    o = { ...o, pose: true, petit: { r, noms: 'MN', pm: num(pm) + ' cm', mn: num(mn) + ' cm' } };
+    q = Qn(`Calcule $${x}$.`, b, 'cm', { aide: `Écris l’égalité $‹${t.n.P}M/${t.n.P + t.n.R}› = ‹MN/${x}›$.`, erreurs: [[mn * r, `$[${x}]$ est dans le grand triangle. Il doit être plus long que $[MN]$.`]], pourquoi: `$${x} = ‹${num(mn)} * ${num(a)}/${num(pm)}› = ${num(b)}$ cm.`, defaut: 'Écris les rapports du théorème de Thalès.' });
+    texte = `Le point $M$ est sur $[${t.n.P + t.n.R}]$, le point $N$ est sur $[${t.n.P + t.n.Q}]$ et la droite $(MN)$ est perpendiculaire à $(${t.n.P + t.n.R})$. On donne $${t.n.P}M = ${num(pm)}$ cm, $MN = ${num(mn)}$ cm et $${t.n.P + t.n.R} = ${num(a)}$ cm. On cherche $${x}$.`; montre = { adj: 1, opp: '?' }; copie = copieThales(t, 'M', 'N', pm, mn); cle = [num(pm), num(mn), num(a)]; raison = 'On connaît trois longueurs dans deux triangles emboîtés, avec des droites parallèles.';
+  } else if (g === 2) {
+    const [k0, k] = ex ? HAUTS[2] : pick([...HAUTS, ...BAS]); t = ex ? tri('RST', 1, 0, { a: 27, adj: 8 }) : tirerAngleCote(k0, [k], { mot });
+    q = qLongueur(t, k0, k); texte = `On donne ${mesure(t)} et ${longueur(t, k0)}. On cherche $${t.s[k]}$, arrondi au dixième.`; montre = { P: 1, [k0]: 1, [k]: '?' }; copie = copieLongueur(t, k0, k); cle = cles(t, [k0], true); raison = 'On connaît un angle aigu et un seul côté.';
+  } else {
+    const f = pick(TROIS), [h, b] = FN[f]; t = tirerDeuxCotes(f, { mot });
+    q = qAngle(t, f); texte = `On donne ${longueur(t, h)} et ${longueur(t, b)}. On cherche la mesure de l’angle $^${t.ang}^$, arrondie au degré.`; montre = { P: '?', [h]: 1, [b]: 1 }; copie = copieAngle(t, f); cle = cles(t, [h, b]); raison = 'On cherche la mesure d’un angle.';
+  }
+  const qm = Qc('Quelle méthode utilises-tu ?', METHODES[[0, 1, 2, 2][g]], METHODES, { aide: 'Regarde ce que tu connais et ce que tu cherches. Y a-t-il un angle ? Y a-t-il des droites parallèles ?', pourquoi: raison, defaut: 'Fais la liste de ce que tu connais et de ce que tu cherches.' });
+  return { cle, enonce: `<p>${rectangle(t)} ${texte}</p>${figure(t, montre, o)}`, etapes: [qm, q], seul: [qm, q], copie };
+}
+/* Une hauteur mesurée depuis les yeux d'un élève. sol : nom du pied de l'objet. */
+const enonceOeil = (t, h, sol, objet) => `<p>Un élève veut mesurer la hauteur $${t.n.Q}${sol}$ ${objet}. Ses yeux sont au point $${t.n.P}$, à $${num(h)}$ m du sol. Il se place à $${num(t.L.adj)}$ m ${objet}. L’angle $^${t.ang}^$ mesure $${num(t.a)}°$. Le sol est horizontal et le triangle $${t.mot}$ est rectangle en $${t.n.R}$.</p>`;
+const copieOeil = (t, h, sol) => { const { Q, R: r } = t.n, x = dixieme(t.L.opp); return [`$${Q}${sol} = ${t.s.opp} + ${r + sol}$`, `$${Q}${sol} ≈ ${num(x)} + ${num(h)}$`, box(`$${Q}${sol} ≈ ${num(x + h)}$ m`)]; };
+const qOeil = (t, h, sol) => Qn(`Quelle est la hauteur $${t.n.Q}${sol}$ ? Arrondis au dixième.`, dixieme(t.L.opp) + h, 'm', { aide: `Ajoute la hauteur des yeux à $${t.s.opp}$.`, erreurs: [[dixieme(t.L.opp), `C’est la longueur $${t.s.opp}$. Il faut ajouter la hauteur des yeux.`], [dixieme(t.L.opp) - h, 'Il faut ajouter la hauteur des yeux, et non la soustraire.']], pourquoi: `$${num(dixieme(t.L.opp))} + ${num(h)} = ${num(dixieme(t.L.opp) + h)}$, donc la hauteur est d’environ $${num(dixieme(t.L.opp) + h)}$ m.`, defaut: 'Ajoute la hauteur des yeux à la longueur calculée.' });
+/* Un mât tenu par deux câbles : Pythagore dans le triangle ACH, puis un angle dans le triangle BCH */
+const texteMat = (AC, AH, HB) => `<p>Un mât vertical $[CH]$ est tenu par deux câbles tendus $[AC]$ et $[BC]$. Les points $A$, $H$ et $B$ sont alignés sur le sol horizontal. On donne $AC = ${num(AC)}$ m, $AH = ${num(AH)}$ m et $BH = ${num(HB)}$ m.</p>`;
+const triMat = (AH, CH, HB) => [tri('ACH', 2, 0, { adj: AH, opp: CH, hyp: fix(Math.hypot(AH, CH)) }, 'm'), tri('BCH', 2, 0, { adj: HB, opp: CH }, 'm')];
+function exoDeuxEtapes(ex) {
+  if (ex || chance(.5)) {
+    const [objet, min, max] = ex ? ['de l’arbre', 0, 0] : pick([['de l’arbre', 80, 250], ['de l’immeuble', 150, 400], ['du clocher', 200, 450]]), h = ex ? 1.5 : pick([1.4, 1.5, 1.7]);
+    const t = ex ? tri('OHC', 1, 0, { a: 40, adj: 15 }, 'm') : tirerAngleCote('adj', ['opp'], { min, max, u: 'm', angles: entre(28, 56), mot: 'OHC' }), u = tri('OHC', 1, 0, { a: t.a, adj: t.L.adj }, 'm'), q = qLongueur(u, 'adj', 'opp');
+    return { cle: cles(u, ['adj'], true), enonce: `${enonceOeil(u, h, 'S', objet)}<p>Calcule $${u.s.opp}$, puis la hauteur $CS$ ${objet}.</p>${figure(u, { P: 1, adj: 1 }, { pose: true, oeil: h, sol: 'S' })}`, etapes: [qFn(u, 'adj', 'opp'), qCalcul(u, 'adj', 'opp'), q, qOeil(u, h, 'S')], seul: [q, qOeil(u, h, 'S')], copie: [...copieLongueur(u, 'adj', 'opp'), ...copieOeil(u, h, 'S')] };
+  }
+  let AH, CH, HB, t1, t2;
+  do { const [x, y] = shuffle(pick(TRIPLETS).slice(0, 2)), e = pick([.3, .4, .5, .6, .8, 1]); AH = fix(x * e); CH = fix(y * e); HB = R(20, 120) / 10; [t1, t2] = triMat(AH, CH, HB); } while (AH < 2 || CH < 3 || CH > 16 || t1.a < 38 || t1.a > 66 || t2.a < 32 || t2.a > 66 || !angleNet(t2, 'tan') || Math.abs(HB - AH) < 1);
+  return probleMat(t1, t2);
+}
+function probleMat(t1, t2) {
+  const AC = t1.L.hyp, AH = t1.L.adj, CH = t1.L.opp, HB = t2.L.adj;
+  const q1 = Qn('Combien mesure $[CH]$ ?', CH, 'm', { aide: 'Le triangle $ACH$ est rectangle en $H$. On connaît deux côtés. On utilise le théorème de Pythagore.', erreurs: [[CH ** 2, 'C’est le carré de $CH$. Il faut encore prendre la racine carrée.'], [AC - AH, 'On ne soustrait pas les longueurs. On soustrait les carrés des longueurs.']], pourquoi: `$CH² = ${num(AC)}² - ${num(AH)}² = ${num(CH ** 2)}$, donc $CH = ${num(CH)}$ m.`, defaut: 'Écris $AC² = AH² + CH²$.' }), q2 = qAngle(t2, 'tan');
+  return { cle: [num(AC), num(AH), num(HB)], enonce: `${texteMat(AC, AH, HB)}<p>Calcule la hauteur $CH$ du mât, puis la mesure de l’angle $^CBH^$, arrondie au degré.</p>${figureMat('ABCH', AH, CH, HB, { AC: num(AC) + ' m', AH: num(AH) + ' m', HB: num(HB) + ' m', B: '?' })}`, etapes: [q1, qFn(t2, 'opp', 'adj'), qFormule(t2, 'tan'), q2], seul: [q1, q2], copie: [...copiePythagore(t1, 'opp'), ...copieAngle(t2, 'tan')] };
+}
+
+/* =====================================================================
+   5. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const deuxFigures = (a, b) => `<div class="deux">${a}${b}</div>`;
+const figCours = (t, montre, o = {}) => figure(t, montre, { fixe: true, ...o });
+const C1 = tri('ABC', 1, 2, { a: 34, hyp: 10 }), C2 = tri('ABC', 1, 0, { adj: 15, opp: 8 }), C3 = tri('LEO', 1, 0, { a: 62, hyp: 5.4 }), C4 = tri('SOL', 1, 0, { a: 35, adj: 7 }), C5 = tri('FUN', 1, 2, { opp: 5.5, adj: 8.2 });
+const [C6, C7] = triMat(4.5, 6, 5), CX = equationExpression(true, 1, 3, 20, .45);
+const EGAL_RAPPORT = '<div class="defile"><table><tr><th>CAH</th><td><b>C</b>osinus</td><td><b>A</b>djacent sur <b>H</b>ypoténuse</td></tr><tr><th>SOH</th><td><b>S</b>inus</td><td><b>O</b>pposé sur <b>H</b>ypoténuse</td></tr><tr><th>TOA</th><td><b>T</b>angente</td><td><b>O</b>pposé sur <b>A</b>djacent</td></tr></table></div>';
+const mots = (f, h, b) => `<p class="expression">${f} $=$ <span class="frac"><span>${h}</span><span>${b}</span></span></p>`;
+
+const PARTIES = [
+  { id: 'rep', onglet: 'Repérer', titre: 'Repérer les côtés du triangle rectangle', desc: 'Trouver l’hypoténuse, le côté opposé et le côté adjacent à un angle aigu, avec ou sans figure.',
+    retenir: 'L’hypoténuse est en face de l’angle droit. Le côté opposé est en face de l’angle étudié. Le côté adjacent passe par le sommet de l’angle étudié, et ce n’est pas l’hypoténuse.',
+    niveaux: ['Nommer les trois côtés', 'Changer d’angle', 'Sans figure'], gen: (n, ex) => [exoNommer, exoChanger, exoSansFigure][n - 1](ex),
+    cours: () => '<p>La trigonométrie permet de calculer des longueurs et des angles dans un triangle rectangle. Il faut d’abord savoir nommer les côtés. Un triangle rectangle a un angle droit et deux angles aigus. On choisit l’un des deux angles aigus.</p>' +
+      cadre('Vocabulaire', '<ul><li>L’hypoténuse est le côté en face de l’angle droit. C’est le côté le plus long.</li><li>Le côté opposé à un angle aigu est le côté en face de cet angle.</li><li>Le côté adjacent à un angle aigu est le côté de cet angle qui n’est pas l’hypoténuse.</li></ul>') +
+      '<p>Le triangle $ABC$ est rectangle en $B$. À gauche, on étudie l’angle $^ACB^$. À droite, on étudie l’angle $^BAC^$.</p>' +
+      deuxFigures(figCours(C1, { P: '', hyp: 'hypoténuse', opp: 'opposé', adj: 'adjacent' }, { pose: true, legende: 'Pour l’angle $^ACB^$' }), figCours(C1, { Q: '', hyp: 'hypoténuse', adj: 'opposé', opp: 'adjacent' }, { pose: true, legende: 'Pour l’angle $^BAC^$' })) +
+      cadre('Méthode', liste(['Je repère l’angle droit. Le côté en face est l’hypoténuse.', 'Je repère le sommet de l’angle étudié. C’est la lettre du milieu dans le nom de l’angle.', 'Le côté qui ne passe pas par ce sommet est le côté opposé.', 'Le dernier côté est le côté adjacent.'])) +
+      seyes('Exemple', ['Le triangle $ABC$ est rectangle en $B$. J’étudie l’angle $^ACB^$.', '$[AC]$ est l’hypoténuse.', ...lignesCotes(C1)]) +
+      attention('Quand on change d’angle, le côté opposé et le côté adjacent sont échangés. L’hypoténuse ne change pas.') },
+  { id: 'def', onglet: 'Cos, sin, tan', titre: 'Cosinus, sinus et tangente', desc: 'Écrire les trois rapports, choisir le bon, utiliser les touches de la calculatrice.',
+    retenir: 'CAH SOH TOA. Cosinus = adjacent sur hypoténuse. Sinus = opposé sur hypoténuse. Tangente = opposé sur adjacent.',
+    niveaux: ['Écrire les trois rapports', 'Reconnaître un rapport', 'Choisir le bon rapport', 'Utiliser la calculatrice'], gen: (n, ex) => [exoEcrire, exoReconnaitre, exoChoisir, exoCalculatrice][n - 1](ex),
+    cours: () => cadre('Définitions', '<p>Dans un triangle rectangle, pour un angle aigu :</p>' + mots('cosinus', 'côté adjacent', 'hypoténuse') + mots('sinus', 'côté opposé', 'hypoténuse') + mots('tangente', 'côté opposé', 'côté adjacent')) +
+      '<p>Pour retenir ces trois rapports, on peut utiliser les mots CAH, SOH et TOA.</p>' + EGAL_RAPPORT +
+      `<p>${rectangle(C2)} On donne ${longueur(C2, 'opp')}, ${longueur(C2, 'adj')} et ${longueur(C2, 'hyp')}. Écris le cosinus, le sinus et la tangente de l’angle $^BAC^$.</p>${figCours(C2, { P: '', hyp: 1, opp: 1, adj: 1 })}` +
+      seyes('Exemple 1', [...debut(C2), 'D’où :', ...TROIS.map(f => `$${f}(^BAC^) = ${frac(C2, f)} = ${fracN(C2, f)}$`)]) +
+      '<p>Le cosinus, le sinus et la tangente n’ont pas d’unité. L’hypoténuse est le plus long côté, donc le cosinus et le sinus d’un angle aigu sont compris entre $0$ et $1$. La tangente peut être plus grande que $1$.</p>' +
+      cadre('Avec la calculatrice, en mode degré', '<ul><li>Je connais l’angle et je cherche le rapport. J’utilise la touche cos, sin ou tan.</li><li>Je connais le rapport et je cherche l’angle. J’appuie sur la touche « seconde », puis sur la touche cos, sin ou tan. L’écran affiche arccos, arcsin ou arctan. Certaines calculatrices affichent cos⁻¹, sin⁻¹ ou tan⁻¹.</li></ul>') +
+      seyes('Exemple 2', ['$cos(70°) ≈ 0,34$', '$sin(x) = 0,8$, donc $x = arcsin(0,8)$ et $x ≈ 53°$']) +
+      attention('Avant de commencer, je tape $sin(30°)$. Si la calculatrice affiche $0,5$ ou $‹1/2›$, elle est bien en mode degré.') +
+      '<p><b>Pourquoi ces rapports dépendent-ils seulement de l’angle ?</b> Le petit triangle $AMN$ et le grand triangle $ABC$ ont le même angle en $A$.</p>' +
+      figCours(tri('ABC', 1, 0, { a: 38, hyp: 10 }), { P: '' }, { pose: true, petit: { r: .6, noms: 'MN' } }) +
+      seyes('Démonstration', ['Les triangles $AMN$ et $ABC$ ont chacun un angle droit. Ils ont aussi le même angle en $A$.', 'Ils ont deux paires d’angles de même mesure. Ils sont donc semblables.', 'Les longueurs de leurs côtés homologues sont donc proportionnelles.', '$‹AM/AB› = ‹AN/AC›$', '$AM * AC = AB * AN$', '$‹AM/AN› = ‹AB/AC›$', 'Le cosinus de l’angle en $A$ est donc le même dans les deux triangles.']) },
+  { id: 'eq', onglet: 'Équations', titre: 'Résoudre les équations de la trigonométrie', desc: 'Trouver $x$ quand il est au numérateur, au dénominateur ou dans une expression comme $x + 3$.',
+    retenir: 'J’écris le cosinus, le sinus ou la tangente sur $1$. J’écris ensuite l’égalité des deux produits en diagonale, comme pour le théorème de Thalès.',
+    niveaux: ['$x$ au numérateur', '$x$ au dénominateur', 'Une expression à la place de $x$'], gen: (n, ex) => [e => exoEquation(e, true), e => exoEquation(e, false), exoExpression][n - 1](ex),
+    cours: () => '<p>Quand on remplace les lettres par des nombres dans un rapport, on obtient une équation. On la résout comme une équation de Thalès.</p>' +
+      cadre('Méthode', liste(['J’écris le cosinus, le sinus ou la tangente sous la forme d’une fraction. Par exemple, $cos(20°) = ‹cos(20°)/1›$.', 'J’écris l’égalité des deux produits en diagonale.', 'Si $x$ est multiplié par un nombre, je divise les deux membres par ce nombre.', 'Je calcule à la fin, avec la calculatrice.'])) +
+      '<p>L’inconnue est au numérateur. On termine par une multiplication.</p>' + seyes('Exemple 1', equationTrigo(true, 7, 'sin', 50).copie) +
+      '<p>L’inconnue est au dénominateur. On termine par une division.</p>' + seyes('Exemple 2', equationTrigo(false, 6, 'tan', 38).copie) +
+      '<p>Il y a une expression à la place de $x$. Je l’écris entre parenthèses. Je trouve d’abord la valeur de $x + 3$, puis je trouve $x$.</p>' + seyes('Exemple 3', [CX.texte, ...CX.copie]) +
+      attention('$sin(50°)$ est un nombre. Je ne peux pas séparer « sin » et « $50°$ ». Je garde $sin(50°)$ dans mes calculs, et j’arrondis seulement le résultat final.') },
+  { id: 'long', onglet: 'Une longueur', titre: 'Calculer une longueur', desc: 'Calculer un côté avec un angle et un autre côté, avec ou sans figure, et corriger la copie d’un élève.',
+    retenir: 'Je repère le côté connu et le côté cherché. Je choisis le rapport qui contient ces deux côtés. Je l’écris avec les lettres, puis je remplace par les nombres.',
+    niveaux: ['Avec une multiplication', 'Avec une division', 'Sans figure', 'Corriger une copie'], gen: (n, ex) => [exoMultiplier, exoDiviser, exoLongueurSans, exoCopieLongueur][n - 1](ex),
+    cours: () => '<p>On connaît un angle aigu et un côté d’un triangle rectangle. On peut calculer les deux autres côtés.</p>' +
+      cadre('Méthode', liste(['J’écris que le triangle est rectangle et je choisis l’angle aigu connu.', 'Je nomme les trois côtés pour cet angle.', 'Je choisis le rapport qui contient le côté connu et le côté cherché.', 'J’écris ce rapport avec les lettres, puis je remplace par les nombres.', 'Je résous l’équation et j’arrondis.'])) +
+      `<p>${rectangle(C3)} On donne ${mesure(C3)} et ${longueur(C3, 'hyp')}. Calcule $EO$, puis $LE$. Arrondis au dixième.</p>${figCours(C3, { P: 1, hyp: 1, opp: '?', adj: '?' })}` +
+      seyes('Exemple 1', [...copieLongueur(C3, 'hyp', 'opp'), `Je calcule ensuite $LE$. ${formule(C3, 'cos')}`, ...lignesLongueur(C3, 'hyp', 'adj')]) +
+      `<p>${rectangle(C4)} On donne ${mesure(C4)} et ${longueur(C4, 'adj')}. Calcule $SL$. Arrondis au dixième.</p>${figCours(C4, { P: 1, adj: 1, hyp: '?' })}` +
+      seyes('Exemple 2', copieLongueur(C4, 'adj', 'hyp')) +
+      attention('Je vérifie toujours mon résultat. L’hypoténuse doit être le plus long des trois côtés. Ici, $8,5 > 7$, donc le résultat est possible.') },
+  { id: 'ang', onglet: 'Un angle', titre: 'Calculer la mesure d’un angle', desc: 'Calculer un angle aigu avec deux côtés, en déduire l’autre angle et corriger la copie d’un élève.',
+    retenir: 'Je connais deux côtés. J’écris le rapport qui les contient. Je trouve l’angle avec la touche « seconde » de la calculatrice, puis j’arrondis au degré.',
+    niveaux: ['Avec deux côtés', 'Les deux angles', 'Corriger une copie'], gen: (n, ex) => [exoAngle, exoDeuxAngles, exoCopieAngle][n - 1](ex),
+    cours: () => '<p>On connaît deux côtés d’un triangle rectangle. On peut calculer la mesure de ses angles aigus.</p>' +
+      cadre('Méthode', liste(['Je nomme les côtés pour l’angle cherché.', 'Je choisis le rapport qui contient les deux côtés connus.', 'J’écris ce rapport avec les lettres, puis je remplace par les nombres.', 'J’utilise arccos, arcsin ou arctan sur la calculatrice, puis j’arrondis.'])) +
+      `<p>${rectangle(C5)} On donne ${longueur(C5, 'adj')} et ${longueur(C5, 'opp')}. Calcule la mesure de l’angle $^${C5.ang}^$, puis celle de l’angle $^${tourne(C5).ang}^$. Arrondis au degré.</p>${figCours(C5, { P: '?', adj: 1, opp: 1 })}` +
+      seyes('Exemple', [...copieAngle(C5, 'tan'), ...copieAutre(C5)]) +
+      attention('Je n’arrondis pas le quotient. Je tape directement $arctan(‹5,5/8,2›)$. Si j’arrondis trop tôt, l’angle peut être faux.') +
+      '<h3>Pour aller plus loin</h3><p>Ces deux formules ne sont pas demandées dans les D.S. blancs.</p>' +
+      cadre('Deux relations', '<p>Pour un angle aigu $^BAC^$ :</p><p class="expression">$cos(^BAC^)² + sin(^BAC^)² = 1$</p><p class="expression">$tan(^BAC^) =$ <span class="frac"><span>$sin(^BAC^)$</span><span>$cos(^BAC^)$</span></span></p>') +
+      seyes('Démonstration', ['Le triangle $ABC$ est rectangle en $B$. Le théorème de Pythagore me permet d’écrire que :', '$AB² + BC² = AC²$', '$‹AB²/~AC²~› + ‹BC²/~AC²~› = ‹AC²/~AC²~›$', '$cos(^BAC^)² + sin(^BAC^)² = 1$']) +
+      '<p>On sait que $cos(^BAC^) = 0,6$. Calcule $sin(^BAC^)$, puis $tan(^BAC^)$.</p>' +
+      seyes('Exemple', ['$0,6² + sin(^BAC^)² = 1$', '$sin(^BAC^)² = 1 - 0,36 = 0,64$', 'Un sinus est positif, donc $sin(^BAC^) = √(0,64)$', box('$sin(^BAC^) = 0,8$'), box('$tan(^BAC^) = ‹0,8/0,6› = ‹4/3›$')]) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Calculer une longueur, vérifier un angle, choisir entre Pythagore, Thalès et la trigonométrie, enchaîner deux étapes.',
+    retenir: 'Je cherche un triangle rectangle. Je fais la liste de ce que je connais et de ce que je cherche. Je choisis ensuite la méthode. Je termine par une phrase.',
+    niveaux: ['Une longueur à trouver', 'Un angle à vérifier', 'Choisir la méthode', 'Deux étapes'], gen: (n, ex) => [exoProbleme, exoRegle, exoMethode, exoDeuxEtapes][n - 1](ex),
+    cours: () => cadre('Choisir la méthode dans un triangle rectangle', '<div class="defile"><table><tr><th>Je connais</th><th>Je cherche</th><th>J’utilise</th></tr><tr><td>deux côtés</td><td>le troisième côté</td><td>le théorème de Pythagore</td></tr><tr><td>un angle aigu et un côté</td><td>un autre côté</td><td>la trigonométrie</td></tr><tr><td>deux côtés</td><td>un angle aigu</td><td>la trigonométrie</td></tr><tr><td>des longueurs dans deux triangles et des droites parallèles</td><td>une longueur</td><td>le théorème de Thalès</td></tr></table></div>') +
+      '<p>Dans certains problèmes, il faut deux étapes. On calcule d’abord une longueur, puis on l’utilise dans un autre triangle.</p>' + probleMat(C6, C7).enonce +
+      seyes('Exemple', probleMat(C6, C7).copie) +
+      attention('La trigonométrie de ce chapitre et le théorème de Pythagore demandent un triangle rectangle. J’écris toujours pourquoi le triangle est rectangle.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const A3 = tri('DEF', 1, 2, { a: 37, hyp: 9.4 }), A4 = tri('KLM', 0, 1, { adj: 5.2, opp: 7.9 }), A5 = tri('ABC', 1, 0, { adj: 7.5, opp: 4 }, 'm');
+const B1 = tri('MNP', 1, 0, { a: 40, hyp: 10 }), B2 = tri('RST', 1, 0, { a: 52, adj: 6.3 }), B4 = tri('ABH', 2, 1, { adj: 4.8, opp: 3.6 }, 'm'), B5 = tri('KLT', 1, 0, { a: 34, adj: 42 }, 'm');
+const SINUS = ['Oui, si l’angle est assez grand.', 'Non, car le côté opposé est plus court que l’hypoténuse.', 'Non, car un sinus est toujours un nombre entier.'];
+const COSSIN = ['Oui, car les deux rapports sont égaux à $‹AB/BC›$.', 'Non, car les deux angles ne sont pas les mêmes.', 'On ne peut pas le savoir, car il manque des longueurs.'];
+const YANIS = ['Yanis a confondu le côté opposé et le côté adjacent.', 'Yanis a multiplié au lieu de diviser.', 'Yanis n’a pas réglé sa calculatrice en mode degré.'];
+const IMPOSSIBLE = ['L’hypoténuse doit être plus longue que $[RS]$.', 'L’hypoténuse doit être plus courte que $[RS]$.', 'Une longueur doit être un nombre entier.'];
+const PASSERELLE = ['Oui, elle respecte la règle.', 'Non, elle ne respecte pas la règle.'], TOIT = ['Oui, elles conviennent.', 'Non, elles ne conviennent pas.'];
+const DS = {
+  A: [
+    { titre: 'Questions rapides', intro: '', qs: [
+      pt(1, Qs('Le triangle $UVW$ est rectangle en $V$. Quel est le côté opposé à l’angle $^VUW^$ ?', 'VW'), ['Le côté $[VW]$ ne passe pas par $U$.', 'Le côté opposé à $^VUW^$ est $[VW]$.']),
+      pt(1, Qa('On sait que $cos(x) = 0,37$ et que $x$ est la mesure d’un angle aigu. Calcule $x$. Arrondis au degré.', arc('cos', .37), '°', 1), ['$x = arccos(0,37)$', box('$x ≈ 68°$')]),
+      pt(1, Qc('Le sinus d’un angle aigu peut-il être égal à $1,2$ ?', SINUS[1], SINUS), ['Le sinus est le quotient du côté opposé par l’hypoténuse.', 'L’hypoténuse est le côté le plus long, donc ce quotient est plus petit que $1$.', 'Le sinus ne peut pas être égal à $1,2$.'])] },
+    { titre: 'Deux équations', intro: '<p>Résous chaque équation. Écris toutes les étapes.</p>', qs: [
+      pt(1, { ...equationTrigo(true, 13, 'sin', 28).qX, q: '$‹x/13› = sin(28°)$. Arrondis au dixième.' }, equationTrigo(true, 13, 'sin', 28).copie),
+      pt(2, Qn('$‹x + 3/8› = 0,75$', 3, '', { erreurs: [[6, 'C’est la valeur de $x + 3$.']] }), equationExpression(true, 1, 3, 8, .75).copie)] },
+    { titre: 'Deux longueurs', intro: `<p>${rectangle(A3)} On donne ${mesure(A3)} et ${longueur(A3, 'hyp')}.</p>${figCours(A3, { P: 1, hyp: 1 })}`, qs: [
+      pt(1, Qr('Écris le cosinus et le sinus de l’angle $^DFE^$ avec les lettres de la figure.', A3, ['cos', 'sin']), [...debut(A3), `D’où : ${formule(A3, 'cos')} et ${formule(A3, 'sin')}`]),
+      pt(2, qLongueur(A3, 'hyp', 'opp', 'Calcule $DE$. Arrondis au dixième.'), [formule(A3, 'sin'), ...lignesLongueur(A3, 'hyp', 'opp')]),
+      pt(2, qLongueur(A3, 'hyp', 'adj', 'Calcule $EF$ en utilisant le cosinus. Arrondis au dixième.'), [formule(A3, 'cos'), ...lignesLongueur(A3, 'hyp', 'adj')])] },
+    { titre: 'Deux angles', intro: `<p>${rectangle(A4)} On donne ${longueur(A4, 'adj')} et ${longueur(A4, 'opp')}.</p>${figCours(A4, { adj: 1, opp: 1 })}`, qs: [
+      pt(2.5, qAngle(A4, 'tan', 'Calcule la mesure de l’angle $^KLM^$. Arrondis au degré.'), copieAngle(A4, 'tan')),
+      pt(1, { ...qAutre(A4), q: 'En déduire la mesure de l’angle $^KML^$, arrondie au degré.' }, copieAutre(A4))] },
+    { titre: 'La passerelle', intro: `<p>Une passerelle droite $[AC]$ permet de monter sur un bateau. Le quai $[AB]$ est horizontal et $[BC]$ est vertical. Un poteau vertical $[MN]$ soutient la passerelle. Le point $M$ est sur $[AB]$ et le point $N$ est sur $[AC]$. On donne $AB = 7,5$ m, $BC = 4$ m et $AM = 4,5$ m.</p>${figCours(A5, { adj: 1, opp: 1 }, { pose: true, petit: { r: .6, noms: 'MN', pm: '4,5 m' } })}`, qs: [
+      pt(1.5, Qn('Calcule la longueur $AC$ de la passerelle.', 8.5, 'm'), copiePythagore(A5, 'hyp')),
+      pt(1.5, qAngle(A5, 'tan', 'Calcule la mesure de l’angle $^BAC^$ entre la passerelle et le quai. Arrondis au degré.'), copieAngle(A5, 'tan')),
+      pt(.5, Qc('L’angle entre la passerelle et le quai ne doit pas dépasser $30°$. La passerelle respecte-t-elle cette règle ?', PASSERELLE[0], PASSERELLE), ['$28 < 30$', 'La passerelle respecte la règle.']),
+      pt(2, Qn('Calcule la hauteur $MN$ du poteau.', 2.4, 'm'), ['$(MN)$ et $(BC)$ sont verticales, donc elles sont parallèles.', 'Les points $A$, $M$, $B$ d’une part et les points $A$, $N$, $C$ d’autre part sont alignés.', 'Le théorème de Thalès me permet d’écrire que :', '$‹AM/AB› = ‹AN/AC› = ‹MN/BC›$', 'D’où : $‹4,5/7,5› = ‹MN/4›$', '$MN = ‹4 * 4,5/7,5›$', box('$MN = 2,4$ m'), 'On peut aussi utiliser la tangente dans le triangle $AMN$.'])] }
+  ],
+  B: [
+    { titre: 'Questions rapides', intro: '', qs: [
+      pt(1, Qr('Le triangle $MNP$ est rectangle en $N$. Écris la tangente de l’angle $^NMP^$.', B1, ['tan']), ['$[NP]$ est le côté opposé à $^NMP^$ et $[MN]$ est le côté adjacent à $^NMP^$.', box(formule(B1, 'tan'))]),
+      pt(1, Qa('Calcule $sin(67°)$ avec la calculatrice. Arrondis au centième.', val('sin', 67), '', .01), ['$sin(67°) ≈ 0,92$']),
+      pt(1, Qc('Le triangle $ABC$ est rectangle en $A$. A-t-on $cos(^ABC^) = sin(^ACB^)$ ?', COSSIN[0], COSSIN), ['$[AB]$ est le côté adjacent à $^ABC^$, donc $cos(^ABC^) = ‹AB/BC›$.', '$[AB]$ est le côté opposé à $^ACB^$, donc $sin(^ACB^) = ‹AB/BC›$.', 'Les deux nombres sont égaux.'])] },
+    { titre: 'La copie de Yanis', intro: `<p>${rectangle(B2)} On donne ${mesure(B2)} et ${longueur(B2, 'adj')}. On demande de calculer $RT$.</p>${figCours(B2, { P: 1, adj: 1, hyp: '?' })}<p>Voici la copie de Yanis. Sa réponse est fausse.</p>${copieEleve(['$cos(^SRT^) = ‹RS/RT›$', '$RT = 6,3 * cos(52°)$', '$RT ≈ 3,9$ cm'])}`, qs: [
+      pt(.5, Qc('Sans calcul, comment peut-on voir que la réponse de Yanis est fausse ?', IMPOSSIBLE[0], IMPOSSIBLE), ['$[RT]$ est l’hypoténuse, donc $[RT]$ doit être plus long que $[RS]$. Or $3,9 < 6,3$.']),
+      pt(1, Qc('Quelle erreur Yanis a-t-il faite ?', YANIS[1], YANIS), ['La formule est juste, mais $RT$ est au dénominateur.', 'Yanis a multiplié par $cos(52°)$. Il fallait diviser.']),
+      pt(2, qLongueur(B2, 'adj', 'hyp', 'Calcule la bonne valeur de $RT$. Arrondis au dixième.'), copieLongueur(B2, 'adj', 'hyp'))] },
+    { titre: 'Deux équations', intro: '<p>Résous chaque équation. Écris toutes les étapes.</p>', qs: [
+      pt(1.5, { ...equationTrigo(false, 14, 'tan', 55).qX, q: '$‹14/x› = tan(55°)$. Arrondis au dixième.' }, equationTrigo(false, 14, 'tan', 55).copie),
+      pt(2, Qn('$‹12/x + 1› = 0,8$', 14, '', { erreurs: [[15, 'C’est la valeur de $x + 1$.']] }), equationExpression(false, 1, 1, 12, .8).copie)] },
+    { titre: 'Le toit', intro: `<p>La façade d’une maison se termine par un triangle $ABC$ isocèle en $A$. Le point $H$ est le milieu de $[BC]$ et les droites $(AH)$ et $(BC)$ sont perpendiculaires. On donne $BC = 9,6$ m et $AH = 3,6$ m.</p>${figureMat('CBAH', 4.8, 3.6, 4.8, { CH: '3,6 m' })}`, qs: [
+      pt(.5, Qn('Calcule $BH$.', 4.8, 'm'), ['$H$ est le milieu de $[BC]$.', '$BH = ‹9,6/2› = 4,8$ m']),
+      pt(2, qAngle(B4, 'tan', 'Calcule la mesure de l’angle $^ABH^$ entre le toit et l’horizontale. Arrondis au degré.'), copieAngle(B4, 'tan')),
+      pt(2, Qn('Calcule la longueur $AB$ d’un côté du toit.', 6, 'm', { erreurs: [[36, 'C’est le carré de $AB$. Il faut encore prendre la racine carrée.']] }), copiePythagore(B4, 'hyp')),
+      pt(1, Qc('Certaines tuiles se posent seulement sur un toit dont l’angle avec l’horizontale est compris entre $40°$ et $60°$. Ces tuiles conviennent-elles ?', TOIT[1], TOIT), ['$37 < 40$', 'Ces tuiles ne conviennent pas.'])] },
+    { titre: 'La hauteur de la tour', intro: `${enonceOeil(B5, 1.6, 'S', 'de la tour')}${figCours(B5, { P: 1, adj: 1 }, { pose: true, oeil: 1.6, sol: 'S' })}`, qs: [
+      pt(2.5, qLongueur(B5, 'adj', 'opp', 'Calcule $LT$. Arrondis au dixième.'), copieLongueur(B5, 'adj', 'opp')),
+      pt(1, qOeil(B5, 1.6, 'S'), copieOeil(B5, 1.6, 'S')),
+      pt(1, Qa('L’élève change de place. L’angle $^LKT^$ mesure maintenant $45°$. À quelle distance $KL$ de la tour l’élève se trouve-t-il ? Arrondis au dixième.', B5.L.opp, 'm', .1), ['$tan(45°) = 1$, donc $‹LT/KL› = 1$', '$KL = LT$', box('$KL ≈ 28,3$ m')])] }
+  ]
+};
+/* Nombres réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['a37', 'a28', 'a52', 'a34', 'a55', 'eq13', 'eq14', 'ex8/0,75', 'ex12/0,8', 'sin67', 'cos0,37', '9,4', '5,2', '7,9', '7,5', '4', '4,5', '6,3', '4,8', '3,6', '42']);
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe trigonometrie-)
+   ===================================================================== */
+const PREFIXE = 'trigonometrie-', CODE = 'TR3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 4);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 4; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre avec son unité, nom d'un segment, rapports à compléter, ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const cases = [], saisie = (nomCase, largeur) => {
+    const i = dom('input', 'saisie');
+    Object.assign(i, { type: 'text', inputMode: t.type === 'nombre' ? 'decimal' : 'text', autocomplete: 'off', spellcheck: false, maxLength: largeur });
+    i.setAttribute('aria-label', nomCase); cases.push(i);
+    return i;
+  };
+  const fermer = () => cases.forEach(i => i.disabled = true);
+  if (t.type === 'rapports') {
+    /* Une à trois fractions à compléter. La réponse est la suite des segments, séparés par « | ». */
+    const g = dom('div', 'trous');
+    g.setAttribute('role', 'group'); g.setAttribute('aria-label', nom);
+    for (const f of t.fs) {
+      const ligne = dom('div', 'trou', `$${f}(^${t.t.ang}^) =$`), q = dom('span', 'frac');
+      for (const place of ['numérateur', 'dénominateur']) { const s = dom('span'); s.append(saisie(`${nom}, ${place}, ${LE_FN[f]}`, 4)); q.append(s); }
+      ligne.append(q); g.append(ligne);
+    }
+    el.append(g);
+    return { el, lire: () => cases.some(i => i.value.trim()) ? cases.map(i => i.value).join('|') : '', remettre: v => { const l = String(v || '').split('|'); cases.forEach((i, n) => i.value = l[n] || i.value); }, fermer };
+  }
+  const i = saisie(nom + (t.type === 'segment' ? ', un segment' : ', un nombre') + (t.u ? `, en ${{ cm: 'centimètres', m: 'mètres', '°': 'degrés' }[t.u]}` : ''), 16);
+  i.placeholder = t.type === 'segment' ? 'Deux lettres' : 'Nombre';
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (o.apres) zone.append(dom('div', '', o.apres));
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. Utilise la virgule pour un nombre décimal.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+/* On refuse un exercice qui reprend un nombre des D.S., une figure où deux étiquettes se touchent, ou l'exercice précédent. */
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 400 || !/data-note="[1-9]/.test(o.enonce) && !o.cle.some(c => RESERVE.has(String(c))) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Trigonométrie, longueurs et angles · Sujet ${s}</h2><p><b>55 minutes · Calculatrice autorisée · Note sur 20.</b> Rédige tes réponses sur ta feuille et encadre tes résultats. Écris les rapports avec les lettres avant de calculer. Vérifie que ta calculatrice est en mode degré.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Utilise la virgule pour un nombre décimal.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit que le triangle est rectangle', 'nommé l’hypoténuse, le côté opposé et le côté adjacent', 'écrit les rapports avec les lettres avant de calculer', 'arrondi seulement à la fin du calcul', 'écrit les unités, en centimètres, en mètres ou en degrés', 'répondu aux problèmes par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 55 minutes, avec calculatrice et avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

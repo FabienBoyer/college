@@ -1,0 +1,100 @@
+/*
+ * APPLICATIONS MASQUÉES
+ *
+ * visibilite.json (racine du site) liste les applications que le professeur ouvre ou masque :
+ *   "apps/thales-3e.html": false          → masquée
+ *   "apps/thales-3e.html": "2027-01-18"   → ouverte aux élèves depuis cette date
+ * Une application absente de cette liste est toujours visible.
+ * Le fichier se modifie depuis la page prof/ (Espace professeur).
+ *
+ * Ce script est chargé :
+ * - par les pages de classe et l'accueil, avant page.js ;
+ * - par chaque application de la liste, dans son <head>, avec l'attribut data-app :
+ *   si elle est masquée, l'élève lit « Ce chapitre n'est pas encore ouvert ».
+ *
+ * Le dépôt est public : c'est un masquage, pas une protection.
+ */
+(() => {
+  "use strict";
+  const script = document.currentScript;
+  const ROOT = new URL(".", script.src); // dossier de masque.js = racine du site
+  const CLE_PROF = "college-prof-mode";
+  let prof = false;
+  try { prof = localStorage.getItem(CLE_PROF) === "1"; } catch { /* stockage bloqué */ }
+
+  async function charger() {
+    // L'heure dans l'adresse évite de relire une ancienne version gardée en mémoire.
+    const url = new URL("visibilite.json?t=" + Date.now(), ROOT);
+    const stop = new AbortController();
+    const minuteur = setTimeout(() => stop.abort(), 6000);
+    try {
+      const reponse = await fetch(url, { cache: "no-store", signal: stop.signal });
+      if (!reponse.ok) throw new Error("visibilite.json : " + reponse.status);
+      return (await reponse.json()).applications || {};
+    } finally { clearTimeout(minuteur); }
+  }
+  window.MASQUE = { charger, prof, CLE_PROF, ROOT };
+
+  if (!("app" in script.dataset) || location.protocol === "file:") return;
+
+  /* ---------- Dans une application ---------- */
+  const html = document.documentElement;
+  const style = document.createElement("style");
+  style.textContent = `
+    html.masque-attente body, html.masque-fermee body > *:not(#masque){display:none!important}
+    #masque{max-width:620px;margin:12vh auto 0;padding:0 16px;text-align:center}
+    #masque h1{margin:0 0 .6em;font-size:1.6rem;line-height:1.3}
+    #masque p{margin:0 0 1.2em}
+    #masque a,#masque button{display:inline-flex;align-items:center;min-height:44px;margin:0 6px 10px;padding:.4em 1.1em;font:inherit;font-weight:700;
+      color:#fff;background:#1d3a8a;border:2px solid #1d3a8a;border-radius:10px;text-decoration:none;cursor:pointer}
+    #masque-prof{padding:8px 16px;background:#fff4d6;border-bottom:1px solid #e3c878;color:#1b2333;text-align:center;font-size:.95rem}
+    #masque-prof a{color:#1d3a8a}
+    @media print{#masque-prof{display:none}}`;
+  document.head.append(style);
+  html.classList.add("masque-attente");
+
+  const page = new Promise((ok) => {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ok, { once: true }); else ok();
+  });
+  const noeud = (balise, texte) => { const n = document.createElement(balise); n.textContent = texte; return n; };
+
+  function fermer(titre, texte, reessayer) {
+    const boite = document.createElement("div");
+    boite.id = "masque";
+    boite.append(noeud("h1", titre), noeud("p", texte));
+    if (reessayer) {
+      const b = noeud("button", "Réessayer");
+      b.type = "button";
+      b.addEventListener("click", () => location.reload());
+      boite.append(b);
+    }
+    const retour = document.querySelector("a.retour");
+    const lien = noeud("a", "← Toutes les applications");
+    lien.href = retour ? retour.href : ROOT.href;
+    boite.append(lien);
+    document.body.prepend(boite);
+    html.classList.add("masque-fermee");
+  }
+  function bandeauProf() {
+    const b = document.createElement("div");
+    b.id = "masque-prof";
+    const lien = noeud("a", "Ouvrir ou masquer");
+    lien.href = new URL("prof/", ROOT).href;
+    b.append("Mode prof : cette application est masquée aux élèves. ", lien);
+    document.body.prepend(b);
+  }
+
+  (async () => {
+    let etat, erreur = false;
+    try { etat = await charger(); } catch { erreur = true; }
+    await page;
+    const cle = decodeURIComponent(location.pathname.slice(ROOT.pathname.length));
+    if (erreur) {
+      if (!prof) fermer("La page n’a pas pu s’ouvrir", "Vérifie ta connexion à Internet, puis réessaie.", true);
+    } else if (etat[cle] === false) {
+      if (prof) bandeauProf();
+      else fermer("Ce chapitre n’est pas encore ouvert", "Ton professeur l’ouvrira quand la classe y arrivera.");
+    }
+    html.classList.remove("masque-attente");
+  })();
+})();

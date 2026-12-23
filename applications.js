@@ -38,6 +38,9 @@
  * Badge « Nouveau » : ajout: "2026-12-02" (date de mise en ligne). Le badge
  * s'affiche pendant 15 jours après cette date.
  *
+ * Fiche masquée aux élèves : ajouter son adresse dans visibilite.json, avec la valeur false.
+ * L'ouverture se fait ensuite depuis la page prof/ ; le badge « Nouveau » part de la date d'ouverture.
+ *
  * Pour afficher une fiche sur plusieurs pages de classe, donner une liste :
  *   niveau: ["4e", "3e"]
  * et, si besoin, une description propre à une classe :
@@ -47,7 +50,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-17";
+window.MISE_A_JOUR = "2026-12-23";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
@@ -102,6 +105,87 @@ window.APPLICATIONS_ELEVES = [
     description: "Le vocabulaire des opérations, le calcul astucieux, les additions à trou, poser une addition ou une soustraction, les ordres de grandeur, multiplier par 10 ou par 0,1, la multiplication posée, le calcul en ligne (décomposer et distribuer), les durées et des problèmes. Le chapitre se termine par deux D.S. blancs.",
     parties: ["Cours", "1. Vocabulaire", "2. Calcul astucieux", "3. Additions à trou", "4. Poser", "5. Ordres de grandeur", "6. × 10 ; × 0,1", "7. Multiplication posée", "8. Calculer en ligne", "9. Durées", "10. Problèmes", "11. D.S. blanc"],
     url: "apps/additions-soustractions-multiplications.html"
+  },
+  {
+    numero: 6,
+    titre: "Symétrie axiale",
+    niveau: "6e",
+    theme: "Espace et géométrie",
+    description: "Reconnaître deux figures symétriques, construire un symétrique sur quadrillage, au compas ou à l’équerre, utiliser les propriétés et trouver les axes de symétrie d’une figure. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Reconnaître", "2. Le symétrique d’un point", "3. Quadrillage", "4. Compas et équerre", "5. Propriétés", "6. Axes d’une figure", "7. D.S. blanc"],
+    url: "apps/symetrie-axiale.html"
+  },
+  {
+    numero: 7,
+    titre: "Divisions et partages",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Choisir la bonne division, poser une division euclidienne ou décimale, diviser par 10, 100 ou 1 000, trouver un nombre caché et résoudre des problèmes de partage. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Partager", "2. Division euclidienne", "3. Poser", "4. ÷ 10 ; × 0,1", "5. Division décimale", "6. Nombres cachés", "7. Problèmes", "8. D.S. blanc"],
+    url: "apps/divisions-partages.html"
+  },
+  {
+    numero: 8,
+    titre: "Triangles",
+    niveau: "6e",
+    theme: "Espace et géométrie",
+    description: "Reconnaître les triangles particuliers, calculer un angle avec la somme des angles d’un triangle, savoir si trois longueurs donnent un triangle et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Triangles particuliers", "2. Somme des angles", "3. Angles particuliers", "4. Trois longueurs", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/triangles-6e.html"
+  },
+  {
+    numero: 9,
+    titre: "Fractions (1) : le quotient",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Lire une fraction, comprendre qu’elle est un quotient, compléter un produit à trou comme 3 × ? = 5, donner une écriture décimale, utiliser une demi-droite graduée et résoudre des problèmes de partage. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Lire une fraction", "2. Le quotient", "3. Produits à trou", "4. Écriture décimale", "5. Demi-droite graduée", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fractions-quotient.html"
+  },
+  {
+    numero: 10,
+    titre: "Fractions (2) : comparer et ranger",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Comparer une fraction à 1, l’encadrer entre deux entiers, comparer deux fractions, utiliser des fractions égales, ranger des nombres et résoudre des problèmes avec un schéma en barres. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Comparer à 1", "2. Encadrer", "3. Comparer", "4. Fractions égales", "5. Ranger", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/comparer-fractions.html"
+  },
+  {
+    numero: 11,
+    titre: "Périmètres",
+    niveau: "6e",
+    theme: "Grandeurs et mesures",
+    description: "Convertir des longueurs, calculer le périmètre d’un polygone, d’un carré ou d’un rectangle, retrouver un côté, calculer la longueur d’un cercle et le périmètre d’une figure composée, et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Unités", "2. Faire le tour", "3. Carré et rectangle", "4. Trouver un côté", "5. Cercle", "6. Figures composées", "7. Problèmes", "8. D.S. blanc"],
+    url: "apps/perimetres-6e.html"
+  },
+  {
+    numero: 12,
+    titre: "Fractions (3) : calculer",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Additionner et soustraire des fractions, multiplier une fraction par un nombre entier, prendre une fraction d’une quantité et retrouver le tout avec des schémas en barres. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Même dénominateur", "2. Dénominateurs différents", "3. Multiplier", "4. Fraction d’une quantité", "5. Retrouver le tout", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fractions-calculs.html"
+  },
+  {
+    numero: 13,
+    titre: "Proportionnalité et échelles",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Reconnaître la proportionnalité, calculer en multipliant, en ajoutant ou en passant par l’unité, utiliser l’échelle d’un plan et trouver la règle d’un motif. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Reconnaître", "2. Multiplier, ajouter", "3. Passer par l’unité", "4. Échelles", "5. Motifs", "6. D.S. blanc"],
+    url: "apps/proportionnalite-6e.html"
+  },
+  {
+    numero: 14,
+    titre: "Cubes, vues et volumes",
+    niveau: "6e",
+    theme: "Espace et géométrie",
+    description: "Reconnaître un solide, compter les cubes d’un assemblage, dessiner ses vues, reconnaître un patron et déterminer un volume en cm³ en comptant des cubes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Solides", "2. Compter des cubes", "3. Vues", "4. Patrons", "5. Volumes", "6. D.S. blanc"],
+    url: "apps/cubes-volumes.html"
   },
   {
     titre: "Mes tables : calcul mental",
@@ -170,6 +254,78 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/calcul-litteral-1.html"
   },
   {
+    numero: 6,
+    titre: "Thalès : du triangle au papillon",
+    niveau: "3e",
+    theme: "Géométrie",
+    description: "Écrire les trois rapports, calculer une longueur, résoudre une équation, prouver que des droites sont parallèles ou non, agrandir ou réduire une figure, et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Repérer", "2. Calculer", "3. Équations", "4. Avec un morceau", "5. Parallèles ?", "6. Agrandir, réduire", "7. Problèmes", "8. D.S. blanc"],
+    url: "apps/thales-3e.html"
+  },
+  {
+    numero: 7,
+    titre: "Puissances et calcul numérique",
+    niveau: "3e",
+    theme: "Nombres et calculs",
+    description: "Calculer une puissance, utiliser un exposant négatif, multiplier et diviser des puissances, calculer en notation scientifique et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Puissances", "2. Exposant négatif", "3. Produits et quotients", "4. Notation scientifique", "5. Calcul numérique", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/puissances-3e.html"
+  },
+  {
+    numero: 8,
+    titre: "Fonctions (2) : fonctions linéaires",
+    niveau: "3e",
+    theme: "Fonctions",
+    description: "Reconnaître une fonction linéaire, calculer une image et un antécédent, trouver le coefficient, tracer une droite, utiliser un coefficient multiplicateur. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Reconnaître", "2. Image et antécédent", "3. Trouver le coefficient", "4. Graphique", "5. Pourcentages", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fonctions-lineaires.html"
+  },
+  {
+    numero: 9,
+    titre: "Statistiques",
+    niveau: "3e",
+    theme: "Organisation et gestion de données",
+    description: "Calculer une étendue, une moyenne et une médiane, utiliser un tableur, lire et construire un histogramme, puis comparer deux séries. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Étendue", "2. Moyenne et médiane", "3. Histogramme", "4. Comparer", "5. D.S. blanc"],
+    url: "apps/statistiques.html"
+  },
+  {
+    numero: 10,
+    titre: "Calcul littéral (2) : différence de deux carrés",
+    niveau: "3e",
+    theme: "Nombres et calculs",
+    description: "Reconnaître des carrés, développer (a + b)(a − b), factoriser a² − b², choisir une méthode, calculer astucieusement et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Carrés", "2. Développer", "3. Factoriser", "4. Choisir", "5. Calculer", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/calcul-litteral-2.html"
+  },
+  {
+    numero: 11,
+    titre: "Trigonométrie : longueurs et angles",
+    niveau: "3e",
+    theme: "Géométrie",
+    description: "Repérer les côtés d’un triangle rectangle, écrire le cosinus, le sinus et la tangente, résoudre les équations, calculer une longueur ou un angle, et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Repérer", "2. Cos, sin, tan", "3. Équations", "4. Une longueur", "5. Un angle", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/trigonometrie.html"
+  },
+  {
+    numero: 12,
+    titre: "Équations (2) : produit nul et carrés",
+    niveau: "3e",
+    theme: "Nombres et calculs",
+    description: "Résoudre une équation produit nul, factoriser pour résoudre, résoudre l’équation x² = a, choisir une méthode et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Produit nul", "2. Résoudre", "3. Factoriser", "4. Équation x² = a", "5. Quelle méthode ?", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/equations-2.html"
+  },
+  {
+    numero: 13,
+    titre: "Fonctions (3) : fonctions affines",
+    niveau: "3e",
+    theme: "Fonctions",
+    description: "Reconnaître une fonction affine, calculer une image et un antécédent, lire et tracer une droite, déterminer la formule, comparer deux tarifs. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Reconnaître", "2. Image et antécédent", "3. Graphique", "4. Trouver la formule", "5. Comparer", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fonctions-affines.html"
+  },
+  {
     numero: 1,
     titre: "Nombres relatifs",
     niveau: "4e",
@@ -234,6 +390,78 @@ window.APPLICATIONS_ELEVES = [
     description: "Démontrer qu’un triangle est rectangle ou non quand on connaît ses trois longueurs : repérer le plus grand côté, comparer les carrés, puis conclure avec la réciproque ou la contraposée du théorème de Pythagore. Des problèmes à deux triangles et deux D.S. blancs.",
     parties: ["Cours", "1. Repérer", "2. Comparer", "3. Démontrer", "4. Problèmes", "5. D.S. blanc"],
     url: "apps/pythagore-2.html"
+  },
+  {
+    numero: 8,
+    titre: "Calcul littéral",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Calculer la valeur d’une expression, écrire une expression, réduire, développer, factoriser et prouver avec un programme de calcul. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Calculer", "2. Écrire", "3. Réduire", "4. Développer", "5. Factoriser", "6. Prouver", "7. D.S. blanc"],
+    url: "apps/calcul-litteral-4e.html"
+  },
+  {
+    numero: 9,
+    titre: "Pourcentages",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Comprendre un pourcentage, calculer un pourcentage d’une quantité, retrouver un pourcentage ou un total, augmenter ou réduire un prix. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Comprendre", "2. Appliquer", "3. Retrouver", "4. Augmenter, réduire", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/pourcentages.html"
+  },
+  {
+    numero: 10,
+    titre: "Fractions (2)",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Multiplier et diviser des fractions, prendre une fraction d’une quantité, trouver un inverse, respecter les priorités et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Multiplier", "2. Prendre une fraction", "3. Inverse", "4. Diviser", "5. Priorités", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/fractions-2.html"
+  },
+  {
+    numero: 11,
+    titre: "Théorème de Thalès",
+    niveau: "4e",
+    theme: "Géométrie",
+    description: "Écrire l’égalité des rapports, calculer une longueur, prouver que des droites sont parallèles ou non, et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Repérer", "2. Calculer", "3. Avec un morceau", "4. Comparer", "5. Parallèles ?", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/thales-4e.html"
+  },
+  {
+    numero: 12,
+    titre: "Équations",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Tester une solution, résoudre une équation, avec x dans un membre ou dans les deux, et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Tester", "2. Règles", "3. Résoudre", "4. Deux membres", "5. Mettre en équation", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/equations-4e.html"
+  },
+  {
+    numero: 13,
+    titre: "Médiane",
+    niveau: "4e",
+    theme: "Organisation et gestion de données",
+    description: "Lire une série de données, calculer une moyenne, trouver une médiane et expliquer ce qu’elle veut dire. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Lire une série", "2. Moyenne", "3. Médiane", "4. Avec des effectifs", "5. Interpréter", "6. D.S. blanc"],
+    url: "apps/mediane.html"
+  },
+  {
+    numero: 14,
+    titre: "Puissances",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Calculer une puissance, utiliser les puissances de 10, donner une notation scientifique, comparer des nombres très grands ou très petits et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Puissances", "2. Puissances de 10", "3. Décaler la virgule", "4. Notation scientifique", "5. Comparer", "6. Unités et problèmes", "7. D.S. blanc"],
+    url: "apps/puissances-4e.html"
+  },
+  {
+    numero: 15,
+    titre: "Vitesse et débit",
+    niveau: "4e",
+    theme: "Nombres et calculs",
+    description: "Calculer avec des durées, calculer une vitesse moyenne, une distance ou une durée, utiliser un débit, changer d’unité et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Durées", "2. Vitesse", "3. Distance et durée", "4. Débit", "5. Changer d’unité", "6. Problèmes", "7. D.S. blanc"],
+    url: "apps/vitesse-debit.html"
   },
   {
     titre: "Révisions des épreuves communes n° 1",

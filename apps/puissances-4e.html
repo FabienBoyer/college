@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 14 : Puissances – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+sup{line-height:0;font-size:.72em}
+.expression{font-size:1.3em;text-align:center;color:var(--encre);margin:.5em 0}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.puissance{display:inline-flex;align-items:center;gap:6px;padding-top:10px;font-family:var(--maths);font-size:1.15rem}
+.saisie.facteur{width:6em}
+.saisie.exposant{width:3.4em;min-height:40px;padding:.1em .3em;font-size:1rem;text-align:center;align-self:flex-start;margin:-10px 0 14px -3px}
+.tri{width:100%}
+.tri .jetons{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin:0 0 .5em}
+.tri .places{min-height:58px;padding:6px;border:2px dashed #cfd8ea;border-radius:8px}
+.tri button{min-width:48px;min-height:44px;padding:.2em .6em;border:2px solid var(--encre2);border-radius:8px;background:#fff;color:var(--encre)}
+.tri .places button{background:#eef2fb}
+.tri button:disabled{cursor:default;opacity:1;border-color:#cfd8ea}
+.tri p{margin:0 0 .25em;font-size:.92em;color:var(--gris)}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+.valeurs th,.valeurs td{text-align:center;white-space:nowrap}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 14 : Puissances</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   10^-3 ou a^(m + n) → exposant   lettres en italique */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![a-z&])[a-zA-Z](?![a-z;])/g, '<i>$&</i>')
+    .replace(/\^(?:\(([^)]*)\)|(−?(?:\d+|…|<i>.<\/i>)))/g, (_, p, e) => `<sup>${p || e}</sup>`);
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[€?!:;»]|(?:[nµmck]?m|Mm|[mµ]?g|[mµ]?s|[kMG]o|o|[kMG]?W|[kMG]?Hz|L|GHz)(?:[ .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0');
+const box = s => `<span class="box">${s}</span>`;
+const egal = t => `$= ${t}$`;
+const fini = t => `$=$ ${box(`$${t}$`)}`;
+/* Les mêmes lignes à la suite, sans encadré, pour une explication. */
+const enLigne = l => l.join(' ').replace(/<span class="box">(.*?)<\/span>/g, '$1');
+
+/* =====================================================================
+   2. NOMBRES DÉCIMAUX ET PUISSANCES DE 10
+   Un nombre positif est écrit { d, e } : ses chiffres utiles et l'exposant de sa notation scientifique.
+   { d: '384', e: 5 } est 3,84 × 10^5. Les calculs se font sur les chiffres, donc sans arrondi.
+   ===================================================================== */
+/* Écriture décimale, avec un point : dec('384', 5) → '384000', dec('62', -3) → '0.0062' */
+const dec = (d, e) => e < 0 ? '0.' + '0'.repeat(-e - 1) + d : e >= d.length - 1 ? d + '0'.repeat(e - d.length + 1) : d.slice(0, e + 1) + '.' + d.slice(e + 1);
+/* Chiffres et exposant d'une écriture décimale positive */
+function sci(s) {
+  const [i, f = ''] = String(s).split('.'), t = i + f, z = t.search(/[1-9]/);
+  return z < 0 ? { d: '0', e: 0 } : { d: t.slice(z).replace(/0+$/, ''), e: i.length - 1 - z };
+}
+const canon = s => { const t = String(s), n = sci(t.replace(/^[+-]/, '')), v = dec(n.d, n.e); return v !== '0' && t[0] === '-' ? '-' + v : v; };
+const dix = (s, k) => { const n = sci(s); return dec(n.d, n.e + k); };
+/* Écriture française : virgule, espaces entre les classes */
+const nb = s => { const [i, f] = canon(s).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, Math.abs(+i) > 999 ? '\u202f' : '') + (f ? ',' + (f.length > 4 ? f.replace(/(\d{3})(?=\d)/g, '$1\u202f') : f) : ''); };
+const D = n => nb(dec(n.d, n.e));
+const P = (m, e) => `${nb(m)} * 10^${e}`;
+const S = n => P(dec(n.d, 0), n.e);
+const compare = (x, y) => x.e - y.e || dec(x.d, 0) - dec(y.d, 0);
+/* Chiffres au hasard, sans 0 à la fin */
+function tirerD(n0 = 2, n1 = 3) { for (;;) { const n = R(n0, n1), v = String(R(10 ** (n - 1), 10 ** n - 1)); if (v !== '1' && !v.endsWith('0')) return v; } }
+const produitDe = (b, n) => Array(n).fill(b).join(' * ');
+const s = (n, mot) => `$${n}$ ${mot}${n > 1 ? 's' : ''}`;
+
+/* =====================================================================
+   3. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { type, q, a, u, aide, pourquoi, erreurs, defaut, options }
+   « nombre » : a est une écriture décimale. « puissance » : a = [nombre, exposant] ; si libre est vrai, l'élève écrit aussi le nombre.
+   « sci » : a = { d, e }. « choix ». « tri » : a est la liste rangée, séparée par des points-virgules.
+   u : unité affichée à côté du champ. erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté ; forme : la valeur est juste, mais pas l'écriture)
+   ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: canon(a), ...o, erreurs: (o.erreurs || []).filter(e => canon(e[0]) !== canon(a)) });
+const Qp = (q, b, e, o = {}) => ({ type: 'puissance', q, a: [String(b), e], ...o, erreurs: (o.erreurs || []).filter(x => x[0] !== e) });
+const Qs = (q, n, o = {}) => ({ type: 'sci', q, a: n, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+const Qt = (q, vals, a, o = {}) => ({ type: 'tri', q, vals, a: a.join(';'), ...o });
+
+function verifier(t, saisie) {
+  const v = String(saisie ?? '').trim();
+  if (!v) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', tri: 'Touche les nombres un par un.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const juste = { etat: 'juste' }, avis = msg => ({ etat: 'avis', msg }), faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return v === t.a ? juste : faux();
+  if (t.type === 'tri') {
+    if (v.split(';').length < t.vals.length) return avis('Il reste des nombres à placer.');
+    return v === t.a ? juste : faux(v === t.a.split(';').reverse().join(';') ? 'Tu as rangé du plus grand au plus petit.' : '');
+  }
+  const net = x => x.replace(/[\s\u202f\u00a0]/g, '').replace(/[−–—]/g, '-').replace(',', '.'), NOMBRE = /^[+-]?\d+(\.\d+)?$/, ENTIER = /^[+-]?\d{1,3}$/;
+  if (t.type === 'nombre') {
+    let n = net(v);
+    if (t.u && n.endsWith(t.u)) n = n.slice(0, -t.u.length);
+    if (!NOMBRE.test(n)) return avis('Écris seulement un nombre, sans puissance. Utilise la virgule pour un nombre décimal.');
+    if (canon(n) === t.a) return juste;
+    const e = t.erreurs.find(e => canon(e[0]) === canon(n));
+    return faux(e ? e[1] : canon(n).replace('-', '') === t.a.replace('-', '') ? 'Vérifie le signe de ta réponse.' : '');
+  }
+  const [b, e] = v.split('|').map(net);
+  if (!b || !e) return avis('Complète les deux cases.');
+  if (!ENTIER.test(e)) return avis('L’exposant est un nombre entier.');
+  if (t.type === 'puissance') {
+    if (t.libre) {
+      const brut = b.replace(/^\((.*)\)$/, '$1'), lettre = /^[a-z]$/i.test(brut);
+      if (!lettre && !NOMBRE.test(brut)) return avis('Dans la grande case, écris seulement le nombre ou la lettre qui se répète.');
+      if (brut[0] === '-' && brut === b) return avis('Mets le nombre négatif entre parenthèses.');
+      const lu = lettre ? brut.toLowerCase() : canon(brut);
+      if (lu !== t.a[0]) return faux(lu === String(t.a[1]) && +e === +t.a[0] ? 'Tu as échangé le nombre qui se répète et l’exposant.' : 'Écris dans la grande case le nombre qui se répète dans le produit.');
+    }
+    if (+e === t.a[1]) return juste;
+    const err = t.erreurs.find(x => x[0] === +e);
+    return faux(err ? err[1] : +e === -t.a[1] ? 'Vérifie le signe de l’exposant.' : '');
+  }
+  if (!NOMBRE.test(b)) return avis('Dans la première case, écris seulement un nombre. Utilise la virgule pour un nombre décimal.');
+  if (b[0] === '-') return faux('Le premier nombre doit être positif.');
+  const n = sci(b), i = dec(n.d, n.e), attendu = dec(t.a.d, 0);
+  if (n.d === t.a.d && n.e + +e === t.a.e) return n.e === 0 ? juste : { ...faux(`Ton écriture est égale au bon nombre, mais ce n’est pas la notation scientifique. ${n.e > 0 ? `$${nb(i)}$ est trop grand` : `$${nb(i)}$ est trop petit`} : il faut un seul chiffre avant la virgule, et ce chiffre n’est pas $0$.`), forme: true };
+  if (canon(b) !== attendu) return faux(n.d === t.a.d ? 'Il faut un seul chiffre avant la virgule, et ce chiffre n’est pas $0$. Vérifie ensuite l’exposant.' : 'Vérifie le premier nombre.');
+  return faux(+e === -t.a.e ? 'Le premier nombre est juste. Vérifie le signe de l’exposant.' : 'Le premier nombre est juste. Vérifie l’exposant.');
+}
+const base = b => b[0] === '-' ? `(${nb(b)})` : /[a-z]/.test(b) ? b : nb(b);
+const reponse = t => t.type === 'choix' ? t.a : (t.type === 'tri' ? `$${t.a.split(';').join(' < ')}$` : t.type === 'sci' ? `$${S(t.a)}$` : t.type === 'puissance' ? `$${base(t.a[0])}^${t.a[1]}$` : `$${nb(t.a)}$`) + (t.u ? ' ' + t.u : '');
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    nombres et expressions utilisés (pour ne jamais donner ceux des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const consigne = (phrase, t) => `<p>${phrase}</p><p class="expression">$${t}$</p>`;
+
+/* ---------- 1. Puissances d'un nombre ---------- */
+function exoEcrire(ex) {
+  const n = ex ? 5 : R(3, 7), b = ex ? '7' : chance(.55) ? String(R(2, 12)) : chance(.5) ? String(-R(2, 9)) : pick(['1.5', '0.4', '2.5', '0.3', 'a', 'x']), B = base(b), p = `${B}^${n}`;
+  if (!ex && chance(.35)) {
+    const m = R(3, 5), bon = `$${produitDe(B, m)}$`, faux = [`$${B} * ${m}$`, `$${produitDe(B, m + 1)}$`, ...(/^[2-6]$/.test(b) && +b !== m ? [`$${produitDe(m, +b)}$`] : [`$${B} + ${m}$`])];
+    const e = [Qc(`Quel produit est égal à $${B}^${m}$ ?`, bon, shuffle([bon, ...faux]), { aide: 'L’exposant indique le nombre de facteurs.', pourquoi: `L’exposant est $${m}$. On écrit donc $${m}$ facteurs égaux à $${B}$.`, defaut: 'Dans un produit de facteurs égaux, l’exposant compte les facteurs.' })];
+    return { cle: [`${b}^${m}`], enonce: consigne('Voici une puissance. Écris-la sous la forme d’un produit.', `${B}^${m}`), etapes: e, seul: e, copie: [`$${B}^${m} = ${produitDe(B, m)}$`] };
+  }
+  const q = Qp('Écris ce produit sous la forme d’une puissance.', b, n, { libre: true, erreurs: [[n - 1, 'Tu as compté les signes ×. Il faut compter les facteurs.'], [n + 1, 'Compte à nouveau les facteurs.']], aide: 'Le nombre qui se répète va dans la grande case. Le nombre de facteurs va dans la petite case.' + (b[0] === '-' ? ' Garde les parenthèses autour du nombre négatif.' : ''), pourquoi: `Le facteur $${B}$ apparaît $${n}$ fois. On écrit $${p}$.`, defaut: 'L’exposant est le nombre de facteurs.' });
+  return { cle: [`${b}^${n}`], enonce: consigne('Voici un produit de facteurs égaux.', produitDe(B, n)),
+    etapes: [Qn('Combien y a-t-il de facteurs dans ce produit ?', n, { erreurs: [[n - 1, 'Tu as compté les signes ×. Compte les nombres multipliés.']], aide: 'Les facteurs sont les nombres que l’on multiplie.', pourquoi: `Le facteur $${B}$ est écrit $${n}$ fois.`, defaut: 'Compte les nombres multipliés, un par un.' }), q],
+    seul: [q], copie: [`$${produitDe(B, n)} =$ ${box(`$${p}$`)}`] };
+}
+
+/* Calcul d'une puissance : on regroupe les facteurs deux par deux. a est un entier positif ou un décimal simple. */
+const mult = (x, y) => canon((x * y).toFixed(6));
+const puis = (a, n) => { let r = '1'; for (let i = 0; i < n; i++) r = mult(r, a); return r; };
+function copieValeur(a, n) {
+  const l = [`$${nb(a)}^${n} = ${produitDe(nb(a), n)}$`];
+  let f = Array(n).fill(canon(a));
+  while (f.length > 2) {
+    f = f.flatMap((x, i) => i % 2 ? [] : i + 1 < f.length ? [mult(x, f[i + 1])] : [x]);
+    l.push(egal(f.map(nb).join(' * ')));
+  }
+  return [...l, fini(nb(puis(a, n)))];
+}
+const VALEURS = [[2, 3], [2, 4], [2, 5], [2, 6], [2, 8], [3, 2], [3, 3], [3, 4], [3, 5], [4, 2], [4, 4], [5, 2], [5, 3], [6, 2], [7, 2], [7, 3], [8, 2], [9, 2], [9, 3], [11, 2], [1, 7], [0.5, 2], [0.3, 2], [0.2, 3], [0.1, 3], [1.2, 2], [0.4, 2]];
+function exoValeur(ex) {
+  const [a, n] = ex ? [3, 3] : pick(VALEURS), A = nb(a), v = puis(a, n), bon = `$${produitDe(A, n)}$`;
+  const autres = [`$${A} * ${n}$`, a > 1 && a < 7 && a % 1 === 0 && a !== n ? `$${produitDe(n, a)}$` : `$${A} + ${n}$`];
+  const q = Qn(`Calcule $${A}^${n}$.`, v, { erreurs: [[mult(a, n), `Tu as multiplié $${A}$ par $${n}$. L’exposant indique le nombre de facteurs.`], [puis(a, n - 1), 'Il manque un facteur.'], [puis(a, n + 1), 'Il y a un facteur en trop.'], ...(a % 1 === 0 ? [] : [[mult(v, 10), 'Vérifie la place de la virgule.']])], aide: n > 2 ? 'Calcule en regroupant les facteurs deux par deux.' : 'Effectue la multiplication.', pourquoi: enLigne(copieValeur(a, n)) + '.', defaut: 'Écris le produit en entier, puis calcule en regroupant les facteurs deux par deux.' });
+  return { cle: [`${a}^${n}`], enonce: consigne('Calcule cette puissance.', `${A}^${n}`),
+    etapes: [Qc(`Quel produit faut-il calculer ?`, bon, shuffle([bon, ...autres]), { aide: 'L’exposant indique le nombre de facteurs.', pourquoi: `$${A}^${n}$ est le produit de $${n}$ facteurs égaux à $${A}$.`, defaut: `Écris $${n}$ facteurs égaux à $${A}$.` }), q],
+    seul: [q], copie: copieValeur(a, n) };
+}
+
+/* (−a)^n et −a^n */
+const NEGATIFS = [[2, 3], [2, 4], [2, 5], [2, 6], [3, 2], [3, 3], [5, 2], [5, 3], [6, 2], [7, 2], [10, 2], [10, 3], [10, 4], [11, 2]];
+const conclure = (nom, v) => nom ? `$${nom} =$ ${box(`$${v}$`)}` : fini(v);
+const copieAvec = (a, n, nom) => [`$${nom ? nom + ' = ' : ''}(-${a})^${n} = ${produitDe(`(-${a})`, n)}$`, conclure(nom, (n % 2 ? '-' : '') + nb(puis(a, n)))];
+const copieSans = (a, n, nom) => [`$${nom ? nom + ' = ' : ''}-${a}^${n} = -(${produitDe(a, n)})$`, conclure(nom, '-' + nb(puis(a, n)))];
+function exoNegatif(ex) {
+  const [a, n] = ex ? [2, 4] : pick(NEGATIFS), v = +puis(a, n), va = n % 2 ? -v : v;
+  const avec = `$${produitDe(`(-${a})`, n)}$`, sans = `$-(${produitDe(a, n)})$`, opt = [avec, sans, `$-${a} * ${n}$`];
+  const signes = n % 2 ? `Il y a $${n}$ facteurs négatifs. C’est un nombre impair, donc le produit est négatif.` : `Il y a $${n}$ facteurs négatifs. C’est un nombre pair, donc le produit est positif.`;
+  const qa = Qn(`Calcule $A = (-${a})^${n}$.`, va, { erreurs: [[-va, signes], [-a * n, 'Tu as multiplié par l’exposant. L’exposant indique le nombre de facteurs.']], aide: 'Compte les facteurs négatifs pour trouver le signe. Calcule ensuite sans t’occuper des signes.', pourquoi: `${signes} $A = ${nb(va)}$.`, defaut: 'Trouve d’abord le signe, puis calcule la puissance sans t’occuper des signes.' });
+  const qb = Qn(`Calcule $B = -${a}^${n}$.`, -v, { erreurs: [[v, `Il n’y a pas de parenthèses. L’exposant porte seulement sur $${a}$, et le signe $-$ reste devant.`], [-a * n, 'Tu as multiplié par l’exposant. L’exposant indique le nombre de facteurs.']], aide: `Calcule d’abord $${a}^${n}$. Le signe $-$ reste devant.`, pourquoi: `$${a}^${n} = ${nb(v)}$, donc $B = -${nb(v)}$.`, defaut: `Calcule $${a}^${n}$, puis mets le signe $-$ devant.` });
+  const sens = (nom, e, bon, p) => Qc(`Que veut dire $${nom} = ${e}$ ?`, bon, opt, { aide: 'Regarde s’il y a des parenthèses autour du nombre négatif.', pourquoi: p, defaut: 'Les parenthèses indiquent ce que l’on répète.' });
+  return { cle: [`-${a}^${n}`], enonce: consigne('Calcule ces deux nombres.', `A = (-${a})^${n}`) + `<p class="expression">$B = -${a}^${n}$</p>`,
+    etapes: [sens('A', `(-${a})^${n}`, avec, `Le signe $-$ est dans les parenthèses. Le nombre qui se répète est $-${a}$.`), qa, sens('B', `-${a}^${n}`, sans, `Il n’y a pas de parenthèses. Le nombre qui se répète est $${a}$. Le signe $-$ reste devant.`), qb],
+    seul: [qa, qb], copie: [...copieAvec(a, n, 'A'), ...copieSans(a, n, 'B')] };
+}
+
+/* Priorités : b ± k × a^n, ou (b ± c)² ± d */
+const PREMIER = { puis: 'La puissance', mul: 'La multiplication', '+': 'L’addition', '-': 'La soustraction', par: 'Le calcul entre parenthèses' };
+const op = (x, o, y) => o === '+' ? x + y : x - y;
+function calculAvecPuissance(b, o, k, a, n) {
+  const p = a ** n, t = op(b, o, k * p), texte = `${b} ${o} ${k} * ${a}^${n}`;
+  return { texte, p, t, copie: [`$${texte}$`, egal(`${b} ${o} ${k} * ${nb(p)}`), egal(`${b} ${o} ${nb(k * p)}`), fini(nb(t))] };
+}
+function calculParentheses(b, o, c, o2, d) {
+  const i = op(b, o, c), t = op(i * i, o2, d), texte = `(${b} ${o} ${c})^2 ${o2} ${d}`;
+  return { texte, i, t, copie: [`$${texte}$`, egal(`${i}^2 ${o2} ${d}`), egal(`${i * i} ${o2} ${d}`), fini(nb(t))] };
+}
+function exoDansCalcul(ex) {
+  if (!ex && chance(.4)) {
+    let b, c, d, o, o2, c1;
+    do { o = pick(['+', '-']); o2 = pick(['+', '-']); b = R(2, 15); c = R(1, 9); d = R(1, 30); c1 = calculParentheses(b, o, c, o2, d); } while (c1.i < 2 || c1.i > 11 || c1.t < 0);
+    const q1 = Qn('Combien vaut le calcul entre parenthèses ?', c1.i, { aide: 'Les parenthèses passent avant tout.', pourquoi: `$${b} ${o} ${c} = ${c1.i}$.`, defaut: `Calcule $${b} ${o} ${c}$.` });
+    const q2 = Qn('Quel est le résultat ?', c1.t, { erreurs: [[op(op(b * b, o, c * c), o2, d), 'Le carré porte sur le résultat de la parenthèse. On calcule d’abord entre les parenthèses.'], [op(c1.i * 2, o2, d), 'Le carré d’un nombre est ce nombre multiplié par lui-même, et non par 2.']], aide: `Calcule $${c1.i}^2$, puis termine.`, pourquoi: enLigne(c1.copie.slice(1)).replace(/^\$= /, '$') + '.', defaut: 'Calcule le carré du résultat de la parenthèse, puis termine.' });
+    return { cle: [c1.texte], enonce: consigne('Calcule cette expression.', c1.texte),
+      etapes: [Qc('Par quoi faut-il commencer ?', PREMIER.par, [PREMIER.puis, PREMIER.par, PREMIER[o2]], { aide: 'Regarde bien l’expression : y a-t-il des parenthèses ?', pourquoi: 'On commence toujours par les calculs entre parenthèses.', defaut: 'Les parenthèses passent avant tout.' }), q1, q2], seul: [q1, q2], copie: c1.copie };
+  }
+  let b, o, k, a, n, c;
+  if (ex) [b, o, k, a, n] = [60, '-', 2, 4, 2];
+  else do { o = pick(['+', '-']); [a, n] = pick([[2, 3], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [10, 2], [2, 4], [3, 3], [10, 3]]); k = R(2, 6); b = o === '-' ? k * a ** n + R(1, 40) : R(2, 60); } while (k === a);
+  c = calculAvecPuissance(b, o, k, a, n);
+  const q1 = Qn('Combien vaut la puissance ?', c.p, { erreurs: [[a * n, 'Tu as multiplié par l’exposant. L’exposant indique le nombre de facteurs.'], [(k * a) ** n, `L’exposant porte seulement sur $${a}$.`]], aide: `L’exposant porte seulement sur $${a}$.`, pourquoi: `$${a}^${n} = ${produitDe(a, n)} = ${nb(c.p)}$.`, defaut: `Calcule $${a}^${n}$.` });
+  const q2 = Qn('Quel est le résultat ?', c.t, { erreurs: [[op(b, o, (k * a) ** n), `L’exposant porte seulement sur $${a}$, et non sur $${k} * ${a}$.`], [op(b, o, k) * c.p, 'La multiplication est prioritaire sur l’addition et la soustraction.']], aide: `Calcule $${b} ${o} ${k} * ${nb(c.p)}$. La multiplication est prioritaire.`, pourquoi: enLigne(c.copie.slice(1)).replace(/^\$= /, '$') + '.', defaut: 'Remplace la puissance par sa valeur, puis commence par la multiplication.' });
+  return { cle: [c.texte], enonce: consigne('Calcule cette expression.', c.texte),
+    etapes: [Qc('Par quoi faut-il commencer ?', PREMIER.puis, [PREMIER[o], PREMIER.mul, PREMIER.puis], { aide: 'Il n’y a pas de parenthèses.', pourquoi: 'Sans parenthèses, on calcule d’abord les puissances, puis les multiplications, puis les additions et les soustractions.', defaut: 'Les puissances passent avant les multiplications.' }), q1, q2], seul: [q1, q2], copie: c.copie };
+}
+
+const qErreur = (qui, bon, fausses, aide, pourquoi) => Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, bon, shuffle([bon, ...fausses]), { aide, pourquoi, defaut: 'Refais le calcul sur ton cahier, puis compare ligne par ligne.' });
+const copieEleve = (qui, demande, lignes) => `<p>${demande} Voici la copie ${de(qui)}.</p><blockquote>${lignes.map(l => `<p>${l}</p>`).join('')}</blockquote><p>La réponse ${de(qui)} est fausse.</p>`;
+function exoCopiePuissance(ex) {
+  const cas = ex ? 0 : R(0, 3), qui = ex ? 'Emma' : pick(PRENOMS), a = ex ? 2 : cas === 0 ? R(2, 5) : cas === 3 ? pick([2, 3, 5, 10]) : pick([3, 4, 5, 6, 10]), k = cas === 1 ? R(2, 3) : 1;
+  const E = ['a multiplié le nombre par l’exposant.', 'a commencé par la multiplication, alors que la puissance est prioritaire.', 'a compté deux signes −, alors qu’il n’y a pas de parenthèses.', 'a trouvé un nombre positif, alors qu’il y a trois facteurs négatifs.'].map(e => qui + ' ' + e);
+  const cub = a ** 3, car = a * a;
+  const [texte, lignes, bon, copie, pq] = [
+    [`${a}^3`, [`= ${a} * 3`, `= ${3 * a}`], cub, copieValeur(a, 3), `$${a}^3$ est le produit de trois facteurs égaux à $${a}$.`],
+    [`${k} * ${a}^2`, [`= ${k * a}^2`, `= ${(k * a) ** 2}`], k * car, [`$${k} * ${a}^2$`, egal(`${k} * ${car}`), fini(nb(k * car))], `L’exposant porte seulement sur $${a}$. On calcule d’abord $${a}^2$.`],
+    [`-${a}^2`, [`= (-${a}) * (-${a})`, `= ${car}`], -car, copieSans(a, 2), `L’exposant porte seulement sur $${a}$. Le signe $-$ reste devant.`],
+    [`(-${a})^3`, [`= (-${a}) * (-${a}) * (-${a})`, `= ${nb(cub)}`], -cub, copieAvec(a, 3), 'Un produit de trois facteurs négatifs est négatif.']][cas];
+  const autres = { 0: [1, 2], 1: [0, 3], 2: [0, 1], 3: [0, 1] }[cas];
+  const e = [qErreur(qui, E[cas], autres.map(i => E[i]), 'Compare chaque ligne avec la précédente.', pq),
+    Qn(`Écris la bonne réponse. Combien vaut $${texte}$ ?`, bon, { erreurs: [[+lignes[1].slice(2).replace(/\D/g, ''), `C’est la réponse ${de(qui)}. Elle est fausse.`]], aide: 'Refais le calcul en écrivant la puissance sous la forme d’un produit.', pourquoi: enLigne(copie) + '.', defaut: 'Écris la puissance sous la forme d’un produit, puis calcule.' })];
+  return { cle: [texte], enonce: copieEleve(qui, `On demande de calculer $${texte}$.`, [`$${texte}$`, ...lignes.map(l => `$${l}$`)]), etapes: e, seul: e, copie };
+}
+
+/* ---------- 2. Puissances de 10 ---------- */
+const MOTS = [['dix mille', 4], ['cent mille', 5], ['un million', 6], ['dix millions', 7], ['cent millions', 8], ['un milliard', 9]];
+const errZeros = n => [[n + 1, 'Compte seulement les zéros, et non tous les chiffres.'], [n - 1, 'Compte à nouveau les zéros.']];
+function exoDixPositif(ex) {
+  const cas = ex ? 0 : R(0, 2);
+  if (cas === 2) {
+    const [mot, n] = pick(MOTS), v = dec('1', n), q = Qp(`Écris le nombre « ${mot} » sous la forme d’une puissance de $10$.`, 10, n, { erreurs: errZeros(n), aide: 'Compte les zéros de l’écriture en chiffres.', pourquoi: `$${nb(v)}$ s’écrit avec $${n}$ zéros, donc $${nb(v)} = 10^${n}$.`, defaut: 'Écris le nombre en chiffres, puis compte les zéros.' });
+    return { cle: ['m' + n], enonce: `<p>On considère le nombre « ${mot} ».</p>`, etapes: [Qn('Écris ce nombre en chiffres.', v, { aide: 'Un million s’écrit avec 6 zéros. Un milliard s’écrit avec 9 zéros.', pourquoi: `Ce nombre s’écrit avec $${n}$ zéros.`, defaut: 'Compte bien les zéros.' }), q], seul: [q], copie: [`$${nb(v)} =$ ${box(`$10^${n}$`)}`] };
+  }
+  const n = ex ? 6 : R(2, 9), v = dec('1', n);
+  if (cas) {
+    const q = Qp(`Écris $${nb(v)}$ sous la forme d’une puissance de $10$.`, 10, n, { erreurs: errZeros(n), aide: 'L’exposant est le nombre de zéros.', pourquoi: `Il y a $${n}$ zéros, donc $${nb(v)} = 10^${n}$.`, defaut: 'L’exposant est égal au nombre de zéros.' });
+    return { cle: ['z' + n], enonce: `<p>On veut écrire $${nb(v)}$ sous la forme d’une puissance de $10$.</p>`, etapes: [Qn(`Combien y a-t-il de zéros dans $${nb(v)}$ ?`, n, { erreurs: errZeros(n), aide: 'Compte les zéros, classe par classe.', pourquoi: `Le nombre s’écrit $1$, suivi de $${n}$ zéros.`, defaut: 'Compte les zéros par groupes de trois.' }), q], seul: [q], copie: [`$${nb(v)} =$ ${box(`$10^${n}$`)}`] };
+  }
+  const q = Qn(`Donne l’écriture décimale de $10^${n}$.`, v, { erreurs: [[10 * n, 'Tu as multiplié $10$ par l’exposant. L’exposant indique le nombre de facteurs.'], [dec('1', n - 1), 'Il manque un zéro.'], [dec('1', n + 1), 'Il y a un zéro en trop.']], aide: `Écris $1$, suivi de $${n}$ zéros.`, pourquoi: `$10^${n} = ${produitDe(10, n)} = ${nb(v)}$.`, defaut: `Écris $1$, suivi de $${n}$ zéros.` });
+  return { cle: ['p' + n], enonce: `<p>On veut écrire $10^${n}$ sous la forme d’un nombre entier.</p>`, etapes: [Qn(`Combien de zéros faut-il écrire après le chiffre $1$ ?`, n, { aide: 'Le nombre de zéros est égal à l’exposant.', pourquoi: `$10^${n}$ est un produit de $${n}$ facteurs égaux à $10$. Chaque facteur ajoute un zéro.`, defaut: 'Regarde l’exposant.' }), q], seul: [q], copie: [`$10^${n} = ${produitDe(10, n)}$`, fini(nb(v))] };
+}
+const inverse10 = n => `‹1/10^${n}›`, sur = n => `‹1/${nb(dec('1', n))}›`;
+function exoDixNegatif(ex) {
+  const cas = ex ? 0 : R(0, 2), n = ex ? 4 : R(1, 7), v = dec('1', -n), grand = nb(dec('1', n));
+  const signe = [n, `$10^${n}$ est égal à $${grand}$. Ici, le nombre est plus petit que $1$, donc l’exposant est négatif.`];
+  if (cas === 0) {
+    const bon = `$${sur(n)}$`;
+    const q = Qn(`Donne l’écriture décimale de $10^-${n}$.`, v, { erreurs: [['-' + dec('1', n), 'Un exposant négatif ne donne pas un nombre négatif. $10^-' + n + '$ est positif et plus petit que $1$.'], [dec('1', n), `C’est $10^${n}$. L’exposant négatif donne l’inverse.`], [-10 * n, 'On ne multiplie pas $10$ par l’exposant.'], [dec('1', -n - 1), 'Il y a un zéro en trop.'], [n > 1 ? dec('1', 1 - n) : 1, 'Il manque un zéro.']], aide: `Le chiffre $1$ est au rang $${n}$ après la virgule.`, pourquoi: `$10^-${n} = ${sur(n)} = ${nb(v)}$. Il y a ${s(n, 'chiffre')} après la virgule.`, defaut: `Il faut ${s(n, 'chiffre')} après la virgule.` });
+    return { cle: ['p-' + n], enonce: `<p>On veut trouver l’écriture décimale de $10^-${n}$.</p>`,
+      etapes: [Qc(`Quelle fraction est égale à $10^-${n}$ ?`, bon, shuffle([bon, `$‹-1/${grand}›$`, `$‹1/${10 * (n === 1 ? 2 : n)}›$`]), { aide: `$10^-${n}$ est l’inverse de $10^${n}$.`, pourquoi: `$10^-${n} = ${inverse10(n)} = ${sur(n)}$.`, defaut: `$10^-${n}$ est l’inverse de $10^${n}$. C’est un nombre positif.` }), q], seul: [q], copie: [`$10^-${n} = ${inverse10(n)}$`, egal(sur(n)), fini(nb(v))] };
+  }
+  const dep = cas === 1 ? nb(v) : sur(n);
+  const q = Qp(`Écris $${dep}$ sous la forme d’une puissance de $10$.`, 10, -n, { erreurs: [signe, [-n - 1, cas === 1 ? 'Compte seulement les chiffres après la virgule.' : 'Compte à nouveau les zéros.'], [1 - n, cas === 1 ? 'Compte aussi le chiffre $1$ : on compte tous les chiffres après la virgule.' : 'Compte à nouveau les zéros.']], aide: 'Le nombre est plus petit que $1$, donc l’exposant est négatif.', pourquoi: cas === 1 ? `Il y a ${s(n, 'chiffre')} après la virgule, donc $${nb(v)} = 10^-${n}$.` : `$${grand} = 10^${n}$, donc $${sur(n)} = 10^-${n}$.`, defaut: cas === 1 ? 'Compte les chiffres après la virgule.' : 'Compte les zéros du dénominateur.' });
+  const c = cas === 1 ? Qn(`Combien y a-t-il de chiffres après la virgule dans $${nb(v)}$ ?`, n, { erreurs: [[n - 1, 'Compte aussi le chiffre $1$.']], aide: 'Compte tous les chiffres, y compris le $1$.', pourquoi: `Le chiffre $1$ est au rang $${n}$ après la virgule.`, defaut: 'Compte tous les chiffres après la virgule.' })
+    : Qn(`Combien y a-t-il de zéros dans $${grand}$ ?`, n, { aide: 'Écris d’abord le dénominateur sous la forme d’une puissance de $10$.', pourquoi: `$${grand} = 10^${n}$.`, defaut: 'Compte les zéros du dénominateur.' });
+  return { cle: ['d-' + n + cas], enonce: `<p>On veut écrire $${dep}$ sous la forme d’une puissance de $10$.</p>`, etapes: [c, q], seul: [q], copie: cas === 1 ? [`$${nb(v)} =$ ${box(`$10^-${n}$`)}`] : [`$${sur(n)} = ${inverse10(n)}$`, fini(`10^-${n}`)] };
+}
+const pe = n => n < 0 ? `(${n})` : n;
+function copieDixProduit(a, b, sans) {
+  const t = `10^${a} * 10^${b}`, d = [...(sans ? [] : [`$${t}$`])];
+  if (a > 0 && b > 0) d.push(...(a + b < 8 ? [egal(`(${produitDe(10, a)}) * (${b === 1 ? '10' : produitDe(10, b)})`)] : []));
+  else if (a < 0 && b < 0) d.push(egal(`‹1/10^${-a}› * ‹1/10^${-b}›`), egal(`‹1/10^${-a - b}›`));
+  else { const h = Math.max(a, b), k = -Math.min(a, b); d.push(egal(`‹10^${h}/10^${k}›`), ...(h < k ? [egal(`‹1/10^${k - h}›`)] : [])); }
+  return [...d, fini(`10^${a + b}`)];
+}
+function exoDixProduit(ex) {
+  let a, b;
+  if (ex) [a, b] = [6, -2];
+  else do { a = R(-6, 7); b = R(-6, 7); } while (!a || !b || a + b === 0 || Math.abs(a + b) > 9);
+  const c = a + b, t = `10^${a} * 10^${b}`, memes = a > 0 === b > 0, h = Math.max(a, b), k = -Math.min(a, b);
+  const q = Qp('Écris le résultat sous la forme d’une seule puissance de $10$.', 10, c, { erreurs: [[a * b, 'On ne multiplie pas les exposants. On les additionne.'], [Math.abs(a) + Math.abs(b), 'Attention aux signes des exposants.'], [a - b, 'On additionne les exposants. On ne les soustrait pas.'], [-c, 'Vérifie le signe de l’exposant.']], aide: `Additionne les exposants : $${a} + ${pe(b)}$.`, pourquoi: `$${a} + ${pe(b)} = ${c}$, donc $${t} = 10^${c}$.`, defaut: `Calcule $${a} + ${pe(b)}$.` });
+  const compte = memes ? Qn(a > 0 ? 'On écrit les deux puissances sous la forme de produits. Combien y a-t-il de facteurs $10$ en tout ?' : `On écrit $‹1/10^${-a}› * ‹1/10^${-b}›$. Combien y a-t-il de facteurs $10$ au dénominateur, en tout ?`, Math.abs(c), { erreurs: [[a * b, 'On met les facteurs à la suite. On les additionne.']], aide: `Il y a ${s(Math.abs(a), 'facteur')}, puis ${s(Math.abs(b), 'facteur')}.`, pourquoi: `$${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(c)}$.`, defaut: 'Additionne les nombres de facteurs.' })
+    : Qc(`Multiplier par $10^-${k}$, c’est faire quelle opération ?`, `Diviser par $10^${k}$`, [`Multiplier par $10^${k}$`, `Diviser par $10^${k}$`, `Soustraire $10^${k}$`], { aide: `$10^-${k}$ est l’inverse de $10^${k}$.`, pourquoi: `$10^-${k} = ${inverse10(k)}$. On obtient $‹10^${h}/10^${k}›$. ${s(Math.min(h, k), 'facteur')} $10$ se ${Math.min(h, k) > 1 ? 'simplifient' : 'simplifie'} en haut et en bas.`, defaut: `$10^-${k} = ${inverse10(k)}$.` });
+  return { cle: [t], enonce: consigne('Écris ce produit sous la forme d’une seule puissance de $10$.', t), etapes: [compte, q], seul: [q], copie: copieDixProduit(a, b) };
+}
+
+/* ---------- 3. Multiplier par une puissance de 10 ---------- */
+const decale = n => `La virgule se décale ${n > 0 ? 'vers la droite' : 'vers la gauche'}, de ${s(Math.abs(n), 'rang')}.`;
+function copieVirgule(m, n) { const p = dec('1', n); return [`$${P(m, n)} = ${nb(m)} * ${nb(p)}$`, fini(nb(dix(m, n)))]; }
+function exoVirgule(sens, ex) {
+  let m, n;
+  if (ex) [m, n] = sens > 0 ? ['2.6', 4] : ['5.3', -3];
+  else { m = dec(tirerD(1, 3), R(-1, sens > 0 ? 1 : 2)); n = sens * R(1, 5); if (Math.abs(sci(m).e + n) > 6) return exoVirgule(sens, ex); }
+  const v = dix(m, n), N = Math.abs(n);
+  const q = Qn(`Donne l’écriture décimale de $${P(m, n)}$.`, v, { erreurs: [[dix(m, -n), n > 0 ? 'Tu as divisé. L’exposant est positif : le résultat est plus grand que le nombre de départ.' : 'Tu as multiplié. L’exposant est négatif : le résultat est plus petit que le nombre de départ.'], [m, 'Tu as ajouté des zéros à la fin d’un nombre décimal. Cela ne change pas sa valeur. Il faut décaler la virgule.'], [dix(m, n + 1), 'Compte à nouveau les rangs.'], [dix(m, n - 1), 'Compte à nouveau les rangs.'], ['-' + v, 'Un exposant négatif ne donne pas un résultat négatif.']], aide: 'Écris des zéros si des rangs sont vides.', pourquoi: `${decale(n)} $${P(m, n)} = ${nb(v)}$.`, defaut: decale(n) });
+  return { cle: [sci(m).d], enonce: consigne('Donne l’écriture décimale de ce nombre.', P(m, n)),
+    etapes: [Qc(`Que se passe-t-il quand on multiplie par $10^${n}$ ?`, decale(n), [...[N, -N].map(decale), `On écrit ${s(N, 'zéro')} à la fin du nombre.`], { aide: `$10^${n} = ${nb(dec('1', n))}$.`, pourquoi: `Multiplier par $10^${n}$, c’est ${n > 0 ? 'multiplier' : 'diviser'} par $${nb(dec('1', N))}$. Le résultat est ${n > 0 ? 'plus grand' : 'plus petit'}.`, defaut: `$10^${n} = ${nb(dec('1', n))}$. Le résultat est-il plus grand ou plus petit que $${nb(m)}$ ?` }), q],
+    seul: [q], copie: copieVirgule(m, n) };
+}
+function exoTrouverExposant(ex) {
+  let m, n;
+  if (ex) [m, n] = ['3.4', -5];
+  else do { m = dec(tirerD(1, 3), R(0, 2)); n = pick([-1, 1]) * R(1, 6); } while (Math.abs(sci(m).e + n) > 7);
+  const v = dix(m, n), N = Math.abs(n), T = ['plus grand', 'plus petit'].map(t => `$${nb(v)}$ est ${t} que $${nb(m)}$.`);
+  const q = Qp('Trouve l’exposant qui manque.', 10, n, { erreurs: [[-n, n > 0 ? 'Le nombre obtenu est plus grand, donc l’exposant est positif.' : 'Le nombre obtenu est plus petit, donc l’exposant est négatif.'], [n + 1, 'Compte à nouveau les rangs.'], [n - 1, 'Compte à nouveau les rangs.']], aide: 'L’exposant est positif si le nombre a grandi. Il est négatif si le nombre a diminué.', pourquoi: `${decale(n)} L’exposant est $${n}$.`, defaut: 'Compte de combien de rangs la virgule se décale.' });
+  return { cle: [sci(m).d], enonce: consigne('Complète cette égalité avec le bon exposant.', `${nb(v)} = ${nb(m)} * 10^…`),
+    etapes: [Qc(`Compare $${nb(v)}$ et $${nb(m)}$.`, T[n > 0 ? 0 : 1], T, { aide: 'Regarde la partie entière de chaque nombre.', pourquoi: n > 0 ? 'Le nombre a grandi : l’exposant sera positif.' : 'Le nombre a diminué : l’exposant sera négatif.', defaut: 'Compare d’abord les parties entières.' }),
+      Qn(`De combien de rangs la virgule se décale-t-elle pour passer de $${nb(m)}$ à $${nb(v)}$ ?`, N, { erreurs: [[n, 'Écris seulement le nombre de rangs, sans signe.']], aide: 'Dans un nombre entier, la virgule est à droite du chiffre des unités.', pourquoi: decale(n), defaut: 'Compte les rangs un par un.' }), q],
+    seul: [q], copie: [`$${nb(v)} = ${nb(m)} * ${nb(dec('1', n))}$`, fini(P(m, n))] };
+}
+
+/* ---------- 4. Notation scientifique ---------- */
+const AVIS = ['Oui.', 'Non, le premier nombre est trop grand.', 'Non, le premier nombre est trop petit.', 'Non, ce n’est pas un nombre multiplié par une puissance de 10.'];
+function ecriture(cas) {
+  const d = tirerD(2, 3), e = pick([-1, 1]) * R(2, 9);
+  if (cas === 0) return [d, chance(.25) ? `${R(2, 9)} * 10^${e}` : P(dec(d, 0), e)];
+  if (cas === 1) return [d, chance(.2) ? `10 * 10^${e}` : P(dec(d, R(1, 2)), e)];
+  if (cas === 2) return [d, P(dec(d, -R(1, 2)), e)];
+  return [d, chance(.5) ? `${nb(dec(d, 0))} * ${pick([2, 3, 5, 7])}^${R(2, 9)}` : chance(.5) ? `${nb(dec(d, 0))} + 10^${R(2, 9)}` : nb(dec(d, R(3, 6)))];
+}
+const qAvis = (cas, e) => { const m = e.split(' ')[0]; return Qc(`L’écriture $${e}$ est-elle une notation scientifique ?`, AVIS[cas], AVIS, { aide: 'Regarde le premier nombre : a-t-il un seul chiffre avant la virgule, différent de 0 ? Regarde ensuite s’il est multiplié par une puissance de 10.',
+  pourquoi: [`$${m}$ a un seul chiffre avant la virgule, et ce chiffre n’est pas $0$. Il est multiplié par une puissance de $10$.`, `$${m}$ a deux chiffres ou plus avant la virgule.`, `$${m}$ commence par $0$.`, 'Il faut un produit, et le deuxième facteur doit être une puissance de $10$.'][cas], defaut: 'Vérifie le premier nombre, puis la puissance de 10.' }); };
+function exoReconnaitre(ex) {
+  const l = ex ? [['', '6,25 * 10^-7'], ['', '37 * 10^4'], ['', '0,58 * 10^9']] : null, cas = ex ? [0, 1, 2] : shuffle([0, 1, 2, 3]).slice(0, 3), t = l || cas.map(ecriture);
+  const e = cas.map((c, i) => qAvis(c, t[i][1]));
+  return { cle: t.map(x => x[0]), enonce: `<p>Voici trois écritures : $${t[0][1]}$, puis $${t[1][1]}$, puis $${t[2][1]}$. Dis si chacune est une notation scientifique.</p>`, etapes: e, seul: e, copie: cas.map((c, i) => `$${t[i][1]}$ ${c ? 'n’est pas' : 'est'} une notation scientifique${['', `, car $${t[i][1].split(' ')[0]}$ est trop grand`, `, car $${t[i][1].split(' ')[0]}$ est trop petit`, ', car il faut un produit par une puissance de $10$'][c]}.`) };
+}
+const copieSci = n => [`$${D(n)} = ${nb(dec(n.d, 0))} * ${nb(dec('1', n.e))}$`, fini(S(n))];
+function exoSci(sens, ex) {
+  const n = ex ? sens > 0 ? { d: '384', e: 5 } : { d: '62', e: -4 } : { d: tirerD(chance(.15) ? 1 : 2, 3), e: sens > 0 ? R(3, 9) : -R(2, 7) }, m = nb(dec(n.d, 0)), N = Math.abs(n.e), v = D(n);
+  const q = Qs(`Donne la notation scientifique de $${v}$.`, n, { aide: sens > 0 ? `$${v}$ est plus grand que $1$, donc l’exposant est positif.` : `$${v}$ est plus petit que $1$, donc l’exposant est négatif.`, pourquoi: enLigne(copieSci(n)) + '.', defaut: 'Place la virgule après le premier chiffre différent de 0, puis compte les rangs.' });
+  return { cle: [n.d], enonce: `<p>On veut donner la notation scientifique de $${v}$.</p>`,
+    etapes: [Qn('Quel est le premier nombre de cette notation scientifique ?', dec(n.d, 0), { erreurs: [[dec(n.d, n.d.length - 1), 'Il faut un seul chiffre avant la virgule.'], [dec(n.d, -1), 'Le chiffre avant la virgule ne doit pas être 0.']], aide: 'On garde les chiffres utiles. On place la virgule juste après le premier chiffre différent de 0.', pourquoi: `$${m}$ a un seul chiffre avant la virgule, et ce chiffre n’est pas $0$.`, defaut: 'Garde les chiffres dans le même ordre et place la virgule après le premier chiffre différent de 0.' }),
+      Qn(`De combien de rangs la virgule se décale-t-elle pour passer de $${m}$ à $${v}$ ?`, N, { erreurs: [[n.e, 'Écris seulement le nombre de rangs, sans signe.'], [N + 1, 'Compte à nouveau les rangs.'], [N - 1, 'Compte à nouveau les rangs.']], aide: sens > 0 ? 'Compte les chiffres qui sont après le premier chiffre.' : 'Pars de la virgule et compte les rangs jusqu’après le premier chiffre différent de 0.', pourquoi: decale(n.e), defaut: 'Compte les rangs un par un.' }), q],
+    seul: [q], copie: copieSci(n) };
+}
+/* m × 10^e avec m trop grand ou trop petit */
+function copieRecoller(m, e, sans) { const n = sci(m); return [...(sans ? [] : [`$${P(m, e)}$`]), egal(`${nb(dec(n.d, 0))} * 10^${n.e} * 10^${e}`), fini(S({ d: n.d, e: n.e + e }))]; }
+function exoRecoller(ex) {
+  let d, k, e;
+  if (ex) [d, k, e] = ['745', 1, 6];
+  else do { d = tirerD(2, 3); k = pick([1, 1, 2, -1, -1, -2]); e = pick([-1, 1]) * R(2, 9); } while (k + e === 0);
+  const m = dec(d, k), n = { d, e: k + e };
+  const q = Qs('Donne la notation scientifique du nombre de départ.', n, { aide: `Calcule $10^${k} * 10^${e}$ en additionnant les exposants.`, pourquoi: enLigne(copieRecoller(m, e)) + '.', defaut: 'Écris d’abord le premier nombre en notation scientifique.' });
+  return { cle: [d], enonce: consigne('Ce nombre n’est pas en notation scientifique. Donne sa notation scientifique.', P(m, e)),
+    etapes: [Qs(`Donne la notation scientifique de $${nb(m)}$ seulement.`, { d, e: k }, { aide: 'Ne t’occupe pas encore de la puissance de 10 de l’énoncé.', pourquoi: `$${nb(m)} = ${P(dec(d, 0), k)}$.`, defaut: 'Place la virgule après le premier chiffre différent de 0.' }), q],
+    seul: [q], copie: copieRecoller(m, e) };
+}
+
+/* ---------- 5. Comparer ---------- */
+function tirerPaire() {
+  const cas = R(0, 9), g = cas > 6 ? -1 : 1;
+  for (;;) {
+    const e = g > 0 ? R(3, 9) : -R(3, 8), x = { d: tirerD(2, 3), e }, y = { d: tirerD(2, 3), e: cas < 2 ? e : e + 1 };
+    if (cas >= 2 && dec(x.d, 0) - dec(y.d, 0) < 1 && chance(.8) || !compare(x, y)) continue;
+    return chance(.5) ? [x, y] : [y, x];
+  }
+}
+function comparaison(ex) {
+  const [x, y] = ex ? [{ d: '91', e: 6 }, { d: '17', e: 7 }] : tirerPaire(), X = S(x), Y = S(y), k = Math.sign(compare(x, y)), memes = x.e === y.e;
+  const decimale = !ex && x.e > 0 && chance(.25), Xd = decimale ? D(x) : X, opt = ['>', '<'].map(o => `$${Xd} ${o} ${Y}$`), bon = opt[k > 0 ? 0 : 1];
+  const E = [`$${x.e}$ est plus grand que $${y.e}$.`, `$${x.e}$ est plus petit que $${y.e}$.`, 'Les deux exposants sont égaux.'];
+  const raison = memes ? `Les exposants sont égaux. On compare $${nb(dec(x.d, 0))}$ et $${nb(dec(y.d, 0))}$.` : `Le plus grand nombre est celui qui a le plus grand exposant. $${x.e} ${k > 0 ? '>' : '<'} ${y.e}$.`;
+  const fin = Qc(`Compare $${Xd}$ et $${Y}$.`, bon, opt, { aide: memes ? 'Les exposants sont égaux. Compare les premiers nombres.' : 'Le plus grand exposant donne le plus grand nombre.', pourquoi: raison, defaut: memes ? 'Les exposants sont égaux. Compare les premiers nombres.' : 'On compare d’abord les exposants, et non les premiers nombres.' });
+  const conv = decimale ? [Qs(`Donne la notation scientifique de $${Xd}$.`, x, { aide: 'Pour comparer, on écrit les deux nombres en notation scientifique.', pourquoi: enLigne(copieSci(x)) + '.', defaut: 'Place la virgule après le premier chiffre, puis compte les rangs.' })] : [];
+  return { cle: [x.d, y.d], enonce: `<p>On veut comparer $${Xd}$ et $${Y}$.</p>`,
+    etapes: [...conv, Qc(`Compare les exposants des deux notations scientifiques, $${x.e}$ et $${y.e}$.`, E[memes ? 2 : k > 0 ? 0 : 1], E, { aide: x.e < 0 ? 'Attention, ce sont des nombres négatifs. Par exemple, $-2$ est plus grand que $-9$.' : 'On commence toujours par comparer les exposants.', pourquoi: memes ? 'On devra donc comparer les premiers nombres.' : 'Les exposants sont différents : ils suffisent pour comparer.', defaut: 'Lis bien les deux exposants, avec leur signe.' }), fin],
+    seul: [fin], copie: [...(decimale ? [`$${Xd} = ${X}$`] : []), memes ? `$10^${x.e} = 10^${y.e}$ et $${nb(dec(x.d, 0))} ${k > 0 ? '>' : '<'} ${nb(dec(y.d, 0))}$` : `$${x.e} ${k > 0 ? '>' : '<'} ${y.e}$`, box(bon)] };
+}
+/* Seul, l'élève fait deux comparaisons. */
+function exoComparer(ex) {
+  const o = comparaison(ex);
+  if (ex) return o;
+  const p = comparaison();
+  return { ...o, cle: [...o.cle, ...p.cle], seul: [...o.seul, ...p.seul], enonceSeul: '<p>Fais ces deux comparaisons. Pense à écrire les nombres en notation scientifique si besoin.</p>', copieSeul: [...o.copie, ...p.copie] };
+}
+/* Quatre nombres, dont un qui n'est pas en notation scientifique */
+function exoRanger(ex) {
+  let l, z, k;
+  if (ex) { l = [{ d: '61', e: 4 }, { d: '27', e: 5 }, { d: '48', e: 4 }, { d: '95', e: 3 }]; z = 2; k = 1; }
+  else do {
+    const e = pick([-1, 1]) * R(4, 7);
+    l = shuffle([0, 0, 1, -1]).map(i => ({ d: tirerD(2, 2), e: e + i })); z = R(0, 3); k = pick([1, 1, -1]);
+  } while (new Set(l.map(S)).size < 4 || new Set(l.map(n => n.d)).size < 4);
+  const n = l[z], brut = P(dec(n.d, k), n.e - k), txt = l.map((x, i) => i === z ? brut : S(x)), ordre = [0, 1, 2, 3].sort((i, j) => compare(l[i], l[j])).map(i => txt[i]);
+  const q1 = Qs(`Donne la notation scientifique de $${brut}$.`, n, { aide: `$${nb(dec(n.d, k))}$ ${k > 0 ? 'a deux chiffres avant la virgule' : 'commence par $0$'}. Écris-le d’abord en notation scientifique.`, pourquoi: enLigne(copieRecoller(dec(n.d, k), n.e - k)) + '.', defaut: 'Écris le premier nombre en notation scientifique, puis additionne les exposants.' });
+  const q2 = Qt('Range les quatre nombres dans l’ordre croissant. Touche-les un par un, du plus petit au plus grand.', txt, ordre, { aide: 'Compare d’abord les exposants des notations scientifiques. S’ils sont égaux, compare les premiers nombres.', pourquoi: `On compare les exposants, puis les premiers nombres. Le nombre $${brut}$ est égal à $${S(n)}$.`, defaut: `Utilise $${brut} = ${S(n)}$ et compare d’abord les exposants.` });
+  return { cle: l.map(x => x.d), enonce: `<p>On veut ranger dans l’ordre croissant les nombres $${txt.join('$ ; $')}$.</p>`, etapes: [q1, q2], seul: [q1, q2],
+    copie: [`$${brut} = ${S(n)}$`, box(`$${ordre.slice(0, 2).join(' < ')}$ $< ${ordre.slice(2).join(' < ')}$`)] };
+}
+function exoEncadrer(ex) {
+  let n;
+  do n = ex ? { d: '735', e: 4 } : { d: tirerD(2, 3), e: chance(.6) ? R(2, 8) : -R(2, 6) }; while (n.e === 0);
+  const v = D(n), e = n.e;
+  const bas = Qp(`Quelle est la plus grande puissance de $10$ inférieure à $${v}$ ?`, 10, e, { erreurs: [[e + 1, `$10^${e + 1}$ est plus grand que $${v}$.`]], aide: 'Lis l’exposant de la notation scientifique.', pourquoi: `$10^${e} = ${nb(dec('1', e))}$, et $${nb(dec('1', e))} < ${v}$.`, defaut: 'Utilise l’exposant de la notation scientifique.' });
+  const haut = Qp('Quelle est la puissance de $10$ qui suit ?', 10, e + 1, { erreurs: [[e - 1, `Cette puissance est plus petite que $10^${e}$.`]], aide: 'L’exposant augmente de 1.', pourquoi: `$10^${e + 1} = ${nb(dec('1', e + 1))}$, et $${v} < ${nb(dec('1', e + 1))}$.`, defaut: `$${e} + 1 = ${e + 1}$.` });
+  return { cle: [n.d], enonce: `<p>Le nombre $${v}$ est compris entre deux puissances de $10$ qui se suivent. On veut trouver ces deux puissances.</p>`,
+    etapes: [Qs(`Donne la notation scientifique de $${v}$.`, n, { aide: 'Un seul chiffre avant la virgule, différent de 0.', pourquoi: enLigne(copieSci(n)) + '.', defaut: 'Place la virgule après le premier chiffre différent de 0, puis compte les rangs.' }), bas, haut],
+    seul: [bas, { ...haut, q: `Quelle est la plus petite puissance de $10$ supérieure à $${v}$ ?` }], copie: [`$${v} = ${S(n)}$`, box(`$10^${e} < ${v} < 10^${e + 1}$`)] };
+}
+
+/* ---------- 6. Préfixes et problèmes ---------- */
+const PREFIXES = [['nano', 'n', -9, 'un milliardième'], ['micro', 'µ', -6, 'un millionième'], ['milli', 'm', -3, 'un millième'], ['centi', 'c', -2, 'un centième'], ['déci', 'd', -1, 'un dixième'], ['déca', 'da', 1, 'dix fois'], ['hecto', 'h', 2, 'cent fois'], ['kilo', 'k', 3, 'mille fois'], ['méga', 'M', 6, 'un million de fois'], ['giga', 'G', 9, 'un milliard de fois']];
+/* Unités : symbole de base, nom, préfixes possibles */
+const UNITES = [['m', 'mètre', 'nµmckM'], ['g', 'gramme', 'µmk'], ['s', 'seconde', 'nµm'], ['W', 'watt', 'kMG'], ['o', 'octet', 'kMG'], ['Hz', 'hertz', 'kMG'], ['L', 'litre', 'µmcdh']];
+const tirerUnite = () => { const [u, nom, l] = pick(UNITES), c = pick([...l]), p = PREFIXES.find(p => p[1] === c); return { u, nom, p, sym: p[1] + u, long: p[0] + nom }; };
+const uniteDe = (sym, u, nom) => { const p = PREFIXES.find(p => p[1] === sym.slice(0, -u.length)); return { u, nom, p, sym, long: p[0] + nom }; };
+const qPrefixe = x => Qp(`Combien de ${x.nom}s y a-t-il dans $1$ ${x.sym} ? Réponds avec une puissance de $10$.`, 10, x.p[2], { u: x.u, aide: `Le préfixe est « ${x.p[0]} ».`, pourquoi: `« ${phrase(x.p[0])} » veut dire « ${x.p[3]} ». Donc $1$ ${x.sym} $= 10^${x.p[2]}$ ${x.u}.`, defaut: `« ${phrase(x.p[0])} » veut dire « ${x.p[3]} ».` });
+function exoPrefixe(ex) {
+  const x = ex ? uniteDe('Go', 'o', 'octet') : tirerUnite(), sens = `« ${phrase(x.p[3])} »`;
+  const autres = shuffle(PREFIXES.filter(p => p !== x.p && Math.abs(p[2]) > 2 || p[2] === -x.p[2] && p !== x.p)).slice(0, 2).map(p => `« ${phrase(p[3])} »`), q = qPrefixe(x);
+  return { cle: ['u' + x.sym], enonce: `<p>Le symbole ${x.sym} se lit « ${x.long} ». On veut exprimer $1$ ${x.sym} en ${x.nom}s.</p>`,
+    etapes: [Qc(`Que veut dire le préfixe « ${x.p[0]} » ?`, sens, shuffle([sens, ...autres]), { aide: 'Retrouve ce préfixe dans le tableau du cours.', pourquoi: `Un ${x.long}, c’est ${x.p[3].replace(' fois', '').replace(/ de$/, '')} ${x.p[2] < 0 || x.p[2] >= 6 ? (/^[aeiouh]/.test(x.nom) ? 'd’' : 'de ') : ''}${x.nom}${x.p[2] > 0 ? 's' : ''}.`, defaut: 'Relis le tableau des préfixes dans le cours.' }), q],
+    seul: [q], copie: [`$1$ ${x.sym} $=$ ${box(`$10^${x.p[2]}$ ${x.u}`)}`] };
+}
+/* Conversion de m (écriture décimale) vers l'unité de base */
+const enBase = (m, x) => { const n = sci(m); return { d: n.d, e: n.e + x.p[2] }; };
+function copieConvertir(m, x) {
+  const n = sci(m), e = x.p[2], l = [`$${nb(m)}$ ${x.sym} $= ${P(m, e)}$ ${x.u}`];
+  return n.e === 0 ? [`$${nb(m)}$ ${x.sym} $=$ ${box(`$${P(m, e)}$ ${x.u}`)}`] : [...l, `$= ${nb(dec(n.d, 0))} * 10^${n.e} * 10^${e}$ ${x.u}`, `$=$ ${box(`$${S(enBase(m, x))}$ ${x.u}`)}`];
+}
+const qConvertir = (m, x, o = {}) => Qs(`Exprime $${nb(m)}$ ${x.sym} en ${x.nom}s, en notation scientifique.`, enBase(m, x), { u: x.u, aide: `$1$ ${x.sym} $= 10^${x.p[2]}$ ${x.u}. Remplace, puis vérifie que le premier nombre a un seul chiffre avant la virgule.`, pourquoi: enLigne(copieConvertir(m, x)) + '.', defaut: `Remplace d’abord ${x.sym} par $10^${x.p[2]}$ ${x.u}.`, ...o });
+function exoConvertir(ex) {
+  let x, m;
+  if (ex) { x = uniteDe('nm', 'm', 'mètre'); m = '340'; }
+  else do { x = tirerUnite(); m = dec(tirerD(1, 3), pick([0, 0, 1, 1, 2])); } while (Math.abs(x.p[2]) < 3 || enBase(m, x).e === 0);
+  const q = qConvertir(m, x);
+  return { cle: [sci(m).d], enonce: `<p>On veut exprimer $${nb(m)}$ ${x.sym} en ${x.nom}s, en notation scientifique.</p>`, etapes: [qPrefixe(x), q], seul: [q], copie: copieConvertir(m, x) };
+}
+const phrase = t => t[0].toUpperCase() + t.slice(1);
+const OBJETS = [['le virus de la grippe', 'La taille du virus de la grippe', '110', 'nm'], ['la bactérie', 'La longueur d’une bactérie', '2', 'µm'], ['le globule rouge', 'Le diamètre d’un globule rouge', '7', 'µm'], ['le cheveu', 'L’épaisseur d’un cheveu', '70', 'µm'],
+  ['le grain de pollen', 'Le diamètre d’un grain de pollen', '32', 'µm'], ['la molécule d’ADN', 'La largeur d’une molécule d’ADN', '2.1', 'nm'], ['l’acarien', 'La longueur d’un acarien', '0.3', 'mm'], ['le grain de sable', 'Le diamètre d’un grain de sable', '0.45', 'mm'], ['la feuille de papier', 'L’épaisseur d’une feuille de papier', '0.11', 'mm']];
+function exoTailles(ex) {
+  let a, b;
+  if (ex) [a, b] = [OBJETS[2], OBJETS[0]];
+  else do { a = pick(OBJETS); b = pick(OBJETS); } while (a[3] === b[3]);
+  const [x, y] = [a, b].map(o => uniteDe(o[3], 'm', 'mètre')), X = enBase(a[2], x), Y = enBase(b[2], y), g = compare(X, Y) > 0, opt = [a, b].map(o => `${phrase(o[1])} est la plus grande longueur.`);
+  const q = Qc('Quelle est la plus grande de ces deux longueurs ?', opt[g ? 0 : 1], opt, { aide: 'Compare les deux notations scientifiques, dans la même unité.', pourquoi: `$${S(X)} ${g ? '>' : '<'} ${S(Y)}$.`, defaut: 'Compare d’abord les exposants. Attention, ils sont négatifs.' });
+  const t = [qConvertir(a[2], x), qConvertir(b[2], y), q];
+  return { cle: ['o' + a[0], b[0]], enonce: `<p>${a[1]} est d’environ $${nb(a[2])}$ ${a[3]}. ${b[1]} est d’environ $${nb(b[2])}$ ${b[3]}. On veut comparer ces deux longueurs.</p>`, etapes: t, seul: t,
+    copie: [...copieConvertir(a[2], x), ...copieConvertir(b[2], y), box(`$${S(X)} ${g ? '>' : '<'} ${S(Y)}$`), opt[g ? 0 : 1]] };
+}
+/* Produit d'un nombre en notation scientifique par un entier. § : la mesure, ¤ : le nombre de fois */
+const PRODUITS = [
+  { s: 'La lumière parcourt environ § m en une seconde.', q: 'Quelle distance parcourt-elle en ¤ secondes ?', fin: 'La lumière parcourt § m.', u: 'm', x: [['3', 8]], n: [20, 40, 70, 200, 400, 700, 900] },
+  { s: 'Une photo occupe § octets.', q: 'Combien d’octets occupent ¤ photos ?', fin: 'Ces photos occupent § octets.', u: 'o', x: [['4', 6], ['5', 6], ['7', 6], ['6', 6]], n: [30, 40, 60, 200, 300, 400] },
+  { s: 'Une goutte d’eau a un volume de § L.', q: 'Quel est le volume de ¤ gouttes ?', fin: 'Le volume est de § L.', u: 'L', x: [['4', -5], ['5', -5], ['6', -5]], n: [30, 40, 70, 300, 600, 900] },
+  { s: 'Une feuille d’or a une épaisseur de § m. On empile ¤ feuilles d’or.', q: 'Quelle est l’épaisseur de la pile ?', fin: 'L’épaisseur de la pile est de § m.', u: 'm', x: [['2', -7], ['3', -7], ['4', -7]], n: [50, 60, 70, 800, 900] },
+  { s: 'Un millimètre cube de sang contient environ § globules rouges.', q: 'Combien de globules rouges y a-t-il dans ¤ mm³ de sang ?', fin: 'Il y a environ § globules rouges.', u: '', x: [['5', 6], ['4', 6]], n: [20, 30, 60, 70, 90] }
+];
+function copieProduit(d, e, n) {
+  const p = d * n, r = sci(p), res = { d: r.d, e: r.e + e };
+  return { p, res, copie: [`$${P(d, e)} * ${n}$`, egal(`${d} * ${n} * 10^${e}`), egal(P(p, e)), ...(r.e ? [egal(`${nb(dec(r.d, 0))} * 10^${r.e} * 10^${e}`)] : []), fini(S(res))] };
+}
+function exoProduit(ex) {
+  const c = ex ? PRODUITS[0] : pick(PRODUITS), [d, e] = pick(c.x), n = ex ? 700 : pick(c.n), { p, res, copie } = copieProduit(d, e, n), X = `$${P(d, e)}$`, q0 = c.q.replace('¤', `$${n}$`), s0 = c.s.replace('§', X).replace('¤', `$${n}$`);
+  const opt = [`$(${P(d, e)}) * ${n}$`, `$(${P(d, e)}) + ${n}$`, `$(${P(d, e)}) ÷ ${n}$`];
+  const q = Qs(`${q0} Donne le résultat en notation scientifique.`, res, { u: c.u, aide: `Écris $${nb(p)}$ en notation scientifique, puis additionne les exposants.`, pourquoi: enLigne(copie.slice(2)).replace(/^\$= /, '$') + '.', defaut: `Calcule d’abord $${d} * ${n}$, puis mets le résultat en notation scientifique.` });
+  return { cle: [`${d}*${n}`], enonce: `<p>${s0} ${q0}</p>`,
+    etapes: [Qc('Quel calcul faut-il faire ?', opt[0], shuffle(opt), { aide: `La même quantité est répétée $${n}$ fois.`, pourquoi: `La même quantité est répétée $${n}$ fois. C’est une multiplication.`, defaut: 'Pense à une quantité que l’on répète.' }),
+      Qn(`Calcule d’abord $${d} * ${n}$.`, p, { aide: 'Dans un produit, on peut changer l’ordre des facteurs. La puissance de 10 attend à la fin.', pourquoi: `$${d} * ${n} = ${nb(p)}$, donc le résultat est égal à $${P(p, e)}$.`, defaut: 'Vérifie le nombre de zéros.' }), q],
+    seul: [q], copie: [...copie, c.fin.replace('§', `$${S(res)}$`)] };
+}
+/* Somme ou différence de deux nombres en notation scientifique */
+const SOMMES = [
+  { s: 'Un disque dur contient § octets de photos et § octets de vidéos.', q: 'Combien d’octets ces fichiers occupent-ils en tout ?', fin: 'Ces fichiers occupent § octets.', o: '+', u: 'o', e: [7, 9] },
+  { s: 'Une usine a fabriqué § vis en janvier et § vis en février.', q: 'Combien de vis a-t-elle fabriquées en tout ?', fin: 'L’usine a fabriqué § vis.', o: '+', u: '', e: [4, 6] },
+  { s: 'Une sonde doit parcourir § km. Elle a déjà parcouru § km.', q: 'Combien de kilomètres lui reste-t-il à parcourir ?', fin: 'Il reste § km.', o: '-', u: 'km', e: [6, 8] },
+  { s: 'Une plaque de verre a une épaisseur de § m. On colle dessus un film d’une épaisseur de § m.', q: 'Quelle est l’épaisseur totale ?', fin: 'L’épaisseur totale est de § m.', o: '+', u: 'm', e: [-3, -3] }
+];
+function calculSomme(x, o, y) {
+  const m = Math.min(x.e - x.d.length, y.e - y.d.length) + 1, k = z => +dix(dec(z.d, z.e), -m), t = op(k(x), o, k(y)), r = sci(t);
+  return { t, res: { d: r.d, e: r.e + m } };
+}
+function exoSomme(ex) {
+  const c = ex ? SOMMES[0] : pick(SOMMES);
+  let x, y, z;
+  if (ex) [x, y] = [{ d: '34', e: 8 }, { d: '6', e: 7 }];
+  else do { const e = R(...c.e); x = { d: tirerD(1, 2), e }; y = { d: tirerD(1, 2), e: e - (chance(.3) && c.e[0] > 0 ? 0 : 1) }; z = calculSomme(x, c.o, y); } while (z.t <= 0 || z.res.d === '1' || z.res.e > 9);
+  z = calculSomme(x, c.o, y);
+  const X = D(x), Y = D(y), r = z.res, T = c.o === '+' ? 'cette somme' : 'cette différence', texte = [x, y].reduce((t, n) => t.replace('§', `$${S(n)}$`), c.s);
+  const e1 = Qn(`Donne l’écriture décimale de $${S(x)}$.`, dec(x.d, x.e), { aide: 'Pour additionner ou soustraire, on passe par l’écriture décimale.', pourquoi: `$${S(x)} = ${X}$.`, defaut: decale(x.e) });
+  const e2 = Qn(`Donne l’écriture décimale de $${S(y)}$.`, dec(y.d, y.e), { aide: 'Utilise la même méthode.', pourquoi: `$${S(y)} = ${Y}$.`, defaut: decale(y.e) });
+  const e3 = Qn(`Calcule ${T} en écriture décimale.`, dec(r.d, r.e), { u: c.u, aide: `Calcule $${X} ${c.o} ${Y}$. Aligne bien les chiffres.`, pourquoi: `$${X} ${c.o} ${Y} = ${D(r)}$.`, defaut: 'Écris d’abord les deux nombres en écriture décimale.' });
+  const e4 = Qs(`${c.q} Donne le résultat en notation scientifique.`, r, { u: c.u, aide: 'Écris le résultat précédent en notation scientifique.', pourquoi: enLigne(copieSci(r)) + '.', defaut: 'Place la virgule après le premier chiffre différent de 0, puis compte les rangs.' });
+  return { cle: [x.d, y.d], enonce: `<p>${texte} ${c.q}</p>`, etapes: [e1, e2, e3, e4], seul: [e3, e4],
+    copie: [`$(${S(x)}) ${c.o} (${S(y)})$`, egal(`${X} ${c.o} ${Y}`), egal(D(r)), fini(S(r)), c.fin.replace('§', `$${S(r)}$`)] };
+}
+
+/* =====================================================================
+   5. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, t) => `<div class="retenir"><b>${titre}</b>${t}</div>`;
+const attention = t => `<p class="attention"><b>Attention.</b> ${t}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const tableau = (lignes, cls = '') => `<div class="defile"><table class="${cls}">${lignes.map((l, i) => `<tr>${l.map((c, j) => i && j || !cls && i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const PARTIES = [
+  { id: 'puis', onglet: 'Puissances', titre: 'Calculer une puissance', desc: 'Écrire un produit avec un exposant, calculer une puissance, faire attention aux signes et aux priorités.',
+    retenir: 'L’exposant indique combien de facteurs égaux on multiplie. Il porte seulement sur le nombre ou sur la parenthèse qui le précède.',
+    niveaux: ['Écrire une puissance', 'Calculer une puissance', 'Avec un signe −', 'Dans un calcul', 'Corriger une copie'], gen: (n, ex) => [exoEcrire, exoValeur, exoNegatif, exoDansCalcul, exoCopiePuissance][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Soit $n$ un nombre entier plus grand que 1. Le nombre $a^n$ est le produit de $n$ facteurs égaux à $a$. On lit « $a$ exposant $n$ ». Le nombre $n$ s’appelle l’exposant.</p><p>On écrit aussi $a^1 = a$.</p>') +
+      seyes('Exemple 1', ['$6 * 6 * 6 * 6 = 6^4$', 'Il y a $4$ facteurs, donc l’exposant est $4$.']) +
+      '<p>$a^2$ se lit « $a$ au carré ». $a^3$ se lit « $a$ au cube ».</p>' +
+      seyes('Exemple 2', copieValeur(10, 3)) +
+      attention('$10^3$ n’est pas égal à $10 * 3$. L’exposant compte les facteurs.') +
+      cadre('Avec un signe −', '<p>Avec des parenthèses, c’est le nombre négatif qui se répète. Sans parenthèses, le signe $-$ reste devant la puissance.</p>') +
+      seyes('Exemple 3', [...copieAvec(3, 2, 'A'), ...copieSans(3, 2, 'B'), ...copieAvec(2, 3, 'C')]) +
+      '<p>Si le nombre de facteurs négatifs est pair, le produit est positif. S’il est impair, le produit est négatif.</p>' +
+      cadre('Priorités', liste(['Je calcule entre les parenthèses.', 'Je calcule les puissances.', 'Je calcule les multiplications et les divisions.', 'Je calcule les additions et les soustractions.'])) +
+      seyes('Exemple 4', calculAvecPuissance(11, '+', 5, 3, 2).copie) + seyes('Exemple 5', calculParentheses(17, '-', 7, '-', 40).copie) },
+  { id: 'dix', onglet: 'Puissances de 10', titre: 'Utiliser les puissances de 10', desc: 'Passer d’une puissance de 10 à l’écriture décimale, avec un exposant positif ou négatif, et multiplier deux puissances de 10.',
+    retenir: '$10^n$ s’écrit $1$ suivi de $n$ zéros. $10^(-n)$ est l’inverse de $10^n$ : il y a $n$ chiffres après la virgule.',
+    niveaux: ['Exposant positif', 'Exposant négatif', 'Multiplier deux puissances'], gen: (n, ex) => [exoDixPositif, exoDixNegatif, exoDixProduit][n - 1](ex),
+    cours: () => '<p>Dans ce tableau, on divise par $10$ chaque fois que l’exposant diminue de $1$.</p>' +
+      tableau([['Puissance', ...[3, 2, 1, 0, -1, -2, -3].map(n => `$10^${n}$`)], ['Valeur', ...[3, 2, 1, 0, -1, -2, -3].map(n => `$${nb(dec('1', n))}$`)]], 'valeurs') +
+      cadre('Exposant positif', '<p>Soit $n$ un nombre entier positif. $10^n$ s’écrit $1$ suivi de $n$ zéros. En particulier, $10^0 = 1$.</p>') +
+      seyes('Exemple 1', ['$10^5 = 10 * 10 * 10 * 10 * 10$', fini('100\u202f000')]) +
+      cadre('Exposant négatif', '<p>Soit $n$ un nombre entier positif. $10^(-n)$ est l’inverse de $10^n$, donc $10^(-n) = ‹1/10^n›$. Son écriture décimale a $n$ chiffres après la virgule, et le dernier est $1$.</p>') +
+      seyes('Exemple 2', ['$10^-3 = ‹1/10^3›$', egal('‹1/1\u202f000›'), fini('0,001')]) +
+      attention('L’exposant négatif ne donne pas un nombre négatif. $10^-3$ est un nombre positif, plus petit que $1$.') +
+      cadre('Multiplier deux puissances de 10', '<p>On compte les facteurs $10$. Cela revient à additionner les exposants : $10^m * 10^n = 10^(m + n)$.</p>') +
+      seyes('Exemple 3', copieDixProduit(3, 2)) + seyes('Exemple 4', copieDixProduit(7, -4)) + seyes('Exemple 5', copieDixProduit(-2, -3)) },
+  { id: 'virg', onglet: 'Décaler la virgule', titre: 'Multiplier par une puissance de 10', desc: 'Multiplier un nombre décimal par une puissance de 10 et retrouver un exposant qui manque.',
+    retenir: 'Avec un exposant positif, le nombre grandit et la virgule se décale vers la droite. Avec un exposant négatif, le nombre diminue et la virgule se décale vers la gauche.',
+    niveaux: ['Exposant positif', 'Exposant négatif', 'Trouver l’exposant'], gen: (n, ex) => [e => exoVirgule(1, e), e => exoVirgule(-1, e), exoTrouverExposant][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Soit $n$ un nombre entier positif.</p><ul><li>Multiplier par $10^n$, c’est décaler la virgule de $n$ rangs vers la droite.</li><li>Multiplier par $10^(-n)$, c’est décaler la virgule de $n$ rangs vers la gauche.</li></ul><p>On écrit des zéros si des rangs sont vides.</p>') +
+      seyes('Exemple 1', copieVirgule('8.31', 5)) + seyes('Exemple 2', copieVirgule('67', -4)) +
+      attention('Ajouter des zéros à la fin d’un nombre décimal ne change pas sa valeur. Par exemple, $8,31 = 8,310$.') +
+      cadre('Trouver l’exposant qui manque', liste(['Je regarde si le nombre a grandi ou diminué. Cela donne le signe de l’exposant.', 'Je compte de combien de rangs la virgule s’est décalée.'])) +
+      '<p>On cherche l’exposant qui manque dans $0,028 = 2,8 * 10^…$. Le nombre a diminué, donc l’exposant est négatif. La virgule s’est décalée de $2$ rangs.</p>' +
+      seyes('Exemple 3', ['$0,028 = 2,8 * 0,01$', fini('2,8 * 10^-2')]) },
+  { id: 'sci', onglet: 'Notation scientifique', titre: 'Donner la notation scientifique', desc: 'Reconnaître une notation scientifique, l’écrire pour un très grand ou un très petit nombre, corriger une écriture.',
+    retenir: 'Une notation scientifique est un produit. Le premier facteur a un seul chiffre avant la virgule, et ce chiffre n’est pas 0. Le deuxième facteur est une puissance de 10.',
+    niveaux: ['Reconnaître', 'Grands nombres', 'Petits nombres', 'Corriger une écriture'], gen: (n, ex) => [exoReconnaitre, e => exoSci(1, e), e => exoSci(-1, e), exoRecoller][n - 1](ex),
+    cours: () => cadre('Définition', '<p>La notation scientifique d’un nombre positif est la seule écriture de la forme $a * 10^n$ dans laquelle :</p><ul><li>$a$ a un seul chiffre avant la virgule, et ce chiffre n’est pas $0$ ;</li><li>$n$ est un nombre entier, positif ou négatif.</li></ul>') +
+      '<p>$4,07 * 10^8$ est une notation scientifique. $40,7 * 10^7$ et $0,407 * 10^9$ sont égaux à ce nombre, mais ce ne sont pas des notations scientifiques.</p>' +
+      cadre('Méthode', liste(['Je place la virgule après le premier chiffre différent de 0.', 'Je compte de combien de rangs la virgule doit se décaler pour retrouver le nombre de départ.', 'Je choisis le signe de l’exposant. Il est positif si le nombre de départ est plus grand que 10. Il est négatif si le nombre de départ est plus petit que 1.'])) +
+      seyes('Exemple 1', copieSci({ d: '529', e: 7 })) + seyes('Exemple 2', copieSci({ d: '83', e: -6 })) +
+      cadre('Quand le premier nombre est trop grand ou trop petit', '<p>J’écris d’abord ce premier nombre en notation scientifique. J’additionne ensuite les exposants.</p>') +
+      seyes('Exemple 3', copieRecoller('215', 4)) + seyes('Exemple 4', copieRecoller('0.68', -3)) },
+  { id: 'comp', onglet: 'Comparer', titre: 'Comparer des nombres', desc: 'Comparer et ranger des nombres très grands ou très petits, les encadrer par des puissances de 10.',
+    retenir: 'En notation scientifique, on compare d’abord les exposants. S’ils sont égaux, on compare les premiers nombres.',
+    niveaux: ['Comparer deux nombres', 'Ranger quatre nombres', 'Encadrer'], gen: (n, ex) => [exoComparer, exoRanger, exoEncadrer][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['J’écris les nombres en notation scientifique.', 'Je compare les exposants. Le plus grand exposant donne le plus grand nombre.', 'Si les exposants sont égaux, je compare les premiers nombres.'])) +
+      '<p>On veut comparer $8,9 * 10^4$ et $2,2 * 10^5$.</p>' + seyes('Exemple 1', ['$4 < 5$', box('$8,9 * 10^4 < 2,2 * 10^5$')]) +
+      '<p>On veut comparer $4,6 * 10^-7$ et $5,1 * 10^-8$.</p>' + seyes('Exemple 2', ['$-7 > -8$', box('$4,6 * 10^-7 > 5,1 * 10^-8$')]) +
+      attention('Les exposants négatifs se comparent comme des nombres relatifs. $-7$ est plus grand que $-8$.') +
+      cadre('Encadrer par des puissances de 10', '<p>La notation scientifique donne un ordre de grandeur. Si l’exposant est $n$, le nombre est compris entre $10^n$ et $10^(n + 1)$.</p>') +
+      seyes('Exemple 3', ['$2\u202f460 = 2,46 * 10^3$', box('$10^3 < 2\u202f460 < 10^4$')]) },
+  { id: 'pb', onglet: 'Unités et problèmes', titre: 'Utiliser les préfixes et résoudre des problèmes', desc: 'Connaître les préfixes de nano à giga, convertir, comparer des longueurs et résoudre des problèmes.',
+    retenir: 'Un préfixe remplace une puissance de 10. Par exemple, $1$ km $= 10^3$ m et $1$ µm $= 10^-6$ m.',
+    niveaux: ['Les préfixes', 'Convertir', 'Comparer des longueurs', 'Problèmes avec un produit', 'Problèmes avec une somme'], gen: (n, ex) => [exoPrefixe, exoConvertir, exoTailles, exoProduit, exoSomme][n - 1](ex),
+    cours: () => cadre('Les préfixes', '<p>Un préfixe placé devant une unité multiplie cette unité par une puissance de $10$.</p>') +
+      tableau([['Préfixe', 'Symbole', 'Puissance', 'Ce que cela veut dire'], ...[...PREFIXES].reverse().map(p => [p[0], `<span class="m">${p[1]}</span>`, `$10^${p[2]}$`, p[3]])]) +
+      attention('Ne confonds pas m et M. Un millimètre s’écrit mm, et un mégamètre s’écrit Mm.') +
+      cadre('Convertir', '<p>Je remplace le préfixe par sa puissance de $10$. Je mets ensuite le résultat en notation scientifique.</p>') +
+      seyes('Exemple 1', copieConvertir('35', uniteDe('µm', 'm', 'mètre'))) +
+      cadre('Multiplier', '<p>Dans un produit, on peut changer l’ordre des facteurs. Je multiplie d’abord les nombres, puis je m’occupe de la puissance de $10$.</p>') +
+      '<p>Une feuille de papier a une épaisseur de $9 * 10^-5$ m. On empile $300$ feuilles. Quelle est l’épaisseur de la pile ?</p>' +
+      seyes('Exemple 2', [...copieProduit(9, -5, 300).copie, `L’épaisseur de la pile est de $${S(copieProduit(9, -5, 300).res)}$ m.`]) +
+      cadre('Additionner ou soustraire', '<p>Je passe par l’écriture décimale. Je calcule, puis je donne la notation scientifique du résultat.</p>') +
+      seyes('Exemple 3', ['$(1,7 * 10^4) + (5 * 10^3)$', '$= 17\u202f000 + 5\u202f000$', '$= 22\u202f000$', fini('2,2 * 10^4')]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const uM = sym => uniteDe(sym, 'm', 'mètre');
+const ERR = ['Il a multiplié par l’exposant.', 'Il a commencé par la multiplication au lieu de la puissance.', 'Il a compté deux signes −, alors qu’il n’y a pas de parenthèses.'];
+const EGAUX = ['72 * 10^2', '7,2 * 10^3', '7\u202f200', '0,72 * 10^5'].map(t => `$${t}$`);
+const FILTRE = ['Le filtre arrête la bactérie et le virus.', 'Le filtre arrête la bactérie, mais il laisse passer le virus.', 'Le filtre arrête le virus, mais il laisse passer la bactérie.', 'Le filtre laisse passer la bactérie et le virus.'];
+const PLACE = ['Oui, les $30$ vidéos tiennent sur la clé.', 'Non, les $30$ vidéos ne tiennent pas sur la clé.'];
+const PAYS = { portugal: '107 * 10^5', islande: '390\u202f000', nigeria: '2,3 * 10^8', canada: '4,1 * 10^7' };
+const DS = {
+  A: [
+    { titre: 'Questions rapides', intro: '', qs: [
+      pt(1, Qp('Écris $13 * 13 * 13 * 13$ sous la forme d’une puissance.', 13, 4, { libre: true }), [`$13 * 13 * 13 * 13 =$ ${box('$13^4$')}`]),
+      pt(1, Qn('Calcule $6^3$.', 216), copieValeur(6, 3)),
+      pt(1, Qn('Donne l’écriture décimale de $10^-6$.', '0.000001'), ['$10^-6 = ‹1/10^6›$', egal('‹1/1\u202f000\u202f000›'), fini(nb('0.000001'))]),
+      pt(1, Qp('Écris $10^8 * 10^-3$ sous la forme d’une seule puissance de $10$.', 10, 5), copieDixProduit(8, -3))] },
+    { titre: 'Signes et priorités', intro: '<p>Calcule en écrivant toutes les étapes.</p>', qs: [
+      pt(1, Qn('$(-4)^3$', -64), copieAvec(4, 3)),
+      pt(1, Qn('$-8^2$', -64), copieSans(8, 2)),
+      pt(1.5, Qn('$90 - 3 * 5^2$', 15), calculAvecPuissance(90, '-', 3, 5, 2).copie),
+      pt(1.5, Qn('$(19 - 7)^2 + 6$', 150), calculParentheses(19, '-', 7, '+', 6).copie)] },
+    { titre: 'Notation scientifique', intro: '', qs: [
+      pt(1, Qs('Donne la notation scientifique de $57\u202f300\u202f000$.', { d: '573', e: 7 }), copieSci({ d: '573', e: 7 })),
+      pt(1, Qs(`Donne la notation scientifique de $${D({ d: '94', e: -5 })}$.`, { d: '94', e: -5 }), copieSci({ d: '94', e: -5 })),
+      pt(1.5, Qs('Donne la notation scientifique de $816 * 10^-9$.', { d: '816', e: -7 }), copieRecoller('816', -9)),
+      pt(1, Qn('Donne l’écriture décimale de $2,09 * 10^-3$.', '0.00209'), copieVirgule('2.09', -3))] },
+    { titre: 'Quatre pays', intro: `<p>Voici le nombre approximatif d’habitants de quatre pays.</p>${tableau([['Pays', 'Nombre d’habitants'], ['Portugal', `$${PAYS.portugal}$`], ['Islande', `$${PAYS.islande}$`], ['Nigeria', `$${PAYS.nigeria}$`], ['Canada', `$${PAYS.canada}$`]])}`, qs: [
+      pt(1, Qs('Donne la notation scientifique du nombre d’habitants du Portugal.', { d: '107', e: 7 }), copieRecoller('107', 5)),
+      pt(1.5, Qt('Range ces quatre nombres dans l’ordre croissant.', Object.values(PAYS), [PAYS.islande, PAYS.portugal, PAYS.canada, PAYS.nigeria]), [`$${PAYS.islande} = 3,9 * 10^5$`, `$${PAYS.portugal} = 1,07 * 10^7$`, box(`$${PAYS.islande} < ${PAYS.portugal}$ $< ${PAYS.canada} < ${PAYS.nigeria}$`)]),
+      pt(1, Qp('Quelle est la plus grande puissance de $10$ inférieure au nombre d’habitants de l’Islande ?', 10, 5), [`$${PAYS.islande} = 3,9 * 10^5$`, box(`$10^5 < ${PAYS.islande} < 10^6$`)])] },
+    { titre: 'La pousse des cheveux', intro: '<p>Un cheveu pousse d’environ $5 * 10^-9$ m par seconde.</p>', qs: [
+      pt(0.5, Qn('Exprime cette longueur en nanomètres.', 5, { u: 'nm' }), [`$5 * 10^-9$ m $=$ ${box('$5$ nm')}`]),
+      pt(1.5, Qs('Une heure dure $3\u202f600$ secondes. De combien de mètres un cheveu pousse-t-il en une heure ? Donne le résultat en notation scientifique.', { d: '18', e: -5 }, { u: 'm' }), ['$(5 * 10^-9) * 3\u202f600$', '$= 5 * 3\u202f600 * 10^-9$', '$= 18\u202f000 * 10^-9$', '$= 1,8 * 10^4 * 10^-9$', fini('1,8 * 10^-5'), 'En une heure, un cheveu pousse d’environ $1,8 * 10^-5$ m.']),
+      pt(1, Qn('Exprime cette dernière longueur en micromètres.', 18, { u: 'µm' }), ['$1,8 * 10^-5$ m $= 18 * 10^-6$ m', `$=$ ${box('$18$ µm')}`])] }
+  ],
+  B: [
+    { titre: 'L’exposant qui manque', intro: '<p>Trouve l’exposant qui manque dans chaque égalité.</p>', qs: [
+      pt(1, Qp('$128 = 2^…$', 2, 7), ['$2 * 2 * 2 * 2 * 2 * 2 * 2 = 128$', `$128 =$ ${box('$2^7$')}`]),
+      pt(1, Qp(`$${nb('0.00001')} = 10^…$`, 10, -5), [`$${nb('0.00001')} = ‹1/100\u202f000›$`, fini('10^-5')]),
+      pt(1, Qp('$0,0385 = 3,85 * 10^…$', 10, -2), ['$0,0385 = 3,85 * 0,01$', fini('3,85 * 10^-2')]),
+      pt(1, Qp('$10^… * 10^7 = 10^3$', 10, -4), ['$-4 + 7 = 3$', box('$10^-4 * 10^7 = 10^3$')])] },
+    { titre: 'La copie de Yanis', intro: `<p>Yanis a fait trois calculs. Ses trois réponses sont fausses.</p><div class="defile"><table><tr><th>Calcul 1</th><td>$4^3 = 4 * 3 = 12$</td></tr><tr><th>Calcul 2</th><td>$2 * 7^2 = 14^2 = 196$</td></tr><tr><th>Calcul 3</th><td>$-9^2 = (-9) * (-9) = 81$</td></tr></table></div>`, qs: [
+      pt(1, Qc('Quelle erreur Yanis a-t-il faite dans le calcul 1 ?', ERR[0], ERR), ['$4^3$ est un produit de trois facteurs égaux à $4$.']),
+      pt(1, Qn('Quel est le bon résultat du calcul 1 ?', 64), copieValeur(4, 3)),
+      pt(1, Qn('Quel est le bon résultat du calcul 2 ?', 98), ['$2 * 7^2$', '$= 2 * 49$', fini('98')]),
+      pt(1, Qc('Quelle erreur Yanis a-t-il faite dans le calcul 3 ?', ERR[2], ERR), ['L’exposant porte seulement sur $9$. Le signe $-$ reste devant.']),
+      pt(1, Qn('Quel est le bon résultat du calcul 3 ?', -81), copieSans(9, 2))] },
+    { titre: 'L’intrus', intro: `<p>Voici quatre écritures : ${EGAUX.join(' ; ')}. Trois de ces écritures sont égales.</p>`, qs: [
+      pt(1, Qn('Donne l’écriture décimale de $72 * 10^2$.', 7200), copieVirgule('72', 2)),
+      pt(1, Qc('Laquelle de ces écritures est une notation scientifique ?', EGAUX[1], EGAUX), [`${box(EGAUX[1])}`, '$7,2$ a un seul chiffre avant la virgule, et ce chiffre n’est pas $0$.']),
+      pt(1, Qc('Quelle écriture n’est pas égale aux trois autres ?', EGAUX[3], EGAUX), ['$72 * 10^2 = 7\u202f200$ et $7,2 * 10^3 = 7\u202f200$', '$0,72 * 10^5 = 72\u202f000$', `L’intrus est ${box(EGAUX[3])}`]),
+      pt(1.5, Qs('Donne la notation scientifique de l’intrus.', { d: '72', e: 4 }), copieRecoller('0.72', 5))] },
+    { titre: 'La clé USB', intro: '<p>Une clé USB a une capacité de $64$ Go. Une vidéo occupe $8 * 10^8$ octets.</p>', qs: [
+      pt(1.5, Qs('Exprime la capacité de la clé en octets, en notation scientifique.', { d: '64', e: 10 }, { u: 'o' }), copieConvertir('64', uniteDe('Go', 'o', 'octet'))),
+      pt(1.5, Qs('Combien d’octets $30$ vidéos occupent-elles ? Donne le résultat en notation scientifique.', { d: '24', e: 10 }, { u: 'o' }), [...copieProduit(8, 8, 30).copie, 'Les $30$ vidéos occupent $2,4 * 10^10$ octets.']),
+      pt(1, Qc('Peut-on enregistrer ces $30$ vidéos sur la clé vide ?', PLACE[0], PLACE), ['$2,4 * 10^10 < 6,4 * 10^10$', 'Les $30$ vidéos tiennent sur la clé.'])] },
+    { titre: 'Le filtre à eau', intro: '<p>Un filtre à eau arrête tout ce qui mesure plus de $5 * 10^-7$ m. L’eau contient une bactérie de $3$ µm et un virus de $90$ nm.</p>', qs: [
+      pt(0.5, Qs('Exprime la taille de la bactérie en mètres, en notation scientifique.', { d: '3', e: -6 }, { u: 'm' }), copieConvertir('3', uM('µm'))),
+      pt(1, Qs('Exprime la taille du virus en mètres, en notation scientifique.', { d: '9', e: -8 }, { u: 'm' }), copieConvertir('90', uM('nm'))),
+      pt(1, Qc('Que se passe-t-il quand l’eau traverse le filtre ?', FILTRE[1], FILTRE), ['$3 * 10^-6 > 5 * 10^-7$ et $9 * 10^-8 < 5 * 10^-7$', FILTRE[1]])] }
+  ]
+};
+/* Nombres et expressions réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['573', '94', '816', '209', '107', '39', '23', '41', '18', '385', '72', '64', '24', '13^4', '6^3', '4^3', '2^7', '(-4)^3', '-4^3', '-8^2', '-9^2', '90 - 3 * 5^2', '(19 - 7)^2 + 6', '2 * 7^2', '10^8 * 10^-3', '10^-4 * 10^7', '8*30']);
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe puissances-4e-)
+   ===================================================================== */
+const PREFIXE = 'puissances-4e-', CODE = 'PU4';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+const num = n => String(n).replace('.', ',');
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 4);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 4; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, puissance, notation scientifique, choix ou nombres à ranger. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'tri') {
+    const z = dom('div', 'tri'), reste = dom('div', 'jetons'), places = dom('div', 'jetons places'), ordre = [];
+    const jetons = t.vals.map((n, k) => bouton(`$${n}$`, () => { const i = ordre.indexOf(k); if (i < 0) ordre.push(k); else ordre.splice(i, 1); ranger(); jetons[k].focus({ preventScroll: true }); }, ''));
+    const ranger = () => { reste.replaceChildren(...jetons.filter((_, k) => !ordre.includes(k))); places.replaceChildren(...ordre.map(k => jetons[k])); z.dispatchEvent(new Event('input', { bubbles: true })); };
+    reste.setAttribute('role', 'group'); reste.setAttribute('aria-label', 'Nombres à placer');
+    places.setAttribute('role', 'group'); places.setAttribute('aria-label', 'Mes nombres rangés');
+    z.append(dom('p', '', 'Nombres à placer'), reste, dom('p', '', 'Mes nombres rangés (touche un nombre pour l’enlever)'), places);
+    reste.append(...jetons); el.append(z);
+    return { el, lire: () => ordre.map(k => t.vals[k]).join(';'), remettre: v => { if (v) { ordre.push(...v.split(';').map(x => t.vals.indexOf(x)).filter(k => k >= 0)); ranger(); } }, fermer: () => jetons.forEach(j => j.disabled = true) };
+  }
+  const saisie = (cls, quoi, max) => {
+    const i = dom('input', 'saisie ' + cls);
+    Object.assign(i, { type: 'text', inputMode: 'text', autocomplete: 'off', spellcheck: false, maxLength: max });
+    i.setAttribute('aria-label', `${nom}, ${quoi}${t.u ? `, en ${NOMS_UNITES[t.u]}` : ''}`);
+    return i;
+  };
+  let cases;
+  if (t.type === 'nombre') { cases = [saisie('', 'un nombre', 24)]; el.append(cases[0]); }
+  else {
+    const g = dom('span', 'puissance'), exposant = saisie('exposant', 'l’exposant', 4);
+    if (t.type === 'sci') { cases = [saisie('facteur', 'le premier nombre', 14), exposant]; g.append(cases[0], dom('span', '', '$* 10$'), exposant); }
+    else if (t.libre) { cases = [saisie('facteur', 'le nombre qui se répète', 8), exposant]; g.append(...cases); }
+    else { cases = [exposant]; g.append(dom('span', '', `$${base(t.a[0])}$`), exposant); }
+    el.append(g);
+  }
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  const fixe = t.type === 'puissance' && !t.libre ? t.a[0] + '|' : '';
+  return { el, lire: () => cases.some(i => i.value.trim()) ? fixe + cases.map(i => i.value).join('|') : '',
+    remettre: v => { const l = (v || '').slice(fixe.length).split('|'); cases.forEach((i, k) => i.value = l[k] || ''); }, fermer: () => cases.forEach(i => i.disabled = true) };
+}
+const NOMS_UNITES = { m: 'mètres', km: 'kilomètres', nm: 'nanomètres', µm: 'micromètres', o: 'octets', g: 'grammes', s: 'secondes', W: 'watts', Hz: 'hertz', L: 'litres' };
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. La petite case en haut est celle de l’exposant.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(String(c))) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Puissances · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. La petite case en haut est celle de l’exposant.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste', forme = r.forme;
+      if (ok) note += q.pts; else if (forme) note += q.pts / 2; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${forme ? 'Ton écriture est égale au bon nombre, mais ce n’est pas la notation scientifique. Tu as la moitié des points. ' : r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit toutes les étapes des calculs', 'fait attention aux signes et aux parenthèses', 'commencé par la puissance quand elle est prioritaire', 'vérifié que le premier nombre a un seul chiffre avant la virgule', 'choisi le bon signe pour l’exposant', 'répondu aux problèmes par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

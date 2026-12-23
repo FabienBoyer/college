@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 14 : Cubes, vues et volumes – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+
+
+/* Figures */
+svg.figure{display:block;font-weight:400;overflow:visible;width:100%;height:auto;margin:10px auto;font-family:var(--maths);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;margin:0 0 16px}
+.figures figure{margin:0;text-align:center}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.demande svg.figure,.pourquoi svg.figure{margin:8px auto}
+.figures{align-items:end}
+.placer{width:100%}
+.placer svg.figure{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:4px auto}
+.placer svg.figure:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.placer.ferme svg.figure{cursor:default}
+.placer .consigne{margin:0;color:var(--gris);font-size:.95em;text-align:center}
+.options.images label{flex:0 1 auto;padding:.5em .8em}
+.options.images span{min-width:90px}
+.options.images svg.figure,.modele svg.figure,.retour-eleve b>svg.figure{margin:2px 0}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie:not(.dessin),.placer .consigne,.placer .pose,.placer .solution,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-question,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:3pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .ds-saisie.dessin{border:0;padding:0;background:none}
+  svg.figure{width:6cm;margin:5pt auto;break-inside:avoid}
+  .ds-exo>:not(.ds-question){break-after:avoid}
+  .ds-exo:not(:has(.ds-question svg)){break-inside:avoid}
+  .figures{grid-template-columns:repeat(3,1fr);break-inside:avoid}
+  .figures svg.figure{width:3.6cm}
+  .ds-saisie.dessin svg.figure{width:4.6cm;margin:5pt 0 5pt 1cm}
+  .options.images svg.figure{width:3.4cm}
+  .cours section:nth-of-type(5) svg.figure{width:3cm}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 14 : Cubes, vues et volumes</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const num = n => String(fix(n)).replace('.', ',');
+const deci = (a, b) => R(a * 10, b * 10) / 10;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   Les noms de points (majuscules) restent droits, les lettres minuscules sont en italique.
+   * → ×   - → − */
+function maths(s) {
+  const html = s.replace(/\*/g, '×').replace(/-/g, '−').replace(/[a-z]/g, '<i>$&</i>');
+  return `<span class="m${s.length < 24 ? ' court' : ''}">${html}</span>`;
+}
+const tx = s => String(s).replace(/ \?/g, ' ?').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const box = s => `<span class="box">${s}</span>`;
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', VERT = '#2f7a45', ORANGE = '#c2661a', GRIS = '#8a93a8';
+/* Teintes des faces : avant, droite, dessus. Les vues reprennent la même teinte. */
+const TEINTE = { face: '#c3d0f1', droite: '#93a9df', dessus: '#eaeffc', neutre: '#dfe7fa' };
+const r1 = n => Math.round(n * 10) / 10;
+const V = { plus: (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1]], moins: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  unit: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l]; }, milieu: (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+const svg = (w, h, corps, titre = 'Figure', max = w) => `<svg class="figure" viewBox="0 0 ${r1(w)} ${r1(h)}" style="max-width:${r1(max)}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (a, b, c = BLEU, l = 2, plus = '') => `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${c}" stroke-width="${l}" stroke-linecap="round" ${plus}/>`;
+const TIRETS = 'stroke-dasharray="5 5"';
+const poly = (ps, fond, c = BLEU, l = 1.6) => `<polygon points="${ps.map(p => p.map(r1).join()).join(' ')}" fill="${fond}" stroke="${c}" stroke-width="${l}" stroke-linejoin="round"/>`;
+const texte = (p, t, c = BLEU, taille = 17, ancre = 'middle') => `<text x="${r1(p[0])}" y="${r1(p[1] + taille * .32)}" text-anchor="${ancre}" font-size="${taille}" fill="${c}" stroke="#fffefa" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const fleche = (a, b, c = VERT) => { const u = V.unit(V.moins(b, a)), n = [-u[1], u[0]], q = V.plus(b, u, -9); return trait(a, q, c, 2.6) + `<polygon points="${[b, V.plus(q, n, 5.5), V.plus(q, n, -5.5)].map(p => p.map(r1).join()).join(' ')}" fill="${c}"/>`; };
+const rang = (...f) => `<div class="figures">${f.join('')}</div>`;
+const legende = (f, t) => `<figure>${f}<figcaption>${t}</figcaption></figure>`;
+
+/* ---------- Assemblages de cubes ----------
+   H[y][x] est la hauteur de la colonne (x, y). La rangée y = 0 est à l'avant, x va de gauche à droite.
+   Perspective cavalière : une profondeur de 1 décale de FX vers la droite et de FY vers le haut. */
+const FX = .42, FY = .34;
+const large = H => H[0].length, profond = H => H.length, haut = H => Math.max(...H.flat());
+const total = H => H.flat().reduce((s, h) => s + h, 0);
+const etage = (H, k) => H.map(l => l.map(h => h >= k ? 1 : 0));
+const parEtage = H => Array.from({ length: haut(H) }, (_, k) => total(etage(H, k + 1)));
+const colonnes = H => H.flat().filter(Boolean).length;
+const pave = (L, l, h) => Array.from({ length: l }, () => Array(L).fill(h));
+/* Nombres du plan, lus de gauche à droite et de haut en bas. */
+const lirePlan = H => [...H].reverse().flat().filter(Boolean);
+const code = H => 'H' + H.map(l => l.join('')).join('-');
+const plein = (H, x, y, z) => y >= 0 && y < H.length && x >= 0 && x < H[0].length && z >= 0 && z < H[y][x];
+/* Part visible d'une face : on suit le regard depuis des points de la face jusqu'à l'avant. */
+function visible(H, x, y, z, face) {
+  let n = 0;
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+    const u = (i + .5) / 6, v = (j + .5) / 6, p = face === 'dessus' ? [x + u, y + v, z + 1.001] : face === 'droite' ? [x + 1.001, y + u, z + v] : [x + u, y - .001, z + v];
+    let libre = true;
+    for (let t = 0; libre && p[1] - t > -.05; t += .03) if (plein(H, Math.floor(p[0] + FX * t), Math.floor(p[1] - t), Math.floor(p[2] + FY * t))) libre = false;
+    if (libre) n++;
+  }
+  return n / 36;
+}
+const cubesVus = H => { let n = 0; H.forEach((l, y) => l.forEach((h, x) => { for (let z = 0; z < h; z++) if (['face', 'droite', 'dessus'].some(f => visible(H, x, y, z, f) > .02)) n++; })); return n; };
+const lisible = H => H.every((l, y) => l.every((h, x) => !h || visible(H, x, y, h - 1, 'dessus') > .16));
+
+/* o : u (côté d'un cube en pixels), fleches, cotes [L, l, h], grille (faux : pavé sans les cubes), max */
+function assemblage(H, o = {}) {
+  const L = large(H), P = profond(H), Z = haut(H), u = o.u || Math.min(36, 210 / (L + FX * P), 190 / (Z + FY * P));
+  const g = o.fleches ? 16 : o.cotes ? 46 : 6, d = o.fleches ? 84 : o.cotes ? 44 : 6, t = o.fleches ? 52 : 6, b = o.fleches ? 52 : o.cotes ? 30 : 6;
+  const w = (L + FX * P) * u, h = (Z + FY * P) * u, pr = (x, y, z) => [g + (x + FX * y) * u, t + h - (z + FY * y) * u];
+  let s = '';
+  const quad = (a, f) => poly(a.map(p => pr(...p)), TEINTE[f], BLEU, u < 16 ? 1.1 : 1.6);
+  if (o.grille === false) s += quad([[0, 0, 0], [L, 0, 0], [L, 0, Z], [0, 0, Z]], 'face') + quad([[L, 0, 0], [L, P, 0], [L, P, Z], [L, 0, Z]], 'droite') + quad([[0, 0, Z], [L, 0, Z], [L, P, Z], [0, P, Z]], 'dessus');
+  else for (let y = P - 1; y >= 0; y--) for (let x = 0; x < L; x++) for (let z = 0; z < H[y][x]; z++) {
+    if (!plein(H, x, y, z + 1)) s += quad([[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], 'dessus');
+    if (!plein(H, x + 1, y, z)) s += quad([[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]], 'droite');
+    if (!plein(H, x, y - 1, z)) s += quad([[x, y, z], [x + 1, y, z], [x + 1, y, z + 1], [x, y, z + 1]], 'face');
+  }
+  if (o.fleches) {
+    const f = pr(L / 2, 0, 0), r = pr(L, P / 2, Z / 2), xm = g + w, c = pr(L / 2, P / 2, 0)[0];
+    s += fleche([f[0], f[1] + 34], [f[0], f[1] + 6]) + texte([f[0] + 8, f[1] + 26], 'face', VERT, 16, 'start') + fleche([xm + 40, r[1]], [xm + 8, r[1]]) + texte([xm + 40, r[1] - 15], 'droite', VERT, 16) + fleche([c, 14], [c, t - 6]) + texte([c + 8, 20], 'dessus', VERT, 16, 'start');
+  }
+  if (o.cotes) {
+    const [cL, cl, ch] = o.cotes;
+    if (cL) s += texte(V.plus(pr(L / 2, 0, 0), [0, 17]), cL); if (cl) s += texte(V.plus(pr(L, P / 2, 0), [10, 13]), cl, BLEU, 17, 'start'); if (ch) s += texte(V.plus(pr(0, 0, Z / 2), [-7, 0]), ch, BLEU, 17, 'end');
+  }
+  return svg(g + w + d, t + h + b, s, o.titre || 'Assemblage de cubes', o.max || g + w + d);
+}
+const s1 = n => n > 1 ? 's' : '';
+const cubes = n => `${n} cube${s1(n)}`;
+const ORD = ['', '1<sup>er</sup>', '2<sup>e</sup>', '3<sup>e</sup>', '4<sup>e</sup>', '5<sup>e</sup>'];
+const vueEtages = H => rang(...parEtage(H).map((n, k) => legende(assemblage(etage(H, k + 1), { u: 28 }), `${ORD[k + 1]} étage, ${cubes(n)}`)));
+
+/* Assemblage tiré au hasard, dont toutes les colonnes se voient. */
+function tirerCubes(L, P, Z, min, max, test = () => true) {
+  for (;;) {
+    const H = Array.from({ length: P }, () => Array.from({ length: L }, () => chance(.22) ? 0 : R(1, Z))), n = total(H);
+    if (n < min || n > max || haut(H) < 2 || H.some(l => !l.some(Boolean)) || H[0].some((_, x) => !H.some(l => l[x]))) continue;
+    if (!relie(H) || H.flat().every(h => h === H[0][0]) || !lisible(H) || !test(H)) continue;
+    return H;
+  }
+}
+function relie(H) {
+  const l = []; H.forEach((r, y) => r.forEach((h, x) => h && l.push([x, y])));
+  const vu = [l[0]]; for (const [x, y] of vu) for (const q of l) if (!vu.includes(q) && Math.abs(q[0] - x) + Math.abs(q[1] - y) === 1) vu.push(q);
+  return vu.length === l.length;
+}
+
+/* ---------- Vues ----------
+   Une vue est une liste de carrés [colonne, ligne], ligne 0 en bas. */
+const VUES = {
+  face: H => H[0].flatMap((_, x) => Array.from({ length: Math.max(...H.map(l => l[x])) }, (_, z) => [x, z])),
+  droite: H => H.flatMap((l, y) => Array.from({ length: Math.max(...l) }, (_, z) => [y, z])),
+  dessus: H => H.flatMap((l, y) => l.flatMap((h, x) => h ? [[x, y]] : []))
+};
+const NOMVUE = { face: 'vue de face', dessus: 'vue de dessus', droite: 'vue de droite' };
+const cle = c => { if (!c.length) return ''; const a = Math.min(...c.map(p => p[0])), b = Math.min(...c.map(p => p[1])); return c.map(p => `${p[0] - a}.${p[1] - b}`).sort().join(' '); };
+const miroir = c => c.map(([x, y]) => [-x, y]);
+/* o : nums (hauteurs à écrire), pas, avant (écrire « avant » sous le dessin) */
+function dessinVue(c, sorte, o = {}) {
+  const k = o.pas || 26, n = Math.max(...c.map(p => p[0])) + 1, m = Math.max(...c.map(p => p[1])) + 1, b = o.avant ? 24 : 4, w = Math.max(n * k + 8, o.avant ? 60 : 0), x0 = (w - n * k) / 2;
+  const s = c.map(([x, y]) => { const p = [x0 + x * k, 4 + (m - 1 - y) * k]; return `<rect x="${r1(p[0])}" y="${p[1]}" width="${k}" height="${k}" fill="${TEINTE[sorte]}" stroke="${BLEU}" stroke-width="1.6"/>` + (o.nums ? texte([p[0] + k / 2, p[1] + k / 2], String(o.nums[y][x]), BLEU, 18).replace('stroke="#fffefa" stroke-width="4"', '') : ''); }).join('');
+  return svg(w, m * k + 4 + b, s + (o.avant ? texte([w / 2, m * k + 17], 'avant', VERT, 16) : ''), o.nums ? 'Plan codé' : NOMVUE[sorte] || 'Vue', o.max || w);
+}
+const vue3 = (H, k, teinte = k) => dessinVue(VUES[k](H), teinte);
+const plan = (H, max) => dessinVue(VUES.dessus(H), 'dessus', { nums: H, pas: 34, avant: true, max });
+const maj = s => s[0].toUpperCase() + s.slice(1);
+const lesVues = H => rang(...Object.keys(NOMVUE).map(k => legende(vue3(H, k), maj(NOMVUE[k]))));
+/* Quadrillage où l'élève colorie les carrés d'une vue. */
+const COLS = 5, LIGNES = 4, PAS = 34, BORD = 8;
+const caseGrille = ([x, y], fond, plus = '') => `<rect x="${BORD + x * PAS}" y="${BORD + (LIGNES - 1 - y) * PAS}" width="${PAS}" height="${PAS}" fill="${fond}" ${plus}/>`;
+function grille(c = [], sorte = 'face', dessous = '') {
+  let s = `<rect x="${BORD}" y="${BORD}" width="${COLS * PAS}" height="${LIGNES * PAS}" fill="#fff"/><g class="pose">${dessous}</g><g class="solution">` + c.map(p => caseGrille(p, TEINTE[sorte], `stroke="${BLEU}" stroke-width="2.4"`)).join('') + '</g>', q = '';
+  for (let i = 0; i <= COLS; i++) q += trait([BORD + i * PAS, BORD], [BORD + i * PAS, BORD + LIGNES * PAS], '#b9c3d9', 1);
+  for (let j = 0; j <= LIGNES; j++) q += trait([BORD, BORD + j * PAS], [BORD + COLS * PAS, BORD + j * PAS], '#b9c3d9', 1);
+  return svg(2 * BORD + COLS * PAS, 2 * BORD + LIGNES * PAS, s + `<g pointer-events="none">${q}</g>`, 'Quadrillage', 260);
+}
+const placee = c => { const n = Math.max(...c.map(p => p[0])) + 1, d = Math.floor((COLS - n) / 2); return c.map(([x, y]) => [x + d, y]); };
+
+/* ---------- Solides ----------
+   Un polyèdre est donné par ses sommets [x, y, z] et ses faces (listes de sommets).
+   Une arête est en pointillés quand les deux faces qu'elle borde sont cachées. */
+const base = (ps, h) => { const n = ps.length, s = [...ps.map(p => [...p, 0]), ...ps.map(p => [...p, h])]; return { s, f: [ps.map((_, i) => i), ps.map((_, i) => n + i), ...ps.map((_, i) => [i, (i + 1) % n, n + (i + 1) % n, n + i])] }; };
+const pointe = (ps, S) => { const n = ps.length; return { s: [...ps.map(p => [...p, 0]), S], f: [ps.map((_, i) => i), ...ps.map((_, i) => [i, (i + 1) % n, n])] }; };
+const couche = ({ s, f }) => ({ s: s.map(([x, y, z]) => [x, z, y]), f });
+const rect = (a, b) => [[0, 0], [a, 0], [a, b], [0, b]];
+const POLYEDRES = {
+  cube: () => base(rect(2, 2), 2), pave: () => base(rect(3, 1.6), 1.4), paveHaut: () => base(rect(1.4, 1.7), 2.6),
+  prismeTri: () => base([[0, 0], [2.4, 0], [1, 2.2]], 2.3), prismeHexa: () => base([[.5, 0], [1.7, .1], [2.3, 1.1], [1.7, 2.1], [.5, 2], [0, 1]], 2.1), pyramide: () => pointe(rect(2.4, 2.4), [1.2, 1.2, 2.5]), tetra: () => pointe([[0, 0], [2.6, .2], [1.1, 2.4]], [1.2, .9, 2.5]),
+  /* réservées aux D.S. */
+  tente: () => couche(base([[0, 0], [2.4, 0], [1.2, 1.9]], 2.6)), prismePenta: () => couche(base([[0, 0], [2, 0], [2, 1.2], [1, 2], [0, 1.2]], 2.4))
+};
+const cotesDe = p => { const m = new Map(); p.f.forEach((f, k) => f.forEach((a, i) => { const b = f[(i + 1) % f.length], c = a < b ? a + '-' + b : b + '-' + a; m.set(c, [...m.get(c) || [], k]); })); return m; };
+function polyedre(p, o = {}) {
+  const X = o.x || 1, pr = ([x, y, z]) => [x * X + FX * y, -(z + FY * y)], q = p.s.map(pr), xs = q.map(a => a[0]), ys = q.map(a => a[1]), m = o.noms ? 30 : 8, md = o.cotes?.length ? 66 : m;
+  const u = o.u || Math.min(170 / (Math.max(...xs) - Math.min(...xs)), 150 / (Math.max(...ys) - Math.min(...ys))), e = q.map(a => [md + (a[0] - Math.min(...xs)) * u, m + (a[1] - Math.min(...ys)) * u]);
+  const g = p.s.reduce((a, s) => a.map((v, i) => v + s[i] / p.s.length), [0, 0, 0]);
+  const vu = p.f.map(f => { const [a, b, c] = f.map(i => p.s[i]), d1 = b.map((v, i) => v - a[i]), d2 = c.map((v, i) => v - a[i]); let n = [d1[1] * d2[2] - d1[2] * d2[1], d1[2] * d2[0] - d1[0] * d2[2], d1[0] * d2[1] - d1[1] * d2[0]]; if (n.reduce((s, v, i) => s + v * (a[i] - g[i]), 0) < 0) n = n.map(v => -v); return n[0] * FX - n[1] + n[2] * FY > 1e-9; });
+  let s = p.f.map((f, i) => vu[i] ? `<polygon points="${f.map(k => e[k].map(r1).join()).join(' ')}" fill="${o.fond?.[i] || '#dfe7fa'}" fill-opacity=".75"/>` : '').join('');
+  const ar = [...cotesDe(p)];
+  for (const cache of [true, false]) for (const [c, f] of ar) { const [a, b] = c.split('-'), k = !f.some(i => vu[i]); if (k === cache) s += trait(e[a], e[b], o.rouge?.includes(c) ? ROUGE : BLEU, k ? 1.5 : 2.2, k ? TIRETS : ''); }
+  if (o.noms) { const c = e.reduce((a, b) => V.plus(a, b), [0, 0]).map(v => v / e.length); e.forEach((a, i) => { s += texte(V.plus(a, o.place?.[i] || V.unit(V.moins(a, c)), 15), o.noms[i]); }); }
+  for (const [a, b, t, d] of o.cotes || []) s += texte(V.plus(V.milieu(e[a], e[b]), d), t, BLEU, 16, d[2] || 'middle');
+  const w = Math.max(...e.map(a => a[0])) + md, h = Math.max(...e.map(a => a[1])) + m;
+  return svg(w, h, s, o.titre || 'Solide', o.max || w);
+}
+const RONDS = {
+  cylindre: `<path d="M35 35V135A55 20 0 0 0 145 135V35" fill="#dfe7fa"/><ellipse cx="90" cy="35" rx="55" ry="20" fill="#eaeffc" stroke="${BLEU}" stroke-width="2.2"/><path d="M35 35V135A55 20 0 0 0 145 135V35" fill="none" stroke="${BLEU}" stroke-width="2.2"/><path d="M35 135A55 20 0 0 1 145 135" fill="none" stroke="${BLEU}" stroke-width="1.5" ${TIRETS}/>`,
+  cone: `<path d="M90 12L35 135A55 20 0 0 0 145 135Z" fill="#dfe7fa" stroke="${BLEU}" stroke-width="2.2" stroke-linejoin="round"/><path d="M35 135A55 20 0 0 1 145 135" fill="none" stroke="${BLEU}" stroke-width="1.5" ${TIRETS}/>`,
+  boule: `<circle cx="90" cy="85" r="68" fill="#dfe7fa" stroke="${BLEU}" stroke-width="2.2"/><path d="M22 85A68 20 0 0 0 158 85" fill="none" stroke="${BLEU}" stroke-width="2"/><path d="M22 85A68 20 0 0 1 158 85" fill="none" stroke="${BLEU}" stroke-width="1.5" ${TIRETS}/>`,
+  /* réservé aux D.S. */
+  rouleau: `<path d="M35 40H145A18 45 0 0 1 145 130H35" fill="#dfe7fa"/><ellipse cx="35" cy="85" rx="18" ry="45" fill="#eaeffc" stroke="${BLEU}" stroke-width="2.2"/><path d="M35 40H145A18 45 0 0 1 145 130H35" fill="none" stroke="${BLEU}" stroke-width="2.2"/><path d="M145 40A18 45 0 0 0 145 130" fill="none" stroke="${BLEU}" stroke-width="1.5" ${TIRETS}/>`
+};
+const figSolide = (k, o) => RONDS[k] ? svg(180, 170, RONDS[k], 'Solide') : polyedre(POLYEDRES[k](), o);
+/* Pavé droit ABCDEFGH : ABCD en bas (A et B à l'avant), EFGH au-dessus. */
+const figPave = (L, l, h, cotes = true, max) => { const k = 3 / Math.max(L, l, h); return polyedre(base(rect(L * k, l * k), h * k), { noms: 'ABCDEFGH', place: { 3: [.8, -.75], 5: [-.8, .8] }, titre: 'Pavé droit ABCDEFGH', max, cotes: cotes ? [[0, 1, num(L) + ' cm', [0, 15]], [1, 2, num(l) + ' cm', [13, 14, 'start']], [0, 4, num(h) + ' cm', [-8, 0, 'end']]] : [] }); };
+
+/* ---------- Patrons du cube ----------
+   Un patron est une liste de carrés [colonne, ligne]. plierPatron donne la face du cube où arrive chaque carré. */
+const PATRONS = [
+  ...[[0, 0], [0, 1], [0, 2], [0, 3], [1, 1], [1, 2]].map(([a, b]) => [[a, 0], [0, 1], [1, 1], [2, 1], [3, 1], [b, 2]]),
+  ...[1, 2, 3].map(a => [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [a, 2]]),
+  [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]], [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [4, 1]]
+];
+const FAUX_PATRONS = [
+  [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1]], [[0, 0], [2, 0], [0, 1], [1, 1], [2, 1], [3, 1]], [[0, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]],
+  [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [3, 1]], [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1]],
+  /* réservés aux D.S. */
+  [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [2, 3]], [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1]]
+];
+const neg = v => v.map(a => -a || 0);
+function plierPatron(c) {
+  const e = c.map(() => null); e[0] = { n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] };
+  const file = [0];
+  for (const i of file) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const j = c.findIndex(p => p[0] === c[i][0] + dx && p[1] === c[i][1] + dy); if (j < 0 || e[j]) continue;
+    const { n, u, v } = e[i]; e[j] = dx === 1 ? { n: u, u: neg(n), v } : dx === -1 ? { n: neg(u), u: n, v } : dy === 1 ? { n: v, u, v: neg(n) } : { n: neg(v), u, v: n }; file.push(j);
+  }
+  return e.map(q => q.n.join());
+}
+const bloc = c => c.map(([x, y]) => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]).find(b => b.every(q => c.some(p => p[0] === q[0] && p[1] === q[1])));
+function analyse(c) {
+  if (c.length < 6) return { ok: false, rouge: [], dit: 'Il n’y a que 5 carrés. Un cube a 6 faces.' };
+  const b = bloc(c); if (b) return { ok: false, rouge: c.map((p, i) => i).filter(i => b.some(q => q[0] === c[i][0] && q[1] === c[i][1])), dit: 'Quatre carrés sont groupés autour d’un même point. On ne peut pas plier à cet endroit.' };
+  const f = plierPatron(c); for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) if (f[i] === f[j]) return { ok: false, rouge: [i, j], dit: 'Les deux carrés rouges arrivent sur la même face quand on plie. Une autre face manque.' };
+  return { ok: true, rouge: [], dit: 'Les six carrés donnent les six faces du cube, sans se superposer.' };
+}
+const opposes = (c, i) => { const f = plierPatron(c); return f.findIndex(n => n === neg(f[i].split(',').map(Number)).join()); };
+/* deux carrés d'une même bande, séparés par un seul carré */
+const enBande = (c, i, j) => { const [a, b] = [c[i], c[j]]; return (a[0] === b[0] && Math.abs(a[1] - b[1]) === 2 || a[1] === b[1] && Math.abs(a[0] - b[0]) === 2) && c.some(p => p[0] === (a[0] + b[0]) / 2 && p[1] === (a[1] + b[1]) / 2); };
+const tourner = (c, r, s) => { let p = c.map(([x, y]) => s ? [-x, y] : [x, y]); for (let i = 0; i < r; i++) p = p.map(([x, y]) => [-y, x]); const a = Math.min(...p.map(q => q[0])), b = Math.min(...p.map(q => q[1])); return p.map(([x, y]) => [x - a, y - b]); };
+function figPatron(c, { noms = '', rouge = [], k = 32, max } = {}) {
+  const w = (Math.max(...c.map(p => p[0])) + 1) * k + 8, h = (Math.max(...c.map(p => p[1])) + 1) * k + 8;
+  return svg(w, h, c.map(([x, y], i) => `<rect x="${4 + x * k}" y="${4 + y * k}" width="${k}" height="${k}" fill="${rouge.includes(i) ? '#f3c9c5' : '#eaeffc'}" stroke="${rouge.includes(i) ? ROUGE : BLEU}" stroke-width="2"/>`).join('') + c.map(([x, y], i) => noms ? texte([4 + (x + .5) * k, 4 + (y + .5) * k], noms[i], rouge.includes(i) ? ROUGE : BLEU, 18) : '').join(''), 'Six carrés assemblés', max || w);
+}
+/* Patron d'un pavé droit : une bande de quatre faces (L, l, L, l), une face au-dessus, une au-dessous.
+   segs : segments nommés, choisis dans SEGMENTS. */
+const SEGMENTS = { L1: ['M', 'N', 'L'], L2: ['P', 'Q', 'L'], l1: ['R', 'S', 'l'], l2: ['T', 'U', 'l'], h1: ['V', 'W', 'h'] };
+function figPatronPave(L, l, h, segs = [], cotes = false) {
+  const k = 230 / (2 * (L + l)), a = L * k, b = l * k, c = h * k, x = 30, y = 28 + b, w = 2 * (a + b) + 70, H = 2 * b + c + 56;
+  const q = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], '#eaeffc', BLEU, 2);
+  let s = q(x, y - b, a, b) + q(x, y + c, a, b) + q(x, y, a, c) + q(x + a, y, b, c) + q(x + a + b, y, a, c) + q(x + 2 * a + b, y, b, c);
+  const pos = { L1: [[x, y - b], [x + a, y - b], [0, -13], [0, -13]], L2: [[x + a + b, y + c], [x + 2 * a + b, y + c], [0, 15], [0, 15]], l1: [[x + a, y + c + b], [x + a, y + c], [13, 4], [13, 12]], l2: [[x + 2 * a + b, y], [x + 2 * a + 2 * b, y], [0, -13], [0, -13]], h1: [[x + 2 * a + 2 * b, y], [x + 2 * a + 2 * b, y + c], [13, 4], [13, -4]] };
+  for (const n of segs) { const [p, r, d, e] = pos[n], [A, B] = SEGMENTS[n]; s += trait(p, r, ROUGE, 4) + texte(V.plus(p, d), A, ROUGE) + texte(V.plus(r, e), B, ROUGE); }
+  if (cotes) s += texte([x + a / 2, y - b - 13], num(L) + ' cm', BLEU, 15) + texte([x + a + b / 2, y - 13], num(l) + ' cm', BLEU, 15) + texte([x + 2 * a + 2 * b + 6, y + c / 2], num(h) + ' cm', BLEU, 15, 'start');
+  return svg(w + (cotes ? 14 : 0), H, s, 'Patron d’un pavé droit', w * 1.15);
+}
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options }
+   type « nombre », « choix » ou « colorier » (carrés d'une vue à colorier sur un quadrillage).
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+/* H : assemblage ; k : vue demandée. La place du dessin sur le quadrillage ne compte pas. */
+const Qv = (q, H, k, o = {}) => ({ type: 'colorier', q, H, k, a: VUES[k](H), ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  const vide = { choix: 'Choisis une réponse.', nombre: 'Écris ta réponse avant de valider.', colorier: 'Touche les carrés du quadrillage pour dessiner la vue.' };
+  if (!s) return { etat: 'avis', vide: true, msg: vide[t.type] };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'nombre') {
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(cm³|cm3|cm|cubes?)$/, '');
+    if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+    if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+    return faux(e && e[1]);
+  }
+  const c = s.split(';').map(p => p.split(',').map(Number)), v = cle(c);
+  if (v === cle(t.a)) return { etat: 'juste' };
+  if (v === cle(miroir(t.a))) return faux(t.k === 'droite' ? 'Tu as inversé la gauche et la droite. Quand je regarde depuis la droite, l’avant est à ma gauche.' : 'Tu as inversé la gauche et la droite.');
+  if (t.k === 'dessus' && v === cle(t.a.map(([x, y]) => [x, -y]))) return faux('Tu as inversé l’avant et l’arrière. L’avant se dessine en bas.');
+  for (const k in VUES) if (k !== t.k && v === cle(VUES[k](t.H))) return faux(`Tu as dessiné la ${NOMVUE[k]}. On demande la ${NOMVUE[t.k]}.`);
+  return faux(t.k === 'dessus' ? 'Colorie un carré pour chaque colonne posée sur la table.' : c.length < t.a.length ? 'Il manque des carrés. Vérifie la hauteur de chaque colonne.' : c.length > t.a.length ? 'Il y a trop de carrés. Vérifie la hauteur de chaque colonne.' : 'Le nombre de carrés est bon, mais ils sont mal placés. Vérifie la hauteur de chaque colonne.');
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'nombre' ? `$${num(t.a)}$` : grille(placee(t.a), t.k);
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, figure } :
+     cle     repères utilisés pour ne jamais redonner les nombres et les figures des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée ; figure : dessin placé au-dessus
+   ===================================================================== */
+const OUI = 'Oui', NON = 'Non';
+const REGLE = '<p class="etat">Un cube est toujours posé sur la table ou sur un autre cube. Chaque colonne se voit, au moins en partie.</p>';
+
+/* ---------- 1. Reconnaître et décrire un solide ---------- */
+const SOLIDES = {
+  cube: ['Un cube', 'Il a 6 faces, et ce sont toutes des carrés.'], pave: ['Un pavé droit', 'Il a 6 faces, et ce sont toutes des rectangles.'], paveHaut: ['Un pavé droit', 'Il a 6 faces, et ce sont toutes des rectangles.'],
+  prismeTri: ['Un prisme droit', 'Il a deux bases superposables, qui sont des triangles. Ses autres faces sont des rectangles.'], prismeHexa: ['Un prisme droit', 'Il a deux bases superposables, qui sont des hexagones. Ses autres faces sont des rectangles.'],
+  pyramide: ['Une pyramide', 'Sa base est un carré. Ses autres faces sont des triangles qui se rejoignent en un même sommet.'], tetra: ['Une pyramide', 'Sa base est un triangle. Ses autres faces sont des triangles qui se rejoignent en un même sommet.'],
+  cylindre: ['Un cylindre', 'Il a deux bases superposables, qui sont des disques. Il a aussi une surface courbe.'], cone: ['Un cône', 'Sa base est un disque. Il a une surface courbe qui se termine en pointe.'], boule: ['Une boule', 'Sa surface est entièrement courbe.']
+};
+const NOMS_SOLIDES = ['Un cube', 'Un pavé droit', 'Un prisme droit', 'Une pyramide', 'Un cylindre', 'Un cône', 'Une boule'];
+function exoNommer(ex) {
+  const k = ex ? 'prismeTri' : pick(['cube', 'pave', 'paveHaut', 'prismeHexa', 'pyramide', 'tetra', 'cylindre', 'cone', 'boule']), [nom, dit] = SOLIDES[k], courbe = !!RONDS[k];
+  const q = Qc('Quel est le nom le plus précis de ce solide ?', nom, NOMS_SOLIDES, { aide: courbe ? 'Les solides qui ont une surface courbe sont le cylindre, le cône et la boule.' : 'Regarde la forme des faces. Cherche si le solide se termine en pointe.', pourquoi: dit, defaut: courbe ? 'Compte les disques et cherche s’il y a une pointe.' : 'Regarde de nouveau la forme de chaque face.' });
+  return { cle: [k], enonce: `<p>Observe ce solide.${k === 'cube' ? ' Toutes ses arêtes ont la même longueur.' : ''}</p>${figSolide(k)}`,
+    etapes: [Qc('Ce solide a-t-il une surface courbe ?', courbe ? OUI : NON, [OUI, NON], { aide: 'Un solide qui a une surface courbe peut rouler.', pourquoi: courbe ? 'Ce solide peut rouler : il a une surface courbe.' : 'Toutes les faces de ce solide sont planes.' }), q], seul: [q], copie: [dit, box(`C’est ${nom[0].toLowerCase() + nom.slice(1)}.`)] };
+}
+const BASES = { cube: ['ce cube', 4], pave: ['ce pavé droit', 4], prismeTri: ['ce prisme droit à base triangulaire', 3], prismeHexa: ['ce prisme droit à base hexagonale', 6], pyramide: ['cette pyramide à base carrée', 4], tetra: ['cette pyramide à base triangulaire', 3] };
+function exoFaces(ex) {
+  const k = ex ? 'pyramide' : pick(['pave', 'cube', 'prismeTri', 'prismeHexa', 'tetra']), p = POLYEDRES[k](), [nom, n] = BASES[k], F = p.f.length, S = p.s.length, A = cotesDe(p).size, pyr = k === 'pyramide' || k === 'tetra';
+  const dF = pyr ? `Il y a la base et ${n} faces latérales. $1 + ${n} = ${F}$` : `Il y a 2 bases et ${n} faces latérales. $2 + ${n} = ${F}$`, dS = pyr ? `Il y a ${n} sommets autour de la base, et celui de la pointe. $${n} + 1 = ${S}$` : `Il y a ${n} sommets sur chaque base. $2 * ${n} = ${S}$`, dA = pyr ? `Il y a ${n} arêtes autour de la base, et ${n} arêtes qui montent vers la pointe. $2 * ${n} = ${A}$` : `Il y a ${n} arêtes autour de chaque base, et ${n} arêtes qui joignent les deux bases. $3 * ${n} = ${A}$`;
+  const vus = [...cotesDe(p).values()].length;
+  const q = [Qn(`Combien de faces ${nom} a-t-${pyr ? 'elle' : 'il'} ?`, F, { aide: 'Une face est une surface plane. N’oublie pas les faces cachées.', pourquoi: dF, defaut: 'Compte la base, puis les faces qui sont autour. N’oublie pas les faces cachées.' }),
+    Qn(`Combien de sommets ${nom} a-t-${pyr ? 'elle' : 'il'} ?`, S, { aide: 'Un sommet est un coin du solide.', erreurs: A !== S ? [[A, 'C’est le nombre d’arêtes. Un sommet est un point.']] : [], pourquoi: dS, defaut: 'Compte les coins un par un, même celui qui est caché derrière.' }),
+    Qn(`Combien d’arêtes ${nom} a-t-${pyr ? 'elle' : 'il'} ?`, vus, { aide: 'Une arête est un segment, côté commun de deux faces. Les arêtes cachées sont en pointillés.', erreurs: A !== S ? [[S, 'C’est le nombre de sommets. Une arête est un segment.']] : [], pourquoi: dA, defaut: 'Compte les arêtes d’en bas, celles d’en haut, puis celles qui montent. N’oublie pas les pointillés.' })];
+  return { cle: ['f' + k], enonce: `<p>On observe ${nom}. Les arêtes cachées sont en pointillés.</p>${figSolide(k)}`, etapes: q, seul: q, copie: [dF, box(`${F} faces`), dS, box(`${S} sommets`), dA, box(`${A} arêtes`)] };
+}
+const dimsPave = () => { let L, l, h; do [L, l, h] = [deci(4, 9), deci(2, 6), deci(2, 6)]; while (new Set([L, l, h]).size < 3 || Math.abs(L - l) < .8 || Math.abs(L - h) < .8 || Math.abs(l - h) < .8); return [L, l, h]; };
+const ARETES = { L: ['AB', 'DC', 'HG', 'EF'], l: ['BC', 'AD', 'FG', 'EH'], h: ['AE', 'BF', 'CG', 'DH'] };
+const R1 = 'Un rectangle', R2 = 'Un parallélogramme qui n’est pas un rectangle', R3 = 'Un triangle';
+function exoPave(ex) {
+  const [L, l, h] = ex ? [6, 3, 4] : dimsPave(), D = { L, l, h }, k = ex ? 'L' : pick(['L', 'l', 'h']), a = ex ? 'HG' : pick(ARETES[k].slice(k === 'L' ? 1 : 1)), face = ex ? 'BCGF' : pick(['BCGF', 'EFGH', 'ABCD', 'ADHE']), T = fix(4 * (L + l + h));
+  const qF = Qc(`Quelle est la nature de la face $${face}$ dans la réalité ?`, R1, [R1, R2, R3], { aide: 'Le dessin en perspective déforme certaines faces. Pense à une vraie boîte.', pourquoi: `Toutes les faces d’un pavé droit sont des rectangles. La face $${face}$ est déformée par la perspective.`, defaut: 'C’est la forme sur le dessin. Pense à une vraie boîte.' });
+  const qA = Qn(`Quelle est la longueur de l’arête $[${a}]$, en cm ?`, D[k], { aide: `Cherche les arêtes parallèles à $[${a}]$. Elles ont toutes la même longueur.`, defaut: `Cherche une arête parallèle à $[${a}]$ dont la longueur est donnée.`, pourquoi: `Les arêtes $[${ARETES[k].join(']$, $[')}]$ sont parallèles et ont la même longueur, donc $${a} = ${num(D[k])}$ cm.` });
+  const qN = Qn(`Combien d’arêtes de ce pavé droit mesurent $${num(D[k])}$ cm ?`, 4, { aide: 'Suis les arêtes parallèles, même celle qui est en pointillés.', pourquoi: `Ce sont les arêtes $[${ARETES[k].join(']$, $[')}]$.` });
+  const qT = Qn('On fabrique ce pavé droit avec des tiges de fer, une tige pour chaque arête. Quelle longueur totale de tige faut-il, en cm ?', T, { aide: 'Il y a 4 arêtes de chaque longueur.', erreurs: [[fix(L + l + h), 'Tu as compté une seule arête de chaque longueur. Il y en a 4.']], defaut: 'Vérifie ton calcul. Il y a 12 arêtes, 4 de chaque longueur.', pourquoi: `$4 * ${num(L)} + 4 * ${num(l)} + 4 * ${num(h)} = ${num(T)}$ cm.` });
+  return { cle: [L, l, h].map(v => 'n' + v), enonce: `<p>$ABCDEFGH$ est un pavé droit. On sait que $AB = ${num(L)}$ cm, $BC = ${num(l)}$ cm et $AE = ${num(h)}$ cm.</p>${figPave(L, l, h)}`, etapes: [qF, qA, qN, qT], seul: [qF, qA, qT],
+    copie: ['Toutes les faces d’un pavé droit sont des rectangles.', box(`$${face}$ est un rectangle.`), `$[${a}]$ est parallèle à $[${ARETES[k][0]}]$.`, box(`$${a} = ${ARETES[k][0]} = ${num(D[k])}$ cm`), 'Il y a 4 arêtes de chaque longueur.', `$4 * ${num(L)} = ${num(4 * L)}$`, `$4 * ${num(l)} = ${num(4 * l)}$`, `$4 * ${num(h)} = ${num(4 * h)}$`, `$${num(4 * L)} + ${num(4 * l)} + ${num(4 * h)} = ${num(T)}$`, box(`Il faut $${num(T)}$ cm de tige.`)] };
+}
+
+/* ---------- 2. Compter les cubes d'un assemblage ---------- */
+const somme = t => t.join(' + ');
+const etapesEtages = H => parEtage(H).map((n, k, t) => Qn(`Combien de cubes y a-t-il au ${ORD[k + 1]} étage ?`, n, { aide: k ? 'Compte les colonnes qui montent au moins jusqu’à cet étage.' : 'Compte toutes les colonnes. Chacune a un cube posé sur la table, même si on ne le voit pas en entier.', pourquoi: `Voici le ${ORD[k + 1]} étage, vu tout seul.${assemblage(etage(H, k + 1), { u: 30 })}`, defaut: k ? 'Compte les colonnes qui ont au moins cette hauteur.' : 'Chaque colonne a un cube au 1<sup>er</sup> étage. N’oublie pas les colonnes de derrière.' }));
+function qTotal(H, unite) {
+  const T = parEtage(H), n = total(H), v = cubesVus(H);
+  return Qn(unite ? 'Quel est le volume de cet assemblage, en cm³ ?' : 'Combien de cubes y a-t-il en tout ?', n, { aide: 'Ajoute les cubes de chaque étage.', erreurs: v < n ? [[v, 'Tu as compté seulement les cubes que l’on voit. Il y a aussi des cubes cachés sous les autres.']] : [], defaut: 'Compte étage par étage, puis ajoute.', pourquoi: `$${somme(T)} = ${n}$${unite ? ' cubes de 1 cm³. Le volume est ' + n + ' cm³.' : '. ' + (v < n ? `On voit seulement ${cubes(v)} sur le dessin.` : 'Ici, tous les cubes se voient.')}` });
+}
+const copieEtages = H => parEtage(H).map((n, k) => `${ORD[k + 1]} étage, ${cubes(n)}`);
+function exoEtages(ex) {
+  const H = ex ? [[2, 1, 1], [3, 2, 0]] : tirerCubes(R(3, 4), R(2, 3), 3, 7, 18, H => cubesVus(H) < total(H)), q = qTotal(H);
+  return { cle: [code(H)], enonce: `<p>Combien de cubes y a-t-il dans cet assemblage ?</p>${assemblage(H)}${REGLE}`, etapes: [...etapesEtages(H), q], seul: [q], figure: vueEtages(H), copie: [...copieEtages(H), `$${somme(parEtage(H))} = ${total(H)}$`, box(`Il y a ${total(H)} cubes.`)] };
+}
+function exoPlan(ex) {
+  const H = ex ? [[1, 1, 0], [3, 2, 1]] : tirerCubes(R(3, 4), R(2, 3), 4, 8, 20), t = lirePlan(H), n2 = parEtage(H)[1], n = total(H), Z = haut(H);
+  const q1 = Qn('Combien d’étages cet assemblage a-t-il ?', Z, { aide: 'Cherche la colonne la plus haute.', pourquoi: `Le plus grand nombre du plan est ${Z}. La plus haute colonne a ${cubes(Z)}.`, defaut: 'Le nombre d’étages est la hauteur de la plus haute colonne.' });
+  const q2 = Qn('Combien de cubes y a-t-il au 2<sup>e</sup> étage ?', n2, { aide: 'Une colonne a un cube au 2<sup>e</sup> étage si son nombre est 2 ou plus.', pourquoi: n2 > 1 ? `Sur le plan, ${n2} cases portent un nombre égal à 2 ou plus grand.` : 'Sur le plan, une seule case porte un nombre égal à 2 ou plus grand.', defaut: 'Compte les cases qui portent le nombre 2 ou un nombre plus grand.' });
+  const q3 = Qn('Combien de cubes y a-t-il en tout ?', n, { aide: 'Ajoute tous les nombres du plan.', erreurs: [[t.length, 'C’est le nombre de colonnes. Il faut ajouter les nombres du plan.']], pourquoi: `$${somme(t)} = ${n}$. Voici l’assemblage.${assemblage(H)}`, defaut: 'Vérifie ton addition. Il faut ajouter tous les nombres du plan.' });
+  return { cle: [code(H)], enonce: `<p>Voici le plan d’un assemblage de cubes, vu de dessus. Chaque nombre indique combien de cubes sont empilés à cet endroit.</p>${plan(H)}`, etapes: [q1, q2, q3], seul: [q3, q2], figure: assemblage(H), copie: ['J’ajoute les nombres du plan.', `$${somme(t)} = ${n}$`, box(`Il y a ${n} cubes en tout.`), box(`Il y a ${cubes(n2)} au 2<sup>e</sup> étage.`)] };
+}
+function exoCompleter(ex) {
+  const H = ex ? [[1, 1, 0], [2, 2, 1]] : tirerCubes(R(3, 4), R(2, 3), 3, 6, 18), L = large(H), l = profond(H), Z = haut(H), P = L * l * Z, n = total(H), m = P - n;
+  const q1 = Qn('Combien de cubes y a-t-il dans un étage complet du pavé droit ?', L * l, { aide: `Il y a ${l} rangées de ${L} cubes.`, pourquoi: `$${l} * ${L} = ${L * l}$ cubes par étage.`, erreurs: [[L + l, 'Il faut multiplier le nombre de rangées par le nombre de cubes d’une rangée.']], defaut: 'Compte les rangées et le nombre de cubes dans une rangée.' });
+  const q2 = Qn('Combien de cubes le pavé droit complet contient-il ?', P, { aide: `Il y a ${Z} étages.`, pourquoi: `$${Z} * ${L * l} = ${P}$ cubes. Voici le pavé droit complet.${assemblage(pave(L, l, Z))}`, defaut: 'Multiplie le nombre d’étages par le nombre de cubes d’un étage.' });
+  const q3 = Qn('Combien de cubes l’assemblage de départ contient-il ?', n, { aide: 'Compte étage par étage.', pourquoi: `$${somme(parEtage(H))} = ${n}$ cubes.${vueEtages(H)}`, defaut: 'Compte étage par étage, sans oublier les cubes cachés.' });
+  const q4 = Qn('Combien de cubes faut-il ajouter pour obtenir le pavé droit ?', m, { aide: 'Soustrais les cubes qui sont déjà là.', erreurs: [[P, 'C’est le nombre de cubes du pavé droit complet. Une partie est déjà là.'], [n, 'C’est le nombre de cubes déjà là.']], pourquoi: `$${P} - ${n} = ${m}$ cubes à ajouter.`, defaut: 'Compte les cubes du pavé complet, puis enlève ceux qui sont déjà là.' });
+  return { cle: [code(H)], enonce: `<p>On veut compléter cet assemblage pour obtenir un pavé droit de ${Z} étages. Chaque étage du pavé a ${l} rangées de ${L} cubes. On ne déplace aucun cube.</p>${assemblage(H)}${REGLE}`, etapes: [q1, q2, q3, q4], seul: [q2, q3, q4], figure: assemblage(pave(L, l, Z)),
+    copie: ['Je compte les cubes du pavé droit complet.', `$${l} * ${L} = ${L * l}$ cubes par étage`, `$${Z} * ${L * l} = ${P}$ cubes`, 'Je compte les cubes déjà là.', `$${somme(parEtage(H))} = ${n}$ cubes`, `$${P} - ${n} = ${m}$`, box(`Il faut ajouter ${cubes(m)}.`)] };
+}
+
+/* ---------- 3. Les vues ----------
+   Les vues proposées au choix ont toutes la même teinte, pour que la couleur ne donne pas la réponse. */
+const differentes = H => { const v = Object.keys(VUES).map(k => VUES[k](H)), c = v.map(cle); return new Set(c).size === 3 && c.every((a, i) => c.every((b, j) => i === j || cle(miroir(v[i])) !== b)); };
+const DITVUE = { face: 'De face, je garde la plus grande hauteur de chaque file, de gauche à droite.', droite: 'De droite, l’avant est à gauche du dessin et l’arrière est à droite.', dessus: 'De dessus, je vois un carré pour chaque colonne posée sur la table. L’avant est en bas.' };
+function exoReconnaitreVue(ex) {
+  const H = ex ? [[1, 2, 1], [0, 3, 1]] : tirerCubes(3, R(2, 3), 3, 6, 14, differentes), o = k => shuffle(Object.keys(VUES)).map(j => vue3(H, j, 'neutre')), q = k => Qc(`Quelle est la ${NOMVUE[k]} ?`, vue3(H, k, 'neutre'), o(k), { aide: { face: 'Place-toi devant l’assemblage. Compte les files de gauche à droite et regarde la plus haute de chaque file.', dessus: 'Regarde l’assemblage d’en haut. Les hauteurs ne se voient plus.', droite: 'Place-toi à droite de l’assemblage. L’avant est alors à ta gauche.' }[k], pourquoi: DITVUE[k], defaut: { face: 'Regarde la hauteur de chaque file, de gauche à droite.', dessus: 'De dessus, on ne voit pas les hauteurs. Compte les colonnes.', droite: 'Compte les rangées, de l’avant vers l’arrière.' }[k] });
+  const t = ['face', 'dessus', 'droite'].map(q);
+  return { cle: [code(H)], enonce: `<p>On regarde cet assemblage de face, de dessus, puis de droite. Les flèches vertes montrent les directions.</p>${assemblage(H, { fleches: true })}`, etapes: t, seul: t, figure: lesVues(H), copie: ['Je me place dans le sens de chaque flèche.', DITVUE.face, DITVUE.dessus, DITVUE.droite] };
+}
+function exoDessiner(ex) {
+  const k = ex ? 'droite' : pick(['face', 'dessus', 'droite']), H = ex ? [[2, 1, 0], [2, 1, 3], [1, 1, 0]] : tirerCubes(R(3, 4), 3, 3, 7, 18, H => differentes(H) && H.flat().includes(0) && cle(VUES[k](H)) !== cle(miroir(VUES[k](H))));
+  const f = k === 'face' ? H[0].map((_, x) => Math.max(...H.map(l => l[x]))) : H.map(l => Math.max(...l));
+  const dessin = Qv(`Dessine la ${NOMVUE[k]}. Colorie les carrés du quadrillage.`, H, k, { aide: { face: 'Fais une colonne de carrés pour chaque file, de gauche à droite.', droite: 'Commence à gauche par la rangée de l’avant, puis va vers l’arrière.', dessus: 'Dessine la rangée de l’avant en bas, puis les autres rangées au-dessus.' }[k], pourquoi: DITVUE[k] });
+  const etapes = k === 'dessus' ? [Qn('Combien de colonnes de cubes sont posées sur la table ?', colonnes(H), { aide: 'Compte les colonnes, pas les cubes.', erreurs: [[total(H), 'C’est le nombre de cubes. Compte seulement les colonnes.']], pourquoi: `Il y a ${colonnes(H)} colonnes. La vue de dessus a donc ${colonnes(H)} carrés.`, defaut: 'N’oublie pas les colonnes de derrière.' })]
+    : [Qn(k === 'face' ? 'Je regarde de face. Combien de files vois-tu côte à côte, de gauche à droite ?' : 'Je regarde depuis la droite. Combien de rangées vois-tu côte à côte, de l’avant vers l’arrière ?', f.length, { aide: k === 'face' ? 'Suis le bord avant, de gauche à droite.' : 'Suis le bord droit, de l’avant vers l’arrière.', pourquoi: `Il y en a ${f.length}. La vue a ${f.length} carrés de large.` }),
+      Qc(`Quelles sont les hauteurs à dessiner, de gauche à droite ?`, somme2(f), shuffle(hauteurs(f)), { aide: k === 'face' ? 'Pour chaque file, garde la colonne la plus haute.' : 'Pour chaque rangée, garde la colonne la plus haute. La rangée de l’avant est à gauche du dessin.', pourquoi: `${k === 'face' ? 'De gauche à droite' : 'De l’avant vers l’arrière'}, les plus grandes hauteurs sont ${somme2(f)}.`, defaut: 'Regarde la plus haute colonne de chaque rangée, dans l’ordre.' })];
+  return { cle: [code(H)], enonce: `<p>On veut dessiner la ${NOMVUE[k]} de cet assemblage.</p>${assemblage(H, { fleches: true })}${REGLE}`, etapes: [...etapes, dessin], seul: [dessin], copie: [k === 'dessus' ? 'Je dessine un carré pour chaque colonne.' : `Je cherche la plus haute colonne de chaque ${k === 'face' ? 'file' : 'rangée'}.`, k === 'dessus' ? box(`La vue de dessus a ${colonnes(H)} carrés.`) : box(`Les hauteurs sont ${somme2(f)}.`)] };
+}
+const somme2 = t => t.slice(0, -1).join(', ') + ' et ' + t.at(-1);
+const hauteurs = f => { const o = new Set([somme2(f), somme2([...f].reverse())]); while (o.size < 3) o.add(somme2(f.map(v => Math.max(1, Math.min(3, v + R(-1, 1)))))); return [...o]; };
+/* Assemblages voisins qui n'ont pas les mêmes vues : on change la hauteur d'une colonne. */
+const vueDiff = (A, B) => Object.keys(VUES).find(k => cle(VUES[k](A)) !== cle(VUES[k](B)));
+function voisins(H, n = 2) {
+  const t = [];
+  for (let e = 0; t.length < n && e < 400; e++) {
+    const G = H.map(l => [...l]), y = R(0, H.length - 1), x = R(0, H[0].length - 1); G[y][x] = R(0, 3);
+    if (lisible(G) && relie(G) && vueDiff(H, G) && !t.some(T => code(T) === code(G))) t.push(G);
+  }
+  return t;
+}
+function exoRetrouver(ex) {
+  let H, F; do { H = ex ? [[1, 1, 2], [0, 2, 3]] : tirerCubes(3, R(2, 3), 3, 6, 14, differentes); F = ex ? [[[1, 1, 1], [0, 2, 3]], [[1, 1, 2], [2, 2, 3]]] : voisins(H); } while (F.length < 2);
+  const t = ex ? [F[0], H, F[1]] : shuffle([H, ...F]), nom = G => `L’assemblage ${t.indexOf(G) + 1}`, n = colonnes(H), Z = haut(H), non = t.filter(G => G !== H).map(G => `${nom(G)} n’a pas la bonne ${NOMVUE[vueDiff(H, G)]}.`);
+  const q = Qc('Quel assemblage a ces trois vues ?', nom(H), t.map(nom), { aide: 'Compare les vues une par une. Élimine un assemblage dès qu’une vue ne convient pas.', pourquoi: non.join(' '), defaut: 'Une des trois vues ne convient pas. Vérifie-les dans l’ordre.' });
+  return { cle: [code(H)], enonce: `<p>Voici les trois vues d’un assemblage de cubes.</p>${lesVues(H)}<p>Quel assemblage a ces trois vues ?</p>${rang(...t.map((G, i) => legende(assemblage(G, { u: 26 }), `Assemblage ${i + 1}`)))}`, etapes: [
+    Qn('D’après les vues, combien de colonnes de cubes sont posées sur la table ?', n, { aide: 'La vue de dessus montre un carré pour chaque colonne.', pourquoi: `La vue de dessus a ${n} carrés, donc il y a ${n} colonnes.` }),
+    Qn('D’après les vues, combien d’étages l’assemblage a-t-il ?', Z, { aide: 'Regarde la hauteur de la vue de face.', pourquoi: `La vue de face a ${Z} carrés de haut, donc il y a ${Z} étages.` }), q], seul: [{ ...q, q: 'Choisis la bonne réponse.' }],
+    copie: ['Je compare les trois vues, une par une.', ...non, box(`${nom(H)} a les trois vues demandées.`)] };
+}
+
+/* ---------- 4. Les patrons ---------- */
+const P1 = 'Oui, c’est un patron du cube.', P2 = 'Non, ce n’est pas un patron du cube.';
+const idPatron = c => 'p' + cle(c);
+function exoEstPatron(ex) {
+  const oui = !ex && chance(.5), c0 = ex ? FAUX_PATRONS[2] : oui ? pick(PATRONS.slice(1)) : pick(FAUX_PATRONS.slice(0, 8).filter((_, i) => i !== 2)), c = ex ? c0 : tourner(c0, R(0, 3), chance(.5)), a = analyse(c), noms = a.rouge.length ? c.map(() => ' ') : '';
+  const q = Qc('Ce dessin est-il un patron du cube ?', a.ok ? P1 : P2, [P1, P2], { aide: 'Imagine que tu plies les carrés un par un. Chaque face doit être couverte une seule fois.', pourquoi: a.dit + (a.ok ? '' : figPatron(c, { rouge: a.rouge })), defaut: 'Choisis un carré comme fond, puis plie les autres dans ta tête.' });
+  return { cle: [idPatron(c0)], enonce: `<p>On découpe ce dessin et on le plie le long des traits. Peut-on obtenir un cube ?</p>${figPatron(c)}`,
+    etapes: [Qn('Combien de carrés y a-t-il ?', c.length, { aide: 'Un cube a 6 faces.', pourquoi: c.length === 6 ? 'Il y a 6 carrés, comme les 6 faces du cube. Il faut encore vérifier le pliage.' : `Il y a ${c.length} carrés. Un cube a 6 faces.` }),
+      Qc('Quatre carrés sont-ils groupés autour d’un même point ?', bloc(c) ? OUI : NON, [OUI, NON], { aide: 'Cherche un grand carré formé de 4 petits carrés.', pourquoi: bloc(c) ? 'Quatre carrés entourent un même point. On ne peut pas plier à cet endroit.' : 'Aucun groupe de 4 carrés n’entoure un même point.' }), q], seul: [q], copie: [a.dit, box(a.ok ? 'C’est un patron du cube.' : 'Ce n’est pas un patron du cube.')] };
+}
+const LET = 'ABCDEF';
+function paireLisible(c) { /* un carré i dont la face opposée se justifie simplement */
+  const p = c.map((_, i) => [i, opposes(c, i)]), direct = p.filter(([i, j]) => enBande(c, i, j)), reste = p.filter(([i, j]) => !enBande(c, i, j));
+  return { direct, elim: direct.length === 4 ? reste : [] };
+}
+function exoOpposees(ex) {
+  const c0 = ex ? PATRONS[1] : pick(PATRONS.filter((_, i) => i !== 1 && i !== 9)), c = ex ? c0 : tourner(c0, R(0, 3), chance(.5)), noms = ex ? 'ABCDEF' : shuffle([...LET]).join(''), { direct, elim } = paireLisible(c);
+  const [d, dO] = ex ? direct[0] : pick(direct), [e, eO] = elim.length && (ex || chance(.8)) ? (ex ? elim[0] : pick(elim)) : pick(direct.filter(p => p[0] !== d && p[0] !== dO).concat(elim.length ? [] : [[dO, d]]));
+  const dit = (i, j) => enBande(c, i, j) ? `Les carrés $${noms[i]}$ et $${noms[j]}$ sont dans une même bande, séparés par un seul carré.` : `Les quatre autres carrés forment déjà deux paires de faces opposées. Il reste $${noms[i]}$ et $${noms[j]}$.`;
+  const q = (i, j) => Qc(`Quelle face sera opposée à la face $${noms[i]}$ ?`, `$${noms[j]}$`, [...noms].filter(n => n !== noms[i]).sort().map(n => `$${n}$`), { aide: enBande(c, i, j) ? 'Dans une bande, deux faces opposées sont séparées par un seul carré.' : 'Trouve d’abord les autres paires de faces opposées. Regarde ce qui reste.', pourquoi: dit(i, j) + figPatron(c, { noms, rouge: [i, j] }), defaut: 'Deux carrés qui se touchent par un côté ne sont jamais des faces opposées.' });
+  const t = e === dO && eO === d ? [q(d, dO)] : [q(d, dO), q(e, eO)];
+  return { cle: [idPatron(c0)], enonce: `<p>Voici un patron du cube. Chaque face porte une lettre. On plie le patron pour fabriquer le cube.</p>${figPatron(c, { noms })}`, etapes: t, seul: t, copie: (t.length > 1 ? [[d, dO], [e, eO]] : [[d, dO]]).flatMap(([i, j]) => [dit(i, j), box(`La face opposée à $${noms[i]}$ est $${noms[j]}$.`)]) };
+}
+function exoPatronPave(ex) {
+  const [L, l, h] = ex ? [6, 3, 4] : (() => { let d; do d = dimsPave(); while (d[2] < 2.5 || d[1] > 5); return d; })(), D = { L, l, h }, segs = ex ? ['L1', 'l1', 'h1'] : [pick(['L1', 'L2']), pick(['l1', 'l2']), 'h1'], T = fix(2 * (L + l));
+  const mots = { L: 'la longueur', l: 'la largeur', h: 'la hauteur' }, q = segs.map(s => { const [A, B, k] = SEGMENTS[s]; return Qn(`Quelle est la longueur du segment $[${A}${B}]$, en cm ?`, D[k], { aide: 'Cherche à quelle arête du pavé droit ce segment correspond.', pourquoi: `Quand on plie, ce segment a la même longueur que l’arête $[${ARETES[k][0]}]$, donc $${A}${B} = ${num(D[k])}$ cm.`, defaut: 'Tu as pris une autre arête. Imagine le pliage de cette face.' }); });
+  const qT = Qn('Quelle est la longueur totale de la bande formée par les quatre faces alignées, en cm ?', T, { aide: 'La bande fait le tour du pavé droit. Elle passe par quatre faces.', erreurs: [[fix(L + l), 'Tu as compté deux faces. La bande en a quatre.']], pourquoi: `$${num(L)} + ${num(l)} + ${num(L)} + ${num(l)} = ${num(T)}$ cm.`, defaut: 'Ajoute les largeurs des quatre faces alignées.' });
+  return { cle: [L, l, h].map(v => 'n' + v), enonce: `<p>Voici un pavé droit et son patron. Les deux figures ne sont pas en vraie grandeur.</p>${figPave(L, l, h)}${figPatronPave(L, l, h, segs)}`, etapes: [...q, qT], seul: [...q, qT],
+    copie: [...segs.map(s => { const [A, B, k] = SEGMENTS[s]; return box(`$${A}${B} = ${num(D[k])}$ cm`); }), `$${num(L)} + ${num(l)} + ${num(L)} + ${num(l)} = ${num(T)}$`, box(`La bande mesure $${num(T)}$ cm.`)] };
+}
+
+/* ---------- 5. Le volume en centimètres cubes ---------- */
+const cm3 = n => `$${num(n)}$ cm³`;
+const idDims = d => 'd' + [...d].sort((a, b) => a - b).join('.');
+function exoVolCubes(ex) {
+  const H = ex ? [[1, 2, 1], [2, 3, 0]] : tirerCubes(R(3, 4), R(2, 3), 3, 7, 18), q = qTotal(H, true);
+  return { cle: [code(H)], enonce: `<p>Cet assemblage est formé de cubes de $1$ cm d’arête. Calcule son volume.</p>${assemblage(H)}${REGLE}`, etapes: [Qn('Quel est le volume d’un cube de $1$ cm d’arête, en cm³ ?', 1, { aide: 'Relis la définition du centimètre cube.', pourquoi: 'C’est la définition du centimètre cube.' }), ...etapesEtages(H), q], seul: [q], figure: vueEtages(H), copie: ['Le volume d’un cube est 1 cm³.', ...copieEtages(H), `$${somme(parEtage(H))} = ${total(H)}$`, box(`Le volume de l’assemblage est ${cm3(total(H))}.`)] };
+}
+const copiePave = (L, l, h) => [`Dans un étage, il y a ${l} rangées de ${L} cubes.`, `$${l} * ${L} = ${L * l}$ cubes par étage`, `Il y a ${h} étages.`, `$${h} * ${L * l} = ${L * l * h}$ cubes`];
+const tirerPave = () => { let L, l, h; do [L, l, h] = [R(4, 9), R(2, 6), R(2, 6)]; while (l > L || L * l * h > 200 || L === l && l === h); return [L, l, h]; };
+function exoVolPave(ex) {
+  const [L, l, h] = ex ? [5, 3, 4] : tirerPave(), n = L * l * h, c = [L, l, h].map(v => v + ' cm');
+  const q = Qn('Quel est le volume du pavé droit, en cm³ ?', n, { aide: `Il y a ${h} étages, car la hauteur est $${h}$ cm.`, erreurs: [[L + l + h, 'Tu as ajouté les trois longueurs. Compte plutôt les cubes d’un étage, puis multiplie par le nombre d’étages.'], [L * l, 'C’est le nombre de cubes d’un seul étage.']], pourquoi: `$${h} * ${L * l} = ${n}$ cubes de 1 cm³. Le volume est ${cm3(n)}.`, defaut: 'Compte les cubes d’un étage, puis multiplie par le nombre d’étages.' });
+  const qE = Qn('Combien de cubes y a-t-il dans un étage ?', L * l, { aide: `Il y a ${l} rangées, car la profondeur est $${l}$ cm.`, erreurs: [[L + l, 'Il faut multiplier le nombre de rangées par le nombre de cubes d’une rangée.']], pourquoi: `$${l} * ${L} = ${L * l}$ cubes par étage.${assemblage(pave(L, l, 1), { cotes: [c[0], c[1], ''] })}`, defaut: 'Multiplie le nombre de rangées par le nombre de cubes d’une rangée.' });
+  const enonce = g => `<p>On remplit ce pavé droit avec des cubes de $1$ cm d’arête. Calcule son volume.</p>${assemblage(pave(L, l, h), { cotes: c, grille: g, titre: 'Pavé droit' })}`;
+  return { cle: [idDims([L, l, h])], enonce: enonce(true), enonceSeul: enonce(false), etapes: [Qn('Combien de cubes y a-t-il dans la rangée de devant, tout en bas ?', L, { aide: 'Compte les cubes le long du bord avant.', pourquoi: `La longueur est $${L}$ cm, donc il y a ${L} cubes dans une rangée.${assemblage(pave(L, 1, 1), { cotes: [c[0], '', ''] })}` }), qE, q], seul: [qE, q], copie: [...copiePave(L, l, h), box(`Le volume du pavé droit est ${cm3(n)}.`)] };
+}
+function exoComparer(ex) {
+  let A, B; const petit = () => { let d; do d = [R(2, 5), R(1, 3), R(1, 5)]; while (d[0] * d[1] * d[2] < 8 || d[0] * d[1] * d[2] > 40); return d; };
+  if (ex) { A = [2, 2, 5]; B = [4, 3, 2]; } else do { A = petit(); B = petit(); } while (idDims(A) === idDims(B) || Math.abs(A[0] * A[1] * A[2] - B[0] * B[1] * B[2]) > 8 || A[2] === B[2] && A[0] === B[0]);
+  const v = d => d[0] * d[1] * d[2], a = v(A), b = v(B), O = ['Le solide 1', 'Le solide 2', 'Ils ont le même volume.'], rep = O[a > b ? 0 : a < b ? 1 : 2];
+  const q = (d, i) => Qn(`Quel est le volume du solide ${i}, en cm³ ?`, v(d), { aide: 'Compte les cubes d’un étage, puis multiplie par le nombre d’étages.', pourquoi: `Un étage contient ${cubes(d[0] * d[1])} et il y a ${pl(d[2], 'étage')}. Le volume est ${cm3(v(d))}.`, defaut: 'Compte les cubes d’un étage, puis le nombre d’étages.' });
+  const qC = Qc('Quel solide a le plus grand volume ?', rep, O, { aide: 'Compare les deux nombres de cubes.', pourquoi: a === b ? 'Les deux solides ont le même nombre de cubes, mais pas la même forme.' : `$${Math.max(a, b)} > ${Math.min(a, b)}$. ${A[2] !== B[2] && (A[2] > B[2]) !== (a > b) ? 'Le solide le plus haut n’a pas le plus grand volume.' : 'Je compare les nombres de cubes, pas les hauteurs.'}`, defaut: 'Compare les volumes, pas les hauteurs.' });
+  return { cle: [idDims(A), idDims(B)], enonce: `<p>Ces deux solides sont formés de cubes de $1$ cm d’arête. Lequel a le plus grand volume ?</p>${rang(legende(assemblage(pave(...A), { u: 28, titre: 'Solide 1' }), 'Solide 1'), legende(assemblage(pave(...B), { u: 28, titre: 'Solide 2' }), 'Solide 2'))}`, etapes: [q(A, 1), q(B, 2), qC], seul: [q(A, 1), q(B, 2), qC],
+    copie: [`Le volume du solide 1 est ${cm3(a)}.`, `Le volume du solide 2 est ${cm3(b)}.`, a === b ? box('Les deux solides ont le même volume.') : `$${Math.max(a, b)} > ${Math.min(a, b)}$`, ...a === b ? [] : [box(`Le solide ${a > b ? 1 : 2} a le plus grand volume.`)]] };
+}
+function exoProbleme(ex) {
+  const cas = ex ? 'etages' : pick(['etages', 'boite', 'arete']);
+  if (cas === 'arete') {
+    const a = pick([2, 3, 4]), n = R(3, 9), v = a ** 3;
+    const q1 = Qn(`Combien de cubes de $1$ cm d’arête faut-il pour fabriquer un grand cube de $${a}$ cm d’arête ?`, v, { aide: `Il y a ${a} étages. Chaque étage a ${a} rangées de ${a} cubes.`, erreurs: [[3 * a, 'Tu as ajouté les trois longueurs. Compte les cubes d’un étage, puis multiplie.'], [a, 'C’est le nombre de cubes le long d’une arête.'], [a * a, 'C’est le nombre de cubes d’un seul étage.']], pourquoi: `$${a} * ${a} = ${a * a}$ cubes par étage et $${a} * ${a * a} = ${v}$ cubes en tout.${assemblage(pave(a, a, a))}`, defaut: 'Compte les cubes d’un étage, puis multiplie par le nombre d’étages.' });
+    const q2 = Qn(`Quel est le volume de ${n} grands cubes identiques, en cm³ ?`, n * v, { aide: `Le volume d’un grand cube est $${v}$ cm³.`, pourquoi: `$${n} * ${v} = ${n * v}$. Le volume total est ${cm3(n * v)}.`, defaut: 'Multiplie le volume d’un grand cube par le nombre de grands cubes.' });
+    return { cle: ['c' + a, 'c' + a + n], enonce: `<p>Un jeu contient ${n} grands cubes identiques. Chaque grand cube a une arête de $${a}$ cm.</p>`, etapes: [q1, q2], seul: [q1, q2], copie: [...copiePave(a, a, a), box(`Un grand cube a un volume de ${cm3(v)}.`), `$${n} * ${v} = ${n * v}$`, box(`Le volume total est ${cm3(n * v)}.`)] };
+  }
+  let L, l, h; do [L, l, h] = ex ? [6, 4, 3] : [R(4, 9), R(2, 6), R(3, 6)]; while (l > L || L * l * h > 200); const e = L * l, n = e * h;
+  const qE = Qn('Combien de cubes faut-il pour remplir un étage ?', e, { aide: 'Multiplie le nombre de rangées par le nombre de cubes d’une rangée.', pourquoi: `$${l} * ${L} = ${e}$ cubes par étage.${assemblage(pave(L, l, 1))}`, defaut: 'Compte les rangées et les cubes d’une rangée, puis multiplie.' });
+  if (cas === 'etages') {
+    const q = Qn('Quelle est la hauteur du pavé droit, en cm ?', h, { aide: `Cherche combien de fois il y a ${e} cubes dans ${n} cubes.`, pourquoi: `$${n} ÷ ${e} = ${h}$. Il y a ${h} étages de $1$ cm, donc la hauteur est $${h}$ cm.`, defaut: 'Divise le nombre total de cubes par le nombre de cubes d’un étage.' });
+    return { cle: [idDims([L, l, h])], enonce: `<p>Avec ${n} cubes de $1$ cm d’arête, on construit un pavé droit plein. Chaque étage a ${l} rangées de ${L} cubes.</p>`, etapes: [qE, q], seul: [qE, q], figure: assemblage(pave(L, l, h)), copie: [`$${l} * ${L} = ${e}$ cubes par étage`, `$${n} ÷ ${e} = ${h}$`, `Il y a ${h} étages de $1$ cm.`, 'Vérification', `$${h} * ${e} = ${n}$`, box(`La hauteur du pavé droit est $${h}$ cm.`)] };
+  }
+  const m = R(1, h - 1), r = R(2, e - 1), d = m * e + r, q1 = Qn('Combien de cubes la boîte pleine contient-elle ?', n, { aide: `Il y a ${h} étages.`, pourquoi: `$${h} * ${e} = ${n}$ cubes.`, erreurs: [[e, 'C’est le nombre de cubes d’un seul étage.']], defaut: 'Multiplie le nombre d’étages par le nombre de cubes d’un étage.' }), q2 = Qn('Combien de cubes peut-on encore ranger dans la boîte ?', n - d, { aide: `La boîte contient déjà ${d} cubes.`, pourquoi: `$${n} - ${d} = ${n - d}$ cubes.`, defaut: 'Soustrais les cubes déjà rangés.' });
+  return { cle: [idDims([L, l, h])], enonce: `<p>Une boîte a la forme d’un pavé droit. À l’intérieur, elle mesure $${L}$ cm de long, $${l}$ cm de large et $${h}$ cm de haut. On y a déjà rangé ${d} cubes de $1$ cm d’arête.</p>${assemblage(pave(L, l, h), { cotes: [L + ' cm', l + ' cm', h + ' cm'], grille: false, titre: 'Boîte' })}`, etapes: [qE, q1, q2], seul: [q1, q2], copie: [...copiePave(L, l, h), `$${n} - ${d} = ${n - d}$`, box(`On peut encore ranger ${cubes(n - d)}.`)] };
+}
+
+/* =====================================================================
+   5. PARTIES DU CHAPITRE ET COURS
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const COURS_H = [[1, 1, 2], [3, 1, 0]], COURS_V = [[1, 2, 1], [2, 0, 0], [3, 0, 0]];
+const PARTIES = [
+  { id: 'sol', onglet: 'Solides', titre: 'Reconnaître et décrire un solide', desc: 'Nommer un solide, compter ses faces, ses sommets et ses arêtes, retrouver les longueurs d’un pavé droit.',
+    retenir: 'Un pavé droit a 6 faces, 8 sommets et 12 arêtes. Ses faces sont toutes des rectangles, même si la perspective les déforme.',
+    niveaux: ['Nommer', 'Faces, sommets, arêtes', 'Le pavé droit'], gen: (n, ex) => [exoNommer, exoFaces, exoPave][n - 1](ex),
+    cours: () => cadre('Les solides à connaître', '<p>Certains solides ont seulement des faces planes. D’autres ont une surface courbe et peuvent rouler.</p>') + rang(...['cube', 'pave', 'prismeTri', 'pyramide', 'cylindre', 'cone', 'boule'].map(k => legende(figSolide(k), `<b>${SOLIDES[k][0]}</b><br>${SOLIDES[k][1]}`))) +
+      cadre('Vocabulaire', '<ul><li>Une face est une surface plane du solide.</li><li>Une arête est un segment, côté commun de deux faces.</li><li>Un sommet est un coin du solide.</li></ul>') +
+      cadre('Le pavé droit', '<p>Un pavé droit est un solide dont les 6 faces sont des rectangles. Il a 8 sommets et 12 arêtes. Un cube est un pavé droit dont toutes les faces sont des carrés.</p>') + figPave(7, 4, 5) +
+      seyes('Exemple', ['$[HG]$, $[DC]$ et $[EF]$ sont parallèles à $[AB]$.', box('$HG = DC = EF = AB = 7$ cm'), '$[BF]$, $[CG]$ et $[DH]$ sont parallèles à $[AE]$.', box('$BF = CG = DH = AE = 5$ cm')]) +
+      attention('Sur le dessin en perspective, la face $BCGF$ ressemble à un parallélogramme et l’arête $[BC]$ est raccourcie. Dans la réalité, $BCGF$ est un rectangle. Les arêtes cachées sont en pointillés.') },
+  { id: 'cub', onglet: 'Compter des cubes', titre: 'Compter les cubes d’un assemblage', desc: 'Compter étage par étage, lire un plan codé, compléter un pavé droit.',
+    retenir: 'Je compte étage par étage, puis j’ajoute. Des cubes peuvent être cachés sous les autres.',
+    niveaux: ['Étage par étage', 'Avec un plan codé', 'Compléter un pavé droit'], gen: (n, ex) => [exoEtages, exoPlan, exoCompleter][n - 1](ex),
+    cours: () => cadre('Méthode : étage par étage', liste(['Au 1<sup>er</sup> étage, je compte toutes les colonnes. Chaque colonne a un cube posé sur la table.', 'Au 2<sup>e</sup> étage, je compte les colonnes qui ont au moins 2 cubes. Je continue jusqu’en haut.', 'J’ajoute les nombres de cubes de tous les étages.'])) + assemblage(COURS_H) + vueEtages(COURS_H) +
+      seyes('Exemple', [`$${somme(parEtage(COURS_H))} = ${total(COURS_H)}$`, box(`Il y a ${total(COURS_H)} cubes.`)]) +
+      attention(`Sur le dessin, on voit seulement ${cubesVus(COURS_H)} cubes. Les autres sont cachés.`) +
+      cadre('Méthode : le plan codé', '<p>Le plan codé est l’assemblage vu de dessus. Chaque nombre indique combien de cubes sont empilés à cet endroit. L’avant est en bas.</p>') + plan(COURS_H) +
+      seyes('Exemple', [`$${somme(lirePlan(COURS_H))} = ${total(COURS_H)}$`, box(`Il y a ${total(COURS_H)} cubes.`)]) },
+  { id: 'vue', onglet: 'Vues', titre: 'Dessiner et reconnaître des vues', desc: 'Passer d’un assemblage à ses vues de face, de dessus et de droite, puis retrouver un assemblage.',
+    retenir: 'Une vue est un dessin à plat. De face et de droite, je garde la plus haute colonne de chaque file. De dessus, les hauteurs ne se voient pas.',
+    niveaux: ['Reconnaître une vue', 'Dessiner une vue', 'Retrouver l’assemblage'], gen: (n, ex) => [exoReconnaitreVue, exoDessiner, exoRetrouver][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Une vue est ce que l’on voit d’un solide quand on le regarde bien en face, dans une seule direction. On la dessine à plat, sans perspective.</p>') + assemblage(COURS_V, { fleches: true }) + lesVues(COURS_V) +
+      cadre('Méthode', '<ul><li><b>Vue de face.</b> Pour chaque file, de gauche à droite, je dessine la hauteur de la plus haute colonne.</li><li><b>Vue de droite.</b> Je me place à droite. L’avant est alors à ma gauche. Pour chaque rangée, je dessine la hauteur de la plus haute colonne.</li><li><b>Vue de dessus.</b> Je dessine un carré pour chaque colonne. La rangée de l’avant est en bas.</li></ul>') +
+      seyes('Exemple', ['De face, les hauteurs sont 3, 2 et 1.', 'De droite, les hauteurs sont 2, 2 et 3.', 'De dessus, je vois 5 carrés.']) +
+      attention('Une vue ne montre pas tout. De face, on ne sait pas combien de cubes sont placés les uns derrière les autres.') },
+  { id: 'pat', onglet: 'Patrons', titre: 'Patrons du cube et du pavé droit', desc: 'Reconnaître un patron du cube, trouver les faces opposées, lire les longueurs sur le patron d’un pavé droit.',
+    retenir: 'Un patron du cube a 6 carrés qui se plient sans se superposer. Dans une bande, deux faces opposées sont séparées par un seul carré.',
+    niveaux: ['Est-ce un patron du cube ?', 'Faces opposées', 'Patron d’un pavé droit'], gen: (n, ex) => [exoEstPatron, exoOpposees, exoPatronPave][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Un patron d’un solide est un dessin à plat qui permet de fabriquer ce solide par découpage et pliage, sans que deux faces se superposent.</p>') +
+      rang(legende(figPatron(PATRONS[2], { noms: 'ABCDEF' }), 'Un patron du cube'), legende(figPatron(FAUX_PATRONS[3], { rouge: analyse(FAUX_PATRONS[3]).rouge }), 'Ce n’est pas un patron du cube. Les deux carrés rouges se superposent.')) +
+      cadre('Méthode : les faces opposées du cube', '<p>Dans une bande, deux carrés séparés par un seul carré donnent deux faces opposées. Quand deux paires sont trouvées, les deux derniers carrés forment la troisième paire.</p>') +
+      seyes('Exemple', ['$B$ et $D$ sont séparés par $C$ : ils sont opposés.', '$C$ et $E$ sont séparés par $D$ : ils sont opposés.', box('Il reste $A$ et $F$ : ils sont opposés.')]) +
+      cadre('Le patron d’un pavé droit', '<p>Il est formé de 6 rectangles. Les faces opposées sont superposables. Deux côtés qui se rejoignent au pliage ont la même longueur.</p>') + figPave(7, 4, 5) + figPatronPave(7, 4, 5, [], true) },
+  { id: 'vol', onglet: 'Volumes', titre: 'Déterminer un volume en cm³', desc: 'Compter des cubes de 1 cm³, remplir un pavé droit, comparer deux volumes, résoudre un problème.',
+    retenir: 'Le volume se mesure en comptant des cubes de 1 cm³. Pour un pavé droit, je compte les cubes d’un étage, puis je multiplie par le nombre d’étages.',
+    niveaux: ['Un assemblage', 'Un pavé droit', 'Comparer', 'Problèmes'], gen: (n, ex) => [exoVolCubes, exoVolPave, exoComparer, exoProbleme][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Le volume d’un solide mesure la place qu’il occupe dans l’espace.</p><p>Un centimètre cube est le volume d’un cube de $1$ cm d’arête. On l’écrit 1 cm³.</p>') + assemblage([[1]], { u: 46, cotes: ['1 cm', '1 cm', '1 cm'] }) +
+      cadre('Méthode : un assemblage', '<p>Si les cubes ont $1$ cm d’arête, le volume en cm³ est égal au nombre de cubes.</p>') +
+      cadre('Méthode : un pavé droit', liste(['Je compte les cubes d’une rangée.', 'Je compte les rangées et je calcule le nombre de cubes d’un étage.', 'Je multiplie par le nombre d’étages.'])) +
+      rang(legende(assemblage(pave(4, 1, 1), { u: 28 }), 'Une rangée de 4 cubes'), legende(assemblage(pave(4, 3, 1), { u: 28 }), 'Un étage de 3 rangées'), legende(assemblage(pave(4, 3, 5), { u: 28 }), 'Un pavé droit de 5 étages')) +
+      '<p>Un pavé droit a pour longueur $4$ cm, pour profondeur $3$ cm et pour hauteur $5$ cm.</p>' + seyes('Exemple', [...copiePave(4, 3, 5), box('Le volume du pavé droit est $60$ cm³.')]) +
+      attention('Deux solides de formes différentes peuvent avoir le même volume. Le solide le plus haut n’a pas toujours le plus grand volume.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VRAI = 'Vrai', FAUX = 'Faux';
+const DSA1 = [[1, 0, 2, 1], [3, 2, 3, 1]], DSA2 = [[0, 1, 1], [3, 1, 1], [2, 2, 0]], DSB = [[2, 1, 0, 1], [3, 2, 1, 1]], DSB_F = [[[2, 1, 0, 1], [3, 1, 1, 1]], [[2, 1, 1, 1], [3, 2, 1, 1]]];
+const petits = t => t.map(g => assemblage(g, { u: 24 }));
+const DS = {
+  A: [
+    { titre: 'Des solides', intro: rang(legende(figSolide('tente'), 'Solide 1'), legende(figSolide('rouleau'), 'Solide 2')), qs: [
+      pt(1, Qc('Quel est le nom du solide 1 ?', 'Un prisme droit', ['Un pavé droit', 'Une pyramide', 'Un prisme droit', 'Un cône']), ['Ses deux bases sont des triangles superposables.', 'Ses autres faces sont des rectangles.', box('Le solide 1 est un prisme droit.')]),
+      pt(1, Qc('Quel est le nom du solide 2 ?', 'Un cylindre', ['Une boule', 'Un cylindre', 'Un cône', 'Un prisme droit']), ['Ses deux bases sont des disques superposables.', box('Le solide 2 est un cylindre.')]),
+      pt(1, Qn('Combien d’arêtes le solide 1 a-t-il ?', 9), ['Il y a 3 arêtes sur chaque base et 3 arêtes entre les bases.', '$3 * 3 = 9$', box('Le solide 1 a 9 arêtes.')])] },
+    { titre: 'Compter des cubes', intro: `<p>Observe cet assemblage de cubes.</p>${assemblage(DSA1)}${REGLE}`, qs: [
+      pt(1, Qn('Combien de cubes y a-t-il au 1<sup>er</sup> étage ?', parEtage(DSA1)[0]), [box(`Il y a ${parEtage(DSA1)[0]} cubes au 1<sup>er</sup> étage.`)]),
+      pt(1.5, Qn('Combien de cubes y a-t-il en tout ?', total(DSA1)), [...copieEtages(DSA1), `$${somme(parEtage(DSA1))} = ${total(DSA1)}$`, box(`Il y a ${total(DSA1)} cubes en tout.`)]),
+      pt(1.5, Qn('On veut un pavé droit de 3 étages. Chaque étage aura 2 rangées de 4 cubes. Combien de cubes faut-il ajouter ?', 24 - total(DSA1)), ['$2 * 4 = 8$ cubes par étage', '$3 * 8 = 24$ cubes', `$24 - ${total(DSA1)} = ${24 - total(DSA1)}$`, box(`Il faut ajouter ${24 - total(DSA1)} cubes.`)])] },
+    { titre: 'Dessiner des vues', intro: `<p>Dessine les trois vues de cet assemblage. Réponds directement sur les quadrillages.</p>${assemblage(DSA2, { fleches: true })}`, qs: [
+      pt(1.5, Qv('Dessine la vue de face.', DSA2, 'face'), ['De gauche à droite, les hauteurs sont 3, 2 et 1.']),
+      pt(1.5, Qv('Dessine la vue de dessus.', DSA2, 'dessus'), ['Il y a 7 colonnes, donc 7 carrés. L’avant est en bas.']),
+      pt(2, Qv('Dessine la vue de droite.', DSA2, 'droite'), ['L’avant est à gauche du dessin.', 'De l’avant vers l’arrière, les hauteurs sont 1, 3 et 2.'])] },
+    { titre: 'Des patrons', intro: '', qs: [
+      pt(1, Qc(`Ce dessin est-il un patron du cube ?${figPatron(FAUX_PATRONS[9])}`, P2, [P1, P2]), [analyse(FAUX_PATRONS[9]).dit, box('Ce n’est pas un patron du cube.')]),
+      pt(1, Qc(`Voici un patron du cube. Quelle face sera opposée à la face $G$ ?${figPatron(PATRONS[3], { noms: 'GHIJKL' })}`, '$L$', ['$H$', '$I$', '$J$', '$K$', '$L$']), ['$H$ et $J$ sont opposés. $I$ et $K$ sont opposés.', box('Il reste $G$ et $L$, qui sont opposés.')]),
+      pt(1, Qn(`Le patron ci-dessous est celui d’un pavé droit de longueur $9,5$ cm, de profondeur $2,5$ cm et de hauteur $4,5$ cm. Quelle est la longueur totale de la bande de quatre faces, en cm ?${figPatronPave(9.5, 2.5, 4.5)}`, 24), ['$9,5 + 2,5 + 9,5 + 2,5 = 24$', box('La bande mesure $24$ cm.')])] },
+    { titre: 'La caisse de Malo', intro: `<p>Malo a une caisse en forme de pavé droit. À l’intérieur, elle mesure $8$ cm de long, $5$ cm de large et $3$ cm de haut. Malo la remplit avec des cubes de $1$ cm d’arête.</p>${assemblage(pave(8, 5, 3), { cotes: ['8 cm', '5 cm', '3 cm'], grille: false, titre: 'Caisse' })}`, qs: [
+      pt(1, Qn('Combien de cubes faut-il pour remplir un étage ?', 40), ['Il y a 5 rangées de 8 cubes.', '$5 * 8 = 40$', box('Il faut 40 cubes pour un étage.')]),
+      pt(2, Qn('Calcule le volume intérieur de la caisse, en cm³.', 120), ['Il y a 3 étages.', '$3 * 40 = 120$', box('Le volume de la caisse est $120$ cm³.')]),
+      pt(2, Qc('Ilona a une autre caisse. À l’intérieur, elle mesure $7$ cm de long, $4$ cm de large et $4$ cm de haut. Quelle caisse a le plus grand volume ?', 'Celle de Malo', ['Celle de Malo', 'Celle d’Ilona', 'Elles ont le même volume.']), ['$4 * 7 = 28$ cubes par étage', '$4 * 28 = 112$ cubes', '$120 > 112$', box('La caisse de Malo a le plus grand volume.')])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux ?', intro: '<p>Dans chaque cas, dis si l’affirmation est vraie ou fausse. Justifie sur ta feuille.</p>', qs: [
+      pt(1, Qc('Un prisme droit à base pentagonale a 7 faces.', VRAI, [VRAI, FAUX]), ['Il a 2 bases et 5 faces latérales.', '$2 + 5 = 7$', box('Vrai')]),
+      pt(1, Qc('Un cube a 8 arêtes.', FAUX, [VRAI, FAUX]), ['Un cube a 8 sommets et 12 arêtes.', box('Faux')]),
+      pt(1, Qc('Une boule n’a pas de sommet.', VRAI, [VRAI, FAUX]), ['Sa surface est entièrement courbe.', box('Vrai')]),
+      pt(1, Qc('Deux solides qui ont le même volume ont toujours la même forme.', FAUX, [VRAI, FAUX]), ['Avec 6 cubes de 1 cm³, je peux faire une rangée de 6 cubes', 'ou bien 2 rangées de 3 cubes.', box('Faux')])] },
+    { titre: 'Un plan codé', intro: `<p>Voici le plan d’un assemblage de cubes, vu de dessus. Chaque nombre indique combien de cubes sont empilés à cet endroit.</p>${plan(DSB)}`, qs: [
+      pt(1, Qn('Combien de cubes y a-t-il en tout ?', total(DSB)), [`$${somme(lirePlan(DSB))} = ${total(DSB)}$`, box(`Il y a ${total(DSB)} cubes en tout.`)]),
+      pt(1, Qn('Combien de cubes y a-t-il au 2<sup>e</sup> étage ?', parEtage(DSB)[1]), ['Trois colonnes ont au moins 2 cubes.', box(`Il y a ${parEtage(DSB)[1]} cubes au 2<sup>e</sup> étage.`)]),
+      pt(1.5, Qv('Dessine la vue de face.', DSB, 'face'), ['De gauche à droite, les hauteurs sont 3, 2, 1 et 1.']),
+      pt(1.5, Qc('Quel assemblage correspond au plan ?', petits([DSB])[0], petits([DSB_F[0], DSB, DSB_F[1]])), ['Je compare les hauteurs des colonnes avec le plan.', box('C’est l’assemblage du milieu.')])] },
+    { titre: 'Un pavé droit en fil de fer', intro: `<p>$ABCDEFGH$ est un pavé droit. On sait que $AB = 8,5$ cm, $BC = 3,5$ cm et $AE = 5,5$ cm.</p>${figPave(8.5, 3.5, 5.5)}`, qs: [
+      pt(1, Qc('Quelle est la nature de la face $EFGH$ dans la réalité ?', R1, [R1, R2, R3]), ['Toutes les faces d’un pavé droit sont des rectangles.', box('$EFGH$ est un rectangle.')]),
+      pt(1, Qn('Quelle est la longueur de l’arête $[DH]$, en cm ?', 5.5), ['$[DH]$ est parallèle à $[AE]$.', box('$DH = AE = 5,5$ cm')]),
+      pt(2, Qn('On fabrique les 12 arêtes avec du fil de fer. Quelle longueur totale de fil faut-il, en cm ?', 70), ['Il y a 4 arêtes de chaque longueur.', '$4 * 8,5 = 34$', '$4 * 3,5 = 14$', '$4 * 5,5 = 22$', '$34 + 14 + 22 = 70$', box('Il faut $70$ cm de fil.')])] },
+    { titre: 'Un patron du cube', intro: `<p>Voici un patron du cube. On le plie pour fabriquer le cube.</p>${figPatron(PATRONS[8], { noms: 'GHIJKL' })}`, qs: [
+      pt(1, Qc('Quelle face sera opposée à la face $I$ ?', '$K$', ['$G$', '$H$', '$J$', '$K$', '$L$']), ['$I$ et $K$ sont dans une même bande, séparés par un seul carré.', box('La face opposée à $I$ est $K$.')]),
+      pt(1, Qc(`Ce deuxième dessin est-il aussi un patron du cube ?${figPatron(FAUX_PATRONS[8])}`, P2, [P1, P2]), [analyse(FAUX_PATRONS[8]).dit, box('Ce n’est pas un patron du cube.')])] },
+    { titre: 'La tour de cubes', intro: '<p>Avec 168 cubes de $1$ cm d’arête, Aya construit un pavé droit plein. Chaque étage a 6 rangées de 7 cubes.</p>', qs: [
+      pt(1, Qn('Combien de cubes y a-t-il dans un étage ?', 42), ['$6 * 7 = 42$', box('Il y a 42 cubes par étage.')]),
+      pt(2, Qn('Quelle est la hauteur du pavé droit, en cm ?', 4), ['$168 ÷ 42 = 4$', 'Il y a 4 étages de $1$ cm.', 'Vérification', '$4 * 42 = 168$', box('La hauteur est $4$ cm.')]),
+      pt(2, Qn('Avec d’autres cubes de $1$ cm d’arête, Aya veut fabriquer un grand cube de $5$ cm d’arête. Combien de cubes lui faut-il ?', 125), ['$5 * 5 = 25$ cubes par étage', '$5 * 25 = 125$', box('Il lui faut 125 cubes.')])] }
+  ]
+};
+/* Figures et mesures réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([DSA1, DSA2, DSB, ...DSB_F].map(code).concat([PATRONS[3], PATRONS[8], FAUX_PATRONS[8], FAUX_PATRONS[9]].map(idPatron), [[8, 5, 3], [7, 4, 4], [7, 6, 4], [5, 5, 5]].map(idDims), ['n9.5', 'n2.5', 'n4.5', 'n8.5', 'n3.5', 'n5.5', 'c5']));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe cubes-volumes-)
+   ===================================================================== */
+const PREFIXE = 'cubes-volumes-', CODE = 'CUB';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression (avec petites touches) ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => /^<svg/.test(o)) ? ' images' : t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'colorier') return champColorier(t, nom, el);
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+/* Quadrillage à colorier : on touche un carré pour le colorier ou l'effacer.
+   Au clavier : flèches pour se déplacer, Entrée ou Espace pour colorier ou effacer. */
+function champColorier(t, nom, el) {
+  const z = dom('div', 'placer', grille() + '<p class="consigne"></p>'), s = z.querySelector('svg'), pose = s.querySelector('.pose'), info = z.querySelector('.consigne');
+  let c = [], curseur = null, ouvert = true;
+  s.setAttribute('tabindex', '0'); s.setAttribute('role', 'application'); s.setAttribute('aria-label', nom + '. Quadrillage : flèches pour se déplacer, Entrée pour colorier ou effacer un carré.');
+  info.setAttribute('aria-live', 'polite');
+  const dessiner = () => {
+    pose.innerHTML = c.map(p => caseGrille(p, TEINTE[t.k], `stroke="${BLEU}" stroke-width="2.4"`)).join('') + (curseur ? caseGrille(curseur, 'none', `stroke="${ORANGE}" stroke-width="4"`) : '');
+    info.textContent = c.length ? `Carrés coloriés, ${c.length}. Touche un carré pour l’effacer.` : 'Touche les carrés pour les colorier. Tu peux commencer où tu veux.';
+  };
+  const toucher = p => { if (!ouvert) return; const i = c.findIndex(q => q[0] === p[0] && q[1] === p[1]); if (i < 0) c.push(p); else c.splice(i, 1); dessiner(); z.dispatchEvent(new Event('input', { bubbles: true })); };
+  s.addEventListener('click', e => {
+    const b = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / b.width, x = Math.floor(((e.clientX - b.left) * k - BORD) / PAS), y = LIGNES - 1 - Math.floor(((e.clientY - b.top) * k - BORD) / PAS);
+    curseur = null; if (x >= 0 && x < COLS && y >= 0 && y < LIGNES) toucher([x, y]);
+  });
+  s.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!ouvert || !d && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (!curseur) { curseur = [0, 0]; return dessiner(); }
+    if (d) { curseur = [Math.min(COLS - 1, Math.max(0, curseur[0] + d[0])), Math.min(LIGNES - 1, Math.max(0, curseur[1] + d[1]))]; dessiner(); } else toucher(curseur);
+  });
+  dessiner(); el.append(z);
+  return { el, lire: () => c.map(p => p.join()).join(';'), remettre: v => { c = v ? v.split(';').map(p => p.split(',').map(Number)) : []; dessiner(); },
+    /* La correction se dessine sur le quadrillage de l'élève ; ses carrés restent entourés en gris. */
+    fermer: () => { if (!ouvert) return; ouvert = false; curseur = null; dessiner(); info.remove(); z.classList.add('ferme'); s.removeAttribute('tabindex'); s.setAttribute('role', 'img');
+      if (cle(c) === cle(t.a)) return;
+      s.querySelector('.solution').innerHTML = placee(t.a).map(p => caseGrille(p, TEINTE[t.k], `stroke="${BLEU}" stroke-width="2.4"`)).join('') + c.map(([x, y]) => `<rect x="${BORD + x * PAS + 6}" y="${BORD + (LIGNES - 1 - y) * PAS + 6}" width="${PAS - 12}" height="${PAS - 12}" fill="none" stroke="#5b6478" stroke-width="2" stroke-dasharray="4 3"/>`).join('');
+      pose.innerHTML = ''; } };
+}
+
+const attendue = t => t.type === 'colorier' ? 'La vue attendue est coloriée sur le quadrillage. Les carrés en pointillés sont les tiens.' : t.court || (t.type === 'choix' ? `La réponse attendue est : ${t.a}` : `La réponse attendue est ${reponse(t)}.`);
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (mode === 'seul' && o.figure && !o.seul.some(t => t.type === 'colorier' || /<svg/.test(t.pourquoi || ''))) zone.append(dom('div', '', o.figure));
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : attendue(t)}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', o.seul[0].type === 'colorier' ? 'Réponds directement sur le quadrillage.' : 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Cubes, vues et volumes · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille. Prévois ta règle.</p><p class="ecran">Quand tu as terminé, réponds sous les questions. Écris les nombres sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    /* le barème suit la question, avant la figure s’il y en a une */
+    const bareme = q => { const k = q.q.search(/<(svg|div)/), t = `<small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small>`; return k < 0 ? `${q.q} ${t}` : `${q.q.slice(0, k)} ${t}${q.q.slice(k)}`; };
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${bareme(q)}</div>`), z = dom('div', 'ds-saisie' + (q.type === 'colorier' ? ' dessin' : '')), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide && !f.r.incomplet);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}${r.vide && q.type === 'colorier' ? 'La vue attendue est coloriée sur le quadrillage.' : attendue(q)}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['compté les cubes étage par étage, sans oublier les cubes cachés', 'placé l’avant à gauche dans la vue de droite, et en bas dans la vue de dessus', 'écrit les calculs qui donnent le nombre de cubes d’un étage, puis le volume', 'écrit l’unité de chaque longueur (cm) et de chaque volume (cm³)', 'imaginé le pliage de chaque face avant de répondre sur un patron'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

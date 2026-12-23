@@ -1,0 +1,33 @@
+#connexion h2{margin:0 0 .4em;color:var(--ink);font-size:1.25rem}
+#connexion p{margin:0 0 14px}
+#connexion label{display:block;margin:0 0 6px;font-weight:700}
+#connexion input[type=password]{width:100%;max-width:520px;min-height:44px;padding:.5em .8em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+#connexion label.rester{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0;font-weight:400}
+#connexion .rester input{width:20px;height:20px;flex:none}
+#connexion details{margin-top:18px}
+#connexion summary{min-height:44px;display:list-item;padding:.5em 0;color:var(--ink);cursor:pointer}
+#connexion a{color:var(--ink)}
+#connexion li{margin-bottom:8px}
+
+.classe{margin-top:22px}
+.classe h2{margin:0 0 10px;color:var(--red);font-size:1.3rem}
+.classe ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.classe li{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #e8ecf4}
+.classe li:last-child{border-bottom:0}
+.classe li.modifie{background:#fff4d6}
+.num{flex:0 0 1.6em;color:var(--red);font-family:var(--math);font-size:1.3rem;font-weight:700;text-align:right}
+.nom{flex:1;min-width:0}
+.nom a{color:var(--ink);font-weight:700}
+.etat{display:block;color:var(--muted);font-size:.88rem}
+.inter{flex:none;position:relative;width:60px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.inter::before{content:"";position:absolute;left:4px;top:8px;width:52px;height:28px;border-radius:14px;background:#8b93a5}
+.inter::after{content:"";position:absolute;left:7px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.inter[aria-checked=true]::before{background:#1f7a4d}
+.inter[aria-checked=true]::after{left:31px}
+.barre{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;margin-top:18px;background:var(--paper)}
+.button:disabled{opacity:.45;cursor:default}
+.barre #message{flex:1 0 100%;margin:0}
+.barre #message:empty{display:none}
+#message{min-height:1.6em;font-weight:700}
+#message.erreur{color:#b8322a}
+#message.ok{color:#1f7a4d}

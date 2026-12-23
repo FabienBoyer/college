@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 8 : Triangles – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.uni{white-space:nowrap}
+.rouge{color:#b8322a;font-weight:600}
+
+.ang{position:relative;display:inline-block;padding:0 .04em;font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.08em;line-height:1.15}
+.ang::before{content:"";position:absolute;left:4%;right:4%;top:-.2em;height:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
+/* Figures */
+svg.figure{display:block;font-weight:400;overflow:visible;width:100%;height:auto;margin:10px auto;font-family:var(--maths);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;margin:0 0 16px}
+.figures.etapes{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px 28px}
+.figures.etapes figcaption{text-align:left}
+.figures figure{margin:0;text-align:center}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.demande svg.figure,.pourquoi svg.figure{margin:6px auto}
+.options ol{margin:0;padding-left:1.2em}
+
+/* Film du cours (fichiers dans apps/videos) */
+.film{max-width:720px;margin:0 auto 16px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#122b4a;border:2px solid var(--encre);border-radius:6px}
+.film figcaption{margin-top:.4em;font-size:.95em;line-height:1.45}
+.film .credit{color:var(--gris)}
+.film .conseil,.film .absent{display:none}
+.film.indisponible video{display:none}
+.film.indisponible .absent{display:block}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .film .conseil{display:block}
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.film,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-question,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:3pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .ang::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  svg.figure{max-width:6cm!important;margin:5pt auto;break-inside:avoid}
+  .ds-exo>:not(.ds-question){break-after:avoid}
+  .ds-exo:not(:has(.ds-question svg)){break-inside:avoid}
+  .ds-exo:not(:has(.ds-question svg)) svg.figure{max-width:9cm!important}
+  .cours .figures svg.figure{max-width:4.6cm!important}
+  .figures.etapes{grid-template-columns:1fr 1fr}
+  .cours p{padding-top:3pt}
+  .figures figure{break-inside:avoid}
+  .ds-exo .ds-question>div>svg.figure{max-width:5cm!important}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 8 : Triangles</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const num = n => String(fix(n)).replace('.', ',');
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   Les noms de points (majuscules) restent droits, les lettres minuscules comme (d) sont en italique.
+   * → ×   - → −   ' → ′ (prime)   [[…]] en rouge */
+function maths(s) {
+  const html = s.replace(/\*/g, '×').replace(/-/g, '−').replace(/'/g, '′')
+    .replace(/[a-z]/g, '<i>$&</i>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  return `<span class="m${s.length < 24 ? ' court' : ''}">${html}</span>`;
+}
+const tx = s => String(s).replace(/<span class="ang">\w+<\/span>(?: \$=\$ \$[\d,]+\$°)?[.,]?/g, '<span class="uni">$&</span>').replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const ang = n => `<span class="ang">${n.replace(/'/g, '′')}</span>`;
+const box = s => `<span class="box">${s}</span>`;
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', AXE = '#2f7a45', TRACE = '#c2661a', GRIS = '#8a93a8';
+const r1 = n => Math.round(n * 10) / 10;
+const rad = a => a * Math.PI / 180;
+const V = { plus: (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1]], moins: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  long: a => Math.hypot(...a), unit: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l]; },
+  /* direction d'angle a (degrés), l'axe des ordonnées de l'écran étant vers le bas */
+  dir: a => [Math.cos(rad(a)), -Math.sin(rad(a))], angle: v => Math.atan2(-v[1], v[0]) * 180 / Math.PI,
+  milieu: (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+
+const svg = (w, h, corps, titre = 'Figure', max = w) => `<svg class="figure" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (a, b, c = BLEU, l = 2, plus = '') => `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${c}" stroke-width="${l}" stroke-linecap="round" ${plus}/>`;
+const TIRETS = 'stroke-dasharray="5 5"';
+const poly = (ps, c = BLEU, plein = .12, plus = '') => `<polygon points="${ps.map(p => p.map(r1).join()).join(' ')}" fill="${c}" fill-opacity="${plein}" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" ${plus}/>`;
+const texte = (p, t, c = BLEU, taille = 18) => `<text x="${r1(p[0])}" y="${r1(p[1] + taille * .32)}" text-anchor="middle" font-size="${taille}" fill="${c}" stroke="#fffefa" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t.replace(/'/g, '′').replace(/\(d\)/, '(<tspan font-style="italic">d</tspan>)')}</text>`;
+/* Un point est une croix, comme sur le cahier. */
+const croix = (p, c = BLEU, l = 2) => trait([p[0] - 5, p[1] - 5], [p[0] + 5, p[1] + 5], c, l) + trait([p[0] - 5, p[1] + 5], [p[0] + 5, p[1] - 5], c, l);
+const point = (p, nom, vers = [0, -1], c = BLEU) => croix(p, c) + (nom ? texte(V.plus(p, V.unit(vers), 18).map(v => Math.max(12, v)), nom, c) : '');
+/* Petits traits de codage d'un segment ; carré d'un angle droit en h, entre les directions u et v. */
+const codage = (a, b, n, c = BLEU) => { const m = V.milieu(a, b), u = V.unit(V.moins(b, a)), t = [-u[1], u[0]]; let s = ''; for (let i = 0; i < n; i++) { const q = V.plus(m, u, (i - (n - 1) / 2) * 5); s += trait(V.plus(q, t, 6), V.plus(q, t, -6), c, 1.8); } return s; };
+const droit = (h, u, v, c = BLEU) => { const a = V.plus(h, u, 12), b = V.plus(a, v, 12), d = V.plus(h, v, 12); return `<path d="M${a.map(r1)}L${b.map(r1)}L${d.map(r1)}" fill="none" stroke="${c}" stroke-width="1.8"/>`; };
+const arc = (o, r, a1, a2, c = TRACE, plus = '') => { const p = V.plus(o, V.dir(a1), r), q = V.plus(o, V.dir(a2), r); return `<path d="M${p.map(r1)}A${r1(r)} ${r1(r)} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} ${a2 > a1 ? 0 : 1} ${q.map(r1)}" fill="none" stroke="${c}" stroke-width="2" ${plus}/>`; };
+
+/* ---------- Figure générale ----------
+   pts : { A: [x, y], … } (y vers le haut) ; plein : triangles coloriés ; segs : autres segments ;
+   angles : { BAC: '62°' } (« ? » est en rouge) ; droits : angles droits ; cod : [[segment, nombre de traits]] ; cotes : { AB: '5 cm' }. */
+function figP({ pts, plein = [], segs = [], angles = {}, droits = [], cod = [], cotes = {}, vers = {}, w = 320, h = 236, titre = 'Figure' }) {
+  const n = Object.keys(pts), v = Object.values(pts), xs = v.map(p => p[0]), ys = v.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), dx = Math.max(...xs) - x0, dy = y1 - Math.min(...ys), mx = 46, my = 34;
+  const k = Math.min((w - 2 * mx) / dx, (h - 2 * my) / dy), P = {}; n.forEach(l => P[l] = [mx + (pts[l][0] - x0) * k, my + (y1 - pts[l][1]) * k]);
+  const G = n.reduce((s, l) => V.plus(s, P[l], 1 / n.length), [0, 0]), bords = [...segs, ...plein.flatMap(t => [t[0] + t[1], t[1] + t[2], t[2] + t[0]])];
+  let s = plein.map(t => poly([...t].map(l => P[l]))).join('') + segs.map(t => trait(P[t[0]], P[t[1]], BLEU, 2.2)).join('');
+  for (const [a, t] of Object.entries(angles)) {
+    const S = P[a[1]], a1 = V.angle(V.moins(P[a[0]], S)), d = ((V.angle(V.moins(P[a[2]], S)) - a1) % 360 + 540) % 360 - 180, c = t === '?' ? ROUGE : TRACE;
+    s += arc(S, 24, a1, a1 + d, c);
+    if (t) s += texte(V.plus(S, V.dir(a1 + d / 2), Math.max(41, 15 / Math.sin(rad(Math.abs(d) / 2)))), t, c, 16);
+  }
+  for (const a of droits) s += droit(P[a[1]], V.unit(V.moins(P[a[0]], P[a[1]])), V.unit(V.moins(P[a[2]], P[a[1]])));
+  for (const [t, i] of cod) s += codage(P[t[0]], P[t[1]], i);
+  for (const [t, l] of Object.entries(cotes)) {
+    const m = V.milieu(P[t[0]], P[t[1]]), u = V.unit(V.moins(P[t[1]], P[t[0]])); let q = [-u[1], u[0]];
+    if (q[0] * (m[0] - G[0]) + q[1] * (m[1] - G[1]) < 0) q = [-q[0], -q[1]];
+    s += texte(V.plus(m, q, 9 + Math.abs(q[0]) * l.length * 3.6 + Math.abs(q[1]) * 5), l, BLEU, 15);
+  }
+  for (const l of n) {
+    const e = bords.filter(b => b.includes(l)).map(b => V.unit(V.moins(P[b[0] === l ? b[1] : b[0]], P[l]))).reduce((a, b) => V.plus(a, b), [0, 0]);
+    s += texte(V.plus(P[l], vers[l] || V.unit([-e[0], -e[1]]), 16), l);
+  }
+  return svg(r1(dx * k + 2 * mx), r1(dy * k + 2 * my), s, titre);
+}
+/* Triangle de noms N dont les angles en N[0] et N[1] sont connus ; triangle dont les trois côtés sont connus. */
+const tourner = (p, r) => { const g = V.dir(-r); return [p[0] * g[0] - p[1] * g[1], p[0] * g[1] + p[1] * g[0]]; };
+const parAngles = (N, a, b, rot = 0) => { const l = Math.sin(rad(b)) / Math.sin(rad(a + b)); return { [N[0]]: [0, 0], [N[1]]: tourner([1, 0], rot), [N[2]]: tourner([l * Math.cos(rad(a)), l * Math.sin(rad(a))], rot) }; };
+const angleEn = (o, a, b) => Math.acos((a * a + b * b - o * o) / (2 * a * b)) * 180 / Math.PI;
+const figTri = (N, a, b, o = {}) => figP({ pts: parAngles(N, a, b, o.rot || 0), plein: [N], titre: 'Triangle ' + N, ...o });
+const sens = () => pick([0, 180]) + R(-35, 35);
+
+/* Trois longueurs : le plus grand côté [AB], puis un arc de rayon b (centre A) et un arc de rayon a (centre B). */
+function figArcs(N, c, b, a) {
+  const k = 230 / c, W = 300, vrai = a + b > c + 1e-9, t = vrai ? angleEn(a, b, c) : 0, t2 = vrai ? angleEn(b, a, c) : 0;
+  const haut = vrai ? b * k * Math.sin(rad(t)) + 34 : Math.max(a, b) * k * Math.sin(rad(28)) + 22, y = Math.max(haut, 44), A = [35, y], B = [265, y], C = V.plus(A, V.dir(t), b * k), cm = v => num(v) + ' cm';
+  let s = '';
+  if (vrai) s += poly([A, B, C]) + texte(V.plus(C, [0, -1], 20), N[2]) + texte(V.plus(V.milieu(A, C), V.dir(t + 90), 26), cm(b), TRACE, 15) + texte(V.plus(V.milieu(B, C), V.dir(90 - t2), 26), cm(a), ROUGE, 15);
+  else { const p = V.plus(A, [1, 0], b * k), q = V.plus(B, [-1, 0], a * k); s += trait(A, B, GRIS, 2) + trait(A, p, TRACE, 4) + trait(q, B, ROUGE, 4) + texte(V.plus(V.milieu(A, p), [0, -1], 15), cm(b), TRACE, 15) + texte(V.plus(V.milieu(q, B), [0, -1], 15), cm(a), ROUGE, 15); if (Math.abs(a + b - c) < 1e-9) s += croix(p) + texte(V.plus(p, [0, 1], 42), N[2]); }
+  const e = vrai || a + b > c - 1e-9 ? 12 : 28;
+  s += arc(A, b * k, t - e, t + e, TRACE) + arc(B, a * k, 180 - t2 - e, 180 - t2 + e, ROUGE);
+  s += texte([19, y], N[0]) + texte([281, y], N[1]) + texte([150, y + (vrai ? 20 : a + b > c - 1e-9 ? 64 : 42)], cm(c), BLEU, 15);
+  return svg(W, r1(y + Math.max(34, vrai ? 0 : Math.max(a, b) * k * Math.sin(rad(28)) + 8, vrai ? 0 : a + b > c - 1e-9 ? 78 : 56)), s, 'Construction avec trois longueurs');
+}
+/* Somme des angles par la symétrie axiale. e : 1 les deux rectangles, 2 axe médiatrice de [BH], 3 axe médiatrice de [AH], 4 les quatre angles en H. */
+function figDemo(e) {
+  const A = [130, 34], H = [130, 154], B = [40, 154], C = [240, 154], E = [40, 34], F = [240, 34], VIOLET = '#7a3fa0', gauche = e === 2 || e === 3;
+  const coin = (S, p, q, c) => { const a = V.angle(V.moins(p, S)), d = ((V.angle(V.moins(q, S)) - a) % 360 + 540) % 360 - 180; return arc(S, 25, a, a + d, c); };
+  let s = gauche ? poly([A, H, B]) + trait(H, C, '#cfd6e6') + trait(A, C, '#cfd6e6') : poly([A, B, C]) + trait(A, H, BLEU, 2);
+  s += trait(E, A, GRIS, 1.8, TIRETS) + trait(E, B, GRIS, 1.8, TIRETS) + (e > 1 ? trait(H, E, BLEU, 1.8, TIRETS) : '');
+  if (!gauche) s += trait(A, F, GRIS, 1.8, TIRETS) + trait(F, C, GRIS, 1.8, TIRETS) + texte([256, 26], 'F') + (e === 4 ? trait(H, F, BLEU, 1.8, TIRETS) : droit(H, [-1, 0], [0, -1]));
+  if (e === 2) s += trait([85, 12], [85, 178], AXE, 2.6);
+  if (e === 3) s += trait([14, 94], [156, 94], AXE, 2.6);
+  if (e !== 1 && e !== 3) s += coin(B, A, H, TRACE) + coin(H, E, B, TRACE);
+  if (e > 2) s += coin(A, B, H, ROUGE) + coin(H, E, A, ROUGE);
+  if (e === 4) s += coin(A, C, H, BLEU) + coin(H, F, A, BLEU) + coin(C, A, H, VIOLET) + coin(H, F, C, VIOLET);
+  s += texte([130, 16], 'A') + texte([25, 162], 'B') + texte([256, 162], 'C', gauche ? GRIS : BLEU) + texte([25, 26], 'E') + texte([130, 174], 'H');
+  return svg(280, 190, s, 'Démonstration, étape ' + e);
+}
+const rang = (...f) => `<div class="figures">${f.join('')}</div>`;
+const legende = (f, t) => `<figure>${f}<figcaption>${t}</figcaption></figure>`;
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  const vide = { choix: 'Choisis une réponse.', nombre: 'Écris ta réponse avant de valider.' };
+  if (!s) return { etat: 'avis', vide: true, msg: vide[t.type] };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(cm|°)$/, '');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${num(t.a)}$`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, figure } :
+     cle     repères utilisés pour ne jamais redonner les nombres des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée ; figure : dessin placé au-dessus
+   ===================================================================== */
+const OUI = 'Oui', NON = 'Non';
+const NOMS = ['EFG', 'RST', 'MNP', 'KLM', 'IJK', 'DEF', 'STU'];
+const cleA = (...t) => 'g' + t.sort((a, b) => a - b).join('-');
+const cleL = (...t) => 'l' + t.sort((a, b) => a - b).join('-');
+const deg = n => `$${num(n)}$°`;
+/* nom de l'angle de sommet N[i] ; égalité « angle = mesure » */
+const angN = (N, i) => N[(i + 2) % 3] + N[i] + N[(i + 1) % 3];
+const vaut = (a, n) => `${ang(a)} $=$ ${deg(n)}`;
+const P180 = 'La somme des mesures des angles d’un triangle est égale à $180$°.';
+const PISO = 'Dans un triangle isocèle, les deux angles à la base ont la même mesure.';
+const PEQU = 'Dans un triangle équilatéral, les trois angles mesurent $60$°.';
+const PREC = 'Dans un triangle rectangle, la somme des mesures des deux angles aigus est égale à $90$°.';
+
+/* ---------- 1. Triangles particuliers ---------- */
+const NATURES = { q: 'Un triangle quelconque', i: 'Un triangle isocèle', e: 'Un triangle équilatéral', r: 'Un triangle rectangle', ri: 'Un triangle rectangle et isocèle' };
+const TOUTES = Object.values(NATURES);
+function exoNature(ex) {
+  const t = ex ? 'i' : pick(['q', 'i', 'e', 'r', 'ri']), N = ex ? 'ABC' : pick(NOMS), long = !ex && 'qie'.includes(t) && chance(.5);
+  /* le sommet principal ou l'angle droit est toujours N[2] */
+  const [a, b] = { q: ex ? [] : pick([[48, 75], [40, 80], [55, 78]]), i: ex ? [70, 70] : pick([[72, 72], [66, 66], [50, 50], [40, 40]]), e: [60, 60], r: pick([[32, 58], [60, 30], [35, 55]]), ri: [45, 45] }[t];
+  const L = [N[2] + N[0], N[2] + N[1], N[0] + N[1]], u = R(4, 8), l = { q: [u, u + 1, u + 2], i: [u, u, b > 60 ? u - 1 : u + 1], e: [u, u, u] }[t], egaux = { q: 0, i: 2, e: 3, r: 0, ri: 2 }[t], dr = t[0] === 'r';
+  let cotes = {}, A = a, B = b;
+  if (long) { cotes = Object.fromEntries(L.map((n, i) => [n, l[i] + ' cm'])); A = angleEn(l[1], l[0], l[2]); B = angleEn(l[0], l[1], l[2]); }
+  const fig = figTri(N, A, B, { rot: ex ? 0 : sens(), cotes, cod: long || !egaux ? [] : L.slice(0, egaux).map(s => [s, 2]), droits: dr ? [angN(N, 2)] : [] });
+  const NB = ['Aucun', 'Deux', 'Trois'], fin = Qc(`Quelle est la nature du triangle $${N}$ ?`, NATURES[t], TOUTES, { aide: 'Utilise tes deux réponses précédentes.', defaut: 'Compte les côtés de même longueur, puis cherche un angle droit codé.',
+    pourquoi: { q: 'Il n’a pas de côtés de même longueur ni d’angle droit.', i: 'Il a deux côtés de même longueur.', e: 'Ses trois côtés ont la même longueur.', r: 'Il a un angle droit.', ri: 'Il a un angle droit et deux côtés de même longueur.' }[t] });
+  const eg = egaux === 3 ? `$${L[0]} = ${L[1]} = ${L[2]}$` : `$${L[0]} = ${L[1]}$`;
+  return { cle: ['t' + t + (long ? cleL(...l) : a)], enonce: `<p>Observe le codage et les longueurs de la figure. Quelle est la nature du triangle $${N}$ ? Choisis la réponse la plus précise.</p>${fig}`, etapes: [
+    Qc('Combien de côtés du triangle ont la même longueur ?', NB[egaux && egaux - 1], NB, { aide: long ? 'Compare les longueurs écrites sur la figure.' : 'Cherche les petits traits : les côtés qui portent le même codage ont la même longueur.', pourquoi: egaux ? `Je lis sur la figure que ${eg}.` : 'La figure n’indique pas de côtés de même longueur.' }),
+    Qc('Un angle droit est-il codé sur la figure ?', dr ? OUI : NON, [OUI, NON], { aide: 'Cherche le petit carré.', pourquoi: dr ? `Le petit carré code un angle droit en $${N[2]}$.` : 'Il n’y a pas de petit carré sur la figure.' }), fin], seul: [{ ...fin, q: 'Choisis la bonne réponse.' }],
+    copie: { q: ['Le triangle n’a pas de côtés de même longueur ni d’angle droit.', box(`$${N}$ est un triangle quelconque.`)], i: [eg, box(`$${N}$ est isocèle en $${N[2]}$.`)], e: [eg, box(`$${N}$ est équilatéral.`)], r: [`L’angle ${ang(angN(N, 2))} est droit.`, box(`$${N}$ est rectangle en $${N[2]}$.`)], ri: [eg, `L’angle ${ang(angN(N, 2))} est droit.`, box(`$${N}$ est rectangle et isocèle en $${N[2]}$.`)] }[t] };
+}
+function exoVocabulaire(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), i = ex ? 0 : R(0, 2), S = N[i], X = N[(i + 1) % 3], Y = N[(i + 2) % 3], a = ex ? 70 : pick([68, 74, 52, 44]);
+  const c = [`$${S}${X}$ et $${S}${Y}$`, `$${X}${S}$ et $${X}${Y}$`, `$${Y}${S}$ et $${Y}${X}$`], base = [`$[${X}${Y}]$`, `$[${S}${X}]$`, `$[${S}${Y}]$`], A = [0, 1, 2].map(j => ang(angN(N, (i + j) % 3))), g = [`${A[1]} et ${A[2]}`, `${A[0]} et ${A[1]}`, `${A[0]} et ${A[2]}`];
+  const q1 = Qc('Quel est le sommet principal de ce triangle ?', `$${S}$`, [...N].map(l => `$${l}$`), { aide: `C’est la lettre qui suit « isocèle en ».`, pourquoi: `« Isocèle en $${S}$ » veut dire que $${S}$ est le sommet principal.` });
+  const q2 = Qc('Quels sont les deux côtés de même longueur ?', c[0], shuffle(c), { aide: 'Ce sont les deux côtés qui partent du sommet principal.', pourquoi: `Ils partent de $${S}$, donc $${S}${X} = ${S}${Y}$.` });
+  const q3 = Qc('Quelle est la base de ce triangle ?', base[0], shuffle(base), { aide: 'C’est le côté opposé au sommet principal.', pourquoi: `La base est le côté qui ne contient pas $${S}$.`, defaut: 'La base est le côté opposé au sommet principal.' });
+  const q4 = Qc('Quels sont les deux angles à la base ?', g[0], shuffle(g), { aide: `Leurs sommets sont les extrémités de la base.`, pourquoi: `Leurs sommets sont $${X}$ et $${Y}$, les extrémités de la base. Ils ont la même mesure.`, defaut: 'Les sommets des angles à la base sont les extrémités de la base.' });
+  return { cle: ['v' + N + i], enonce: `<p>Le triangle $${N}$ est isocèle en $${S}$.</p>${figTri(S + X + Y, 180 - 2 * a, a, { rot: ex ? 235 : sens() + R(0, 90) })}`, etapes: [q1, q2, q3, q4], seul: [q2, q3, q4],
+    copie: [`$${N}$ est isocèle en $${S}$,`, box(`donc $${S}${X} = ${S}${Y}$.`), `Sa base est $${base[0].slice(1, -1)}$.`, box(`Donc ${A[1]} $=$ ${A[2]}.`)] };
+}
+
+/* ---------- 2. Somme des angles ---------- */
+const verif = (...t) => ['Vérification', `$${t.map(num).join(' + ')} = 180$`];
+function exoTroisieme(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), i = ex ? 0 : R(0, 2); let a, b, c;
+  do { [a, b] = ex ? [65, 45] : [R(28, 105), R(28, 85)]; c = 180 - a - b; } while (c < 28 || a === b || a === c || b === c || [a, b, c].includes(90));
+  const X = angN(N, i), Y = angN(N, (i + 1) % 3), Z = angN(N, (i + 2) % 3), s = a + b;
+  const q1 = Qn(`Calcule la somme des deux angles connus : $${a} + ${b}$.`, s, { aide: 'Ajoute les deux mesures écrites sur la figure.', pourquoi: `$${a} + ${b} = ${s}$` });
+  const q2 = Qn(`Quelle est la mesure de l’angle ${ang(Z)}, en degrés ?`, c, { aide: `Les trois angles font $180$° en tout. Calcule $180 - ${s}$.`, erreurs: [[s, 'Tu as donné la somme des deux angles connus. Il reste à la soustraire de $180$.'], [360 - s, 'La somme des angles d’un triangle est $180$°, pas $360$°.']], defaut: 'Ajoute les deux angles connus, puis soustrais le résultat de $180$.', pourquoi: `$180 - ${s} = ${c}$` });
+  return { cle: [cleA(a, b, c)], enonce: `<p>Dans le triangle $${N}$, on sait que ${vaut(X, a)} et ${vaut(Y, b)}. Calcule la mesure de l’angle ${ang(Z)}.</p>${figTri(N[i] + N[(i + 1) % 3] + N[(i + 2) % 3], a, b, { rot: ex ? 0 : sens(), angles: { [X]: a + '°', [Y]: b + '°', [Z]: '?' } })}`,
+    etapes: [Qc('Quelle propriété utilises-tu ?', P180, [PEQU, P180, PISO], { aide: 'On connaît deux angles du triangle et on cherche le troisième.', pourquoi: 'Cette propriété est vraie dans tous les triangles.', defaut: 'L’énoncé ne dit pas que le triangle est particulier.' }), q1, q2], seul: [q2],
+    copie: [`${ang(X)} $+$ ${ang(Y)} $+$ ${ang(Z)} $= 180$°`, `$${a} + ${b} = ${s}$`, `$180 - ${s} = ${c}$`, box(`Donc ${vaut(Z, c)}.`), ...verif(a, b, c)] };
+}
+function exoPossible(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), e = ex ? 10 : pick([0, 0, -20, -10, -5, 5, 10, 20]); let a, b, c;
+  do { [a, b] = ex ? [75, 50] : [R(25, 100), R(25, 90)]; c = 180 - a - b; } while (c < 30);
+  const f = c + e, s = 180 + e, ok = !e, [X, Y, Z] = [0, 1, 2].map(i => angN(N, i)), o = ['Oui, ce triangle existe.', 'Non, ce triangle n’existe pas.'];
+  const q1 = Qn('Calcule la somme des trois mesures.', s, { aide: `Calcule $${a} + ${b} + ${f}$.`, pourquoi: `$${a} + ${b} + ${f} = ${s}$` });
+  const q2 = Qc(`Peut-on tracer le triangle $${N}$ avec ces trois angles ?`, o[+!ok], o, { aide: 'Compare la somme avec $180$.', pourquoi: ok ? 'La somme est égale à $180$°.' : `La somme est $${s}$°. Elle devrait être égale à $180$°.`, defaut: 'Calcule la somme des trois mesures et compare-la avec $180$.' });
+  const q3 = Qn(`On garde ${vaut(X, a)} et ${vaut(Y, b)}. Quelle mesure faut-il donner à l’angle ${ang(Z)}, en degrés, pour que le triangle existe ?`, c, { aide: `Calcule $180 - ${a + b}$.`, erreurs: [[f, 'C’est la mesure de l’énoncé. Elle ne convient pas.']], pourquoi: `$${a} + ${b} = ${a + b}$ et $180 - ${a + b} = ${c}$.` });
+  const t = ok ? [q2] : [q2, q3];
+  return { cle: [cleA(a, b, c), cleA(a, b, f)], enonce: `<p>On voudrait tracer un triangle $${N}$ avec ${vaut(X, a)}, ${vaut(Y, b)} et ${vaut(Z, f)}. Est-ce possible ?</p>`, etapes: [q1, ...t],
+    /* en autonomie, on ne montre pas la réponse par le nombre de questions */
+    seul: [{ ...q1 }, q2], copie: [`$${a} + ${b} + ${f} = ${s}$`, ok ? 'La somme est égale à $180$°.' : 'La somme n’est pas égale à $180$°.', box(ok ? `Le triangle $${N}$ existe.` : `Le triangle $${N}$ n’existe pas.`)] };
+}
+
+/* ---------- 3. Angles des triangles particuliers ---------- */
+function exoRectangle(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), i = ex ? 0 : R(0, 2); let a = ex ? 35 : R(18, 72); if (a === 45) a = 41;
+  const b = 90 - a, S = N[i], D = angN(N, i), X = angN(N, (i + 1) % 3), Y = angN(N, (i + 2) % 3);
+  const q = Qn(`Quelle est la mesure de l’angle ${ang(Y)}, en degrés ?`, b, { aide: `Calcule $90 - ${a}$.`, erreurs: [[180 - a, 'Tu as oublié l’angle droit, qui mesure $90$°.']], defaut: 'Les deux angles aigus font $90$° à eux deux.', pourquoi: `$90 - ${a} = ${b}$` });
+  return { cle: [cleA(a, b, 90)], enonce: `<p>Le triangle $${N}$ est rectangle en $${S}$ et ${vaut(X, a)}. Calcule la mesure de l’angle ${ang(Y)}.</p>${figTri(S + N[(i + 1) % 3] + N[(i + 2) % 3], 90, a, { rot: ex ? 0 : sens(), droits: [D], angles: { [X]: a + '°', [Y]: '?' } })}`,
+    etapes: [Qn(`Combien mesure l’angle ${ang(D)}, en degrés ?`, 90, { aide: 'Le petit carré code un angle droit.', pourquoi: `Le triangle est rectangle en $${S}$, donc l’angle ${ang(D)} est droit.` }), Qn('Il reste deux angles aigus. Combien mesurent-ils à eux deux, en degrés ?', 90, { aide: 'Calcule $180 - 90$.', erreurs: [[180, 'C’est la somme des trois angles. Enlève l’angle droit.']], pourquoi: '$180 - 90 = 90$' }), q], seul: [q],
+    copie: [`$${N}$ est rectangle en $${S}$,`, `donc ${ang(X)} $+$ ${ang(Y)} $= 90$°.`, `$90 - ${a} = ${b}$`, box(`Donc ${vaut(Y, b)}.`), ...verif(90, a, b)] };
+}
+function exoIsocele(sommet, ex) {
+  const N = ex ? 'ABC' : pick(NOMS), i = ex ? 0 : R(0, 2), b = ex ? (sommet ? 70 : 50) : pick([R(28, 58), R(62, 76)].filter(v => v !== 45)) || 52, s = 180 - 2 * b;
+  const S = N[i], X = N[(i + 1) % 3], Y = N[(i + 2) % 3], A = angN(N, i), B = angN(N, (i + 1) % 3), C = angN(N, (i + 2) % 3);
+  const donne = sommet ? A : B, intro = `<p>Le triangle $${N}$ est isocèle en $${S}$ et ${vaut(donne, sommet ? s : b)}. Calcule ${sommet ? `la mesure des angles ${ang(B)} et ${ang(C)}` : `les mesures des angles ${ang(C)} et ${ang(A)}`}.</p>`;
+  const fig = figTri(S + X + Y, s, b, { rot: ex ? 235 + (50 - b) + (sommet ? 20 : 0) : sens() + R(0, 90), cod: [[S + X, 2], [S + Y, 2]], angles: sommet ? { [A]: s + '°', [B]: '?', [C]: '?' } : { [B]: b + '°', [C]: '?', [A]: '?' } });
+  const o = [`${ang(B)} et ${ang(C)}`, `${ang(A)} et ${ang(B)}`, `${ang(A)} et ${ang(C)}`];
+  const q0 = Qc('Quels sont les deux angles de même mesure ?', o[0], shuffle(o), { aide: `Ce sont les angles à la base. Le sommet principal est $${S}$.`, pourquoi: `La base est $[${X}${Y}]$. Les angles à la base ont la même mesure.` });
+  if (sommet) {
+    const r = 180 - s, q1 = Qn('Combien mesurent les deux angles à la base à eux deux, en degrés ?', r, { aide: `Calcule $180 - ${s}$.`, pourquoi: `$180 - ${s} = ${r}$` });
+    const q2 = Qn(`Quelle est la mesure de l’angle ${ang(B)}, en degrés ?`, b, { aide: 'Partage le résultat en deux parts égales.', erreurs: [[r, 'C’est la somme des deux angles à la base. Il reste à partager en deux.'], [s, `L’angle ${ang(A)} n’est pas un angle à la base.`]], pourquoi: `$${r} ÷ 2 = ${b}$. L’angle ${ang(C)} mesure aussi $${b}$°.` });
+    return { cle: [cleA(s, b, b)], enonce: intro + fig, etapes: [q0, q1, q2], seul: [q2], copie: [`$${N}$ est isocèle en $${S}$, donc ${ang(B)} $=$ ${ang(C)}.`, `$180 - ${s} = ${r}$`, `$${r} ÷ 2 = ${b}$`, box(`Donc ${ang(B)} $=$ ${ang(C)} $= ${b}$°.`), ...verif(s, b, b)] };
+  }
+  const q1 = Qn(`Quelle est la mesure de l’angle ${ang(C)}, en degrés ?`, b, { aide: `Il a la même mesure que l’angle ${ang(B)}.`, erreurs: [[s, `C’est la mesure de l’angle ${ang(A)}.`]], pourquoi: `Les deux angles à la base ont la même mesure, donc ${vaut(C, b)}.` });
+  const q2 = Qn(`Quelle est la mesure de l’angle ${ang(A)}, en degrés ?`, s, { aide: `Ajoute les deux angles à la base, puis soustrais le résultat de $180$.`, erreurs: [[180 - b, 'Tu as enlevé un seul angle à la base. Il y en a deux.'], [b, 'Le sommet principal n’est pas un angle à la base.'], [2 * b, 'C’est la somme des deux angles à la base. Il reste à la soustraire de $180$.']], pourquoi: `$${b} + ${b} = ${2 * b}$ et $180 - ${2 * b} = ${s}$.` });
+  return { cle: [cleA(s, b, b)], enonce: intro + fig, etapes: [q0, q1, q2], seul: [q1, q2], copie: [`$${N}$ est isocèle en $${S}$,`, box(`donc ${ang(C)} $=$ ${ang(B)} $= ${b}$°.`), `$${b} + ${b} = ${2 * b}$`, `$180 - ${2 * b} = ${s}$`, box(`Donc ${vaut(A, s)}.`), ...verif(b, b, s)] };
+}
+function exoNatureAngles(ex) {
+  const t = ex ? 'i' : pick(['q', 'i', 'i', 'e', 'r', 'ri']), N = ex ? 'ABC' : pick(NOMS); let a, b, c;
+  if (t === 'q') do { a = R(35, 80); b = R(35, 80); c = 180 - a - b; } while ([a, b, c].includes(90) || a === b || a === c || b === c || c < 30);
+  else if (t === 'i') { b = ex ? 40 : pick([R(35, 44), R(46, 58), R(62, 72)]); a = ex ? 100 : 180 - 2 * b; if (!ex && chance(.4)) a = b; c = 180 - a - b; }
+  else if (t === 'e') a = b = c = 60;
+  else if (t === 'r') { a = pick([R(20, 44), R(46, 70)]); b = chance(.5) ? 90 - a : 90; c = 180 - a - b; }
+  else { a = 45; b = pick([45, 90]); c = 180 - a - b; }
+  const [X, Y, Z] = [0, 1, 2].map(i => angN(N, i)), T = [a, b, c];
+  const q1 = Qn(`Quelle est la mesure de l’angle ${ang(Z)}, en degrés ?`, c, { aide: `Calcule $${a} + ${b}$, puis soustrais le résultat de $180$.`, erreurs: [[a + b, 'Tu as donné la somme des deux angles connus.']], pourquoi: `$${a} + ${b} = ${a + b}$ et $180 - ${a + b} = ${c}$.` });
+  const raison = { q: 'Les trois angles sont différents et aucun n’est droit.', i: 'Deux angles ont la même mesure.', e: 'Les trois angles mesurent $60$°.', r: 'Un angle mesure $90$°.', ri: 'Un angle mesure $90$° et les deux autres ont la même mesure.' }[t];
+  const q2 = Qc(`Quelle est la nature du triangle $${N}$ ?`, NATURES[t], TOUTES, { aide: 'Y a-t-il un angle de $90$° ? Y a-t-il des angles de même mesure ?', pourquoi: raison, defaut: 'Regarde les trois mesures : cherche $90$°, puis des mesures égales.' });
+  const k = t === 'i' ? T.findIndex((v, i) => T.filter(w => w === v).length === 1) : T.indexOf(90);
+  return { cle: [cleA(...T)], enonce: `<p>Dans le triangle $${N}$, on sait que ${vaut(X, a)} et ${vaut(Y, b)}. Quelle est la nature de ce triangle ? Choisis la réponse la plus précise.</p>`, etapes: [q1, q2], seul: [q1, q2],
+    copie: [`$${a} + ${b} = ${a + b}$`, `$180 - ${a + b} = ${c}$`, `Donc ${vaut(Z, c)}.`, raison, box({ q: `$${N}$ est un triangle quelconque.`, i: `$${N}$ est isocèle en $${N[k]}$.`, e: `$${N}$ est équilatéral.`, r: `$${N}$ est rectangle en $${N[k]}$.`, ri: `$${N}$ est rectangle et isocèle en $${N[k]}$.` }[t])] };
+}
+
+/* ---------- 4. Trois longueurs ---------- */
+const T1 = 'Oui, on peut le construire.', T2 = 'Non, il n’existe pas.', T3 = 'Les trois points sont alignés : le triangle est aplati.';
+function exoExiste(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), cas = ex ? 'non' : pick(['oui', 'oui', 'non', 'non', 'plat']), d = ex || chance(.5) ? 1 : 10; let a, b, g;
+  if (ex) [a, b, g] = [3, 4, 9];
+  else do { a = R(2 * d, 8 * d) / d; b = R(2 * d, 8 * d) / d; g = cas === 'plat' ? fix(a + b) : cas === 'non' ? fix(a + b + R(1, 3 * (d === 10 ? 5 : 1)) / d) : fix(a + b - R(1, 2 * (d === 10 ? 8 : 1)) / d); } while (g <= Math.max(a, b) || a === b);
+  const s = fix(a + b), [p, q, r] = ex ? [0, 1, 2] : shuffle([0, 1, 2]), C = [N[0] + N[1], N[1] + N[2], N[2] + N[0]], L = {}; L[C[p]] = g; L[C[q]] = a; L[C[r]] = b;
+  /* noms de la figure : le plus grand côté est horizontal, le côté de longueur b part de la gauche */
+  const tete = [...N].find(l => !C[p].includes(l)), gauche = [...C[p]].find(l => C[r].includes(l)), F = gauche + [...C[p]].find(l => l !== gauche) + tete;
+  const dessin = figArcs(F, g, b, a), signe = s > g ? '>' : s < g ? '<' : '=', rep = { oui: T1, non: T2, plat: T3 }[cas];
+  const q1 = Qc('Quel est le plus grand côté ?', `$${C[p]}$`, C.map(c => `$${c}$`), { aide: 'Compare les trois longueurs.', pourquoi: `$${C[p]} = ${num(g)}$ cm est la plus grande longueur.` });
+  const q2 = Qn('Calcule la somme des longueurs des deux autres côtés, en cm.', s, { aide: `Calcule $${num(a)} + ${num(b)}$.`, erreurs: [[fix(a + b + g), 'Tu as ajouté les trois longueurs. Ajoute seulement les deux plus petites.']], pourquoi: `$${C[q]} + ${C[r]} = ${num(a)} + ${num(b)} = ${num(s)}$ cm` });
+  const q3 = Qc(`Peut-on construire le triangle $${N}$ ?`, rep, [T1, T2, T3], { aide: `Compare $${num(s)}$ et $${num(g)}$.`, defaut: 'Ajoute les deux plus petites longueurs et compare avec la plus grande.', pourquoi: { oui: `$${num(s)} > ${num(g)}$ : les deux arcs se coupent.`, non: `$${num(s)} < ${num(g)}$ : les deux arcs ne se coupent pas.`, plat: `$${num(s)} = ${num(g)}$ : le point $${tete}$ est sur le segment $[${C[p]}]$.` }[cas] + dessin });
+  return { cle: [cleL(a, b, g)], enonce: `<p>On voudrait construire un triangle $${N}$ avec ${C.map(c => `$${c} = ${num(L[c])}$ cm`).join(', ').replace(/, ([^,]*)$/, ' et $1')}. Est-ce possible ?</p>`, etapes: [q1, q2, q3], seul: [q2, q3],
+    copie: [`Le plus grand côté est $[${C[p]}]$ : $${C[p]} = ${num(g)}$ cm.`, `$${C[q]} + ${C[r]} = ${num(a)} + ${num(b)} = ${num(s)}$ cm`, `$${num(s)} ${signe} ${num(g)}$`, box({ oui: `Le triangle $${N}$ existe.`, non: `Le triangle $${N}$ n’existe pas.`, plat: `$${tete}$ est sur le segment $[${C[p]}]$.` }[cas])] };
+}
+function exoTroisiemeCote(ex) {
+  let a, b, petit, bon;
+  do { a = ex ? 3 : R(3, 8); b = ex ? 7 : R(a + 2, a + 6); petit = ex ? 2 : R(1, b - a - 1); bon = ex ? 5 : R(b - a + 1, a + b - 1); } while (bon === a || bon === b || petit === a);
+  const s = a + b, grand = s + (ex ? 2 : R(1, 4)), objet = ex ? 'baguettes' : pick(['baguettes', 'pailles', 'tiges']);
+  const o = [petit, bon, s, grand].map(v => `$${v}$ cm`), rep = `$${bon}$ cm`, m = Math.max(bon, b), n = Math.min(bon, b);
+  const fin = Qc(`Quelle longueur convient pour la troisième ${objet.slice(0, -1)} ?`, rep, o, { aide: 'Pour chaque longueur, compare le plus grand côté avec la somme des deux autres.', defaut: 'Vérifie : le plus grand côté doit être plus petit que la somme des deux autres.', pourquoi: `Avec $${bon}$ cm, le plus grand côté mesure $${m}$ cm et $${a} + ${n} = ${a + n}$. Comme $${a + n} > ${m}$, le triangle existe.` });
+  return { cle: ['l' + a + '-' + b], enonce: `<p>Avec trois ${objet}, on veut former un vrai triangle. La première mesure $${a}$ cm et la deuxième mesure $${b}$ cm. On cherche la longueur de la troisième parmi : ${o.join(', ')}.</p>`, etapes: [
+    Qn('Calcule la somme des deux longueurs connues, en cm.', s, { aide: `Calcule $${a} + ${b}$.`, pourquoi: `$${a} + ${b} = ${s}$. La troisième longueur doit être plus petite que $${s}$ cm. Les longueurs $${s}$ cm et $${grand}$ cm ne conviennent pas.` }),
+    Qn(`On essaie $${petit}$ cm. Le plus grand côté est alors $${b}$ cm. Calcule la somme des deux autres côtés, en cm.`, a + petit, { aide: `Calcule $${a} + ${petit}$.`, pourquoi: `$${a} + ${petit} = ${a + petit}$ et $${a + petit} < ${b}$. La longueur $${petit}$ cm ne convient pas : elle est trop petite.` }), fin], seul: [fin],
+    copie: [`Avec $${grand}$ cm : $${a} + ${b} = ${s}$ et $${s} < ${grand}$, le triangle n’existe pas.`, `Avec $${s}$ cm : $${a} + ${b} = ${s}$, le triangle est aplati.`, `Avec $${petit}$ cm : $${a} + ${petit} = ${a + petit}$ et $${a + petit} < ${b}$, le triangle n’existe pas.`, `Avec $${bon}$ cm : $${a} + ${n} = ${a + n}$ et $${a + n} > ${m}$, le triangle existe.`, box(`La troisième ${objet.slice(0, -1)} mesure $${bon}$ cm.`)] };
+}
+
+/* ---------- 5. Problèmes ---------- */
+const figExterieur = (a, b, angles) => { const p = parAngles('BCA', b, 180 - a - b); p.D = [1.75, 0]; return figP({ pts: p, plein: ['BCA'], segs: ['CD'], angles, w: 380, titre: 'Triangle ABC et point D aligné avec B et C' }); };
+function exoAligne(ex) {
+  const inv = !ex && chance(.5); let a, b, c;
+  do { [a, b] = ex ? [75, 40] : [R(35, 85), R(35, 80)]; c = 180 - a - b; } while (c < 40 || c === 90);
+  const e = 180 - c, qC = inv ? Qn(`Quelle est la mesure de l’angle ${ang('ACB')}, en degrés ?`, c, { aide: `Les angles ${ang('ACB')} et ${ang('ACD')} forment un angle plat. Calcule $180 - ${e}$.`, pourquoi: `$180 - ${e} = ${c}$` })
+    : Qn(`Quelle est la mesure de l’angle ${ang('ACB')}, en degrés ?`, c, { aide: 'Utilise la somme des angles du triangle $ABC$.', erreurs: [[a + b, 'Tu as donné la somme des deux angles connus.']], pourquoi: `$${a} + ${b} = ${a + b}$ et $180 - ${a + b} = ${c}$.` });
+  const qS = Qc(`Que peux-tu dire des angles ${ang('ACB')} et ${ang('ACD')} ?`, 'Ils sont supplémentaires.', ['Ils sont complémentaires.', 'Ils sont supplémentaires.', 'Ils ont toujours la même mesure.'], { aide: 'Les points $B$, $C$ et $D$ sont alignés.', pourquoi: 'Ils forment un angle plat : la somme de leurs mesures est égale à $180$°.' });
+  const qF = inv ? Qn(`Quelle est la mesure de l’angle ${ang('BAC')}, en degrés ?`, a, { aide: `Utilise la somme des angles du triangle $ABC$.`, erreurs: [[b + c, 'Tu as donné la somme des deux angles connus.']], pourquoi: `$${b} + ${c} = ${b + c}$ et $180 - ${b + c} = ${a}$.` })
+    : Qn(`Quelle est la mesure de l’angle ${ang('ACD')}, en degrés ?`, e, { aide: `Calcule $180 - ${c}$.`, erreurs: [[c, `C’est la mesure de l’angle ${ang('ACB')}.`]], pourquoi: `$180 - ${c} = ${e}$` });
+  const f = inv ? { ACD: e + '°', ABC: b + '°', BAC: '?' } : { BAC: a + '°', ABC: b + '°', ACD: '?' };
+  return { cle: [cleA(a, b, c)], enonce: `<p>Les points $B$, $C$ et $D$ sont alignés. On sait que ${inv ? `${vaut('ACD', e)} et ${vaut('ABC', b)}. Calcule la mesure de l’angle ${ang('BAC')}` : `${vaut('BAC', a)} et ${vaut('ABC', b)}. Calcule la mesure de l’angle ${ang('ACD')}`}.</p>${figExterieur(a, b, f)}`,
+    etapes: inv ? [qS, qC, qF] : [qC, qS, qF], seul: [qC, qF],
+    copie: inv ? [`${ang('ACB')} et ${ang('ACD')} sont supplémentaires.`, `$180 - ${e} = ${c}$`, box(`Donc ${vaut('ACB', c)}.`), 'Dans le triangle $ABC$ :', `$${b} + ${c} = ${b + c}$`, `$180 - ${b + c} = ${a}$`, box(`Donc ${vaut('BAC', a)}.`)]
+      : ['Dans le triangle $ABC$ :', `$${a} + ${b} = ${a + b}$`, `$180 - ${a + b} = ${c}$`, box(`Donc ${vaut('ACB', c)}.`), `${ang('ACB')} et ${ang('ACD')} sont supplémentaires.`, `$180 - ${c} = ${e}$`, box(`Donc ${vaut('ACD', e)}.`)] };
+}
+function exoDeuxTriangles(ex) {
+  let a, b, d; do { [a, b] = ex ? [30, 50] : [R(25, 60), R(30, 75)]; d = a + b; } while (d % 2 || d < 66 || d > 116 || d === 90 || d === 60);
+  const c = 180 - d, x = c / 2, D = [0, 0], A = V.dir(d).map((v, i) => i ? -v : v), k = Math.sin(rad(a)) / Math.sin(rad(b));
+  const fig = figP({ pts: { A, B: [-k, 0], C: [1, 0], D }, plein: ['ABC'], segs: ['AD'], cod: [['AD', 2], ['DC', 2]], angles: { ABD: b + '°', BAD: a + '°', DAC: '?' }, vers: { D: [0, 1] }, w: 380, titre: 'Triangle ABC partagé par le segment [AD]' });
+  const q1 = Qn(`Dans le triangle $ABD$, quelle est la mesure de l’angle ${ang('ADB')}, en degrés ?`, c, { aide: `On connaît deux angles du triangle $ABD$ : $${a}$° et $${b}$°.`, erreurs: [[d, 'Tu as donné la somme des deux angles connus.']], pourquoi: `$${a} + ${b} = ${d}$ et $180 - ${d} = ${c}$.` });
+  const q2 = Qn(`Quelle est la mesure de l’angle ${ang('ADC')}, en degrés ?`, d, { aide: `Les points $B$, $D$ et $C$ sont alignés. Les angles ${ang('ADB')} et ${ang('ADC')} sont supplémentaires.`, erreurs: [[c, `C’est la mesure de l’angle ${ang('ADB')}.`]], pourquoi: `$180 - ${c} = ${d}$` });
+  const q3 = Qc('Quelle est la nature du triangle $ADC$ ?', 'Il est isocèle en $D$.', ['Il est isocèle en $A$.', 'Il est isocèle en $D$.', 'Il est équilatéral.'], { aide: 'Regarde le codage des segments $[AD]$ et $[DC]$.', pourquoi: 'Le codage indique que $DA = DC$.' });
+  const q4 = Qn(`Quelle est la mesure de l’angle ${ang('DAC')}, en degrés ?`, x, { aide: `Les angles ${ang('DAC')} et ${ang('DCA')} ont la même mesure. Calcule $180 - ${d}$, puis partage en deux.`, erreurs: [[c, 'C’est la somme des deux angles à la base. Il reste à partager en deux.']], pourquoi: `$180 - ${d} = ${c}$ et $${c} ÷ 2 = ${num(x)}$.` });
+  return { cle: [cleA(a, b, c), cleA(d, x, x)], enonce: `<p>Le point $D$ est sur le segment $[BC]$ et $DA = DC$. On sait que ${vaut('BAD', a)} et ${vaut('ABD', b)}. Calcule la mesure de l’angle ${ang('DAC')}.</p>${fig}`, etapes: [q1, q2, q3, q4], seul: [q1, q2, q4],
+    copie: ['Dans le triangle $ABD$ :', `$${a} + ${b} = ${d}$`, `$180 - ${d} = ${c}$`, box(`Donc ${vaut('ADB', c)}.`), `${ang('ADB')} et ${ang('ADC')} sont supplémentaires.`, `$180 - ${c} = ${d}$`, box(`Donc ${vaut('ADC', d)}.`), '$ADC$ est isocèle en $D$ :', `$180 - ${d} = ${c}$`, `$${c} ÷ 2 = ${num(x)}$`, box(`Donc ${vaut('DAC', x)}.`)] };
+}
+function exoJustifier(ex) {
+  const N = ex ? 'ABC' : pick(NOMS), t = ex ? 'i' : pick(['i', 'e', 'r', 's']), [X, Y, Z] = [0, 1, 2].map(i => angN(N, i)), minus = s => /^[LD]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+  let a = ex ? 55 : R(32, 74), b = R(35, 70); if (a === 45 || a === 60) a++; if (a === b || a + b === 90) b++;
+  const D = { i: [`$${N}$ est un triangle isocèle en $${N[0]}$ et ${vaut(Y, a)}`, PISO, vaut(Z, a), [vaut(X, a), vaut(Z, 180 - a)]], e: [`$${N}$ est un triangle équilatéral`, PEQU, vaut(X, 60), [vaut(X, 180), vaut(X, 90)]],
+    r: [`$${N}$ est un triangle rectangle en $${N[0]}$ et ${vaut(Y, a)}`, PREC, vaut(Z, 90 - a), [vaut(Z, a), vaut(Z, 180 - a)]], s: [`dans le triangle $${N}$, ${vaut(X, a)} et ${vaut(Y, b)}`, P180, vaut(Z, 180 - a - b), [vaut(Z, a + b), vaut(X, 180 - a - b)]] }[t];
+  const maj = s => /^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s, cible = D[2].split(' $=$')[0];
+  const q1 = Qc('Que mets-tu après « Je sais que » ?', maj(D[0]) + '.', shuffle([maj(D[0]) + '.', D[1], D[2] + '.']), { aide: '« Je sais que » reprend ce que dit l’énoncé.', pourquoi: 'C’est l’information donnée par l’énoncé.', defaut: '« Je sais que » reprend l’énoncé, pas la propriété ni la conclusion.' });
+  const q2 = Qc('Quelle propriété du cours mets-tu après « Or » ?', D[1], shuffle([P180, PISO, PEQU, PREC]), { aide: 'Regarde la nature du triangle dans l’énoncé.', pourquoi: 'La propriété sert de pont entre l’énoncé et la conclusion.', defaut: 'Choisis la propriété qui parle du triangle de l’énoncé.' });
+  const q3 = Qc('Que peux-tu conclure après « Donc » ?', D[2] + '.', shuffle([D[2], ...D[3]]).map(s => s + '.'), { aide: 'Applique la propriété que tu viens de choisir.', pourquoi: { r: `$90 - ${a} = ${90 - a}$`, s: `$${a} + ${b} = ${a + b}$ et $180 - ${a + b} = ${180 - a - b}$.` }[t] || 'J’ai répondu à la question posée.', defaut: 'Relis la propriété et refais le calcul.' });
+  return { cle: [t === 's' ? cleA(a, b, 180 - a - b) : t === 'i' ? cleA(a, a, 180 - 2 * a) : t === 'r' ? cleA(a, 90 - a, 90) : 'e' + N], enonce: `<p>On sait que ${D[0]}. Calcule la mesure de l’angle ${cible} et justifie ta réponse.</p>`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: [`Je sais que ${D[0]}.`, `Or, ${minus(D[1])}`, ...t === 'r' ? [`$90 - ${a} = ${90 - a}$`] : t === 's' ? [`$${a} + ${b} = ${a + b}$`, `$180 - ${a + b} = ${180 - a - b}$`] : [], box(`Donc ${D[2]}.`)] };
+}
+
+/* =====================================================================
+   5. PARTIES DU CHAPITRE ET COURS
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+/* Rien n'est téléchargé avant que l'élève lance le film. */
+const film = (nom, titre, duree) => `<figure class="film"><video controls playsinline preload="none" poster="videos/${nom}.jpg" src="videos/${nom}.mp4" aria-label="Film du cours"></video>
+  <figcaption><b class="absent">Le film n’est pas disponible. Suis les étapes écrites ci-dessous.</b><b>Film : ${titre}</b> (${duree}, avec sous-titres). <span class="credit">Voix de synthèse de M. Boyer.</span><span class="conseil">Sur un téléphone, mets le film en plein écran et tourne l’appareil pour lire les textes.</span></figcaption></figure>`;
+document.addEventListener('error', e => { if (e.target.matches?.('.film video')) e.target.closest('.film').classList.add('indisponible'); }, true);
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const puces = t => `<ul>${t.map(l => `<li>${l}</li>`).join('')}</ul>`;
+
+const PARTIES = [
+  { id: 'par', onglet: 'Triangles particuliers', titre: 'Reconnaître les triangles particuliers', desc: 'Lire le codage d’une figure et connaître le vocabulaire du triangle isocèle.',
+    retenir: 'Un triangle isocèle a deux côtés de même longueur. Un triangle équilatéral a trois côtés de même longueur. Un triangle rectangle a un angle droit.',
+    niveaux: ['Trouver la nature', 'Le triangle isocèle'], gen: (n, ex) => [exoNature, exoVocabulaire][n - 1](ex),
+    cours: () => cadre('Définitions', puces(['Un triangle isocèle est un triangle qui a deux côtés de même longueur.', 'Un triangle équilatéral est un triangle qui a ses trois côtés de même longueur.', 'Un triangle rectangle est un triangle qui a un angle droit.'])) +
+      rang(legende(figTri('ABC', 70, 70, { w: 230, h: 200, cod: [['CA', 2], ['CB', 2]] }), '$ABC$ est isocèle en $C$.'), legende(figTri('DEF', 60, 60, { w: 230, h: 200, cod: [['DE', 1], ['EF', 1], ['FD', 1]] }), '$DEF$ est équilatéral.'), legende(figTri('GHI', 90, 36, { w: 230, h: 200, droits: ['IGH'] }), '$GHI$ est rectangle en $G$.')) +
+      cadre('Vocabulaire du triangle isocèle', puces(['Le sommet principal est le sommet commun aux deux côtés de même longueur.', 'La base est le côté opposé au sommet principal.', 'Les angles à la base sont les deux angles dont les sommets sont les extrémités de la base.'])) +
+      seyes('Exemple', ['$ABC$ est isocèle en $C$.', 'Son sommet principal est $C$ et sa base est $[AB]$.', box('$CA = CB$')]) +
+      attention('Je me fie au codage et aux longueurs, pas à l’aspect de la figure.') },
+  { id: 'som', onglet: 'Somme des angles', titre: 'Utiliser la somme des angles d’un triangle', desc: 'Calculer le troisième angle d’un triangle et dire si un triangle existe.',
+    retenir: P180, niveaux: ['Calculer le troisième angle', 'Ce triangle existe-t-il ?'], gen: (n, ex) => [exoTroisieme, exoPossible][n - 1](ex),
+    cours: () => cadre('Propriété', `<p>${P180}</p>`) +
+      cadre('Je constate', '<p>Je découpe un triangle dans une feuille et je plie ses trois coins pour les amener au même point $H$ du plus grand côté. Les trois angles forment un angle plat.</p>') +
+      cadre('Rappel du chapitre 6', '<p>Un rectangle a deux axes de symétrie : les médiatrices de ses côtés. La symétrie axiale conserve les mesures des angles.</p>') +
+      film('somme-angles-triangle', 'pourquoi la somme des angles d’un triangle est égale à $180$°', '1\u00a0min\u00a050') +
+      cadre('Je démontre avec la symétrie axiale', '<p>Je suis les quatre étapes. Les angles de même couleur ont la même mesure.</p>') +
+      `<div class="figures etapes">${['$[BC]$ est le plus grand côté. La perpendiculaire à $(BC)$ qui passe par $A$ coupe $[BC]$ en $H$. Je trace les rectangles $AHBE$ et $AHCF$.',
+        `La médiatrice de $[BH]$ est un axe de symétrie du rectangle $AHBE$. L’angle ${ang('ABH')} a pour symétrique l’angle ${ang('EHB')}.`,
+        `La médiatrice de $[AH]$ est l’autre axe de symétrie de ce rectangle. L’angle ${ang('BAH')} a pour symétrique l’angle ${ang('EHA')}.`,
+        'Je fais de même avec le rectangle $AHCF$. Tous les angles du triangle $ABC$ se retrouvent en $H$, côte à côte. Ils forment un angle plat : leur somme est $180$°.'].map((t, k) => legende(figDemo(k + 1), `<b>Étape ${k + 1}.</b> ${t}`)).join('')}</div>` +
+      cadre('Méthode : calculer le troisième angle', liste(['J’ajoute les deux angles connus.', 'Je soustrais le résultat de $180$.', 'Je vérifie que la somme des trois angles est égale à $180$.'])) +
+      `<p>Dans le triangle $ABC$, on sait que ${vaut('ABC', 80)} et ${vaut('ACB', 30)}.</p>` + figTri('BCA', 80, 30, { angles: { ABC: '80°', ACB: '30°', BAC: '?' } }) +
+      seyes('Exemple', [`${ang('ABC')} $+$ ${ang('ACB')} $+$ ${ang('BAC')} $= 180$°`, '$80 + 30 = 110$', '$180 - 110 = 70$', box(`Donc ${vaut('BAC', 70)}.`), ...verif(80, 30, 70)]) },
+  { id: 'ang', onglet: 'Angles particuliers', titre: 'Calculer les angles d’un triangle particulier', desc: 'Utiliser les propriétés des triangles rectangle, isocèle et équilatéral.',
+    retenir: `${PREC} ${PISO} ${PEQU}`, niveaux: ['Triangle rectangle', 'Isocèle : un angle à la base est connu', 'Isocèle : l’angle principal est connu', 'Trouver la nature'], gen: (n, ex) => n === 1 ? exoRectangle(ex) : n === 4 ? exoNatureAngles(ex) : exoIsocele(n === 3, ex),
+    cours: () => cadre('Le triangle rectangle', `<p>${PREC}</p>`) + '<p>Le triangle $ABC$ est rectangle en $A$ et l’angle ' + ang('ABC') + ' mesure $40$°.</p>' + figTri('ABC', 90, 40, { droits: ['CAB'], angles: { ABC: '40°', ACB: '?' }, w: 280 }) +
+      seyes('Exemple', ['$90 - 40 = 50$', box(`Donc ${vaut('ACB', 50)}.`)]) +
+      cadre('Le triangle isocèle', `<p>${PISO}</p>`) + cadre('Déjà vu', '<p>Le triangle isocèle a un axe de symétrie : la médiatrice de sa base. Quand je plie le long de cet axe, les deux angles à la base se superposent.</p>') +
+      '<p>Le triangle $DEF$ est isocèle en $D$ et l’angle ' + ang('EDF') + ' mesure $80$°.</p>' + figTri('EFD', 50, 50, { cod: [['DE', 2], ['DF', 2]], angles: { EDF: '80°', DEF: '?', DFE: '?' }, w: 280 }) +
+      seyes('Exemple', ['$180 - 80 = 100$', '$100 ÷ 2 = 50$', box(`Donc ${ang('DEF')} $=$ ${ang('DFE')} $= 50$°.`)]) +
+      cadre('Le triangle équilatéral', `<p>${PEQU}</p><p>Les trois angles ont la même mesure et $180 ÷ 3 = 60$.</p>`) +
+      cadre('Reconnaître un triangle à partir de ses angles', puces(['Si un triangle a deux angles de même mesure, alors il est isocèle.', 'Si un triangle a trois angles de même mesure, alors il est équilatéral.', 'Si un triangle a un angle de $90$°, alors il est rectangle.'])) },
+  { id: 'lon', onglet: 'Trois longueurs', titre: 'Savoir si trois longueurs donnent un triangle', desc: 'Comparer le plus grand côté avec la somme des deux autres.',
+    retenir: 'Je compare le plus grand côté avec la somme des deux autres côtés. Le triangle existe si le plus grand côté est plus petit que cette somme.',
+    niveaux: ['Ce triangle existe-t-il ?', 'Choisir le troisième côté'], gen: (n, ex) => [exoExiste, exoTroisiemeCote][n - 1](ex),
+    cours: () => cadre('Propriété (inégalité triangulaire)', '<p>Dans un triangle, la longueur de chaque côté est plus petite que la somme des longueurs des deux autres côtés.</p>') +
+      cadre('Méthode', liste(['Je cherche le plus grand côté.', 'Je calcule la somme des deux autres côtés.', 'Je compare la somme avec le plus grand côté.'])) +
+      rang(legende(figArcs('ABC', 7, 4, 5), '$4 + 5 = 9$ et $9 > 7$. Les arcs se coupent : le triangle existe.'), legende(figArcs('ABC', 7, 2, 3), '$2 + 3 = 5$ et $5 < 7$. Les arcs ne se coupent pas : le triangle n’existe pas.'), legende(figArcs('ABC', 7, 3, 4), '$3 + 4 = 7$. Le point $C$ est sur $[AB]$ : le triangle est aplati.')) +
+      seyes('Exemple', ['$AB = 7$ cm, $BC = 3$ cm et $AC = 2$ cm.', 'Le plus grand côté est $[AB]$ : $AB = 7$ cm.', '$BC + AC = 3 + 2 = 5$ cm', '$5 < 7$', box('Le triangle $ABC$ n’existe pas.')]) },
+  { id: 'pro', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Enchaîner plusieurs étapes et justifier une réponse.',
+    retenir: 'Je repère d’abord un triangle dont je connais deux angles. Je note chaque angle trouvé sur la figure.',
+    niveaux: ['Avec des points alignés', 'Avec deux triangles', 'Justifier'], gen: (n, ex) => [exoAligne, exoDeuxTriangles, exoJustifier][n - 1](ex),
+    cours: () => cadre('Méthode : un problème à plusieurs étapes', liste(['Je reporte sur la figure les angles connus.', 'Je cherche un triangle dont je connais deux angles, ou un triangle particulier.', 'Je calcule un angle et je l’écris sur la figure.', 'Je recommence jusqu’à l’angle demandé.'])) +
+      cadre('Rappel du chapitre 4', puces(['Deux angles supplémentaires ont des mesures dont la somme est égale à $180$°.', 'Deux angles opposés par le sommet ont la même mesure.'])) +
+      '<p>Le triangle $ABC$ est isocèle en $A$ et l’angle ' + ang('ABC') + ' mesure $65$°.</p>' +
+      seyes('Justifier', [`Je sais que $ABC$ est isocèle en $A$ et ${vaut('ABC', 65)}.`, 'Or, dans un triangle isocèle, les deux angles à la base ont la même mesure.', box(`Donc ${vaut('ACB', 65)}.`)]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VRAI = 'Vrai', FAUX = 'Faux';
+const figToit = (() => { const t = Math.tan(rad(33)); return figP({ pts: { B: [-1, 0], C: [1, 0], A: [0, t], H: [0, 0] }, plein: ['ABC'], segs: ['AH'], cod: [['AB', 2], ['AC', 2]], droits: ['AHB'], angles: { ABC: '33°' }, vers: { H: [0, 1] }, w: 400, titre: 'Triangle ABC isocèle en A et segment [AH]' }); })();
+/* O est l'intersection de [AC] et [BD] ; OAB = 52°, OBA = 62°, OC = OD */
+const figPapillon = (() => { const oa = Math.sin(rad(62)) / Math.sin(rad(66)), ob = Math.sin(rad(52)) / Math.sin(rad(66)), A = [0, 0], B = [0, -1], O = [oa * Math.sin(rad(52)), -oa * Math.cos(rad(52))], loin = (P, l) => { const u = V.unit(V.moins(O, P)); return V.plus(O, u, l); }; return figP({ pts: { A, B, O, C: loin(A, 1.05), D: loin(B, 1.05) }, plein: ['OAB', 'OCD'], cod: [['OC', 2], ['OD', 2]], angles: { OAB: '52°', OBA: '62°', OCD: '?' }, vers: { O: [0, -1] }, w: 400, h: 260, titre: 'Deux triangles OAB et OCD' }); })();
+const existe = q => Qc(q, '', [T1, T2, T3]);
+const DS = {
+  A: [
+    { titre: 'Triangles particuliers', intro: '<p>Pour la nature d’un triangle, choisis la réponse la plus précise.</p>', qs: [
+      pt(1, Qc(`Quelle est la nature du triangle $PQR$ ?${figTri('PQR', 60, 60, { rot: 20, cod: [['PQ', 1], ['QR', 1], ['RP', 1]], w: 250, h: 210 })}`, NATURES.e, TOUTES), ['$PQ = QR = RP$', box('$PQR$ est équilatéral.')]),
+      pt(1, Qc(`Quelle est la nature du triangle $UVW$ ?${figTri('UVW', 45, 45, { rot: 160, cod: [['WU', 2], ['WV', 2]], droits: ['UWV'], w: 270, h: 210 })}`, NATURES.ri, TOUTES), ['$WU = WV$ et l’angle ' + ang('UWV') + ' est droit.', box('$UVW$ est rectangle et isocèle en $W$.')]),
+      pt(1, Qc('Le triangle $XYZ$ est isocèle en $Y$. Quelle est sa base ?', '$[XZ]$', ['$[XY]$', '$[YZ]$', '$[XZ]$']), ['La base est le côté opposé au sommet principal $Y$.', box('La base est $[XZ]$.')])] },
+    { titre: 'Calculer des angles', intro: '<p>Pour chaque triangle, calcule la mesure demandée. Écris tes calculs.</p>', qs: [
+      pt(1, Qn(`Calcule la mesure de l’angle ${ang('BAC')}, en degrés.${figTri('BCA', 47, 71, { angles: { ABC: '47°', ACB: '71°', BAC: '?' }, w: 280 })}`, 62), ['$47 + 71 = 118$', '$180 - 118 = 62$', box(`Donc ${vaut('BAC', 62)}.`)]),
+      pt(1, Qn(`Le triangle $DEF$ est rectangle en $D$. Calcule la mesure de l’angle ${ang('DFE')}, en degrés.${figTri('DEF', 90, 27, { rot: 12, droits: ['FDE'], angles: { DEF: '27°', DFE: '?' }, w: 300 })}`, 63), ['$90 - 27 = 63$', box(`Donc ${vaut('DFE', 63)}.`)]),
+      pt(1.5, Qn(`Le triangle $GHI$ est isocèle en $G$. Calcule la mesure de l’angle ${ang('HGI')}, en degrés.${figTri('HIG', 74, 74, { cod: [['GH', 2], ['GI', 2]], angles: { GHI: '74°', HGI: '?' }, w: 280, h: 270 })}`, 32), [`$GHI$ est isocèle en $G$, donc ${ang('GIH')} $=$ ${ang('GHI')} $= 74$°.`, '$74 + 74 = 148$', '$180 - 148 = 32$', box(`Donc ${vaut('HGI', 32)}.`)]),
+      pt(1.5, Qn(`Le triangle $JKL$ est isocèle en $K$. Calcule la mesure de l’angle ${ang('KJL')}, en degrés.${figTri('JLK', 71, 71, { rot: 175, cod: [['KJ', 2], ['KL', 2]], angles: { JKL: '38°', KJL: '?' }, w: 280, h: 270 })}`, 71), [`$JKL$ est isocèle en $K$, donc ${ang('KJL')} $=$ ${ang('KLJ')}.`, '$180 - 38 = 142$', '$142 ÷ 2 = 71$', box(`Donc ${vaut('KJL', 71)}.`)])] },
+    { titre: 'Trois longueurs', intro: '<p>Peut-on construire les triangles suivants ? Justifie sur ta feuille.</p>', qs: [
+      pt(1, { ...existe('$AB = 8,7$ cm, $BC = 4,6$ cm et $AC = 5,3$ cm.'), a: T1 }, ['$4,6 + 5,3 = 9,9$', '$9,9 > 8,7$', box('Le triangle $ABC$ existe.')]),
+      pt(1, { ...existe('$DE = 3,8$ cm, $EF = 8,2$ cm et $DF = 4,4$ cm.'), a: T3 }, ['$3,8 + 4,4 = 8,2$', box('$D$ est sur le segment $[EF]$ : le triangle est aplati.')]),
+      pt(1, { ...existe('$GH = 2,9$ cm, $HI = 7,5$ cm et $GI = 11$ cm.'), a: T2 }, ['$2,9 + 7,5 = 10,4$', '$10,4 < 11$', box('Le triangle $GHI$ n’existe pas.')]),
+      pt(1, Qc('Deux côtés d’un triangle mesurent $6$ cm et $11$ cm. Quelle longueur est possible pour le troisième côté : $4$ cm, $8$ cm, $17$ cm ou $20$ cm ?', '$8$ cm', ['$4$ cm', '$8$ cm', '$17$ cm', '$20$ cm']), ['Avec $4$ cm : $6 + 4 = 10$ et $10 < 11$, c’est impossible.', 'Avec $17$ cm : $6 + 11 = 17$, le triangle est aplati.', 'Avec $20$ cm : $17 < 20$, c’est impossible.', 'Avec $8$ cm : $6 + 8 = 14$ et $14 > 11$.', box('Le troisième côté peut mesurer $8$ cm.')])] },
+    { titre: 'Des points alignés', intro: `<p>Les points $B$, $C$ et $D$ sont alignés. On sait que ${vaut('BAC', 67)} et ${vaut('ABC', 44)}.</p>${figExterieur(67, 44, { BAC: '67°', ABC: '44°', ACD: '?' })}`, qs: [
+      pt(2, Qn(`Calcule la mesure de l’angle ${ang('ACB')}, en degrés.`, 69), ['$67 + 44 = 111$', '$180 - 111 = 69$', box(`Donc ${vaut('ACB', 69)}.`)]),
+      pt(2, Qn(`Calcule la mesure de l’angle ${ang('ACD')}, en degrés.`, 111), [`${ang('ACB')} et ${ang('ACD')} sont supplémentaires.`, '$180 - 69 = 111$', box(`Donc ${vaut('ACD', 111)}.`)])] },
+    { titre: 'Justifier', intro: `<p>Dans le triangle $MNP$, on sait que ${vaut('PMN', 36)} et ${vaut('MNP', 54)}. Le triangle $RST$ est équilatéral.</p>`, qs: [
+      pt(1, Qn(`Calcule la mesure de l’angle ${ang('NPM')}, en degrés.`, 90), ['$36 + 54 = 90$', '$180 - 90 = 90$', box(`Donc ${vaut('NPM', 90)}.`)]),
+      pt(1, Qc('Quelle est la nature du triangle $MNP$ ?', 'Il est rectangle en $P$.', ['Il est rectangle en $M$.', 'Il est rectangle en $P$.', 'Il est isocèle en $P$.', 'Il est quelconque.']), [box('$MNP$ est rectangle en $P$.')]),
+      pt(1, Qn(`Quelle est la mesure de l’angle ${ang('RST')}, en degrés ?`, 60), [box(`${vaut('RST', 60)}`)]),
+      pt(1, Qc('Quelle propriété permet de répondre à la question c) ?', PEQU, [PISO, PREC, PEQU]), ['Je sais que $RST$ est équilatéral.', 'Or, dans un triangle équilatéral, les trois angles mesurent $60$°.', box(`Donc ${vaut('RST', 60)}.`)])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux ?', intro: '<p>Dans chaque cas, dis si l’affirmation est vraie ou fausse. Justifie sur ta feuille.</p>', qs: [
+      pt(1, Qc('Un triangle peut avoir deux angles droits.', FAUX, [VRAI, FAUX]), ['$90 + 90 = 180$ : il ne reste rien pour le troisième angle.', box('Faux')]),
+      pt(1, Qc('Si un triangle est rectangle et isocèle, alors ses deux angles aigus mesurent $45$°.', VRAI, [VRAI, FAUX]), ['Les deux angles aigus ont la même mesure.', '$90 ÷ 2 = 45$', box('Vrai')]),
+      pt(1, Qc('Il existe un triangle dont les côtés mesurent $5,1$ cm, $6,2$ cm et $11,8$ cm.', FAUX, [VRAI, FAUX]), ['$5,1 + 6,2 = 11,3$', '$11,3 < 11,8$', box('Faux')]),
+      pt(1, Qc('Un triangle qui a deux angles de $60$° est équilatéral.', VRAI, [VRAI, FAUX]), ['$180 - 120 = 60$ : les trois angles mesurent $60$°.', box('Vrai')])] },
+    { titre: 'Le toit de la maison', intro: `<p>L’avant d’un toit a la forme d’un triangle $ABC$ isocèle en $A$. Une poutre $[AH]$ est perpendiculaire à $[BC]$. On sait que ${vaut('ABC', 33)}.</p>${figToit}`, qs: [
+      pt(1, Qn(`Quelle est la mesure de l’angle ${ang('ACB')}, en degrés ?`, 33), ['$ABC$ est isocèle en $A$ : les angles à la base ont la même mesure.', box(`Donc ${vaut('ACB', 33)}.`)]),
+      pt(1.5, Qn(`Calcule la mesure de l’angle ${ang('BAC')}, en degrés.`, 114), ['$33 + 33 = 66$', '$180 - 66 = 114$', box(`Donc ${vaut('BAC', 114)}.`)]),
+      pt(1.5, Qn(`Calcule la mesure de l’angle ${ang('BAH')}, en degrés.`, 57), ['Le triangle $ABH$ est rectangle en $H$.', '$90 - 33 = 57$', box(`Donc ${vaut('BAH', 57)}.`)])] },
+    { titre: 'Les baguettes de Léo', intro: '<p>Léo a quatre baguettes. Elles mesurent $6$ cm, $10$ cm, $13$ cm et $18$ cm. Il choisit trois baguettes et il essaie de former un triangle.</p>', qs: [
+      pt(1, { ...existe('Léo prend les baguettes de $6$ cm, $10$ cm et $13$ cm. Peut-il former un triangle ?'), a: T1 }, ['$6 + 10 = 16$', '$16 > 13$', box('Il peut former un triangle.')]),
+      pt(1, { ...existe('Léo prend les baguettes de $6$ cm, $10$ cm et $18$ cm. Peut-il former un triangle ?'), a: T2 }, ['$6 + 10 = 16$', '$16 < 18$', box('Il ne peut pas former un triangle.')]),
+      pt(1, { ...existe('Léo prend les baguettes de $10$ cm, $13$ cm et $18$ cm. Peut-il former un triangle ?'), a: T1 }, ['$10 + 13 = 23$', '$23 > 18$', box('Il peut former un triangle.')]),
+      pt(1, Qn('Avec les baguettes de $6$ cm et $13$ cm et une nouvelle baguette, plus longue que les deux autres, Léo obtient un triangle aplati. Quelle est la longueur de la nouvelle baguette, en cm ?', 19), ['Le plus grand côté est égal à la somme des deux autres.', '$6 + 13 = 19$', box('La nouvelle baguette mesure $19$ cm.')])] },
+    { titre: 'Le papillon', intro: `<p>Les segments $[AC]$ et $[BD]$ se coupent au point $O$. On sait que ${vaut('OAB', 52)}, ${vaut('OBA', 62)} et $OC = OD$.</p>${figPapillon}`, qs: [
+      pt(1.5, Qn(`Calcule la mesure de l’angle ${ang('AOB')}, en degrés.`, 66), ['$52 + 62 = 114$', '$180 - 114 = 66$', box(`Donc ${vaut('AOB', 66)}.`)]),
+      pt(1, Qn(`Quelle est la mesure de l’angle ${ang('COD')}, en degrés ?`, 66), [`${ang('AOB')} et ${ang('COD')} sont opposés par le sommet.`, box(`Donc ${vaut('COD', 66)}.`)]),
+      pt(1, Qc('Quelle est la nature du triangle $OCD$ ?', 'Il est isocèle en $O$.', ['Il est isocèle en $C$.', 'Il est isocèle en $O$.', 'Il est équilatéral.', 'Il est rectangle en $O$.']), ['$OC = OD$', box('$OCD$ est isocèle en $O$.')]),
+      pt(1.5, Qn(`Calcule la mesure de l’angle ${ang('OCD')}, en degrés.`, 57), ['Les angles à la base ont la même mesure.', '$180 - 66 = 114$', '$114 ÷ 2 = 57$', box(`Donc ${vaut('OCD', 57)}.`)])] },
+    { titre: 'L’erreur de Zoé', intro: '<p>Zoé a mesuré les trois angles d’un triangle avec son rapporteur. Elle a trouvé $48$°, $59$° et $83$°.</p>', qs: [
+      pt(1, Qn('Calcule la somme des trois mesures de Zoé, en degrés.', 190), ['$48 + 59 + 83 = 190$', box('La somme est $190$°.')]),
+      pt(1, Qc('Zoé a-t-elle fait une erreur ?', OUI, [OUI, NON]), [P180, box('Zoé a fait une erreur.')]),
+      pt(1, Qn('Les deux premières mesures sont justes. Quelle est la mesure du troisième angle, en degrés ?', 73), ['$48 + 59 = 107$', '$180 - 107 = 73$', box('Le troisième angle mesure $73$°.')])] }
+  ]
+};
+/* Triangles réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([[47, 62, 71], [27, 63, 90], [32, 74, 74], [38, 71, 71], [44, 67, 69], [36, 54, 90], [33, 33, 114], [33, 57, 90], [52, 62, 66], [57, 57, 66], [48, 59, 73], [48, 59, 83]].map(t => cleA(...t)).concat([[4.6, 5.3, 8.7], [3.8, 4.4, 8.2], [2.9, 7.5, 11], [6, 11], [5.1, 6.2, 11.8], [6, 10, 13], [6, 10, 18], [10, 13, 18], [6, 13, 19]].map(t => cleL(...t))));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe triangles-6e-)
+   ===================================================================== */
+const PREFIXE = 'triangles-6e-', CODE = 'TRG';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression (avec petites touches) ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+const attendue = t => t.court || (t.type === 'choix' ? `La réponse attendue est : ${t.a}` : `La réponse attendue est ${reponse(t)}.`);
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (mode === 'seul' && o.figure && !o.seul.some(t => /<svg/.test(t.pourquoi || ''))) zone.append(dom('div', '', o.figure));
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : attendue(t)}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Triangles · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille. Écris tous tes calculs.</p><p class="ecran">Quand tu as terminé, réponds sous les questions. Écris les nombres sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    /* le barème suit la question, avant la figure s’il y en a une */
+    const bareme = q => { const k = q.q.search(/<(svg|div)/), t = `<small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small>`; return k < 0 ? `${q.q} ${t}` : `${q.q.slice(0, k)} ${t}${q.q.slice(k)}`; };
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${bareme(q)}</div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}${attendue(q)}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit la propriété utilisée pour chaque calcul d’angle', 'nommé chaque angle avec trois lettres et un chapeau', 'écrit ° après chaque mesure d’angle et cm après chaque longueur', 'comparé le plus grand côté avec la somme des deux autres', 'vérifié que la somme des trois angles est égale à 180'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

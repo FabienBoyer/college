@@ -14,6 +14,7 @@ et la balise ne s’applique pas aux PDF.
   avec un bandeau pastel en tête des cartes (`style.css`, sélecteurs `[data-niveau]`).
 - `style.css`, `page.js` : communs à l’accueil et aux pages de classe.
 - `applications.js` : la liste des fiches, le chapitre en cours de chaque classe et la date de mise à jour.
+- `visibilite.json`, `masque.js`, `prof/` : les applications masquées et l’espace professeur (voir plus bas).
 - `compteur.js` : le compteur de visites anonyme (voir plus bas).
 - `apps/` : une application par fichier HTML autonome :
   Arithmétique, Équations, Fonctions (1), Triangles semblables, Calcul littéral (1) (3e) ; Nombres relatifs, Pyramides et cônes, Arithmétique, Pythagore et racine carrée, Proportionnalité (4e) ; Nombres entiers et décimaux, Éléments de géométrie, Comparer des nombres décimaux, Angles et rapporteur (6e).
@@ -67,6 +68,25 @@ Une page de classe a deux parties :
 
 Une fiche avec `ajout: "2026-12-02"` porte un badge « Nouveau » pendant 15 jours.
 Les sujets de brevet sont rangés dans `brevets/`, les fiches de révision en PDF dans `revisions-3e/`.
+
+## Applications masquées et espace professeur
+
+`visibilite.json` liste les applications que le professeur ouvre ou masque : `false` pour une
+application masquée, sa date d’ouverture sinon (le badge « Nouveau » part de cette date).
+Une application absente de la liste est toujours visible.
+
+Une application masquée n’apparaît pas sur la page de sa classe et, par son adresse directe,
+elle affiche « Ce chapitre n’est pas encore ouvert ». Le dépôt étant public, c’est un masquage, pas une protection.
+
+La page `prof/` modifie `visibilite.json` par l’API de GitHub, avec un jeton personnel limité au dépôt
+`college` (autorisation « Contents : Read and write »). Le jeton reste sur l’appareil du professeur :
+ne jamais l’écrire dans le dépôt. Un appareil connecté voit aussi les applications masquées.
+Chaque enregistrement crée un commit sur GitHub : faire « Pull » dans GitHub Desktop avant de publier autre chose.
+
+Pour qu’une nouvelle application puisse être masquée :
+
+1. Dans son `<head>`, après `<title>`, ajouter `<script src="../masque.js" data-app></script>`.
+2. Dans `visibilite.json`, ajouter son adresse avec la valeur `false`.
 
 ## Compteur de visites
 

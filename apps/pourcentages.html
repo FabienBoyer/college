@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 9 : Pourcentages – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+svg.figure{display:block;width:100%;max-width:400px;height:auto;margin:10px 0;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:15px}
+svg.figure text{fill:var(--encre)}
+svg.figure .partie{fill:var(--accent);font-weight:700}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+.prop td{text-align:center;min-width:64px}
+.seyes .prop{margin:0;font-size:1rem}
+.seyes .prop th,.seyes .prop td{height:32px;padding:0 .7em;line-height:28px}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 9 : Pourcentages</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres en italique */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![a-z&])[a-zA-Z](?![a-z;])/g, '<i>$&</i>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[%€?!:;»]|g[ .<])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres à la française : virgule, espace entre les classes. Un prix a zéro ou deux décimales. */
+const classes = s => s.replace('.', ',').replace(/^-?\d{4,}/, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'));
+const num = n => typeof n === 'string' ? n : classes(String(fix(n)));
+const eur = n => Number.isInteger(fix(n)) ? num(n) : classes(fix(n).toFixed(2));
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Tableau de proportionnalité : les quantités, puis les pourcentages. */
+const tableau = (ligne, a, b) => `<div class="defile"><table class="prop"><tr><th>${ligne}</th>${a.map(v => `<td>$${num(v)}$</td>`).join('')}</tr><tr><th>Pourcentage</th>${b.map(v => `<td>$${num(v)}$</td>`).join('')}</tr></table></div>`;
+
+/* Schémas en barres : le total en haut, la partie en dessous, à la même échelle. */
+const texteSvg = (x, y, s, ancre, o = '') => `<text x="${x}" y="${y}" text-anchor="${ancre}" ${o}>${s}</text>`;
+function schema(total, t, partie, reste) {
+  const w = 3.56 * t;
+  return `<svg class="figure" viewBox="0 0 360 ${reste ? 116 : 98}" role="img" aria-label="Le total, ${total}, correspond à 100 %. La partie correspond à ${t} %."><rect x="2" y="2" width="356" height="30" fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2"/>${texteSvg(180, 23, `100 %, soit ${total}`, 'middle')}<rect x="2" y="40" width="356" height="30" fill="none" stroke="#1d3a8a" stroke-dasharray="5 4"/><rect x="2" y="40" width="${w}" height="30" fill="#ddc8e8" stroke="#7a3f98" stroke-width="2"/>${texteSvg(2, 90, `${t} %, soit ${partie}`, 'start', 'class="partie"')}${reste ? texteSvg(358, 110, `${100 - t} %, soit ${reste}`, 'end') : ''}</svg>`;
+}
+function schemaVariation({ D, t, baisse, u }) {
+  const w = baisse ? 356 : 356 / (1 + t / 100), d = w * t / 100, x = baisse ? w - d : w;
+  return `<svg class="figure" viewBox="0 0 360 98" role="img" aria-label="La valeur de départ, ${num(D)} ${u}, correspond à 100 %. Elle ${baisse ? 'baisse' : 'augmente'} de ${t} %."><rect x="2" y="2" width="${w}" height="30" fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2"/>${texteSvg(2 + w / 2, 23, `100 %, soit ${num(D)} ${u}`, 'middle')}<rect x="2" y="40" width="${x}" height="30" fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2"/><rect x="${2 + x}" y="40" width="${d}" height="30" fill="${baisse ? 'none' : '#ddc8e8'}" stroke="#7a3f98" stroke-width="2" ${baisse ? 'stroke-dasharray="5 4"' : ''}/>${texteSvg(2, 90, 'Nouvelle valeur ?', 'start')}${texteSvg(358, 90, `${baisse ? '−' : '+'} ${t} %`, 'end', 'class="partie"')}</svg>`;
+}
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, u, brut, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » ou « choix ». u : unité affichée à côté du champ. brut : valeur exacte quand a est un arrondi.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  const unite = /\s*(%|€|euros?|g|habitants?)$/i.exec(s);
+  if (unite) {
+    const u = unite[1].toLowerCase().replace(/^euros?$/, '€').replace(/^habitant$/, 'habitants');
+    if (u !== t.u) return { etat: 'avis', msg: u === '%' ? 'Ici, on n’attend pas un pourcentage. Écris seulement un nombre.' : t.u === '%' ? 'Ici, on attend un pourcentage. Écris seulement un nombre.' : 'Écris seulement un nombre, sans unité.' };
+    s = s.slice(0, unite.index);
+  }
+  const n = s.replace(/\s/g, '').replace(/[−–—]/g, '-').replace(',', '.');
+  if (!/^[+-]?\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre. Utilise la virgule pour un nombre décimal.' };
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  if (t.brut !== undefined && Math.abs(t.brut - t.a) > 1e-9 && Math.abs(n - t.brut) < .1) return { etat: 'avis', msg: 'Ton calcul est juste. Il reste à arrondir à l’unité.' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${t.u === '€' ? eur(t.a) : num(t.a)}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    quantités utilisées (pour ne jamais donner une quantité des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const dec = t => num(t / 100);
+/* Vrai si n s'écrit avec au plus d chiffres après la virgule */
+const court = (n, d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6;
+const entre = ([a, b, pas = 1]) => a + pas * R(0, Math.floor((b - a) / pas));
+
+/* ---------- 1. Comprendre ---------- */
+function ecriture(genre, t, f) {
+  const p = `$${num(t)}$ %`;
+  if (genre === 'pct') {
+    const q = `Écris ${p} sous la forme d’un nombre décimal.`;
+    const err = [[t, `Il faut diviser $${t}$ par 100.`], [t / 10, `Attention, $${num(t / 10)} = ‹${t}/10›$. Il faut diviser par 100 et non par 10.`]];
+    return { cle: t + '%', q, copie: [`${p} $= ‹${t}/100›$`, box(`${p} $= ${dec(t)}$`)],
+      etapes: [Qn(`On veut écrire ${p} sous la forme d’une fraction de dénominateur 100. Quel est son numérateur ?`, t, { aide: '« Pour cent » veut dire « sur 100 ».', pourquoi: `${p} veut dire $${t}$ pour 100, donc ${p} $= ‹${t}/100›$.`, defaut: 'Relis le nombre écrit devant le signe %.' }),
+        Qn(q, t / 100, { erreurs: err, aide: `Il faut diviser $${t}$ par 100.`, pourquoi: `$‹${t}/100› = ${dec(t)}$.` + (t < 10 ? ' Le chiffre des dixièmes est 0.' : ''), defaut: `Divise $${t}$ par 100.` })],
+      fin: Qn(q, t / 100, { erreurs: err, pourquoi: `${p} $= ‹${t}/100› = ${dec(t)}$.`, defaut: `Divise $${t}$ par 100.` }) };
+  }
+  if (genre === 'dec') {
+    const q = `Écris le nombre $${dec(t)}$ sous la forme d’un pourcentage.`, err = [[t / 10, 'Il faut multiplier par 100 et non par 10.'], [t / 100, 'Écris ce nombre avec le dénominateur 100, puis donne le numérateur.']];
+    return { cle: t + '%', q, copie: [`$${dec(t)} = ‹${t}/100›$`, box(`$${dec(t)} = ${t}$ %`)],
+      etapes: [Qn(`On écrit $${dec(t)}$ sous la forme d’une fraction de dénominateur 100. Quel est son numérateur ?`, t, { erreurs: err, aide: 'Le deuxième chiffre après la virgule est celui des centièmes.', pourquoi: `$${dec(t)}$ se lit « ${t} centième${t > 1 ? 's' : ''} », donc $${dec(t)} = ‹${t}/100›$.`, defaut: 'Compte le nombre de centièmes.' }),
+        Qn(q, t, { u: '%', erreurs: err, aide: 'Un centième, c’est 1 %.', pourquoi: `$‹${t}/100› = ${t}$ %.`, defaut: 'Lis le numérateur de la fraction de dénominateur 100.' })],
+      fin: Qn(q, t, { u: '%', erreurs: err, pourquoi: `$${dec(t)} = ‹${t}/100› = ${t}$ %.`, defaut: 'Compte le nombre de centièmes.' }) };
+  }
+  const [a, b] = f, k = 100 / b, q = `Écris la fraction $‹${a}/${b}›$ sous la forme d’un pourcentage.`;
+  const err = [[a, 'Le dénominateur doit d’abord être égal à 100.'], [a + 100 - b, 'On multiplie le numérateur et le dénominateur par le même nombre.']];
+  return { cle: a + '/' + b, q, copie: [`$‹${a}/${b}› = ‹${a} * ${k}/${b} * ${k}› = ‹${a * k}/100›$`, box(`$‹${a}/${b}› = ${a * k}$ %`)],
+    etapes: [Qn(`Par quel nombre faut-il multiplier $${b}$ pour obtenir 100 ?`, k, { aide: `Cherche combien de fois $${b}$ est contenu dans 100.`, pourquoi: `$${b} * ${k} = 100$.`, defaut: `Vérifie en multipliant ta réponse par $${b}$.` }),
+      Qn(q, a * k, { u: '%', erreurs: err, aide: `Multiplie aussi le numérateur par $${k}$.`, pourquoi: `$‹${a}/${b}› = ‹${a} * ${k}/${b} * ${k}› = ‹${a * k}/100› = ${a * k}$ %.`, defaut: `Calcule $${a} * ${k}$.` })],
+    fin: Qn(q, a * k, { u: '%', erreurs: err, pourquoi: `$‹${a}/${b}› = ‹${a * k}/100› = ${a * k}$ %.`, defaut: 'Écris une fraction égale de dénominateur 100.' }) };
+}
+/* Réunit deux petites questions indépendantes en un exercice */
+const deux = (intro, l) => ({
+  cle: l.map(i => i.cle), enonce: `<p>${intro}</p><ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.map(i => i.fin), copie: l.flatMap(i => i.copie)
+});
+function exoEcritures(ex) {
+  if (ex) return deux('Réponds à ces deux questions.', [ecriture('pct', 8), ecriture('frac', 0, [3, 5])]);
+  const taux = () => chance(.4) ? R(1, 8) : chance(.3) ? 10 * R(1, 9) : R(11, 99);
+  const b = pick([2, 4, 5, 10, 20, 25, 50]);
+  let a; do a = R(1, b - 1); while (gcd(a, b) > 1);
+  return deux('Réponds à ces deux questions.', shuffle([ecriture('pct', taux()), ecriture('dec', taux()), ecriture('frac', 0, [a, b])]).slice(0, 2));
+}
+
+const SIMPLES = { 50: [2, 'la moitié'], 25: [4, 'le quart'], 20: [5, 'le cinquième'], 10: [10, 'le dixième'], 1: [100, 'le centième'], 75: [4, 'les trois quarts'] };
+function simple(t, N) {
+  const [d, mot] = SIMPLES[t], v = N * t / 100, q = `Calcule $${t}$ % de $${num(N)}$.`, trois = t === 75;
+  const autres = shuffle(Object.values(SIMPLES).map(s => s[1]).filter(m => m !== mot)).slice(0, 2);
+  const err = [[N - t, `Prendre $${t}$ % d’un nombre, ce n’est pas soustraire $${t}$.`], ...(t > 2 && t !== d ? [[N / t, `Il ne faut pas diviser par $${t}$.`]] : []), ...(trois ? [[N / 4, 'Tu as calculé le quart. Il faut en prendre trois.']] : [])].filter(e => Math.abs(e[0] - v) > 1e-9);
+  const calc = `$‹${num(N)}/${d}› = ${num(N / d)}$`;
+  return { cle: N, q, copie: [`$${t}$ % de $${num(N)}$, c’est ${mot} de $${num(N)}$.`, trois ? calc : box(calc), ...(trois ? [box(`$3 * ${num(N / 4)} = ${num(v)}$`)] : [])],
+    etapes: [Qc(`Prendre $${t}$ % d’une quantité, c’est en prendre…`, mot, shuffle([mot, ...autres]), { aide: `Écris $‹${t}/100›$ et cherche une fraction plus simple.`, pourquoi: `$‹${t}/100› = ‹${trois ? '3/4' : '1/' + d}›$, donc on prend ${mot} de la quantité.`, defaut: `Simplifie la fraction $‹${t}/100›$.` }),
+      ...(trois ? [Qn(`Calcule d’abord le quart de $${num(N)}$.`, N / 4, { aide: 'Prendre le quart, c’est diviser par 4.', pourquoi: calc + '.', defaut: 'Divise par 4.' })] : []),
+      Qn(q, v, { erreurs: err, aide: trois ? 'Les trois quarts, c’est trois fois le quart.' : `Prendre ${mot}, c’est diviser par $${d}$.`, pourquoi: (trois ? `$3 * ${num(N / 4)} = ${num(v)}$` : calc) + '.', defaut: 'Refais ce calcul.' })],
+    fin: Qn(q, v, { erreurs: err, pourquoi: `C’est ${mot} de $${num(N)}$.`, defaut: `Pense à la fraction $‹${t}/100›$ simplifiée.` }) };
+}
+function exoSimples(ex) {
+  if (ex) return deux('Calcule de tête.', [simple(75, 16), simple(10, 34)]);
+  const N = { 50: () => 2 * R(11, 90), 25: () => 4 * R(4, 25), 20: () => 5 * R(4, 30), 10: () => R(12, 99) * pick([1, 10]), 1: () => pick([100, 50, 10]) * R(3, 30), 75: () => 4 * R(3, 25) };
+  return deux('Calcule de tête.', shuffle([50, 25, 20, 10, 1, 75]).slice(0, 2).map(t => simple(t, N[t]())));
+}
+
+function exoReste(ex) {
+  const [debut, a, b, reste, q, fin] = ex ? ['Dans un bouquet,', 'des fleurs sont des roses', 'sont des tulipes', 'Les autres fleurs sont des iris.', 'Quel est le pourcentage d’iris ?', 'Il y a § % d’iris dans le bouquet.'] : pick([
+    ['Dans une forêt,', 'des arbres sont des chênes', 'sont des hêtres', 'Les autres arbres sont des sapins.', 'Quel est le pourcentage de sapins ?', 'Il y a § % de sapins.'],
+    ['À la cantine,', 'des élèves ont choisi des pâtes', 'ont choisi du riz', 'Les autres élèves ont choisi des légumes.', 'Quel est le pourcentage d’élèves qui ont choisi des légumes ?', '§ % des élèves ont choisi des légumes.'],
+    ['Dans un sondage,', 'des personnes ont répondu « oui »', 'ont répondu « non »', 'Les autres personnes n’ont pas d’avis.', 'Quel est le pourcentage de personnes qui n’ont pas d’avis ?', '§ % des personnes n’ont pas d’avis.'],
+    ['Dans une classe,', 'des élèves viennent à pied', 'viennent en bus', 'Les autres élèves viennent en voiture.', 'Quel est le pourcentage d’élèves qui viennent en voiture ?', '§ % des élèves viennent en voiture.'],
+    ['Pendant une journée,', 'des véhicules passés au péage étaient des voitures', 'étaient des camions', 'Les autres véhicules étaient des motos.', 'Quel est le pourcentage de motos ?', '§ % des véhicules étaient des motos.']]);
+  const t1 = ex ? 43 : R(31, 58), t2 = ex ? 23 : R(7, 34), s = t1 + t2, r = 100 - s;
+  const qr = o => Qn(q, r, { u: '%', erreurs: [[s, 'Tu as calculé le pourcentage des deux premiers groupes ensemble.'], [100 - t1, 'Il faut aussi retirer le deuxième groupe.'], [100 - t2, 'Il faut aussi retirer le premier groupe.']].filter(e => e[0] !== r), pourquoi: `Le total correspond à 100 %, et $100 - ${s} = ${r}$.`, defaut: 'Tous les groupes réunis font 100 %.', ...o });
+  return {
+    cle: [t1 + '%', t2 + '%'], enonce: `<p>${debut} $${t1}$ % ${a} et $${t2}$ % ${b}. ${reste} ${q}</p>`,
+    etapes: [Qn('Quel pourcentage représentent les deux premiers groupes réunis ?', s, { u: '%', aide: 'Les deux pourcentages portent sur le même total. On peut les ajouter.', pourquoi: `$${t1} + ${t2} = ${s}$. On peut ajouter ces pourcentages, car ils portent sur le même total.`, defaut: 'Ajoute les deux pourcentages.' }), qr({ aide: 'Le total correspond toujours à 100 %.' })],
+    seul: [qr({})], copie: [`$${t1} + ${t2} = ${s}$`, `$100 - ${s} = ${r}$`, box(fin.replace('§', `$${r}$`))]
+  };
+}
+
+/* ---------- Situations : un total N, un pourcentage t et la partie P qui correspond ---------- */
+const GROUPES = [
+  { intro: 'Un collège compte § élèves.', ou: 'Dans un collège', nom: 'élèves', d: 'd’élèves', adj: 'demi-pensionnaires', N: [300, 800, 20], T: [45, 85] },
+  { intro: 'Un club de sport compte § adhérents.', ou: 'Dans un club de sport', nom: 'adhérents', d: 'd’adhérents', adj: 'mineurs', N: [80, 460, 20], T: [30, 80] },
+  { intro: 'Une salle de cinéma contient § places.', ou: 'Dans une salle de cinéma', nom: 'places', d: 'de places', adj: 'occupées', N: [120, 400, 10], T: [20, 90] },
+  { intro: 'Une médiathèque possède § livres.', ou: 'Dans une médiathèque', nom: 'livres', d: 'de livres', adj: 'en anglais', N: [800, 4000, 100], T: [3, 24] },
+  { intro: 'Un verger contient § arbres.', ou: 'Dans un verger', nom: 'arbres', d: 'd’arbres', adj: 'en fleurs', N: [120, 600, 20], T: [20, 70] },
+  { intro: 'Un parking compte § places.', ou: 'Dans un parking', nom: 'places', d: 'de places', adj: 'réservées aux voitures électriques', N: [100, 600, 20], T: [4, 20] },
+  { intro: 'Un festival a accueilli § spectateurs.', ou: 'À un festival', nom: 'spectateurs', d: 'de spectateurs', adj: 'venus en train', N: [1000, 5000, 50], T: [8, 45] }
+];
+const ALIMENTS = [
+  { un: 'Une tablette de chocolat', ce: 'cette tablette', il: 'Elle', de: 'sucre', N: [80, 250, 10], T: [28, 50] },
+  { un: 'Un yaourt aux fruits', ce: 'ce yaourt', il: 'Il', de: 'fruits', N: [100, 180, 5], T: [8, 20] },
+  { un: 'Un fromage', ce: 'ce fromage', il: 'Il', de: 'matières grasses', N: [150, 500, 10], T: [20, 32] },
+  { un: 'Un paquet de céréales', ce: 'ce paquet', il: 'Il', de: 'sucre', N: [300, 750, 25], T: [12, 30] }
+];
+function situation(c, N, t) {
+  const P = fix(N * t / 100), n = `$${num(N)}$`, p = `$${num(P)}$`, r = `$${num(N - P)}$`;
+  const s = { N, t, P, cle: [N, P] };
+  if (c.nom) return { ...s, u: '', ligne: `Nombre ${c.d}`, tout: c.nom, combien: c.d,
+    intro: c.intro.replace('§', n), donneT: `Parmi ces ${c.nom}, $${t}$ % sont ${c.adj}.`, donneP: `Parmi ces ${c.nom}, ${p} sont ${c.adj}.`,
+    total: `${c.ou}, ${p} ${c.nom} sont ${c.adj}. Cela représente $${t}$ % de l’ensemble des ${c.nom}.`,
+    qP: `Combien ${c.d} sont ${c.adj} ?`, qR: `Combien ${c.d} ne sont pas ${c.adj} ?`, qT: `Quel est le pourcentage ${c.d} ${c.adj} ?`, qN: `Combien ${c.d} y a-t-il en tout ?`,
+    rP: `Il y a ${p} ${c.nom} ${c.adj}.`, rR: `Il y a ${r} ${c.nom} qui ne sont pas ${c.adj}.`, rT: `$${t}$ % des ${c.nom} sont ${c.adj}.`, rN: `Il y a ${n} ${c.nom} en tout.` };
+  return { ...s, u: 'g', ligne: 'Masse (en g)', tout: 'masse totale',
+    intro: `${c.un} pèse ${n} g.`, donneT: `${c.il} contient $${t}$ % de ${c.de}.`, donneP: `${c.il} contient ${p} g de ${c.de}.`,
+    total: `${c.un} contient ${p} g de ${c.de}. Cela représente $${t}$ % de sa masse totale.`,
+    qP: `Quelle est la masse de ${c.de} ?`, qR: 'Quelle est la masse de tous les autres ingrédients réunis ?', qT: `Quel est le pourcentage de ${c.de} dans ${c.ce} ?`, qN: `Quelle est la masse totale de ${c.ce} ?`,
+    rP: `La masse de ${c.de} est de ${p} g.`, rR: `La masse des autres ingrédients est de ${r} g.`, rT: `${phrase(c.ce)} contient $${t}$ % de ${c.de}.`, rN: `La masse totale de ${c.ce} est de ${n} g.` };
+}
+function tirerSituation() {
+  for (;;) {
+    const c = chance(.7) ? pick(GROUPES) : pick(ALIMENTS), N = entre(c.N), t = entre(c.T), P = N * t / 100;
+    if (court(P, c.nom ? 0 : 1) && P !== t && N !== 100 && 2 * t !== 100 && N !== 2 * t) return situation(c, N, t);
+  }
+}
+const unite = s => ' ' + (s.u || s.tout);
+
+/* ---------- 2. Calculer un pourcentage d'une quantité ---------- */
+function deTete(t, N) {
+  const d = N / 10, v = N * t / 100, k = t / 10, q = `Calcule $${t}$ % de $${num(N)}$.`, n = num(N);
+  const err = [[N - t, `Prendre $${t}$ % d’un nombre, ce n’est pas soustraire $${t}$.`], [d, 'Tu as calculé 10 %. Il faut continuer.'], ...(k > 1 ? [[N / k, `Il ne faut pas diviser par $${num(k)}$. Calcule d’abord 10 %.`]] : [])].filter(e => Math.abs(e[0] - v) > 1e-9);
+  const dix = Qn(`Calcule d’abord 10 % de $${n}$.`, d, { aide: 'Prendre 10 %, c’est diviser par 10.', pourquoi: `$‹${n}/10› = ${num(d)}$.`, defaut: 'Divise par 10.' });
+  const cinq = o => Qn(`Calcule 5 % de $${n}$.`, d / 2, { aide: '5 %, c’est la moitié de 10 %.', pourquoi: `5 % est la moitié de 10 %, donc $‹${num(d)}/2› = ${num(d / 2)}$.`, defaut: 'Prends la moitié de 10 %.', ...o });
+  const etapes = [dix], copie = [`$10$ % de $${n}$, c’est $${num(d)}$.`];
+  if (t === 5) { etapes.push(cinq()); copie.push(box(`$5$ % de $${n}$, c’est $‹${num(d)}/2› = ${num(v)}$.`)); }
+  else if (t === 15) {
+    etapes.push(cinq(), Qn(q, v, { aide: '$15$ % $= 10$ % $+ 5$ %.', pourquoi: `$${num(d)} + ${num(d / 2)} = ${num(v)}$.`, defaut: 'Ajoute tes deux résultats.' }));
+    copie.push(`$5$ % de $${n}$, c’est $${num(d / 2)}$.`, box(`$15$ % de $${n}$, c’est $${num(d)} + ${num(d / 2)} = ${num(v)}$.`));
+  } else {
+    etapes.push(Qn(q, v, { erreurs: err, aide: `$${t}$ %, c’est $${k}$ fois 10 %.`, pourquoi: `$${k} * ${num(d)} = ${num(v)}$.`, defaut: `Multiplie ton premier résultat par $${k}$.` }));
+    copie.push(box(`$${t}$ % de $${n}$, c’est $${k} * ${num(d)} = ${num(v)}$.`));
+  }
+  return { cle: N, q, etapes, copie, fin: Qn(q, v, { erreurs: err, pourquoi: `10 % de $${n}$, c’est $${num(d)}$.`, defaut: 'Calcule d’abord 10 %.' }) };
+}
+function exoDeTete(ex) {
+  if (ex) return deux('Calcule sans calculatrice.', [deTete(30, 170), deTete(15, 160)]);
+  return deux('Calcule sans calculatrice.', shuffle([5, 15, 20, 30, 30, 40, 60, 70, 90].filter((t, i, l) => l.indexOf(t) === i)).slice(0, 2).map(t => deTete(t, 20 * R(2, 30))));
+}
+const directe = s => `$‹${s.t}/100› * ${num(s.N)} = ${dec(s.t)} * ${num(s.N)} = ${num(s.P)}$`;
+const erreursPart = s => [[s.N - s.P, 'Tu as calculé ce qui reste.'], [s.N - s.t, `Prendre $${s.t}$ % d’une quantité, ce n’est pas soustraire $${s.t}$.`], [s.N * s.t / 10, `Attention, $${s.t}$ % $= ${dec(s.t)}$.`], [s.N * s.t, 'As-tu pensé à diviser par 100 ?']].filter(e => Math.abs(e[0] - s.P) > 1e-9);
+const qPart = (s, o) => Qn(s.qP, s.P, { u: s.u, erreurs: erreursPart(s), pourquoi: directe(s) + '.', defaut: `Calcule $‹${s.t}/100› * ${num(s.N)}$.`, ...o });
+const etapesPart = s => {
+  const bon = `$‹${s.t}/100› * ${num(s.N)}$`;
+  return [Qc('Quel calcul faut-il faire ?', bon, shuffle([bon, `$‹${num(s.N)}/${s.t}›$`, `$${num(s.N)} - ${s.t}$`]), { aide: `Prendre $${s.t}$ % d’une quantité, c’est en prendre les $‹${s.t}/100›$.`, pourquoi: `Pour prendre $${s.t}$ % d’une quantité, je multiplie cette quantité par $‹${s.t}/100›$.`, defaut: `Prendre $${s.t}$ %, c’est prendre $${s.t}$ centièmes.` }),
+    qPart(s, { aide: `Avec la calculatrice, tape $${dec(s.t)} * ${num(s.N)}$.` })];
+};
+const qReste = (s, o) => Qn(s.qR, fix(s.N - s.P), { u: s.u, erreurs: [[s.P, 'C’est la réponse à la question précédente.']], pourquoi: `$${num(s.N)} - ${num(s.P)} = ${num(s.N - s.P)}$.`, defaut: 'Retire ton premier résultat du total.', ...o });
+const schemaPart = (s, a = '?', b) => schema(num(s.N) + unite(s), s.t, `${a}${unite(s)}`, b && `${b}${unite(s)}`);
+function exoPart(ex, reste) {
+  const s = ex ? (reste ? situation(GROUPES[2], 220, 35) : situation(GROUPES[0], 440, 85)) : tirerSituation();
+  return {
+    cle: s.cle, enonce: `<p>${s.intro} ${s.donneT} ${s.qP}${reste ? ' ' + s.qR : ''}</p>`,
+    etapes: [
+      Qc('Quelle quantité correspond à 100 % ?', `$${num(s.N)}$${unite(s)}`, shuffle([`$${num(s.N)}$${unite(s)}`, `$${s.t}$${unite(s)}`, `$${num(s.N - s.t)}$${unite(s)}`]), { aide: 'C’est la quantité totale.', pourquoi: `Le total correspond à 100 %. Le schéma montre la partie que l’on cherche.${schemaPart(s, '?', reste && '?')}`, defaut: '100 %, c’est le total.' }),
+      ...etapesPart(s), ...(reste ? [qReste(s, { aide: 'C’est tout ce qui n’est pas dans la première partie.' })] : [])],
+    seul: [qPart(s), ...(reste ? [qReste(s)] : [])],
+    copie: [reste ? directe(s) : box(directe(s)), s.rP, ...(reste ? [box(`$${num(s.N)} - ${num(s.P)} = ${num(s.N - s.P)}$`), s.rR] : [])]
+  };
+}
+function exoCopiePart(ex) {
+  const cas = ex ? 0 : R(0, 3), qui = ex ? 'Lina' : pick(PRENOMS);
+  let s = ex ? situation(GROUPES[3], 1700, 4) : tirerSituation();
+  if (cas === 0) while (!ex && (s.t > 9)) s = tirerSituation();
+  if (cas === 2) while (!court(s.N / s.t, 2) || s.t < 10) s = tirerSituation();
+  const E = [`§ a mal écrit $${s.t}$ % sous la forme d’un nombre décimal.`, '§ a soustrait le pourcentage au lieu de prendre une partie du total.', '§ a divisé le total par le pourcentage.', '§ a calculé ce qui reste.'].map(e => e.replace('§', qui));
+  const faux = [`$${num(s.t / 10)} * ${num(s.N)} = ${num(s.t * s.N / 10)}$`, `$${num(s.N)} - ${s.t} = ${num(s.N - s.t)}$`, `$‹${num(s.N)}/${s.t}› = ${num(s.N / s.t)}$`, `$${dec(s.t)} * ${num(s.N)} = ${num(s.P)}$</p><p>$${num(s.N)} - ${num(s.P)} = ${num(s.N - s.P)}$`][cas];
+  const pourquoi = [`$${s.t}$ % $= ‹${s.t}/100› = ${dec(s.t)}$, et non $${num(s.t / 10)}$.`, `$${s.t}$ % n’est pas une quantité. C’est une fraction du total.`, `Prendre $${s.t}$ %, c’est multiplier par $‹${s.t}/100›$.`, `La question porte sur la partie qui correspond à $${s.t}$ %. La soustraction est inutile.`][cas];
+  const options = shuffle([E[cas], ...shuffle(E.filter((_, i) => i !== cas)).slice(0, 2)]);
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], options, { aide: 'Refais le calcul sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais le calcul toi-même, puis compare avec la copie.' }),
+    qPart(s, { q: `Écris la bonne réponse. ${s.qP}`, aide: `Calcule $‹${s.t}/100› * ${num(s.N)}$.` })];
+  return { cle: s.cle, enonce: `<p>${s.intro} ${s.donneT} ${s.qP}</p><p>${qui} écrit ce calcul.</p><blockquote><p>${faux}</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: [box(directe(s)), s.rP] };
+}
+
+/* ---------- 3. Retrouver un pourcentage ou un total ---------- */
+const calculTaux = (P, N, brut, res) => [`$x = ‹${num(P)} * 100/${num(N)}›$`, box(`$x ${Math.abs(brut - res) > 1e-9 ? '≈' : '='} ${num(res)}$`)];
+function etapesTaux(ligne, P, N, res, brut, q, o = {}) {
+  const bon = `$‹${num(P)} * 100/${num(N)}›$`;
+  return [
+    Qc(`On complète un tableau de proportionnalité. Quel nombre correspond à 100 % ?`, `$${num(N)}$`, shuffle([`$${num(N)}$`, `$${num(P)}$`, ...(o.piege ? [`$${num(o.piege)}$`] : [])]), { aide: o.cent || 'C’est le total.', pourquoi: `${o.centPourquoi || 'Le total correspond à 100 %.'} ${tableau(ligne, [N, P], ['100', 'x'])}`, defaut: o.cent || 'Cherche le total.' }),
+    Qc('Quel calcul donne $x$ avec la règle de 3 ?', bon, shuffle([bon, `$‹${num(N)} * 100/${num(P)}›$`, `$‹${num(P)} * ${num(N)}/100›$`]), { aide: `On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.${tableau(ligne, [N, P], ['100', 'x'])}`, pourquoi: `Les voisins de $x$ sont $${num(P)}$ et 100. Le nombre en diagonale est $${num(N)}$.`, defaut: 'Repère les deux voisins de $x$, puis le nombre en diagonale.' }),
+    qTaux(P, N, res, brut, q, { aide: 'Fais ce calcul avec la calculatrice.' })];
+}
+const qTaux = (P, N, res, brut, q, o = {}) => Qn(q, res, { u: '%', brut, erreurs: [[P, 'C’est une quantité, pas un pourcentage.'], [Math.round(P / N * 1e4) / 1e4, 'Il reste à multiplier par 100 pour obtenir un pourcentage.'], [100 - res, 'C’est le pourcentage de l’autre partie.'], [Math.round(N / P * 100), 'Tu as inversé le total et la partie.']].filter(e => Math.abs(e[0] - res) > 1e-9), pourquoi: `$‹${num(P)} * 100/${num(N)}› ${Math.abs(brut - res) > 1e-9 ? '≈' : '='} ${num(res)}$.`, defaut: 'Multiplie la partie par 100, puis divise par le total.', ...o });
+function exoTaux(ex, exact) {
+  let s = ex ? situation(GROUPES[1], 180, 30) : tirerSituation(), res = s.t, brut = s.t, arrondi = '';
+  if (!ex && !exact && s.u === '' && chance(.3)) {
+    /* Une partie qui ne donne pas un pourcentage entier : on arrondit. */
+    const c = GROUPES.find(g => s.tout === g.nom && s.donneT.includes(g.adj)), P = s.P + pick([1, 2, 3]);
+    brut = P / s.N * 100; res = Math.round(brut);
+    if (Math.abs(brut - res) < .02 || Math.abs(Math.abs(brut - res) - .5) < .02) return exoTaux(ex, exact);
+    s = { ...situation(c, s.N, s.t), P, cle: [s.N, P], donneP: `Parmi ces ${c.nom}, $${num(P)}$ sont ${c.adj}.`, rT: `Environ $${res}$ % des ${c.nom} sont ${c.adj}.` };
+    arrondi = ' Arrondis à l’unité.';
+  }
+  const q = s.qT + arrondi;
+  return { cle: s.cle, enonce: `<p>${s.intro} ${s.donneP} ${q}</p>`, etapes: etapesTaux(s.ligne, s.P, s.N, res, brut, q), seul: [qTaux(s.P, s.N, res, brut, q)],
+    copie: [tableau(s.ligne, [s.N, s.P], ['100', 'x']), ...calculTaux(s.P, s.N, brut, res), s.rT] };
+}
+function exoTauxTotal(ex) {
+  const [intro, la, ligne, q, concl] = ex ? ['Un sac contient § billes noires et ¤ billes blanches.', 'le nombre total de billes', 'Nombre de billes', 'Quel est le pourcentage de billes noires ?', 'Il y a § % de billes noires dans le sac.'] : pick([
+    ['Un parking contient § voitures grises et ¤ voitures d’une autre couleur.', 'le nombre total de voitures', 'Nombre de voitures', 'Quel est le pourcentage de voitures grises ?', 'Il y a § % de voitures grises.'],
+    ['Au refuge, il y a § chats et ¤ chiens.', 'le nombre total d’animaux', 'Nombre d’animaux', 'Quel est le pourcentage de chats ?', 'Il y a § % de chats dans le refuge.'],
+    ['Une équipe de handball a gagné § matchs et en a perdu ¤. Elle n’a fait aucun match nul.', 'le nombre total de matchs', 'Nombre de matchs', 'Quel est le pourcentage de matchs gagnés ?', 'L’équipe a gagné § % de ses matchs.'],
+    ['Pour faire une peinture, on mélange § mL de bleu et ¤ mL de jaune.', 'le volume total du mélange, en mL', 'Volume (en mL)', 'Quel est le pourcentage de bleu dans le mélange ?', 'Le mélange contient § % de bleu.'],
+    ['Au cinéma, § spectateurs ont payé un tarif réduit et ¤ ont payé le plein tarif.', 'le nombre total de spectateurs', 'Nombre de spectateurs', 'Quel est le pourcentage de spectateurs qui ont payé un tarif réduit ?', '§ % des spectateurs ont payé un tarif réduit.']]);
+  let N, t, P;
+  do { N = ex ? 150 : pick([20, 25, 50, 75, 80, 120, 125, 150, 160]); t = ex ? 34 : R(12, 84); P = N * t / 100; } while (!court(P, 0) || t === 50);
+  const A = N - P, qN = `Commence par calculer ${la}.`;
+  const erreurs = [[Math.round(P / A * 1e4) / 100, 'Tu as divisé par l’autre partie. Il faut diviser par le total.'], [Math.round(P / A * 100), 'Tu as divisé par l’autre partie. Il faut diviser par le total.'], [P, 'C’est une quantité, pas un pourcentage.'], [100 - t, 'C’est le pourcentage de l’autre partie.']].filter(e => e[0] !== t);
+  const tot = Qn(qN, N, { aide: 'Ajoute les deux quantités.', pourquoi: `$${P} + ${A} = ${N}$. Le total correspond à 100 %.`, defaut: 'Ajoute les deux quantités de l’énoncé.' });
+  return { cle: [N, P, A], enonce: `<p>${intro.replace('§', `$${P}$`).replace('¤', `$${A}$`)} ${q}</p>`,
+    etapes: [tot, ...etapesTaux(ligne, P, N, t, t, q, { piege: A }).map((e, i) => i === 2 ? { ...e, erreurs } : e)], seul: [tot, qTaux(P, N, t, t, q, { erreurs })],
+    copie: [`$${P} + ${A} = ${N}$`, tableau(ligne, [N, P], ['100', 'x']), ...calculTaux(P, N, t, t), concl.replace('§', `$${t}$`)] };
+}
+function exoComparerTaux(ex) {
+  const c = ex ? { a: 'Léo', b: 'Zoé', fait: (n, p, q) => `${n} a réussi $${p}$ tirs sur $${q}$.`, quel: 'Qui a le plus grand pourcentage de tirs réussis ?', de: 'de tirs réussis', des: ['par Léo', 'par Zoé'], A: 'Léo', B: 'Zoé' } : pick([
+    { fait: (n, p, q) => `Dans la classe $${n}$, $${p}$ élèves sur $${q}$ viennent à vélo.`, a: 'A', b: 'B', quel: 'Dans quelle classe le pourcentage d’élèves qui viennent à vélo est-il le plus grand ?', de: 'd’élèves qui viennent à vélo', des: ['dans la classe $A$', 'dans la classe $B$'], A: 'Dans la classe $A$', B: 'Dans la classe $B$' },
+    { fait: (n, p, q) => `L’équipe ${n} a gagné $${p}$ matchs sur $${q}$.`, a: 'verte', b: 'jaune', quel: 'Quelle équipe a le plus grand pourcentage de matchs gagnés ?', de: 'de matchs gagnés', des: ['par l’équipe verte', 'par l’équipe jaune'], A: 'L’équipe verte', B: 'L’équipe jaune' },
+    { fait: (n, p, q) => `Le sachet $${n}$ contient $${p}$ bonbons à la fraise sur $${q}$ bonbons.`, a: 'A', b: 'B', quel: 'Quel sachet a le plus grand pourcentage de bonbons à la fraise ?', de: 'de bonbons à la fraise', des: ['dans le sachet $A$', 'dans le sachet $B$'], A: 'Le sachet $A$', B: 'Le sachet $B$' }]);
+  let n1, n2, t1, t2;
+  if (ex) [n1, t1, n2, t2] = [25, 56, 20, 60];
+  else do {
+    [n1, n2] = shuffle([20, 25, 30, 32, 50, 75, 80]); t1 = R(4, 17) * 5; if (n1 === 25) t1 = 4 * R(6, 21); if (n1 === 50) t1 = 2 * R(11, 42);
+    t2 = chance(.2) ? t1 : t1 + pick([-15, -10, -6, -5, -4, 4, 5, 6, 10, 15]);
+  } while (!court(n1 * t1 / 100, 0) || !court(n2 * t2 / 100, 0) || t2 > 95 || t2 < 10);
+  const p1 = Math.round(n1 * t1 / 100), p2 = Math.round(n2 * t2 / 100), egal = 'Les deux pourcentages sont égaux.';
+  const bon = t1 === t2 ? egal : t1 > t2 ? c.A : c.B;
+  const q = (P, N, t, i) => qTaux(P, N, t, t, `Calcule le pourcentage ${c.de} ${c.des[i]}.`, { aide: `Le total est $${N}$. Calcule $‹${P} * 100/${N}›$.` });
+  const etapes = [q(p1, n1, t1, 0), q(p2, n2, t2, 1), Qc(c.quel, bon, [c.A, c.B, egal], { aide: 'Compare les deux pourcentages, pas les nombres de l’énoncé.', pourquoi: t1 === t2 ? `Les deux pourcentages sont égaux à $${t1}$ %.` : `$${Math.max(t1, t2)} > ${Math.min(t1, t2)}$. Les totaux sont différents, donc on compare les pourcentages.`, defaut: 'Compare tes deux pourcentages.' })];
+  return { cle: [n1, n2, p1, p2], enonce: `<p>${c.fait(c.a, p1, n1)} ${c.fait(c.b, p2, n2)} ${c.quel}</p>`, etapes, seul: etapes,
+    copie: [`$‹${p1} * 100/${n1}› = ${t1}$`, `$‹${p2} * 100/${n2}› = ${t2}$`, t1 === t2 ? `$${t1} = ${t2}$` : `$${t1} ${t1 > t2 ? '>' : '<'} ${t2}$`, box(t1 === t2 ? egal : `${bon.replace('Dans la', 'La')} a le plus grand pourcentage ${c.de}.`)] };
+}
+function exoTotal(ex) {
+  const s = ex === true ? situation(GROUPES[5], 500, 16) : ex || tirerSituation(), bon = `$‹${num(s.P)} * 100/${s.t}›$`, tab = tableau(s.ligne, ['x', s.P], ['100', s.t]);
+  const fin = o => Qn(s.qN, s.N, { u: s.u, erreurs: [[fix(s.P * s.t / 100), `Tu as calculé $${s.t}$ % de $${num(s.P)}$. Or $${num(s.P)}$ est la partie, pas le total.`], [fix(s.P + s.t), 'On ne peut pas ajouter une quantité et un pourcentage.'], [s.P, 'C’est la partie. On cherche le total.']].filter(e => e[0] !== s.N), pourquoi: `$‹${num(s.P)} * 100/${s.t}› = ${num(s.N)}$. Le total est bien plus grand que la partie.`, defaut: `Le total correspond à 100 %, et $${num(s.P)}$ correspond à $${s.t}$ %.`, ...o });
+  return { cle: s.cle, enonce: `<p>${s.total} ${s.qN}</p>`,
+    etapes: [Qc(`À quel pourcentage correspond la quantité $${num(s.P)}$${unite(s)} ?`, `$${s.t}$ %`, ['$100$ %', `$${s.t}$ %`, `$${100 - s.t}$ %`], { aide: 'Relis l’énoncé. Est-ce le total ou une partie ?', pourquoi: `$${num(s.P)}$${unite(s)} correspond à $${s.t}$ %. Le total est inconnu, et il correspond à 100 %.${tab}`, defaut: 'Le total est inconnu. L’énoncé donne seulement une partie.' }),
+      Qc('Quel calcul donne $x$ avec la règle de 3 ?', bon, shuffle([bon, `$‹${num(s.P)} * ${s.t}/100›$`, `$‹${s.t} * 100/${num(s.P)}›$`]), { aide: `On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.${tab}`, pourquoi: `Les voisins de $x$ sont $${num(s.P)}$ et 100. Le nombre en diagonale est $${s.t}$.`, defaut: 'Repère les deux voisins de $x$, puis le nombre en diagonale.' }),
+      fin({ aide: 'Le total doit être plus grand que la partie.' })],
+    seul: [fin({})], copie: [tab, `$x = ‹${num(s.P)} * 100/${s.t}›$`, box(`$x = ${num(s.N)}$`), s.rN] };
+}
+
+/* ---------- 4. Augmenter ou réduire ---------- */
+const SOLDES = [['Un blouson', 'Le blouson', 60, 140], ['Un sac à dos', 'Le sac à dos', 25, 65], ['Une enceinte', 'L’enceinte', 45, 160], ['Un jeu vidéo', 'Le jeu vidéo', 30, 65], ['Une trottinette', 'La trottinette', 150, 380], ['Une paire de baskets', 'La paire de baskets', 55, 130]].map(([un, le, min, max]) => ({ intro: `${un} coûte §.`, ou: 'Pendant les soldes, son prix', nom: 'prix', q: 'Quel est le nouveau prix ?', un, fin: `${le} coûte maintenant §.`, min, max, u: '€' }));
+const HAUSSES = [
+  { intro: 'Le loyer d’un appartement est de § par mois.', ou: 'En janvier, ce loyer', nom: 'loyer', q: 'Quel est le nouveau loyer ?', fin: 'Le nouveau loyer est de §.', min: 420, max: 890, T: [2, 3, 4, 5], u: '€' },
+  { intro: 'Un abonnement au club de judo coûte § par an.', ou: 'L’année suivante, son prix', nom: 'prix', q: 'Quel est le nouveau prix ?', fin: 'L’abonnement coûte maintenant §.', min: 110, max: 240, T: [3, 4, 5, 8, 10, 12], u: '€' },
+  { intro: 'Un billet de concert coûte §.', ou: 'L’année suivante, son prix', nom: 'prix', q: 'Quel est le nouveau prix ?', fin: 'Le billet coûte maintenant §.', min: 25, max: 75, T: [4, 8, 10, 12, 20], u: '€' },
+  { intro: 'Un village compte §.', ou: 'En dix ans, ce nombre d’habitants', nom: 'nombre d’habitants', q: 'Quel est le nouveau nombre d’habitants ?', fin: 'Le village compte maintenant §.', min: 1200, max: 4800, pas: 50, T: [4, 6, 8, 12, 14], u: 'habitants' }
+];
+const REMISES = [5, 10, 12, 15, 20, 25, 30, 35, 40, 60, 70];
+const qte = (n, u) => `$${u === '€' ? eur(n) : num(n)}$ ${u}`;
+function tirerVariation(baisse) {
+  for (;;) {
+    const c = pick(baisse ? SOLDES : HAUSSES), D = entre([c.min, c.max, c.pas || 1]), t = pick(baisse ? REMISES : c.T), m = D * t / 100;
+    if (court(m, c.u === '€' ? 1 : 0) && Math.abs(m - t) > .01) return variation(c, D, t, baisse);
+  }
+}
+function variation(c, D, t, baisse) {
+  const m = fix(D * t / 100), F = fix(baisse ? D - m : D + m);
+  return { c, D, t, m, F, baisse, u: c.u, cle: [D, m, F], mot: baisse ? 'la réduction' : 'l’augmentation', s: baisse ? '-' : '+',
+    intro: c.intro.replace('§', qte(D, c.u)), change: `${c.ou} ${baisse ? 'baisse' : 'augmente'} de $${t}$ %.`, fin: c.fin.replace('§', qte(F, c.u)) };
+}
+const nb = v => n => v.u === '€' ? eur(n) : num(n);
+function exoVariation(ex, baisse) {
+  const v = ex ? baisse ? variation(SOLDES[0], 115, 20, true) : variation(HAUSSES[1], 150, 6, false) : tirerVariation(baisse), { D, t, m, F, u, s, mot } = v, n = nb(v);
+  const signe = baisse ? 'retire' : 'ajoute';
+  const fin = o => Qn(v.c.q, F, { u, erreurs: [[m, `C’est le montant de ${mot}. Il reste à trouver le nouveau ${v.c.nom}.`], [baisse ? D - t : D + t, `$${t}$ %, ce n’est pas $${t}$ ${u}. Calcule d’abord $${t}$ % de $${num(D)}$.`], [baisse ? D + m : D - m, baisse ? 'Le prix baisse. Il faut soustraire la réduction.' : `Le ${v.c.nom} augmente. Il faut ajouter l’augmentation.`]], pourquoi: `$${n(D)} ${s} ${n(m)} = ${n(F)}$.`, defaut: `Calcule d’abord ${mot}, puis ${signe}-la.`, ...o });
+  const l1 = `$‹${t}/100› * ${num(D)} = ${n(m)}$`;
+  return { cle: v.cle, enonce: `<p>${v.intro} ${v.change} ${v.c.q}</p>`,
+    etapes: [Qn(`Calcule le montant de ${mot}.`, m, { u, erreurs: [[t, `$${t}$ %, ce n’est pas $${t}$ ${u}.`], [F, `C’est déjà le nouveau ${v.c.nom}. On demande d’abord le montant de ${mot}.`]], aide: `C’est $${t}$ % de $${num(D)}$.${schemaVariation(v)}`, pourquoi: `${phrase(mot)}, c’est $${t}$ % de $${num(D)}$, donc ${l1}.${schemaVariation(v)}`, defaut: `Calcule $‹${t}/100› * ${num(D)}$.` }),
+      fin({ aide: baisse ? 'Le prix baisse. Le nouveau prix est plus petit que le prix de départ.' : `Le ${v.c.nom} augmente. Le résultat est plus grand que ${qte(D, u)}.` })],
+    seul: [fin({ pourquoi: `${phrase(mot)} est de ${qte(m, u)}, et $${n(D)} ${s} ${n(m)} = ${n(F)}$.` })], copie: [l1, box(`$${n(D)} ${s} ${n(m)} = ${n(F)}$`), v.fin] };
+}
+function exoTauxVariation(ex) {
+  const v = ex ? variation(SOLDES[4], 180, 30, true) : tirerVariation(chance(.6)), { D, t, m, F, baisse, u } = v, n = nb(v);
+  const sens = baisse ? 'baisse' : 'augmentation', De = `De quel pourcentage ce ${v.c.nom} a-t-il ${baisse ? 'baissé' : 'augmenté'} ?`;
+  const dif = Qn(`Calcule d’abord cette ${sens} en ${u === '€' ? 'euros' : 'nombre d’habitants'}.`, m, { u, aide: 'Calcule la différence entre les deux valeurs.', pourquoi: `$${baisse ? `${n(D)} - ${n(F)}` : `${n(F)} - ${n(D)}`} = ${n(m)}$.`, defaut: 'Calcule la différence entre les deux valeurs.' });
+  const err = [[Math.round(m / F * 100), 'Il faut diviser par la valeur de départ, pas par la nouvelle valeur.'], [Math.round(m / F * 1000) / 10, 'Il faut diviser par la valeur de départ, pas par la nouvelle valeur.'], [Math.round(F / D * 100), 'Tu as comparé les deux valeurs. Utilise la différence.'], [m, `C’est la ${sens} en ${u === '€' ? 'euros' : 'nombre d’habitants'}, pas en pourcentage.`]].filter(e => Math.abs(e[0] - t) > 1e-9);
+  const ligne = u === '€' ? 'Prix (en €)' : 'Nombre d’habitants';
+  const etapes = etapesTaux(ligne, m, D, t, t, De, { piege: F, cent: `C’est la valeur de départ, avant la ${sens}.`, centPourquoi: 'La valeur de départ correspond à 100 %.' });
+  etapes[2] = { ...etapes[2], erreurs: err };
+  return { cle: v.cle, enonce: `<p>${v.intro} ${v.c.ou} passe à ${qte(F, u)}. ${De}</p>`,
+    etapes: [dif, ...etapes], seul: [dif, qTaux(m, D, t, t, De, { erreurs: err, defaut: 'Divise la différence par la valeur de départ.' })],
+    copie: [`$${baisse ? `${n(D)} - ${n(F)}` : `${n(F)} - ${n(D)}`} = ${n(m)}$`, tableau(ligne, [D, m], ['100', 'x']), ...calculTaux(m, D, t, t), `Le ${v.c.nom} a ${baisse ? 'baissé' : 'augmenté'} de $${t}$ %.`] };
+}
+function exoCopieVariation(ex) {
+  const cas = ex ? 1 : R(0, 3), qui = ex ? 'Sacha' : pick(PRENOMS);
+  let v = ex ? variation(SOLDES[1], 55, 20, true) : tirerVariation(true);
+  while (v.D <= v.t || Math.abs(v.m - v.F) < .01) v = tirerVariation(true);
+  const { D, t, m, F } = v, n = nb(v);
+  const E = [`§ a retiré $${t}$ € au lieu de retirer $${t}$ % du prix.`, '§ a donné le montant de la réduction au lieu du nouveau prix.', '§ a ajouté la réduction au lieu de la soustraire.', `§ a mal calculé $${t}$ % de $${num(D)}$.`].map(e => e.replace('§', qui));
+  const l1 = `$‹${t}/100› * ${num(D)} = ${n(m)}$`, m2 = fix(m / 10);
+  const faux = [`$${num(D)} - ${t} = ${num(D - t)}$`, l1, `${l1}</p><p>$${num(D)} + ${n(m)} = ${n(D + m)}$`, `$‹${t}/100› * ${num(D)} = ${num(m2)}$</p><p>$${num(D)} - ${num(m2)} = ${num(D - m2)}$`][cas];
+  const dit = `Le nouveau prix est de $${[num(D - t), n(m), n(D + m), num(D - m2)][cas]}$ €.`;
+  const pourquoi = [`La réduction est égale à $${t}$ % de $${num(D)}$ €, et non à $${t}$ €.`, `$${n(m)}$ € est le montant de la réduction. Il faut encore le retirer du prix de départ.`, 'Le prix baisse, donc le nouveau prix doit être plus petit que le prix de départ.', `${l1}, et non $${num(m2)}$.`][cas];
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], shuffle([E[cas], ...shuffle(E.filter((_, i) => i !== cas)).slice(0, 2)]), { aide: 'Refais les deux calculs sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais les deux calculs toi-même, puis compare avec la copie.' }),
+    Qn('Écris la bonne réponse. Quel est le nouveau prix ?', F, { u: '€', aide: 'Calcule la réduction, puis soustrais-la du prix de départ.', pourquoi: `$${num(D)} - ${n(m)} = ${n(F)}$.`, defaut: `Calcule d’abord $${t}$ % de $${num(D)}$.` })];
+  return { cle: v.cle, enonce: `<p>${v.intro} ${v.change} ${v.c.q}</p><p>Voici la copie ${de(qui)}.</p><blockquote><p>${faux}</p><p>${dit}</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: [l1, box(`$${num(D)} - ${n(m)} = ${n(F)}$`), v.fin] };
+}
+
+/* ---------- 5. Résoudre des problèmes ---------- */
+const TYPES = ['Je connais le total et le pourcentage. Je cherche la partie.', 'Je connais la partie et le total. Je cherche le pourcentage.', 'Je connais la partie et son pourcentage. Je cherche le total.', 'Une quantité augmente ou baisse. Je cherche sa nouvelle valeur.'];
+function exoChoisir(ex) {
+  const i = ex ? 2 : R(0, 3);
+  const o = ex ? exoTotal(situation(GROUPES[4], 300, 29)) : [() => exoPart(), () => exoTaux(false, true), () => exoTotal(), () => exoVariation(false, chance(.5))][i]();
+  const q = Qc('Que cherche-t-on dans ce problème ?', TYPES[i], TYPES, { aide: 'Cherche d’abord ce qui correspond à 100 %. Est-ce donné dans l’énoncé ?', pourquoi: ['L’énoncé donne le total et le pourcentage.', 'L’énoncé donne deux quantités, la partie et le total.', 'L’énoncé donne une partie et le pourcentage qu’elle représente. Le total est inconnu.', 'L’énoncé donne une valeur de départ, qui change.'][i], defaut: 'Relis l’énoncé et cherche si le total est donné.' });
+  return { ...o, etapes: [q, ...o.etapes], seul: [q, ...o.seul] };
+}
+function exoOffres(ex) {
+  const memes = 'Les deux prix sont égaux.', o = ex ? SOLDES[2] : pick(SOLDES), objet = o.un.toLowerCase(), R1 = REMISES.filter(t => t <= 40);
+  const bons = ex || chance(.5);
+  let a, b, enonce, FA, FB, la, lb, etapes, noms;
+  if (bons) {
+    const D = ex ? 125 : entre([o.min, o.max]), t = ex ? 12 : pick(R1), m = fix(D * t / 100), r = ex ? 17 : chance(.15) ? Math.round(m) : Math.max(3, Math.round(m) + pick([-5, -4, -3, -2, 2, 3, 4, 5]));
+    if (!court(m, 1) || r >= D) return exoOffres(ex);
+    FA = D - r; FB = fix(D - m); noms = ['Le bon $A$', 'Le bon $B$'];
+    enonce = `${o.un} coûte $${D}$ €. Avec le bon $A$, on paie $${r}$ € de moins. Avec le bon $B$, on obtient une réduction de $${t}$ %. On ne peut utiliser qu’un seul bon.`;
+    a = `$${D} - ${r} = ${FA}$`; la = [a];
+    lb = [`$‹${t}/100› * ${D} = ${eur(m)}$`, `$${D} - ${eur(m)} = ${eur(FB)}$`];
+    etapes = [Qn('Quel est le prix à payer avec le bon $A$ ?', FA, { u: '€', aide: 'Cette réduction est donnée en euros.', pourquoi: `La réduction est donnée en euros, donc ${a}.`, defaut: 'Retire la réduction du prix de départ.' }),
+      Qn('Quel est le prix à payer avec le bon $B$ ?', FB, { u: '€', erreurs: [[m, 'C’est le montant de la réduction. Il faut encore la soustraire.'], [D - t, `$${t}$ %, ce n’est pas $${t}$ €.`]].filter(e => Math.abs(e[0] - FB) > 1e-9), aide: `Calcule d’abord $${t}$ % de $${D}$ €, puis soustrais le résultat.`, pourquoi: `La réduction est de $${eur(m)}$ €, donc le prix est $${D} - ${eur(m)} = ${eur(FB)}$ €.`, defaut: `Calcule d’abord $${t}$ % de $${D}$ €.` })];
+  } else {
+    const DA = entre([o.min, o.max]), DB = DA + pick([-10, -8, -5, 4, 5, 6, 8, 10]), [tA, tB] = shuffle(R1), mA = fix(DA * tA / 100), mB = fix(DB * tB / 100);
+    if (!court(mA, 1) || !court(mB, 1) || (tA - tB) * (DA - DB) <= 0) return exoOffres(ex);
+    FA = fix(DA - mA); FB = fix(DB - mB); if (Math.abs(FA - FB) > 14 && chance(.9)) return exoOffres(ex);
+    noms = ['Le magasin $A$', 'Le magasin $B$'];
+    enonce = `Deux magasins vendent le même article, ${objet}. Dans le magasin $A$, il coûte $${DA}$ € et on obtient une réduction de $${tA}$ %. Dans le magasin $B$, il coûte $${DB}$ € et on obtient une réduction de $${tB}$ %.`;
+    const l = (D, t, m, F) => [`$‹${t}/100› * ${D} = ${eur(m)}$`, `$${D} - ${eur(m)} = ${eur(F)}$`];
+    la = l(DA, tA, mA, FA); lb = l(DB, tB, mB, FB);
+    const q = (n, D, t, m, F) => Qn(`Quel est le prix à payer dans le magasin $${n}$ ?`, F, { u: '€', erreurs: [[m, 'C’est le montant de la réduction. Il faut encore la soustraire.'], [D - t, `$${t}$ %, ce n’est pas $${t}$ €.`]].filter(e => Math.abs(e[0] - F) > 1e-9), aide: `Calcule d’abord $${t}$ % de $${D}$ €, puis soustrais le résultat.`, pourquoi: `La réduction est de $${eur(m)}$ €, donc le prix est $${D} - ${eur(m)} = ${eur(F)}$ €.`, defaut: `Calcule d’abord $${t}$ % de $${D}$ €.` });
+    etapes = [q('A', DA, tA, mA, FA), q('B', DB, tB, mB, FB)];
+  }
+  const quel = bons ? 'Quel bon est le plus avantageux ?' : 'Quel magasin est le moins cher ?', d = Math.sign(fix(FA - FB)), bon = d ? noms[d < 0 ? 0 : 1] : memes;
+  etapes.push(Qc(quel, bon, [...noms, memes], { aide: 'Compare les deux prix à payer.', pourquoi: d ? `$${eur(Math.min(FA, FB))} < ${eur(Math.max(FA, FB))}$.` : `Dans les deux cas, on paie $${eur(FA)}$ €.`, defaut: 'On paie moins cher avec le prix le plus petit.' }));
+  return { cle: [FA, FB, ...(enonce.match(/\$\d+\$ €/g) || []).map(x => parseInt(x.slice(1)))], enonce: `<p>${enonce} ${quel}</p>`, etapes, seul: etapes,
+    copie: [...la, ...lb, d ? `$${eur(FA)} ${d < 0 ? '<' : '>'} ${eur(FB)}$` : `$${eur(FA)} = ${eur(FB)}$`, box(d ? `${bon} est ${bons ? 'le plus avantageux' : 'le moins cher'}.` : memes)] };
+}
+function exoSuccessives(ex) {
+  const D = ex ? 500 : pick([50, 80, 120, 150, 160, 200, 240, 250, 300, 500]), T = [10, 20, 25, 30, 40, 50], t1 = ex ? 10 : pick(T), h1 = ex ? true : chance(.5), h2 = ex ? false : chance(.12) ? h1 : !h1;
+  const t2 = ex ? 10 : chance(.5) && h1 !== h2 ? t1 : pick(T);
+  const m1 = D * t1 / 100, F1 = h1 ? D + m1 : D - m1, m2 = fix(F1 * t2 / 100), F2 = fix(h2 ? F1 + m2 : F1 - m2);
+  if (!court(m2, 1)) return exoSuccessives(ex);
+  const mot = h => h ? 'augmente' : 'baisse', s = h => h ? '+' : '-', naif = fix(D * (1 + (h1 ? t1 : -t1) / 100 + (h2 ? t2 : -t2) / 100));
+  const opt = ['Il est plus élevé que le prix de départ.', 'Il est plus bas que le prix de départ.', 'Il est égal au prix de départ.'], bon = opt[F2 > D ? 0 : F2 < D ? 1 : 2];
+  const q1 = Qn('Quel est le prix après le premier changement ?', F1, { u: '€', erreurs: [[m1, 'C’est le montant du changement, pas le nouveau prix.']].filter(e => e[0] !== F1), aide: `Calcule $${t1}$ % de $${D}$ €.`, pourquoi: `$‹${t1}/100› * ${D} = ${num(m1)}$ et $${D} ${s(h1)} ${num(m1)} = ${num(F1)}$.`, defaut: `Calcule d’abord $${t1}$ % de $${D}$ €.` });
+  const q2 = Qn('Quel est le prix après le deuxième changement ?', F2, { u: '€', erreurs: [[naif, `Le deuxième pourcentage porte sur le nouveau prix, $${num(F1)}$ €, et non sur le prix de départ.`], [m2, 'C’est le montant du changement, pas le nouveau prix.']].filter(e => Math.abs(e[0] - F2) > 1e-9), aide: `Attention, le deuxième pourcentage porte sur $${num(F1)}$ €. C’est ce prix qui correspond maintenant à 100 %.`, pourquoi: `$‹${t2}/100› * ${num(F1)} = ${eur(m2)}$ et $${num(F1)} ${s(h2)} ${eur(m2)} = ${eur(F2)}$. Le deuxième pourcentage porte sur le nouveau prix.`, defaut: `Calcule $${t2}$ % de $${num(F1)}$ €.` });
+  const q3 = Qc('Que peut-on dire du prix final ?', bon, opt, { aide: `Compare avec le prix de départ, $${D}$ €.`, pourquoi: F2 === D ? `$${num(F2)} = ${D}$.` : `$${eur(F2)} ${F2 > D ? '>' : '<'} ${D}$.` + (t1 === t2 && h1 !== h2 ? ' Les deux changements ne se compensent pas, car ils ne portent pas sur le même prix.' : ''), defaut: 'Compare le prix final et le prix de départ.' });
+  return { cle: [D, F1, F2, m1, m2], enonce: `<p>Le prix d’${pick(['un vélo', 'une montre', 'un téléphone'])} est de $${D}$ €. Il ${mot(h1)} de $${t1}$ %. Quelques mois plus tard, le nouveau prix ${mot(h2)} de $${t2}$ %. Quel est le prix final ? Compare-le au prix de départ.</p>`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: [`$‹${t1}/100› * ${D} = ${num(m1)}$`, `$${D} ${s(h1)} ${num(m1)} = ${num(F1)}$`, `$‹${t2}/100› * ${num(F1)} = ${eur(m2)}$`, box(`$${num(F1)} ${s(h2)} ${eur(m2)} = ${eur(F2)}$`), `Le prix final est de $${eur(F2)}$ €. ${bon}`] };
+}
+
+/* =====================================================================
+   4. LES CINQ PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'sens', onglet: 'Comprendre', titre: 'Comprendre un pourcentage', desc: 'Passer d’un pourcentage à une fraction ou à un nombre décimal, connaître les pourcentages simples.',
+    retenir: '« Pour cent » veut dire « sur 100 ». Le total correspond toujours à 100 %.',
+    niveaux: ['Changer d’écriture', 'Les pourcentages simples', 'Trouver ce qui reste'], gen: (n, ex) => [exoEcritures, exoSimples, exoReste][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Un pourcentage est une fraction de dénominateur 100. Par exemple, $35$ % $= ‹35/100› = 0,35$.</p>') +
+      seyes('Exemple 1', ['$7$ % $= ‹7/100› = 0,07$', '$0,84 = ‹84/100› = 84$ %', '$‹11/25› = ‹11 * 4/25 * 4› = ‹44/100› = 44$ %']) +
+      attention('$7$ % $= 0,07$. Le nombre $0,7$ est égal à $‹70/100›$, donc à $70$ %.') +
+      cadre('Les pourcentages à connaître par cœur', `<div class="defile"><table><tr><th>Pourcentage</th><td>$50$ %</td><td>$25$ %</td><td>$75$ %</td><td>$20$ %</td><td>$10$ %</td><td>$1$ %</td></tr><tr><th>On prend</th><td>la moitié</td><td>le quart</td><td>les trois quarts</td><td>le cinquième</td><td>le dixième</td><td>le centième</td></tr><tr><th>On calcule</th><td>$‹N/2›$</td><td>$‹N/4›$</td><td>$3 * ‹N/4›$</td><td>$‹N/5›$</td><td>$‹N/10›$</td><td>$‹N/100›$</td></tr></table></div>`) +
+      seyes('Exemple 2', ['$25$ % de $32$, c’est le quart de $32$.', box('$‹32/4› = 8$')]) +
+      cadre('Le total correspond à 100 %', '<p>Quand un total est partagé en plusieurs parties, la somme des pourcentages des parties est égale à 100 %.</p>') +
+      '<p>Dans un club, $54$ % des adhérents sont des filles. Quel est le pourcentage de garçons ?</p>' +
+      seyes('Exemple 3', ['$100 - 54 = 46$', box('Il y a $46$ % de garçons.')]) },
+  { id: 'part', onglet: 'Appliquer', titre: 'Calculer un pourcentage d’une quantité', desc: 'Calculer de tête, puis avec la calculatrice. Trouver ce qui reste et corriger une copie.',
+    retenir: 'Pour prendre 35 % d’une quantité, je multiplie cette quantité par $‹35/100›$. Pour calculer de tête, je commence par 10 %.',
+    niveaux: ['De tête, à partir de 10 %', 'Avec la calculatrice', 'La partie et ce qui reste', 'Corriger une copie'], gen: (n, ex) => [exoDeTete, exoPart, e => exoPart(e, true), exoCopiePart][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Pour calculer $t$ % d’une quantité, on multiplie cette quantité par $‹t/100›$.</p>') +
+      `<p>Un parc contient $250$ arbres. Parmi ces arbres, $34$ % sont des érables. Combien y a-t-il d’érables ?</p>${schema('250 arbres', 34, '? érables')}` +
+      seyes('Exemple 1', [box('$‹34/100› * 250 = 0,34 * 250 = 85$'), 'Il y a $85$ érables.']) +
+      '<p>On peut aussi utiliser un tableau de proportionnalité et la règle de 3. On trouve le même résultat.</p>' +
+      seyes('Autre méthode', [tableau('Nombre d’arbres', [250, 'x'], ['100', 34]), '$x = ‹250 * 34/100›$', box('$x = 85$')]) +
+      cadre('Pour calculer de tête', '<p>Je calcule d’abord 10 % en divisant par 10. Ensuite, 30 %, c’est trois fois 10 %, et 5 %, c’est la moitié de 10 %.</p>') +
+      seyes('Exemple 2', ['$10$ % de $240$, c’est $24$.', '$40$ % de $240$, c’est $4 * 24 = 96$.', '$5$ % de $240$, c’est $‹24/2› = 12$.']) +
+      attention('Prendre $34$ % de $250$, ce n’est pas calculer $250 - 34$. Ce n’est pas non plus diviser $250$ par $34$.') },
+  { id: 'taux', onglet: 'Retrouver', titre: 'Retrouver un pourcentage ou un total', desc: 'Calculer un pourcentage, comparer deux pourcentages, retrouver un total.',
+    retenir: 'Je fais un tableau de proportionnalité où le total correspond à 100 %. Je calcule ensuite avec la règle de 3.',
+    niveaux: ['Le total est donné', 'Le total est à calculer', 'Comparer deux pourcentages', 'Retrouver le total'], gen: (n, ex) => [exoTaux, exoTauxTotal, exoComparerTaux, exoTotal][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je cherche ce qui correspond à 100 %. C’est le total.', 'Je fais un tableau de proportionnalité avec les quantités et les pourcentages.', 'Je calcule la case vide avec la règle de 3. Je multiplie les deux nombres voisins, puis je divise par le nombre en diagonale.', 'Je réponds par une phrase.'])) +
+      '<p>Sur un bateau, il y a $75$ passagers. Parmi eux, $24$ sont des enfants. Quel est le pourcentage d’enfants ?</p>' +
+      seyes('Exemple 1', [tableau('Nombre de passagers', [75, 24], ['100', 'x']), '$x = ‹24 * 100/75›$', box('$x = 32$'), 'Il y a $32$ % d’enfants.']) +
+      attention('Le total n’est pas toujours écrit. S’il y a $24$ enfants et $51$ adultes, il faut d’abord calculer $24 + 51 = 75$.') +
+      '<p>Dans une bibliothèque, $90$ livres sont des romans policiers. Cela représente $12$ % des livres. Combien y a-t-il de livres en tout ?</p>' +
+      seyes('Exemple 2', [tableau('Nombre de livres', ['x', 90], ['100', 12]), '$x = ‹90 * 100/12›$', box('$x = 750$'), 'Il y a $750$ livres en tout.']) +
+      cadre('Comparer', '<p>Quand les totaux sont différents, je compare les pourcentages et non les quantités.</p>') +
+      '<p>Tom a réussi $23$ exercices sur $25$. Emma a réussi $47$ exercices sur $50$. Qui a le plus grand pourcentage de réussite ?</p>' +
+      seyes('Exemple 3', ['$‹23 * 100/25› = 92$', '$‹47 * 100/50› = 94$', '$92 < 94$', box('Emma a le plus grand pourcentage de réussite.')]) },
+  { id: 'var', onglet: 'Augmenter, réduire', titre: 'Augmenter ou réduire d’un pourcentage', desc: 'Calculer un nouveau prix après une réduction ou une augmentation, retrouver le pourcentage.',
+    retenir: 'Je calcule d’abord le montant de la réduction ou de l’augmentation. Ensuite, je le soustrais ou je l’ajoute à la valeur de départ.',
+    niveaux: ['Une réduction', 'Une augmentation', 'Retrouver le pourcentage', 'Corriger une copie'], gen: (n, ex) => [e => exoVariation(e, true), e => exoVariation(e, false), exoTauxVariation, exoCopieVariation][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['La valeur de départ correspond à 100 %.', 'Je calcule le montant de la réduction ou de l’augmentation.', 'Je soustrais la réduction, ou j’ajoute l’augmentation.', 'Je vérifie : après une réduction, le prix est plus petit. Après une augmentation, il est plus grand.'])) +
+      `<p>Un manteau coûte $170$ €. Son prix baisse de $30$ %. Quel est le nouveau prix ?</p>${schemaVariation(variation(SOLDES[0], 170, 30, true))}` +
+      seyes('Exemple 1', ['$‹30/100› * 170 = 51$', box('$170 - 51 = 119$'), 'Le manteau coûte maintenant $119$ €.']) +
+      `<p>Une place de théâtre coûte $35$ €. Son prix augmente de $4$ %. Quel est le nouveau prix ?</p>${schemaVariation(variation(HAUSSES[2], 35, 4, false))}` +
+      seyes('Exemple 2', ['$‹4/100› * 35 = 1,40$', box('$35 + 1,40 = 36,40$'), 'La place coûte maintenant $36,40$ €.']) +
+      attention('Une réduction de $30$ % n’est pas une réduction de $30$ €. Tout dépend du prix de départ.') +
+      '<p>Une lampe coûtait $85$ €. Elle coûte maintenant $68$ €. De quel pourcentage son prix a-t-il baissé ?</p>' +
+      seyes('Exemple 3', ['$85 - 68 = 17$', tableau('Prix (en €)', [85, 17], ['100', 'x']), '$x = ‹17 * 100/85›$', box('$x = 20$'), 'Le prix a baissé de $20$ %.']) +
+      attention('C’est toujours la valeur de départ qui correspond à 100 %. Ici, on divise par $85$, et non par $68$.') },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Choisir le bon calcul, comparer deux offres, enchaîner deux changements de prix.',
+    retenir: 'Avant de calculer, je cherche ce qui correspond à 100 %. Quand un prix change deux fois, le deuxième pourcentage porte sur le nouveau prix.',
+    niveaux: ['Choisir le bon calcul', 'Comparer deux offres', 'Deux changements de suite'], gen: (n, ex) => [exoChoisir, exoOffres, exoSuccessives][n - 1](ex),
+    cours: () => cadre('Choisir le bon calcul', `<p>Je me demande toujours ce qui correspond à 100 %.</p><div class="defile"><table><tr><th>Je connais</th><th>Je cherche</th><th>Je calcule</th></tr><tr><td>le total et le pourcentage $t$</td><td>la partie</td><td>$‹t/100› * $ total</td></tr><tr><td>la partie et le total</td><td>le pourcentage</td><td>un tableau et la règle de 3</td></tr><tr><td>la partie et son pourcentage</td><td>le total</td><td>un tableau et la règle de 3</td></tr><tr><td>la valeur de départ et le changement en %</td><td>la nouvelle valeur</td><td>le montant du changement, puis une addition ou une soustraction</td></tr></table></div>`) +
+      cadre('Comparer deux offres', '<p>On ne compare pas directement des euros et des pourcentages. Je calcule les deux prix à payer, puis je les compare.</p>') +
+      '<p>Un grand livre d’art coûte $120$ €. On a le choix entre une réduction de $20$ € et une réduction de $20$ %.</p>' +
+      seyes('Exemple 1', ['$120 - 20 = 100$', '$‹20/100› * 120 = 24$', '$120 - 24 = 96$', '$96 < 100$', box('La réduction de $20$ % est plus avantageuse.')]) +
+      cadre('Deux changements de suite', '<p>Le deuxième pourcentage porte sur le nouveau prix. On ne peut donc pas ajouter ni soustraire les deux pourcentages.</p>') +
+      '<p>Un tapis coûte $100$ €. Son prix augmente de $30$ %, puis le nouveau prix baisse de $30$ %.</p>' +
+      seyes('Exemple 2', ['$‹30/100› * 100 = 30$', '$100 + 30 = 130$', '$‹30/100› * 130 = 39$', box('$130 - 39 = 91$'), 'Le prix final est de $91$ €.']) +
+      attention('Le prix final n’est pas de $100$ €. La baisse de $30$ % porte sur $130$ €, donc elle est plus grande que l’augmentation.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const E = { u: '€' }, PC = { u: '%' };
+const DS = {
+  A: [
+    { titre: 'Calculer de tête', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Calcule 10 % de 470.', 47), [box('$‹470/10› = 47$')]),
+      pt(1, Qn('Calcule 25 % de 88.', 22), ['$25$ % de $88$, c’est le quart de $88$.', box('$‹88/4› = 22$')]),
+      pt(1, Qn('Écris 9 % sous la forme d’un nombre décimal.', 0.09), [box('$9$ % $= ‹9/100› = 0,09$')]),
+      pt(1, Qn('Écris 0,57 sous la forme d’un pourcentage.', 57, PC), [box('$0,57 = ‹57/100› = 57$ %')])] },
+    { titre: 'Les salariés d’une usine', intro: '<p>Une usine emploie 650 salariés. Parmi ces salariés, 38 % travaillent la nuit. Les autres travaillent le jour.</p>', qs: [
+      pt(2, Qn('Combien de salariés travaillent la nuit ?', 247), [box('$‹38/100› * 650 = 0,38 * 650 = 247$'), '$247$ salariés travaillent la nuit.']),
+      pt(1, Qn('Combien de salariés travaillent le jour ?', 403), [box('$650 - 247 = 403$'), '$403$ salariés travaillent le jour.']),
+      pt(1, Qn('Quel est le pourcentage de salariés qui travaillent le jour ?', 62, PC), [box('$100 - 38 = 62$'), '$62$ % des salariés travaillent le jour.'])] },
+    { titre: 'La chorale', intro: '<p>Une chorale est composée de 27 garçons et de 33 filles.</p>', qs: [
+      pt(1, Qn('Combien de personnes y a-t-il dans cette chorale ?', 60), [box('$27 + 33 = 60$')]),
+      pt(2, Qn('Quel est le pourcentage de filles ?', 55, PC), [tableau('Nombre de personnes', [60, 33], ['100', 'x']), '$x = ‹33 * 100/60›$', box('$x = 55$'), 'Il y a $55$ % de filles.'])] },
+    { titre: 'Au magasin de sport', intro: '<p>Pendant les soldes, un magasin de sport baisse le prix de certains articles.</p>', qs: [
+      pt(1.5, Qn('Un vélo coûte 345 €. Son prix baisse de 18 %. Quel est le montant de la réduction ?', 62.1, E), [box('$‹18/100› * 345 = 62,10$'), 'La réduction est de $62,10$ €.']),
+      pt(1.5, Qn('Quel est le nouveau prix de ce vélo ?', 282.9, E), [box('$345 - 62,10 = 282,90$'), 'Le vélo coûte maintenant $282,90$ €.']),
+      pt(1, Qn('Un casque coûtait 48 €. Il coûte maintenant 40,80 €. Quel est le montant de la réduction ?', 7.2, E), [box('$48 - 40,80 = 7,20$'), 'La réduction est de $7,20$ €.']),
+      pt(2, Qn('De quel pourcentage le prix du casque a-t-il baissé ?', 15, PC), [tableau('Prix (en €)', ['48', '7,20'], ['100', 'x']), '$x = ‹7,20 * 100/48›$', box('$x = 15$'), 'Le prix du casque a baissé de $15$ %.'])] },
+    { titre: 'Deux équipes', intro: '<p>L’équipe bleue a gagné 21 matchs sur 28. L’équipe rouge a gagné 26 matchs sur 40.</p>', qs: [
+      pt(1, Qn('Quel est le pourcentage de matchs gagnés par l’équipe bleue ?', 75, PC), [box('$‹21 * 100/28› = 75$'), 'L’équipe bleue a gagné $75$ % de ses matchs.']),
+      pt(1, Qn('Quel est le pourcentage de matchs gagnés par l’équipe rouge ?', 65, PC), [box('$‹26 * 100/40› = 65$'), 'L’équipe rouge a gagné $65$ % de ses matchs.']),
+      pt(1, Qc('L’entraîneur rouge affirme : « Nous avons gagné plus de matchs, donc nous avons le meilleur pourcentage. » A-t-il raison ?', 'Non, l’équipe bleue a le meilleur pourcentage.', ['Oui, l’équipe rouge a le meilleur pourcentage.', 'Non, l’équipe bleue a le meilleur pourcentage.', 'Non, les deux pourcentages sont égaux.']), ['$75 > 65$', box('Il a tort. L’équipe bleue a le meilleur pourcentage.')])] }
+  ],
+  B: [
+    { titre: 'Questions rapides', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Écris la fraction $‹3/20›$ sous la forme d’un pourcentage.', 15, PC), [box('$‹3/20› = ‹3 * 5/20 * 5› = ‹15/100› = 15$ %')]),
+      pt(1, Qn('Calcule 1 % de 830.', 8.3), [box('$‹830/100› = 8,3$')]),
+      pt(1, Qn('Calcule 75 % de 64.', 48), ['$‹64/4› = 16$', box('$3 * 16 = 48$')]),
+      pt(1, Qn('Dans un jeu de cartes, 37 % des cartes sont rouges et 22 % sont bleues. Les autres cartes sont vertes. Quel est le pourcentage de cartes vertes ?', 41, PC), ['$37 + 22 = 59$', box('$100 - 59 = 41$'), 'Il y a $41$ % de cartes vertes.'])] },
+    { titre: 'La copie de Nora', intro: '<p>Nora a répondu à deux questions. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Question 1</th><td>Calcule 6 % de 450.</td><td>$0,6 * 450 = 270$</td></tr><tr><th>Question 2</th><td>Un jeu coûte 70 €. Son prix baisse de 30 %. Quel est le nouveau prix ?</td><td>$70 - 30 = 40$<br>Le jeu coûte 40 €.</td></tr></table></div>', qs: [
+      pt(1, Qc('Quelle erreur Nora a-t-elle faite à la question 1 ?', 'Elle a mal écrit 6 % sous la forme d’un nombre décimal.', ['Elle a mal écrit 6 % sous la forme d’un nombre décimal.', 'Elle a calculé ce qui reste.', 'Elle devait diviser 450 par 6.']), [box('$6$ % $= 0,06$ et non $0,6$')]),
+      pt(1, Qn('Quelle est la bonne réponse à la question 1 ?', 27), [box('$‹6/100› * 450 = 0,06 * 450 = 27$')]),
+      pt(1, Qc('Quelle erreur Nora a-t-elle faite à la question 2 ?', 'Elle a retiré 30 € au lieu de retirer 30 % du prix.', ['Elle a donné le montant de la réduction.', 'Elle devait ajouter 30 € au prix de départ.', 'Elle a retiré 30 € au lieu de retirer 30 % du prix.']), [box('$30$ % du prix, ce n’est pas $30$ €.')]),
+      pt(1, Qn('Quelle est la bonne réponse à la question 2 ?', 49, E), ['$‹30/100› * 70 = 21$', box('$70 - 21 = 49$'), 'Le jeu coûte maintenant $49$ €.'])] },
+    { titre: 'Une étiquette', intro: '<p>Voici l’étiquette d’un pot de pâte à tartiner. Le pot contient 480 g de pâte.</p><div class="defile"><table><tr><th>Ingrédient</th><th>Pourcentage</th><th>Masse</th></tr><tr><td>Sucre</td><td>45 %</td><td>?</td></tr><tr><td>Noisettes</td><td>?</td><td>62,4 g</td></tr><tr><td>Autres ingrédients</td><td>?</td><td>?</td></tr></table></div>', qs: [
+      pt(1.5, Qn('Quelle est la masse de sucre ?', 216, { u: 'g' }), [box('$‹45/100› * 480 = 0,45 * 480 = 216$'), 'Le pot contient $216$ g de sucre.']),
+      pt(2, Qn('Quel est le pourcentage de noisettes ?', 13, PC), [tableau('Masse (en g)', [480, 62.4], ['100', 'x']), '$x = ‹62,4 * 100/480›$', box('$x = 13$'), 'La pâte contient $13$ % de noisettes.']),
+      pt(1, Qn('Quel est le pourcentage des autres ingrédients ?', 42, PC), ['$45 + 13 = 58$', box('$100 - 58 = 42$'), 'Les autres ingrédients représentent $42$ % de la pâte.'])] },
+    { titre: 'Au lycée', intro: '<p>Dans un lycée, 324 élèves viennent en car. Cela représente 36 % des élèves du lycée.</p>', qs: [
+      pt(2, Qn('Combien d’élèves y a-t-il dans ce lycée ?', 900), [tableau('Nombre d’élèves', ['x', 324], ['100', 36]), '$x = ‹324 * 100/36›$', box('$x = 900$'), 'Il y a $900$ élèves dans ce lycée.']),
+      pt(1, Qn('Combien d’élèves ne viennent pas en car ?', 576), [box('$900 - 324 = 576$'), '$576$ élèves ne viennent pas en car.'])] },
+    { titre: 'La console', intro: '<p>Une console coûte 260 €. Karim a le choix entre deux bons, mais il ne peut en utiliser qu’un seul. Le premier bon enlève 52 €. Le deuxième bon donne une réduction de 19 %.</p>', qs: [
+      pt(0.5, Qn('Combien Karim paie-t-il avec le premier bon ?', 208, E), [box('$260 - 52 = 208$')]),
+      pt(1.5, Qn('Combien Karim paie-t-il avec le deuxième bon ?', 210.6, E), ['$‹19/100› * 260 = 49,40$', box('$260 - 49,40 = 210,60$')]),
+      pt(0.5, Qc('Quel bon est le plus avantageux ?', 'Le premier bon', ['Le premier bon', 'Le deuxième bon', 'Les deux bons donnent le même prix.']), ['$208 < 210,60$', box('Le premier bon est le plus avantageux.')]),
+      pt(2, Qn('Karim achète la console avec le premier bon. Plus tard, il la revend et augmente de 20 % le prix qu’il a payé. À quel prix la revend-il ?', 249.6, E), ['$‹20/100› * 208 = 41,60$', box('$208 + 41,60 = 249,60$'), 'Karim revend la console $249,60$ €.'])] }
+  ]
+};
+/* Quantités et pourcentages réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([470, 88, 650, 247, 403, 27, 33, 60, 345, 48, 28, 40, 830, 64, 70, 480, 216, 324, 900, 576, 260, 208, 210.6, 450, '9%', '57%', '37%', '22%', '3/20']);
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe pourcentages-)
+   ===================================================================== */
+const PREFIXE = 'pourcentages-', CODE = 'PC4';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, avec son unité, ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom + (t.u ? `, en ${{ '%': 'pourcentage', '€': 'euros', g: 'grammes' }[t.u] || t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+   
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Pourcentages · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['cherché ce qui correspond à 100 % avant de calculer', 'écrit le calcul complet et pas seulement le résultat', 'fait un tableau pour retrouver un pourcentage ou un total', 'calculé la réduction ou l’augmentation, puis le nouveau prix', 'répondu par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+ 
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

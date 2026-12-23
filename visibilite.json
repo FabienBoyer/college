@@ -1,0 +1,29 @@
+{
+  "applications": {
+    "apps/symetrie-axiale.html": false,
+    "apps/divisions-partages.html": false,
+    "apps/triangles-6e.html": false,
+    "apps/fractions-quotient.html": false,
+    "apps/comparer-fractions.html": false,
+    "apps/perimetres-6e.html": false,
+    "apps/fractions-calculs.html": false,
+    "apps/proportionnalite-6e.html": false,
+    "apps/cubes-volumes.html": false,
+    "apps/calcul-litteral-4e.html": false,
+    "apps/pourcentages.html": false,
+    "apps/fractions-2.html": false,
+    "apps/thales-4e.html": false,
+    "apps/equations-4e.html": false,
+    "apps/mediane.html": false,
+    "apps/puissances-4e.html": false,
+    "apps/vitesse-debit.html": false,
+    "apps/thales-3e.html": false,
+    "apps/puissances-3e.html": false,
+    "apps/fonctions-lineaires.html": false,
+    "apps/statistiques.html": false,
+    "apps/calcul-litteral-2.html": false,
+    "apps/trigonometrie.html": false,
+    "apps/equations-2.html": false,
+    "apps/fonctions-affines.html": false
+  }
+}

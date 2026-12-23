@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 13 : Médiane – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.unite{font-family:var(--maths);font-size:1.1rem}
+sup{line-height:0}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+svg.figure{display:block;width:100%;max-width:400px;height:auto;margin:10px 0;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:15px}
+svg.figure text{fill:var(--encre)}
+svg.figure .axe{fill:var(--accent);font-weight:700}
+
+/* Séries : liste de valeurs, série rangée avec les rangs, valeurs à toucher */
+.serie{font-size:1.1em;color:var(--encre)}
+.rangee{display:flex;flex-wrap:wrap;gap:5px;margin:.5em 0}
+.rangee span:not(.m){text-align:center}
+.rangee>span{min-width:42px;padding:.2em .35em;border:1.5px solid #cfd8ea;border-radius:6px;background:#fff;line-height:1.3}
+.rangee small{display:block;color:var(--gris);font-size:.78rem}
+.rangee>.centre{border-color:var(--accent);background:#f3e8f8;color:var(--accent)}
+.seyes b.centre{color:var(--accent);border-bottom:2px solid var(--accent)}
+.tri{width:100%}
+.tri .jetons{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin:0 0 .5em}
+.tri .places{min-height:58px;padding:6px;border:2px dashed #cfd8ea;border-radius:8px}
+.tri button{min-width:48px;min-height:44px;padding:.2em .6em;border:2px solid var(--encre2);border-radius:8px;background:#fff;color:var(--encre)}
+.tri .places button{background:#eef2fb}
+.tri button:disabled{cursor:default;opacity:1;border-color:#cfd8ea}
+.tri p{margin:0 0 .25em;font-size:.92em;color:var(--gris)}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+.effectifs td{text-align:center;min-width:46px;white-space:nowrap}
+.effectifs .centre{background:#f3e8f8;color:var(--accent);font-weight:700}
+.seyes .effectifs{margin:0;font-size:1rem}
+.seyes .effectifs th,.seyes .effectifs td{height:32px;padding:0 .6em;line-height:28px;white-space:nowrap}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .effectifs{font-size:.88rem}
+  .effectifs th,.effectifs td{padding:.35em}
+  .effectifs td{min-width:34px}
+  .seyes .effectifs{font-size:.84rem}
+  .seyes .effectifs th,.seyes .effectifs td{padding:0 .3em}
+  .seyes .effectifs th{white-space:normal;line-height:15px}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 13 : Médiane</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres en italique */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![a-z&])[a-zA-Z](?![a-z;])/g, '<i>$&</i>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[%€?!:;»]|°C|(?:min|cm|km|m|s)(?:[ .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres à la française : virgule, espace entre les classes. */
+const num = n => String(fix(n)).replace('.', ',').replace(/^-?\d{4,}/, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'));
+const ord = n => `$${n}$<sup>${n === 1 ? 're' : 'e'}</sup>`;
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Série rangée : chaque valeur dans une case, avec son rang en dessous. Les valeurs centrales sont coloriées. */
+const rangee = (l, marque) => `<div class="rangee">${l.rangees.map((n, i) => `<span${marque && l.rangs.includes(i + 1) ? ' class="centre"' : ''}><b>$${num(n)}$</b><small>${ord(i + 1)}</small></span>`).join('')}</div>`;
+
+/* Tableau d'effectifs. rangs : ajoute la ligne des rangs. col : colonnes à colorier. */
+function tableau(t, { rangs = false, col = [], ligne = t.c.ligne } = {}) {
+  const l = (titre, v) => `<tr><th>${titre}</th>${v.map((x, i) => `<td${col.includes(i) ? ' class="centre"' : ''}>${x}</td>`).join('')}</tr>`, m = v => v.map(x => `$${x}$`);
+  return `<div class="defile"><table class="effectifs">${l(ligne, m(t.vals))}${l('Effectif', m(t.effs))}${rangs ? l('Rangs', t.cumul.map((c, i) => t.effs[i] === 1 ? `$${c}$` : `$${c - t.effs[i] + 1}$ à $${c}$`)) : ''}</table></div>`;
+}
+
+/* Diagramme en bâtons, avec une graduation par unité. */
+function batons(t) {
+  const max = Math.max(...t.effs), pas = 168 / max, y0 = 196, x = i => 62 + i * (276 / (t.vals.length - 1 || 1)) * .94;
+  const texte = (a, b, s, ancre, o = '') => `<text x="${a}" y="${b}" text-anchor="${ancre}"${o}>${s}</text>`;
+  let g = '';
+  for (let n = 0; n <= max; n++) g += `<path d="M36 ${y0 - n * pas}H352" stroke="${n ? '#c9d3ee' : '#1d3a8a'}" stroke-width="${n ? 1 : 2}"/>${texte(29, y0 - n * pas + 5, n, 'end')}`;
+  t.effs.forEach((e, i) => { g += `<path d="M${x(i)} ${y0}V${y0 - e * pas}" stroke="#7a3f98" stroke-width="9"/>${texte(x(i), y0 + 19, t.vals[i], 'middle')}`; });
+  return `<svg class="figure" viewBox="0 0 360 242" role="img" aria-label="Diagramme en bâtons. ${t.vals.map((v, i) => `Valeur ${v}, effectif ${t.effs[i]}`).join('. ')}."><path d="M36 ${y0}V18" stroke="#1d3a8a" stroke-width="2"/>${g}${texte(4, 13, 'Effectif', 'start', ' class="axe"')}${texte(352, 236, t.c.ligne, 'end', ' class="axe"')}</svg>`;
+}
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, u, aide, pourquoi, erreurs, defaut, options, vals }
+   type « nombre », « choix » ou « tri » (valeurs à toucher dans l'ordre croissant). u : unité affichée à côté du champ.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', tri: 'Touche les valeurs une par une.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'tri') {
+    if (s === t.a) return { etat: 'juste' };
+    const v = s.split(';').map(Number), reste = t.vals.length - v.length;
+    if (reste) return { etat: 'avis', msg: reste > 1 ? `Il reste $${reste}$ valeurs à placer.` : 'Il reste une valeur à placer.' };
+    if (s === t.a.split(';').reverse().join(';')) return faux('Tu as rangé les valeurs dans l’ordre décroissant. Commence par la plus petite.');
+    const i = v.findIndex((n, i) => i && n < v[i - 1]);
+    return faux(`Tu as placé $${num(v[i])}$ après $${num(v[i - 1])}$, mais $${num(v[i])} < ${num(v[i - 1])}$. Touche une valeur déjà placée pour l’enlever.`);
+  }
+  const u = /\s*([a-zé°€%]+)\.?$/i.exec(s);
+  if (u && u[1].toLowerCase() !== (t.u || '').toLowerCase()) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  const n = s.slice(0, u ? u.index : undefined).replace(/\s/g, '').replace(/[−–—]/g, '-').replace(',', '.');
+  if (!/^[+-]?\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre. Utilise la virgule pour un nombre décimal.' };
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'tri' ? t.a.split(';').map(n => `$${num(n)}$`).join(' ; ') : `$${num(t.a)}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    séries et résultats utilisés (pour ne jamais donner ceux des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+/* Vrai si n s'écrit avec au plus d chiffres après la virgule */
+const court = (n, d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6;
+const garder = (err, bon) => err.filter((e, i) => Math.abs(e[0] - bon) > 1e-9 && err.findIndex(f => Math.abs(f[0] - e[0]) < 1e-9) === i);
+
+/* Le milieu d'une série de N valeurs : k valeurs de chaque côté, et le ou les rangs du milieu. */
+const milieu = N => { const k = Math.floor(N / 2), impair = N % 2 === 1; return { N, k, impair, rangs: impair ? [k + 1] : [k, k + 1], calcul: impair ? `$${N} = ${k} + 1 + ${k}$` : `$${N} = ${k} + ${k}$` }; };
+function mediane(rangees) { const s = milieu(rangees.length), c = s.rangs.map(r => rangees[r - 1]); return { ...s, c2: c, m: fix((c[0] + c[c.length - 1]) / 2) }; }
+const phraseRangs = s => s.impair ? `La médiane est la ${ord(s.k + 1)} valeur.` : `La médiane est au milieu de la ${ord(s.k)} et de la ${ord(s.k + 1)} valeur.`;
+const calculPair = s => `$‹${num(s.c2[0])} + ${num(s.c2[1])}/2› = ${num(s.m)}$`;
+
+/* ---------- Séries données par un tableau d'effectifs ou un diagramme ---------- */
+const pl = (n, un, des) => `$${n}$ ${n > 1 ? des : un}`;
+const TABLES = [
+  { intro: 'On a demandé à des élèves combien de livres ils ont lus pendant les vacances.', ligne: 'Nombre de livres lus', qui: 'élèves', d: 'd’élèves', v: (n, s = '') => `ont lu ${pl(n, 'livre', 'livres')}${s}`, debut: [0, 1] },
+  { intro: 'On a demandé à des élèves combien d’animaux ils ont à la maison.', ligne: 'Nombre d’animaux', qui: 'élèves', d: 'd’élèves', v: (n, s = '') => `ont ${pl(n, 'animal', 'animaux')}${s}`, debut: [0, 0] },
+  { intro: 'On a relevé le nombre de buts marqués à chaque match d’un tournoi.', ligne: 'Nombre de buts', qui: 'matchs', d: 'de matchs', v: (n, s = '') => `comptent ${pl(n, 'but', 'buts')}${s}`, debut: [0, 2] },
+  { intro: 'On a demandé à des familles combien d’enfants elles ont.', ligne: 'Nombre d’enfants', qui: 'familles', d: 'de familles', v: (n, s = '') => `ont ${pl(n, 'enfant', 'enfants')}${s}`, debut: [1, 1] },
+  { intro: 'On a relevé les notes sur 10 obtenues à une interrogation.', ligne: 'Note sur 10', qui: 'élèves', d: 'd’élèves', v: (n, s = '') => `ont eu $${n}$${s}`, debut: [3, 5] },
+  { intro: 'On a relevé la pointure des joueurs d’un club de handball.', ligne: 'Pointure', qui: 'joueurs', d: 'de joueurs', v: (n, s = '') => `chaussent du $${n}$${s}`, debut: [36, 40] }
+];
+function table(c, v0, effs) {
+  const vals = effs.map((_, i) => v0 + i), cumul = []; let N = 0;
+  for (const e of effs) cumul.push(N += e);
+  const liste = vals.flatMap((v, i) => Array(effs[i]).fill(v));
+  return { c, vals, effs, cumul, N, liste, somme: vals.reduce((s, v, i) => s + v * effs[i], 0), cle: ['t' + vals[0] + ':' + effs.join()] };
+}
+const tirerTable = (colonnes, max, choix = TABLES) => { const c = pick(choix); return table(c, R(...c.debut), Array.from({ length: colonnes }, () => R(1, max))); };
+/* Un tableau dont l'effectif total est imposé */
+function tirerTotal(N, colonnes, choix) {
+  for (;;) { const t = tirerTable(colonnes - 1, Math.ceil(2 * N / colonnes), choix), r = N - t.N; if (r > 0 && r <= 2 * N / colonnes) return table(t.c, t.vals[0], shuffle([...t.effs, r])); }
+}
+const donnees = (t, graphique) => `<p>${t.c.intro} Voici les résultats.</p>${graphique ? batons(t) : tableau(t)}`;
+const qTotal = (t, graphique, o = {}) => Qn('Quel est l’effectif total de cette série ?', t.N, { erreurs: garder([[t.effs.length, 'Tu as compté les valeurs différentes. Il faut additionner les effectifs.'], [t.vals.reduce((a, b) => a + b), 'Tu as additionné les valeurs. Il faut additionner les effectifs.']], t.N), aide: graphique ? 'Additionne les hauteurs de tous les bâtons.' : 'Additionne tous les nombres de la ligne « Effectif ».', pourquoi: `$${t.effs.join(' + ')} = ${t.N}$.`, defaut: 'Vérifie ton addition des effectifs.', ...o });
+const ligneTotal = t => `$${t.effs.join(' + ')} = ${t.N}$`;
+
+/* ---------- 1. Lire une série ---------- */
+function exoLire(ex, graphique) {
+  let t, i, j, plus;
+  if (ex) [t, i, j, plus] = graphique ? [table(TABLES[2], 1, [2, 5, 7, 3, 4]), 1, 2, true] : [table(TABLES[0], 0, [3, 8, 6, 5, 2]), 1, 2, false];
+  else do { t = tirerTable(5, 9); i = R(0, 4); j = R(1, 3); plus = chance(.5); } while (t.effs[i] < 2 || t.effs[i] === t.vals[i] || t.vals[i] === 1);
+  const { c, vals, effs } = t, e = effs[i], v = vals[i], sens = plus ? ' ou plus' : ' ou moins';
+  const pris = effs.filter((_, k) => plus ? k >= j : k <= j), a = pris.reduce((x, y) => x + y), strict = a - effs[j];
+  const bonne = `$${e}$ ${c.qui} ${c.v(v)}.`;
+  const lire = graphique ? Qn(`Combien ${c.d} ${c.v(v)} ?`, e, { erreurs: garder([[v, 'C’est la valeur, sur l’axe du bas. L’effectif se lit sur l’axe de gauche.']], e), aide: `Place-toi au-dessus de $${v}$ sur l’axe du bas, puis lis la hauteur du bâton sur l’axe de gauche.`, pourquoi: `Au-dessus de $${v}$, le bâton a pour hauteur $${e}$. ${phrase(bonne)}`, defaut: 'Lis la hauteur du bâton sur l’axe de gauche.' })
+    : Qc(`Dans la colonne de la valeur $${v}$, on lit l’effectif $${e}$. Que veut dire ce nombre ?`, bonne, shuffle([bonne, ...(v > 1 ? [`$${v}$ ${c.qui} ${c.v(e)}.`] : [`L’effectif total est $${e}$.`]), `La plus grande valeur est $${e}$.`]), { aide: 'L’effectif d’une valeur est le nombre de fois où cette valeur apparaît.', pourquoi: `La valeur $${v}$ apparaît $${e}$ fois dans la série.`, defaut: 'La première ligne donne les valeurs. La deuxième ligne donne les effectifs.' });
+  const q3 = Qn(`Combien ${c.d} ${c.v(vals[j], sens)} ?`, a, { erreurs: garder([[strict, `Il faut aussi compter ceux qui correspondent à la valeur $${vals[j]}$.`], [effs[j], `Tu as compté seulement la valeur $${vals[j]}$. Il y a aussi les valeurs plus ${plus ? 'grandes' : 'petites'}.`], [t.N - a, `Tu as compté les autres ${c.qui}.`], [t.N - strict, 'Tu es parti dans le mauvais sens.']], a), aide: `Il faut ajouter les effectifs des valeurs ${vals.filter((_, k) => plus ? k >= j : k <= j).map(x => `$${x}$`).join(', ').replace(/, ([^,]*)$/, ' et $1')}.`, pourquoi: `$${pris.join(' + ')} = ${a}$.`, defaut: 'Repère les colonnes qui conviennent, puis additionne leurs effectifs.' });
+  return { cle: t.cle, enonce: donnees(t, graphique), etapes: [lire, qTotal(t, graphique), q3], seul: [qTotal(t, graphique), q3],
+    copie: [ligneTotal(t), box(`L’effectif total est $${t.N}$.`), `$${pris.join(' + ')} = ${a}$`, box(`$${a}$ ${c.qui} ${c.v(vals[j], sens)}.`)] };
+}
+function exoFrequence(ex) {
+  let t, i, f;
+  if (ex) { t = table(TABLES[3], 1, [5, 9, 7, 4]); i = 1; f = 36; }
+  else do { t = tirerTotal(pick([20, 25, 40, 50]), 4); i = R(0, 3); f = fix(t.effs[i] * 100 / t.N); } while (!court(f, 1) || t.effs[i] < 2);
+  const { c, vals, effs, N } = t, e = effs[i], q = `Quelle est, en pourcentage, la fréquence de la valeur $${vals[i]}$ ?`;
+  const qf = o => Qn(q, f, { u: '%', erreurs: garder([[e, 'C’est l’effectif. Il faut le comparer à l’effectif total.'], [fix(e / N), 'C’est la fréquence en écriture décimale. Multiplie par 100 pour obtenir un pourcentage.']], f), pourquoi: `$‹${e} * 100/${N}› = ${num(f)}$.`, defaut: 'Multiplie l’effectif par 100, puis divise par l’effectif total.', ...o });
+  return { cle: t.cle, enonce: `${donnees(t)}<p>${q}</p>`,
+    etapes: [Qn(`Quel est l’effectif de la valeur $${vals[i]}$ ?`, e, { erreurs: garder([[vals[i], 'C’est la valeur. Lis le nombre écrit en dessous.']], e), aide: 'Lis la ligne « Effectif ».', pourquoi: `Sous la valeur $${vals[i]}$, on lit $${e}$.`, defaut: 'Lis le nombre écrit sous cette valeur.' }), qTotal(t), qf({ aide: `L’effectif total, $${N}$, correspond à 100 %.` })],
+    seul: [qTotal(t), qf({})], copie: [ligneTotal(t), box(`$‹${e} * 100/${N}› = ${num(f)}$`), `$${num(f)}$ % des ${c.qui} ${c.v(vals[i])}.`] };
+}
+
+/* ---------- Séries données par une liste de valeurs ---------- */
+const LISTES = [
+  { intro: 'Inès a relevé la durée de § trajets en bus, en minutes.', u: 'min', min: 9, max: 36 },
+  { intro: 'On a relevé la température à midi pendant § jours, en degrés.', u: '°C', min: 9, max: 29 },
+  { intro: 'On a mesuré la taille de § joueuses de volley, en centimètres.', u: 'cm', min: 152, max: 186 },
+  { intro: 'Dans une librairie, on a relevé le prix de § livres, en euros.', u: '€', min: 5, max: 26 },
+  { intro: 'Une équipe de basket a noté le nombre de points marqués pendant § matchs.', u: 'points', min: 41, max: 79 },
+  { intro: 'On a mesuré le saut en longueur de § élèves, en mètres.', u: 'm', min: 2.4, max: 4.6, pas: .1 },
+  { intro: 'Léo a noté le nombre de messages reçus chaque jour pendant § jours.', u: 'messages', min: 6, max: 45 }
+];
+function liste(c, vals) {
+  const rangees = [...vals].sort((a, b) => a - b), somme = fix(vals.reduce((a, b) => a + b)), s = mediane(rangees), moy = somme / vals.length;
+  return { c, vals, rangees, somme, moy, ...s, u: c.u, cle: ['l' + rangees.join(), 'm' + s.m, 'm' + fix(moy)] };
+}
+/* Tire N valeurs dans un contexte. Une valeur est répétée une fois sur deux. */
+function tirerListe(N, ok = () => true, choix = LISTES) {
+  for (;;) {
+    const c = pick(choix), pas = c.pas || 1, etendue = Math.round((c.max - c.min) / pas), large = Math.min(etendue, 24), d = R(0, etendue - large);
+    const vals = Array.from({ length: N }, () => fix(c.min + pas * (d + R(0, large))));
+    if (chance(.5)) vals[0] = vals[1];
+    const l = liste(c, shuffle(vals)), rep = N - new Set(vals).size;
+    if (rep < 3 && l.vals.join() !== l.rangees.join() && ok(l)) return l;
+  }
+}
+const serie = v => `<p class="serie">${v.map(n => `$${num(n)}$`).join(' ; ')}</p>`;
+const enonceListe = l => `<p>${l.c.intro.replace('§', `$${l.N}$`)}</p>${serie(l.vals)}`;
+const mesure = (n, u) => `$${num(n)}$${u ? ' ' + u : ''}`;
+const copieRangee = (l, marque = true) => l.rangees.map((n, i) => marque && l.rangs.includes(i + 1) ? `<b class="centre">$${num(n)}$</b>` : `$${num(n)}$`).join(' ; ');
+const copieMediane = l => [copieRangee(l), l.calcul, ...(l.impair ? [box(`La médiane est égale à ${mesure(l.m, l.u)}.`)] : [calculPair(l), box(`La médiane est égale à ${mesure(l.m, l.u)}.`)])];
+
+/* ---------- 2. Moyenne ---------- */
+const sommeEcrite = v => v.map(num).join(' + ');
+function exoMoyenne(ex) {
+  const l = ex ? liste(LISTES[3], [14, 8, 21, 11, 17]) : tirerListe(R(4, 6), l => court(l.moy, 1));
+  const m = fix(l.moy);
+  const qs = Qn('Calcule la somme de toutes les valeurs.', l.somme, { aide: 'Additionne toutes les valeurs, même celles qui se répètent.', pourquoi: `$${sommeEcrite(l.vals)} = ${num(l.somme)}$.`, defaut: 'Vérifie que tu n’as oublié aucune valeur.' });
+  const qm = o => Qn('Quelle est la moyenne de cette série ?', m, { u: l.u, erreurs: garder([[l.somme, 'C’est la somme. Il reste à diviser par le nombre de valeurs.'], [l.m, 'C’est la médiane. On demande la moyenne.']], m), pourquoi: `$‹${num(l.somme)}/${l.N}› = ${num(m)}$.`, defaut: 'Divise la somme par le nombre de valeurs.', ...o });
+  return { cle: l.cle, enonce: `${enonceListe(l)}<p>Calcule la moyenne de cette série.</p>`,
+    etapes: [qs, Qn('Combien y a-t-il de valeurs dans cette série ?', l.N, { aide: 'Compte toutes les valeurs, même celles qui se répètent.', pourquoi: `La série contient $${l.N}$ valeurs.`, defaut: 'Compte de nouveau toutes les valeurs.' }), qm({ aide: 'Divise la somme par le nombre de valeurs.' })],
+    seul: [qs, qm({})], copie: [`$‹${sommeEcrite(l.vals)}/${l.N}› = ‹${num(l.somme)}/${l.N}› = ${num(m)}$`, box(`La moyenne est égale à ${mesure(m, l.u)}.`)] };
+}
+const SANS_POINTURE = TABLES.slice(0, 5);
+const tirerMoyenne = () => { for (;;) { const t = tirerTotal(pick([10, 16, 20, 25]), 4, SANS_POINTURE); if (court(t.somme / t.N, 2)) return t; } };
+const produits = t => t.vals.map((v, i) => `${v} * ${t.effs[i]}`).join(' + ');
+const errMoyenne = t => garder([[fix(t.vals.reduce((a, b) => a + b) / 4), 'Tu as oublié les effectifs. Chaque valeur compte autant de fois qu’elle apparaît.'], [fix(t.somme / 4), 'Il faut diviser par l’effectif total, et non par le nombre de colonnes.'], [t.somme, 'C’est la somme. Il reste à diviser par l’effectif total.'], [fix(t.N / 4), 'Tu as calculé la moyenne des effectifs.']], fix(t.somme / t.N));
+const copieMoyenne = t => [ligneTotal(t), `$${produits(t)} = ${t.somme}$`, `$‹${t.somme}/${t.N}› = ${num(t.somme / t.N)}$`, box(`La moyenne est égale à $${num(t.somme / t.N)}$.`)];
+function exoMoyenneTableau(ex) {
+  const t = ex ? table(TABLES[1], 0, [6, 7, 5, 2]) : tirerMoyenne(), m = fix(t.somme / t.N);
+  const [v, e] = [t.vals[1], t.effs[1]];
+  const qs = Qn('Calcule la somme de toutes les valeurs de la série.', t.somme, { erreurs: garder([[t.vals.reduce((a, b) => a + b), 'Tu as oublié les effectifs. Multiplie chaque valeur par son effectif.'], [t.N, 'C’est l’effectif total.']], t.somme), aide: `La valeur $${v}$ apparaît $${e}$ fois, donc elle compte pour $${v} * ${e}$. Fais de même avec chaque valeur, puis additionne.`, pourquoi: `$${produits(t)} = ${t.somme}$.`, defaut: 'Multiplie chaque valeur par son effectif, puis additionne les résultats.' });
+  const qm = Qn('Quelle est la moyenne de cette série ?', m, { erreurs: errMoyenne(t), aide: 'Divise la somme par l’effectif total.', pourquoi: `$‹${t.somme}/${t.N}› = ${num(m)}$.`, defaut: 'Divise la somme de toutes les valeurs par l’effectif total.' });
+  return { cle: t.cle, enonce: `${donnees(t)}<p>Calcule la moyenne de cette série.</p>`, etapes: [qTotal(t), qs, qm], seul: [qTotal(t), qm], copie: copieMoyenne(t) };
+}
+const MANQUE = [
+  { intro: 'Une équipe de basket a joué § matchs. Elle a marqué en moyenne ¤ points par match. Voici les points marqués pendant les premiers matchs.', q: 'Combien de points a-t-elle marqués pendant le dernier match ?', fin: 'L’équipe a marqué § points pendant le dernier match.', u: 'points', min: 41, max: 79 },
+  { intro: 'Emma a eu § notes sur 20. Sa moyenne est égale à ¤. Voici ses premières notes.', q: 'Quelle est sa dernière note ?', fin: 'La dernière note d’Emma est §.', u: '', min: 7, max: 20 },
+  { intro: 'Un cycliste a fait § sorties. Il a parcouru en moyenne ¤ km par sortie. Voici les distances des premières sorties, en kilomètres.', q: 'Quelle distance a-t-il parcourue pendant la dernière sortie ?', fin: 'Il a parcouru § km pendant la dernière sortie.', u: 'km', min: 22, max: 68 }
+];
+function exoValeurManquante(ex) {
+  let c, vals, N, m;
+  if (ex) { c = MANQUE[1]; vals = [15, 9, 13, 11]; N = 4; m = 12; }
+  else do { c = pick(MANQUE); N = R(4, 5); vals = Array.from({ length: N }, () => R(c.min, c.max)); m = vals.reduce((a, b) => a + b) / N; } while (!Number.isInteger(m) || vals[N - 1] === m);
+  const total = N * m, connues = vals.slice(0, -1), sc = connues.reduce((a, b) => a + b), x = vals[N - 1];
+  const q1 = Qn(`Quelle est la somme des $${N}$ valeurs ?`, total, { erreurs: garder([[sc, `C’est la somme des $${N - 1}$ valeurs connues. Utilise plutôt la moyenne.`]], total), aide: 'La moyenne est égale à la somme divisée par le nombre de valeurs. Pour retrouver la somme, on fait donc une multiplication.', pourquoi: `$${N} * ${m} = ${total}$.`, defaut: 'Multiplie la moyenne par le nombre de valeurs.' });
+  const q2 = Qn(`Quelle est la somme des $${N - 1}$ valeurs connues ?`, sc, { aide: 'Additionne les valeurs écrites dans l’énoncé.', pourquoi: `$${sommeEcrite(connues)} = ${sc}$.`, defaut: 'Vérifie ton addition.' });
+  const q3 = Qn(c.q, x, { u: c.u, erreurs: garder([[m, 'C’est la moyenne. La dernière valeur est différente.']], x), aide: 'Soustrais la somme des valeurs connues de la somme totale.', pourquoi: `$${total} - ${sc} = ${x}$.`, defaut: 'Calcule la différence entre les deux sommes.' });
+  return { cle: ['l' + [...vals].sort((a, b) => a - b).join(), 'm' + m], enonce: `<p>${c.intro.replace('§', `$${N}$`).replace('¤', `$${m}$`)}</p>${serie(connues)}<p>${c.q}</p>`, etapes: [q1, q2, q3], seul: [q1, q3],
+    copie: [`$${N} * ${m} = ${total}$`, `$${sommeEcrite(connues)} = ${sc}$`, box(`$${total} - ${sc} = ${x}$`), c.fin.replace('§', `$${x}$`)] };
+}
+/* Copie d'élève : une erreur à trouver, puis la bonne réponse */
+function exoCopie(qui, cle, enonce, faux, choix, cas, pourquoi, bonne, copie) {
+  const e = choix.map(s => s.replace('§', qui));
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, e[cas], shuffle(e), { aide: 'Fais l’exercice sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Fais l’exercice toi-même, puis compare chaque ligne avec la copie.' }), bonne];
+  return { cle, enonce: `${enonce}<p>Voici la copie ${de(qui)}.</p><blockquote>${faux.map(l => `<p>${l}</p>`).join('')}</blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie };
+}
+function exoCopieMoyenne(ex) {
+  const cas = ex ? 0 : R(0, 2), qui = ex ? 'Sacha' : pick(PRENOMS);
+  let t, m, f;
+  do { t = ex ? table(TABLES[4], 5, [2, 5, 9, 4]) : tirerMoyenne(); m = fix(t.somme / t.N); f = [t.vals.reduce((a, b) => a + b), t.somme, t.N].map(s => fix(s / 4)); } while (new Set([m, ...f]).size < 4);
+  const faux = [`$‹${t.vals.join(' + ')}/4› = ${num(f[0])}$`, `$‹${produits(t)}/4› = ${num(f[1])}$`, `$‹${t.effs.join(' + ')}/4› = ${num(f[2])}$`][cas];
+  return exoCopie(qui, t.cle, `${donnees(t)}<p>Calcule la moyenne de cette série.</p>`, [faux, `La moyenne est égale à $${num(f[cas])}$.`],
+    ['§ n’a pas tenu compte des effectifs.', '§ a divisé par le nombre de colonnes au lieu de l’effectif total.', '§ a calculé la moyenne des effectifs au lieu de la moyenne des valeurs.'], cas,
+    [`Par exemple, la valeur $${t.vals[1]}$ apparaît $${t.effs[1]}$ fois. Elle doit compter $${t.effs[1]}$ fois dans la somme.`, `La série contient $${t.N}$ valeurs, et non 4. Il faut diviser par $${t.N}$.`, 'Les effectifs servent à compter les valeurs. On cherche la moyenne des valeurs.'][cas],
+    Qn('Écris la bonne réponse. Quelle est la moyenne de cette série ?', m, { erreurs: errMoyenne(t), aide: 'Multiplie chaque valeur par son effectif, additionne, puis divise par l’effectif total.', pourquoi: `$‹${t.somme}/${t.N}› = ${num(m)}$.`, defaut: 'Multiplie chaque valeur par son effectif, additionne, puis divise par l’effectif total.' }), copieMoyenne(t));
+}
+
+/* ---------- 3. Médiane d'une liste ---------- */
+function exoMilieu(ex) {
+  const N = ex ? 17 : R(7, 49), s = milieu(N), k = s.k, x = ord;
+  const opts = [`C’est la ${x(k)} valeur.`, `C’est la ${x(k + 1)} valeur.`, `Elle est au milieu de la ${x(k)} et de la ${x(k + 1)} valeur.`, `Elle est au milieu de la ${x(k + 1)} et de la ${x(k + 2)} valeur.`];
+  const parite = s.impair ? 'Un nombre impair' : 'Un nombre pair', cote = `On partage la série en deux moitiés qui contiennent autant de valeurs. ${s.impair ? 'Une valeur reste seule au centre. ' : ''}Combien de valeurs y a-t-il dans chaque moitié ?`;
+  const q1 = Qc('La série contient-elle un nombre pair ou un nombre impair de valeurs ?', parite, ['Un nombre pair', 'Un nombre impair'], { aide: 'Un nombre pair se termine par 0, 2, 4, 6 ou 8.', pourquoi: `$${N}$ est un nombre ${s.impair ? 'impair. Une seule valeur se trouve au centre' : 'pair. Deux valeurs se trouvent au centre'}.`, defaut: `Regarde le dernier chiffre de $${N}$.` });
+  const q2 = Qn(cote, k, { erreurs: garder([[N / 2, 'Une valeur reste au centre. Enlève-la avant de partager en deux.'], [k + 1, 'C’est le rang de la valeur centrale. On demande combien de valeurs il y a avant elle.']], k), aide: s.impair ? `Enlève la valeur centrale, puis partage les autres valeurs en deux. Calcule $${N} - 1$, puis divise par 2.` : `Divise $${N}$ par 2.`, pourquoi: s.calcul + '.', defaut: 'Les deux moitiés doivent contenir autant de valeurs.' });
+  const q3 = Qc('Où se trouve la médiane dans la série rangée ?', opts[s.impair ? 1 : 2], opts, { aide: s.impair ? `Il y a $${k}$ valeurs avant la valeur centrale.` : `La première moitié s’arrête à la ${x(k)} valeur. La deuxième moitié commence juste après.`, pourquoi: s.impair ? `Il y a $${k}$ valeurs avant, donc la valeur centrale est la suivante. ${phraseRangs(s)}` : `Les deux valeurs centrales sont la ${x(k)} et la ${x(k + 1)}.`, defaut: s.impair ? `$${N}$ est impair, donc une seule valeur se trouve au centre. Compte les valeurs avant elle.` : `$${N}$ est pair, donc il y a deux valeurs centrales. Partage la série en deux moitiés.` });
+  return { cle: ['N' + N], enonce: `<p>Une série contient $${N}$ valeurs. Elles sont rangées dans l’ordre croissant. On cherche la place de la médiane.</p>`, etapes: [q1, q2, q3], seul: [q1, q3], copie: [s.calcul, box(phraseRangs(s))] };
+}
+const qTri = l => ({ type: 'tri', q: 'Range les valeurs dans l’ordre croissant. Touche-les une par une, de la plus petite à la plus grande.', vals: l.vals, a: l.rangees.join(';'), aide: 'Une valeur qui apparaît deux fois doit être écrite deux fois.', pourquoi: `La série contient $${l.N}$ valeurs. Le rang d’une valeur est sa place dans la série rangée.${rangee(l)}` });
+const errMediane = l => garder([[l.impair ? l.vals[l.k] : fix((l.vals[l.k - 1] + l.vals[l.k]) / 2), 'Tu as pris le milieu de la liste sans la ranger. Range d’abord les valeurs dans l’ordre croissant.'], [l.k + 1, 'C’est un rang. Donne la valeur qui se trouve à ce rang.'], [fix(l.moy), 'C’est la moyenne. On demande la médiane.'], ...(l.impair ? [] : l.c2.map(v => [v, 'Il y a deux valeurs centrales. La médiane est au milieu de ces deux valeurs.']))], l.m);
+const qMediane = (l, o = {}) => Qn('Quelle est la médiane de cette série ?', l.m, { u: l.u, erreurs: errMediane(l), pourquoi: l.impair ? `La ${ord(l.k + 1)} valeur de la série rangée est $${num(l.m)}$.${rangee(l, true)}` : `${calculPair(l)}.${rangee(l, true)}`, defaut: 'Range toutes les valeurs, puis cherche le milieu de la série.', ...o });
+function exoImpair(ex) {
+  const l = ex ? liste(LISTES[0], [22, 15, 31, 12, 26, 15, 19]) : tirerListe(pick([5, 7, 7, 9]), l => l.vals[l.k] !== l.m);
+  const qr = o => Qn('Quel est le rang de la médiane dans la série rangée ?', l.k + 1, { erreurs: garder([[l.k, 'C’est le nombre de valeurs avant le centre. La médiane vient juste après.'], [l.m, 'C’est une valeur. On demande sa place dans la série rangée.']], l.k + 1), pourquoi: `${l.calcul}. Il y a $${l.k}$ valeurs avant la médiane, donc c’est la ${ord(l.k + 1)} valeur.`, defaut: 'Il doit y avoir autant de valeurs avant et après la médiane.', ...o });
+  return { cle: l.cle, enonce: `${enonceListe(l)}<p>Trouve la médiane de cette série.</p>`, etapes: [qTri(l), qr({ aide: `La série contient $${l.N}$ valeurs. Il doit y avoir autant de valeurs avant et après la médiane.` }), qMediane(l, { aide: `Lis la ${ord(l.k + 1)} valeur de la série rangée.${rangee(l)}` })],
+    seul: [qr({}), qMediane(l)], copie: copieMediane(l) };
+}
+function exoPair(ex) {
+  const l = ex ? liste(LISTES[1], [18, 24, 13, 20, 27, 15, 18, 23]) : tirerListe(pick([6, 6, 8, 10]), l => { const [a, b] = l.c2; return a !== b || chance(.4); });
+  const [a, b] = l.c2, k = l.k, qa = `Quelle est la ${ord(k)} valeur de la série rangée ?`, qb = `Quelle est la ${ord(k + 1)} valeur de la série rangée ?`;
+  const e1 = garder([[l.vals[k - 1], 'Lis cette valeur dans la série rangée, et non dans la liste de l’énoncé.'], [k, 'C’est le rang. Donne la valeur.']], a), e2 = garder([[l.vals[k], 'Lis cette valeur dans la série rangée, et non dans la liste de l’énoncé.'], [k + 1, 'C’est le rang. Donne la valeur.']], b);
+  const q1 = Qn(qa, a, { u: l.u, erreurs: e1, aide: `La série contient $${l.N}$ valeurs, et ${l.calcul}. La première moitié s’arrête à cette valeur.${rangee(l)}`, pourquoi: `La ${ord(k)} valeur est $${num(a)}$. C’est la première valeur centrale.`, defaut: 'Compte les valeurs dans la série rangée, sans oublier les valeurs répétées.' });
+  const q2 = Qn(qb, b, { u: l.u, erreurs: e2, aide: 'La deuxième moitié commence à cette valeur.', pourquoi: `La ${ord(k + 1)} valeur est $${num(b)}$. C’est la deuxième valeur centrale.${a === b ? ' Les deux valeurs centrales sont égales.' : ''}`, defaut: 'Compte les valeurs dans la série rangée, sans oublier les valeurs répétées.' });
+  const q3 = qMediane(l, { aide: `Ajoute les deux valeurs centrales, puis divise par 2.` });
+  return { cle: l.cle, enonce: `${enonceListe(l)}<p>Trouve la médiane de cette série.</p>`, etapes: [qTri(l), q1, q2, q3], seul: [q1, q2, q3], copie: copieMediane(l) };
+}
+function exoCopieMediane(ex) {
+  const cas = ex ? 0 : R(0, 3), qui = ex ? 'Emma' : pick(PRENOMS);
+  let l, sans, s2;
+  for (;;) {
+    l = ex ? liste(LISTES[4], [52, 67, 74, 48, 59]) : tirerListe(cas === 3 ? pick([6, 8]) : pick([5, 7, 9]));
+    sans = [...new Set(l.rangees)]; s2 = mediane(sans);
+    if (cas === 0 && l.vals[l.k] !== l.m || cas === 1 && sans.length < l.N && s2.m !== l.m || cas === 2 && l.k + 1 !== l.m && !(l.vals[l.k] === l.k + 1) || cas === 3 && l.c2[0] !== l.c2[1]) break;
+  }
+  const f = [l.vals[l.k], s2.m, l.k + 1, l.c2[0]][cas], ecrit = v => v.map(n => `$${num(n)}$`).join(' ; ');
+  const faux = [[ecrit(l.vals), l.calcul], [ecrit(sans), s2.calcul, ...(s2.impair ? [] : [calculPair(s2)])], [ecrit(l.rangees), l.calcul], [ecrit(l.rangees), l.calcul]][cas];
+  return exoCopie(qui, l.cle, `${enonceListe(l)}<p>Trouve la médiane de cette série.</p>`, [...faux, `La médiane est égale à $${num(f)}$.`],
+    ['§ n’a pas rangé les valeurs dans l’ordre croissant.', '§ a écrit une seule fois une valeur qui se répète.', '§ a donné le rang de la médiane au lieu de sa valeur.', '§ a gardé une seule des deux valeurs centrales.'], cas,
+    ['Il faut ranger les valeurs avant de chercher le milieu.', `La série contient $${l.N}$ valeurs. Dans la copie, il n’y en a que $${sans.length}$.`, `$${l.k + 1}$ est le rang de la médiane. Il faut lire la valeur qui se trouve à ce rang.`, `La série contient $${l.N}$ valeurs, un nombre pair. La médiane est au milieu des deux valeurs centrales, $${num(l.c2[0])}$ et $${num(l.c2[1])}$.`][cas],
+    qMediane(l, { q: 'Écris la bonne réponse. Quelle est la médiane de cette série ?', aide: 'Range toutes les valeurs, puis cherche le milieu de la série.' }), copieMediane(l));
+}
+
+/* ---------- 4. Médiane avec des effectifs ---------- */
+const colonne = (t, r) => t.cumul.findIndex(c => c >= r);
+const qCumul = (t, i, o = {}) => Qn(`Quel est le rang de la dernière valeur égale à $${t.vals[i]}$ ?`, t.cumul[i], { erreurs: garder([[t.effs[i], `C’est l’effectif de la valeur $${t.vals[i]}$. Il faut aussi compter les valeurs plus petites, qui sont placées avant.`]], t.cumul[i]), aide: `Dans la série rangée, on écrit d’abord ${t.vals.slice(0, i).map((v, k) => `$${t.effs[k]}$ fois la valeur $${v}$`).join(', puis ')}, puis $${t.effs[i]}$ fois la valeur $${t.vals[i]}$.`, pourquoi: `$${t.effs.slice(0, i + 1).join(' + ')} = ${t.cumul[i]}$.`, defaut: 'Additionne les effectifs au fur et à mesure, en partant de la gauche.', ...o });
+function exoRang(ex) {
+  let t, r1, r2, c1, c2;
+  if (ex) { t = table(TABLES[4], 4, [4, 6, 9, 5]); r1 = 8; r2 = 17; }
+  else { do { t = tirerTable(R(4, 5), 9); r1 = R(1, t.N); r2 = R(1, t.N); } while (r1 >= r2 || colonne(t, r1) === colonne(t, r2) || colonne(t, r2) < 2 || r1 === t.vals[colonne(t, r1)] || r2 === t.vals[colonne(t, r2)]); }
+  [c1, c2] = [colonne(t, r1), colonne(t, r2)];
+  const q = (r, i, o = {}) => Qn(`Quelle est la ${ord(r)} valeur de la série rangée ?`, t.vals[i], { erreurs: garder([[r, 'C’est le rang. Donne la valeur qui se trouve à ce rang.'], [t.effs[i], 'C’est un effectif. Donne la valeur écrite au-dessus.']], t.vals[i]), aide: `Cherche dans quelle colonne se trouve le rang $${r}$.${tableau(t, { rangs: true })}`, pourquoi: `Le rang $${r}$ se trouve dans la colonne de la valeur $${t.vals[i]}$.${tableau(t, { rangs: true, col: [i] })}`, defaut: 'Additionne les effectifs au fur et à mesure pour savoir à quel rang chaque valeur s’arrête.', ...o });
+  return { cle: t.cle, enonce: `${donnees(t)}<p>On range les $${t.N}$ valeurs dans l’ordre croissant. Quelle est la ${ord(r1)} valeur ? Quelle est la ${ord(r2)} valeur ?</p>`,
+    etapes: [qCumul(t, 1), qCumul(t, 2), q(r1, c1), q(r2, c2)], seul: [q(r1, c1), q(r2, c2)],
+    copie: [tableau(t, { rangs: true, col: [c1, c2] }), box(`La ${ord(r1)} valeur est $${t.vals[c1]}$.`), box(`La ${ord(r2)} valeur est $${t.vals[c2]}$.`)] };
+}
+function exoMedianeTable(ex, graphique) {
+  let t, s;
+  const chevauche = chance(.3);
+  if (ex) t = graphique ? table(TABLES[3], 1, [3, 7, 5, 4, 1]) : table(TABLES[0], 1, [5, 6, 9, 4, 3]);
+  else do { t = tirerTable(graphique ? 5 : R(4, 5), graphique ? 8 : 11); s = mediane(t.liste); } while (t.N < 9 || (chevauche ? s.c2[0] === s.c2[s.c2.length - 1] : s.c2[0] !== s.c2[s.c2.length - 1]) || colonne(t, s.k) === 0 || s.k + 1 === s.m);
+  s = mediane(t.liste);
+  const cols = [...new Set(s.rangs.map(r => colonne(t, r)))], memes = cols.length === 1;
+  const centre = (t.vals[0] + t.vals[t.vals.length - 1]) / 2;
+  const err = garder([[centre, 'Tu as pris le milieu des valeurs sans tenir compte des effectifs.'], [s.k + 1, 'C’est un rang. Donne la valeur qui se trouve à ce rang.'], [fix(t.somme / t.N), 'C’est la moyenne. On demande la médiane.'], ...(memes ? [] : s.c2.map(v => [v, 'Les deux valeurs centrales sont différentes. La médiane est au milieu de ces deux valeurs.']))], s.m);
+  const lecture = s.impair ? `La ${ord(s.k + 1)} valeur est $${s.m}$.` : memes ? `La ${ord(s.k)} et la ${ord(s.k + 1)} valeur sont toutes les deux égales à $${s.m}$.` : `La ${ord(s.k)} valeur est $${s.c2[0]}$ et la ${ord(s.k + 1)} valeur est $${s.c2[1]}$. ${calculPair(s)}.`;
+  const opts = [`C’est la ${ord(s.k)} valeur.`, `C’est la ${ord(s.k + 1)} valeur.`, `Elle est au milieu de la ${ord(s.k)} et de la ${ord(s.k + 1)} valeur.`];
+  const qm = o => Qn('Quelle est la médiane de cette série ?', s.m, { erreurs: err, pourquoi: lecture + tableau(t, { rangs: true, col: cols }), defaut: 'Cherche le rang du milieu, puis la valeur qui se trouve à ce rang.', ...o });
+  return { cle: t.cle, enonce: `${donnees(t, graphique)}<p>Trouve la médiane de cette série.</p>`,
+    etapes: [qTotal(t, graphique), Qc('Où se trouve la médiane dans la série rangée ?', opts[s.impair ? 1 : 2], opts, { aide: `Partage les $${t.N}$ valeurs en deux moitiés qui contiennent autant de valeurs.`, pourquoi: `${s.calcul}. ${phraseRangs(s)}`, defaut: `Regarde si $${t.N}$ est pair ou impair, puis partage la série en deux moitiés.` }), qCumul(t, 1), qm({ aide: `Écris les rangs de chaque valeur sous le tableau, puis cherche la colonne du milieu.${tableau(t, { rangs: true })}` })],
+    seul: [qTotal(t, graphique), qm({})],
+    copie: [ligneTotal(t), s.calcul, phraseRangs(s), tableau(t, { rangs: true, col: cols }), ...(memes ? [] : [calculPair(s)]), box(`La médiane est égale à $${num(s.m)}$.`)] };
+}
+
+/* ---------- 5. Interpréter et comparer ---------- */
+const SENS = [
+  { intro: 'Dans une classe de § élèves, la médiane des temps de trajet est égale à ¤ minutes.', qui: 'élèves', d: 'd’élèves', f: s => `mettent $¤$ minutes${s}`, grand: 'Le trajet le plus long dure $¤$ minutes.', N: [21, 31], m: [8, 25] },
+  { intro: 'Un magasin vend § modèles de baskets. La médiane des prix est égale à ¤ €.', qui: 'modèles', d: 'de modèles', f: s => `coûtent $¤$ €${s}`, grand: 'Le modèle le plus cher coûte $¤$ €.', N: [30, 75], m: [45, 95] },
+  { intro: 'Une classe de § élèves a fait un contrôle noté sur 20. La médiane des notes est égale à ¤.', qui: 'élèves', d: 'd’élèves', f: s => `ont eu $¤$${s}`, grand: 'La meilleure note est $¤$.', N: [21, 31], m: [9, 15] },
+  { intro: 'Un club compte § adhérents. La médiane des âges est égale à ¤ ans.', qui: 'adhérents', d: 'd’adhérents', f: s => `ont $¤$ ans${s}`, grand: 'L’adhérent le plus âgé a $¤$ ans.', N: [40, 95], m: [19, 48] },
+  { intro: 'Lors d’une course, § coureurs sont arrivés. La médiane des temps est égale à ¤ minutes.', qui: 'coureurs', d: 'de coureurs', f: s => `ont mis $¤$ minutes${s}`, grand: 'Le coureur le plus lent a mis $¤$ minutes.', N: [50, 120], m: [38, 62] }
+];
+function exoSens(ex) {
+  const c = ex ? SENS[2] : pick(SENS), N = ex ? 27 : R(...c.N), m = ex ? 12 : R(...c.m), plus = ex ? true : chance(.5), s = milieu(N);
+  const e = t => t.replace(/\$?¤\$?/g, `$${m}$`), sens = plus ? ' ou plus' : ' ou moins', bon = e(`Au moins la moitié des ${c.qui} ${c.f(sens)}.`), a = Math.ceil(N / 2);
+  const autres = shuffle([`Tous les ${c.qui} ${c.f('')}.`, c.grand, 'La moyenne est aussi égale à $¤$.']).slice(0, 2).map(e);
+  const q1 = Qc('Quelle phrase est vraie à coup sûr ?', bon, shuffle([bon, ...autres]), { aide: 'La médiane partage la série rangée en deux moitiés.', pourquoi: 'La médiane partage la série rangée en deux moitiés. Elle ne donne ni la moyenne, ni la plus grande valeur.', defaut: 'La médiane partage la série rangée en deux moitiés.' });
+  const q2 = Qn(e(`Au minimum, combien ${c.d} ${c.f(sens)} ?`), a, { erreurs: garder([[s.k, `$${N}$ est impair. Il faut aussi compter la valeur centrale.`], [N / 2, 'On attend un nombre entier. Pense à la valeur centrale.'], [m, 'C’est la médiane. On demande un nombre ' + c.d + '.']], a), aide: s.impair ? `${s.calcul}. Il y a une moitié de la série, et aussi la valeur centrale.` : `Calcule la moitié de $${N}$.`, pourquoi: s.impair ? `${s.calcul}. On compte la valeur centrale et une moitié de la série, donc $1 + ${s.k} = ${a}$.` : `${s.calcul}. On compte une moitié de la série, donc $${a}$ valeurs.`, defaut: `Partage les $${N}$ valeurs en deux moitiés.` });
+  return { cle: ['m' + m, 'N' + N], enonce: `<p>${c.intro.replace('§', `$${N}$`).replace('¤', `$${m}$`)}</p>`, etapes: [q1, q2], seul: [q1, q2], copie: [bon, s.calcul, ...(s.impair ? [`$1 + ${s.k} = ${a}$`] : []), box(e(`Au moins $${a}$ ${c.qui} ${c.f(sens)}.`))] };
+}
+/* Les contextes où une valeur peut être très éloignée des autres */
+const ECARTS = [
+  { ...LISTES[0], loin: [70, 120] }, { ...LISTES[3], loin: [60, 140] }, { ...LISTES[6], loin: [100, 220] },
+  { intro: 'On a relevé l’âge des § personnes assises dans un bus.', u: 'ans', min: 11, max: 24, loin: [65, 92] }
+];
+function exoComparer(ex) {
+  let l;
+  if (ex) l = liste(ECARTS[3], [14, 17, 80, 12, 17]);
+  else for (;;) {
+    const N = pick([5, 5, 7]), c = pick(ECARTS), genre = Math.random(), vals = Array.from({ length: N }, () => R(c.min, c.max));
+    if (genre < .5) vals[0] = R(...c.loin);
+    l = liste(c, shuffle(vals));
+    if (genre > .85 && l.moy !== l.m) continue;
+    if (court(l.moy, 1) && l.vals.join() !== l.rangees.join()) break;
+  }
+  const m = fix(l.moy), opts = ['La moyenne est plus grande que la médiane.', 'La moyenne est plus petite que la médiane.', 'La moyenne et la médiane sont égales.'], bon = opts[m > l.m ? 0 : m < l.m ? 1 : 2];
+  const max = l.rangees[l.N - 1], loin = max > 1.8 * l.rangees[l.N - 2];
+  const qm = Qn('Calcule la moyenne de cette série.', m, { u: l.u, erreurs: garder([[l.m, 'C’est la médiane.'], [l.somme, 'C’est la somme. Il reste à diviser par le nombre de valeurs.']], m), aide: `Additionne les $${l.N}$ valeurs, puis divise par $${l.N}$.`, pourquoi: `$‹${sommeEcrite(l.vals)}/${l.N}› = ${num(m)}$.`, defaut: 'Additionne toutes les valeurs, puis divise par leur nombre.' });
+  const q3 = Qc('Compare la moyenne et la médiane.', bon, opts, { aide: 'Compare les deux nombres que tu viens de trouver.', pourquoi: `$${num(m)} ${m > l.m ? '>' : m < l.m ? '<' : '='} ${num(l.m)}$.${loin ? ` La valeur $${max}$ est très grande par rapport aux autres. Elle augmente beaucoup la moyenne, mais pas la médiane.` : ''}`, defaut: 'Compare tes deux résultats.' });
+  const etapes = [qMediane(l, { q: 'Trouve la médiane de cette série.', aide: `Range les $${l.N}$ valeurs dans l’ordre croissant, puis prends celle du milieu.` }), qm, q3];
+  return { cle: l.cle, enonce: `${enonceListe(l)}<p>Compare la moyenne et la médiane de cette série.</p>`, etapes, seul: etapes,
+    copie: [copieRangee(l), l.calcul, box(`La médiane est égale à ${mesure(l.m, l.u)}.`), `$‹${sommeEcrite(l.vals)}/${l.N}› = ${num(m)}$`, box(`La moyenne est égale à ${mesure(m, l.u)}.`), bon] };
+}
+function exoChange(ex) {
+  let l, i, n, l2;
+  if (ex) { l = liste(ECARTS[1], [9, 11, 12, 16, 17]); i = 4; n = 87; }
+  else for (;;) {
+    const c = pick(ECARTS); l = liste(c, Array.from({ length: 5 }, () => R(c.min, c.max)));
+    l = liste(c, l.rangees); if (new Set(l.vals).size < 5 || !Number.isInteger(l.moy)) continue;
+    const passe = chance(.4); i = passe ? R(0, 1) : 4; n = R(...c.loin);
+    if (passe && chance(.5)) { i = R(3, 4); n = R(1, l.vals[1]); if (l.vals.includes(n)) continue; }
+    if (Number.isInteger((l.somme - l.vals[i] + n) / 5)) break;
+  }
+  const v2 = [...l.vals]; v2[i] = n; l2 = liste(l.c, v2);
+  const m1 = l.moy, m2 = fix(l2.moy), opts = ['Seule la moyenne a changé.', 'Seule la médiane a changé.', 'La moyenne et la médiane ont changé.'], bon = opts[l2.m === l.m ? 0 : 2];
+  const q1 = Qn('Quelle est la médiane de la série de départ ?', l.m, { u: l.u, aide: 'Les valeurs sont déjà rangées. Cherche celle du milieu.', pourquoi: `C’est la ${ord(3)} valeur.${rangee(l, true)}`, defaut: 'Les valeurs sont déjà rangées. Cherche celle du milieu.' });
+  const q2 = Qn('Quelle est la médiane de la nouvelle série ?', l2.m, { u: l.u, erreurs: garder([[v2[2], 'Il faut ranger la nouvelle série avant de chercher son milieu.']], l2.m), aide: 'Range la nouvelle série, puis cherche la valeur du milieu.', pourquoi: `On range la nouvelle série.${rangee(l2, true)}`, defaut: 'Range la nouvelle série, puis cherche la valeur du milieu.' });
+  const q3 = Qn('Quelle est la moyenne de la nouvelle série ?', m2, { u: l.u, erreurs: garder([[m1, 'C’est la moyenne de départ. La somme des valeurs a changé.']], m2), aide: 'Additionne les cinq valeurs de la nouvelle série, puis divise par 5.', pourquoi: `$‹${sommeEcrite(l2.rangees)}/5› = ${num(m2)}$.`, defaut: 'Additionne les cinq valeurs de la nouvelle série, puis divise par 5.' });
+  const q4 = Qc('Qu’est-ce qui a changé ?', bon, opts, { aide: 'Compare les résultats de la série de départ et ceux de la nouvelle série.', pourquoi: l2.m === l.m ? 'La valeur du milieu est restée la même. La somme des valeurs a changé, donc la moyenne a changé.' : 'La nouvelle valeur est passée de l’autre côté du milieu, donc la médiane a changé. La somme a changé aussi, donc la moyenne a changé.', defaut: 'Compare les deux médianes, puis les deux moyennes.' });
+  return { cle: [...l.cle, ...l2.cle], enonce: `${enonceListe(l)}<p>La moyenne de cette série est égale à ${mesure(m1, l.u)}. On remplace la valeur $${l.vals[i]}$ par $${n}$. Que deviennent la médiane et la moyenne ?</p>`, etapes: [q1, q2, q3, q4], seul: [q1, q2, q3, q4],
+    copie: ['<b>Série de départ</b>', copieRangee(l), `La médiane est égale à ${mesure(l.m, l.u)}.`, '<b>Nouvelle série</b>', copieRangee(l2), box(`La médiane est égale à ${mesure(l2.m, l.u)}.`), `$‹${sommeEcrite(l2.rangees)}/5› = ${num(m2)}$`, box(`La moyenne est égale à ${mesure(m2, l.u)}.`), bon] };
+}
+const GROUPES = [
+  { intro: 'Deux groupes d’élèves ont couru sur la même distance. On a relevé leurs temps, en secondes.', u: 's', min: 62, max: 98, bas: 'Quel groupe a la médiane la plus petite ?' },
+  { intro: 'Deux groupes d’élèves ont répondu au même questionnaire. On a relevé leurs scores, en points.', u: 'points', min: 30, max: 79, haut: 'Quel groupe a la médiane la plus grande ?' },
+  { intro: 'Deux groupes d’élèves ont appris à taper au clavier. On a compté le nombre de mots tapés en une minute.', u: 'mots', min: 14, max: 45, haut: 'Quel groupe a la médiane la plus grande ?' }
+];
+function exoGroupes(ex) {
+  const c = ex ? GROUPES[0] : pick(GROUPES), tire = N => liste(c, Array.from({ length: N }, () => R(c.min, c.max)));
+  let a, b;
+  if (ex) { a = liste(c, [78, 91, 69, 84, 73]); b = liste(c, [88, 71, 76, 95, 82, 74]); }
+  else { const n = shuffle([pick([5, 7]), pick([6, 8])]); do { a = tire(n[0]); b = tire(n[1]); } while (Math.abs(a.m - b.m) > 8 || a.m === b.m && chance(.8)); }
+  const egal = 'Les deux médianes sont égales.', opts = ['Le groupe $A$', 'Le groupe $B$', egal], q = c.bas || c.haut, d = c.bas ? b.m - a.m : a.m - b.m, bon = d === 0 ? egal : opts[d > 0 ? 0 : 1];
+  const qm = (l, g) => qMediane(l, { q: `Quelle est la médiane du groupe $${g}$ ?`, aide: `Range les $${l.N}$ valeurs du groupe $${g}$ dans l’ordre croissant. ${l.impair ? 'Une seule valeur se trouve' : 'Deux valeurs se trouvent'} au centre.` });
+  const etapes = [qm(a, 'A'), qm(b, 'B'), Qc(q, bon, opts, { aide: 'Compare les deux médianes.', pourquoi: d === 0 ? `Les deux médianes sont égales à $${num(a.m)}$.` : `$${num(Math.min(a.m, b.m))} < ${num(Math.max(a.m, b.m))}$. ${c.bas ? 'Dans ce groupe, au moins la moitié des élèves ont mis' : 'Dans ce groupe, au moins la moitié des élèves ont obtenu'} $${num(d > 0 ? a.m : b.m)}$ ${c.u}${c.bas ? ' ou moins' : ' ou plus'}.`, defaut: 'Compare tes deux médianes.' })];
+  const partie = (l, g) => [`<b>Groupe $${g}$</b>`, copieRangee(l), l.calcul, ...(l.impair ? [] : [calculPair(l)]), box(`La médiane est égale à ${mesure(l.m, l.u)}.`)];
+  return { cle: [...a.cle, ...b.cle], enonce: `<p>${c.intro}</p><p><b>Groupe $A$</b></p>${serie(a.vals)}<p><b>Groupe $B$</b></p>${serie(b.vals)}<p>${q}</p>`, etapes, seul: etapes,
+    copie: [...partie(a, 'A'), ...partie(b, 'B'), d === 0 ? egal : `$${num(a.m)} ${a.m < b.m ? '<' : '>'} ${num(b.m)}$`, ...(d === 0 ? [] : [`${bon} a la médiane la plus ${c.bas ? 'petite' : 'grande'}.`])] };
+}
+
+/* =====================================================================
+   4. LES CINQ PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const etapesCours = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+/* Séries du cours */
+const SPORT = { ligne: 'Nombre d’heures de sport' }, ECRANS = { ligne: 'Nombre d’écrans' };
+const C_SPORT = table(SPORT, 0, [4, 6, 8, 5, 2]), C_ECRANS = table(ECRANS, 1, [3, 4, 9, 2]), C_LANCERS = table({ ligne: 'Nombre de paniers réussis' }, 0, [2, 5, 3, 6, 4]);
+const listeCours = v => liste({}, v), C_IMPAIR = listeCours([20, 7, 16, 28, 10, 16, 24]), C_PAIR = listeCours([33, 25, 41, 28, 36, 22]);
+const C_AVANT = listeCours([10, 12, 15, 16, 22]), C_APRES = listeCours([10, 12, 15, 16, 97]);
+
+const PARTIES = [
+  { id: 'lire', onglet: 'Lire une série', titre: 'Lire une série de données', desc: 'Lire un tableau d’effectifs ou un diagramme en bâtons, calculer une fréquence.',
+    retenir: 'L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est la somme de tous les effectifs.',
+    niveaux: ['Un tableau d’effectifs', 'Un diagramme en bâtons', 'Calculer une fréquence'], gen: (n, ex) => [e => exoLire(e, false), e => exoLire(e, true), exoFrequence][n - 1](ex),
+    cours: () => cadre('Vocabulaire', '<ul><li>L’<b>effectif</b> d’une valeur est le nombre de fois où cette valeur apparaît dans la série.</li><li>L’<b>effectif total</b> est le nombre de valeurs de la série. C’est la somme de tous les effectifs.</li><li>La <b>fréquence</b> d’une valeur est égale à son effectif divisé par l’effectif total. On peut l’écrire en pourcentage.</li></ul>') +
+      `<p>On a demandé à des élèves combien d’heures de sport ils font par semaine, en dehors du collège. Le tableau et le diagramme en bâtons donnent les mêmes résultats.</p>${tableau(C_SPORT)}${batons(C_SPORT)}<p>La colonne de la valeur $1$ se lit : « $6$ élèves font $1$ heure de sport par semaine. »</p>` +
+      seyes('Exemple 1', [ligneTotal(C_SPORT), box('L’effectif total est $25$.')]) +
+      '<p>Quelle est, en pourcentage, la fréquence de la valeur $2$ ?</p>' +
+      seyes('Exemple 2', [box('$‹8 * 100/25› = 32$'), '$32$ % des élèves font $2$ heures de sport.']) +
+      attention('L’effectif total n’est pas le nombre de colonnes. Ici, il y a $5$ colonnes, mais $25$ élèves ont répondu.') },
+  { id: 'moy', onglet: 'Moyenne', titre: 'Calculer une moyenne', desc: 'Calculer la moyenne d’une liste ou d’un tableau d’effectifs, retrouver une valeur, corriger une copie.',
+    retenir: 'Pour calculer une moyenne, j’additionne toutes les valeurs, puis je divise par l’effectif total. Avec un tableau, je multiplie d’abord chaque valeur par son effectif.',
+    niveaux: ['Une liste de valeurs', 'Un tableau d’effectifs', 'Retrouver une valeur', 'Corriger une copie'], gen: (n, ex) => [exoMoyenne, exoMoyenneTableau, exoValeurManquante, exoCopieMoyenne][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>La moyenne d’une série est égale à la somme de toutes ses valeurs, divisée par l’effectif total.</p>') +
+      '<p>Voici les masses de quatre colis, en kilogrammes : $3$ ; $8$ ; $5$ ; $6$. Quelle est la masse moyenne d’un colis ?</p>' +
+      seyes('Exemple 1', ['$‹3 + 8 + 5 + 6/4› = ‹22/4› = 5,5$', box('La moyenne est égale à $5,5$ kg.')]) +
+      `<p>Avec un tableau d’effectifs, chaque valeur compte autant de fois qu’elle apparaît. On cherche la moyenne de la série des heures de sport.</p>${tableau(C_SPORT)}` +
+      seyes('Exemple 2', [ligneTotal(C_SPORT), `$${produits(C_SPORT)} = 45$`, '$‹45/25› = 1,8$', box('La moyenne est égale à $1,8$ heure.')]) +
+      attention('On ne divise pas par $5$, le nombre de colonnes. On divise par $25$, l’effectif total.') +
+      cadre('Retrouver une valeur', '<p>Quand on connaît la moyenne, on retrouve la somme de toutes les valeurs. On multiplie la moyenne par l’effectif total.</p>') +
+      '<p>La moyenne de trois nombres est égale à $20$. Les deux premiers nombres sont $18$ et $25$. Quel est le troisième ?</p>' +
+      seyes('Exemple 3', ['$3 * 20 = 60$', '$18 + 25 = 43$', box('$60 - 43 = 17$'), 'Le troisième nombre est $17$.']) },
+  { id: 'med', onglet: 'Médiane', titre: 'Trouver la médiane d’une liste', desc: 'Trouver le milieu d’une série, avec un nombre impair ou un nombre pair de valeurs. Corriger une copie.',
+    retenir: 'Je range d’abord toutes les valeurs dans l’ordre croissant. La médiane est au milieu de la série rangée.',
+    niveaux: ['Trouver le milieu', 'Un nombre impair de valeurs', 'Un nombre pair de valeurs', 'Corriger une copie'], gen: (n, ex) => [exoMilieu, exoImpair, exoPair, exoCopieMediane][n - 1](ex),
+    cours: () => cadre('Définition', '<p>On range les valeurs d’une série dans l’ordre croissant. La médiane partage la série rangée en deux moitiés qui contiennent autant de valeurs.</p>') +
+      cadre('Méthode', etapesCours(['Je range toutes les valeurs dans l’ordre croissant. J’écris plusieurs fois une valeur qui se répète.', 'Je compte les valeurs et je cherche le milieu.', 'Si le nombre de valeurs est impair, la médiane est la valeur centrale.', 'Si le nombre de valeurs est pair, il y a deux valeurs centrales. Je prends la moyenne de ces deux valeurs.'])) +
+      `<p>Voici une série de $7$ valeurs. Trouve sa médiane.</p>${serie(C_IMPAIR.vals)}<p>Je range les valeurs. Sous chaque valeur, j’écris son rang, c’est-à-dire sa place dans la série rangée.</p>${rangee(C_IMPAIR, true)}` +
+      seyes('Exemple 1', [copieRangee(C_IMPAIR), C_IMPAIR.calcul, phraseRangs(C_IMPAIR), box('La médiane est égale à $16$.')]) +
+      `<p>Voici une série de $6$ valeurs. Trouve sa médiane.</p>${serie(C_PAIR.vals)}${rangee(C_PAIR, true)}` +
+      seyes('Exemple 2', [copieRangee(C_PAIR), C_PAIR.calcul, calculPair(C_PAIR), box('La médiane est égale à $30,5$.')]) +
+      attention('La médiane est une valeur, pas un rang. Dans l’exemple 1, la médiane est $16$, et non $4$.') },
+  { id: 'eff', onglet: 'Avec des effectifs', titre: 'Trouver la médiane avec des effectifs', desc: 'Trouver une valeur à partir de son rang, puis la médiane avec un tableau ou un diagramme en bâtons.',
+    retenir: 'J’additionne les effectifs au fur et à mesure pour connaître les rangs de chaque valeur. Je cherche ensuite la valeur qui se trouve au milieu.',
+    niveaux: ['Trouver une valeur par son rang', 'La médiane avec un tableau', 'La médiane avec un diagramme'], gen: (n, ex) => [exoRang, e => exoMedianeTable(e, false), e => exoMedianeTable(e, true)][n - 1](ex),
+    cours: () => cadre('Méthode', etapesCours(['Je calcule l’effectif total et je cherche le rang du milieu.', 'J’additionne les effectifs au fur et à mesure pour trouver les rangs de chaque valeur.', 'Je cherche dans quelle colonne se trouve le rang du milieu.', 'Je lis la valeur en haut de cette colonne.'])) +
+      `<p>On a demandé à des familles combien d’écrans elles ont. Trouve la médiane de cette série.</p>${tableau(C_ECRANS)}` +
+      '<p>La valeur $1$ occupe les rangs $1$ à $3$. La valeur $2$ apparaît $4$ fois. Elle occupe donc les rangs suivants, de $4$ à $7$.</p>' +
+      seyes('Exemple 1', [ligneTotal(C_ECRANS), '$18 = 9 + 9$', phraseRangs(milieu(18)), tableau(C_ECRANS, { rangs: true, col: [2] }), box('La médiane est égale à $3$.')]) +
+      `<p>Avec un diagramme en bâtons, on lit les effectifs, puis on fait la même chose. Ce diagramme donne le nombre de paniers réussis par des élèves en quatre lancers.</p>${batons(C_LANCERS)}` +
+      seyes('Exemple 2', [ligneTotal(C_LANCERS), '$20 = 10 + 10$', phraseRangs(milieu(20)), tableau(C_LANCERS, { rangs: true, col: [2, 3] }), '$‹2 + 3/2› = 2,5$', box('La médiane est égale à $2,5$.')]) +
+      attention('La médiane n’est pas forcément au milieu du tableau. Il faut tenir compte des effectifs.') },
+  { id: 'sens', onglet: 'Interpréter', titre: 'Interpréter et comparer', desc: 'Expliquer ce que veut dire une médiane, la comparer à la moyenne, comparer deux groupes.',
+    retenir: 'Au moins la moitié des valeurs sont inférieures ou égales à la médiane. Une valeur très grande peut beaucoup augmenter la moyenne sans changer la médiane.',
+    niveaux: ['Que veut dire la médiane ?', 'Comparer avec la moyenne', 'Changer une valeur', 'Comparer deux groupes'], gen: (n, ex) => [exoSens, exoComparer, exoChange, exoGroupes][n - 1](ex),
+    cours: () => cadre('Propriété', '<ul><li>Au moins la moitié des valeurs sont inférieures ou égales à la médiane.</li><li>Au moins la moitié des valeurs sont supérieures ou égales à la médiane.</li></ul>') +
+      '<p>Un cinéma a vendu $35$ billets. La médiane des prix est égale à $7$ €. Que peut-on dire ?</p>' +
+      seyes('Exemple 1', ['$35 = 17 + 1 + 17$', '$1 + 17 = 18$', box('Au moins $18$ billets coûtent $7$ € ou moins.'), box('Au moins $18$ billets coûtent $7$ € ou plus.')]) +
+      cadre('Moyenne et médiane', '<p>La moyenne dépend de toutes les valeurs. La médiane dépend seulement du milieu de la série rangée.</p>') +
+      '<p>Voici l’argent de poche de cinq élèves, en euros : $10$ ; $12$ ; $15$ ; $16$ ; $22$. On remplace $22$ par $97$. Que deviennent la médiane et la moyenne ?</p>' +
+      seyes('Exemple 2', ['<b>Série de départ</b>', copieRangee(C_AVANT), 'La médiane est égale à $15$ €.', '$‹10 + 12 + 15 + 16 + 22/5› = ‹75/5› = 15$', 'La moyenne est égale à $15$ €.', '<b>Nouvelle série</b>', copieRangee(C_APRES), box('La médiane est égale à $15$ €.'), '$‹10 + 12 + 15 + 16 + 97/5› = ‹150/5› = 30$', box('La moyenne est égale à $30$ €.')]) +
+      attention('Dans la nouvelle série, quatre élèves sur cinq reçoivent moins que la moyenne. Ici, la médiane décrit mieux le groupe.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const PC = { u: '%' }, MIN = { u: 'min' }, G = { u: 'g' }, EUR = { u: '€' }, ANS = { u: 'ans' };
+const D_REFUGE = table({ ligne: 'Nombre de chiens adoptés' }, 0, [4, 7, 9, 6, 3, 2]), D_ETOILES = table({ ligne: 'Nombre d’étoiles' }, 1, [2, 6, 8, 12, 12]), D_VOITURES = table({ ligne: 'Nombre de personnes' }, 1, [21, 14, 7, 6, 2]);
+const D_ATTENTE = listeCours([23, 8, 31, 16, 12, 27, 16, 38, 18]), D_SALAIRES = listeCours([1700, 4140, 1550, 1850, 1600, 1760]);
+const D_PAINS_A = listeCours([244, 249, 239, 256, 248, 253, 246, 255]), D_PAINS_B = listeCours([252, 241, 258, 247, 262, 250, 249]);
+const D_MATCHS = listeCours([61, 66, 52, 71, 40]), D_AGES = listeCours([11, 11, 12, 13, 15, 17, 19]), D_AGES2 = listeCours([11, 11, 12, 13, 15, 17, 89]);
+const DS = {
+  A: [
+    { titre: 'Questions rapides', intro: '<p>Fais cet exercice sans calculatrice. Dans les questions a et b, les valeurs sont déjà rangées dans l’ordre croissant.</p>', qs: [
+      pt(1, Qn('Quelle est la médiane de la série 6 ; 9 ; 14 ; 21 ; 34 ?', 14), ['$5 = 2 + 1 + 2$', box('La médiane est égale à $14$.')]),
+      pt(1, Qn('Quelle est la médiane de la série 3 ; 7 ; 10 ; 19 ?', 8.5), ['$4 = 2 + 2$', '$‹7 + 10/2› = 8,5$', box('La médiane est égale à $8,5$.')]),
+      pt(1, Qn('Une série rangée contient 51 valeurs. Quel est le rang de la médiane ?', 26), ['$51 = 25 + 1 + 25$', box('La médiane est la $26$<sup>e</sup> valeur.')]),
+      pt(1, Qn('Quelle est la moyenne des nombres 26 et 44 ?', 35), [box('$‹26 + 44/2› = ‹70/2› = 35$')])] },
+    { titre: 'Dans la salle d’attente', intro: `<p>Un médecin a relevé le temps d’attente de 9 patients, en minutes.</p>${serie(D_ATTENTE.vals)}`, qs: [
+      pt(2, Qn('Quelle est la médiane des temps d’attente ?', 18, MIN), copieMediane({ ...D_ATTENTE, u: 'min' })),
+      pt(2, Qn('Quelle est la moyenne des temps d’attente ?', 21, MIN), [`$${sommeEcrite(D_ATTENTE.vals)} = 189$`, '$‹189/9› = 21$', box('La moyenne est égale à $21$ min.')]),
+      pt(1, Qc('Quelle phrase est vraie ?', 'Au moins la moitié des patients ont attendu 18 minutes ou moins.', ['La plupart des patients ont attendu exactement 18 minutes.', 'Au moins la moitié des patients ont attendu 21 minutes ou plus.', 'Au moins la moitié des patients ont attendu 18 minutes ou moins.']), [box('Au moins la moitié des patients ont attendu $18$ minutes ou moins.')])] },
+    { titre: 'Au refuge', intro: `<p>Chaque jour, un refuge a noté le nombre de chiens adoptés. Le diagramme en bâtons donne les résultats. L’effectif est un nombre de jours.</p>${batons(D_REFUGE)}`, qs: [
+      pt(1, Qn('Pendant combien de jours le refuge a-t-il noté ses résultats ?', 31), [ligneTotal(D_REFUGE), box('Le refuge a noté ses résultats pendant $31$ jours.')]),
+      pt(1, Qn('Pendant combien de jours y a-t-il eu 3 adoptions ou plus ?', 11), ['$6 + 3 + 2 = 11$', box('Il y a eu $3$ adoptions ou plus pendant $11$ jours.')]),
+      pt(2, Qn('Quelle est la médiane de cette série ?', 2), ['$31 = 15 + 1 + 15$', phraseRangs(milieu(31)), tableau(D_REFUGE, { rangs: true, col: [2] }), box('La médiane est égale à $2$.')])] },
+    { titre: 'Les avis des clients', intro: `<p>Les clients d’un restaurant ont donné entre 1 et 5 étoiles.</p>${tableau(D_ETOILES)}`, qs: [
+      pt(1, Qn('Quelle est, en pourcentage, la fréquence de la valeur 4 ?', 30, PC), [ligneTotal(D_ETOILES), box('$‹12 * 100/40› = 30$'), '$30$ % des clients ont donné $4$ étoiles.']),
+      pt(1.5, Qn('Quelle est la moyenne de cette série ?', 3.65), [`$${produits(D_ETOILES)} = 146$`, '$‹146/40› = 3,65$', box('La moyenne est égale à $3,65$.')]),
+      pt(1.5, Qn('Quelle est la médiane de cette série ?', 4), ['$40 = 20 + 20$', phraseRangs(milieu(40)), tableau(D_ETOILES, { rangs: true, col: [3] }), box('La médiane est égale à $4$.')])] },
+    { titre: 'Les salaires', intro: `<p>Voici les salaires mensuels des 6 employés d’une petite entreprise, en euros.</p>${serie(D_SALAIRES.vals)}`, qs: [
+      pt(1, Qn('Quelle est la médiane des salaires ?', 1730, EUR), copieMediane({ ...D_SALAIRES, u: '€' })),
+      pt(1, Qn('Quelle est la moyenne des salaires ?', 2100, EUR), [`$${sommeEcrite(D_SALAIRES.vals)} = 12\u202f600$`, '$‹12\u202f600/6› = 2\u202f100$', box('La moyenne est égale à $2\u202f100$ €.')]),
+      pt(1, Qc('Le directeur affirme : « Dans mon entreprise, au moins la moitié des employés gagnent 2 100 € ou plus. » A-t-il raison ?', 'Non, un seul employé gagne plus de 2 100 €.', ['Oui, car la moyenne est égale à 2 100 €.', 'Oui, car la médiane est égale à 2 100 €.', 'Non, un seul employé gagne plus de 2 100 €.']), [box('Il a tort. Un seul employé gagne plus de $2\u202f100$ €.'), 'Le salaire de $4\u202f140$ € augmente beaucoup la moyenne.'])] }
+  ],
+  B: [
+    { titre: 'La copie de Malo', intro: '<p>Fais cet exercice sans calculatrice. Malo a cherché la médiane de deux séries. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Série 1</th><td>15 ; 4 ; 22 ; 11 ; 7</td><td>5 = 2 + 1 + 2<br>La médiane est égale à 22.</td></tr><tr><th>Série 2</th><td>2 ; 5 ; 9 ; 14</td><td>4 = 2 + 2<br>La médiane est égale à 5.</td></tr></table></div>', qs: [
+      pt(1, Qc('Quelle erreur Malo a-t-il faite avec la série 1 ?', 'Il n’a pas rangé les valeurs dans l’ordre croissant.', ['Il a calculé la moyenne de la série.', 'Il n’a pas rangé les valeurs dans l’ordre croissant.', 'Il a donné le rang de la médiane.']), [box('Il n’a pas rangé les valeurs dans l’ordre croissant.')]),
+      pt(1, Qn('Quelle est la médiane de la série 1 ?', 11), copieMediane(listeCours([15, 4, 22, 11, 7]))),
+      pt(1, Qc('Quelle erreur Malo a-t-il faite avec la série 2 ?', 'Il a gardé une seule des deux valeurs centrales.', ['Il a gardé une seule des deux valeurs centrales.', 'Il a oublié une valeur de la série.', 'Il a donné le rang de la médiane.']), [box('Il a gardé une seule des deux valeurs centrales.')]),
+      pt(1, Qn('Quelle est la médiane de la série 2 ?', 7), copieMediane(listeCours([2, 5, 9, 14])))] },
+    { titre: 'Deux boulangeries', intro: `<p>On a pesé des baguettes de pain dans deux boulangeries. Les masses sont en grammes.</p><p><b>Boulangerie $A$</b></p>${serie(D_PAINS_A.vals)}<p><b>Boulangerie $B$</b></p>${serie(D_PAINS_B.vals)}`, qs: [
+      pt(1.5, Qn('Quelle est la médiane des masses dans la boulangerie $A$ ?', 248.5, G), copieMediane({ ...D_PAINS_A, u: 'g' })),
+      pt(1.5, Qn('Quelle est la médiane des masses dans la boulangerie $B$ ?', 250, G), copieMediane({ ...D_PAINS_B, u: 'g' })),
+      pt(1, Qc('Dans quelle boulangerie au moins la moitié des baguettes pèsent-elles 250 g ou plus ?', 'Dans la boulangerie $B$ seulement', ['Dans la boulangerie $A$ seulement', 'Dans la boulangerie $B$ seulement', 'Dans les deux boulangeries']), ['La médiane de la boulangerie $B$ est égale à $250$ g.', 'Dans la boulangerie $A$, seulement $3$ baguettes sur $8$ pèsent $250$ g ou plus.', box('La réponse est la boulangerie $B$.')])] },
+    { titre: 'Sur la route', intro: '<p>On a compté le nombre de personnes dans 50 voitures. Une case du tableau est effacée.</p><div class="defile"><table class="effectifs"><tr><th>Nombre de personnes</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Effectif</th><td>21</td><td>14</td><td>?</td><td>6</td><td>2</td></tr></table></div>', qs: [
+      pt(1, Qn('Quel effectif manque dans le tableau ?', 7), ['$21 + 14 + 6 + 2 = 43$', box('$50 - 43 = 7$')]),
+      pt(1, Qn('Quel est le pourcentage de voitures qui transportent une seule personne ?', 42, PC), [box('$‹21 * 100/50› = 42$'), '$42$ % des voitures transportent une seule personne.']),
+      pt(1.5, Qn('Quel est le nombre moyen de personnes par voiture ?', 2.08), [`$${produits(D_VOITURES)} = 104$`, '$‹104/50› = 2,08$', box('La moyenne est égale à $2,08$ personnes.')]),
+      pt(1.5, Qn('Quelle est la médiane de cette série ?', 2), ['$50 = 25 + 25$', phraseRangs(milieu(50)), tableau(D_VOITURES, { rangs: true, col: [1] }), box('La médiane est égale à $2$.')])] },
+    { titre: 'Le tournoi oublié', intro: '<p>Une équipe de handball a joué cinq tournois. Elle a marqué en moyenne 58 buts par tournoi. Voici le nombre de buts marqués pendant les quatre premiers tournois.</p><p class="serie">61 ; 66 ; 52 ; 71</p>', qs: [
+      pt(1, Qn('Combien de buts l’équipe a-t-elle marqués en tout pendant les cinq tournois ?', 290), [box('$5 * 58 = 290$'), 'L’équipe a marqué $290$ buts en tout.']),
+      pt(1, Qn('Combien de buts a-t-elle marqués pendant le cinquième tournoi ?', 40), ['$61 + 66 + 52 + 71 = 250$', box('$290 - 250 = 40$'), 'Elle a marqué $40$ buts pendant le cinquième tournoi.']),
+      pt(1, Qn('Quelle est la médiane des cinq nombres de buts ?', 61), copieMediane(D_MATCHS))] },
+    { titre: 'L’atelier de cuisine', intro: '<p>Sept personnes sont inscrites à un atelier de cuisine. Voici leurs âges.</p><p class="serie">11 ; 11 ; 12 ; 13 ; 15 ; 17 ; 19</p>', qs: [
+      pt(1, Qn('Quelle est la médiane des âges ?', 13, ANS), copieMediane({ ...D_AGES, u: 'ans' }).slice(1)),
+      pt(1, Qn('Quelle est la moyenne des âges ?', 14, ANS), [`$‹${sommeEcrite(D_AGES.vals)}/7› = ‹98/7› = 14$`, box('La moyenne est égale à $14$ ans.')]),
+      pt(1, Qn('La personne de 19 ans est absente. Elle est remplacée par son arrière-grand-mère, qui a 89 ans. Quelle est la nouvelle médiane ?', 13, ANS), copieMediane({ ...D_AGES2, u: 'ans' })),
+      pt(1, Qn('Quelle est la nouvelle moyenne ?', 24, ANS), [`$‹${sommeEcrite(D_AGES2.vals)}/7› = ‹168/7› = 24$`, box('La nouvelle moyenne est égale à $24$ ans.')])] }
+  ]
+};
+/* Séries, médianes, moyennes et effectifs des D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([D_ATTENTE, D_SALAIRES, D_PAINS_A, D_PAINS_B, D_MATCHS, D_AGES, D_AGES2, listeCours([15, 4, 22, 11, 7])].flatMap(l => l.cle).concat(['N51', 'm58', 'm35']));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe mediane-)
+   ===================================================================== */
+const PREFIXE = 'mediane-', CODE = 'ME4';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, avec son unité, choix, ou valeurs à toucher dans l'ordre. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'tri') {
+    const z = dom('div', 'tri'), reste = dom('div', 'jetons'), places = dom('div', 'jetons places'), ordre = [];
+    const jetons = t.vals.map((n, k) => bouton(`$${num(n)}$`, () => { const i = ordre.indexOf(k); if (i < 0) ordre.push(k); else ordre.splice(i, 1); ranger(); jetons[k].focus({ preventScroll: true }); }, ''));
+    const ranger = () => { reste.replaceChildren(...jetons.filter((_, k) => !ordre.includes(k))); places.replaceChildren(...ordre.map(k => jetons[k])); };
+    ranger();
+    places.setAttribute('role', 'group'); places.setAttribute('aria-label', 'Ma série rangée');
+    z.append(dom('p', '', 'Valeurs à placer'), reste, dom('p', '', 'Ma série rangée (touche une valeur pour l’enlever)'), places);
+    el.append(z);
+    return { el, lire: () => ordre.map(k => t.vals[k]).join(';'), remettre() {}, fermer: () => jetons.forEach(j => j.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom + (t.u ? `, en ${{ '%': 'pourcentage', '€': 'euros', g: 'grammes', min: 'minutes', cm: 'centimètres', m: 'mètres', km: 'kilomètres', s: 'secondes', '°C': 'degrés' }[t.u] || t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Médiane · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['rangé toutes les valeurs dans l’ordre croissant avant de chercher la médiane', 'écrit plusieurs fois les valeurs qui se répètent', 'cherché le rang du milieu, puis la valeur qui se trouve à ce rang', 'tenu compte des effectifs et divisé par l’effectif total pour la moyenne', 'répondu par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

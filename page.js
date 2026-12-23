@@ -8,6 +8,8 @@
    *   « Mes chapitres » (fiches numérotées) puis les encadrés de ressources.
    * Les adresses de applications.js (apps/…, devoirs-communs-4e/…) partent de
    * la racine du site, quelle que soit la page qui les affiche.
+   * Une application masquée (visibilite.json, lu par masque.js) n'apparaît que
+   * sur un appareil connecté à l'espace professeur, avec la mention « Masquée ».
    */
   const CLASSES = [
     { niveau: "6e", nom: "sixième" },
@@ -36,7 +38,7 @@
   }
 
   const source = Array.isArray(window.APPLICATIONS_ELEVES) ? window.APPLICATIONS_ELEVES : [];
-  const items = source.flatMap((item) => {
+  const toutes = source.flatMap((item) => {
     if (!item || typeof item.titre !== "string" || !item.titre.trim()) return [];
     // niveau : "3e" ou une liste ["4e", "3e"] pour afficher la fiche sur plusieurs pages.
     const niveaux = (Array.isArray(item.niveau) ? item.niveau : [item.niveau])
@@ -50,6 +52,16 @@
     const parties = Array.isArray(item.parties) ? item.parties.filter((p) => typeof p === "string") : [];
     return [{ ...item, niveaux, href, liens, parties }];
   });
+  let items = toutes; // sans les fiches masquées, une fois visibilite.json lu
+
+  const PROF = Boolean(window.MASQUE && window.MASQUE.prof);
+  function appliquerVisibilite(etat) {
+    items = toutes.map((item) => {
+      const v = etat[item.url];
+      if (v === false) return { ...item, masquee: true };
+      return typeof v === "string" ? { ...item, ajout: v } : item;
+    }).filter((item) => PROF || !item.masquee);
+  }
 
   function element(tag, className, content) {
     const node = document.createElement(tag);
@@ -90,7 +102,7 @@
   function renderHome() {
     const doors = document.querySelector("#classes");
     for (const c of CLASSES) {
-      const inLevel = items.filter((item) => item.niveaux.includes(c.niveau));
+      const inLevel = items.filter((item) => !item.masquee && item.niveaux.includes(c.niveau));
       const apps = inLevel.filter((item) => item.href).length;
       const docs = inLevel.length - apps;
       const parts = [];
@@ -133,7 +145,7 @@
   const badgeNew = () => element("span", "badge-new", "Nouveau");
 
   function chapterTile(item, current, aVenir) {
-    const a = element("a", "chap" + (current ? " current" : aVenir ? " a-venir" : ""));
+    const a = element("a", "chap" + (current ? " current" : aVenir ? " a-venir" : "") + (item.masquee ? " masquee" : ""));
     a.href = item.href;
     const num = element("span", "chap-num");
     num.setAttribute("aria-hidden", "true");
@@ -143,6 +155,7 @@
     const title = element("span", "chap-title");
     title.append(element("span", "sr-only", `Chapitre ${item.numero} : `), withSup(item.titre));
     if (isNew(item)) title.append(" ", badgeNew());
+    if (item.masquee) title.append(" ", element("span", "badge-masquee", "Masquée"));
     text.append(theme, title);
     const arrow = element("span", "chap-arrow", "›");
     arrow.setAttribute("aria-hidden", "true");
@@ -202,6 +215,13 @@
       .filter((e) => e.list.length);
 
     const blocks = [];
+    if (PROF) {
+      const note = element("p", "mode-prof", "Mode prof : tu vois aussi les applications masquées aux élèves. ");
+      const lien = element("a", "", "Ouvrir ou masquer");
+      lien.href = new URL("prof/", ROOT).href;
+      note.append(lien);
+      blocks.push(note);
+    }
     // Deux boutons en tête de page quand il y a deux parties.
     if (chapters.length && blocs.length) {
       const nav = element("nav", "jump-nav");
@@ -243,6 +263,11 @@
     empty.hidden = own.length > 0;
   }
 
-  if (pageLevel) renderLevel(); else renderHome();
-  showUpdateDate();
+  (async () => {
+    // Si visibilite.json ne répond pas, toutes les fiches s'affichent : une application
+    // masquée reste fermée, car elle vérifie elle-même si elle est ouverte.
+    try { appliquerVisibilite(await window.MASQUE.charger()); } catch { /* voir ci-dessus */ }
+    if (pageLevel) renderLevel(); else renderHome();
+    showUpdateDate();
+  })();
 })();

@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 12 : Équations – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.fleches{position:relative;display:inline-block;white-space:nowrap;padding-top:26px}
+.fleches svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.saisie.large{width:13em}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+.programme{border:2px solid var(--marge);border-radius:8px;background:#fff;padding:.5em 1em;margin:.6em 0;max-width:430px}
+.programme b{color:var(--accent)}
+.programme ul{margin:.2em 0;padding-left:1.2em}
+.programmes{display:flex;flex-wrap:wrap;gap:14px}
+.programmes .programme{flex:1 1 230px}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+svg.figure{display:block;width:100%;max-width:430px;height:auto;margin:8px auto;font-family:var(--maths)}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.programme,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 12 : Équations</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6 || 0;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   ^2 → ²   * → ×   - → −   lettres en italique   [[…]] en rouge */
+function maths(s) {
+  const f = t => t.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.replace(/[[\]‹›]/g, '').length < 28 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[?!:;»€]|cm(?:[² .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres et expressions du premier degré */
+const num = n => String(fix(n)).replace('.', ',');
+const par = n => n < 0 ? `(${num(n)})` : num(n);
+const mono = (c, d, v = 'x') => d === 0 ? num(c) : (Math.abs(c) === 1 ? (c < 0 ? '-' : '') : num(c)) + v;
+const somme = (ts, v) => ts.map(([c, d], i) => i ? (c < 0 ? ' - ' : ' + ') + mono(Math.abs(c), d, v) : mono(c, d, v)).join('');
+/* ax + b, ou b + ax quand inv est vrai */
+const lin = (a, b, v = 'x', inv = false) => { const t = [[a, 1], [b, 0]].filter(q => q[0]); return somme(inv ? t.reverse() : t, v) || '0'; };
+/* Quotient n/d : entier, nombre décimal ou fraction irréductible */
+function quotient(n, d) {
+  const g = gcd(n, d) * (d < 0 ? -1 : 1); n /= g; d /= g;
+  let r = d; for (const p of [2, 5]) while (r % p === 0) r /= p;
+  const f = `‹${n}/${d}›`, decimal = r === 1;
+  return { v: n / d, entier: d === 1, decimal, court: decimal ? num(n / d) : f, long: d === 1 ? num(n) : decimal ? `${f} = ${num(n / d)}` : f };
+}
+
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Flèches de la distributivité : du facteur vers chaque terme de la parenthèse */
+const fleches = (k, ts, v) => {
+  const signe = c => c < 0 ? ' - ' : ' + ';
+  return `<span class="fleches m"><span data-de>${maths(k)}</span>(` + ts.map(([c, d], i) =>
+    (i ? maths(signe(c)) : '') + `<span data-vers>${maths(i ? mono(Math.abs(c), d, v) : mono(c, d, v))}</span>`).join('') + ')</span>';
+};
+function tracerFleches(racine = document) {
+  for (const f of racine.querySelectorAll('.fleches')) {
+    f.querySelector('svg')?.remove();
+    const cadre = f.getBoundingClientRect();
+    if (!cadre.width) continue;
+    const milieu = e => { const r = e.getBoundingClientRect(); return [r.left - cadre.left + r.width / 2, r.top - cadre.top - 2]; };
+    const [x1, y] = milieu(f.querySelector('[data-de]'));
+    let d = '';
+    for (const e of f.querySelectorAll('[data-vers]')) {
+      const x2 = milieu(e)[0], h = Math.min(24, 10 + (x2 - x1) * .17), a = Math.atan2(2 * h, (x2 - x1) / 2);
+      const pointe = b => `M${x2} ${y}l${(-7 * Math.cos(b)).toFixed(1)} ${(-7 * Math.sin(b)).toFixed(1)}`;
+      d += `M${x1} ${y}Q${(x1 + x2) / 2} ${y - 2 * h} ${x2} ${y}` + pointe(a - .45) + pointe(a + .45);
+    }
+    f.insertAdjacentHTML('beforeend', `<svg width="${cadre.width}" height="${cadre.height}" aria-hidden="true"><path d="${d}" fill="none" stroke="#b8322a" stroke-width="1.7" stroke-linecap="round"/></svg>`);
+  }
+}
+addEventListener('resize', () => tracerFleches());
+addEventListener('beforeprint', () => tracerFleches());
+document.fonts?.ready.then(() => tracerFleches());
+
+/* =====================================================================
+   2. LECTURE ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Lit une expression tapée par l'élève. Chaque morceau porte son polynôme p = [c0, c1, c2, …].
+   Une écriture illisible déclenche une erreur dont le texte est montré à l'élève. */
+function lire(texte, v = 'x') {
+  const stop = msg => { throw new Error(msg); };
+  if (/\d\s+\d/.test(texte)) stop('Il manque un signe entre deux nombres.');
+  const s = texte.toLowerCase().replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/²/g, '^2').replace(/,/g, '.').replace(/\s/g, '');
+  let i = 0;
+  const plus = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, j) => (a[j] || 0) + k * (b[j] || 0));
+  const mult = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, j) => b.forEach((y, k) => r[j + k] += x * y)); return r; };
+  function atome() {
+    let n;
+    const nb = /^\d+(\.\d+)?/.exec(s.slice(i, i + 12));
+    if (nb) { i += nb[0].length; n = { t: 'nombre', p: [+nb[0]] }; }
+    else if (s[i] === v) { i++; n = { t: 'lettre', p: [0, 1] }; }
+    else if (s[i] === '(') {
+      i++; const e = expression();
+      if (s[i++] !== ')') stop('Il manque une parenthèse fermante.');
+      n = { t: 'parenthese', dans: e, p: e.p };
+    }
+    else if (i >= s.length) stop('Ton expression n’est pas terminée.');
+    else if (/[a-z]/.test(s[i])) stop(`Utilise seulement la lettre $${v}$.`);
+    else stop('Je ne comprends pas cette écriture. Vérifie les signes et les parenthèses.');
+    if (s.startsWith('^2', i)) { i += 2; n = { t: 'carre', de: n, p: mult(n.p, n.p) }; }
+    else if (s[i] === '^') stop('Pour le carré, utilise la touche ².');
+    return n;
+  }
+  function produit() {
+    const f = [atome()]; let croix = false;
+    while (i < s.length && !'+-)'.includes(s[i])) {
+      if (s[i] === '*') {
+        i++; croix = true;
+        if (s[i] === '-') stop('Après le signe ×, mets le nombre négatif entre parenthèses.');
+      } else if (/\d/.test(s[i])) stop(f.at(-1).t === 'nombre' ? 'Il manque un signe entre deux nombres.' : 'Écris le nombre devant la lettre ou devant la parenthèse.');
+      f.push(atome());
+    }
+    return f.length === 1 ? f[0] : { t: 'produit', f, croix, p: f.map(n => n.p).reduce(mult) };
+  }
+  function expression() {
+    const termes = []; let p = [0];
+    do {
+      let k = 1;
+      if (s[i] === '+' || s[i] === '-') k = s[i++] === '-' ? -1 : 1;
+      if (s[i] === '+' || s[i] === '-') stop('Deux signes se suivent. Mets le nombre négatif entre parenthèses.');
+      const n = produit();
+      termes.push({ k, n }); p = plus(p, n.p, k);
+    } while (s[i] === '+' || s[i] === '-');
+    return { t: 'somme', termes, p };
+  }
+  const e = expression();
+  if (i < s.length) stop('Vérifie les parenthèses.');
+  return e;
+}
+const memePoly = (a, b) => Array.from({ length: Math.max(a.length, b.length) }).every((_, i) => Math.abs((a[i] || 0) - (b[i] || 0)) < 1e-7);
+const valeur = (e, n, v) => fix(lire(e, v).p.reduce((s, c, i) => s + c * n ** i, 0));
+/* L'expression où la lettre est remplacée par un nombre, avec les signes × */
+const remplacer = (e, n, v = 'x') => e.replace(/(\d)([a-z(])/g, '$1 * $2').replaceAll('(' + v, '(' + num(n)).replace(new RegExp(`^${v}(?!\\^)`), num(n)).replaceAll(v, par(n));
+
+/* Défaut d'écriture d'une expression développée et réduite, ou null. */
+function defautReduit(e) {
+  const degres = [];
+  for (const { n } of e.termes) {
+    let d;
+    if (n.t === 'nombre') d = 0;
+    else if (n.t === 'lettre') d = 1;
+    else if (n.t === 'produit' && n.f.length === 2 && n.f[0].t === 'nombre' && n.f[1].t === 'lettre') {
+      if (n.croix) return 'croix';
+      if (n.f[0].p[0] === 1) return 'un';
+      d = 1;
+    } else return 'calcul';
+    if (degres.includes(d) || (n.p[d] === 0 && e.termes.length > 1)) return 'calcul';
+    degres.push(d);
+  }
+  return null;
+}
+const DEFAUTS = {
+  croix: 'On n’écrit pas le signe × entre un nombre et une lettre. Supprime-le.',
+  un: 'On n’écrit pas le nombre 1 devant la lettre. Supprime-le.',
+  calcul: 'Ton écriture est juste, mais il reste des calculs à faire. Réduis chaque membre.'
+};
+
+/* Lit une équation tapée par l'élève : [membre de gauche, membre de droite] */
+function lireEquation(texte, v) {
+  const m = texte.split('=');
+  if (m.length === 1) throw new Error('Une équation contient un signe =. Écris les deux membres.');
+  if (m.length > 2) throw new Error('Écris une seule équation, avec un seul signe =.');
+  if (m.some(s => !s.trim())) throw new Error('Il manque un membre à ton équation.');
+  return m.map(s => lire(s, v));
+}
+const memesMembres = (e, f) => memePoly(e[0].p, f[0].p) && memePoly(e[1].p, f[1].p) || memePoly(e[0].p, f[1].p) && memePoly(e[1].p, f[0].p);
+/* Deux équations du premier degré ont la même solution quand leurs écritures « … = 0 » sont proportionnelles. */
+function memeSolution(e, f) {
+  const [p, q] = [e, f].map(m => [0, 1, 2].map(i => (m[0].p[i] || 0) - (m[1].p[i] || 0)));
+  return Math.abs(p[1]) > 1e-9 && Math.abs(p[2]) < 1e-9 && Math.abs(p[0] * q[1] - p[1] * q[0]) < 1e-7;
+}
+
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options, v }
+   type « nombre » (entier, décimal ou fraction ; aff est l'écriture affichée), « expr », « choix »
+   ou « equation ». Pour une équation, forme « etape » : l'équation obtenue après une opération ;
+   forme « mise » : l'équation qui traduit un énoncé, dans n'importe quelle écriture équivalente.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a, ...o });
+const Qe = (q, a, o = {}) => ({ type: 'expr', forme: 'reduite', q, a, ...o });
+const Qq = (q, a, o = {}) => ({ type: 'equation', forme: 'etape', q, a, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim(), avis = msg => ({ etat: 'avis', msg });
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' }), juste = { etat: 'juste' };
+  if (t.type === 'choix') return s === t.a ? juste : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  if (t.type === 'nombre') {
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(new RegExp(`^${t.v || 'x'}=`), '').replace(/^\((.*)\)$/, '$1');
+    const m = /^([+-]?\d+(?:\.\d+)?)(?:\/([+-]?\d+(?:\.\d+)?))?$/.exec(n);
+    if (!m || m[2] !== undefined && !+m[2]) return avis('Écris seulement un nombre, sans unité. Pour une fraction, utilise la touche /.');
+    const r = m[1] / (m[2] ?? 1);
+    if (Math.abs(r - t.a) < 1e-9) return juste;
+    if (t.aff?.includes('‹') && Math.abs(r - t.a) < .02) return avis('C’est une valeur approchée. Écris la valeur exacte sous la forme d’une fraction.');
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - r) < 1e-9);
+    return faux(e ? e[1] : Math.abs(r + t.a) < 1e-9 ? 'Vérifie le signe de ta réponse.' : '');
+  }
+  let e;
+  try { e = t.type === 'equation' ? lireEquation(s, t.v) : lire(s, t.v); } catch (x) { return avis(x.message); }
+  if (t.type === 'expr') {
+    if (!memePoly(e.p, lire(t.a, t.v).p)) return faux((t.erreurs || []).find(r => memePoly(e.p, lire(r[0], t.v).p))?.[1]);
+    const d = t.forme === 'reduite' && defautReduit(e);
+    return d ? avis(DEFAUTS[d]) : juste;
+  }
+  const but = lireEquation(t.a, t.v);
+  if (t.forme === 'mise') {
+    if (!memeSolution(e, but)) return faux((t.erreurs || []).find(r => memesMembres(e, lireEquation(r[0], t.v)))?.[1]);
+    const nature = m => m.p.slice(1).every(c => Math.abs(c) < 1e-9) ? 'nombre' : memePoly(m.p, [0, 1]) ? 'lettre' : '';
+    if (e.map(nature).sort().join() === 'lettre,nombre') return avis('Tu as déjà résolu l’équation. Écris l’équation qui traduit l’énoncé.');
+    return juste;
+  }
+  if (memesMembres(e, but)) {
+    const d = e.map(defautReduit).find(Boolean);
+    return d ? avis(DEFAUTS[d]) : juste;
+  }
+  if (memeSolution(e, but)) return avis('Ton équation a la bonne solution, mais ce n’est pas celle que l’on demande. Relis la question.');
+  return faux((t.erreurs || []).find(r => memesMembres(e, lireEquation(r[0], t.v)))?.[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${t.type === 'nombre' ? t.aff || num(t.a) : t.a}$`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit le niveau et « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    équations utilisées (pour ne jamais donner une équation des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const NZ = (a, b) => { let n; do n = R(a, b); while (!n || Math.abs(n) === 1); return n; };
+
+/* Choix de l'opération qui supprime le terme « signe t ». cote : le membre où se trouve ce terme. */
+function choixOperation(q, t, negatif, cote, o = {}) {
+  const f = (n, fin) => (n ? `J’ajoute $${t}$ ` : `Je soustrais $${t}$ `) + fin, deux = 'aux deux membres.';
+  const bon = f(negatif, deux), inverse = f(!negatif, deux), seul = f(negatif, `seulement au membre de ${cote}.`);
+  return Qc(q, bon, shuffle([bon, inverse, seul]), {
+    aide: `Pour supprimer un terme, on fait l’opération contraire. ${negatif ? `Ici, $${t}$ est soustrait.` : `Ici, $${t}$ est ajouté.`}`,
+    pourquoi: negatif ? `Le terme $${t}$ est soustrait. Je l’ajoute aux deux membres pour qu’il disparaisse.` : `Le terme $${t}$ est ajouté. Je le soustrais aux deux membres pour qu’il disparaisse.`,
+    erreurs: [[inverse, `Avec cette opération, le terme $${t}$ ne disparaît pas.`], [seul, 'Il faut faire la même opération sur les deux membres.']], ...o });
+}
+/* Résolution de ax + b = cx + d, comme dans l'app de 3e.
+   o : v (lettre), inv (écrire b + ax), depart (équation de l'énoncé quand elle n'est pas encore réduite),
+       avant (lignes entre l'énoncé et la forme réduite), sansVerif. */
+function resoudre(a, b, c, d, o = {}) {
+  const v = o.v || 'x', A = a - c, B = d - b, S = quotient(B, A), s = S.v;
+  const g = k => lin(k, b, v, o.inv), dr = lin(c, d, v), reduite = `${g(a)} = ${dr}`, depart = o.depart || reduite;
+  const copie = [...(o.depart ? [`$${o.depart}$`] : []), ...(o.avant || []), `$${reduite}$`], etapes = [];
+  if (c) {
+    const t = mono(Math.abs(c), 1, v), op = `[[${c < 0 ? ' + ' : ' - '}${t}]]`, e = `${g(A)} = ${num(d)}`;
+    copie.push(`$${g(a)}${op} = ${dr}${op}$`, `$${e}$`);
+    etapes.push(
+      choixOperation(`On veut que $${v}$ soit seulement dans le membre de gauche. Quelle opération supprime le terme en $${v}$ du membre de droite ?`, t, c < 0, 'droite'),
+      Qq('Fais cette opération sur les deux membres. Quelle équation obtiens-tu ?', e, { v, aide: `À gauche, calcule $${mono(a, 1, v)} ${c < 0 ? '+' : '-'} ${t}$. À droite, il ne reste plus de terme en $${v}$.`,
+        pourquoi: `$${mono(a, 1, v)} ${c < 0 ? '+' : '-'} ${t} = ${mono(A, 1, v)}$. À droite, il reste $${num(d)}$.`,
+        erreurs: a + c ? [[`${g(a + c)} = ${num(d)}`, `Tu as fait l’opération contraire dans le membre de gauche. Il faut ${c < 0 ? 'ajouter' : 'soustraire'} $${t}$ des deux côtés.`]] : [], defaut: 'Refais l’opération sur chacun des deux membres.' }));
+  }
+  if (b) {
+    const t = num(Math.abs(b)), signe = b < 0 ? '+' : '-', op = `[[ ${signe} ${t}]]`, e = `${mono(A, 1, v)} = ${num(B)}`;
+    copie.push(`$${g(A)}${op} = ${num(d)}${op}$`, `$${e}$`);
+    if (!c) etapes.push(choixOperation(`On veut garder seulement le terme en $${v}$ dans le membre de gauche. Quelle opération fais-tu ?`, t, b < 0, 'gauche'));
+    etapes.push(Qq(c ? `Supprime maintenant le nombre $${num(b)}$ du membre de gauche. Quelle équation obtiens-tu ?` : 'Fais cette opération sur les deux membres. Quelle équation obtiens-tu ?', e, { v,
+      aide: `${b < 0 ? 'Ajoute' : 'Soustrais'} $${t}$ aux deux membres. À droite, calcule $${num(d)} ${signe} ${t}$.`,
+      pourquoi: `${b < 0 ? 'J’ajoute' : 'Je soustrais'} $${t}$ aux deux membres. À droite, $${num(d)} ${signe} ${t} = ${num(B)}$.`,
+      erreurs: [[`${mono(A, 1, v)} = ${num(d + b)}`, `Tu n’as pas fait la même opération sur les deux membres. À droite aussi, il faut ${b < 0 ? 'ajouter' : 'soustraire'} $${t}$.`], [`${mono(A, 1, v)} = ${num(d)}`, 'Tu as fait l’opération sur un seul membre.']], defaut: 'Refais l’opération sur chacun des deux membres.' }));
+  }
+  if (A !== 1) {
+    copie.push(`$‹${mono(A, 1, v)}/[[${num(A)}]]› = ‹${num(B)}/[[${num(A)}]]›$`, `$${v} = ${S.long}$`);
+    etapes.push(solution(v, A, B, S));
+  }
+  if (!o.sansConclusion) copie.push(box(`La solution est $${S.court}$.`));
+  if (S.decimal && !o.sansVerif) {
+    const m = depart.split(' = '), w = valeur(m[0], s, v), calc = m.map(e => remplacer(e, s, v));
+    copie.push('Vérification', ...m.map((e, i) => /[a-z]/.test(e) ? `$${calc[i]} = ${num(w)}$` : `$${e}$`));
+    etapes.push(Qn(`Vérifie dans l’équation de départ. Combien vaut $${calc[0]}$ ?`, w, { aide: /[a-z]/.test(m[1]) ? 'Respecte les priorités. Le membre de droite doit donner le même résultat.' : `Respecte les priorités. Tu dois retrouver le membre de droite.`,
+      pourquoi: /[a-z]/.test(m[1]) ? `Le membre de droite donne $${calc[1]} = ${num(w)}$. Les deux membres sont égaux, donc la solution est juste.` : `On retrouve bien le membre de droite, $${num(w)}$. La solution est juste.`, defaut: 'Refais ce calcul en respectant les priorités.' }));
+  }
+  return { depart, copie, etapes, s, S, A, B, seul: seules(v, S, valeur(depart.split(' = ')[0], S.decimal ? s : 0, v), c) };
+}
+function solution(v, A, B, S, q) {
+  const erreurs = [[B - A, `$${mono(A, 1, v)}$ signifie $${num(A)} * ${v}$. Pour trouver $${v}$, il faut diviser et non soustraire.`]];
+  if (B && !S.entier) erreurs.push([A / B, `Tu as divisé dans le mauvais sens. Il faut diviser $${num(B)}$ par $${num(A)}$.`]);
+  return Qn(q || `Quelle est la solution de l’équation $${mono(A, 1, v)} = ${num(B)}$ ?`, S.v, { v, aff: S.court, erreurs: erreurs.filter(e => Math.abs(e[0] - S.v) > 1e-9),
+    aide: `Divise les deux membres par $${num(A)}$.` + (S.entier ? '' : S.decimal ? ' La solution n’est pas un nombre entier.' : ' La solution n’est pas un nombre décimal : écris une fraction.'),
+    pourquoi: `Je divise les deux membres par $${num(A)}$. J’obtiens $${v} = ${S.long}$.`, defaut: `Divise les deux membres par $${num(A)}$.` });
+}
+/* Questions de « Je m'entraîne seul » : la solution, puis la valeur commune des deux membres. */
+function seules(v, S, w, c) {
+  const t = [Qn('Quelle est la solution de cette équation ?', S.v, { v, aff: S.court, defaut: 'Remplace la lettre par ta réponse dans l’équation de départ : les deux membres doivent être égaux.' })];
+  if (c && S.decimal) t.push(Qn(`Vérifie ta solution dans l’équation de départ. Quel nombre trouves-tu dans chacun des deux membres ?`, w, { defaut: 'Remplace la lettre par ta solution, dans l’équation de départ.' }));
+  return t;
+}
+const enonceResoudre = e => `<p>Résous l’équation $${e}$.</p>`;
+
+/* ---------- 1. Tester une solution ---------- */
+const OUI = 'Oui, car les deux membres sont égaux.', NON = 'Non, car les deux membres ne sont pas égaux.';
+function exoTester(niveau, ex) {
+  let g, d, x;
+  if (niveau === 3) {
+    if (ex) [g, d, x] = ['x^2 + 1', '3x + 11', -2];
+    else {
+      const r = R(-6, 6), s = R(-6, 6), k = R(1, 9), queue = lin(-r - s, r * s);
+      if (!r || !s || r === s) return exoTester(niveau, ex);
+      x = chance(.6) ? pick([r, s]) : R(-6, 6);
+      if (!x) return exoTester(niveau, ex);
+      [g, d] = pick([['x^2', lin(r + s, -r * s)], [`x^2 + ${k}`, lin(r + s, k - r * s)], ['x^2' + (queue[0] === '-' ? ' - ' + queue.slice(1) : ' + ' + queue), '0']]);
+    }
+  } else {
+    let a, b, c, e;
+    if (ex) [a, b, c, e, x] = niveau === 1 ? [5, -8, 2, 7, 5] : [4, 9, 1, -6, -3];
+    else {
+      const s = niveau === 1 ? R(2, 9) : -R(2, 9);
+      a = niveau === 1 ? R(2, 9) : NZ(-6, 8); c = niveau === 1 ? pick([0, R(1, 6)]) : NZ(-5, 6);
+      b = NZ(-12, 12); e = (a - c) * s + b; x = chance(.55) ? s : s + pick([-1, 1]);
+      if (a === c || !x || niveau === 1 && (a * x + b < 0 || c * x + e < 0)) return exoTester(niveau, ex);
+    }
+    [g, d] = [lin(a, b), lin(c, e)];
+  }
+  const u = valeur(g, x), w = valeur(d, x), X = num(x), ok = u === w, constant = !d.includes('x');
+  const q = (e, r, nom, cst) => cst ? null : Qn(`Calcule le membre de ${nom}, $${e}$, pour $x = ${X}$.`, r, { aide: `Remplace $x$ par $${par(x)}$ et écris les signes × cachés. Le calcul est $${remplacer(e, x)}$.`,
+    pourquoi: `$${remplacer(e, x)} = ${num(r)}$.`, erreurs: e.includes('^2') && x < 0 ? [[r - 2 * x * x, 'Attention, le carré d’un nombre négatif est positif.']] : [], defaut: 'Refais ce calcul en respectant les priorités.' });
+  const etapes = [q(g, u, 'gauche'), q(d, w, 'droite', constant),
+    Qc(`Le nombre $${X}$ est-il une solution de l’équation ?`, ok ? OUI : NON, [OUI, NON], { aide: constant ? `Compare ton résultat avec le membre de droite, $${d}$.` : 'Compare les deux résultats.', pourquoi: `$${num(u)} ${ok ? '=' : '≠'} ${num(w)}$, donc $${X}$ ${ok ? 'est' : 'n’est pas'} une solution.`, defaut: 'Un nombre est une solution quand les deux membres donnent le même résultat.' })].filter(Boolean);
+  return {
+    cle: [`${g} = ${d}`], enonce: `<p>On donne l’équation $${g} = ${d}$. Le nombre $${X}$ est-il une solution de cette équation ?</p>`,
+    etapes, seul: etapes,
+    copie: [`Pour $x = ${X}$ :`, `$${remplacer(g, x)} = ${num(u)}$`, ...(constant ? [] : [`$${remplacer(d, x)} = ${num(w)}$`]), `$${num(u)} ${ok ? '=' : '≠'} ${num(w)}$`, box(`$${X}$ ${ok ? 'est' : 'n’est pas'} une solution de l’équation.`)]
+  };
+}
+
+/* ---------- 2. Les règles ---------- */
+/* Équations en une étape : x + b = c, ax = c ou x/a = c */
+function uneEtape(forme, a, s) {
+  if (forme === '+') {
+    const r = resoudre(1, a, 0, s + a), op = r.etapes[0];
+    return { ...r, op: { ...op, q: 'Quelle opération permet de trouver $x$ ?' } };
+  }
+  const fois = forme === '/', c = fois ? s / a : a * s, e = `${fois ? `‹x/${a}›` : mono(a, 1)} = ${num(c)}`, S = quotient(s, 1), n = num(a);
+  const fin = 'les deux membres par', bon = `Je ${fois ? 'multiplie' : 'divise'} ${fin} $${n}$.`, inv = `Je ${fois ? 'divise' : 'multiplie'} ${fin} $${n}$.`, sous = `Je soustrais $${n}$ aux deux membres.`;
+  const op = Qc('Quelle opération permet de trouver $x$ ?', bon, shuffle([bon, inv, sous]), {
+    aide: fois ? `$x$ est divisé par $${n}$. Cherche l’opération contraire.` : `$${mono(a, 1)}$ signifie $${n} * x$. Cherche l’opération contraire.`,
+    pourquoi: fois ? `$x$ est divisé par $${n}$. Je multiplie les deux membres par $${n}$.` : `$${mono(a, 1)}$ signifie $${n} * x$. Je divise les deux membres par $${n}$.`,
+    erreurs: [[sous, `Le nombre $${n}$ n’est pas ajouté à $x$.`], [inv, 'C’est l’opération qui est déjà dans l’équation. Il faut faire l’opération contraire.']] });
+  const verif = fois ? `‹${num(s)}/${a}›` : `${n} * ${par(s)}`;
+  const copie = [`$${e}$`, fois ? `$‹x/${a}›[[ * ${a}]] = ${num(c)}[[ * ${a}]]$` : `$‹${mono(a, 1)}/[[${n}]]› = ‹${num(c)}/[[${n}]]›$`, `$x = ${num(s)}$`, box(`La solution est $${num(s)}$.`), 'Vérification', `$${verif} = ${num(c)}$`, `$${num(c)}$`];
+  const sol = fois ? Qn('Fais cette opération sur les deux membres. Combien vaut $x$ ?', s, { aide: `Calcule $${num(c)} * ${a}$.`, pourquoi: `$${num(c)} * ${a} = ${num(s)}$.`, erreurs: [[c / a, 'Tu as divisé. Il faut multiplier les deux membres.']], defaut: 'Refais cette multiplication.' })
+    : solution('x', a, c, S, 'Fais cette opération sur les deux membres. Combien vaut $x$ ?');
+  return { depart: e, copie, op, sol, etapes: [op, sol, Qn(`Vérifie. Combien vaut $${verif}$ ?`, c, { aide: 'Tu dois retrouver le membre de droite de l’équation de départ.', pourquoi: `On retrouve le membre de droite, $${num(c)}$.`, defaut: 'Refais ce calcul.' })], s, seul: seules('x', S, c, 0) };
+}
+function tirerUneEtape() {
+  const forme = pick(['+', '+', '*', '*', '/']);
+  if (forme === '+') return uneEtape('+', NZ(-20, 20), NZ(-15, 25));
+  if (forme === '*') return uneEtape('*', NZ(-9, 9), NZ(-9, 12));
+  const a = R(2, 9); return uneEtape('/', a, a * NZ(-9, 9));
+}
+function exoOperation(ex) {
+  const r = ex ? resoudre(1, -14, 0, 23) : tirerUneEtape();
+  const op = r.op || { ...r.etapes[0], q: 'Quelle opération permet de trouver $x$ ?' }, e = `x = ${num(r.s)}`;
+  const eq = Qq('Fais cette opération sur les deux membres. Quelle équation obtiens-tu ?', e, { aide: 'Le membre de gauche doit devenir $x$. Fais le même calcul à droite.', pourquoi: `Il reste $x$ à gauche. À droite, je fais la même opération et j’obtiens $${num(r.s)}$.`, defaut: 'Refais le calcul du membre de droite.' });
+  return { cle: [r.depart], enonce: `<p>On part de l’équation $${r.depart}$. On cherche $x$.</p>`, etapes: [op, eq], seul: [op, eq], copie: r.copie };
+}
+function exoAppliquer(ex) {
+  let [a, b, c, d, k] = ex ? [5, -9, 3, 4, 'x'] : [R(2, 9), NZ(-12, 12), 0, NZ(-20, 30), pick(['n', 'n', 'x', 'x', '/'])];
+  if (k === 'x' && !ex) { c = NZ(-6, 7); if (c === a || a - c === 0) return exoAppliquer(ex); }
+  let ordre, op, G, D, calcG, calcD;
+  if (k === '/') {
+    const m = R(2, 6); a = m * R(1, 4); b = m * NZ(-6, 6); d = m * NZ(-7, 9);
+    ordre = `On divise les deux membres par $${m}$.`; G = lin(a / m, b / m); D = num(d / m); calcG = `Je divise chaque terme par $${m}$ : $${mono(a, 1)}$ devient $${mono(a / m, 1)}$ et $${num(b)}$ devient $${num(b / m)}$.`; calcD = `${num(d)} : ${m} = ${D}`;
+    op = `$‹${lin(a, b)}/[[${m}]]› = ‹${num(d)}/[[${m}]]›$`;
+  } else {
+    const t = k === 'x' ? mono(Math.abs(c), 1) : num(Math.abs(b)), n = (k === 'x' ? c : b) < 0, s = n ? '+' : '-';
+    ordre = `On ${n ? 'ajoute' : 'soustrait'} $${t}$ aux deux membres.`;
+    G = k === 'x' ? lin(a - c, b) : mono(a, 1); D = num(k === 'x' ? d : d - b);
+    calcG = `$${lin(a, b)} ${s} ${t} = ${G}$.`; calcD = `${lin(c, d)} ${s} ${t} = ${D}`;
+    op = `$${lin(a, b)}[[ ${s} ${t}]] = ${lin(c, d)}[[ ${s} ${t}]]$`;
+  }
+  const e = `${lin(a, b)} = ${lin(c, d)}`;
+  return {
+    cle: [e], enonce: `<p>On part de l’équation $${e}$. ${ordre}</p>`,
+    etapes: [Qe('Que devient le membre de gauche ?', G, { aide: 'Fais l’opération, puis réduis l’expression.', pourquoi: calcG, defaut: k === '/' ? 'Divise chacun des deux termes.' : 'Regroupe seulement les termes de la même famille.' }),
+      Qe('Que devient le membre de droite ?', D, { aide: 'Fais exactement la même opération que dans le membre de gauche.', pourquoi: `$${calcD}$.`, defaut: 'Fais la même opération que dans le membre de gauche.' })],
+    seul: [Qq('Quelle équation obtiens-tu ?', `${G} = ${D}`, { defaut: 'Fais la même opération sur chacun des deux membres, puis réduis.' })],
+    copie: [`$${e}$`, op, box(`$${G} = ${D}$`)]
+  };
+}
+function exoEtapeJuste(ex) {
+  const qui = ex ? 'Emma' : pick(PRENOMS), a = ex ? 6 : R(2, 9), b = ex ? 11 : NZ(-12, 12), s = ex ? 4 : NZ(-6, 9), type = ex ? 'inverse' : pick(['juste', 'inverse', 'seul', 'diviser', 'divJuste']);
+  const div = type.startsWith('div'), c = div ? a * s : a * s + b, t = num(Math.abs(b)), n = b < 0;
+  const depart = div ? `${a}x = ${num(c)}` : `${lin(a, b)} = ${num(c)}`, bon = div ? `x = ${num(s)}` : `${a}x = ${num(c - b)}`;
+  const ecrit = { juste: bon, divJuste: bon, inverse: `${a}x = ${num(c + b)}`, seul: `${a}x = ${num(c)}`, diviser: `x = ${num(c - a)}` }[type];
+  if (type === 'diviser' && c - a === s) return exoEtapeJuste(ex);
+  const J = 'Cette étape est juste.';
+  const I = div ? `${qui} a divisé le membre de gauche par $${a}$, mais a soustrait $${a}$ à droite.` : `${qui} a ${n ? 'ajouté' : 'soustrait'} $${t}$ à gauche, mais a ${n ? 'soustrait' : 'ajouté'} $${t}$ à droite.`;
+  const U = `${qui} a fait l’opération sur un seul membre.`, a1 = { juste: J, divJuste: J, inverse: I, diviser: I, seul: U }[type];
+  const ordre = div ? `diviser les deux membres par $${a}$` : `${n ? 'ajouter' : 'soustraire'} $${t}$ aux deux membres`;
+  const calc = div ? `$‹${a}x/[[${a}]]› = ‹${num(c)}/[[${a}]]›$` : `$${lin(a, b)}[[ ${n ? '+' : '-'} ${t}]] = ${num(c)}[[ ${n ? '+' : '-'} ${t}]]$`;
+  const etapes = [
+    Qc(`Que penses-tu de cette étape ?`, a1, [J, I, U], { aide: `Pour passer à $${ecrit.split(' = ')[0]}$ dans le membre de gauche, il faut ${ordre}.`, pourquoi: a1 === J ? 'La même opération a été faite sur les deux membres.' : `Il fallait ${ordre}.`, defaut: 'Cherche l’opération faite à gauche, puis celle qui est faite à droite.' }),
+    Qq(`Fais toi-même cette étape : il faut ${ordre}. Quelle équation obtiens-tu ?`, bon, { erreurs: ecrit === bon ? [] : [[ecrit, `C’est l’équation ${de(qui)}, et elle est fausse.`]], aide: 'Fais la même opération sur les deux membres.', pourquoi: `À droite, $${div ? `${num(c)} : ${a}` : `${num(c)} ${n ? '+' : '-'} ${t}`} = ${num(div ? s : c - b)}$.`, defaut: 'Refais le calcul du membre de droite.' })];
+  return { cle: [depart], enonce: `<p>${qui} résout une équation. Voici une étape de sa copie.</p><blockquote>$${depart}$<br>$${ecrit}$</blockquote>`, etapes, seul: etapes, copie: [`$${depart}$`, calc, box(`$${bon}$`)] };
+}
+
+/* ---------- 3. Résoudre ax + b = c ---------- */
+const exo = r => ({ cle: [r.depart], enonce: enonceResoudre(r.depart), etapes: r.etapes, seul: r.seul, copie: r.copie });
+function exoResoudre(niveau, ex) {
+  if (niveau === 1) return exo(ex ? uneEtape('*', 4, -7) : tirerUneEtape());
+  let a, b, s;
+  if (niveau === 2) { [a, b, s] = ex ? [6, -5, 8] : [R(2, 9), NZ(-20, 20), R(2, 12)]; return exo(resoudre(a, b, 0, a * s + b)); }
+  if (niveau === 3) {
+    [a, b, s] = ex ? [-3, 8, -5] : [NZ(-9, 9), NZ(-15, 20), NZ(-9, 9)];
+    if (a > 0 && s > 0) return exoResoudre(niveau, ex);
+    return exo(resoudre(a, b, 0, a * s + b, { inv: b > 0 && a < 0 }));
+  }
+  let d; [a, b, d] = ex ? [6, 5, 19] : [pick([2, 3, 4, 5, 6, 7, 8, 9]), NZ(-12, 12), R(-15, 25)];
+  if (!((d - b) % a) || Math.abs(d - b) > 40 || a === 8 && (d - b) % 4) return exoResoudre(niveau, ex);
+  return exo(resoudre(a, b, 0, d));
+}
+
+/* ---------- 4. x dans les deux membres ---------- */
+function exoDeuxMembres(niveau, ex) {
+  if (niveau === 3) return exoParenthese(ex);
+  if (niveau === 4) return exoCopie(ex);
+  let a, b, c, s;
+  if (niveau === 1) { c = ex ? 3 : R(1, 7); a = ex ? 8 : c + R(2, 7); b = ex ? -6 : NZ(-15, 15); s = ex ? 4 : R(2, 9); }
+  else [a, b, c, s] = ex ? [2, 9, 7, -3] : [NZ(-7, 9), NZ(-15, 15), NZ(-7, 9), NZ(-9, 9)];
+  const d = (a - c) * s + b;
+  if (niveau === 2 && (a - c === 0 || Math.abs(a - c) === 1 || a > c && c > 0 && s > 0 || Math.abs(d) > 60) || !d) return exoDeuxMembres(niveau, ex);
+  return exo(resoudre(a, b, c, d));
+}
+function exoParenthese(ex) {
+  const k = ex ? 3 : pick([2, 3, 4, 5, 6, -2, -3, -4]), m = ex ? 1 : pick([1, 1, 2, 3]), q = ex ? 5 : NZ(-9, 9), c = ex ? -2 : pick([0, 0, NZ(-6, 6)]), s = ex ? -1 : NZ(-8, 9);
+  const a = k * m, b = k * q, d = (a - c) * s + b;
+  if (!ex && (Math.abs(a - c) < 2 || Math.abs(d) > 80 || Math.abs(a - c) > 15 || c && !d)) return exoParenthese(ex);
+  const dedans = lin(m, q), depart = `${k}(${dedans}) = ${lin(c, d)}`, K = k < 0;
+  const ligne = K ? `[[${k}]] * ${mono(m, 1)} + [[(${k})]] * ${par(q)}` : `[[${k}]] * ${mono(m, 1)} ${q < 0 ? '-' : '+'} [[${k}]] * ${Math.abs(q)}`;
+  const r = resoudre(a, b, c, d, { depart, avant: [`$${ligne} = ${lin(c, d)}$`] });
+  const dev = Qe(`${fleches(String(k), [[m, 1], [q, 0]])}<br>Commence par développer le membre de gauche. Quelle expression obtiens-tu ?`, lin(a, b), {
+    erreurs: [[lin(a, q), `Le facteur $${k}$ doit multiplier les deux termes de la parenthèse.`], [lin(a, -b), 'Vérifie le signe du deuxième produit.']], aide: 'Le facteur multiplie chaque terme de la parenthèse.', pourquoi: `$${ligne.replace(/\[\[|\]\]/g, '')} = ${lin(a, b)}$. L’équation devient $${lin(a, b)} = ${lin(c, d)}$.`, defaut: 'Suis les deux flèches, en faisant attention aux signes.' });
+  return { ...exo(r), etapes: [dev, ...r.etapes], seul: seules('x', r.S, valeur(depart.split(' = ')[0], r.s), c) };
+}
+const LIGNES = ['La ligne 2', 'La ligne 3', 'La ligne 4'];
+const copieEleve = l => `<div class="defile"><table>${l.map((e, i) => `<tr><th>Ligne ${i + 1}</th><td>$${e}$</td></tr>`).join('')}</table></div>`;
+function exoCopie(ex) {
+  const qui = ex ? 'Léo' : pick(PRENOMS), type = ex ? 1 : R(0, 2), c = ex ? 4 : R(2, 6), a = ex ? 9 : c + R(2, 6), b = ex ? -10 : NZ(-12, 12), s = ex ? 5 : NZ(-6, 9), A = a - c, d = A * s + b, B = d - b;
+  const A2 = type === 0 ? a + c : A, B2 = type === 1 ? d + b : B, x = type === 2 ? num(B - A) : quotient(B2, A2).court;
+  if (!d || !B2 || type === 2 && B - A === s || Math.abs(d) > 60) return exoCopie(ex);
+  const r = resoudre(a, b, c, d), op = b < 0 ? 'ajouter' : 'soustraire', t = Math.abs(b);
+  const pourquoi = [`Pour supprimer $${c}x$ à droite, il faut soustraire $${c}x$ aux deux membres. À gauche, $${a}x - ${c}x = ${mono(A, 1)}$.`,
+    `Pour supprimer $${num(b)}$ à gauche, il faut ${op} $${t}$ aux deux membres. À droite, $${num(d)} ${b < 0 ? '+' : '-'} ${t} = ${num(B)}$.`,
+    `$${A}x$ signifie $${A} * x$. Il faut diviser les deux membres par $${A}$, et non soustraire $${A}$.`][type];
+  const etapes = [
+    Qc(`Dans quelle ligne se trouve la première erreur ${de(qui)} ?`, LIGNES[type], LIGNES, { aide: 'Refais la résolution sur ton cahier, puis compare chaque ligne.', pourquoi, defaut: 'Pour chaque ligne, cherche l’opération faite sur les deux membres.' }),
+    Qn('Résous l’équation correctement. Quelle est sa solution ?', s, { aide: `Après avoir supprimé les $x$ à droite, on obtient $${lin(A, b)} = ${num(d)}$.`, pourquoi: `$${mono(A, 1)} = ${num(B)}$, donc $x = ${num(s)}$.`, defaut: 'Reprends la résolution à partir de la ligne 1.' })];
+  return { cle: [r.depart], enonce: `<p>${qui} a résolu l’équation $${r.depart}$. Sa solution est fausse.</p>${copieEleve([r.depart, `${lin(A2, b)} = ${num(d)}`, `${mono(A2, 1)} = ${num(B2)}`, `x = ${x}`])}`, etapes, seul: etapes, copie: r.copie };
+}
+
+/* ---------- 5. Mettre en équation ---------- */
+function exoPhrase(ex) {
+  const a = R(2, 5), b = R(2, 15), s = R(2, 12), M = { 2: 'le double', 3: 'le triple', 4: 'le quadruple', 5: 'le produit de 5 et' }, fois = k => k === 5 ? 'le produit de $x$ par 5' : `${M[k]} de $x$`;
+  /* [début, expression, fin, expression ou nombre] */
+  const t = ex ? ['le double de la somme de $x$ et de 8', '2(x + 8)', '30', '30', '2x + 8'] : pick([
+    () => [`la somme ${{ 2: 'du double', 3: 'du triple', 4: 'du quadruple', 5: 'de $x$' }[a]}${a === 5 ? '' : ' de $x$'} et de ${b}`, a === 5 ? `x + ${b}` : `${a}x + ${b}`, a === 5 ? s + b : a * s + b],
+    () => [`la différence entre ${fois(a)} et ${b}`, `${a}x - ${b}`, a * s - b],
+    () => { const k = R(2, 4); return [`${M[k]} de la somme de $x$ et de ${b}`, `${k}(x + ${b})`, k * (s + b), '', `${k}x + ${b}`]; },
+    () => { const k = R(2, 4); return [`${M[k]} de la différence entre $x$ et ${b}`, `${k}(x - ${b})`, k * s, '', `${k}x - ${b}`]; },
+    () => [fois(a), `${a}x`, `la somme de $x$ et de ${(a - 1) * s}`, `x + ${(a - 1) * s}`],
+    () => [`la somme de $x$ et de ${b + s}`, `x + ${b + s}`, `la différence entre ${fois(a)} et ${b}`, `${a}x - ${b}`]
+  ])();
+  const [g, eg, f] = t, ed = t[3] || num(f), droite = ed.includes('x'), e = `${eg} = ${ed}`, piege = t[4];
+  const o = { forme: 'libre', aide: 'Les premiers mots donnent l’opération que l’on fait en dernier.', defaut: 'Relis la phrase et cherche l’opération que l’on fait en dernier.' };
+  const eq = Qq('Écris l’équation qui traduit la phrase.', e, { forme: 'mise', erreurs: piege ? [[`${piege} = ${ed}`, 'Il manque des parenthèses.']] : [], aide: 'Les mots « est égal à » se traduisent par le signe =.', pourquoi: `Les mots « est égal à » se traduisent par le signe =. J’obtiens $${e}$.`, defaut: 'Traduis ce qui est avant « est égal à », puis ce qui est après.' });
+  const tr = (p, x, err) => Qe(`Écris avec la lettre $x$ : « ${p} ».`, x, { ...o, erreurs: err ? [[err, 'On multiplie toute la parenthèse. Il manque des parenthèses.']] : [], pourquoi: `${phrase(p)} s’écrit $${x}$.` });
+  const genre = /^(la)/.test(g) ? 'égale' : 'égal', sep = droite ? genre + ' à ' : genre + ' à ';
+  const aLe = q => q.replace(/^le /, 'au ').replace(/^la /, 'à la ');
+  const suite = droite ? `est ${genre} ${aLe(f)}` : `est ${genre} à $${ed}$`;
+  if (genre === 'égale') { eq.aide = eq.aide.replace('égal à', 'égale à'); eq.pourquoi = eq.pourquoi.replace('égal à', 'égale à'); eq.defaut = eq.defaut.replace('égal à', 'égale à'); }
+  if (droite) for (const k of ['aide', 'pourquoi', 'defaut']) eq[k] = eq[k].replace(/« est égale? à »/, `« est ${genre} »`);
+  return { cle: [e], enonce: `<p>Traduis cette phrase par une équation.</p><blockquote>${phrase(g)} ${suite}.</blockquote>`, etapes: [tr(g, eg, piege), ...(droite ? [tr(f, ed)] : []), eq], seul: [eq], copie: [box(`$${e}$`)] };
+}
+
+/* Situations : { texte, question, inconnue (« le prix d'un cahier »), u (unité), choix (deux mauvaises inconnues),
+   terme [ce qu'on exprime, expression], eq, coefs [a, b, c, d], lignes, faute [équation fausse, erreur], phrase } */
+function situationsArgent() {
+  const n = R(3, 6), qui = pick(PRENOMS), p = n % 2 ? R(2, 9) : pick([2, 3, 4, 5, 6, 7, 1.5, 2.5, 3.5]), b = R(2, 9), reste = R(3, 12), v = R(6, 13);
+  const objets = pick([['cahiers', 'un cahier', 'd’un cahier'], ['croissants', 'un croissant', 'd’un croissant'], ['carnets', 'un carnet', 'd’un carnet']]);
+  const total = n * v + reste, autre = pick(PRENOMS.filter(q => q !== qui)), k = R(3, 5), bi = R(4, 12), age = R(5, 14), ec = R(2, 9), jour = R(3, 8), par1 = pick([4, 5, 6, 8]), fin = R(2, 9);
+  return [
+    { texte: `${qui} achète ${n} ${objets[0]} au même prix et un stylo à ${b} €. Le total est de ${num(n * p + b)} €.`, question: `Quel est le prix ${objets[2]}, en euros ?`, inconnue: `le prix ${objets[2]}, en euros`, mauvaises: ['le prix total, en euros', `le nombre de ${objets[0]}`],
+      terme: [`le prix des ${n} ${objets[0]}, en euros`, `${n}x`], eq: `${n}x + ${b} = ${num(n * p + b)}`, coefs: [n, b, 0, n * p + b], aideEq: `Le prix des ${n} ${objets[0]} et le prix du stylo donnent le total.`, faute: [`x + ${b} = ${num(n * p + b)}`, `§ a compté ${objets[1]} au lieu de ${n}.`], phrase: r => `${phrase(objets[1])} coûte ${r} €.` },
+    { texte: `${qui} a ${total} € et achète ${n} bandes dessinées au même prix. Il lui reste ${reste} €.`, question: 'Quel est le prix d’une bande dessinée, en euros ?', inconnue: 'le prix d’une bande dessinée, en euros', mauvaises: ['l’argent qui reste, en euros', 'le nombre de bandes dessinées'],
+      terme: [`le prix des ${n} bandes dessinées, en euros`, `${n}x`], eq: `${total} - ${n}x = ${reste}`, coefs: [-n, total, 0, reste], inv: true, aideEq: `On part de ${total} €, on enlève le prix des ${n} bandes dessinées et il reste ${reste} €.`, faute: [`${total} + ${n}x = ${reste}`, '§ a ajouté la dépense au lieu de la soustraire.'], phrase: r => `Une bande dessinée coûte ${r} €.` },
+    { texte: `${qui} a ${ec} ans de plus que ${autre}. La somme de leurs deux âges est ${2 * age + ec} ans.`, question: `Quel est l’âge ${de(autre)} ?`, inconnue: `l’âge ${de(autre)}, en années`, mauvaises: ['la somme des deux âges', 'la différence entre les deux âges'],
+      terme: [`l’âge ${de(qui)}, en années`, `x + ${ec}`], eq: `x + x + ${ec} = ${2 * age + ec}`, coefs: [2, ec, 0, 2 * age + ec], aideEq: `On additionne l’âge ${de(autre)} et l’âge ${de(qui)}.`, faute: [`x + ${ec} = ${2 * age + ec}`, `§ a oublié de compter l’âge ${de(autre)}.`], phrase: r => `${autre} a ${r} ans.` },
+    { texte: `${qui} a ${{ 3: 'trois', 4: 'quatre', 5: 'cinq' }[k]} fois plus de billes ${/^[AEIOU]/.test(autre) ? 'qu’' : 'que '}${autre}. Au total, il y a ${(k + 1) * bi} billes.`, question: `Quel est le nombre de billes ${de(autre)} ?`, inconnue: `le nombre de billes ${de(autre)}`, mauvaises: ['le nombre total de billes', `le nombre de billes ${de(qui)}`],
+      terme: [`le nombre de billes ${de(qui)}`, `${k}x`], eq: `x + ${k}x = ${(k + 1) * bi}`, coefs: [k + 1, 0, 0, (k + 1) * bi], aideEq: `On additionne les billes ${de(autre)} et les billes ${de(qui)}.`, faute: [`${k}x = ${(k + 1) * bi}`, `§ a oublié de compter les billes ${de(autre)}.`], phrase: r => `${autre} a ${r} billes.` },
+    { texte: `Une citerne contient ${par1 * jour + fin * 5} litres d’eau. On utilise ${par1} litres d’eau par jour. Après quelques jours, il reste ${fin * 5} litres.`, question: 'Combien de jours se sont écoulés ?', inconnue: 'le nombre de jours écoulés', mauvaises: ['la quantité d’eau qui reste, en litres', 'la quantité d’eau utilisée par jour, en litres'],
+      terme: ['la quantité d’eau utilisée en $x$ jours, en litres', `${par1}x`], eq: `${par1 * jour + fin * 5} - ${par1}x = ${fin * 5}`, coefs: [-par1, par1 * jour + fin * 5, 0, fin * 5], inv: true, aideEq: 'On part de la quantité d’eau du départ, on enlève la quantité utilisée et on obtient la quantité qui reste.', faute: [`${par1 * jour + fin * 5} - x = ${fin * 5}`, '§ a oublié que l’on utilise la même quantité d’eau chaque jour.'], phrase: r => `Le nombre de jours écoulés est ${r}.` }
+  ];
+}
+const situationExemple = () => ({ texte: 'Au marché, Inès achète 3 melons au même prix et une salade à 2 €. Elle paie 14 € en tout.', question: 'Quel est le prix d’un melon, en euros ?', inconnue: 'le prix d’un melon, en euros', mauvaises: ['le prix total, en euros', 'le nombre de melons'],
+  terme: ['le prix des 3 melons, en euros', '3x'], eq: '3x + 2 = 14', coefs: [3, 2, 0, 14], aideEq: 'Le prix des 3 melons et le prix de la salade donnent le total.', faute: ['x + 2 = 14', '§ a compté un melon au lieu de 3.'], phrase: r => `Un melon coûte ${r} €.` });
+const qTerme = s => Qe(`On note $x$ ${s.inconnue}. Exprime ${s.terme[0]}, en fonction de $x$.`, s.terme[1], { forme: 'libre', aide: s.aideTerme || 'Imagine le calcul que tu ferais avec un nombre simple à la place de $x$.', pourquoi: `${phrase(s.terme[0])} : $${s.terme[1]}$.`, defaut: 'Relis l’énoncé et cherche l’opération à faire.' });
+const qEquation = (s, seul) => Qq((seul ? `On note $x$ ${s.inconnue}. ` : '') + 'Quelle équation traduit la situation ?', s.eq, { forme: 'mise', erreurs: s.faute ? [[s.faute[0], s.faute[1].replace('§ a ', 'Tu as ')]] : [], aide: `${s.aideEq} N’écris pas les unités.`, pourquoi: `${s.aideEq} J’écris l’équation $${s.eq}$.`, defaut: 'Relis l’énoncé. Toutes les données utiles sont-elles dans ton équation ?' });
+const texteSituation = s => `<p>${s.texte}</p>${s.figure || ''}`;
+function exoSituation(ex) {
+  const s = ex ? situationExemple() : pick(situationsArgent()), n = i => `${phrase(i)}.`;
+  const choix = Qc(`On cherche à répondre à la question : « ${s.question} » Que représente l’inconnue $x$ ?`, n(s.inconnue), shuffle([s.inconnue, ...s.mauvaises]).map(n), { aide: 'L’inconnue est le nombre que l’on cherche.', pourquoi: `C’est le nombre que l’on cherche. J’écris : on note $x$ ${s.inconnue}.`, defaut: 'Relis la question posée.' });
+  return { cle: [s.eq], enonce: `${texteSituation(s)}<p>On ne demande pas de résoudre l’équation.</p>`, etapes: [choix, qTerme(s), qEquation(s)], seul: [qEquation(s, true)], copie: [`On note $x$ ${s.inconnue}.`, `${phrase(s.terme[0])} : $${s.terme[1]}$`, box(`$${s.eq}$`)] };
+}
+const FAUTES = ['§ a écrit une expression à la place d’une équation.', '§ a multiplié deux nombres qu’il fallait additionner.'];
+function exoCopieEquation(ex) {
+  const s = ex ? { texte: 'Au marché, un client achète 6 pots de miel au même prix et un pain à 4 €. Il paie 58 € en tout.', question: 'Quel est le prix d’un pot de miel, en euros ?', inconnue: 'le prix d’un pot de miel, en euros', eq: '6x + 4 = 58', aideEq: 'Le prix des 6 pots de miel et le prix du pain donnent le total.', faute: ['x + 4 = 58', '§ a compté un pot de miel au lieu de 6.'] } : pick(situationsArgent());
+  const qui = ex ? 'Zoé' : pick(PRENOMS.filter(p => !s.texte.includes(p))), nomme = t => t.replace('§', qui);
+  const fausses = shuffle(FAUTES).map(nomme), eq = qEquation(s);
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, nomme(s.faute[1]), shuffle([nomme(s.faute[1]), ...fausses]), { aide: 'Relis l’énoncé et cherche où se trouve chaque donnée dans l’équation.', pourquoi: `L’équation $${s.faute[0]}$ ne correspond pas à l’énoncé.`, defaut: 'Écris toi-même l’équation, puis compare.' }), { ...eq, q: 'Écris l’équation correcte.', erreurs: [[s.faute[0], `C’est l’équation ${de(qui)}, et elle est fausse.`]] }];
+  return { cle: [s.eq], enonce: `<p>${s.texte} ${s.question}</p><p>${qui} écrit :</p><blockquote>On note $x$ ${s.inconnue}.<br>$${s.faute[0]}$</blockquote><p>Cette équation est fausse.</p>`, etapes, seul: etapes, copie: [`On note $x$ ${s.inconnue}.`, box(`$${s.eq}$`)] };
+}
+
+/* ---------- 6. Résoudre des problèmes ---------- */
+/* Problème complet à partir d'une situation. suite : questions posées après la valeur de l'inconnue. */
+function probleme(s) {
+  const [a, b, c, d] = s.coefs, reduite = `${lin(a, b, 'x', s.inv)} = ${lin(c, d)}`, transforme = s.eq !== reduite;
+  const r = resoudre(a, b, c, d, { inv: s.inv, sansConclusion: true, depart: transforme && s.eq, avant: s.dev }), v = num(r.s), suite = s.suite || [];
+  const inconnue = Qn(s.demande || s.question, r.s, { aide: `Résous l’équation $${reduite}$ sur ton cahier.`, pourquoi: `Je résous : ${[c && `$${lin(a - c, b, 'x', s.inv)} = ${num(d)}$`, b && `$${mono(a - c, 1)} = ${num(d - b)}$`].filter(Boolean).map(e => e + ', puis ').join('')}$x = ${v}$. ${s.phrase(v)}`, defaut: 'Vérifie ta réponse dans l’énoncé : toutes les données doivent convenir.' });
+  const etapes = [...(s.avant || [qTerme(s)]), qEquation(s)];
+  if (transforme) etapes.push(Qq((s.eq.includes('(') ? 'Développe, puis réduis chaque membre.' : 'Réduis le membre de gauche.') + ' Quelle équation obtiens-tu ?', reduite, { aide: (s.eq.includes('(') ? 'Le facteur multiplie chaque terme de la parenthèse. Ensuite, regroupe' : 'Regroupe') + ' les termes en $x$, puis les nombres.', pourquoi: s.dev ? `Je développe : ${s.dev[0].replace(/\[\[|\]\]/g, '')}. Je réduis : $${reduite}$.` : `Je regroupe les termes en $x$. J’obtiens $${reduite}$.`, defaut: 'Refais ce calcul en détaillant chaque étape.' }));
+  return { cle: [s.eq, reduite], enonce: `${texteSituation(s)}<p>${s.question}</p>`, etapes: [...etapes, inconnue, ...suite], seul: [qEquation(s, true), { ...inconnue, defaut: 'Résous de nouveau ton équation, puis vérifie avec l’énoncé.' }, ...suite],
+    copie: [`On note $x$ ${s.inconnue}.`, ...(s.lignes || [`${phrase(s.terme[0])} : $${s.terme[1]}$`]), ...r.copie, ...(s.fin || []), box(s.conclusion || s.phrase(v)), ...(s.apres || [])] };
+}
+function programme(ops) {
+  const lignes = ['Choisir un nombre.'];
+  let e = 'x', simple = true;
+  for (const [op, n] of ops) {
+    const cible = lignes.length === 1 ? 'ce nombre' : 'le résultat';
+    if (op === '+') { lignes.push(n < 0 ? `Soustraire ${-n}.` : `Ajouter ${n}.`); e += n < 0 ? ` - ${-n}` : ` + ${n}`; simple = false; }
+    else { lignes.push(`Multiplier ${cible} par ${n}.`); e = simple ? `${n}${e}` : `${n}(${e})`; }
+  }
+  return { e, lignes };
+}
+const carteProg = (p, nom) => `<div class="programme"><b>Programme de calcul${nom ? ' ' + nom : ''}</b><ul>${p.lignes.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+function exoProgrammes(ex) {
+  const s = ex ? -4 : NZ(-8, 9), inconnue = 'le nombre choisi au départ', qp = (p, nom) => Qe(`On note $x$ ${inconnue}. Écris le résultat du programme${nom ? ` $${nom}$` : ''} en fonction de $x$.`, p.e, { forme: 'libre', aide: 'Écris les opérations dans l’ordre. Avant de multiplier une somme, mets-la entre parenthèses.', pourquoi: `Le programme donne $${p.e}$.`, defaut: 'Reprends le programme ligne par ligne.' });
+  const base = { inconnue, terme: ['', ''], phrase: r => `Il faut choisir le nombre $${r.replace('−', '-')}$.` };
+  if (!ex && chance(.45)) {
+    const b = NZ(-9, 9), k = R(2, 6), avec = chance(.5), ops = avec ? [['+', b], ['*', k]] : [['*', k], ['+', b]], p = programme(ops), B = avec ? k * b : b, N = k * s + B;
+    return probleme({ ...base, texte: 'Voici un programme de calcul.', figure: carteProg(p), question: `Quel nombre faut-il choisir pour obtenir $${num(N)}$ ?`, avant: [qp(p)], lignes: [`Le programme donne $${p.e}$.`], eq: `${p.e} = ${num(N)}`, coefs: [k, B, 0, N], dev: avec && [`$[[${k}]] * x ${b < 0 ? '-' : '+'} [[${k}]] * ${Math.abs(b)} = ${num(N)}$`], aideEq: `Le résultat du programme doit être égal à $${num(N)}$.` });
+  }
+  const c = ex ? 2 : R(2, 7), a = ex ? 5 : c + R(2, 5), b = ex ? 3 : NZ(-15, 15), d = (a - c) * s + b;
+  if (!d) return exoProgrammes(ex);
+  const P = programme([['*', a], ['+', b]]), Q = programme([['*', c], ['+', d]]), w = a * s + b;
+  return probleme({ ...base, texte: 'Voici deux programmes de calcul.', figure: `<div class="programmes">${carteProg(P, '$A$')}${carteProg(Q, '$B$')}</div>`, question: 'Quel nombre faut-il choisir pour obtenir le même résultat avec les deux programmes ?',
+    avant: [qp(P, 'A'), qp(Q, 'B')], lignes: [`Le programme $A$ donne $${P.e}$.`, `Le programme $B$ donne $${Q.e}$.`], eq: `${P.e} = ${Q.e}`, coefs: [a, b, c, d], aideEq: 'Les deux programmes doivent donner le même résultat.',
+    suite: [Qn('Quel est le résultat commun aux deux programmes ?', w, { aide: 'Applique un des deux programmes au nombre que tu as trouvé.', pourquoi: `$${remplacer(P.e, s)} = ${num(w)}$ et $${remplacer(Q.e, s)} = ${num(w)}$.`, defaut: 'Refais le calcul avec chacun des deux programmes.' })] });
+}
+/* Figures à l'échelle, construites avec les vraies longueurs */
+const svg = (w, h, alt, corps) => `<svg class="figure" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${corps}</svg>`;
+const txt = (x, y, s, ancre = 'middle') => `<text x="${x}" y="${y}" text-anchor="${ancre}" font-size="17" fill="#1d3a8a">${s.replace(/x/g, '<tspan font-style="italic">x</tspan>')}</text>`;
+const TRAIT = 'fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2" stroke-linejoin="round"';
+function figRectangle(L, l, tL, tl, coupe) {
+  const k = Math.min(290 / L, 150 / l), w = L * k, h = l * k, x = 70 + (290 - w) / 2;
+  return svg(400, h + 62, `Rectangle de longueur ${coupe ? coupe[1] + ' plus ' + coupe[2] : tL} et de largeur ${tl}.`, `<rect x="${x}" y="12" width="${w}" height="${h}" ${TRAIT}/>` + (coupe ? `<path d="M${x + coupe[0] * k} 12V${12 + h}" stroke="#1d3a8a" stroke-width="2"/>${txt(x + coupe[0] * k / 2, h + 36, coupe[1])}${txt(x + (coupe[0] + L) * k / 2, h + 36, coupe[2])}` : txt(x + w / 2, h + 36, tL)) + txt(x - 10, 18 + h / 2, tl, 'end'));
+}
+function figIsocele(c, base, tc, tb) {
+  const H = Math.sqrt(c * c - base * base / 4), k = Math.min(210 / base, 160 / H), w = base * k, h = H * k, x = 200;
+  const tiret = s => { const mx = x + s * w / 4, my = 12 + h / 2, u = Math.hypot(w / 2, h); return `M${mx - 6 * h / u} ${my + s * 6 * (w / 2) / u}L${mx + 6 * h / u} ${my - s * 6 * (w / 2) / u}`; };
+  return svg(400, h + 50, `Triangle isocèle : deux côtés de longueur ${tc} et un côté de longueur ${tb}.`, `<path d="M${x} 12L${x - w / 2} ${12 + h}H${x + w / 2}Z" ${TRAIT}/><path d="${tiret(-1)}${tiret(1)}" stroke="#b8322a" stroke-width="2"/>${txt(x - w / 4 - 16, 12 + h / 2, tc, 'end')}${txt(x + w / 4 + 16, 12 + h / 2, tc, 'start')}${txt(x, h + 36, tb)}`);
+}
+function exoGeometrie(ex) {
+  const x = R(4, 12), d = R(2, 9), type = ex ? 0 : R(0, 4), cm = 'en centimètres';
+  if (type === 0) {
+    const [l, e] = ex ? [6, 5] : [x, d], P = 4 * l + 2 * e;
+    return probleme({ texte: `La longueur d’un rectangle mesure ${e} cm de plus que sa largeur. Son périmètre est de ${P} cm.`, figure: figRectangle(l + e, l, `x + ${e}`, 'x'), question: 'Quelles sont les dimensions de ce rectangle ?', demande: 'Quelle est la largeur du rectangle, en centimètres ?', inconnue: `la largeur du rectangle, ${cm}`, terme: [`la longueur du rectangle, ${cm}`, `x + ${e}`],
+      eq: `2x + 2(x + ${e}) = ${P}`, coefs: [4, 2 * e, 0, P], dev: [`$2x + [[2]] * x + [[2]] * ${e} = ${P}$`], faute: [`x + x + ${e} = ${P}`, '§ a compté seulement deux côtés du rectangle.'], aideEq: 'Le périmètre est la somme des quatre côtés : deux largeurs et deux longueurs.', phrase: r => `La largeur du rectangle est de ${r} cm.`,
+      suite: [Qn('Quelle est la longueur du rectangle, en centimètres ?', l + e, { aide: `La longueur est égale à $x + ${e}$.`, pourquoi: `$${l} + ${e} = ${l + e}$.`, defaut: `Ajoute $${e}$ à la largeur.` })], fin: [`$${l} + ${e} = ${l + e}$`], conclusion: `Le rectangle mesure ${l + e} cm sur ${l} cm.` });
+  }
+  if (type === 1) {
+    const b = R(4, x + 6), P = 2 * x + b;
+    return probleme({ texte: `Un triangle isocèle a deux côtés de même longueur. Son troisième côté mesure ${b} cm et son périmètre est de ${P} cm.`, figure: figIsocele(x, b, 'x', `${b} cm`), question: 'Combien mesure chacun des deux côtés de même longueur, en centimètres ?', inconnue: `la longueur des deux côtés égaux, ${cm}`, terme: [`la somme des deux côtés égaux, ${cm}`, '2x'],
+      eq: `2x + ${b} = ${P}`, coefs: [2, b, 0, P], faute: [`x + ${b} = ${P}`, '§ a compté un seul des deux côtés égaux.'], aideEq: 'Le périmètre est la somme des trois côtés.', phrase: r => `Chacun de ces deux côtés mesure ${r} cm.` });
+  }
+  if (type === 2) {
+    const l = R(3, 7), S = l * (x + d);
+    return probleme({ texte: `Le grand rectangle ci-dessous est partagé en deux. Les longueurs sont en centimètres. L’aire du grand rectangle est de ${S} cm².`, figure: figRectangle(x + d, l, '', String(l), [x, 'x', String(d)]), question: 'Combien vaut $x$ ?', inconnue: `la longueur cherchée, ${cm}`, terme: [`la longueur du grand rectangle, ${cm}`, `x + ${d}`],
+      eq: `${l}(x + ${d}) = ${S}`, coefs: [l, l * d, 0, S], dev: [`$[[${l}]] * x + [[${l}]] * ${d} = ${S}$`], faute: [`${l}x + ${d} = ${S}`, '§ a oublié les parenthèses.'], aideEq: 'L’aire d’un rectangle est égale au produit de sa longueur par sa largeur.', phrase: r => `La longueur cherchée est de ${r} cm.` });
+  }
+  if (type === 3) {
+    const e = R(2, 5);
+    return probleme({ texte: `Le côté d’un triangle équilatéral mesure ${e} cm de plus que le côté d’un carré. Les deux figures ont le même périmètre.`, question: 'Combien mesure le côté du triangle, en centimètres ?', inconnue: `la longueur du côté du triangle, ${cm}`, terme: [`la longueur du côté du carré, ${cm}`, `x - ${e}`],
+      eq: `4(x - ${e}) = 3x`, coefs: [4, -4 * e, 3, 0], dev: [`$[[4]] * x - [[4]] * ${e} = 3x$`], faute: [`4x - ${e} = 3x`, '§ a oublié les parenthèses.'], aideEq: 'Le carré a quatre côtés égaux et le triangle équilatéral a trois côtés égaux.', phrase: r => `Le côté du triangle mesure ${r} cm.` });
+  }
+  const k = R(2, 3), y = R(18, 32), t = 180 - (k + 1) * y, m = { 2: 'le double', 3: 'le triple' }[k];
+  return probleme({ texte: `Dans un triangle, le premier angle mesure ${t}°. Le troisième angle mesure ${m} du deuxième angle.`, question: 'Quelle est la mesure du deuxième angle, en degrés ?', inconnue: 'la mesure du deuxième angle, en degrés', terme: ['la mesure du troisième angle, en degrés', `${k}x`],
+    eq: `${t} + x + ${k}x = 180`, coefs: [k + 1, t, 0, 180], inv: true, faute: [`${t} + ${k}x = 180`, '§ a oublié un des trois angles.'], aideEq: 'La somme des mesures des trois angles d’un triangle est égale à 180°.', phrase: r => `Le deuxième angle mesure ${r}°.` });
+}
+function exoVie(ex) {
+  if (ex) return probleme({ texte: 'Une corde de 95 cm est coupée en deux morceaux. Le grand morceau mesure 27 cm de plus que le petit.', question: 'Combien mesure le petit morceau, en centimètres ?', inconnue: 'la longueur du petit morceau, en centimètres', terme: ['la longueur du grand morceau, en centimètres', 'x + 27'], eq: 'x + x + 27 = 95', coefs: [2, 27, 0, 95], aideEq: 'Les longueurs des deux morceaux donnent la longueur de la corde.', faute: ['x + 27 = 95', '§ a oublié le petit morceau.'], phrase: r => `Le petit morceau mesure ${r} cm.` });
+  const n = R(8, 60), T = 3 * n + 3;
+  return probleme(pick([...situationsArgent(), { texte: `La somme de trois nombres entiers qui se suivent est ${T}.`, question: 'Quel est le plus petit de ces trois nombres ?', inconnue: 'le plus petit des trois nombres', terme: ['le plus grand des trois nombres', 'x + 2'], eq: `x + x + 1 + x + 2 = ${T}`, coefs: [3, 3, 0, T], faute: [`3x = ${T}`, '§ a additionné trois fois le même nombre.'], aideTerme: 'Le nombre qui suit $x$ est $x + 1$.', aideEq: 'Les trois nombres sont $x$, $x + 1$ et $x + 2$.', phrase: r => `Le plus petit des trois nombres est ${r}.` }]));
+}
+const LIEUX = [['une salle d’escalade', 'séance', 'séances'], ['une piscine', 'entrée', 'entrées'], ['un club de tennis', 'heure de jeu', 'heures de jeu'], ['un ciné-club', 'film', 'films']];
+function exoTarifs(ex) {
+  const deN = s => (/^[aeiouhé]/.test(s) ? 'd’' : 'de ') + s;
+  const [lieu, un, des] = ex ? ['une patinoire', 'entrée', 'entrées'] : pick(LIEUX), n = ex ? 9 : R(5, 12), p = ex ? 4 : R(2, 6), q = p + (ex ? 3 : R(2, 5)), F = (q - p) * n, N = ex ? 13 : n + pick([-3, 4, 5]);
+  if (F < 12) return exoTarifs(ex);
+  const A = 'La formule $A$', B = 'La formule $B$', bon = N > n ? B : A, w = q * n;
+  return probleme({ texte: `${phrase(lieu)} propose deux formules. Avec la formule $A$, on paie ${q} € par ${un}. Avec la formule $B$, on paie un abonnement de ${F} €, puis ${p} € par ${un}.`, question: `Pour combien ${deN(des)} paie-t-on le même prix avec les deux formules ?`, inconnue: `le nombre ${deN(des)}`,
+    avant: [Qe(`On note $x$ le nombre ${deN(des)}. Exprime le prix avec la formule $A$, en euros.`, `${q}x`, { forme: 'libre', aide: `On paie ${q} € pour chaque ${un}.`, pourquoi: `Chaque ${un} coûte ${q} €. Le prix est $${q}x$.`, defaut: `Calcule le prix de 2 ${des}, puis de 3 ${des}.` }), Qe('Exprime le prix avec la formule $B$, en euros.', `${p}x + ${F}`, { forme: 'libre', erreurs: [[`${F + p}x`, 'L’abonnement se paie une seule fois.']], aide: 'L’abonnement se paie une seule fois.', pourquoi: `On paie $${p}x$ euros et l’abonnement de ${F} €. Le prix est $${p}x + ${F}$.`, defaut: `Compte l’abonnement et le prix des ${des}.` })],
+    lignes: [`Prix avec la formule $A$ : $${q}x$`, `Prix avec la formule $B$ : $${p}x + ${F}$`], terme: ['', ''], eq: `${q}x = ${p}x + ${F}`, coefs: [q, 0, p, F], faute: [`${q}x = ${p + F}x`, '§ a compté l’abonnement plusieurs fois.'], aideEq: 'Le prix est le même avec les deux formules.', phrase: r => `On paie le même prix pour ${r} ${des}.`,
+    suite: [Qn('Quel est alors le prix commun, en euros ?', w, { aide: `Calcule le prix avec la formule $A$, puis vérifie avec la formule $B$.`, pourquoi: `$${q} * ${n} = ${w}$ et $${p} * ${n} + ${F} = ${w}$.`, defaut: 'Remplace $x$ par le nombre trouvé dans les deux expressions.' }),
+      Qc(`Quelle formule est la moins chère pour ${N} ${des} ?`, bon, [A, B], { aide: 'Calcule les deux prix, puis compare.', pourquoi: `Avec la formule $A$, on paie $${q} * ${N} = ${q * N}$ euros. Avec la formule $B$, on paie $${p} * ${N} + ${F} = ${p * N + F}$ euros.`, defaut: `Remplace $x$ par $${N}$ dans les deux expressions.` })],
+    apres: [`Pour ${N} ${des} :`, `$${q} * ${N} = ${q * N}$`, `$${p} * ${N} + ${F} = ${p * N + F}$`, box(`${bon} est la moins chère.`)] });
+}
+
+/* =====================================================================
+   4. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+/* Balance en équilibre : des boîtes de masse x et des masses de 1 kg sur chaque plateau */
+function balance(gx, g1, dx, d1) {
+  const plateau = (cx, nx, n1) => {
+    let s = '', w = nx * 36 + Math.ceil(n1 / 2) * 22, x = cx - w / 2;
+    for (let i = 0; i < nx; i++, x += 36) s += `<rect x="${x + 2}" y="66" width="32" height="32" rx="3" fill="#eee2f5" stroke="#7a3f98" stroke-width="2"/>${txt(x + 18, 88, 'x')}`;
+    for (let i = 0; i < n1; i++) { const X = x + 11 + Math.floor(i / 2) * 22, Y = i % 2 ? 65 : 88; s += `<circle cx="${X}" cy="${Y}" r="10" fill="#fff" stroke="#1d3a8a" stroke-width="1.7"/><text x="${X}" y="${Y + 5}" text-anchor="middle" font-size="14" fill="#1d3a8a">1</text>`; }
+    return s + `<path d="M${cx - 82} 99H${cx + 82}M${cx} 99V120" stroke="#1d3a8a" stroke-width="3" stroke-linecap="round"/>`;
+  };
+  return svg(400, 172, `Balance en équilibre. À gauche : ${gx} boîtes et ${g1} masses de 1 kg. À droite : ${dx ? dx + ' boîtes et ' : ''}${d1} masses de 1 kg.`,
+    plateau(100, gx, g1) + plateau(300, dx, d1) + '<path d="M100 120H300M200 120V160M165 161H235" stroke="#1d3a8a" stroke-width="3" stroke-linecap="round" fill="none"/>').replace('0 0 400 172', '0 42 400 126');
+}
+
+const PARTIES = [
+  { id: 'tes', onglet: 'Tester', titre: 'Tester une solution', desc: 'Calculer les deux membres pour un nombre donné, puis comparer.',
+    retenir: 'Je remplace la lettre par le nombre dans chaque membre. Si les deux résultats sont égaux, ce nombre est une solution.',
+    niveaux: ['Un nombre positif', 'Un nombre négatif', 'Avec un carré'], gen: exoTester,
+    cours: () => cadre('Définitions', '<p>Une équation est une égalité qui contient un nombre inconnu, désigné par une lettre.</p><p>Dans l’équation $7x + 1 = 4x + 10$, le membre de gauche est $7x + 1$ et le membre de droite est $4x + 10$.</p><p>Une solution est un nombre qui rend l’égalité vraie quand on le met à la place de la lettre.</p>') +
+      cadre('Méthode', liste(['Je calcule le membre de gauche en remplaçant la lettre par le nombre.', 'Je calcule le membre de droite avec le même nombre.', 'Je compare les deux résultats, puis je conclus.'])) +
+      '<p>Le nombre 3 est-il une solution de l’équation $7x + 1 = 4x + 10$ ? Et le nombre $-2$ ?</p>' +
+      seyes('Exemple 1', ['Pour $x = 3$ :', '$7 * 3 + 1 = 22$', '$4 * 3 + 10 = 22$', '$22 = 22$', box('3 est une solution de l’équation.')]) +
+      seyes('Exemple 2', ['Pour $x = -2$ :', '$7 * (-2) + 1 = -13$', '$4 * (-2) + 10 = 2$', '$-13 ≠ 2$', box('$-2$ n’est pas une solution de l’équation.')]) +
+      attention('Je calcule chaque membre séparément. Un nombre négatif s’écrit entre parenthèses.') },
+  { id: 'reg', onglet: 'Règles', titre: 'Utiliser les deux règles', desc: 'Choisir la bonne opération et la faire sur les deux membres.',
+    retenir: 'Je fais toujours la même opération sur les deux membres. Pour supprimer un nombre, je fais l’opération contraire.',
+    niveaux: ['Choisir l’opération', 'Faire l’opération', 'Une étape juste ou fausse ?'], gen: (n, ex) => [exoOperation, exoAppliquer, exoEtapeJuste][n - 1](ex),
+    cours: () => `<p>Une équation ressemble à une balance en équilibre. Ici, chaque boîte pèse $x$ kg et chaque disque pèse 1 kg.</p>${balance(3, 2, 0, 8)}<p>Cette balance représente l’équation $3x + 2 = 8$. Si j’enlève 2 kg de chaque côté, la balance reste en équilibre : $3x = 6$.</p>` +
+      cadre('Règle 1', '<p>Une équation garde les mêmes solutions quand on ajoute ou quand on soustrait la même expression aux deux membres.</p>') +
+      seyes('Exemple 1', ['$x - 9 = 16$', '$x - 9[[ + 9]] = 16[[ + 9]]$', box('$x = 25$')]) +
+      cadre('Règle 2', '<p>Une équation garde les mêmes solutions quand on multiplie ou quand on divise les deux membres par un même nombre différent de 0.</p>') +
+      seyes('Exemple 2', ['$-3x = 21$', '$‹-3x/[[-3]]› = ‹21/[[-3]]›$', box('$x = -7$')]) +
+      seyes('Exemple 3', ['$‹x/4› = 11$', '$‹x/4›[[ * 4]] = 11[[ * 4]]$', box('$x = 44$')]) +
+      cadre('Opérations contraires', '<div class="defile"><table><tr><th>Dans l’équation</th><th>Sur les deux membres</th></tr><tr><td>On ajoute un nombre.</td><td>Je soustrais ce nombre.</td></tr><tr><td>On soustrait un nombre.</td><td>J’ajoute ce nombre.</td></tr><tr><td>On multiplie par un nombre.</td><td>Je divise par ce nombre.</td></tr><tr><td>On divise par un nombre.</td><td>Je multiplie par ce nombre.</td></tr></table></div>') +
+      attention('$-3x$ signifie $-3 * x$. Je divise par $-3$, avec son signe. Je n’ajoute pas 3.') },
+  { id: 'res', onglet: 'Résoudre', titre: 'Résoudre une équation', desc: 'Résoudre en une étape, puis en deux, avec des nombres positifs ou négatifs.',
+    retenir: 'Je supprime d’abord le nombre ajouté ou soustrait. Je divise ensuite les deux membres par le nombre qui multiplie $x$. Je vérifie dans l’équation de départ.',
+    niveaux: ['Une seule étape', 'Deux étapes', 'Avec des nombres négatifs', 'La solution n’est pas entière'], gen: exoResoudre,
+    cours: () => cadre('Définition', '<p>Résoudre une équation, c’est trouver toutes ses solutions.</p>') +
+      cadre('Méthode', liste(['Je supprime le nombre qui est ajouté ou soustrait, en utilisant la règle 1.', 'Je divise les deux membres par le nombre qui multiplie $x$, en utilisant la règle 2.', 'J’écris la solution, puis je vérifie dans l’équation de départ.'])) +
+      seyes('Exemple 1', resoudre(5, 7, 0, 22).copie) + seyes('Exemple 2', resoudre(-2, 13, 0, 25, { inv: true }).copie) + seyes('Exemple 3', resoudre(9, -4, 0, 8).copie) +
+      attention('Quand la division ne tombe pas juste, la solution est une fraction. Je n’écris pas de valeur approchée comme 1,33.') },
+  { id: 'deu', onglet: 'Deux membres', titre: 'Résoudre avec $x$ dans les deux membres', desc: 'Regrouper les termes en $x$ dans un membre, développer une parenthèse, corriger une copie.',
+    retenir: 'Je regroupe les termes en $x$ à gauche et les nombres à droite, en faisant chaque opération sur les deux membres. S’il y a une parenthèse, je développe d’abord.',
+    niveaux: ['Avec des termes positifs', 'Avec des termes négatifs', 'Avec une parenthèse', 'Corriger une copie'], gen: exoDeuxMembres,
+    cours: () => cadre('Méthode', liste(['S’il y a une parenthèse, je développe.', 'Je supprime le terme en $x$ du membre de droite.', 'Je supprime le nombre du membre de gauche.', 'Je divise les deux membres par le nombre qui multiplie $x$.', 'J’écris la solution, puis je vérifie dans l’équation de départ.'])) +
+      seyes('Exemple 1', resoudre(6, -5, 4, 9).copie) + seyes('Exemple 2', resoudre(3, 10, -2, -15).copie) +
+      seyes('Exemple 3', resoudre(4, -8, 0, 20, { depart: '4(x - 2) = 20', avant: ['$[[4]] * x - [[4]] * 2 = 20$'] }).copie) +
+      attention('Pour supprimer $-2x$ à droite, j’ajoute $2x$ aux deux membres. On ne regroupe jamais un terme en $x$ avec un nombre.') },
+  { id: 'met', onglet: 'Mettre en équation', titre: 'Mettre en équation', desc: 'Choisir l’inconnue et traduire une phrase ou une situation par une équation.',
+    retenir: 'J’écris ce que représente $x$. Je cherche deux façons d’écrire la même quantité, puis j’écris qu’elles sont égales.',
+    niveaux: ['Traduire une phrase', 'Traduire une situation', 'Corriger une copie'], gen: (n, ex) => [exoPhrase, exoSituation, exoCopieEquation][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je lis la question. Le nombre que l’on cherche est l’inconnue.', 'J’écris : « On note $x$ … », sans oublier l’unité.', 'J’exprime les autres quantités en fonction de $x$.', 'J’écris l’égalité donnée par l’énoncé.'])) +
+      seyes('Exemple 1', ['Le triple de $x$, diminué de 6, est égal à 15.', box('$3x - 6 = 15$')]) +
+      '<p>Un groupe loue 7 vélos au même prix et un casque à 5 €. Il paie 89 € en tout. Quel est le prix de location d’un vélo ?</p>' +
+      seyes('Exemple 2', ['On note $x$ le prix de location d’un vélo, en euros.', 'Le prix des 7 vélos, en euros : $7x$', box('$7x + 5 = 89$')]) +
+      attention('$7x + 5$ est une expression. Une équation contient toujours un signe =.') },
+  { id: 'pro', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Programmes de calcul, périmètres et aires, situations de la vie courante, comparaison de deux formules.',
+    retenir: 'Je choisis l’inconnue, j’écris l’équation, je la résous, puis je vérifie que le résultat convient. Je réponds par une phrase, avec l’unité.',
+    niveaux: ['Programmes de calcul', 'Géométrie', 'Vie courante et nombres', 'Comparer deux formules'], gen: (n, ex) => [exoProgrammes, exoGeometrie, exoVie, exoTarifs][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je choisis l’inconnue et je l’écris avec une phrase.', 'J’écris l’équation qui traduit l’énoncé.', 'Je résous l’équation.', 'Je vérifie, puis je réponds par une phrase, avec l’unité.'])) +
+      '<p>Un premier réservoir contient 30 litres d’eau. On y verse 2 litres par minute. Un deuxième réservoir est vide. On y verse 8 litres par minute. Au bout de combien de minutes contiennent-ils la même quantité d’eau ?</p>' +
+      seyes('Exemple', ['On note $x$ le nombre de minutes.', 'Quantité d’eau dans le deuxième réservoir, en litres : $8x$', 'Quantité d’eau dans le premier réservoir, en litres : $2x + 30$', ...resoudre(8, 0, 2, 30, { sansConclusion: true }).copie, box('Ils contiennent la même quantité d’eau au bout de 5 minutes.')]) +
+      attention('La solution de l’équation doit être possible dans le problème. Un nombre de personnes est entier, une longueur est positive.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+/* Question « résoudre » : la correction est la résolution complète */
+const ptR = (pts, r) => pt(pts, Qn(`$${r.depart}$`, r.s ?? r.S.v, { aff: r.S?.court }), r.copie);
+const progP = programme([['*', 9], ['+', -18]]), progQ = programme([['*', 4], ['+', 32]]);
+const CLUB = 'La formule Abonné', LIBRE = 'La formule Liberté';
+const DS = {
+  A: [
+    { titre: 'Tester un nombre', intro: '<p>On donne l’équation $7x - 18 = 3x + 38$.</p>', qs: [
+      pt(1, Qn('Calcule le membre de gauche pour $x = -4$.', -46), ['$7 * (-4) - 18 = -28 - 18$', box('$-46$')]),
+      pt(1, Qn('Calcule le membre de droite pour $x = -4$.', 26), ['$3 * (-4) + 38 = -12 + 38$', box('$26$')]),
+      pt(1, Qc('Le nombre $-4$ est-il une solution de cette équation ? Justifie.', NON, [OUI, NON]), ['$-46 ≠ 26$', box('$-4$ n’est pas une solution de l’équation.')])] },
+    { titre: 'Résoudre', intro: '<p>Résous chaque équation. Écris l’opération faite sur les deux membres.</p>', qs: [
+      ptR(1, resoudre(1, 47, 0, 39, { sansVerif: true })), ptR(1, uneEtape('*', -9, -6)), ptR(1.5, resoudre(6, -33, 0, 39)), ptR(1.5, resoudre(-5, 38, 0, 83, { inv: true })),
+      ptR(1.5, resoudre(8, 29, 5, -4)), ptR(1.5, resoudre(4, -24, 0, 52, { depart: '4(x - 6) = 52', avant: ['$[[4]] * x - [[4]] * 6 = 52$'] }))] },
+    { titre: 'Deux programmes de calcul', intro: `<div class="programmes">${carteProg(progP, '$P$')}${carteProg(progQ, '$Q$')}</div><p>On cherche le nombre qu’il faut choisir pour obtenir le même résultat avec les deux programmes.</p>`, qs: [
+      pt(1, Qn('On choisit le nombre $-2$. Quel résultat obtient-on avec le programme $P$ ?', -36), ['$9 * (-2) - 18 = -18 - 18$', box('On obtient $-36$.')]),
+      pt(1.5, Qq('On note $x$ le nombre choisi au départ. Écris une équation qui permet de répondre au problème.', '9x - 18 = 4x + 32', { forme: 'mise' }), ['Le programme $P$ donne $9x - 18$.', 'Le programme $Q$ donne $4x + 32$.', box('$9x - 18 = 4x + 32$')]),
+      pt(1.5, Qn('Quel nombre faut-il choisir ?', 10), [...resoudre(9, -18, 4, 32, { sansConclusion: true }).copie, box('Il faut choisir le nombre 10.')])] },
+    { titre: 'L’équipement du club', intro: '<p>Un club achète 8 raquettes au même prix et un filet à 49 €. Il paie 185 € en tout.</p>', qs: [
+      pt(1, Qe('On note $x$ le prix d’une raquette, en euros. Exprime le prix des 8 raquettes en fonction de $x$.', '8x', { forme: 'libre' }), [box('Les 8 raquettes coûtent $8x$ euros.')]),
+      pt(1.5, Qq('Écris une équation qui traduit la situation.', '8x + 49 = 185', { forme: 'mise' }), [box('$8x + 49 = 185$')]),
+      pt(1.5, Qn('Quel est le prix d’une raquette, en euros ?', 17), [...resoudre(8, 49, 0, 185, { sansConclusion: true }).copie, box('Une raquette coûte 17 €.')]),
+      pt(1, Qn('Combien le club aurait-il payé en tout pour 9 raquettes et le filet, en euros ?', 202), ['$9 * 17 + 49 = 153 + 49$', box('Le club aurait payé 202 €.')])] }
+  ],
+  B: [
+    { titre: 'La copie de Nora', intro: `<p>Nora a résolu l’équation $9x - 38 = 2x + 18$. Sa solution est fausse.</p>${copieEleve(['9x - 38 = 2x + 18', '7x - 38 = 18', '7x = -20', 'x = ‹-20/7›'])}`, qs: [
+      pt(1, Qc('Dans quelle ligne se trouve la première erreur ?', LIGNES[1], LIGNES), ['Pour supprimer $-38$ à gauche, il faut ajouter 38 aux deux membres.', box('L’erreur est dans la ligne 3.')]),
+      pt(1, Qq('Écris l’équation que Nora aurait dû trouver à cette ligne.', '7x = 56'), ['$7x - 38[[ + 38]] = 18[[ + 38]]$', box('$7x = 56$')]),
+      pt(1, Qn('Quelle est la solution de l’équation ?', 8), ['$‹7x/[[7]]› = ‹56/[[7]]›$', '$x = 8$', box('La solution est 8.')]),
+      pt(1, Qn('Vérifie cette solution. Quel nombre trouves-tu dans chacun des deux membres ?', 34), ['$9 * 8 - 38 = 34$', '$2 * 8 + 18 = 34$', box('Les deux membres sont égaux à 34.')])] },
+    { titre: 'Résoudre', intro: '<p>Résous chaque équation. Écris l’opération faite sur les deux membres. Si une solution n’est pas entière, écris-la sous la forme d’une fraction ou d’un nombre décimal.</p>', qs: [
+      ptR(1, resoudre(1, -51, 0, -18, { sansVerif: true })), ptR(1, uneEtape('/', 3, 87)), ptR(1.5, resoudre(18, 5, 0, 32)), ptR(1.5, resoudre(-3, 31, 4, -18))] },
+    { titre: 'Un terrain rectangulaire', intro: `<p>La longueur d’un terrain rectangulaire mesure 32 m de plus que sa largeur. Son périmètre est de 132 m.</p>${figRectangle(49, 17, 'x + 32', 'x')}`, qs: [
+      pt(1, Qe('On note $x$ la largeur du terrain, en mètres. Exprime sa longueur en fonction de $x$.', 'x + 32', { forme: 'libre' }), [box('La longueur est $x + 32$ mètres.')]),
+      pt(1.5, Qq('Écris une équation qui traduit la situation.', '2x + 2(x + 32) = 132', { forme: 'mise' }), [box('$2x + 2(x + 32) = 132$')]),
+      pt(1.5, Qn('Quelle est la largeur du terrain, en mètres ?', 17), [...resoudre(4, 64, 0, 132, { depart: '2x + 2(x + 32) = 132', avant: ['$2x + [[2]] * x + [[2]] * 32 = 132$'], sansConclusion: true }).copie, box('La largeur du terrain est de 17 m.')]),
+      pt(1, Qn('Quelle est la longueur du terrain, en mètres ?', 49), ['$17 + 32 = 49$', box('La longueur du terrain est de 49 m.')])] },
+    { titre: 'La salle de sport', intro: '<p>Une salle de sport propose deux formules. Avec la formule Liberté, on paie 9 € par séance. Avec la formule Abonné, on paie une carte à 72 €, puis 5 € par séance.</p>', qs: [
+      pt(1, Qe('On note $x$ le nombre de séances. Exprime le prix payé avec la formule Abonné, en euros.', '5x + 72', { forme: 'libre' }), [box('Le prix est $5x + 72$ euros.')]),
+      pt(1.5, Qq('On cherche pour combien de séances les deux formules coûtent le même prix. Écris une équation qui traduit ce problème.', '9x = 5x + 72', { forme: 'mise' }), [box('$9x = 5x + 72$')]),
+      pt(1.5, Qn('Pour combien de séances les deux formules coûtent-elles le même prix ?', 18), [...resoudre(9, 0, 5, 72, { sansConclusion: true }).copie, box('Les deux formules coûtent le même prix pour 18 séances.')]),
+      pt(1, Qn('Quel est alors ce prix, en euros ?', 162), ['$9 * 18 = 162$', box('Le prix est de 162 €.')]),
+      pt(1, Qc('Quelle formule est la moins chère pour 33 séances ? Justifie.', CLUB, [LIBRE, CLUB]), ['$9 * 33 = 297$', '$5 * 33 + 72 = 237$', box(`${CLUB} est la moins chère.`)])] }
+  ]
+};
+/* Équations réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(JSON.stringify(DS).match(/\$[^$]+=[^$]+\$/g).map(s => s.slice(1, -1).replace(/\[\[|\]\]/g, '')));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe equations-4e-)
+   ===================================================================== */
+const PREFIXE = 'equations-4e-', CODE = '4EQ';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, expression ou équation (avec petites touches), ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie' + (t.type === 'nombre' ? '' : ' large'));
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: { expr: 'Expression', equation: 'Équation', nombre: 'Nombre' }[t.type] });
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom);
+  el.append(i);
+  /* Ce que l'élève tape au clavier prend tout de suite l'allure des mathématiques. */
+  i.addEventListener('input', () => {
+    const fin = i.value.length - i.selectionEnd, v = i.value.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−');
+    if (v !== i.value) { i.value = v; i.setSelectionRange(v.length - fin, v.length - fin); }
+  });
+  const touches = dom('div', 'touches');
+  for (const c of t.type === 'nombre' ? ['−', '/'] : [t.v || 'x', '+', '−', '(', ')', ...(t.type === 'equation' ? ['='] : [])])
+    touches.append(bouton(/[a-z]/.test(c) ? `$${c}$` : c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, ''));
+  touches.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', 'Écrire ' + b.textContent));
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+    tracerFleches(zone);
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. Pour une fraction, utilise la touche /.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e); tracerFleches(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    d.addEventListener('toggle', () => tracerFleches(d));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Équations · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille : écris chaque opération faite sur les deux membres et encadre tes solutions.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions, sans les unités. Pour une fraction, utilise la touche /.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['fait la même opération sur les deux membres à chaque étape', 'écrit chaque opération avant de calculer', 'divisé par le nombre qui multiplie la lettre, avec son signe', 'vérifié ma solution dans l’équation de départ', 'écrit ce que représente la lettre et répondu au problème par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+  tracerFleches();
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

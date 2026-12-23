@@ -172,3 +172,9 @@ a:focus-visible,.class-card:focus-visible,button:focus-visible,input:focus-visib
 
 .credit{margin:.3rem 0 0;font-size:.8rem;color:var(--muted)}
 .credit a{color:inherit}
+
+/* Mode prof (prof/) : applications masquées aux élèves */
+.mode-prof{margin:14px 0 4px;padding:10px 16px;background:#fff4d6;border:1px solid #e3c878;border-radius:10px}
+.mode-prof a{color:var(--ink)}
+.chap.masquee{border-style:dashed;border-color:#8b93a5}
+.badge-masquee{display:inline-block;padding:1px 8px;border-radius:999px;background:#5b6478;color:#fff;font-size:.78rem;font-weight:700;line-height:1.5;vertical-align:middle}

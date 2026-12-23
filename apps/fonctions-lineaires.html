@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 8 : Fonctions (2), fonctions linéaires – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+svg.figure{display:block;width:100%;max-width:370px;height:auto;margin:10px 0;font-family:var(--maths);font-size:14px}
+svg.figure.large{max-width:460px;font-size:15px}
+svg.figure text{fill:var(--encre);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg.figure path{fill:none}
+svg.figure .axe{fill:var(--accent);font-weight:700;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+svg.figure .cote{font-size:20px}
+svg.figure .nom{font-size:17px;font-weight:700}
+svg.figure .grille{stroke:#cdd6ea}
+svg.figure .axes{stroke:var(--encre);stroke-width:1.8}
+svg.figure .courbe{stroke:#7044a3;stroke-width:2.8}
+svg.figure .courbe.c1{stroke:#0f6f7d}svg.figure .courbe.c2{stroke:#a65300}svg.figure .courbe.c3{stroke:#1b2333}
+svg.figure .nom.c0{fill:#7044a3}svg.figure .nom.c1{fill:#0f6f7d}svg.figure .nom.c2{fill:#a65300}svg.figure .nom.c3{fill:#1b2333}
+svg.figure path.depart{stroke:#b8322a;stroke-width:2;stroke-dasharray:6 4}
+svg.figure path.arrivee{stroke:#2c4fb5;stroke-width:2;stroke-dasharray:6 4}
+svg.figure path.pointe{stroke:none}
+svg.figure .pointe.depart,svg.figure circle.depart,svg.figure circle.pt{fill:#b8322a}
+svg.figure .pointe.arrivee,svg.figure circle.arrivee{fill:#2c4fb5}
+.repere-clic{width:100%;max-width:370px;cursor:crosshair;background:#fff;border:2px solid #cfd8ea;border-radius:8px;touch-action:manipulation}
+.repere-clic.ferme{cursor:default}
+.repere-clic:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.repere-clic svg.figure{margin:0}
+.repere-clic+.etat{width:100%;margin:0}
+.fig-copie{margin:0 0 16px;background:#fff;border-radius:6px;max-width:370px}
+.unite{font-family:var(--maths);font-size:1.1rem}
+.prop td{text-align:center;min-width:56px}
+.seyes .prop{margin:16px 0;font-size:1rem}
+.m sub{font-size:.7em;line-height:0}
+blockquote p{margin:.2em 0}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,svg.figure{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  svg.figure{max-width:255px;margin:4px 0}
+  .ds-exo{margin-top:8pt;line-height:1.3}
+  .ds-exo .ds-question{margin:5pt 0}
+  .ds-exo p{margin:5pt 0}
+  svg.figure.large{max-width:260px}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 8 : Fonctions (2), fonctions linéaires</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6 || 0;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   ^2 → ²   * → ×   - → −   d_1 → indice   lettres en italique   [[…]] en rouge */
+function maths(s) {
+  const f = t => t.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>').replace(/_(\d)/g, '<sub>$1</sub>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.replace(/[[\]‹›]/g, '').length < 28 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|<\/span>) (?=(?:km|m|cm|min|h|s|L|g|€|%)(?![\p{L}’]))/gu, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres et expressions du premier degré */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',');
+const eur = n => Number.isInteger(fix(n)) ? num(n) : fix(n).toFixed(2).replace('.', ',');
+const mono = (c, d, v = 'x') => d === 0 ? num(c) : (Math.abs(c) === 1 ? (c < 0 ? '-' : '') : num(c)) + v;
+const lin = (a, b, v = 'x') => [[a, 1], [b, 0]].filter(q => q[0]).map(([c, d], i) => i ? (c < 0 ? ' - ' : ' + ') + mono(Math.abs(c), d, v) : mono(c, d, v)).join('') || '0';
+/* Nombre exact n/d. t : écriture (entier, nombre décimal ou fraction irréductible) ; v : valeur ; frac : vrai si l'écriture est une fraction */
+function rat(n, d = 1) {
+  while (!Number.isInteger(fix(n)) || !Number.isInteger(fix(d))) { n *= 10; d *= 10; }
+  n = fix(n); d = fix(d);
+  const g = gcd(n, d) * (d < 0 ? -1 : 1); n = n / g || 0; d /= g;
+  let r = d; for (const p of [2, 5]) while (r % p === 0) r /= p;
+  return { n, d, v: n / d, frac: r > 1, t: r > 1 ? `${n < 0 ? '-' : ''}‹${Math.abs(n)}/${d}›` : num(n / d) };
+}
+const mul = (r, s) => rat(r.n * s.n, r.d * s.d);
+const quo = (r, s) => rat(r.n * s.d, r.d * s.n);
+const par = r => r.v < 0 ? `(${r.t})` : r.t;
+/* Le terme ax */
+const ax = (r, v = 'x') => (r.v === 1 ? '' : r.v === -1 ? '-' : r.t) + v;
+
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Tableau à deux lignes */
+const tableau = (l1, a, l2, b) => `<div class="defile"><table class="prop">${[[l1, a], [l2, b]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${num(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---------- Figures ----------
+   Les nombres de départ sont en rouge et leurs images en bleu, comme dans Fonctions (1). */
+const triangle = (x, y, dx, dy, c) => `<path class="pointe ${c}" d="M${x + 6 * dx} ${y + 6 * dy}L${x - 5 * dx + 5 * dy} ${y - 5 * dy - 5 * dx}L${x - 5 * dx - 5 * dy} ${y - 5 * dy + 5 * dx}Z"/>`;
+/* Chemin de lecture entre (x ; 0), (x ; y) et (0 ; y), en pixels. sens : « image » ou « ante » */
+function chemin(px, py, ox, oy, sens) {
+  const k = sens === 'ante' ? -1 : 1, v = Math.sign(py - oy) * k, h = Math.sign(ox - px) * k;
+  return `<path class="depart" d="M${px} ${oy}V${py}"/><path class="arrivee" d="M${px} ${py}H${ox}"/>` + triangle(px, (oy + py) / 2, 0, v, 'depart') + triangle((px + ox) / 2, py, h, 0, 'arrivee') +
+    `<circle class="depart" cx="${px}" cy="${oy}" r="4.5"/><circle class="arrivee" cx="${ox}" cy="${py}" r="4.5"/>`;
+}
+/* Repère centré gradué de 1 en 1. droites : { a, b, nom, c } ; lire : { x, y, sens } ; pts : { x, y, nom } */
+function repere({ n = 5, droites = [], lire = [], pts = [], aria = '', plus = '' }) {
+  const u = 28, g = 14, W = 2 * n * u + 2 * g, X = x => fix(g + (x + n) * u), Y = y => fix(g + (n - y) * u), e = 1e-9;
+  let s = '', noms = '';
+  for (let i = -n; i <= n; i++) s += `<path class="grille" d="M${X(i)} ${Y(n)}V${Y(-n)}M${X(-n)} ${Y(i)}H${X(n)}"/>`;
+  s += `<path class="axes" d="M${X(-n)} ${Y(0)}H${X(n) + 8}m-6 -4l6 4l-6 4M${X(0)} ${Y(-n)}V${Y(n) - 8}m-4 6l4 -6l4 6"/>`;
+  for (let i = -n; i <= n; i++) if (i) s += `<text class="grad" x="${X(i)}" y="${Y(0) + 16}" text-anchor="middle">${num(i).replace('-', '−')}</text><text class="grad" x="${X(0) - 6}" y="${Y(i) + 5}" text-anchor="end">${num(i).replace('-', '−')}</text>`;
+  s += `<text class="grad" x="${X(0) - 6}" y="${Y(0) + 16}" text-anchor="end">0</text>`;
+  /* Le nom d'une droite se place à côté d'elle, le plus loin possible des autres droites, des axes et des autres noms. */
+  const places = [];
+  const etiquette = (a, b, p, q, nom, c) => {
+    let top = null; const l = Math.hypot(1, a);
+    for (let k = 0; k <= 20; k++) for (const cote of [1, -1]) {
+      const x = p + (q - p) * k / 20 - cote * a / l * .72, y = a * (p + (q - p) * k / 20) + b + cote / l * .72;
+      if (Math.abs(x) > n - .5 || Math.abs(y) > n - .3) continue;
+      const loin = Math.min(...droites.map(d => Math.abs(d.a * x + (d.b || 0) - y) / Math.hypot(1, d.a)), .85 * Math.abs(x + .3), .85 * Math.abs(y + .2), ...places.map(z => Math.hypot(z[0] - x, z[1] - y) / 1.6));
+      if (!top || loin > top[2] + .01) top = [x, y, loin];
+    }
+    places.push(top);
+    return `<text class="nom c${c}" x="${X(top[0])}" y="${Y(top[1]) + 5}" text-anchor="middle">(d<tspan dy="4" font-size="11">${nom}</tspan><tspan dy="-4">)</tspan></text>`;
+  };
+  droites.forEach(({ a, b = 0, nom, c = 0 }) => {
+    const xs = [-n, n, (n - b) / a, (-n - b) / a].filter(x => Math.abs(x) <= n + e && Math.abs(a * x + b) <= n + e).sort((p, q) => p - q), p = xs[0], q = xs.at(-1);
+    s += `<path class="courbe c${c}" d="M${X(p)} ${Y(a * p + b)}L${X(q)} ${Y(a * q + b)}"/>`;
+    if (nom) noms += etiquette(a, b, p, q, nom, c);
+  });
+  for (const l of lire) s += chemin(X(l.x), Y(l.y), X(0), Y(0), l.sens);
+  for (const p of pts) s += `<circle class="pt" cx="${X(p.x)}" cy="${Y(p.y)}" r="5"/><text class="nom" x="${X(p.x) + (p.x > 3 ? -8 : 8)}" y="${Y(p.y) - 8}" text-anchor="${p.x > 3 ? 'end' : 'start'}">${p.nom}</text>`;
+  return `<svg class="figure repere" viewBox="0 0 ${W} ${W}" role="img" aria-label="${aria}">${s}${noms}${plus}</svg>`;
+}
+/* Graphique d'un problème : droite issue de l'origine, axes gradués par pas */
+function graphique({ xmax, xpas, ymax, ypas, a, xl, yl, lire = [], aria }) {
+  const W = 380, H = 280, g = 46, b = 42, h = 32, d = 12, X = x => fix(g + x / xmax * (W - g - d)), Y = y => fix(H - b - y / ymax * (H - b - h));
+  let s = '';
+  for (let x = 0; x <= xmax + 1e-9; x += xpas) s += `<path class="grille" d="M${X(x)} ${Y(0)}V${Y(ymax)}"/><text class="grad" x="${X(x)}" y="${H - b + 17}" text-anchor="middle">${num(x)}</text>`;
+  for (let y = 0; y <= ymax + 1e-9; y += ypas) s += `<path class="grille" d="M${X(0)} ${Y(y)}H${X(xmax)}"/>` + (y ? `<text class="grad" x="${g - 7}" y="${Y(y) + 5}" text-anchor="end">${num(y)}</text>` : '');
+  s += `<path class="axes" d="M${X(0)} ${h - 10}V${Y(0)}H${W - 2}"/><text class="axe" x="4" y="14">${yl}</text><text class="axe" x="${W - 2}" y="${H - 4}" text-anchor="end">${xl}</text>`;
+  s += `<path class="courbe" d="M${X(0)} ${Y(0)}L${X(xmax)} ${Y(a * xmax)}"/>`;
+  for (const l of lire) s += chemin(X(l.x), Y(l.y), X(0), Y(0), l.sens);
+  return `<svg class="figure large" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${s}</svg>`;
+}
+/* Rectangle et ses deux dimensions */
+const rectangle = (L, l) => `<svg class="figure large" viewBox="0 0 340 150" role="img" aria-label="Un rectangle. Sa longueur est ${L} et sa largeur est ${l}."><rect x="20" y="34" width="210" height="100" fill="#f3f6fe" stroke="#1d3a8a" stroke-width="2"/><path class="axes" d="M20 46h12v-12M218 34v12h12M230 122h-12v12M32 134v-12h-12"/>${[[125, 23, 'middle', L], [240, 90, 'start', l]].map(([x, y, a, t]) => `<text class="cote" x="${x}" y="${y}" text-anchor="${a}">${t.replace('-', '−').replace('x', '<tspan font-style="italic">x</tspan>')}</text>`).join('')}</svg>`;
+
+/* =====================================================================
+   2. LECTURE ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Lit une expression tapée par l'élève. Chaque morceau porte son polynôme p = [c0, c1, c2, …].
+   2/3x se lit « deux tiers de x ». Une écriture illisible déclenche une erreur dont le texte est montré à l'élève. */
+function lire(texte) {
+  const stop = msg => { throw new Error(msg); };
+  if (/\d\s+\d/.test(texte)) stop('Il manque un signe entre deux nombres.');
+  const s = texte.toLowerCase().replace(/[‹›]/g, '').replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/²/g, '^2').replace(/,/g, '.').replace(/\s/g, '').replace(/^[a-z]\(x\)=/, '');
+  let i = 0;
+  const plus = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, j) => (a[j] || 0) + k * (b[j] || 0));
+  const mult = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, j) => b.forEach((y, k) => r[j + k] += x * y)); return r; };
+  function atome() {
+    let n;
+    const nb = /^(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?/.exec(s.slice(i, i + 20));
+    if (nb) { if (nb[2] && !+nb[2]) stop('On ne divise pas par 0.'); i += nb[0].length; n = { t: 'nombre', p: [nb[1] / (nb[2] || 1)] }; }
+    else if (s[i] === 'x') { i++; n = { t: 'lettre', p: [0, 1] }; }
+    else if (s[i] === '(') {
+      i++; const e = expression();
+      if (s[i++] !== ')') stop('Il manque une parenthèse fermante.');
+      n = { t: e.p.slice(1).some(c => c) ? 'parenthese' : 'nombre', p: e.p.slice(1).some(c => c) ? e.p : [e.p[0]] };
+    }
+    else if (i >= s.length) stop('Ton expression n’est pas terminée.');
+    else if (/[a-z=]/.test(s[i])) stop('Écris seulement l’expression, avec la lettre $x$.');
+    else stop('Je ne comprends pas cette écriture. Vérifie les signes et les parenthèses.');
+    if (s.startsWith('^2', i)) { i += 2; n = { t: n.t === 'lettre' ? 'carre' : 'calcul', p: mult(n.p, n.p) }; }
+    else if (s[i] === '^') stop('Pour le carré, utilise la touche ².');
+    return n;
+  }
+  function produit() {
+    const f = [atome()]; let croix = false, div = 1;
+    while (i < s.length && !'+-)'.includes(s[i])) {
+      if (s[i] === '*') {
+        i++; croix = true;
+        if (s[i] === '-') stop('Après le signe ×, mets le nombre négatif entre parenthèses.');
+      } else if (s[i] === '/') {
+        i++; const d = atome();
+        if (d.t !== 'nombre' || !d.p[0]) stop('Je ne comprends pas cette division.');
+        div *= d.p[0]; continue;
+      } else if (/\d/.test(s[i])) stop(f.at(-1).t === 'nombre' ? 'Il manque un signe entre deux nombres.' : 'Écris le nombre devant la lettre ou devant la parenthèse.');
+      f.push(atome());
+    }
+    const p = f.map(n => n.p).reduce(mult).map(c => c / div);
+    return f.length === 1 ? { ...f[0], p } : { t: 'produit', f, croix, p };
+  }
+  function expression() {
+    const termes = []; let p = [0];
+    do {
+      let k = 1;
+      if (s[i] === '+' || s[i] === '-') k = s[i++] === '-' ? -1 : 1;
+      if (s[i] === '+' || s[i] === '-') stop('Deux signes se suivent. Mets le nombre négatif entre parenthèses.');
+      const n = produit();
+      termes.push({ k, n }); p = plus(p, n.p, k);
+    } while (s[i] === '+' || s[i] === '-');
+    return { t: 'somme', termes, p };
+  }
+  const e = expression();
+  if (i < s.length) stop('Vérifie les parenthèses.');
+  return e;
+}
+const memePoly = (a, b, e = 1e-7) => Array.from({ length: Math.max(a.length, b.length) }).every((_, i) => Math.abs((a[i] || 0) - (b[i] || 0)) < e);
+
+/* Défaut d'écriture d'une expression réduite, ou null. */
+const DEFAUTS = {
+  croix: 'On n’écrit pas le signe × entre un nombre et une lettre. Supprime-le.',
+  un: 'On n’écrit pas le nombre 1 devant la lettre. Supprime-le.',
+  calcul: 'Ton expression est juste, mais elle n’est pas réduite. Termine le calcul.'
+};
+function defautReduit(e) {
+  const degres = [];
+  for (const { n } of e.termes) {
+    let d = { nombre: 0, lettre: 1, carre: 2 }[n.t];
+    if (n.t === 'produit' && n.f.length === 2 && n.f[0].t === 'nombre' && /lettre|carre/.test(n.f[1].t)) {
+      if (n.croix) return 'croix';
+      if (n.f[0].p[0] === 1) return 'un';
+      d = n.f[1].t === 'lettre' ? 1 : 2;
+    }
+    if (d === undefined || degres.includes(d) || !n.p[d] && e.termes.length > 1) return 'calcul';
+    degres.push(d);
+  }
+  return null;
+}
+
+/* Une question : { q, a, type, u, aff, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » (entier, décimal ou fraction ; aff est l'écriture affichée ; u est l'unité),
+   « expr » (expression réduite en x), « point » (un point de la droite y = ax, placé sur le repère) ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const sansBonne = (o, a) => ({ ...o, erreurs: (o.erreurs || []).filter(e => Math.abs(e[0] - a) > 1e-9) });
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a, ...sansBonne(o, a) });
+const Qr = (q, r, o = {}) => Qn(q, r.v, { aff: r.t, ...o });
+const Qe = (q, a, o = {}) => ({ type: 'expr', q, a, ...o });
+const Qp = (q, r, o = {}) => ({ type: 'point', q, a: r.v, r, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  const avis = msg => ({ etat: 'avis', msg }), juste = { etat: 'juste' };
+  if (!s) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', point: 'Place un point sur le repère avant de valider.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? juste : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  if (t.type === 'point') {
+    const [x, y] = s.split(';').map(Number);
+    if (!x && !y) return avis('L’origine est déjà un point de la droite. Il faut placer un autre point.');
+    if (Math.abs(y - t.a * x) < 1e-9) return juste;
+    return faux(Math.abs(x - t.a * y) < 1e-9 ? 'Tu as inversé les deux coordonnées. La première se lit sur l’axe horizontal.' : `Ton point a pour abscisse $${num(x)}$. Calcule l’image de $${num(x)}$ et compare avec l’ordonnée de ton point.`);
+  }
+  if (t.type === 'nombre') {
+    const unite = /\s*(%|€|euros?|kg|km|cm|min|m|g|h|s|L)$/i.exec(s);
+    if (unite) {
+      const u = unite[1].replace(/^euros?$/i, '€');
+      if (u !== t.u) return avis(t.u ? `Vérifie l’unité. Ici, la réponse est en ${t.u}.` : u === '%' ? 'Ici, on n’attend pas un pourcentage. Écris seulement un nombre.' : 'Écris seulement un nombre, sans unité.');
+      s = s.slice(0, unite.index);
+    }
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(/^[a-z](\([^)]*\))?=/i, '').replace(/^\((.*)\)$/, '$1');
+    const m = /^([+-]?\d+(?:\.\d+)?)(?:\/([+-]?\d+(?:\.\d+)?))?$/.exec(n);
+    if (!m || m[2] !== undefined && !+m[2]) return avis('Écris seulement un nombre. Pour une fraction, utilise la touche /.');
+    const r = m[1] / (m[2] ?? 1);
+    if (Math.abs(r - t.a) < 1e-9) return juste;
+    if (t.aff?.includes('‹') && Math.abs(r - t.a) < .02) return avis('C’est une valeur approchée. Écris la valeur exacte sous la forme d’une fraction.');
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - r) < 1e-9);
+    return faux(e ? e[1] : Math.abs(r + t.a) < 1e-9 ? 'Vérifie le signe de ta réponse.' : '');
+  }
+  let e;
+  try { e = lire(s); } catch (x) { return avis(x.message); }
+  const but = lire(t.a).p;
+  if (memePoly(e.p, but)) { const d = defautReduit(e); return d ? avis(DEFAUTS[d]) : juste; }
+  if (memePoly(e.p, [but[1]])) return avis('Tu as écrit seulement le coefficient. Il manque la lettre $x$.');
+  if (t.a.includes('‹') && memePoly(e.p, but, .02)) return avis('C’est une valeur approchée. Écris le coefficient sous la forme d’une fraction.');
+  return faux((t.erreurs || []).find(r => memePoly(e.p, lire(r[0]).p))?.[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'point' ? (p => `par exemple le point de coordonnées $(${p.x} ; ${p.y})$`)(unPoint(t.r)) : `$${t.type === 'nombre' ? t.aff || (t.u === '€' ? eur(t.a) : num(t.a)) : t.a}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    coefficients et pourcentages utilisés (pour ne jamais donner ceux des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const NOMF = () => pick(['f', 'g', 'h']);
+const cleA = r => 'a' + fix(r.v);
+const ENTIERS = [2, 3, 4, 5, 9, 10, 11, 12, -2, -3, -4, -5, -6, -7, -9];
+const DECIMAUX = [0.5, 1.5, -0.5, -1.5, 3.5, 0.2, 1.2, 0.4, -0.2];
+const FRACTIONS = [[1, 3], [2, 3], [4, 3], [5, 3], [-2, 3], [-1, 3], [3, 7], [5, 6], [2, 9], [-4, 7]];
+const coef = (pd = .2, pf = .2) => { const p = Math.random(); return p < pf ? rat(...pick(FRACTIONS)) : p < pf + pd ? rat(pick(DECIMAUX)) : rat(pick(ENTIERS)); };
+const nonNul = (a, b) => { let n; do n = R(a, b); while (!n); return n; };
+/* Réunit plusieurs petites questions indépendantes en un exercice */
+const deux = (intro, l) => ({
+  cle: l.map(i => i.cle), enonce: `${intro}<ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.flatMap(i => i.seul), copie: l.flatMap(i => i.copie)
+});
+
+/* ---------- 1. Reconnaître une fonction linéaire ---------- */
+const NONLIN = 'Elle n’est pas linéaire.', LIN = c => `Elle est linéaire, de coefficient $${c}$.`;
+/* genre : [formule, coefficient ou null, ce que fait la fonction, égalité pour la copie, raison] */
+function formule(F, g, a, b) {
+  const n = num(a), s = b < 0 ? 'soustrait' : 'ajoute', B = num(Math.abs(b));
+  const c = {
+    ax: [ax(rat(a)), n, `Elle multiplie $x$ par $${n}$.`, `${par(rat(a))} * x`],
+    xa: [`x * ${par(rat(a))}`, n, `Elle multiplie $x$ par $${n}$.`, `${par(rat(a))} * x`],
+    div: [`‹x/${n}›`, `‹1/${n}›`, `Elle divise $x$ par $${n}$.`, `‹1/${n}› * x`, `Diviser par $${n}$, c’est multiplier par $‹1/${n}›$.`],
+    frac: [`‹${b}x/${n}›`, `‹${b}/${n}›`, `Elle multiplie $x$ par $‹${b}/${n}›$.`, `‹${b}/${n}› * x`],
+    aff: [lin(a, b), null, `Elle multiplie $x$ par $${n}$, puis ${s} $${B}$.`, '', `On ${s} encore $${B}$ après la multiplication.`],
+    add: [lin(1, b), null, `Elle ${s} $${B}$ à $x$.`, '', 'On ne multiplie pas $x$ par un nombre fixé.'],
+    carre: [`${a === 1 ? '' : n}x^2`, null, a === 1 ? 'Elle multiplie $x$ par lui-même.' : `Elle multiplie le carré de $x$ par $${n}$.`, '', '$x^2 = x * x$. On multiplie $x$ par $x$, et non par un nombre fixé.'],
+    inv: [`‹${n}/x›`, null, `Elle divise $${n}$ par $x$.`, '', 'On divise par $x$. On ne multiplie pas $x$ par un nombre fixé.']
+  }[g];
+  const [e, k, fait, egal, raison] = c, bon = k ? LIN(k) : NONLIN;
+  const leurres = k ? [NONLIN, LIN(g === 'div' ? n : g === 'frac' ? `‹${a}/${b}›` : a < 0 ? num(-a) : `‹1/${n}›`)] : [LIN(g === 'add' ? num(b) : n), LIN(g === 'carre' ? '2' : g === 'inv' ? `‹1/${n}›` : g === 'add' ? '1' : num(b))];
+  const q = `Que peut-on dire de la fonction $${F}$ définie par $${F}(x) = ${e}$ ?`;
+  const opts = [...new Set([bon, ...leurres, NONLIN])];
+  const fin = o => Qc(q, bon, shuffle(opts), { defaut: 'Demande-toi si on multiplie toujours $x$ par le même nombre, et rien d’autre.', pourquoi: k ? `${raison ? raison + ' ' : ''}$${F}(x) = ${egal}$, donc $${F}$ est linéaire et son coefficient est $${k}$.` : `${raison} La formule n’est pas de la forme $ax$.`, ...o });
+  const autres = [`Elle multiplie $x$ par $${n}$.`, `Elle ajoute $${n}$ à $x$.`, `Elle divise $x$ par $${n}$.`, `Elle divise $${n}$ par $x$.`, 'Elle multiplie $x$ par lui-même.'].filter(o => o !== fait && !(a < 0 && o.includes('ajoute')));
+  return { cle: k ? 'a' + fix(g === 'div' ? 1 / a : g === 'frac' ? b / a : a) : F + e, q: `$${F}(x) = ${e}$`,
+    etapes: [Qc(`Que fait la fonction $${F}$ définie par $${F}(x) = ${e}$ au nombre $x$ ?`, fait, shuffle([fait, ...shuffle(autres).slice(0, 2)]), { aide: 'Lis la formule comme un programme de calcul.', pourquoi: `Dans $${e}$, on part du nombre $x$. ${fait.replace('Elle', 'La fonction')}`, defaut: 'Choisis un nombre et teste la formule.' }), fin({ aide: 'Une fonction est linéaire quand sa formule peut s’écrire $a * x$, où $a$ est un nombre fixé.' })],
+    seul: [fin({})],
+    copie: k ? [...(egal && g !== 'ax' ? [`$${F}(x) = ${e} = ${egal}$`] : [`$${F}(x) = ${e}$`]), box(`$${F}$ est linéaire, de coefficient $${k}$.`)] : [`$${F}(x) = ${e}$`, box(`$${F}$ n’est pas de la forme $ax$. Elle n’est pas linéaire.`)] };
+}
+function exoFormules(ex) {
+  const intro = '<p>Chacune de ces fonctions est-elle linéaire ? Si oui, quel est son coefficient ?</p>';
+  if (ex) return deux(intro, [formule('f', 'div', 8), formule('g', 'aff', 4, -9)]);
+  const oui = () => pick([() => ['ax', pick([-9, -7, -5, -4, 3, 9, 11, -1])], () => ['xa', pick([-3, 5, 12, -6])], () => ['div', pick([2, 3, 5, 7, 9])], () => ['frac', pick([7, 9, 11]), pick([2, 4, 5])]])();
+  const non = () => pick([() => ['aff', pick([3, 5, 9, -2]), nonNul(-8, 8)], () => ['add', 0, nonNul(-9, 9)], () => ['carre', pick([1, 3, 5])], () => ['inv', pick([3, 5, 9])]])();
+  return deux(intro, shuffle([oui(), chance(.75) ? non() : ['ax', pick([-11, 4, 10])]]).map((t, i) => formule('fg'[i], ...t)));
+}
+
+function exoReduire(ex) {
+  const F = ex ? 'f' : NOMF(), g = ex ? 0 : R(0, 2);
+  let e, dev, A, B, aide;
+  if (g === 0) {
+    const [k, a, b, c] = ex ? [5, 2, 3, -15] : (() => { const k = pick([2, 3, 4, 5, -2, -3]), a = R(2, 5), b = nonNul(-6, 6); return [k, a, b, chance(.65) ? -k * b : -k * b + pick([-3, 2, 4])]; })();
+    if (!c) return exoReduire(ex);
+    e = `${k}(${lin(a, b)}) ${c < 0 ? '-' : '+'} ${Math.abs(c)}`; dev = `${lin(k * a, k * b)} ${c < 0 ? '-' : '+'} ${Math.abs(c)}`; A = k * a; B = k * b + c; aide = 'Développe d’abord la parenthèse, puis réduis.';
+  } else if (g === 1) {
+    const b = nonNul(-9, 9); if (Math.abs(b) === 1) return exoReduire(ex);
+    e = `x(${lin(1, b)}) - x^2`; dev = `x^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}x - x^2`; A = b; B = 0; aide = 'Développe d’abord la parenthèse. $x * x = x^2$.';
+  } else {
+    const a = R(3, 9), c = nonNul(-8, 6), b = R(2, 12), d = chance(.65) ? -b : -b + pick([-2, 3, 5]);
+    if (a + c === 0 || a + c === 1 || Math.abs(c) === 1 || !d) return exoReduire(ex);
+    e = `${a}x + ${b} ${c < 0 ? '-' : '+'} ${Math.abs(c)}x ${d < 0 ? '-' : '+'} ${Math.abs(d)}`; dev = `${a}x ${c < 0 ? '-' : '+'} ${Math.abs(c)}x + ${b} ${d < 0 ? '-' : '+'} ${Math.abs(d)}`; A = a + c; B = b + d; aide = 'Regroupe les termes en $x$, puis les nombres.';
+  }
+  const r = lin(A, B), bon = B ? NONLIN : LIN(num(A));
+  const q1 = o => Qe(`Réduis l’expression de $${F}(x)$.`, r, { pourquoi: `$${dev} = ${r}$.`, defaut: 'Refais le calcul en faisant attention aux signes.', ...o });
+  const q2 = o => Qc(`Que peut-on dire de la fonction $${F}$ ?`, bon, shuffle([...new Set([NONLIN, LIN(num(A)), LIN(num(-A))])]), { pourquoi: B ? `$${F}(x) = ${r}$. Il reste le nombre $${num(B)}$, donc la formule n’est pas de la forme $ax$.` : `$${F}(x) = ${r}$. C’est bien la forme $ax$, avec $a = ${num(A)}$.`, defaut: 'Regarde l’expression réduite. Est-elle de la forme $ax$ ?', ...o });
+  return { cle: ['a' + A, e], enonce: `<p>On donne $${F}(x) = ${e}$. La fonction $${F}$ est-elle linéaire ?</p>`,
+    etapes: [q1({ aide }), q2({ aide: 'Compare l’expression réduite avec la forme $ax$.' })], seul: [q1({}), q2({})],
+    copie: [`$${F}(x) = ${e}$`, `$${F}(x) = ${dev}$`, `$${F}(x) = ${r}$`, box(B ? `$${F}$ n’est pas de la forme $ax$. Elle n’est pas linéaire.` : `$${F}$ est linéaire, de coefficient $${num(A)}$.`)] };
+}
+
+const TAB_OUI = 'Oui, car tous les quotients sont égaux.', TAB_NON = 'Non, car les quotients ne sont pas tous égaux.';
+function exoTableau(ex) {
+  const F = ex ? 'g' : NOMF(), r = ex ? rat(-1.5) : rat(pick([3, 4, 9, -2, -3, -5, 1.5, 0.5, -0.5, 1.2])), xs = ex ? [-4, 2, 6] : shuffle([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8, 10]).slice(0, 3).sort((a, b) => a - b);
+  const oui = ex || chance(.5), ys = xs.map(x => fix(x * r.v));
+  if (!oui) { if (chance(.5)) { const b = pick([-3, -1, 1, 2]); ys.forEach((y, i) => ys[i] = fix(y + b)); } else { const i = R(1, 2); ys[i] = fix(ys[i] + pick([-2, 1, 2])); } }
+  if (ys.some((y, i) => !y || rat(y, xs[i]).frac)) return exoTableau(ex);
+  const qs = xs.map((x, i) => rat(ys[i], x)), l = (x, i) => { const f = `‹${num(ys[i])}/${num(x)}›`; return f === qs[i].t ? f : `${f} = ${qs[i].t}`; };
+  const qq = i => Qr(`Calcule le quotient de l’image par le nombre de départ dans la ${['première', 'deuxième', 'troisième'][i]} colonne.`, qs[i], { erreurs: [[xs[i] / ys[i], 'Tu as divisé dans le mauvais sens. On divise l’image par le nombre de départ.']], aide: `Dans cette colonne, l’image de $${num(xs[i])}$ est $${num(ys[i])}$. Divise $${num(ys[i])}$ par $${num(xs[i])}$.`, pourquoi: `$${l(xs[i], i)}$.`, defaut: 'Divise le nombre du bas par le nombre du haut.' });
+  const fin = o => Qc(`Ce tableau peut-il être celui d’une fonction linéaire ?`, oui ? TAB_OUI : TAB_NON, [TAB_OUI, TAB_NON], { pourquoi: oui ? `Le tableau est un tableau de proportionnalité. Le coefficient de la fonction linéaire est $${r.t}$.` : 'Le tableau n’est pas un tableau de proportionnalité.', defaut: 'Calcule le quotient de l’image par le nombre de départ dans chaque colonne.', ...o });
+  return { cle: ['a' + r.v, xs.join()], enonce: `<p>Voici un tableau de valeurs d’une fonction $${F}$. Peut-il être celui d’une fonction linéaire ?</p>${tableau('$x$', xs, `$${F}(x)$`, ys)}`,
+    etapes: [qq(0), qq(1), qq(2), fin({ aide: 'Une fonction linéaire multiplie toujours par le même nombre.' })],
+    seul: [fin({}), Qr('Quel est le quotient de l’image par le nombre de départ dans la dernière colonne ?', qs[2], { defaut: 'Divise le nombre du bas par le nombre du haut.', pourquoi: `$${l(xs[2], 2)}$.` })],
+    copie: [...xs.map((x, i) => `$${l(x, i)}$`), box(oui ? `Oui, avec le coefficient $${r.t}$.` : 'Non, les quotients ne sont pas tous égaux.')] };
+}
+
+/* Situations : § est le nombre par lequel on multiplie, ¤ est le nombre ajouté */
+const SITUATIONS = [
+  { l: 1, F: 'p', s: 'Un kilogramme de cerises coûte § €. On appelle $x$ la masse achetée en kilogrammes et $p(x)$ le prix payé en euros.', a: [5, 9, 10, 11, 12] },
+  { l: 1, F: 'd', s: 'Un cheval trotte à la vitesse constante de § m par seconde. On appelle $x$ la durée en secondes et $d(x)$ la distance parcourue en mètres.', a: [3, 4, 5] },
+  { l: 1, F: 'n', s: 'Une machine fabrique § pièces par minute. On appelle $x$ la durée en minutes et $n(x)$ le nombre de pièces fabriquées.', a: [20, 25, 40, 60] },
+  { l: 1, F: 'c', s: 'Le côté d’un carré mesure $x$ cm. On appelle $c(x)$ le périmètre de ce carré en centimètres.', a: [4], w: 'Un carré a quatre côtés de même longueur.' },
+  { l: 1, F: 'v', s: 'Une fontaine verse § L d’eau par minute dans un bassin vide. On appelle $x$ la durée en minutes et $v(x)$ le volume d’eau en litres.', a: [9, 12, 15] },
+  { l: 0, F: 'q', s: 'Une salle de sport demande ¤ € d’inscription, puis § € par séance. On appelle $x$ le nombre de séances et $q(x)$ le prix payé en euros.', a: [4, 5, 9], b: [20, 25, 30] },
+  { l: 0, F: 'h', s: 'Une plante mesure ¤ cm. Elle grandit de § cm par semaine. On appelle $x$ le nombre de semaines et $h(x)$ la hauteur de la plante en centimètres.', a: [2, 3, 4], b: [10, 12, 15] },
+  { l: 0, F: 'm', s: 'Un seau vide pèse ¤ g. On y verse des billes qui pèsent § g chacune. On appelle $x$ le nombre de billes et $m(x)$ la masse totale en grammes.', a: [5, 9, 12], b: [300, 450, 500] },
+  { l: 2, F: 'k', s: 'Le côté d’un carré mesure $x$ cm. On appelle $k(x)$ l’aire de ce carré en centimètres carrés.' }
+];
+function situation(c, a = pick(c.a || [0]), b = c.b ? pick(c.b) : 0) {
+  const { F, l } = c, e = l === 2 ? 'x^2' : lin(a, b), bon = l === 1 ? LIN(a) : NONLIN;
+  const q1 = o => Qe(`Écris $${F}(x)$ en fonction de $x$.`, e, { pourquoi: l === 2 ? 'L’aire d’un carré est égale au carré de son côté.' : `${c.w || `On multiplie $x$ par $${a}$${b ? `, puis on ajoute $${b}$` : ''}.`} Donc $${F}(x) = ${e}$.`, erreurs: l === 2 ? [['4x', 'C’est le périmètre du carré.']] : l ? [[lin(1, a), `Relis l’énoncé. Il faut multiplier $x$ par $${a}$.`], ...(c.w ? [['x^2', 'C’est l’aire du carré.']] : [])] : [[lin(b, a), `C’est le nombre $${a}$ qui est répété $x$ fois.`], [lin(a, 0), `Il ne faut pas oublier $${b}$.`]], defaut: 'Essaie d’abord avec un nombre simple, par exemple $10$. Quel calcul fais-tu ?', ...o });
+  const q2 = o => Qc(`Que peut-on dire de la fonction $${F}$ ?`, bon, shuffle([NONLIN, LIN(l === 2 ? 2 : a), ...(l === 1 ? [LIN(`‹1/${a}›`)] : l === 0 ? [LIN(b)] : [LIN(4)])]), { pourquoi: l === 1 ? `$${F}(x) = ${e}$ est de la forme $ax$. La situation est une situation de proportionnalité.` : `$${F}(x) = ${e}$ n’est pas de la forme $ax$. Ce n’est pas une situation de proportionnalité.`, defaut: 'Compare ta formule avec la forme $ax$.', ...o });
+  return { cle: ['a' + a, F], q: c.s.replace('§', `$${a}$`).replace('¤', `$${b}$`), etapes: [q1({ aide: 'Imagine que $x = 10$. Écris le calcul, puis remplace $10$ par $x$.' }), q2({ aide: 'La formule est-elle de la forme $ax$ ?' })], seul: [q1({}), q2({})],
+    copie: [`$${F}(x) = ${e}$`, box(l === 1 ? `$${F}$ est linéaire, de coefficient $${a}$.` : `$${F}$ n’est pas linéaire.`)] };
+}
+function exoSituations(ex) {
+  const intro = '<p>Dans chaque situation, écris la formule de la fonction, puis dis si elle est linéaire.</p>';
+  if (ex) return deux(intro, [situation(SITUATIONS[0], 9), situation(SITUATIONS[5], 5, 20)]);
+  const o = situation(pick(SITUATIONS.filter(s => s.l === 1))), n = situation(pick(SITUATIONS.filter(s => s.l !== 1)));
+  const r = deux(intro, shuffle([o, n])); r.cle = r.cle.flat(); return r;
+}
+
+/* ---------- 2. Image et antécédent ---------- */
+const calculImage = (r, x) => `${r.t} * ${par(x)}`;
+/* Lignes f(m) = … de la copie */
+function lignesImage(F, r, x) {
+  const y = mul(r, x), g = `${F}(${x.t})`;
+  return [`$${g} = ${calculImage(r, x)}$`, ...(r.frac && !x.frac ? [`$${g} = ${r.n * x.n < 0 ? '-' : ''}‹${num(Math.abs(r.n * x.n))}/${r.d}›$`] : []), box(`$${g} = ${y.t}$`)].filter((l, i, t) => !(i === 1 && t.length === 3 && t[2].includes(l)));
+}
+const erreursImage = (r, x) => [[r.v + x.v, `Dans $${ax(r)}$, le nombre $x$ est multiplié par $${r.t}$. Il ne faut pas additionner.`], [x.v / r.v, `Tu as cherché l’antécédent de $${x.t}$. Ici, on demande son image.`]];
+const qImage = (F, r, x, o) => Qr(o?.q || `Calcule $${F}(${x.t})$.`, mul(r, x), { erreurs: erreursImage(r, x), pourquoi: `$${F}(${x.t}) = ${calculImage(r, x)} = ${mul(r, x).t}$.`, defaut: `Remplace $x$ par $${x.t}$ dans la formule.`, ...o });
+const nombreX = r => rat(r.frac ? r.d * nonNul(-4, 4) : r.d > 1 ? pick([-10, -8, -6, -4, 2, 4, 6, 10, 20]) : chance(.2) ? pick([0.5, 1.5, 2.5, -0.5]) : nonNul(-9, 9));
+function exoImage(ex) {
+  const F = ex ? 'f' : NOMF(), r = ex ? rat(-4) : coef(.25, .25);
+  let m, p; if (ex) [m, p] = [rat(-3), rat(2.5)]; else do { m = nombreX(r); p = nombreX(r); } while (m.v === p.v || m.v * r.v > 90 || Math.abs(m.v) === 1);
+  const bon = `$${calculImage(r, m)}$`, qp = `Calcule l’image de $${p.t}$ par la fonction $${F}$.`;
+  return { cle: [cleA(r), m.t, p.t], enonce: `<p>On considère la fonction linéaire $${F}$ définie par $${F}(x) = ${ax(r)}$. Calcule $${F}(${m.t})$, puis l’image de $${p.t}$ par la fonction $${F}$.</p>`,
+    etapes: [Qc(`Quel calcul donne $${F}(${m.t})$ ?`, bon, shuffle([bon, `$${r.t} + ${par(m)}$`, `$${par(m)} - ${par(r)}$`]), { aide: `Remplace $x$ par $${m.t}$ dans $${ax(r)}$.`, pourquoi: `$${ax(r)}$ veut dire $${r.t} * x$. On remplace $x$ par $${m.t}$.${m.v < 0 ? ' Le nombre négatif s’écrit entre parenthèses.' : ''}`, defaut: `$${ax(r)}$ est une multiplication.` }),
+      qImage(F, r, m, { aide: r.frac ? `Multiplie $${num(m.v)}$ par $${r.n}$, puis divise par $${r.d}$.` : 'Pense à la règle des signes.' }), qImage(F, r, p, { q: qp, aide: `Calculer l’image de $${p.t}$, c’est calculer $${F}(${p.t})$.` })],
+    seul: [qImage(F, r, m), qImage(F, r, p, { q: qp })], copie: [...lignesImage(F, r, m), ...lignesImage(F, r, p)] };
+}
+
+/* Résolution de ax = y, avec l'opération en rouge sur les deux membres. o : u (unité), euros */
+function resoudre(r, y, o = {}) {
+  const x = quo(y, r), Y = o.euros ? eur(y.v) : y.t, X = o.euros ? eur(x.v) : x.t, e = `${ax(r)} = ${Y}`, copie = [], etapes = [];
+  let k = r, z = y;
+  if (r.frac) {
+    k = rat(r.n); z = mul(y, rat(r.d));
+    copie.push(`$${ax(r)}[[ * ${r.d}]] = ${Y}[[ * ${r.d}]]$`, `$${ax(k)} = ${z.t}$`);
+    if (k.v !== 1) etapes.push(Qr(`Multiplie les deux membres de $${e}$ par $${r.d}$. À gauche, il reste $${ax(k)}$. Combien trouves-tu à droite ?`, z, { aide: `Calcule $${y.t} * ${r.d}$.`, pourquoi: `$${y.t} * ${r.d} = ${z.t}$, donc $${ax(k)} = ${z.t}$.`, defaut: `Calcule $${y.t} * ${r.d}$.` }));
+  }
+  if (k.v !== 1) copie.push(`$‹${ax(k)}/[[${k.t}]]› = ‹${r.frac ? z.t : Y}/[[${k.t}]]›$`, `$x = ${X}$`);
+  const q = s => Qr(s, x, { aff: X, u: o.u, erreurs: [[y.v * r.v, `Tu as calculé l’image de $${Y}$. Il faut résoudre $${e}$.`], [y.v - r.v, `$${ax(r)}$ signifie $${r.t} * x$. Il faut diviser et non soustraire.`], [r.v / y.v, `Tu as divisé dans le mauvais sens. Divise $${Y}$ par $${r.t}$.`]],
+    aide: r.frac && k.v === 1 ? `$x$ est divisé par $${r.d}$. Multiplie les deux membres par $${r.d}$.` : `Divise les deux membres par $${k.t}$.`, pourquoi: r.frac && k.v === 1 ? `Je multiplie les deux membres par $${r.d}$. J’obtiens $x = ${X}$.` : `Je divise les deux membres par $${k.t}$. J’obtiens $x = ${X}$.`, defaut: `Résous l’équation $${e}$.` });
+  return { x, X, e, copie, etapes, q };
+}
+const choixEquation = (r, y, q, Y = y.t) => { const bon = `$${ax(r)} = ${Y}$`; return Qc(q, bon, shuffle([bon, `$x = ${r.t} * ${par(y)}$`, `$${r.t} + x = ${Y}$`]), { aide: `On connaît l’image, $${Y}$. On cherche le nombre de départ $x$.`, pourquoi: `On cherche le nombre $x$ dont l’image est $${Y}$.`, defaut: `L’image est $${Y}$. Remplace la formule de la fonction.` }); };
+function antecedent(F, r, y) {
+  const s = resoudre(r, y), q = `Quel est l’antécédent de $${y.t}$ par la fonction $${F}$ ?`;
+  return { ...s, etapes: [choixEquation(r, y, `Chercher l’antécédent de $${y.t}$, c’est résoudre quelle équation ?`), ...s.etapes, s.q(q)], seul: s.q(q),
+    copie: [`$${F}(x) = ${y.t}$`, `$${s.e}$`, ...s.copie, box(`L’antécédent de $${y.t}$ est $${s.X}$.`)] };
+}
+function exoAntecedent(ex) {
+  const F = ex ? 'g' : NOMF(), r = ex ? rat(-5) : coef(.2, .25);
+  let x; do x = ex ? rat(3) : nombreX(r); while (Math.abs(x.v) === 1);
+  if (!ex && r.d === 1 && chance(.2)) x = rat(nonNul(-8, 8), Math.abs(r.n));
+  const y = mul(r, x), a = antecedent(F, r, y);
+  if (!ex && (y.frac || y.v === r.v)) return exoAntecedent(ex);
+  const verif = [`Vérification`, `$${F}(${x.t}) = ${calculImage(r, x)} = ${y.t}$`];
+  const qv = qImage(F, r, x, { q: `Vérifie ta réponse. Combien vaut $${F}(${x.t})$ ?`, aide: 'Tu dois retrouver le nombre de l’énoncé.' });
+  return { cle: [cleA(r), y.t], enonce: `<p>On considère la fonction linéaire $${F}$ définie par $${F}(x) = ${ax(r)}$. Calcule l’antécédent de $${y.t}$ par la fonction $${F}$.</p>`,
+    etapes: [...a.etapes, qv], seul: [a.seul], copie: [...a.copie, ...verif] };
+}
+function exoCompleter(ex) {
+  const F = ex ? 'h' : NOMF(), r = ex ? rat(1.5) : coef(.3, .15);
+  let xs; do xs = ex ? [-2, 5, 8].map(n => rat(n)) : [nombreX(r), nombreX(r), nombreX(r)]; while (new Set(xs.map(x => x.v)).size < 3 || xs.some(x => Math.abs(x.v) === 1));
+  const ys = xs.map(x => mul(r, x)), v = '?', T = tableau('$x$', [xs[0].t, xs[1].t, v], `$${F}(x)$`, [v, v, ys[2].t]);
+  const q = i => o => qImage(F, r, xs[i], { q: `Quel nombre faut-il écrire sous $${xs[i].t}$ ?`, ...o }), a = resoudre(r, ys[2]), qa = `Quel nombre faut-il écrire au-dessus de $${ys[2].t}$ ?`;
+  if (!ex && xs[2].v === r.v) return exoCompleter(ex);
+  return { cle: [cleA(r), ys[2].t], enonce: `<p>On considère la fonction linéaire $${F}$ définie par $${F}(x) = ${ax(r)}$. Complète ce tableau de valeurs.</p>${T}`,
+    etapes: [Qc(`Pour trouver le nombre écrit au-dessus de $${ys[2].t}$, que faut-il faire ?`, 'Chercher un antécédent, car on connaît l’image.', shuffle(['Chercher un antécédent, car on connaît l’image.', 'Calculer une image, car on connaît le nombre de départ.']), { aide: 'La première ligne contient les nombres de départ. La deuxième ligne contient leurs images.', pourquoi: `$${ys[2].t}$ est sur la ligne des images. On cherche le nombre de départ.`, defaut: `Sur quelle ligne se trouve $${ys[2].t}$ ?` }),
+      q(0)({ aide: `C’est l’image de $${xs[0].t}$.` }), q(1)({ aide: `C’est l’image de $${xs[1].t}$.` }), ...a.etapes, a.q(qa)],
+    seul: [q(0)(), q(1)(), a.q(qa)],
+    copie: [...lignesImage(F, r, xs[0]), ...lignesImage(F, r, xs[1]), `$${a.e}$`, ...a.copie.slice(0, -1), box(a.copie.at(-1)), tableau('$x$', xs.map(x => x.t), `$${F}(x)$`, ys.map(y => y.t))] };
+}
+
+/* ---------- 3. Trouver le coefficient ---------- */
+/* f(m) = n, avec m et n connus */
+function chercherCoef(F, m, n) {
+  const a = quo(n, m), am = `${ax(m, 'a')}`, bon = `$${am} = ${n.t}$`;
+  const egal = [`$${am} = ${n.t}$`, ...(m.v === 1 ? [] : [`$‹${am}/[[${m.t}]]› = ‹${n.t}/[[${m.t}]]›$`, `$a = ${a.t}$`])];
+  const qForm = o => Qe(`Écris l’expression de $${F}(x)$.`, ax(a), { erreurs: [[ax(quo(m, n)), `Tu as divisé dans le mauvais sens. Vérifie : avec ta formule, l’image de $${m.t}$ n’est pas $${n.t}$.`], [ax(rat(n.v - m.v || 1)), 'On ne cherche pas ce qu’il faut ajouter. On cherche par combien il faut multiplier.']], pourquoi: `Le coefficient est $${a.t}$, donc $${F}(x) = ${ax(a)}$.`, defaut: `Vérifie ta formule. L’image de $${m.t}$ doit être $${n.t}$.`, ...o });
+  return { a, qForm, copie: [`$${F}(x) = ax$`, `$${F}(${m.t}) = ${n.t}$`, ...egal, box(`$${F}(x) = ${ax(a)}$`)],
+    etapes: [Qc(`La fonction est linéaire, donc $${F}(x) = ax$. On remplace $x$ par $${m.t}$. Quelle égalité obtient-on ?`, bon, shuffle([bon, `$${ax(n, 'a')} = ${m.t}$`, `$a + ${par(m)} = ${n.t}$`]), { aide: `$${F}(${m.t})$, c’est $a * ${par(m)}$.`, pourquoi: `$${F}(${m.t}) = a * ${par(m)}$ et $${F}(${m.t}) = ${n.t}$. On écrit $${am}$ avec le nombre devant la lettre.`, defaut: `L’image de $${m.t}$ est $${n.t}$.` }),
+      Qr('Combien vaut le coefficient $a$ ?', a, { erreurs: [[m.v / n.v, `Tu as divisé dans le mauvais sens. Divise $${n.t}$ par $${m.t}$.`], [n.v - m.v, `$${am}$ signifie $${m.t} * a$. Il faut diviser et non soustraire.`]], aide: m.v === 1 ? '$1 * a = a$.' : `Divise les deux membres par $${m.t}$.${a.frac ? ' La division ne tombe pas juste. Écris une fraction.' : ''}`, pourquoi: m.v === 1 ? `$1 * a = a$, donc $a = ${n.t}$.` : `$a = ‹${n.t}/${m.t}›${a.t.startsWith('‹') && a.t === `‹${n.t}/${m.t}›` ? '' : ` = ${a.t}`}$.`, defaut: m.v === 1 ? '$1 * a = a$.' : `Divise $${n.t}$ par $${m.t}$.` }),
+      qForm({ aide: 'Remplace $a$ par sa valeur dans $ax$.' })] };
+}
+function donnee(F, m, n, g) {
+  return [`$${F}(${m.t}) = ${n.t}$`, `l’image de $${m.t}$ est $${n.t}$`, `l’antécédent de $${n.t}$ est $${m.t}$`][g];
+}
+function tirerCoef() {
+  for (;;) {
+    const a = coef(.25, .3), m = rat(a.d === 1 ? pick([2, 3, 4, 5, 6, 8, -2, -3, -4, -5, -6]) : a.frac ? a.d * pick([1, 1, 2, -1]) : pick([-10, -6, -4, 2, 4, 6, 8, 10])), n = mul(a, m);
+    if (Math.abs(a.v) !== 1 && m.v !== n.v && Math.abs(n.v) !== 1 && n.d === 1) return [a, m, n];
+  }
+}
+function exoCoef(ex) {
+  const F = ex ? 'f' : NOMF(), [, m, n] = ex ? [0, rat(-4), rat(20)] : tirerCoef(), g = ex ? 1 : R(0, 2), c = chercherCoef(F, m, n);
+  const bon = `$${F}(${m.t}) = ${n.t}$`, inv = `$${F}(${n.t}) = ${m.t}$`;
+  return { cle: [cleA(c.a), m.t], enonce: `<p>$${F}$ est une fonction linéaire. On sait que ${donnee(F, m, n, g)}. Détermine l’expression de $${F}(x)$.</p>`,
+    etapes: [...(g ? [Qc('Quelle égalité traduit l’énoncé ?', bon, shuffle([bon, inv]), { aide: `Dans $${F}(x)$, le nombre de départ est entre les parenthèses.`, pourquoi: `Le nombre de départ est $${m.t}$ et son image est $${n.t}$.`, defaut: 'Cherche d’abord le nombre de départ.' })] : []), ...c.etapes],
+    seul: [c.qForm()], copie: c.copie };
+}
+function exoCoefPuis(ex) {
+  const F = ex ? 'g' : NOMF(), [a, m, n] = ex ? [rat(2, 3), rat(6), rat(4)] : tirerCoef(), c = chercherCoef(F, m, n);
+  let p, q; if (ex) [p, q] = [rat(-9), rat(10)]; else do { p = nombreX(a); q = mul(a, nombreX(a)); } while (p.v === m.v || q.v === n.v || Math.abs(q.v) === Math.abs(a.v) || q.v === p.v);
+  const s = antecedent(F, a, q);
+  const qi = o => qImage(F, a, p, { q: `Calcule l’image de $${p.t}$.`, ...o });
+  return { cle: [cleA(a), m.t], enonce: `<p>$${F}$ est une fonction linéaire et ${donnee(F, m, n, 0)}. Détermine l’expression de $${F}(x)$. Calcule ensuite l’image de $${p.t}$ et l’antécédent de $${q.t}$.</p>`,
+    etapes: [...c.etapes, qi({ aide: `Utilise la formule $${F}(x) = ${ax(a)}$.` }), ...s.etapes], seul: [c.qForm(), qi(), s.seul], copie: [...c.copie, ...lignesImage(F, a, p), ...s.copie] };
+}
+function exoCopieCoef(ex) {
+  const F = ex ? 'h' : NOMF(), qui = ex ? 'Inès' : pick(PRENOMS), cas = ex ? 0 : R(0, 2);
+  let a, m, n; if (ex) [a, m, n] = [rat(5), rat(2), rat(10)]; else do [a, m, n] = tirerCoef(); while (cas === 2 && m.v > 0 || cas !== 2 && m.v < 0 || Math.abs(m.v) === 1);
+  const c = chercherCoef(F, m, n), f = [quo(m, n), rat(n.v - m.v), rat(-a.n, a.d)][cas];
+  if (Math.abs(f.v) < 1e-9 || Math.abs(f.v - a.v) < 1e-9) return exoCopieCoef(ex);
+  const E = [`${qui} a divisé dans le mauvais sens.`, `${qui} a soustrait au lieu de diviser.`, `${qui} a fait une erreur de signe.`];
+  const lignes = [`$a = ‹${m.t}/${n.t}›${f.t === `‹${m.t}/${n.t}›` ? '' : ` = ${f.t}`}$`, `$a = ${n.t} - ${par(m)} = ${f.t}$`, `$a = ‹${n.t}/${m.t}› = ${f.t}$`];
+  const pourquoi = [`$${ax(m, 'a')} = ${n.t}$, donc il faut diviser $${n.t}$ par $${m.t}$.`, `Dans $${ax(m, 'a')} = ${n.t}$, le nombre $a$ est multiplié par $${m.t}$. Il faut donc diviser.`, `On divise $${n.t}$ par un nombre négatif. Il faut appliquer la règle des signes.`][cas];
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], shuffle(E), { aide: 'Refais le calcul sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais le calcul toi-même, puis compare avec la copie.' }), c.qForm({ q: `Écris la bonne expression de $${F}(x)$.`, aide: `Avec la bonne formule, l’image de $${m.t}$ est $${n.t}$.` })];
+  return { cle: [cleA(a), m.t], enonce: `<p>$${F}$ est une fonction linéaire et ${donnee(F, m, n, 0)}. ${qui} cherche l’expression de $${F}(x)$ et écrit ceci.</p><blockquote><p>$${ax(m, 'a')} = ${n.t}$</p><p>${lignes[cas]}</p><p>$${F}(x) = ${ax(f)}$</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: c.copie };
+}
+
+/* ---------- 4. Représentation graphique ---------- */
+/* Droites qui passent par un point du quadrillage : [abscisse, ordonnée] */
+const PENTES = [[1, 2], [1, 3], [1, -2], [1, -3], [2, 1], [2, 3], [2, -1], [2, -3], [3, 1], [3, 2], [3, -1], [3, -2], [3, 4], [3, 5], [4, 5], [5, 2], [5, -2], [5, 3], [5, 4], [3, -4], [3, -5], [5, -3], [1, -1], [1, 4], [1, -4]];
+/* Un point à coordonnées entières de la droite y = ax, facile à placer */
+function unPoint(r) { let k = 1; while (Math.abs(r.n * (k + 1)) <= 5 && r.d * (k + 1) <= 3) k++; return { x: r.d * k, y: r.n * k }; }
+const dite = F => `la droite qui représente la fonction $${F}$`;
+function lecture(F, x, y, sens) {
+  const X = num(x), Y = num(y);
+  return sens === 'image'
+    ? { q: `Lis sur le graphique l’image de $${X}$ par la fonction $${F}$.`, a: y, aide: `Pars de $${X}$ sur l’axe horizontal, rejoins la droite, puis lis l’ordonnée sur l’axe vertical.`, faux: [x, 'Tu as redonné le nombre de départ. L’image se lit sur l’axe vertical.'] }
+    : { q: `Lis sur le graphique l’antécédent de $${Y}$ par la fonction $${F}$.`, a: x, aide: `Pars de $${Y}$ sur l’axe vertical, rejoins la droite, puis lis l’abscisse sur l’axe horizontal.`, faux: [y, 'Tu as redonné l’image. L’antécédent se lit sur l’axe horizontal.'] };
+}
+function exoLire(ex) {
+  const F = ex ? 'f' : NOMF(), [p, q] = ex ? [2, 3] : pick(PENTES.filter(([p, q]) => Math.max(p, Math.abs(q)) <= 5)), a = q / p, k = Math.floor(5 / Math.max(p, Math.abs(q)));
+  const pts = []; for (let i = -k; i <= k; i++) if (i) pts.push([i * p, i * q]);
+  const [u, v] = ex ? [[-2, -3], [2, 3]] : shuffle(pts), r = rat(q, p), aria = `Droite qui passe par l’origine et par le point (${p} ; ${q}).`;
+  const f = lire => repere({ droites: [{ a }], lire, aria }), L = [lecture(F, ...u, 'image'), lecture(F, ...v, 'ante')];
+  const Q = (i, o) => Qn(L[i].q, L[i].a, { erreurs: [L[i].faux], defaut: L[i].aide, pourquoi: `On suit les flèches.${f([{ x: (i ? v : u)[0], y: (i ? v : u)[1], sens: i ? 'ante' : 'image' }])}`, ...o });
+  return { cle: [cleA(r), u + ''], enonce: `<p>Voici la représentation graphique d’une fonction linéaire $${F}$. Lis l’image de $${num(u[0])}$ et l’antécédent de $${num(v[1])}$.</p>${f([])}`,
+    etapes: [Qc('Où lit-on les nombres de départ ?', 'Sur l’axe horizontal.', ['Sur l’axe horizontal.', 'Sur l’axe vertical.'], { aide: 'C’est la même règle que dans le chapitre Fonctions (1).', pourquoi: 'Les nombres de départ sont sur l’axe des abscisses, qui est horizontal. Leurs images sont sur l’axe des ordonnées, qui est vertical.', defaut: 'Un point a pour coordonnées $(x ; f(x))$. La première coordonnée se lit horizontalement.' }), Q(0, { aide: L[0].aide }), Q(1, { aide: L[1].aide })],
+    seul: [Q(0), Q(1)], copie: [box(`$${F}(${num(u[0])}) = ${num(u[1])}$`), box(`L’antécédent de $${num(v[1])}$ est $${num(v[0])}$.`)] };
+}
+function exoFormuleGraphe(ex) {
+  const F = ex ? 'g' : NOMF(), [p, q] = ex ? [3, -2] : pick(PENTES), r = rat(q, p), c = chercherCoef(F, rat(p), rat(q));
+  const f = pts => repere({ droites: [{ a: r.v }], pts, aria: `Droite qui passe par l’origine et par le point (${p} ; ${q}).` });
+  return { cle: [cleA(r), 'graphe'], enonce: `<p>Cette droite représente une fonction $${F}$. Détermine l’expression de $${F}(x)$.</p>${f([])}`,
+    etapes: [Qc(`Pourquoi peut-on dire que $${F}$ est une fonction linéaire ?`, 'La droite passe par l’origine du repère.', shuffle(['La droite passe par l’origine du repère.', q > 0 ? 'La droite monte.' : 'La droite descend.', 'La droite passe par des points du quadrillage.']), { aide: 'Cherche ce qui est vrai pour toutes les fonctions linéaires.', pourquoi: 'Une droite qui passe par l’origine représente une fonction linéaire. On cherche donc $a$ dans $ax$.', defaut: 'Pense à l’image de $0$.' }),
+      Qn(`La droite passe par un point du quadrillage d’abscisse $${p}$. Quelle est l’ordonnée de ce point ?`, q, { aide: `Pars de $${p}$ sur l’axe horizontal et rejoins la droite.`, pourquoi: `La droite passe par le point $A(${p} ; ${q})$, donc $${F}(${p}) = ${q}$.${f([{ x: p, y: q, nom: 'A' }])}`, defaut: 'Lis l’ordonnée sur l’axe vertical, avec son signe.' }), ...c.etapes],
+    seul: [c.qForm()], copie: [`La droite passe par l’origine et par $A(${p} ; ${q})$.`, ...c.copie] };
+}
+function exoTracer(ex) {
+  const F = ex ? 'f' : NOMF(), [p, q] = ex ? [2, -3] : pick(PENTES), r = rat(q, p), P = unPoint(r), x = rat(P.x);
+  const fig = `<div class="fig-copie">${repere({ droites: [{ a: r.v }], pts: [{ x: P.x, y: P.y, nom: 'A' }], aria: `Droite qui passe par l’origine et par A(${P.x} ; ${P.y}).` })}</div>`;
+  const qp = o => Qp(`Clique sur le repère pour placer un point de la droite, autre que l’origine. La droite se trace toute seule.`, r, { pourquoi: `Le point $(${P.x} ; ${P.y})$ convient, car $${F}(${P.x}) = ${P.y}$.`, defaut: 'Calcule l’image d’un nombre, puis place le point.', ...o });
+  return { cle: [cleA(r), 'tracer'], enonce: `<p>Trace la représentation graphique de la fonction linéaire $${F}$ définie par $${F}(x) = ${ax(r)}$.</p>`,
+    etapes: [Qc('Quel point de la droite connaît-on sans faire de calcul ?', 'L’origine du repère.', shuffle(['L’origine du repère.', `Le point $(0 ; ${r.t})$.`, `Le point $(${r.t} ; 0)$.`]), { aide: `Combien vaut $${F}(0)$ ?`, pourquoi: `$${F}(0) = ${r.t} * 0 = 0$. La droite passe par l’origine. Il suffit donc de trouver un autre point.`, defaut: 'L’image de $0$ par une fonction linéaire est $0$.' }),
+      qImage(F, r, x, { q: `On choisit $x = ${P.x}$${r.d > 1 ? ' pour obtenir un nombre entier' : ''}. Calcule $${F}(${P.x})$.`, aide: `Remplace $x$ par $${P.x}$ dans la formule.` }), qp({ aide: `L’image de $${P.x}$ donne l’ordonnée du point d’abscisse $${P.x}$.` })],
+    seul: [qp()], copie: [`$${F}$ est linéaire, donc la droite passe par l’origine.`, ...lignesImage(F, r, x), `La droite passe par $A(${P.x} ; ${P.y})$.`, fig] };
+}
+const D = i => `$(d_${i + 1})$`;
+function exoReconnaitre(ex) {
+  const F = ex ? 'f' : NOMF();
+  let L, b, ab;
+  if (ex) { L = [[1, 2], [3, -1], [3, 2]]; ab = [-1, 2]; }
+  else for (;;) {
+    L = shuffle(PENTES).slice(0, 3); ab = [pick([1, -1, 0.5, -0.5, 2]), pick([-3, -2, 2, 3])];
+    const angles = [...L.map(([p, q]) => q / p), ab[0]].map(Math.atan).sort((x, y) => x - y);
+    if (angles.every((t, i) => !i || t - angles[i - 1] > .3) && angles[3] - angles[0] < 2.8) break;
+  }
+  const ordre = ex ? [0, 3, 1, 2] : shuffle([0, 1, 2, 3]), place = i => ordre.indexOf(i), T = [...L.map(([p, q]) => [q / p, 0]), ab];
+  const fig = repere({ droites: ordre.map((k, i) => ({ a: T[k][0], b: T[k][1], nom: i + 1, c: i })), aria: 'Quatre droites dans un repère. ' + ordre.map((k, i) => `La droite d${i + 1} passe par les points (0 ; ${num(T[k][1])}) et (${k < 3 ? L[k].join(' ; ') : '2 ; ' + num(2 * ab[0] + ab[1])}).`).join(' ') });
+  const [p, q] = L[0], r = rat(q, p), c = chercherCoef('g', rat(L[1][0]), rat(L[1][1])), toutes = [0, 1, 2, 3].map(D), pr = place(0), pg = place(1), pn = place(3);
+  const q1 = o => Qc('Quelle droite ne représente pas une fonction linéaire ?', D(pn), toutes, { pourquoi: `La droite ${D(pn)} ne passe pas par l’origine du repère.`, defaut: 'Une droite qui représente une fonction linéaire passe par l’origine.', ...o });
+  const q2 = o => Qc(`Quelle droite représente la fonction $${F}$ définie par $${F}(x) = ${ax(r)}$ ?`, D(pr), toutes, { pourquoi: `$${F}(${p}) = ${q}$ et la droite ${D(pr)} passe par le point $(${p} ; ${q})$.`, defaut: `Calcule $${F}(${p})$, puis cherche la droite qui passe par ce point.`, ...o });
+  const G = ex || F !== 'g' ? 'g' : 'h', cG = chercherCoef(G, rat(L[1][0]), rat(L[1][1])), q3 = o => cG.qForm({ q: `La droite ${D(pg)} représente une fonction linéaire $${G}$. Écris l’expression de $${G}(x)$.`, defaut: 'Choisis un point du quadrillage sur cette droite, puis divise son ordonnée par son abscisse.', ...o });
+  return { cle: [cleA(r), cleA(c.a), 'quatre'], enonce: `<p>On a tracé quatre droites dans le même repère.</p>${fig}`,
+    etapes: [q1({ aide: 'L’image de $0$ par une fonction linéaire est toujours $0$.' }), qImage(F, r, rat(p), { q: `On donne $${F}(x) = ${ax(r)}$. Calcule $${F}(${p})$.`, aide: `Remplace $x$ par $${p}$.` }), q2({ aide: `La droite passe par le point $(${p} ; ${q})$.` }), q3({ aide: `Cette droite passe par le point $(${L[1].join(' ; ')})$. Divise l’ordonnée par l’abscisse.` })],
+    seul: [q1(), q2(), q3()], copie: [`${D(pn)} ne passe pas par l’origine.`, box(`${D(pn)} ne représente pas une fonction linéaire.`), `$${F}(${p}) = ${r.t} * ${p} = ${q}$`, box(`${D(pr)} passe par $(${p} ; ${q})$. Elle représente $${F}$.`), ...cG.copie] };
+}
+
+/* ---------- 5. Pourcentages d'évolution : t en %, s = 1 pour une hausse, -1 pour une baisse ---------- */
+const TAUX = [2, 3, 4, 5, 7, 8, 10, 11, 13, 15, 16, 18, 20, 21, 24, 28, 30, 32, 40, 45, 60];
+const cleT = (t, s) => (s > 0 ? '+' : '-') + t;
+const MOTS = s => s > 0 ? ['augmente', 'une hausse', 'augmenter'] : ['baisse', 'une baisse', 'baisser'];
+const kEvol = (t, s) => rat(100 + s * t, 100);
+const qCoefM = (t, s, o) => { const k = kEvol(t, s); return Qr(o?.q || `Quel est le coefficient multiplicateur qui correspond à ${MOTS(s)[1]} de $${t}$ % ?`, k, { erreurs: [[t / 100, `Multiplier par $${num(t / 100)}$, c’est prendre $${t}$ % de la valeur de départ. Il faut partir de $100$ %.`], [s > 0 ? 1 + t / 10 : 1 - t / 10, `Attention, $${t}$ % $= ${num(t / 100)}$.`], [100 + s * t, 'Il reste à diviser par $100$.'], [1 - s * t / 100, `La valeur ${MOTS(s)[0]}. Il faut ${s > 0 ? 'ajouter le pourcentage à' : 'retirer le pourcentage de'} $100$ %.`]], pourquoi: `$100$ % $${s > 0 ? '+' : '-'} ${t}$ % $= ${100 + s * t}$ % $= ‹${100 + s * t}/100› = ${k.t}$.`, defaut: `Calcule $100 ${s > 0 ? '+' : '-'} ${t}$, puis divise par $100$.`, ...o }); };
+const qPourcent = (t, s) => Qn(`Une valeur ${MOTS(s)[0]} de $${t}$ %. La valeur de départ correspond à $100$ %. À quel pourcentage correspond la nouvelle valeur ?`, 100 + s * t, { u: '%', erreurs: [[t, 'C’est le pourcentage de la variation. On cherche celui de la nouvelle valeur.']], aide: s > 0 ? 'On ajoute la hausse à $100$ %.' : 'On retire la baisse de $100$ %.', pourquoi: `$100 ${s > 0 ? '+' : '-'} ${t} = ${100 + s * t}$. La nouvelle valeur correspond à $${100 + s * t}$ % de la valeur de départ.`, defaut: `Calcule $100 ${s > 0 ? '+' : '-'} ${t}$.` });
+const ligneK = (t, s) => `$100$ % $${s > 0 ? '+' : '-'} ${t}$ % $= ${100 + s * t}$ % $= ${kEvol(t, s).t}$`;
+const versCoef = (t, s) => ({ cle: cleT(t, s), q: `Quel est le coefficient multiplicateur qui correspond à ${MOTS(s)[1]} de $${t}$ % ?`, etapes: [qPourcent(t, s), qCoefM(t, s, { aide: `Écris $${100 + s * t}$ % sous la forme d’un nombre décimal. Divise par $100$.` })], seul: [qCoefM(t, s)], copie: [ligneK(t, s), box(`${phrase(MOTS(s)[2])} de $${t}$ %, c’est multiplier par $${kEvol(t, s).t}$.`)] });
+function exoVersCoef(ex) {
+  const intro = '<p>Réponds à ces deux questions.</p>';
+  if (ex) return deux(intro, [versCoef(5, 1), versCoef(20, -1)]);
+  return deux(intro, shuffle([versCoef(pick(TAUX), 1), versCoef(pick(TAUX), -1)]));
+}
+function depuisCoef(F, t, s) {
+  const k = kEvol(t, s), d = (a, b) => `${phrase(MOTS(b)[1])} de $${num(a)}$ %`, bon = d(t, s), q = `La fonction $${F}$ définie par $${F}(x) = ${k.t}x$ correspond à quelle évolution ?`;
+  const autres = s > 0 ? [d(t, -1), d(100 + t, 1), t % 10 ? d(t * 10, 1) : d(t / 10, 1)] : [d(100 - t, -1), d(t, 1), d(100 - t, 1)];
+  const fin = o => Qc(q, bon, shuffle([...new Set([bon, ...autres])]), { pourquoi: `$${k.t} = ${100 + s * t}$ % et $${s > 0 ? `${100 + t} - 100` : `100 - ${100 - t}`} = ${t}$.`, defaut: `Écris $${k.t}$ sous la forme d’un pourcentage et compare avec $100$ %.`, ...o });
+  return { cle: cleT(t, s), q: `$${F}(x) = ${k.t}x$`,
+    etapes: [Qn(`Écris $${k.t}$ sous la forme d’un pourcentage.`, 100 + s * t, { u: '%', aide: 'Multiplie par $100$.', pourquoi: `$${k.t} = ‹${100 + s * t}/100› = ${100 + s * t}$ %.`, defaut: 'Multiplie par $100$.' }), fin({ aide: `La valeur de départ correspond à $100$ %. Compare $${100 + s * t}$ % et $100$ %.` })], seul: [fin()],
+    copie: [`$${k.t} = ${100 + s * t}$ %`, `$${s > 0 ? `${100 + t} - 100` : `100 - ${100 - t}`} = ${t}$`, box(`$${F}$ correspond à ${MOTS(s)[1]} de $${t}$ %.`)] };
+}
+function exoDepuisCoef(ex) {
+  const intro = '<p>$x$ est une valeur de départ. Chaque fonction donne la nouvelle valeur. S’agit-il d’une hausse ou d’une baisse, et de quel pourcentage ?</p>';
+  if (ex) return deux(intro, [depuisCoef('f', 8, 1), depuisCoef('g', 15, -1)]);
+  const l = shuffle([[pick(TAUX), 1], [pick(TAUX), -1]]);
+  return deux(intro, l.map(([t, s], i) => depuisCoef('fg'[i], t, s)));
+}
+const ACHATS = [['d’un manteau', 60, 180], ['d’une trottinette', 90, 240], ['d’un casque audio', 30, 150], ['d’un sac de sport', 20, 70], ['d’une montre', 40, 160], ['d’un blouson', 50, 130]];
+const HAUSSES = [['d’un abonnement de sport', 20, 60], ['d’un billet de train', 20, 95], ['d’une assurance', 120, 400], ['d’un séjour au ski', 300, 700], ['d’un repas au restaurant', 15, 40]];
+function achat(ex, s, exemple) {
+  const [c, p0, t] = ex ? exemple : (() => { const c = pick(s > 0 ? HAUSSES : ACHATS); return [c, R(c[1], c[2]), pick(TAUX)]; })();
+  const k = kEvol(t, s), p = rat(p0), y = mul(p, k);
+  return { c, p, t, k, y, cle: [cleT(t, s), 'p' + p0], qk: qCoefM(t, s, { q: 'Quel est le coefficient multiplicateur ?', aide: `La nouvelle valeur correspond à $${100 + s * t}$ % de la valeur de départ.` }),
+    qf: o => Qe('On appelle $x$ le prix de départ en euros et $f(x)$ le nouveau prix. Écris $f(x)$.', k.t + 'x', { erreurs: [[num(t / 100) + 'x', `C’est seulement ${s > 0 ? 'l’augmentation' : 'la réduction'}. Il faut donner le nouveau prix.`]], pourquoi: `On multiplie le prix de départ par $${k.t}$.`, defaut: 'Multiplie $x$ par le coefficient multiplicateur.', ...o }) };
+}
+function exoNouveauPrix(ex) {
+  const s = ex ? -1 : pick([1, -1]), o = achat(ex, s, [ACHATS[1], 160, 30]);
+  const fin = x => Qn('Quel est le nouveau prix ?', o.y.v, { u: '€', erreurs: [[o.p.v * o.t / 100, `Tu as calculé ${s > 0 ? 'l’augmentation' : 'la réduction'}, et non le nouveau prix.`], [o.p.v + s * o.t, `Attention, $${o.t}$ % n’est pas $${o.t}$ €.`]], pourquoi: `$f(${o.p.t}) = ${o.k.t} * ${o.p.t} = ${eur(o.y.v)}$.`, defaut: 'Multiplie le prix de départ par le coefficient multiplicateur.', ...x });
+  return { cle: o.cle, enonce: `<p>Le prix ${o.c[0]} est de $${o.p.t}$ €. Il ${MOTS(s)[0]} de $${o.t}$ %. Calcule le nouveau prix avec un coefficient multiplicateur.</p>`,
+    etapes: [o.qk, o.qf({ aide: 'Une évolution en pourcentage correspond à une fonction linéaire.' }), fin({ aide: `Calcule l’image de $${o.p.t}$.` })], seul: [o.qf(), fin()],
+    copie: [ligneK(o.t, s), `$f(x) = ${o.k.t}x$`, `$f(${o.p.t}) = ${o.k.t} * ${o.p.t}$`, box(`$f(${o.p.t}) = ${eur(o.y.v)}$`), `Le nouveau prix est de $${eur(o.y.v)}$ €.`] };
+}
+function exoPrixDepart(ex) {
+  const s = ex ? -1 : pick([1, -1]), o = achat(ex, s, [ACHATS[0], 90, 40]), r = resoudre(o.k, o.y, { euros: true, u: '€' }), Y = eur(o.y.v);
+  const fin = r.q('Quel était le prix de départ ?'), N = o.y.v;
+  fin.erreurs = [[fix(N * (1 - s * o.t / 100)), `Le pourcentage porte sur le prix de départ, et non sur $${Y}$ €. Il faut résoudre $${r.e}$.`], [fix(N * o.k.v), `Tu as multiplié encore une fois par $${o.k.t}$. Ici, on connaît déjà le nouveau prix.`], ...fin.erreurs].filter(e => Math.abs(e[0] - o.p.v) > 1e-9);
+  return { cle: o.cle, enonce: `<p>Le prix ${o.c[0]} ${s > 0 ? 'a augmenté' : 'a baissé'} de $${o.t}$ %. Le nouveau prix est de $${Y}$ €. Quel était le prix de départ ?</p>`,
+    etapes: [o.qk, choixEquation(o.k, o.y, 'On appelle $x$ le prix de départ. Quelle équation traduit l’énoncé ?', Y), ...r.etapes, fin], seul: [o.qf(), fin],
+    copie: [ligneK(o.t, s), `$f(x) = ${o.k.t}x$`, `$${r.e}$`, ...r.copie.slice(0, -1), box(r.copie.at(-1)), `Le prix de départ était de $${r.X}$ €.`, 'Vérification', `$${o.k.t} * ${r.X} = ${Y}$`] };
+}
+
+/* ---------- 6. Problèmes ---------- */
+/* § : le coefficient. qi et qa contiennent le nombre donné à la place de § */
+const MODELES = [
+  { F: 'd', s: 'Un cycliste roule à la vitesse constante de § m par seconde.', x: 'la durée en secondes', y: 'la distance parcourue en mètres', a: [5, 9, 11, 4], m: [12, 60], ux: 's', uy: 'm', qi: 'Quelle distance parcourt-il en § s ?', qa: 'Combien de temps met-il pour parcourir § m ?', ri: 'Il parcourt § m.', ra: 'Il met § s.' },
+  { F: 'c', s: 'À la pompe, un litre de carburant coûte § €.', x: 'le volume acheté en litres', y: 'le prix payé en euros', a: [1.8, 1.9, 1.85, 1.6], m: [10, 50], ux: 'L', uy: '€', qi: 'Combien paie-t-on pour § L ?', qa: 'Quel volume peut-on acheter avec § € ?', ri: 'On paie § €.', ra: 'On peut acheter § L.' },
+  { F: 'm', s: 'Une feuille de papier pèse § g.', x: 'le nombre de feuilles', y: 'la masse du paquet en grammes', a: [4.5, 5, 4.8], m: [40, 400, 20], ux: '', uy: 'g', qi: 'Combien pèse un paquet de § feuilles ?', qa: 'Un paquet pèse § g. Combien de feuilles contient-il ?', ri: 'Le paquet pèse § g.', ra: 'Il contient § feuilles.' },
+  { F: 'v', s: 'Un robinet mal fermé perd § L d’eau par heure.', x: 'la durée en heures', y: 'le volume d’eau perdu en litres', a: [1.2, 1.5, 2.4, 0.8], m: [5, 48], ux: 'h', uy: 'L', qi: 'Quel volume d’eau est perdu en § h ?', qa: 'En combien de temps perd-on § L ?', ri: 'On perd § L d’eau.', ra: 'Il faut § h.' },
+  { F: 'd', s: 'Un train roule à la vitesse constante de § km par minute.', x: 'la durée en minutes', y: 'la distance parcourue en kilomètres', a: [3.2, 4, 3.6, 5], m: [10, 90, 5], ux: 'min', uy: 'km', qi: 'Quelle distance parcourt-il en § min ?', qa: 'Combien de temps met-il pour parcourir § km ?', ri: 'Il parcourt § km.', ra: 'Il met § min.' }
+];
+function exoModele(ex) {
+  const c = ex ? MODELES[4] : pick(MODELES), a = rat(ex ? 3 : pick(c.a)), [lo, hi, pas = 1] = c.m, tir = () => lo + pas * R(0, Math.floor((hi - lo) / pas));
+  let [m, n] = ex ? [15, 72] : [tir(), tir()]; if (m === n) n += pas;
+  if (c.uy === '€' && ![m, n].every(z => Number.isInteger(fix(z * a.v * 100)))) return exoModele(ex);
+  const f = z => c.uy === '€' ? eur(z) : num(z), y1 = fix(a.v * m), y2 = fix(a.v * n), M = z => z.replace('§', `$${c.uy === '€' ? eur(a.v) : a.t}$`), r = resoudre(a, rat(y2), {}), Y2 = f(y2);
+  const qf = o => Qe(`Écris $${c.F}(x)$ en fonction de $x$.`, ax(a), { erreurs: [['x+' + a.t, `On répète $x$ fois le nombre $${a.t}$. C’est une multiplication.`]], pourquoi: `On multiplie $x$ par $${a.t}$. La fonction $${c.F}$ est linéaire.`, defaut: 'Essaie avec $x = 10$. Quel calcul fais-tu ?', ...o });
+  const qi = o => Qn(c.qi.replace('§', `$${m}$`), y1, { u: c.uy, erreurs: [[m / a.v, 'Il faut multiplier et non diviser. On cherche une image.']], pourquoi: `$${c.F}(${m}) = ${a.t} * ${m} = ${f(y1)}$.`, defaut: `Calcule $${c.F}(${m})$.`, ...o });
+  const qa = { ...r.q(c.qa.replace('§', `$${Y2}$`)), u: c.ux || undefined }, ch = Qc(`Pour répondre à la dernière question, il faut chercher…`, `l’antécédent de $${Y2}$.`, shuffle([`l’antécédent de $${Y2}$.`, `l’image de $${Y2}$.`]), { aide: `Le nombre $${Y2}$ correspond-il à $x$ ou à $${c.F}(x)$ ?`, pourquoi: `$${Y2}$ ${c.uy} correspond à $${c.F}(x)$. On cherche $x$.`, defaut: `Relis ce que représentent $x$ et $${c.F}(x)$.` });
+  const e2 = `$${ax(a)} = ${Y2}$`, lignes = r.copie.map(l => l.replace(`‹${rat(y2).t}/`, `‹${Y2}/`));
+  return { cle: [cleA(a), c.F + m], enonce: `<p>${M(c.s)} On appelle $x$ ${c.x} et $${c.F}(x)$ ${c.y}.</p><p>Écris $${c.F}(x)$ en fonction de $x$. ${c.qi.replace('§', `$${m}$`)} ${c.qa.replace('§', `$${Y2}$`)}</p>`,
+    etapes: [qf({ aide: 'Imagine que $x = 10$. Écris le calcul, puis remplace $10$ par $x$.' }), qi({ aide: `C’est l’image de $${m}$.` }), ch, qa], seul: [qf(), qi(), qa],
+    copie: [box(`$${c.F}(x) = ${ax(a)}$`), `$${c.F}(${m}) = ${a.t} * ${m}$`, box(`$${c.F}(${m}) = ${f(y1)}$`), c.ri.replace('§', `$${f(y1)}$`), e2, ...lignes.slice(0, -1), box(lignes.at(-1)), c.ra.replace('§', `$${r.X}$`)] };
+}
+/* Lecture d'un graphique, puis calcul en dehors du graphique. pas : graduations [x, y] ; noeud : point du quadrillage le plus proche de l'origine */
+const GRAPHES = [
+  { F: 'd', un: 'la distance parcourue par un coureur en fonction de la durée', xl: 'Durée (en min)', yl: 'Distance (en m)', ux: 'min', uy: 'm', p: [1, 100], n: [[1, 2], [2, 3], [2, 5]], xm: 6, qi: 'Quelle distance parcourt-il en § min ?', L: [20, 25, 30, 45], ri: 'Il parcourt § m.', lx: 'Combien de temps met-il pour parcourir § m ?' },
+  { F: 'p', un: 'le prix du tissu en fonction de la longueur achetée', xl: 'Longueur (en m)', yl: 'Prix (en €)', ux: 'm', uy: '€', p: [1, 5], n: [[1, 2], [2, 3], [1, 1]], xm: 6, qi: 'Combien coûtent § m de tissu ?', L: [12, 14, 18, 25], ri: 'Ils coûtent § €.', lx: 'Quelle longueur de tissu peut-on acheter avec § € ?' },
+  { F: 'v', un: 'le volume d’eau versé par une fontaine en fonction de la durée', xl: 'Durée (en min)', yl: 'Volume (en L)', ux: 'min', uy: 'L', p: [2, 10], n: [[1, 1], [2, 3], [1, 2]], xm: 6, qi: 'Quel volume d’eau est versé en § min ?', L: [18, 24, 32, 50], ri: 'La fontaine verse § L d’eau.', lx: 'En combien de temps la fontaine verse-t-elle § L ?' }
+];
+function exoGraphe(ex) {
+  const c = ex ? GRAPHES[2] : pick(GRAPHES), [i, j] = ex ? [2, 3] : pick(c.n), [px, py] = c.p, a = rat(j * py, i * px), K = Math.floor(c.xm / i), ks = shuffle(Array.from({ length: K }, (_, k) => k + 1)), [k1, k2] = ex ? [1, 2] : ks, big = ex ? 40 : pick(c.L);
+  const P = k => ({ x: k * i * px, y: k * j * py }), A = P(k1), B = P(k2), ymax = Math.ceil(c.xm * j / i) * py;
+  const g = lire => graphique({ xmax: c.xm * px, xpas: px, ymax, ypas: py, a: a.v, xl: c.xl, yl: c.yl, lire, aria: `Une droite qui passe par l’origine et par le point (${P(1).x} ; ${P(1).y}).` });
+  const q1 = Qn(`Lis sur le graphique $${c.F}(${A.x})$.`, A.y, { u: c.uy, aide: `Pars de $${A.x}$ sur l’axe horizontal, rejoins la droite, puis lis l’axe vertical.`, pourquoi: `On suit les flèches.${g([{ ...A, sens: 'image' }])}`, defaut: 'Vérifie les graduations des deux axes.' });
+  const q2 = Qn(c.lx.replace('§', `$${B.y}$`) + ' Réponds avec le graphique.', B.x, { u: c.ux, aide: `Pars de $${B.y}$ sur l’axe vertical, rejoins la droite, puis lis l’axe horizontal.`, pourquoi: `C’est l’antécédent de $${B.y}$.${g([{ ...B, sens: 'ante' }])}`, defaut: 'Vérifie les graduations des deux axes.' });
+  const s = chercherCoef(c.F, rat(A.x), rat(A.y)), y = fix(a.v * big), q3 = o => Qn(`${c.qi.replace('§', `$${big}$`)} Réponds avec un calcul.`, y, { u: c.uy, pourquoi: `$${c.F}(${big}) = ${a.t} * ${big} = ${num(y)}$.`, defaut: `Le graphique ne va pas jusqu’à $${big}$. Utilise la formule.`, ...o });
+  return { cle: [cleA(a), c.F + A.x + B.x], enonce: `<p>Ce graphique représente ${c.un}. On appelle $${c.F}$ cette fonction.</p>${g([])}<p>Lis deux valeurs sur le graphique, puis détermine l’expression de $${c.F}(x)$. ${c.qi.replace('§', `$${big}$`)}</p>`,
+    etapes: [q1, q2, ...s.etapes.slice(1), q3({ aide: `Calcule $${c.F}(${big})$ avec la formule.` })].map((e, n) => n === 2 ? { ...e, q: `La droite passe par l’origine, donc $${c.F}(x) = ax$. Tu as lu $${c.F}(${A.x}) = ${A.y}$. Combien vaut $a$ ?` } : e),
+    seul: [q1, q2, s.qForm(), q3()], copie: [`On lit $${c.F}(${A.x}) = ${A.y}$ et $${c.F}(${B.x}) = ${B.y}$.`, 'La droite passe par l’origine.', ...s.copie.filter((_, n) => n !== 1), `$${c.F}(${big}) = ${a.t} * ${big}$`, box(`$${c.F}(${big}) = ${num(y)}$`), c.ri.replace('§', `$${num(y)}$`)] };
+}
+function exoDeuxEvolutions(ex) {
+  const [t1, s1, t2, s2] = ex ? [20, 1, 20, -1] : [10 * R(1, 5), pick([1, -1]), 10 * R(1, 5), pick([1, -1])], k1 = kEvol(t1, s1), k2 = kEvol(t2, s2), k = mul(k1, k2), T = fix((k.v - 1) * 100), s = Math.sign(T);
+  if (!T) return exoDeuxEvolutions(ex);
+  const naif = s1 * t1 + s2 * t2, d = (t, z) => t ? `${phrase(MOTS(z)[1])} de $${t}$ %` : 'Aucune évolution', bon = d(Math.abs(T), s);
+  const options = shuffle([...new Set([bon, d(Math.abs(naif), Math.sign(naif)), d(Math.abs(T), -s)])]);
+  const q3 = o => Qr('Par quel nombre a-t-on multiplié le prix de départ en tout ?', k, { erreurs: [[k1.v + k2.v, 'On multiplie deux fois de suite. Il ne faut pas ajouter les coefficients.'], [1 + naif / 100, 'On ne peut pas ajouter ni soustraire les pourcentages. Le deuxième porte sur le nouveau prix.']], pourquoi: `$${k2.t} * ${k1.t} = ${k.t}$. Le prix final est $${k.t}x$.`, defaut: 'Multiplie les deux coefficients multiplicateurs.', ...o });
+  const q4 = o => Qc('Quelle est l’évolution totale du prix ?', bon, options, { pourquoi: `$${k.t} = ${num(100 + T)}$ %. L’évolution totale est ${bon[0].toLowerCase() + bon.slice(1)}.`, erreurs: [[d(Math.abs(naif), Math.sign(naif)), 'On ne peut pas ajouter ni soustraire les pourcentages. Le deuxième porte sur le nouveau prix.']].filter(e => e[0] !== bon), defaut: `Compare $${k.t}$ avec $1$.`, ...o });
+  return { cle: ['ev' + s1 * t1 + s2 * t2], enonce: `<p>Un prix ${MOTS(s1)[0]} de $${t1}$ %. Ensuite, le nouveau prix ${MOTS(s2)[0]} de $${t2}$ %. Quelle est l’évolution totale du prix ?</p>`,
+    etapes: [qCoefM(t1, s1, { q: `Quel est le coefficient multiplicateur de la première évolution ?`, aide: `Calcule $100 ${s1 > 0 ? '+' : '-'} ${t1}$, puis divise par $100$.` }), qCoefM(t2, s2, { q: `Quel est le coefficient multiplicateur de la deuxième évolution ?`, aide: `Calcule $100 ${s2 > 0 ? '+' : '-'} ${t2}$, puis divise par $100$.` }), q3({ aide: `Le prix devient $${k1.t}x$, puis $${k2.t} * ${k1.t}x$.` }), q4({ aide: `Écris $${k.t}$ sous la forme d’un pourcentage et compare avec $100$ %.` })],
+    seul: [q3(), q4()], copie: [`${phrase(MOTS(s1)[2])} de $${t1}$ %, c’est multiplier par $${k1.t}$.`, `${phrase(MOTS(s2)[2])} de $${t2}$ %, c’est multiplier par $${k2.t}$.`, `$${k2.t} * ${k1.t}x = ${k.t}x$`, `$${k.t} = ${num(100 + T)}$ %`, box(`L’évolution totale est ${bon[0].toLowerCase() + bon.slice(1)}.`)] };
+}
+function exoRectangle(ex) {
+  const [a, b, c] = ex ? [4, 3, 1] : [R(2, 6), R(2, 9), R(1, 4)], L = `${a}x - ${b}`, l = lin(c, b), A = rat(2 * (a + c)), xmin = Math.ceil((b + 1) / a);
+  let [m, n] = ex ? [6, 9.5] : [xmin + R(1, 6), xmin + R(1, 8) + pick([0, 0.5])]; if (m === n) n += 2;
+  const y = mul(A, rat(n)), r = resoudre(A, y, { u: 'cm' }), dev = `${2 * a}x - ${2 * b} + ${2 * c}x + ${2 * b}`;
+  const q1 = o => Qe('Exprime le périmètre $P(x)$ en fonction de $x$. Réduis l’expression.', ax(A), { erreurs: [[ax(rat(a + c)), 'C’est la moitié du périmètre. Un rectangle a deux longueurs et deux largeurs.']], pourquoi: `$P(x) = 2(${L}) + 2(${l}) = ${dev} = ${ax(A)}$.`, defaut: 'Écris deux fois la longueur plus deux fois la largeur, puis développe et réduis.', ...o });
+  const q2 = o => Qn(`Quel est le périmètre quand $x = ${m}$ ?`, A.v * m, { u: 'cm', pourquoi: `$P(${m}) = ${A.t} * ${m} = ${A.v * m}$.`, defaut: `Calcule $P(${m})$.`, ...o }), q3 = r.q(`Pour quelle valeur de $x$ le périmètre est-il égal à $${y.t}$ cm ?`);
+  return { cle: [cleA(A), 'rect'], enonce: `<p>Les dimensions de ce rectangle sont données en centimètres.</p>${rectangle(L, l)}<p>Prouve que son périmètre $P(x)$ est une fonction linéaire de $x$. Calcule ensuite $P(${m})$ et la valeur de $x$ pour laquelle le périmètre est égal à $${y.t}$ cm.</p>`,
+    etapes: [Qc('Quelle expression donne le périmètre de ce rectangle ?', `$2(${L}) + 2(${l})$`, shuffle([`$2(${L}) + 2(${l})$`, `$(${L})(${l})$`, `$(${L}) + (${l})$`]), { aide: 'Le périmètre est la longueur du contour.', pourquoi: 'On ajoute deux longueurs et deux largeurs.', defaut: 'Un rectangle a quatre côtés.' }), q1({ aide: 'Développe les deux parenthèses, puis réduis.' }),
+      Qc('Que peut-on dire de la fonction $P$ ?', LIN(A.t), shuffle([LIN(A.t), NONLIN]), { aide: 'Compare l’expression réduite avec $ax$.', pourquoi: `$P(x) = ${ax(A)}$ est de la forme $ax$.`, defaut: 'Regarde l’expression réduite.' }), q2({ aide: `Remplace $x$ par $${m}$ dans $${ax(A)}$.` }), q3],
+    seul: [q1(), q2(), q3], copie: [`$P(x) = 2(${L}) + 2(${l})$`, `$P(x) = ${dev}$`, box(`$P(x) = ${ax(A)}$`), `$P$ est une fonction linéaire, de coefficient $${A.t}$.`, `$P(${m}) = ${A.t} * ${m}$`, box(`$P(${m}) = ${A.v * m}$`), `$${r.e}$`, ...r.copie.slice(0, -1), box(r.copie.at(-1))] };
+}
+
+/* =====================================================================
+   4. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'rec', onglet: 'Reconnaître', titre: 'Reconnaître une fonction linéaire', desc: 'Avec une formule, un tableau de valeurs ou une situation de la vie courante.',
+    retenir: 'Une fonction linéaire multiplie toujours $x$ par le même nombre $a$. Sa formule est $f(x) = ax$.',
+    niveaux: ['Avec une formule', 'Réduire d’abord', 'Avec un tableau', 'Avec une situation'], gen: (n, ex) => [exoFormules, exoReduire, exoTableau, exoSituations][n - 1](ex),
+    cours: () => cadre('Définition', '<p>$a$ est un nombre fixé. La fonction linéaire de coefficient $a$ est la fonction qui multiplie tout nombre par $a$. On écrit $f(x) = ax$.</p>') +
+      seyes('Exemple 1', ['$f(x) = -11x$', box('$f$ est linéaire, de coefficient $-11$.'), '$g(x) = ‹x/5› = ‹1/5› * x$', box('$g$ est linéaire, de coefficient $‹1/5›$.')]) +
+      attention('La fonction $h$ définie par $h(x) = 5x + 3$ n’est pas linéaire, car on ajoute $3$. La fonction $k$ définie par $k(x) = 5x^2$ n’est pas linéaire, car on ne multiplie pas $x$ par un nombre fixé.') +
+      '<p>Parfois, il faut réduire l’expression avant de conclure.</p>' +
+      seyes('Exemple 2', ['$f(x) = 4(3x + 2) - 8$', '$f(x) = 12x + 8 - 8$', '$f(x) = 12x$', box('$f$ est linéaire, de coefficient $12$.')]) +
+      cadre('Lien avec la proportionnalité', '<p>Une fonction linéaire représente une situation de proportionnalité. Son coefficient est le coefficient de proportionnalité. Ses tableaux de valeurs sont des tableaux de proportionnalité.</p>') +
+      `<p>Le tableau ci-dessous est un tableau de valeurs de la fonction définie par $f(x) = 3x$. On passe de la première ligne à la deuxième en multipliant par $3$.</p>${tableau('$x$', [-5, 0, 4, 10], '$f(x)$', [-15, 0, 12, 30])}` },
+  { id: 'img', onglet: 'Image et antécédent', titre: 'Calculer une image et un antécédent', desc: 'Remplacer $x$ par un nombre, résoudre une équation, compléter un tableau.',
+    retenir: 'Pour calculer une image, je multiplie par $a$. Pour calculer un antécédent, je résous l’équation $ax = b$ en divisant les deux membres par $a$.',
+    niveaux: ['Calculer une image', 'Calculer un antécédent', 'Compléter un tableau'], gen: (n, ex) => [exoImage, exoAntecedent, exoCompleter][n - 1](ex),
+    cours: () => cadre('Calculer une image', '<p>On remplace $x$ par le nombre donné. Un nombre négatif s’écrit entre parenthèses.</p>') +
+      '<p>On donne $f(x) = -3x$. Calculer l’image de $-6$.</p>' + seyes('Exemple 1', ['$f(-6) = -3 * (-6)$', box('$f(-6) = 18$')]) +
+      cadre('Calculer un antécédent', '<p>Chercher l’antécédent de $b$, c’est chercher le nombre $x$ tel que $ax = b$. Par une fonction linéaire de coefficient non nul, chaque nombre a un seul antécédent.</p>') +
+      '<p>On donne $f(x) = -3x$. Calculer l’antécédent de $24$.</p>' + seyes('Exemple 2', antecedent('f', rat(-3), rat(24)).copie) +
+      '<p>On donne $g(x) = ‹2/3›x$. Calculer l’antécédent de $8$. On commence par supprimer le dénominateur.</p>' + seyes('Exemple 3', antecedent('g', rat(2, 3), rat(8)).copie) +
+      attention('L’image de $24$ et l’antécédent de $24$ sont deux nombres différents. Pour l’image, $24$ est le nombre de départ. Pour l’antécédent, $24$ est le résultat.') },
+  { id: 'coef', onglet: 'Trouver le coefficient', titre: 'Trouver le coefficient', desc: 'Déterminer une fonction linéaire avec un nombre et son image.',
+    retenir: 'Un seul nombre et son image suffisent. Je divise l’image par le nombre de départ, et j’obtiens le coefficient $a$.',
+    niveaux: ['Trouver la formule', 'Trouver la formule, puis l’utiliser', 'Corriger une copie'], gen: (n, ex) => [exoCoef, exoCoefPuis, exoCopieCoef][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['La fonction est linéaire, donc j’écris $f(x) = ax$.', 'Je remplace $x$ par le nombre connu. J’obtiens une équation d’inconnue $a$.', 'Je divise les deux membres pour trouver $a$.', 'J’écris la formule et je vérifie.'])) +
+      '<p>$f$ est une fonction linéaire et $f(3) = 27$. Déterminer $f(x)$.</p>' + seyes('Exemple 1', chercherCoef('f', rat(3), rat(27)).copie) +
+      '<p>$g$ est une fonction linéaire. L’image de $-6$ est $2$. Déterminer $g(x)$.</p>' + seyes('Exemple 2', chercherCoef('g', rat(-6), rat(2)).copie) +
+      attention('On divise l’image par le nombre de départ, et non l’inverse. Pour vérifier, on calcule $-‹1/3› * (-6)$. On retrouve bien $2$.') },
+  { id: 'graph', onglet: 'Graphique', titre: 'Lire et tracer une représentation graphique', desc: 'Lire une image et un antécédent, retrouver la formule, tracer une droite.',
+    retenir: 'La représentation graphique d’une fonction linéaire est une droite qui passe par l’origine. Un seul autre point suffit pour la tracer.',
+    niveaux: ['Lire', 'Retrouver la formule', 'Tracer la droite', 'Reconnaître une droite'], gen: (n, ex) => [exoLire, exoFormuleGraphe, exoTracer, exoReconnaitre][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>La représentation graphique d’une fonction linéaire est une droite qui passe par l’origine du repère. Toute droite qui passe par l’origine et qui n’est pas verticale représente une fonction linéaire.</p>') +
+      cadre('Tracer la droite', liste(['Je place l’origine, car $f(0) = 0$.', 'Je choisis un nombre et je calcule son image. J’obtiens un deuxième point.', 'Je trace la droite qui passe par ces deux points.'])) +
+      '<p>Représenter la fonction $f$ définie par $f(x) = ‹4/3›x$.</p>' + seyes('Exemple 1', ['$f(3) = ‹4/3› * 3 = 4$', 'La droite passe par l’origine et par $A(3 ; 4)$.', `<div class="fig-copie">${repere({ droites: [{ a: 4 / 3 }], pts: [{ x: 3, y: 4, nom: 'A' }], aria: 'Droite qui passe par l’origine et par A(3 ; 4).' })}</div>`]) +
+      cadre('Coefficient directeur', '<p>Le coefficient $a$ s’appelle aussi le coefficient directeur de la droite. Quand on avance de $1$ vers la droite, l’ordonnée varie de $a$. Si $a$ est positif, la droite monte. Si $a$ est négatif, elle descend.</p>') +
+      '<p>Retrouver la formule de la fonction $g$ représentée par cette droite.</p>' + repere({ droites: [{ a: -4 }], pts: [{ x: 1, y: -4, nom: 'B' }], aria: 'Droite qui passe par l’origine et par B(1 ; −4).' }) +
+      seyes('Exemple 2', ['La droite passe par l’origine et par $B(1 ; -4)$.', '$g(x) = ax$', '$g(1) = -4$', '$a = -4$', box('$g(x) = -4x$')]) +
+      attention('Une droite qui ne passe pas par l’origine ne représente pas une fonction linéaire.') },
+  { id: 'pct', onglet: 'Pourcentages', titre: 'Augmenter ou baisser d’un pourcentage', desc: 'Utiliser un coefficient multiplicateur, calculer un nouveau prix, retrouver un prix de départ.',
+    retenir: 'Augmenter de 5 %, c’est multiplier par $1,05$. Baisser de 20 %, c’est multiplier par $0,8$. Je pars toujours de 100 %.',
+    niveaux: ['Du pourcentage au coefficient', 'Du coefficient au pourcentage', 'Calculer le nouveau prix', 'Retrouver le prix de départ'], gen: (n, ex) => [exoVersCoef, exoDepuisCoef, exoNouveauPrix, exoPrixDepart][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Augmenter une valeur de $t$ %, c’est la multiplier par $1 + ‹t/100›$. Baisser une valeur de $t$ %, c’est la multiplier par $1 - ‹t/100›$. Ce nombre s’appelle le coefficient multiplicateur.</p><p>Une évolution en pourcentage correspond donc à une fonction linéaire.</p>') +
+      seyes('Exemple 1', [ligneK(3, 1), box('Augmenter de $3$ %, c’est multiplier par $1,03$.'), ligneK(10, -1), box('Baisser de $10$ %, c’est multiplier par $0,9$.')]) +
+      attention('Une hausse de $3$ % correspond à $1,03$. Le nombre $1,3$ correspond à une hausse de $30$ %.') +
+      '<p>Un ordinateur coûte $450$ €. Son prix augmente de $8$ %. Quel est le nouveau prix ?</p>' + seyes('Exemple 2', [ligneK(8, 1), '$f(x) = 1,08x$', '$f(450) = 1,08 * 450$', box('$f(450) = 486$'), 'Le nouveau prix est de $486$ €.']) +
+      '<p>Après une baisse de $15$ %, un vélo coûte $255$ €. Quel était le prix de départ ?</p>' + seyes('Exemple 3', [ligneK(15, -1), '$0,85x = 255$', '$‹0,85x/[[0,85]]› = ‹255/[[0,85]]›$', box('$x = 300$'), 'Le prix de départ était de $300$ €.']) +
+      attention('Pour retrouver le prix de départ, on n’ajoute pas $15$ % à $255$ €. Le pourcentage porte sur le prix de départ, que l’on ne connaît pas encore.') },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Modéliser une situation, utiliser un graphique, enchaîner deux évolutions, étudier un périmètre.',
+    retenir: 'J’écris d’abord ce que représentent $x$ et $f(x)$. Ensuite, je me demande si je cherche une image ou un antécédent.',
+    niveaux: ['Modéliser', 'Avec un graphique', 'Deux évolutions de suite', 'Un périmètre'], gen: (n, ex) => [exoModele, exoGraphe, exoDeuxEvolutions, exoRectangle][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['J’écris ce que représentent $x$ et $f(x)$, avec leurs unités.', 'J’écris la formule. Si on multiplie toujours $x$ par le même nombre, la fonction est linéaire.', 'Si je connais $x$, je calcule une image. Si je connais $f(x)$, je cherche un antécédent.', 'Je réponds par une phrase avec l’unité.'])) +
+      '<p>Un avion vole à la vitesse constante de $14$ km par minute. On appelle $x$ la durée en minutes et $d(x)$ la distance parcourue en kilomètres. Quelle distance parcourt-il en $25$ min ? Combien de temps met-il pour parcourir $630$ km ?</p>' +
+      seyes('Exemple 1', ['$d(x) = 14x$', '$d(25) = 14 * 25 = 350$', box('Il parcourt $350$ km en $25$ min.'), '$14x = 630$', '$‹14x/[[14]]› = ‹630/[[14]]›$', '$x = 45$', box('Il met $45$ min pour parcourir $630$ km.')]) +
+      cadre('Deux évolutions de suite', '<p>On multiplie les deux coefficients multiplicateurs. On ne peut pas ajouter ni soustraire les pourcentages.</p>') +
+      '<p>Un prix augmente de $50$ %, puis le nouveau prix baisse de $50$ %. Quelle est l’évolution totale ?</p>' + seyes('Exemple 2', ['$0,5 * 1,5x = 0,75x$', '$0,75 = 75$ %', '$100 - 75 = 25$', box('Au total, le prix a baissé de $25$ %.')]) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VF = ['Vrai', 'Faux'];
+const DS = {
+  A: [
+    { titre: 'Automatismes', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qc('Une seule de ces fonctions est linéaire. Laquelle ?', '$h(x) = ‹x/6›$', ['$f(x) = 13x - 1$', '$g(x) = 13x^2$', '$h(x) = ‹x/6›$']), ['$h(x) = ‹x/6› = ‹1/6› * x$', box('$h$ est linéaire, de coefficient $‹1/6›$.')]),
+      pt(1, Qn('On donne $f(x) = -8x$. Calcule l’image de $7$ par la fonction $f$.', -56), ['$f(7) = -8 * 7$', box('$f(7) = -56$')]),
+      pt(1, Qn('On donne $f(x) = -8x$. Calcule l’antécédent de $48$ par la fonction $f$.', -6), antecedent('f', rat(-8), rat(48)).copie),
+      pt(1, Qn('Par quel nombre multiplie-t-on un prix qui augmente de $6$ % ?', 1.06), [ligneK(6, 1), box('On multiplie par $1,06$.')])] },
+    { titre: 'Déterminer une fonction', intro: '<p>$g$ est une fonction linéaire. On sait que $g(14) = 63$.</p>', qs: [
+      pt(2, Qe('Détermine l’expression de $g(x)$.', '4,5x'), chercherCoef('g', rat(14), rat(63)).copie),
+      pt(1, Qn('Calcule l’image de $-22$ par la fonction $g$.', -99), lignesImage('g', rat(4.5), rat(-22))),
+      pt(1, Qn('Calcule l’antécédent de $117$ par la fonction $g$.', 26), antecedent('g', rat(4.5), rat(117)).copie)] },
+    { titre: 'Dans un repère', intro: `<p>La droite ci-dessous représente une fonction linéaire $f$.</p>${repere({ droites: [{ a: -2.5 }], aria: 'Droite qui passe par l’origine et par les points (−2 ; 5) et (2 ; −5).' })}`, qs: [
+      pt(1, Qn('Lis sur le graphique l’image de $-2$ par la fonction $f$.', 5), [box('$f(-2) = 5$')]),
+      pt(1, Qe('Détermine l’expression de $f(x)$.', '-2,5x'), chercherCoef('f', rat(-2), rat(5)).copie),
+      pt(2, Qp('On donne $h(x) = ‹3/4›x$. Trace dans le même repère la droite qui représente la fonction $h$. <span class="ecran">Sur l’écran, place un point de cette droite, autre que l’origine.</span>', { ...rat(3, 4), t: '‹3/4›' }), ['$h(4) = ‹3/4› * 4 = 3$', box('La droite passe par l’origine et par $A(4 ; 3)$.'), `<div class="fig-copie">${repere({ droites: [{ a: 0.75 }], pts: [{ x: 4, y: 3, nom: 'A' }], aria: 'Droite qui passe par l’origine et par A(4 ; 3).' })}</div>`])] },
+    { titre: 'L’imprimante 3D', intro: '<p>Une imprimante 3D utilise $35$ g de plastique par heure. On appelle $x$ la durée d’impression en heures et $m(x)$ la masse de plastique utilisée en grammes.</p>', qs: [
+      pt(1, Qe('Écris $m(x)$ en fonction de $x$.', '35x'), [box('$m(x) = 35x$')]),
+      pt(1, Qn('Quelle masse de plastique est utilisée en $2,4$ h ?', 84, { u: 'g' }), ['$m(2,4) = 35 * 2,4$', box('$m(2,4) = 84$'), 'L’imprimante utilise $84$ g de plastique.']),
+      pt(1, Qn('Il reste $595$ g de plastique. Pendant combien d’heures l’imprimante peut-elle encore fonctionner ?', 17, { u: 'h' }), ['$35x = 595$', '$‹35x/[[35]]› = ‹595/[[35]]›$', box('$x = 17$'), 'Elle peut encore fonctionner pendant $17$ h.'])] },
+    { titre: 'Les soldes', intro: '<p>Pendant les soldes, un magasin baisse tous ses prix de $35$ %. On appelle $x$ un prix de départ en euros et $s(x)$ le prix soldé.</p>', qs: [
+      pt(1, Qe('Écris $s(x)$ en fonction de $x$.', '0,65x'), [ligneK(35, -1), box('$s(x) = 0,65x$')]),
+      pt(1, Qn('Une robe coûtait $84$ €. Quel est son prix soldé ?', 54.6, { u: '€' }), ['$s(84) = 0,65 * 84$', box('$s(84) = 54,60$'), 'La robe coûte $54,60$ €.']),
+      pt(2, Qn('Un pantalon soldé coûte $36,40$ €. Quel était son prix de départ ?', 56, { u: '€' }), ['$0,65x = 36,40$', '$‹0,65x/[[0,65]]› = ‹36,40/[[0,65]]›$', box('$x = 56$'), 'Le pantalon coûtait $56$ €.']),
+      pt(1, Qc('Après les soldes, le magasin augmente les prix soldés de $35$ %. Le directeur affirme : « On retrouve les prix de départ. » A-t-il raison ?', 'Non, les prix sont plus bas qu’au départ.', ['Oui, on retrouve les prix de départ.', 'Non, les prix sont plus bas qu’au départ.', 'Non, les prix sont plus élevés qu’au départ.']), ['$1,35 * 0,65x = 0,8775x$', '$0,8775$ est plus petit que $1$.', box('Le directeur a tort. Les prix sont plus bas qu’au départ.')])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux', intro: '<p>Fais cet exercice sans calculatrice. Pour chaque affirmation, écris si elle est vraie ou fausse. Justifie ta réponse sur ta feuille.</p>', qs: [
+      pt(1, Qc('On donne $f(x) = 7x$. L’image de $-5$ par la fonction $f$ est $2$.', 'Faux', VF), ['$f(-5) = 7 * (-5) = -35$', box('L’affirmation est fausse.')]),
+      pt(1, Qc('On donne $f(x) = 7x$. L’antécédent de $42$ par la fonction $f$ est $6$.', 'Vrai', VF), ['$f(6) = 7 * 6 = 42$', box('L’affirmation est vraie.')]),
+      pt(1, Qc('La fonction $g$ définie par $g(x) = 6(3x + 4) - 24$ est linéaire.', 'Vrai', VF), ['$g(x) = 18x + 24 - 24$', '$g(x) = 18x$', box('L’affirmation est vraie.')]),
+      pt(1, Qc('Baisser un prix de $9$ %, c’est le multiplier par $0,9$.', 'Faux', VF), [ligneK(9, -1), box('L’affirmation est fausse. On multiplie par $0,91$.')])] },
+    { titre: 'Un tableau à compléter', intro: `<p>$g$ est une fonction linéaire. Voici un tableau de valeurs de cette fonction.</p>${tableau('$x$', [16, 55, '?'], '$g(x)$', [27.2, '?', -39.1])}`, qs: [
+      pt(2, Qe('Détermine l’expression de $g(x)$.', '1,7x'), chercherCoef('g', rat(16), rat(27.2)).copie),
+      pt(1, Qn('Quel nombre faut-il écrire sous $55$ ?', 93.5), lignesImage('g', rat(1.7), rat(55))),
+      pt(1, Qn('Quel nombre faut-il écrire au-dessus de $-39,1$ ?', -23), antecedent('g', rat(1.7), rat(-39.1)).copie)] },
+    { titre: 'Trois droites', intro: `<p>On a tracé trois droites dans le même repère.</p>${repere({ droites: [{ a: 2.5, nom: 1, c: 0 }, { a: 0.5, b: -2, nom: 2, c: 1 }, { a: -0.25, nom: 3, c: 2 }], aria: 'La droite d1 passe par (0 ; 0) et (2 ; 5). La droite d2 passe par (0 ; −2) et (4 ; 0). La droite d3 passe par (0 ; 0) et (4 ; −1).' })}`, qs: [
+      pt(1, Qc('Quelle droite ne représente pas une fonction linéaire ?', '$(d_2)$', ['$(d_1)$', '$(d_2)$', '$(d_3)$']), ['$(d_2)$ ne passe pas par l’origine.', box('$(d_2)$ ne représente pas une fonction linéaire.')]),
+      pt(1, Qc('Quelle droite représente la fonction $f$ définie par $f(x) = 2,5x$ ?', '$(d_1)$', ['$(d_1)$', '$(d_2)$', '$(d_3)$']), ['$f(2) = 2,5 * 2 = 5$', box('$(d_1)$ passe par $(2 ; 5)$. Elle représente $f$.')]),
+      pt(2, Qe('La droite $(d_3)$ représente une fonction linéaire $h$. Détermine l’expression de $h(x)$.', '-0,25x'), ['$(d_3)$ passe par $A(4 ; -1)$.', ...chercherCoef('h', rat(4), rat(-1)).copie])] },
+    { titre: 'Le jardin', intro: `<p>Un jardin rectangulaire a les dimensions suivantes, en mètres.</p>${rectangle('9x - 2', '4x + 2')}`, qs: [
+      pt(2, Qe('Exprime le périmètre $P(x)$ de ce jardin en fonction de $x$. Réduis l’expression.', '26x'), ['$P(x) = 2(9x - 2) + 2(4x + 2)$', '$P(x) = 18x - 4 + 8x + 4$', box('$P(x) = 26x$')]),
+      pt(1, Qn('Quel est le périmètre du jardin quand $x = 1,5$ ?', 39, { u: 'm' }), ['$P(1,5) = 26 * 1,5$', box('$P(1,5) = 39$'), 'Le périmètre du jardin est de $39$ m.']),
+      pt(1, Qn('On dispose de $91$ m de clôture pour faire le tour du jardin. Quelle est la valeur de $x$ ?', 3.5), ['$26x = 91$', '$‹26x/[[26]]› = ‹91/[[26]]›$', box('$x = 3,5$')])] },
+    { titre: 'L’abonnement', intro: '<p>Une salle d’escalade augmente tous ses tarifs de $12$ %.</p>', qs: [
+      pt(1, Qe('On appelle $x$ un ancien tarif en euros et $t(x)$ le nouveau tarif. Écris $t(x)$ en fonction de $x$.', '1,12x'), [ligneK(12, 1), box('$t(x) = 1,12x$')]),
+      pt(1, Qn('L’abonnement annuel coûtait $275$ €. Quel est son nouveau tarif ?', 308, { u: '€' }), ['$t(275) = 1,12 * 275$', box('$t(275) = 308$'), 'L’abonnement coûte maintenant $308$ €.']),
+      pt(1, Qn('L’abonnement mensuel coûte maintenant $39,20$ €. Quel était l’ancien tarif ?', 35, { u: '€' }), ['$1,12x = 39,20$', '$‹1,12x/[[1,12]]› = ‹39,20/[[1,12]]›$', box('$x = 35$'), 'L’ancien tarif était de $35$ €.']),
+      pt(1, Qn('L’été, la salle baisse ses nouveaux tarifs de $25$ %. Au total, de quel pourcentage les anciens tarifs ont-ils baissé ?', 16, { u: '%' }), ['$0,75 * 1,12x = 0,84x$', '$0,84 = 84$ %', '$100 - 84 = 16$', box('Les tarifs ont baissé de $16$ %.')])] }
+  ]
+};
+/* Coefficients et pourcentages réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['a13', 'a' + fix(1 / 6), 'a-8', 'a4.5', 'a-2.5', 'a0.75', 'a35', 'a7', 'a18', 'a1.7', 'a2.5', 'a-0.25', 'a26', '+6', '-35', '+35', '-9', '+12', '-25']);
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe fonctions-lineaires-)
+   ===================================================================== */
+const PREFIXE = 'fonctions-lineaires-', CODE = 'FL3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Repère sur lequel l'élève place un point du quadrillage, avec la souris, le doigt ou les flèches du clavier. */
+function champPoint(el, nom) {
+  const zone = dom('div', 'repere-clic'), dit = dom('p', 'etat', 'Aucun point n’est placé.');
+  let p = null, ferme = false;
+  zone.tabIndex = 0; zone.setAttribute('role', 'application'); zone.setAttribute('aria-label', nom + ', repère. Déplace le point avec les flèches du clavier.');
+  dit.setAttribute('aria-live', 'polite');
+  const dessiner = () => {
+    const [x, y] = p || [0, 0], vrai = p && (x || y);
+    zone.innerHTML = repere({ droites: vrai && x ? [{ a: y / x }] : [], pts: p ? [{ x, y, nom: '' }] : [], aria: 'Repère gradué de −5 à 5.' });
+    if (p) dit.innerHTML = tx(`Ton point a pour coordonnées $(${x} ; ${y})$.`);
+  };
+  const placer = (x, y) => { if (ferme) return; const b = v => Math.max(-5, Math.min(5, Math.round(v))) || 0; p = [b(x), b(y)]; dessiner(); el.dispatchEvent(new Event('input', { bubbles: true })); };
+  /* Le repère mesure 308 unités de large : marge 14, carreau 28. */
+  zone.addEventListener('click', e => { const r = zone.querySelector('svg').getBoundingClientRect(), k = 308 / r.width; placer(((e.clientX - r.left) * k - 14) / 28 - 5, 5 - ((e.clientY - r.top) * k - 14) / 28); });
+  zone.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); placer((p?.[0] || 0) + d[0], (p?.[1] || 0) + d[1]); } });
+  dessiner(); el.append(zone, dit);
+  return { el, lire: () => p ? p.join(';') : '', remettre: v => { if (/^-?\d;-?\d$/.test(v || '')) { p = v.split(';').map(Number); dessiner(); } }, fermer: () => { ferme = true; zone.classList.add('ferme'); zone.removeAttribute('tabindex'); } };
+}
+
+/* Champ de réponse : nombre ou expression (avec petites touches), point à placer, ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'point') return champPoint(el, nom);
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: { expr: 'Expression', nombre: 'Nombre' }[t.type] });
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom + (t.u ? `, en ${t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  /* Ce que l'élève tape au clavier prend tout de suite l'allure des mathématiques. */
+  i.addEventListener('input', () => {
+    const fin = i.value.length - i.selectionEnd, v = i.value.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−');
+    if (v !== i.value) { i.value = v; i.setSelectionRange(v.length - fin, v.length - fin); }
+  });
+  const touches = dom('div', 'touches');
+  for (const c of t.type === 'nombre' ? ['−', '/'] : ['x', '+', '−', '/', '²'])
+    touches.append(bouton(/[a-z]/.test(c) ? `$${c}$` : c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, ''));
+  touches.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', 'Écrire ' + b.textContent));
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. Pour une fraction, utilise la touche /.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Fonctions linéaires · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Pour une fraction, utilise la touche /.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit la formule de la fonction avant de calculer', 'distingué l’image et l’antécédent', 'écrit l’opération faite sur les deux membres pour trouver un antécédent', 'justifié avec l’origine du repère quand il y a une droite', 'répondu aux problèmes par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

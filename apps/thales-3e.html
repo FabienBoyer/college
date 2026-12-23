@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 6 : Thalès, du triangle au papillon – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --chapeau:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.expression{font-size:1.3em;text-align:center;color:var(--encre);margin:.5em 0}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+.trous{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--maths);font-size:1.2rem;color:var(--encre)}
+.trous .frac{gap:5px}
+.trous .frac>span{padding:0 .2em 5px}
+.trous .frac>span:last-child{padding-bottom:0}
+.trous .saisie{width:3.6em;text-align:center;text-transform:uppercase;padding:.2em}
+.trous .saisie:read-only{background:#f4f6fb;border-style:dashed}
+figure{margin:10px 0}
+figure svg{display:block;width:100%;height:auto;font-family:var(--maths)}
+figure line{stroke:var(--encre);stroke-width:1.8;stroke-linecap:round}
+figure line.par{stroke:var(--accent);stroke-width:2.4}
+figure line.fin{stroke-dasharray:5 4}
+figure line.code{stroke:var(--faux);stroke-width:1.5}
+figure line.cote{stroke:var(--gris);stroke-width:1;marker-start:url(#fleche);marker-end:url(#fleche)}
+figure circle{fill:var(--encre)}
+figure text{fill:var(--encre);text-anchor:middle;font-size:17px}
+figure .ital{font-style:italic}
+figure .pt{font-style:italic;font-size:19px}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;align-items:end}
+figure path{fill:none;stroke:var(--faux);stroke-width:1.5}
+figure path.forme{fill:#f2f6ff;stroke:var(--encre);stroke-width:1.8}
+.ang{position:relative;display:inline-block;padding:0 .04em}
+.ang::before{content:"";-webkit-print-color-adjust:exact;print-color-adjust:exact;position:absolute;left:4%;right:4%;top:calc(50% - .82em);height:.28em;background:currentColor;-webkit-mask:var(--chapeau) 0 0/100% 100% no-repeat;mask:var(--chapeau) 0 0/100% 100% no-repeat}
+figcaption{font-size:.9rem;color:var(--gris);margin-top:4px}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.op{color:var(--faux)}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  figure{break-inside:avoid;margin:4pt 0}
+  figure svg{width:auto;height:128pt}
+  blockquote{margin:4pt 0;padding:0 10pt}
+  .ds-exo{break-inside:avoid}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 6 : Thalès, du triangle au papillon</span></h1>
+  <p>Calculer une longueur, résoudre une équation, prouver que des droites sont parallèles, agrandir ou réduire · Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#5b6478"/></marker></defs></svg>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   ^ABC^ → angle   ~a~ → en rouge   * → ×   - → −   lettres en italique (sauf les unités) */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/(?<![a-z])[a-zA-Z](?![a-z])/g, '<i>$&</i>').replace(/~([^~]+)~/g, '<span class="op">$1</span>');
+  const html = s.split(/(‹[^›]*›|\^[A-Z]{3}\^)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : b[0] === '^' ? `<span class="ang">${f(b.slice(1, -1))}</span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[?!:;»]|(?:cm²|m²|cm|mm|m)(?:[ .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0');
+const box = s => `<span class="box">${s}</span>`;
+const fix = n => Math.round(n * 1e4) / 1e4;
+const num = n => String(fix(n)).replace('.', ',');
+
+/* =====================================================================
+   2. LA CONFIGURATION ET SA FIGURE
+   Le triangle ABC est le grand triangle. AMN est le petit triangle. Dans les autres exercices, les points
+   changent de nom, mais le code garde les clés AB, AC, BC, AM, AN, MN, MB et NC.
+   pap = false : triangles emboîtés, M sur [AB] et N sur [AC].
+   pap = true  : papillon, (BM) et (CN) se coupent en A. MB et NC sont alors les longueurs d'un bout à l'autre.
+   c.n : nom des points et des segments. c.L : longueurs exactes. c.par : (MN) et (BC) parallèles.
+   ===================================================================== */
+const PAIRES = [['AM', 'AB'], ['AN', 'AC'], ['MN', 'BC']];
+function conf(points, AB, AC, BC, AM, AN, pap = false, u = 'cm') {
+  const p = {}, n = {}, par = Math.abs(AM * AC - AB * AN) < 1e-9;
+  'ABCMN'.split('').forEach((k, i) => p[k] = n[k] = points[i]);
+  for (const k of ['AB', 'AC', 'BC', 'AM', 'AN', 'MN', 'MB', 'NC']) n[k] = p[k[0]] + p[k[1]];
+  if (pap) { n.MB = n.B + n.M; n.NC = n.C + n.N; }
+  n.ABC = n.A + n.B + n.C; n.AMN = n.A + n.M + n.N;
+  const cosA = (AB * AB + AC * AC - BC * BC) / (2 * AB * AC), s = pap ? 1 : -1;
+  const MN = par ? BC * AM / AB : Math.sqrt(AM * AM + AN * AN - 2 * AM * AN * cosA);
+  return { n, u, par, pap, L: { AB, AC, BC, AM, AN, MN: fix(MN), MB: fix(AB + s * AM), NC: fix(AC + s * AN) } };
+}
+/* Triangle ABC rectangle en B */
+const confDroit = (points, AB, BC, AM, pap = false, u = 'm') => { const AC = Math.hypot(AB, BC); return conf(points, AB, AC, BC, AM, AC * AM / AB, pap, u); };
+const rap = (c, i, sens = 0) => `‹${c.n[PAIRES[i][sens]]}/${c.n[PAIRES[i][1 - sens]]}›`;
+const rapN = (c, i, inconnue) => `‹${PAIRES[i].map(k => k === inconnue ? c.n[k] : num(c.L[k])).join('/')}›`;
+const egaliteRapports = c => [0, 1, 2].map(i => rap(c, i)).join(' = ');
+const droites = c => `$(${c.n.MN})$ et $(${c.n.BC})$`;
+const donnees = (c, cles, autre = {}) => cles.map(k => autre[k] ? `$${c.n[k]} = ${autre[k].replace(' ', '$ ')}` : `$${c.n[k]} = ${num(c.L[k])}$ ${c.u}`).join(', ').replace(/, (?!.*, )/, ' et ');
+const position = c => c.pap ? `Les droites $(${c.n.MB})$ et $(${c.n.NC})$ se coupent en $${c.n.A}$.`
+  : `Dans le triangle $${c.n.ABC}$, le point $${c.n.M}$ est sur $[${c.n.AB}]$ et le point $${c.n.N}$ est sur $[${c.n.AC}]$.`;
+const paralleles = c => `Les droites ${droites(c)} sont parallèles.`;
+/* Les deux listes de points alignés, dans le même ordre */
+const listes = c => (c.pap ? ['BAM', 'CAN'] : ['AMB', 'ANC']).map(l => [...l].map(k => `$${c.n[k]}$`).join(', '));
+
+/* Figure construite avec les vraies longueurs, à une seule échelle.
+   montre : { AM: 1, AN: '?', AB: '80 mm' … } longueurs écrites sur la figure (1 : sa valeur).
+   Dans un papillon, les longueurs MB et NC, d'un bout à l'autre, ne sont pas écrites sur la figure.
+   o.droit : angle droit en B et en M (droites perpendiculaires à (AB)). o.dedans : A, N et C ne sont pas alignés.
+   o.ordre : N est de l'autre côté de A, alors que M est sur [AB].
+   o.arcs : code les angles égaux ('A' : au sommet commun, 'B' : en B et en M).
+   o.fixe : première orientation convenable, pour le cours, les exemples et les D.S.
+   Plusieurs orientations sont essayées. On garde la première où aucune étiquette n'en touche une autre. */
+function figure(c, montre = {}, o = {}) {
+  const { L, n, pap } = c, V = (x, y) => ({ x, y }), plus = (a, b, t = 1) => V(a.x + b.x * t, a.y + b.y * t), moins = (a, b) => V(a.x - b.x, a.y - b.y);
+  const norme = a => Math.hypot(a.x, a.y), unit = a => V(a.x / norme(a), a.y / norme(a)), scal = (a, b) => a.x * b.x + a.y * b.y, opp = a => V(-a.x, -a.y);
+  const texte = k => montre[k] === 1 ? `${num(L[k])} ${c.u}` : montre[k];
+  function dessiner(angle, miroir, cote) {
+    /* B et C sur une horizontale, A au-dessus, puis rotation */
+    const xA = (L.AB ** 2 - L.AC ** 2 + L.BC ** 2) / (2 * L.BC), yA = Math.sqrt(L.AB ** 2 - xA ** 2);
+    const t = o.droit ? Math.PI / 2 : angle * Math.PI / 180, sens = pap ? -1 : 1;
+    const tourne = ({ x, y }) => { if (miroir) x = L.BC - x; return V(x * Math.cos(t) - y * Math.sin(t), -(x * Math.sin(t) + y * Math.cos(t))); };
+    let P = { A: tourne(V(xA, yA)), B: tourne(V(0, 0)), C: tourne(V(L.BC, 0)) };
+    P.M = plus(P.A, moins(P.B, P.A), sens * L.AM / L.AB); P.N = plus(P.A, moins(P.C, P.A), (o.ordre ? -sens : sens) * L.AN / L.AC);
+    if (o.dedans) { P.D = plus(P.A, moins(P.C, P.A), sens * L.AN / L.AC * 1.12); P.N = plus(P.M, moins(P.N, P.M), .7); }
+    const l = Object.values(P), dx = Math.max(...l.map(p => p.x)) - Math.min(...l.map(p => p.x)), dy = Math.max(...l.map(p => p.y)) - Math.min(...l.map(p => p.y)), e = Math.min(280 / dx, (pap ? 240 : 200) / dy);
+    for (const k in P) P[k] = V(P[k].x * e, P[k].y * e);
+    const traits = [], etiquettes = [], arcs = [], G = V((P.A.x + P.B.x + P.C.x) / 3, (P.A.y + P.B.y + P.C.y) / 3);
+    const trait = (a, b, cls = '') => traits.push({ a, b, cls });
+    const etiq = (p, dir, d, t, cls) => { const w = cls === 'pt' ? 14 : sansBalise(t).length * 8, h = 17, r = d + (Math.abs(dir.x) * w + Math.abs(dir.y) * h) / 2; etiquettes.push({ ...plus(p, dir, r), w, h, t, cls }); };
+    /* normale à [PQ], du côté opposé au point R */
+    const normale = (p, q, r) => { const d = unit(moins(q, p)), m = V(-d.y, d.x); return scal(m, moins(r, p)) > 0 ? opp(m) : m; };
+    const mil = (p, q) => plus(p, moins(q, p), .5);
+    const nAB = normale(P.A, P.B, P.C), nAC = normale(P.A, P.C, P.B), nBC = normale(P.B, P.C, P.A), nMN = normale(P.M, P.N, P.A);
+    if (pap) { trait(P.B, P.M); trait(P.C, o.dedans ? P.D : P.N); } else { trait(P.A, P.B); trait(o.ordre ? P.N : P.A, P.C); }
+    if (o.dedans) trait(P.A, P.N, 'fin');
+    const cl = (c.par || o.dedans) && !o.neutre ? 'par' : '', dMN = unit(moins(P.N, P.M)), dBC = unit(moins(P.C, P.B)), dep = o.droit ? 0 : 11;
+    trait(plus(P.M, dMN, -dep), plus(P.N, dMN, dep), cl); trait(plus(P.B, dBC, -dep), plus(P.C, dBC, dep), cl);
+    if (o.droit) for (const [p, q] of [[P.M, P.N], [P.B, P.C]]) {
+      const u1 = unit(moins(P.A, p)), u2 = unit(moins(q, p)), a = plus(p, u1, 10), b = plus(a, u2, 10), z = plus(p, u2, 10);
+      trait(a, b, 'code'); trait(b, z, 'code');
+    }
+    const arc = (p, q, r, rayon) => { const a = plus(p, unit(moins(q, p)), rayon), b = plus(p, unit(moins(r, p)), rayon), u1 = moins(q, p), u2 = moins(r, p); arcs.push(`<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}A${rayon} ${rayon} 0 0 ${u1.x * u2.y - u1.y * u2.x > 0 ? 1 : 0} ${b.x.toFixed(1)} ${b.y.toFixed(1)}"/>`); };
+    if (o.arcs?.includes('A')) { arc(P.A, P.B, P.C, 20); arc(P.A, P.M, P.N, 20); }
+    if (o.arcs?.includes('B')) for (const r of [17, 21]) { arc(P.B, P.A, P.C, r); arc(P.M, P.A, P.N, r); }
+    /* noms des points */
+    if (pap || o.ordre) { const g = unit(plus(unit(moins(P.B, P.A)), unit(moins(pap ? P.N : P.N, P.A)))); etiq(P.A, cote > 0 ? g : opp(g), 7, n.A, 'pt'); }
+    else etiq(P.A, unit(moins(P.A, G)), 4, n.A, 'pt');
+    if (o.droit) {
+      etiq(P.B, V(0, 1), 5, n.B, 'pt'); etiq(P.C, V(.6, -.8), 4, n.C, 'pt');
+      if (pap) { etiq(P.M, V(-.75, -.66), 4, n.M, 'pt'); etiq(P.N, V(-.6, .8), 4, n.N, 'pt'); }
+      else { etiq(P.M, V(0, 1), 5, n.M, 'pt'); etiq(P.N, unit(V(-.5, -.86)), 6, n.N, 'pt'); }
+    } else {
+      etiq(P.B, unit(plus(nBC, dBC, -.25)), 5, n.B, 'pt'); etiq(P.C, unit(plus(nBC, dBC, .25)), 5, n.C, 'pt');
+      if (pap) { etiq(P.M, unit(plus(nMN, dMN, -.25)), 5, n.M, 'pt'); etiq(P.N, unit(plus(nMN, dMN, .25)), 5, n.N, 'pt'); }
+      else {
+        etiq(P.M, o.ordre ? opp(nAB) : unit(plus(nAB, unit(moins(P.A, P.M)), 1.1)), 6, n.M, 'pt');
+        etiq(P.N, o.dedans ? nBC : unit(plus(nAC, unit(moins(P.A, P.N)), o.ordre ? -1.1 : 1.1)), 6, n.N, 'pt');
+      }
+    }
+    /* longueurs : dans un papillon, chaque côté porte la sienne ; sinon, les morceaux sont le long du côté et le côté entier sur une flèche */
+    const flanc = (p, m, q, no, [kp, kr, kt], bas) => {
+      if (pap) { if (montre[kp]) etiq(mil(p, m), opp(no), 6, texte(kp), 'lg'); if (montre[kt]) etiq(mil(p, q), no, 6, texte(kt), 'lg'); return; }
+      const ecart = bas ? 22 : 6;
+      if (montre[kp]) etiq(mil(p, m), no, ecart, texte(kp), 'lg');
+      if (montre[kr]) etiq(mil(m, q), no, ecart, texte(kr), 'lg');
+      if (montre[kt]) { const d = bas ? 50 : montre[kp] || montre[kr] ? Math.abs(no.x) > .6 ? 64 : 38 : 26, a = plus(p, no, d), b = plus(q, no, d); trait(a, b, 'cote'); etiq(mil(a, b), no, 4, texte(kt), 'lg'); }
+    };
+    flanc(P.A, P.M, P.B, nAB, ['AM', 'MB', 'AB'], o.droit); flanc(P.A, P.N, P.C, nAC, ['AN', 'NC', 'AC'], false);
+    if (montre.BC) etiq(mil(P.B, P.C), nBC, 7, texte('BC'), 'lg');
+    if (montre.MN) etiq(mil(P.M, P.N), !pap && L.AM / L.AB > .62 && !o.droit ? opp(nMN) : nMN, pap ? 7 : 5, texte('MN'), 'lg');
+    /* chevauchements */
+    let note = 0;
+    etiquettes.forEach((a, i) => {
+      for (const b of etiquettes.slice(i + 1)) if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 1 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 1) note += 3;
+      for (const s of traits) if (s.cls !== 'code') for (let k = 0; k <= 60; k++) { const p = plus(s.a, moins(s.b, s.a), k / 60); if (Math.abs(p.x - a.x) < a.w / 2 - 1 && Math.abs(p.y - a.y) < a.h / 2 - 3) { note++; break; } }
+    });
+    return { traits, etiquettes, arcs, note, P };
+  }
+  let f = null;
+  const angles = [0, 20, -20, 90, -90, 180, 160, 200, 60, -60, 35, -35, 110, -110, 140, -140], tours = o.droit ? [[0, false]] : (o.fixe ? angles : shuffle(angles)).flatMap(a => [[a, false], [a, true]]);
+  for (const [a, m, k] of tours.flatMap(([a, m]) => pap || o.ordre ? [[a, m, 1], [a, m, -1]] : [[a, m, 1]])) { const g = dessiner(a, m, k); if (!f || g.note < f.note) f = g; if (!f.note) break; }
+  const xs = f.etiquettes.flatMap(e => [e.x - e.w / 2, e.x + e.w / 2]).concat(f.traits.flatMap(s => [s.a.x, s.b.x])), ys = f.etiquettes.flatMap(e => [e.y - e.h / 2, e.y + e.h / 2]).concat(f.traits.flatMap(s => [s.a.y, s.b.y]));
+  const x0 = Math.min(...xs) - 5, y0 = Math.min(...ys) - 5, W = Math.max(...xs) - x0 + 5, H = Math.max(...ys) - y0 + 5, r = v => v.toFixed(1);
+  const corps = f.traits.map(s => `<line x1="${r(s.a.x)}" y1="${r(s.a.y)}" x2="${r(s.b.x)}" y2="${r(s.b.y)}"${s.cls ? ` class="${s.cls}"` : ''}/>`).join('') + f.arcs.join('') +
+    ['M', 'N'].map(k => `<circle cx="${r(f.P[k].x)}" cy="${r(f.P[k].y)}" r="2.6"/>`).join('') +
+    f.etiquettes.map(e => `<text x="${r(e.x)}" y="${r(e.y + 5.5)}" class="${e.cls}">${e.t}</text>`).join('');
+  const dit = Object.keys(montre).map(k => montre[k] === '?' ? `${n[k]} est à trouver` : `${n[k]} = ${sansBalise(texte(k))}`).join(', ');
+  const legende = o.legende ?? (c.par && !o.neutre ? 'Les droites rouges sont parallèles.' : 'La figure ne suffit pas pour savoir si les droites sont parallèles.');
+  return `<figure data-note="${f.note}"><svg viewBox="${r(x0)} ${r(y0)} ${r(W)} ${r(H)}" style="max-width:${Math.round(W * 1.08)}px" role="img" aria-label="${pap ? 'Papillon formé par les triangles' : 'Triangles emboîtés'} ${n.ABC} et ${n.AMN}. ${dit}">${corps}</svg>${legende ? `<figcaption>${legende}</figcaption>` : ''}</figure>`;
+}
+
+/* Un quadrilatère ABCD et son agrandissement (ou sa réduction) EFGH, de rapport k */
+function figureDeux(q, k, m1, m2) {
+  const e = 150 / (q.AB * Math.max(1, k)), pieces = [];
+  let x0 = 22;
+  const H = Math.max(1, k) * q.AD * e + 46, dessin = (f, noms, t) => {
+    const b = q.AB * f * e, h = q.AD * f * e, d = q.CD * f * e, y = H - 24, gauche = t[1] ? String(t[1]).length * 8 + 6 : 0;
+    x0 += gauche;
+    const T = (x, y, s, cls) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls}">${s}</text>`;
+    pieces.push(`<path class="forme" d="M${x0} ${y}h${b.toFixed(1)}L${(x0 + d).toFixed(1)} ${(y - h).toFixed(1)}H${x0}Z"/><path d="M${x0 + 9} ${y}v-9h-9M${x0} ${(y - h + 9).toFixed(1)}h9v-9"/>`,
+      T(x0 - 9, y + 14, noms[0], 'pt'), T(x0 + b + 9, y + 14, noms[1], 'pt'), T(x0 + d + 9, y - h - 3, noms[2], 'pt'), T(x0 - 9, y - h - 3, noms[3], 'pt'),
+      t[0] ? T(x0 + b / 2, y + 18, t[0], 'lg') : '', t[1] ? T(x0 - gauche / 2 - 3, y - h / 2 + 5, t[1], 'lg') : '', t[2] ? T(x0 + d / 2, y - h - 6, t[2], 'lg') : '');
+    x0 += Math.max(b, 40) + 50;
+  };
+  dessin(1, 'ABCD', m1); dessin(k, 'EFGH', m2);
+  const W = x0 - 20;
+  return `<figure><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="max-width:${W.toFixed(0)}px" role="img" aria-label="Quadrilatère ABCD et quadrilatère EFGH, de même forme">${pieces.join('')}</svg></figure>`;
+}
+
+/* Tableau de proportionnalité entre les côtés des deux triangles */
+const sansBalise = t => String(t).replace(/<[^>]*>/g, '');
+const tableauCotes = c => `<div class="defile"><table><tr><th>Petit triangle $${c.n.AMN}$</th>${PAIRES.map(p => `<td>$${c.n[p[0]]}$</td>`).join('')}</tr><tr><th>Grand triangle $${c.n.ABC}$</th>${PAIRES.map(p => `<td>$${c.n[p[1]]}$</td>`).join('')}</tr></table></div>`;
+
+/* Lignes des copies */
+const jeSais = c => { const [a, b] = listes(c); return [`Je sais que les points ${a} d’une part et les points ${b} d’autre part sont alignés.`, `Je sais également que $(${c.n.MN}) // (${c.n.BC})$.`]; };
+const thales = c => ['Le théorème de Thalès me permet d’écrire que :', `$${egaliteRapports(c)}$`];
+/* Calcul de la longueur « k » avec la paire i, dont les deux longueurs sont connues */
+function calcul(c, k, i) {
+  const j = PAIRES.findIndex(p => p.includes(k)), s = PAIRES[j].indexOf(k), autre = PAIRES[j][1 - s], [m, d] = [PAIRES[i][s], PAIRES[i][1 - s]], v = c.L;
+  const ecrire = (x, y, z) => `‹${num(v[x])} * ${num(v[y])}/${num(v[z])}›`, brut = v[autre] * v[m] / v[d];
+  return { j, s, autre, brut, bon: ecrire(autre, m, d), faux: [ecrire(autre, d, m), ecrire(m, d, autre)], inverse: v[autre] * v[d] / v[m], doux: `$${rapN(c, i)} = ${rapN(c, j, k)}$` };
+}
+function copieCalcul(c, k, i, approche) {
+  const x = calcul(c, k, i);
+  return [`D’où : ${x.doux}`, `$${c.n[k]} = ${x.bon}$`, box(approche ? `$${c.n[k]} ≈ ${num(Math.round(x.brut * 10) / 10)}$ ${c.u}` : `$${c.n[k]} = ${num(x.brut)}$ ${c.u}`)];
+}
+
+/* =====================================================================
+   3. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { type, q, a, u, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » : a est un nombre, u son unité, affichée à côté du champ. brut : valeur avant l'arrondi au dixième.
+   type « segment » : a est le nom d'un segment (AB ou BA). type « choix ».
+   type « rapports » : six cases à remplir avec des segments. pre : les numérateurs sont donnés.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, u, o = {}) => ({ type: 'nombre', q, a: fix(a), u, ...o });
+const Qs = (q, a, o = {}) => ({ type: 'segment', q, a, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+const Qr = (q, c, o = {}) => ({ type: 'rapports', q, c, ...o });
+const meme = (s, t) => [...s].sort().join('') === [...t].sort().join('');
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' }), avis = msg => ({ etat: 'avis', msg });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'segment') {
+    s = s.toUpperCase().replace(/[^A-Z]/g, '');
+    if (s.length !== 2) return avis('Écris le nom d’un segment, avec deux lettres.');
+    if (meme(s, t.a)) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => meme(e[0], s));
+    return faux(e && e[1]);
+  }
+  if (t.type === 'rapports') return verifierRapports(t.c, s.split('|').map(x => x.toUpperCase().replace(/[^A-Z]/g, '')), faux, avis);
+  const unite = /\s*(cm²|cm|mm|m²|m)\.?$/i.exec(s);
+  if (unite) {
+    if (unite[1].toLowerCase() !== t.u) return avis(t.u ? `Donne ta réponse en ${t.u}.` : 'Écris seulement un nombre, sans unité.');
+    s = s.slice(0, unite.index);
+  }
+  const n = s.replace(/\s/g, '').replace(/[−–—]/g, '-').replace(',', '.');
+  if (!/^[+-]?\d+(\.\d+)?$/.test(n)) return avis('Écris seulement un nombre. Utilise la virgule pour un nombre décimal.');
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  if (t.brut !== undefined && Math.abs(n - t.brut) < .1) return /\.\d\d/.test(n) && Math.abs(n - t.brut) < .0101 ? avis('Ton calcul est juste. Il reste à arrondir au dixième.') : faux('Ton calcul est presque juste, mais l’arrondi est faux. Regarde le chiffre des centièmes.');
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < .051);
+  return faux(e && e[1]);
+}
+function verifierRapports(c, cases, faux, avis) {
+  if (cases.some(x => x.length !== 2)) return avis('Complète toutes les cases. Écris un segment dans chaque case, avec deux lettres.');
+  const lus = cases.map(x => { const j = PAIRES.findIndex(p => p.some(k => meme(c.n[k], x))); return { x, j, s: j < 0 ? -1 : PAIRES[j].findIndex(k => meme(c.n[k], x)) }; });
+  const inconnu = lus.find(l => l.j < 0);
+  if (inconnu) return faux(['MB', 'NC'].some(k => meme(c.n[k], inconnu.x)) ? c.pap ? `$[${inconnu.x}]$ va d’un triangle à l’autre. Ce n’est pas un côté de l’un des deux triangles.` : `$[${inconnu.x}]$ est seulement un morceau. Ce n’est pas un côté de l’un des deux triangles.` : `$[${inconnu.x}]$ n’est pas un côté de l’un des deux triangles.`);
+  const [r1, r2, r3] = [0, 2, 4].map(i => [lus[i], lus[i + 1]]), r = [r1, r2, r3];
+  const mal = r.find(([a, b]) => a.j !== b.j || a.s === b.s);
+  if (mal) return faux(`$[${mal[0].x}]$ et $[${mal[1].x}]$ ne se correspondent pas. Dans un rapport, il faut un côté du petit triangle et le côté du grand triangle qui lui correspond.`);
+  if (r.some(([a]) => a.s !== r1[0].s)) return faux('Garde le même ordre dans les trois rapports. Écris toujours les côtés du petit triangle au numérateur.');
+  if (new Set(r.map(([a]) => a.j)).size < 3) return faux('Tu as écrit deux fois le même rapport. Il faut trois rapports différents.');
+  return { etat: 'juste' };
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'segment' ? `$[${t.a}]$` : t.type === 'rapports' ? `$${egaliteRapports(t.c)}$` : `$${num(t.a)}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    nombres utilisés (pour ne jamais donner un nombre des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const NOMS = ['ABCMN', 'ABCDE', 'RSTUV', 'EFGHK', 'KLMPR', 'DEFGH', 'OABCD', 'IJKLP'];
+const COEFS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [3, 8], [5, 8], [3, 10], [7, 10]];
+const dixieme = x => Math.round(x * 10) / 10;
+/* Un triangle ni aplati, ni presque rectangle (la figure ne doit pas tromper) */
+function belleForme(a, b, c) {
+  const angle = (x, y, z) => Math.acos((x * x + y * y - z * z) / (2 * x * y)) * 180 / Math.PI;
+  return a + b > c && a + c > b && b + c > a && [angle(a, b, c), angle(a, c, b), angle(b, c, a)].every(t => t > 34 && t < 108 && Math.abs(t - 90) > 6);
+}
+/* Longueurs au hasard, en dixièmes. ecart : écart entre les deux rapports quand les droites ne sont pas parallèles.
+   pap : papillon (vrai), triangles emboîtés (faux) ou l'un des deux (non précisé). */
+function tirerConf({ u = 'cm', facteur = 1, ecart = 0, pap = chance(.6) } = {}) {
+  for (;;) {
+    const [p, q] = pick(COEFS), pas = pick([1, 5, 10]), v = [0, 0, 0].map(() => pas * R(Math.ceil(40 / q / pas), Math.floor(160 / q / pas)));
+    if (!v.every(x => x > 0) || !belleForme(...v)) continue;
+    const [AB, AC, BC] = v.map(x => fix(x * q / 10 * facteur)), AM = fix(v[0] * p / 10 * facteur);
+    let AN = fix(v[1] * p / 10 * facteur);
+    if (ecart) { const d = pick([-1, 1]) * R(1, 5) / 10 * facteur; if (Math.abs(d / AC) < .018 || Math.abs(d / AC) > .06) continue; AN = fix(AN + d); }
+    const c = conf(pick(NOMS), AB, AC, BC, AM, AN, pap, u), t = Object.values(c.L);
+    if (new Set(t).size < 8 || AM < 1 * facteur || AN < 1 * facteur || c.L.MB < 1 * facteur || c.L.NC < 1 * facteur) continue;
+    return c;
+  }
+}
+const valeurs = (c, cles) => cles.map(k => c.L[k]);
+
+/* Questions qui reviennent souvent */
+const qRapports = (c, aide) => Qr('Complète l’égalité donnée par le théorème de Thalès.', c, { pre: aide,
+  aide: `Les côtés du petit triangle $${c.n.AMN}$ sont au numérateur. Écris au dénominateur le côté du grand triangle $${c.n.ABC}$ qui correspond.${c.pap ? ` Deux côtés qui passent par $${c.n.A}$ se correspondent s’ils sont sur la même droite.` : ''}`,
+  pourquoi: `Les côtés du petit triangle $${c.n.AMN}$ sont au numérateur. Les côtés du grand triangle $${c.n.ABC}$ sont au dénominateur.` });
+const qChoixRapports = (c, k, i) => {
+  const e = (a, b) => `$${rap(c, Math.min(a, b))} = ${rap(c, Math.max(a, b))}$`, j = calcul(c, k, i).j;
+  return Qc(`On cherche $${c.n[k]}$. Quels rapports utilise-t-on ?`, e(i, j), shuffle([e(0, 1), e(0, 2), e(1, 2)]), {
+    aide: 'Il faut un rapport dont on connaît les deux longueurs, et le rapport qui contient la longueur cherchée.',
+    pourquoi: `On connaît $${c.n[PAIRES[i][0]]}$ et $${c.n[PAIRES[i][1]]}$. On cherche $${c.n[k]}$ et on connaît $${c.n[calcul(c, k, i).autre]}$.`,
+    defaut: `Cherche les deux longueurs connues qui sont dans un même rapport. Cherche aussi le rapport qui contient $${c.n[k]}$.` });
+};
+const qCalcul = (c, k, i) => {
+  const x = calcul(c, k, i), ecrit = t => `$${c.n[k]} = ${t}$`;
+  return Qc(`On a ${x.doux}. Quel calcul donne $${c.n[k]}$ ?`, ecrit(x.bon), shuffle([x.bon, ...x.faux].map(ecrit)), {
+    aide: `C’est la règle de 3. On multiplie les deux nombres voisins de $${c.n[k]}$, puis on divise par le nombre en diagonale.`,
+    pourquoi: `$${num(c.L[x.autre])}$ et $${num(c.L[PAIRES[i][x.s]])}$ sont les voisins de $${c.n[k]}$. Le nombre en diagonale est $${num(c.L[PAIRES[i][1 - x.s]])}$.`, defaut: `Repère les deux voisins de $${c.n[k]}$, puis le nombre en diagonale.` });
+};
+function qLongueur(c, k, i, o = {}) {
+  const x = calcul(c, k, i);
+  return Qn(`Combien mesure $[${c.n[k]}]$ ?`, o.approche ? dixieme(x.brut) : x.brut, c.u, { ...(o.approche ? { brut: x.brut } : {}),
+    erreurs: [...(o.erreurs || []), [x.inverse, x.s ? `Le côté $[${c.n[k]}]$ est dans le grand triangle. Il doit être plus long que $[${c.n[x.autre]}]$.` : `Le côté $[${c.n[k]}]$ est dans le petit triangle. Il doit être plus court que $[${c.n[x.autre]}]$.`]],
+    aide: `Effectue le calcul à la calculatrice.${o.approche ? ' Arrondis au dixième.' : ''}`, pourquoi: `$${c.n[k]} = ${x.bon}$, donc $${c.n[k]} ${o.approche ? '≈' : '='} ${num(o.approche ? dixieme(x.brut) : x.brut)}$ ${c.u}.`,
+    defaut: 'Écris l’égalité des rapports, remplace par les longueurs connues, puis utilise la règle de 3.' });
+}
+
+/* ---------- 1. Repérer ---------- */
+const qSommet = c => Qc('Quel est le sommet commun aux deux triangles ?', `Le point $${c.n.A}$`, ['A', 'B', 'C', 'M', 'N'].map(k => c.n[k]).sort().map(p => `Le point $${p}$`), {
+  aide: c.pap ? 'C’est le point où se coupent les deux droites qui ne sont pas parallèles.' : 'C’est le point où se coupent les deux côtés qui portent les autres points.', pourquoi: `$${c.n.A}$ est un sommet du triangle $${c.n.AMN}$ et du triangle $${c.n.ABC}$.`, defaut: `Le sommet commun est dans les deux noms, $${c.n.AMN}$ et $${c.n.ABC}$.` });
+function qVaAvec(c, k) {
+  const p = PAIRES.find(p => p.includes(k)), petit = p[0] === k, a = p[1 - p.indexOf(k)], sur = k.includes('A'), autre = petit ? c.n.ABC : c.n.AMN;
+  const entier = { AM: 'MB', AB: 'MB', AN: 'NC', AC: 'NC' }[k], cote = { AM: 'AC', AN: 'AB', AB: 'AN', AC: 'AM' }[k];
+  return Qs(`Quel côté du ${petit ? 'grand' : 'petit'} triangle $${autre}$ correspond à $[${c.n[k]}]$ ?`, c.n[a], {
+    erreurs: [...(sur ? [[c.n[entier], c.pap ? `$[${c.n[entier]}]$ va d’un triangle à l’autre. Ce n’est pas un côté du triangle $${autre}$.` : `$[${c.n[entier]}]$ est seulement un morceau. Ce n’est pas un côté du triangle $${autre}$.`],
+      [c.n[cote], `$[${c.n[k]}]$ et $[${c.n[cote]}]$ ne sont pas sur la même droite.`]] : []), [c.n[k], `Il faut un côté de l’autre triangle, le triangle $${autre}$.`]],
+    aide: sur ? c.pap ? `Suis la droite $(${c.n[entier]})$. Traverse le sommet commun $${c.n.A}$.` : `Pars du sommet commun $${c.n.A}$ et suis la même demi-droite.` : 'Les deux droites parallèles portent deux côtés qui se correspondent.',
+    pourquoi: sur ? `$[${c.n[k]}]$ et $[${c.n[a]}]$ passent par $${c.n.A}$ et sont sur la même droite.` : `$[${c.n[k]}]$ et $[${c.n[a]}]$ sont sur les deux droites parallèles.`,
+    defaut: sur ? `Le côté cherché passe par $${c.n.A}$ et il est sur la même droite que $[${c.n[k]}]$.` : `Le côté cherché est sur la droite parallèle à $(${c.n[k]})$.` });
+}
+const enonceRepere = c => `<p>${position(c)} ${paralleles(c)}</p>`;
+function exoCotes(ex) {
+  const c = ex ? conf('ABCMN', 9, 8, 7, 5.4, 4.8, true) : tirerConf({ pap: chance(.8) }), t = ex ? [0, 0, 0] : [R(0, 1), R(0, 1), R(0, 1)];
+  const cles = PAIRES.map((p, i) => p[t[i]]), qs = cles.map(k => qVaAvec(c, k));
+  return { cle: [Object.values(c.n).join(''), ...cles], enonce: enonceRepere(c) + figure(c, {}, { fixe: ex }),
+    etapes: [qSommet(c), ...qs], seul: [qSommet(c), ...qs], copie: [`Le sommet commun est $${c.n.A}$.`, ...PAIRES.map(p => `$[${c.n[p[0]]}]$ correspond à $[${c.n[p[1]]}]$.`)] };
+}
+function exoRapports(ex) {
+  const c = ex ? conf('EFGHK', 10, 9, 11, 4, 3.6, true) : tirerConf();
+  return { cle: [c.n.ABC + c.n.MN + c.pap], enonce: enonceRepere(c) + figure(c, {}, { fixe: ex }),
+    etapes: [...['AM', 'AN', 'MN'].map(k => qVaAvec(c, k)), { ...qRapports(c, false), aide: 'Écris les côtés du petit triangle au numérateur et les côtés du grand triangle au dénominateur.' }],
+    seul: [qRapports(c, false)], copie: [...jeSais(c), thales(c)[0], box(`$${egaliteRapports(c)}$`)] };
+}
+const PEUT = ['Oui, on peut l’utiliser.', 'Non, des points ne sont pas alignés.', 'Non, on ne sait pas si les droites sont parallèles.'];
+let dernierCas = -1;
+function exoPeutOn(ex) {
+  let cas = ex ? 4 : R(0, 4);
+  if (!ex) { if (cas === dernierCas) cas = (cas + 1) % 5; dernierCas = cas; }
+  /* 0 : parallèles données ; 1 : deux perpendiculaires ; 2 : parallélisme inconnu ; 3 : A, N et C ne sont pas alignés ; 4 : angles alternes-internes */
+  let c;
+  if (ex) c = conf('ABCDE', 10, 9, 8, 6, 5.4, true);
+  else if (cas === 1) c = conf(pick(NOMS), 8, 10, 6, ...pick([[4.8, 6], [4, 5], [5.6, 7]]), chance(.6));
+  else c = tirerConf({ ecart: cas === 2, ...(cas === 4 ? { pap: true } : {}) });
+  const n = c.n, surOK = c.pap ? `Les droites $(${n.MB})$ et $(${n.NC})$ se coupent en $${n.A}$.` : `$${n.M}$ est sur $[${n.AB}]$ et $${n.N}$ est sur $[${n.AC}]$.`, angles = `$^${n.ABC}^$ et $^${n.AMN}^$`;
+  const texte = [`${position(c)} ${paralleles(c)}`, `${position(c)} Les droites ${droites(c)} sont perpendiculaires à $(${n.AB})$.`, `${position(c)} On donne ${donnees(c, ['AM', 'AN'])}.`,
+    `${c.pap ? `Les points ${listes(c)[0]} sont alignés.` : `Dans le triangle $${n.ABC}$, le point $${n.M}$ est sur $[${n.AB}]$.`} Le point $${n.N}$ est placé comme sur la figure. ${paralleles(c)}`,
+    `${position(c)} Les angles ${angles} ont la même mesure.`][cas];
+  const fig = figure(c, cas === 2 ? { AM: 1, AN: 1 } : {}, { fixe: ex, droit: cas === 1, dedans: cas === 3, neutre: cas === 1 || cas === 4, arcs: cas === 4 ? 'B' : '',
+    legende: ['Les droites rouges sont parallèles.', 'Les deux angles droits sont codés sur la figure.', '', 'Les droites rouges sont parallèles.', 'Les deux angles égaux sont codés sur la figure.'][cas] });
+  const o1 = ['Oui.', `Non, les points $${n.A}$, $${n.N}$ et $${n.C}$ ne sont pas alignés.`], o2 = ['Oui, l’énoncé permet de l’affirmer.', 'Non, l’énoncé ne le dit pas.'], fin = [0, 0, 2, 1, 0][cas];
+  const raison = [`Les droites ${droites(c)} sont parallèles.`, `Les droites ${droites(c)} sont perpendiculaires à $(${n.AB})$, donc elles sont parallèles.`, '', '', `Les angles ${angles} sont alternes-internes et ils ont la même mesure. Les droites ${droites(c)} sont donc parallèles.`][cas];
+  const etapes = [Qc(`Les points ${listes(c)[0]} d’une part et ${listes(c)[1]} d’autre part sont-ils alignés ?`, o1[cas === 3 ? 1 : 0], o1, { aide: 'Lis l’énoncé et regarde la figure.', pourquoi: cas === 3 ? `Sur la figure, $${n.N}$ n’est pas sur la droite $(${n.AC})$.` : surOK }),
+    Qc(`Sait-on que les droites ${droites(c)} sont parallèles ?`, o2[cas === 2 ? 1 : 0], o2, { aide: 'Une figure ne suffit pas. Il faut que l’énoncé le dise ou permette de le prouver.', pourquoi: ['L’énoncé dit que les droites sont parallèles.', 'Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.', 'L’énoncé donne deux longueurs, mais il ne parle pas de droites parallèles.', 'L’énoncé dit que les droites sont parallèles.', `Ces deux angles sont alternes-internes. S’ils ont la même mesure, alors les droites ${droites(c)} sont parallèles.`][cas],
+      defaut: cas === 1 ? `Les deux droites sont perpendiculaires à $(${n.AB})$. Que peut-on en déduire ?` : cas === 4 ? 'Regarde les deux angles codés. Ce sont des angles alternes-internes. Que peut-on en déduire ?' : 'Relis l’énoncé. Ne te fie pas seulement à la figure.' }),
+    Qc('Peut-on utiliser le théorème de Thalès ?', PEUT[fin], PEUT, { aide: 'Il faut les deux conditions en même temps.', pourquoi: ['Les deux conditions sont vérifiées.', 'Il faut des points alignés sur deux droites sécantes.', 'Il faut être sûr que les droites sont parallèles.'][fin], defaut: 'Il faut des points alignés sur deux droites sécantes, et deux droites parallèles.' })];
+  return { cle: [n.ABC, cas], enonce: `<p>${texte}</p>${fig}<p>Peut-on utiliser le théorème de Thalès ?</p>`, etapes, seul: etapes,
+    copie: fin === 0 ? [surOK, raison, box('On peut utiliser le théorème de Thalès.')] : fin === 2 ? [`On ne sait pas si les droites ${droites(c)} sont parallèles.`, box('On ne peut pas utiliser le théorème de Thalès.')]
+      : [`Les points $${n.A}$, $${n.N}$ et $${n.C}$ ne sont pas alignés.`, box('On ne peut pas utiliser le théorème de Thalès.')] };
+}
+
+/* ---------- 2. Calculer ---------- */
+/* k : longueur cherchée, i : paire connue, plus : longueur donnée en trop */
+function exoLongueur(c, k, i, o = {}) {
+  const x = calcul(c, k, i), tri = [0, 1, 2].find(z => z !== i && z !== x.j), cles = [...PAIRES[i], x.autre, ...(o.plus ? [PAIRES[tri][o.plus - 1]] : [])];
+  const montre = Object.fromEntries([...cles.map(z => [z, 1]), [k, '?']]);
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, cles)}. Calcule $${c.n[k]}$.${o.approche ? ' Donne la réponse arrondie au dixième.' : ''}</p>${figure(c, montre, { fixe: o.fixe })}`,
+    etapes: [qRapports(c, true), qChoixRapports(c, k, i), qCalcul(c, k, i), qLongueur(c, k, i, o)],
+    seul: [qRapports(c, false), qLongueur(c, k, i, o)], copie: [...jeSais(c), ...thales(c), ...copieCalcul(c, k, i, o.approche)] };
+}
+function tirerCherche() { const j = R(0, 2), i = pick([0, 1, 2].filter(z => z !== j)); return [PAIRES[j][R(0, 1)], i]; }
+const exoEmboites = ex => ex ? exoLongueur(conf('ABCMN', 7, 10, 9, 2.8, 4), 'AN', 0, { fixe: true }) : exoLongueur(tirerConf({ pap: false }), ...tirerCherche(), { plus: R(0, 2) });
+const exoPapillon = ex => ex ? exoLongueur(conf('RSTUV', 8, 10, 12, 6, 7.5, true), 'BC', 0, { fixe: true }) : exoLongueur(tirerConf({ pap: true }), ...tirerCherche(), { plus: R(0, 2) });
+/* Deux longueurs cherchées : la paire i est connue, et une longueur dans chacune des deux autres paires */
+function exoDeux(ex) {
+  const c = ex ? conf('ABCDE', 12, 9, 10.5, 8, 6, true) : tirerConf(), i = ex ? 0 : pick([0, 0, 1, 2]), ks = [0, 1, 2].filter(z => z !== i).map((j, r) => PAIRES[j][ex ? r : R(0, 1)]);
+  const cles = [...PAIRES[i], ...ks.map(k => calcul(c, k, i).autre)], suite = ks.map(k => copieCalcul(c, k, i));
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, cles)}. Calcule $${c.n[ks[0]]}$ et $${c.n[ks[1]]}$.</p>${figure(c, Object.fromEntries([...cles.map(z => [z, 1]), ...ks.map(k => [k, '?'])]), { fixe: ex })}`,
+    etapes: [qRapports(c, true), ...ks.flatMap(k => [qCalcul(c, k, i), qLongueur(c, k, i)])], seul: ks.map(k => qLongueur(c, k, i)), copie: [...jeSais(c), ...thales(c), ...suite[0], ...suite[1]] };
+}
+function exoArrondi(ex) {
+  if (ex) return exoLongueur(conf('ABCDE', 7, 9, 8, 3, 27 / 7, true), 'MN', 0, { fixe: true, approche: true });
+  for (;;) {
+    const v = [0, 0, 0].map(() => R(50, 140) / 10), m = dixieme(v[0] * R(35, 75) / 100);
+    if (!belleForme(...v)) continue;
+    const c = conf(pick(NOMS), ...v, m, v[1] * m / v[0], chance(.6)), [j, s] = pick([[1, 0], [2, 0], [1, 1], [2, 1]]);
+    if (s) { const k = PAIRES[j][0]; c.L[k] = dixieme(c.L[k]); c.L[PAIRES[j][1]] = c.L[k] * v[0] / m; }
+    const b = calcul(c, PAIRES[j][s], 0).brut, reste = b * 10 % 1;
+    if (new Set([v[0], m, c.L[PAIRES[j][0]], c.L[PAIRES[j][1]]].map(num)).size < 4 || Math.abs(reste - .5) < .06 || reste < .06 || reste > .94) continue;
+    return exoLongueur(c, PAIRES[j][s], 0, { approche: true });
+  }
+}
+
+/* ---------- 3. Équations ---------- */
+/* Équation « haut » : E/a = b/c. Équation « bas » : a/E = b/c. E = p x + q. inverse : les deux membres sont échangés. */
+function equation(haut, p, q, a, b, c, inverse = false) {
+  const px = p === 1 ? 'x' : p + 'x', E = q ? `${px} ${q > 0 ? '+' : '-'} ${num(Math.abs(q))}` : px, F = q ? `(${E})` : px, x = v => num(v);
+  const gauche = haut ? `‹${E}/${x(a)}›` : `‹${x(a)}/${E}›`, droite = frN(b, c), [k, m, n] = haut ? [c, a, b] : [b, a, c], P = fix(m * n), V = fix(P / k), sol = fix((V - q) / p);
+  const devant = q ? `${x(k)}${F}` : p === 1 ? `${x(k)}x` : `${x(k)} * ${px}`, ligne = (g, d) => `$${g} = ${d}$`, z = q > 0 ? `- ${x(q)}` : `+ ${x(-q)}`;
+  const [autre1, autre2] = haut ? [[a, b, c], [b, a, c]] : [[a, b, c], [c, a, b]], produit = (u, v, w) => ligne(`${x(u)} * ${F}`, `${x(v)} * ${x(w)}`);
+  const texte = inverse ? ligne(droite, gauche) : ligne(gauche, droite), bon = produit(k, m, n);
+  const suite = [ligne(devant, x(P)), ligne(`‹${devant}/~${x(k)}~›`, `‹${x(P)}/~${x(k)}~›`), ...(q ? [ligne(E, x(V)), ligne(`${E} ~${z}~`, `${x(V)} ~${z}~`)] : []), ...(q && p > 1 ? [ligne(px, x(V - q))] : []), ...(p > 1 ? [ligne(`‹${px}/~${p}~›`, `‹${x(V - q)}/~${p}~›`)] : [])];
+  const qEgal = Qc(`Quelle égalité de produits obtient-on avec ${texte} ?`, bon, shuffle([bon, produit(...autre1), produit(...autre2)]), { aide: `On multiplie en diagonale. $${E}$ est multiplié par le nombre qui est en diagonale.`, pourquoi: `$${E}$ et $${x(k)}$ sont en diagonale. $${x(m)}$ et $${x(n)}$ sont sur l’autre diagonale.`, defaut: `Repère le nombre qui est en diagonale de $${E}$.` });
+  const qBloc = Qn(`Combien vaut $${E}$ ?`, V, '', { aide: `Calcule d’abord $${x(m)} * ${x(n)}$, puis divise les deux membres par $${x(k)}$.`, erreurs: [[P, `C’est la valeur de $${devant}$. Il reste à diviser par $${x(k)}$.`]], pourquoi: `$${devant} = ${x(P)}$. On divise les deux membres par $${x(k)}$, donc $${E} = ${x(V)}$.`, defaut: 'Écris l’égalité des produits, puis fais une division.' });
+  const qX = Qn('Combien vaut $x$ ?', sol, '', q ? { aide: `On a $${E} = ${x(V)}$. ${q > 0 ? `Soustrais $${x(q)}$` : `Ajoute $${x(-q)}$`} aux deux membres${p > 1 ? `, puis divise par $${p}$` : ''}.`, erreurs: [[V, `C’est la valeur de $${E}$. On cherche $x$.`], [(V + q) / p, q > 0 ? 'Il faut soustraire le même nombre aux deux membres.' : 'Il faut ajouter le même nombre aux deux membres.']],
+    pourquoi: `$${E} = ${x(V)}$, donc $${px} = ${x(V)} ${z} = ${x(V - q)}$${p > 1 ? ` et $x = ‹${x(V - q)}/${p}› = ${x(sol)}$` : ''}.`, defaut: `Trouve d’abord la valeur de $${E}$, puis calcule $x$.` }
+    : { aide: `Calcule $${x(m)} * ${x(n)}$, puis divise les deux membres par $${x(k)}$.`, erreurs: [[P, `C’est la valeur de $${devant}$. Il reste à diviser par $${x(k)}$.`]], pourquoi: `$${devant} = ${x(P)}$, donc $x = ‹${x(P)}/${x(k)}› = ${x(sol)}$.`, defaut: 'Écris l’égalité des produits, puis fais une division.' });
+  return { texte, sol, V, E, qEgal, qBloc, qX, copie: [texte, bon, ...suite, box(ligne('x', x(sol)))] };
+}
+const cleEq = (a, b, c) => 'eq ' + [a, b, c].join(' ');
+function exoEquation(ex, haut, expression) {
+  let v;
+  if (ex) v = expression ? [true, 1, -2, 10, 9, 6] : haut ? [true, 1, 0, 9, 5, 6] : [false, 1, 0, 7, 2, 5];
+  else for (;;) {
+    const h = expression ? chance(.5) : haut, p = expression ? pick([1, 1, 2, 3]) : 1, q = expression ? pick([-1, 1]) * R(1, 9) : 0, [a, b, c] = [R(2, 15), R(2, 12), R(2, 12)], V = h ? a * b / c : a * c / b, s = (V - q) / p;
+    if (new Set([a, b, c]).size < 3 || a % c === 0 && h || fix(V * 10) % 1 || fix(s * 10) % 1 || s < 1 || s > 40 || V < 1.5 || p > 1 && s % 1) continue;
+    v = [h, p, q, a, b, c, chance(.3)]; break;
+  }
+  const e = equation(...v), qs = expression ? [e.qEgal, e.qBloc, e.qX] : [e.qEgal, e.qX];
+  return { cle: [cleEq(...v.slice(3, 6)), v[2]], enonce: `<p>Résous l’équation.</p><p class="expression">${e.texte}</p>`, etapes: qs, seul: expression ? qs.slice(1) : qs, copie: e.copie };
+}
+/* Dans une figure : AB est une expression de x */
+function exoEquationFigure(ex) {
+  const c = ex ? conf('ABCMN', 12.5, 10, 9, 5, 4) : tirerConf(), n = c.n, L = c.L, X = '<tspan class="ital">x</tspan>';
+  const q = c.pap ? R(1, Math.max(1, Math.floor(L.AB) - 1)) : L.AM, e = equation(false, 1, q, L.AM, L.AN, L.AC), E = `x + ${num(q)}`;
+  const opt = [`$${n.AB} = x + ${num(q)}$`, `$${n.AB} = x - ${num(q)}$`, `$${n.AB} = ${num(q)}x$`], connu = ['AM', 'AN', 'AC'], bonne = `$‹${num(L.AM)}/${E}› = ${rapN(c, 1)}$`;
+  const qAB = Qc(`Exprime $${n.AB}$ en fonction de $x$.`, opt[0], shuffle(opt), { aide: `$${n.M}$ est sur $[${n.AB}]$. Ajoute les deux morceaux.`, pourquoi: `$${n.AB} = ${n.MB} + ${n.AM} = x + ${num(q)}$.`, defaut: `$[${n.AB}]$ est formé des morceaux $[${n.AM}]$ et $[${n.MB}]$.` });
+  const qEq = Qc('Quelle équation obtient-on avec le théorème de Thalès ?', bonne, shuffle([bonne, `$‹${num(L.AM)}/${E}› = ${frN(L.AC, L.AN)}$`, c.pap ? `$‹${num(L.AM)}/${num(L.AC)}› = ‹${num(L.AN)}/x›$` : `$‹${num(L.AM)}/x› = ${rapN(c, 1)}$`]), { aide: `Écris $${rap(c, 0)} = ${rap(c, 1)}$, puis remplace chaque longueur.`, pourquoi: `$${rap(c, 0)} = ${rap(c, 1)}$ et $${n.AB} = ${E}$.`, defaut: `Le côté $[${n.AB}]$ est au dénominateur du premier rapport. Sa longueur est $${E}$.` });
+  const debut = c.pap ? [] : [qAB];
+  return { cle: valeurs(c, connu), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, connu)}. ${c.pap ? `La longueur $${n.AB}$, en centimètres, est égale à $${E}$.` : `On note $x$ la longueur $${n.MB}$, en centimètres.`} Calcule $x$.</p>${figure(c, { AM: 1, AN: 1, AC: 1, ...(c.pap ? { AB: `${X} + ${num(q)}` } : { MB: X }) }, { fixe: ex })}`,
+    etapes: [...debut, qEq, e.qEgal, e.qBloc, e.qX], seul: [qEq, e.qX], copie: [...(c.pap ? [] : [`$${n.AB} = x + ${num(q)}$`]), ...jeSais(c), ...thales(c), `D’où : ${e.copie[0]}`, ...e.copie.slice(1), ...(c.pap ? [] : [`$${n.MB} = ${num(L.MB)}$ cm`])] };
+}
+
+/* ---------- 4. Avec un morceau ---------- */
+/* Calcul de AB : AM + MB dans des triangles emboîtés, BM − AM dans un papillon */
+const operationAB = c => c.pap ? `${num(c.L.MB)} - ${num(c.L.AM)}` : `${num(c.L.AM)} + ${num(c.L.MB)}`;
+const ligneAB = c => `$${c.n.AB} = ${operationAB(c)} = ${num(c.L.AB)}$ ${c.u}`;
+const qAB = c => Qn(`Combien mesure le côté $[${c.n.AB}]$ ?`, c.L.AB, c.u, { aide: c.pap ? `$${c.n.A}$ est sur $[${c.n.MB}]$. On enlève $${c.n.AM}$ à $${c.n.MB}$.` : `$${c.n.M}$ est sur $[${c.n.AB}]$. On ajoute les deux morceaux.`,
+  erreurs: [c.pap ? [c.L.MB + c.L.AM, `$[${c.n.MB}]$ est la longueur d’un bout à l’autre. Il faut soustraire.`] : [Math.abs(c.L.AM - c.L.MB), 'Il faut ajouter les deux morceaux, et non les soustraire.']],
+  pourquoi: `${ligneAB(c)}.`, defaut: c.pap ? `Calcule $${c.n.MB} - ${c.n.AM}$.` : `Ajoute $${c.n.AM}$ et $${c.n.MB}$.` });
+/* Calcul de NC : AC − AN dans des triangles emboîtés, AC + AN dans un papillon */
+const operationNC = c => `${num(c.L.AC)} ${c.pap ? '+' : '-'} ${num(c.L.AN)}`;
+const qNC = c => Qn(`Combien mesure $[${c.n.NC}]$ ?`, c.L.NC, c.u, { aide: c.pap ? `$${c.n.A}$ est sur $[${c.n.NC}]$. On ajoute $${c.n.AC}$ et $${c.n.AN}$.` : `$${c.n.N}$ est sur $[${c.n.AC}]$. On enlève $${c.n.AN}$ à $${c.n.AC}$.`,
+  erreurs: [[c.L.AN, `C’est la longueur $${c.n.AN}$. On cherche $${c.n.NC}$.`], [c.L.AC, `C’est la longueur $${c.n.AC}$. On cherche $${c.n.NC}$.`], [Math.abs(c.pap ? c.L.AC - c.L.AN : c.L.AC + c.L.AN), c.pap ? `$[${c.n.NC}]$ va d’un bout à l’autre du papillon. Il faut ajouter.` : `$[${c.n.NC}]$ est seulement un morceau de $[${c.n.AC}]$. Il faut soustraire.`]],
+  pourquoi: `$${c.n.NC} = ${operationNC(c)} = ${num(c.L.NC)}$ ${c.u}.`, defaut: `Calcule $${c.n.AC} ${c.pap ? '+' : '-'} ${c.n.AN}$.` });
+/* Résultat faux obtenu avec [MB] à la place du côté [AB] */
+function pieger(c, k) { const x = calcul(c, k, 0), v = c.L; return x.s ? v[x.autre] * v.MB / v.AM : v[x.autre] * v.AM / v.MB; }
+const erreurAB = (c, k) => ({ erreurs: [[pieger(c, k), `Tu as utilisé $[${c.n.MB}]$. Il faut utiliser le côté $[${c.n.AB}]$ du grand triangle.`]] });
+function exoTrouverAB(c, k, fixe) {
+  const x = calcul(c, k, 0), cles = ['AM', 'MB', x.autre], o = erreurAB(c, k);
+  return { cle: valeurs(c, [...cles, 'AB']), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, cles)}. Calcule $${c.n[k]}$.</p>${figure(c, { AM: 1, MB: 1, [x.autre]: 1, [k]: '?' }, { fixe })}`,
+    etapes: [qAB(c), qRapports(c, true), qCalcul(c, k, 0), qLongueur(c, k, 0, o)], seul: [qAB(c), qLongueur(c, k, 0, o)],
+    copie: [ligneAB(c), ...jeSais(c), ...thales(c), ...copieCalcul(c, k, 0)] };
+}
+function exoTrouverNC(c, k, fixe) {
+  const x = calcul(c, k, 0), n = c.n, L = c.L, opt = [`$[${n[k]}]$`, `$[${n.NC}]$`], cles = ['AM', 'AB', x.autre];
+  const etapes = [Qc('Quel segment peut-on calculer d’abord avec le théorème de Thalès ?', opt[0], opt, { aide: 'Les rapports du théorème contiennent seulement des côtés des deux triangles.', pourquoi: `$[${n.NC}]$ n’est pas un côté de l’un des deux triangles. On calcule d’abord $${n[k]}$, puis on fera une ${c.pap ? 'addition' : 'soustraction'}.`, defaut: `$[${n.NC}]$ n’est pas dans les trois rapports.` }),
+    qCalcul(c, k, 0), qLongueur(c, k, 0), qNC(c)];
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, cles)}. Calcule $${n.NC}$.</p>${figure(c, { AM: 1, AB: 1, [x.autre]: 1, NC: '?' }, { fixe })}`,
+    etapes, seul: etapes.slice(2), copie: [...jeSais(c), ...thales(c), ...copieNC(c, k)] };
+}
+const copieNC = (c, k) => [...copieCalcul(c, k, 0).slice(0, 2), `$${c.n[k]} = ${num(c.L[k])}$ ${c.u}`, `$${c.n.NC} = ${operationNC(c)}$`, box(`$${c.n.NC} = ${num(c.L.NC)}$ ${c.u}`)];
+function exoMorceau(ex, pap) {
+  if (ex) return exoTrouverAB(pap ? conf('KLMPR', 12, 10, 11, 9, 7.5, true) : conf('ABCMN', 8, 10, 12, 6, 7.5), pap ? 'AN' : 'MN', true);
+  const c = tirerConf({ pap });
+  return chance(.5) ? exoTrouverAB(c, pick(['AN', 'AC', 'MN', 'BC'])) : exoTrouverNC(c, pick(['AN', 'AC']));
+}
+const copieEleve = lignes => `<blockquote>${lignes.map(l => `<p>${l}</p>`).join('')}</blockquote>`;
+let derniereErreur = -1;
+function autreErreur(n) { let e = R(0, n - 1); if (e === derniereErreur) e = (e + 1) % n; return derniereErreur = e; }
+function exoCopieCalcul(ex) {
+  const type = ex ? 2 : autreErreur(4), qui = ex ? 'Sami' : pick(PRENOMS);
+  /* 0 : un morceau ; 1 : l'ordre ; 2 : côtés qui ne se correspondent pas (papillon) ; 3 : question oubliée */
+  const c = ex ? conf('ABCMN', 10, 8, 7, 5, 4, true) : tirerConf(type === 0 ? { pap: false } : type === 2 ? { pap: true } : {});
+  const n = c.n, L = c.L, tous = [`${qui} a utilisé un morceau à la place d’un côté entier.`, `${qui} n’a pas gardé le même ordre dans les deux rapports.`, `${qui} a mis ensemble des côtés qui ne sont pas sur la même droite.`, `${qui} n’a pas répondu à la question posée.`];
+  const cles = type === 0 ? ['AM', 'MB', 'BC'] : ['AM', 'AB', 'AC'], k = type === 0 ? 'MN' : 'AN', but = type === 3 ? 'NC' : k;
+  const v = [L.BC * L.AM / L.MB, L.AC * L.AB / L.AM, L.AB * L.AM / L.AC, 0][type], approx = Math.abs(v * 10 - Math.round(v * 10)) > 1e-6, fausse = `$${n[k]} ${approx ? '≈' : '='} ${num(dixieme(v))}$ ${c.u}`;
+  const lignes = [[`$‹${n.AM}/${n.MB}› = ‹${n.MN}/${n.BC}›$`, `$‹${num(L.AM)}/${num(L.MB)}› = ‹${n.MN}/${num(L.BC)}›$`, fausse],
+    [`$‹${n.AM}/${n.AB}› = ‹${n.AC}/${n.AN}›$`, `$‹${num(L.AM)}/${num(L.AB)}› = ‹${num(L.AC)}/${n.AN}›$`, fausse],
+    [`$‹${n.AM}/${n.AC}› = ‹${n.AN}/${n.AB}›$`, `$‹${num(L.AM)}/${num(L.AC)}› = ‹${n.AN}/${num(L.AB)}›$`, fausse],
+    [`$${rap(c, 0)} = ${rap(c, 1)}$`, calcul(c, 'AN', 0).doux, `$${n.AN} = ${num(L.AN)}$ ${c.u}`, `Donc $${n.NC} = ${num(L.AN)}$ ${c.u}.`]][type];
+  const corr = [...(type === 0 ? [ligneAB(c)] : []), ...jeSais(c), ...thales(c), ...(type === 3 ? copieNC(c, 'AN') : copieCalcul(c, k, 0))];
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, tous[type], shuffle(tous), { aide: 'Regarde les segments écrits dans les rapports, puis relis la question.', pourquoi: [`$[${n.MB}]$ n’est pas un côté du grand triangle. Il faut utiliser $[${n.AB}]$.`, 'Au numérateur, il y a un côté du petit triangle dans le premier rapport et un côté du grand triangle dans le deuxième.', `$[${n.AM}]$ et $[${n.AC}]$ ne sont pas sur la même droite. $[${n.AM}]$ correspond à $[${n.AB}]$.`, `Le calcul de $${n.AN}$ est juste, mais on demande $${n.NC}$.`][type], defaut: 'Compare chaque segment avec les côtés des deux triangles. Relis aussi la question.' }),
+    ...(type === 0 ? [qAB(c)] : []),
+    type === 3 ? { ...qNC(c), q: `Quelle est la bonne valeur de $${n.NC}$ ?` } : { ...qLongueur(c, k, 0, { erreurs: [[dixieme(v), `C’est la réponse ${de(qui)}. Elle est fausse.`]] }), q: `Quelle est la bonne valeur de $${n[k]}$ ?` }];
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, cles)}. On demande de calculer $${n[but]}$.</p>${figure(c, { ...Object.fromEntries(cles.map(z => [z, 1])), [but]: '?' }, { fixe: ex })}<p>Voici la copie ${de(qui)}. Elle contient une erreur.</p>${copieEleve(lignes)}`,
+    etapes, seul: [etapes[0], etapes.at(-1)], copie: corr };
+}
+
+/* ---------- 5. Parallèles ou non ? ---------- */
+const frN = (a, b) => `‹${num(a)}/${num(b)}›`;
+/* Compare a/b et c/d avec l'égalité des produits */
+function produits(a, b, c, d) {
+  const p = fix(a * d), q = fix(b * c), ok = p === q;
+  return { p, q, ok, lignes: [`$${num(a)} * ${num(d)} = ${num(p)}$`, `$${num(b)} * ${num(c)} = ${num(q)}$`],
+    qs: [Qn(`On compare $${frN(a, b)}$ et $${frN(c, d)}$. Combien vaut le produit $${num(a)} * ${num(d)}$ ?`, p, '', { aide: 'On multiplie deux nombres en diagonale.', pourquoi: `$${num(a)} * ${num(d)} = ${num(p)}$.`, defaut: 'Vérifie ton calcul.' }),
+      Qn('Combien vaut l’autre produit en diagonale ?', q, '', { aide: `On multiplie $${num(b)}$ par $${num(c)}$.`, erreurs: [[fix(a * c), 'Tu as multiplié les deux numérateurs. Il faut multiplier en diagonale.'], [fix(b * d), 'Tu as multiplié les deux dénominateurs. Il faut multiplier en diagonale.']], pourquoi: `$${num(b)} * ${num(c)} = ${num(q)}$.`, defaut: 'Multiplie les deux nombres de l’autre diagonale.' })] };
+}
+const CONCLUSIONS = ['Elles sont parallèles, d’après la réciproque du théorème de Thalès.', 'Elles sont parallèles, d’après le théorème de Thalès.', 'Elles ne sont pas parallèles, d’après la contraposée du théorème de Thalès.'];
+const qConclure = c => Qc(`Que peut-on dire des droites ${droites(c)} ?`, CONCLUSIONS[c.par ? 0 : 2], CONCLUSIONS, { aide: 'Si les rapports sont égaux, on utilise la réciproque. S’ils sont différents, on utilise la contraposée.',
+  pourquoi: c.par ? 'Les rapports sont égaux et les points sont alignés dans le même ordre. La réciproque permet de prouver que les droites sont parallèles.' : 'Les rapports sont différents. La contraposée permet de prouver que les droites ne sont pas parallèles.', defaut: 'Compare d’abord les deux produits. Le théorème de Thalès sert à calculer une longueur, quand on sait déjà que les droites sont parallèles.' });
+const produitsDe = c => produits(c.L.AM, c.L.AB, c.L.AN, c.L.AC);
+const memeOrdre = c => `Les points ${listes(c)[0]} d’une part et les points ${listes(c)[1]} d’autre part sont alignés dans le même ordre.`;
+function copieParalleles(c, avant = []) {
+  const x = produitsDe(c), n = c.n;
+  return [memeOrdre(c), ...avant, `$${rap(c, 0)} = ${rapN(c, 0)}$ et $${rap(c, 1)} = ${rapN(c, 1)}$`, ...x.lignes,
+    `Les produits sont ${x.ok ? 'égaux' : 'différents'}, donc $${rap(c, 0)} ${x.ok ? '=' : '≠'} ${rap(c, 1)}$`, `La ${x.ok ? 'réciproque' : 'contraposée'} du théorème de Thalès me permet de conclure que`, box(`les droites ${droites(c)} ${x.ok ? 'sont' : 'ne sont pas'} parallèles.`)];
+}
+function qOrdre(c) {
+  const p = k => [...k].map(x => `$${c.n[x]}$`).join(', '), o = c.pap ? ['CAN', 'ACN', 'ANC'] : ['ANC', 'ACN', 'CAN'];
+  return Qc(`Les points ${listes(c)[0]} sont alignés dans cet ordre. Quels points de l’autre droite sont alignés dans le même ordre ?`, p(o[0]), shuffle(o).map(p), {
+    aide: `Le sommet commun $${c.n.A}$ garde la même place. $${c.n.M}$ correspond à $${c.n.N}$, et $${c.n.B}$ correspond à $${c.n.C}$.`, pourquoi: `$${c.n.A}$ est ${c.pap ? 'entre les deux autres points' : 'à une extrémité'} sur chaque droite. $${c.n.M}$ correspond à $${c.n.N}$, et $${c.n.B}$ correspond à $${c.n.C}$.`, defaut: 'Suis la deuxième droite sur la figure, en partant du point qui correspond.' });
+}
+const FIG_NEUTRE = { neutre: true, legende: 'La figure ne suffit pas pour savoir si les droites sont parallèles.' };
+function exoParalleles(ex) {
+  const c = ex ? conf('RSTUV', 9, 12, 10, 6, 8, true) : tirerConf({ ecart: chance(.5) }), n = c.n, bon = `$${rap(c, 0)}$ et $${rap(c, 1)}$`;
+  const opt = shuffle([bon, `$${rap(c, 0)}$ et $${rap(c, 1, 1)}$`, `$‹${n.AM}/${n.AC}›$ et $‹${n.AN}/${n.AB}›$`]), cles = ['AM', 'AB', 'AN', 'AC'];
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)}</p><p>On donne ${donnees(c, cles)}. Les droites ${droites(c)} sont-elles parallèles ?</p>${figure(c, Object.fromEntries(cles.map(k => [k, 1])), { fixe: ex, ...FIG_NEUTRE })}`,
+    etapes: [qOrdre(c), Qc('Quels rapports faut-il comparer ?', bon, opt, { aide: 'Dans chaque rapport, les deux côtés sont sur la même droite. Le côté du petit triangle est au numérateur.', pourquoi: `On compare les rapports sur les deux droites qui se coupent en $${n.A}$.`, defaut: 'Chaque rapport utilise une seule droite. On garde le même ordre dans les deux rapports.' }), ...produitsDe(c).qs, qConclure(c)],
+    seul: [...produitsDe(c).qs, qConclure(c)], copie: copieParalleles(c) };
+}
+/* mm : les longueurs AM et AN sont données en millimètres. Sinon, on donne MB à la place de AB. */
+const enMm = (c, k) => `${num(c.L[k] * 10)} mm`;
+const ligneMm = (c, k) => `$${c.n[k]} = ${num(c.L[k] * 10)}$ mm $= ${num(c.L[k])}$ cm`;
+const qMm = (c, k) => Qn(`Convertis $${c.n[k]}$ en centimètres.`, c.L[k], 'cm', { aide: '$10$ mm $= 1$ cm. On divise par $10$.', erreurs: [[c.L[k] * 100, 'Il faut diviser par $10$, et non multiplier.'], [c.L[k] * 10, 'C’est la longueur en millimètres.']], pourquoi: `${ligneMm(c, k)}.`, defaut: 'Divise la longueur en millimètres par $10$.' });
+function preuveMorceau(c, mm) {
+  const cles = ['AM', mm ? 'AB' : 'MB', 'AN', 'AC'], autre = mm ? { AM: enMm(c, 'AM'), AN: enMm(c, 'AN') } : {};
+  return { cles, autre, montre: Object.fromEntries(cles.map(k => [k, autre[k] || 1])), qs: [...(mm ? [qMm(c, 'AM'), qMm(c, 'AN')] : [qAB(c)]), ...produitsDe(c).qs, qConclure(c)], copie: copieParalleles(c, mm ? [ligneMm(c, 'AM'), ligneMm(c, 'AN')] : [ligneAB(c)]) };
+}
+function exoParallelesMorceaux(ex) {
+  const c = ex ? conf('ABCDE', 10, 11, 9, 4, 4.4, true) : tirerConf({ ecart: chance(.5) }), x = preuveMorceau(c, ex || chance(.4));
+  return { cle: valeurs(c, [...x.cles, 'AB']), enonce: `<p>${position(c)}</p><p>On donne ${donnees(c, x.cles, x.autre)}. Les droites ${droites(c)} sont-elles parallèles ?</p>${figure(c, x.montre, { fixe: ex, ...FIG_NEUTRE })}`, etapes: x.qs, seul: x.qs, copie: x.copie };
+}
+function exoCopieParalleles(ex) {
+  const type = ex ? 0 : autreErreur(3), qui = ex ? 'Jade' : pick(PRENOMS);
+  let c;
+  /* 0 : valeurs arrondies ; 1 : la figure ; 2 : un rapport renversé */
+  do c = ex ? conf('ABCMN', 9, 7, 8, 6, 4.8, true) : tirerConf({ ecart: type !== 2 }); while (type === 0 && (dixieme(c.L.AM / c.L.AB) !== dixieme(c.L.AN / c.L.AC)));
+  const n = c.n, L = c.L, cles = ['AM', 'AB', 'AN', 'AC'], x = produitsDe(c);
+  const faux = [`${qui} a comparé des valeurs arrondies.`, `${qui} s’est servi seulement de la figure.`, `${qui} n’a pas gardé le même ordre dans les deux rapports.`];
+  const app = (a, b) => { const v = a / b, r = dixieme(v); return `$${frN(a, b)} ${Math.abs(v - r) < 1e-9 ? '=' : '≈'} ${num(r)}$`; };
+  const lignes = [[app(L.AM, L.AB), app(L.AN, L.AC), `Les rapports sont égaux, donc les droites ${droites(c)} sont parallèles.`],
+    [`Sur la figure, je vois que les droites ${droites(c)} ne se coupent pas.`, 'Elles sont donc parallèles.'],
+    [`$${rap(c, 0)} = ${rapN(c, 0)}$ et $${rap(c, 1, 1)} = ${frN(L.AC, L.AN)}$`, 'Les rapports sont différents, donc les droites ne sont pas parallèles.']][type];
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, faux[type], shuffle(faux), { aide: 'Regarde comment les deux rapports sont comparés.', pourquoi: ['Deux nombres différents peuvent avoir le même arrondi. Il faut comparer les produits en diagonale.', 'Une figure ne prouve rien. Il faut comparer les deux rapports.', 'Le côté du petit triangle est au numérateur dans le premier rapport et au dénominateur dans le deuxième.'][type], defaut: 'Relis chaque ligne de la copie.' }), ...x.qs, qConclure(c)];
+  return { cle: valeurs(c, cles), enonce: `<p>${position(c)}</p><p>On donne ${donnees(c, cles)}.</p>${figure(c, Object.fromEntries(cles.map(k => [k, 1])), { fixe: ex, neutre: true, legende: '' })}<p>On demande si les droites ${droites(c)} sont parallèles. Voici la copie ${de(qui)}. Elle contient une erreur.</p>${copieEleve(lignes)}`,
+    etapes, seul: etapes, copie: copieParalleles(c) };
+}
+
+/* ---------- 6. Agrandir, réduire ---------- */
+const SENS = ['C’est un agrandissement.', 'C’est une réduction.'];
+const RAPPORTS = [.5, .2, .4, .6, .8, 1.5, 2, 2.5, 3, 1.2, 1.4];
+function exoRapport(ex) {
+  let q, k;
+  if (ex) { q = { AB: 8, AD: 6, CD: 5 }; k = 1.5; }
+  else do { k = pick(RAPPORTS); q = { AB: R(12, 40) / 2, AD: R(8, 24) / 2, CD: R(6, 24) / 2 }; }
+  while (q.CD > q.AB * .85 || q.CD < q.AB * .35 || q.AD < q.AB * .4 || q.AD > q.AB * .8 || Object.values(q).some(v => fix(v * k * 10) % 1 || v * k < 1.5 || v * k > 50) || new Set(Object.values(q).flatMap(v => [v, fix(v * k)])).size < 6);
+  const E = { AB: fix(q.AB * k), AD: fix(q.AD * k), CD: fix(q.CD * k) }, cm = v => `${num(v)} cm`;
+  const qs = [Qc(`Le quadrilatère $EFGH$ est-il un agrandissement ou une réduction de $ABCD$ ?`, SENS[k > 1 ? 0 : 1], SENS, { aide: 'Compare $AB$ et $EF$.', pourquoi: `$${num(E.AB)} ${k > 1 ? '>' : '<'} ${num(q.AB)}$. Les longueurs de $EFGH$ sont plus ${k > 1 ? 'grandes' : 'petites'} que celles de $ABCD$.`, defaut: 'Compare les longueurs des deux figures.' }),
+    Qn('Quel est le rapport $k$ qui permet de passer de $ABCD$ à $EFGH$ ?', k, '', { aide: 'On divise une longueur de la figure d’arrivée par la longueur correspondante de la figure de départ.', erreurs: [[1 / k, 'Tu as divisé dans le mauvais sens. La figure d’arrivée est $EFGH$. Sa longueur va au numérateur.'], [E.AB - q.AB, 'On ne fait pas une soustraction. Le rapport est un quotient.']], pourquoi: `$k = ‹EF/AB› = ‹${num(E.AB)}/${num(q.AB)}› = ${num(k)}$.`, defaut: 'Calcule $‹EF/AB›$.' }),
+    Qn('Combien mesure $[EH]$ ?', E.AD, 'cm', { aide: 'On passe de $ABCD$ à $EFGH$. On multiplie par $k$.', erreurs: [[q.AD / k, 'Tu as divisé par $k$. Pour aller de $ABCD$ à $EFGH$, on multiplie par $k$.'], [q.AD + E.AB - q.AB, 'On n’ajoute pas la même longueur partout. On multiplie par $k$.']], pourquoi: `$[EH]$ correspond à $[AD]$. $EH = ${num(q.AD)} * ${num(k)} = ${num(E.AD)}$ cm.`, defaut: '$[EH]$ correspond à $[AD]$. Multiplie $AD$ par $k$.' }),
+    Qn('Combien mesure $[CD]$ ?', q.CD, 'cm', { aide: 'On revient de $EFGH$ à $ABCD$. On divise par $k$.', erreurs: [[E.CD * k, 'Tu as multiplié par $k$. Pour revenir à $ABCD$, on divise par $k$.']], pourquoi: `$[GH]$ correspond à $[CD]$. $CD = ‹${num(E.CD)}/${num(k)}› = ${num(q.CD)}$ cm.`, defaut: '$[GH]$ correspond à $[CD]$. Divise $GH$ par $k$.' })];
+  return { cle: [q.AB, q.AD, E.AB, E.CD], enonce: `<p>Le quadrilatère $EFGH$ est un agrandissement ou une réduction de $ABCD$. Les points $E$, $F$, $G$ et $H$ correspondent aux points $A$, $B$, $C$ et $D$.</p><p>On donne $AB = ${num(q.AB)}$ cm, $AD = ${num(q.AD)}$ cm, $EF = ${num(E.AB)}$ cm et $GH = ${num(E.CD)}$ cm. Calcule $EH$ et $CD$.</p>${figureDeux(q, k, [cm(q.AB), cm(q.AD), '?'], [cm(E.AB), '?', cm(E.CD)])}`,
+    etapes: qs, seul: qs.slice(1), copie: [`$k = ‹EF/AB› = ‹${num(E.AB)}/${num(q.AB)}› = ${num(k)}$`, `$EH = ${num(q.AD)} * ${num(k)}$`, box(`$EH = ${num(E.AD)}$ cm`), `$CD = ‹${num(E.CD)}/${num(k)}›$`, box(`$CD = ${num(q.CD)}$ cm`)] };
+}
+const OBJETS = [['Un logo', 'du logo', 'cm'], ['Un dessin', 'du dessin', 'cm'], ['Une affiche', 'de l’affiche', 'cm'], ['Un plan de jardin', 'du plan', 'cm'], ['Un triangle', 'du triangle', 'cm']];
+const qCarre = k => Qn(`Les longueurs sont multipliées par $${num(k)}$. Par combien l’aire est-elle multipliée ?`, k * k, '', { aide: 'Une aire a deux dimensions. On multiplie deux fois par $k$, donc par $k²$.', erreurs: [[k, 'Ce nombre multiplie les longueurs. L’aire est multipliée par $k²$.'], [2 * k, `$k²$ n’est pas le double de $k$. C’est $k * k$.`]], pourquoi: `$k² = ${num(k)}² = ${num(k)} * ${num(k)} = ${num(k * k)}$.`, defaut: `Calcule $${num(k)} * ${num(k)}$.` });
+function exoAire(ex) {
+  const o = ex ? OBJETS[0] : pick(OBJETS), inverse = !ex && chance(.4);
+  let k, S;
+  if (ex) { k = 3; S = 8; } else do { k = pick([2, 3, 1.5, 2.5, 5, 10, .5, .4, .2, 1.2, .1]); S = R(3, 90) * (k < 1 ? 10 : 1); } while (fix(S * k * k * 10) % 1 || S * k * k < 1);
+  const T = fix(S * k * k), [connu, cherche] = inverse ? [T, S] : [S, T], quoi = k > 1 ? 'agrandi' : 'réduit', e = /^Une/.test(o[0]) ? 'e' : '';
+  const qA = Qn(inverse ? `Quelle était l’aire ${o[1]} au départ ?` : `Quelle est la nouvelle aire ${o[1]} ?`, cherche, 'cm²', { aide: inverse ? 'On revient à la figure de départ. On divise par $k²$.' : 'On multiplie l’aire de départ par $k²$.', erreurs: [[inverse ? connu / k : connu * k, `Tu as utilisé $k$. Pour une aire, il faut utiliser $k²$.`], [inverse ? connu * k * k : connu / k / k, inverse ? 'On revient à la figure de départ. Il faut diviser.' : 'Il faut multiplier par $k²$.']],
+    pourquoi: inverse ? `$‹${num(T)}/${num(k * k)}› = ${num(S)}$, donc l’aire de départ est de $${num(S)}$ cm².` : `$${num(S)} * ${num(k * k)} = ${num(T)}$, donc la nouvelle aire est de $${num(T)}$ cm².`, defaut: 'Calcule d’abord $k²$.' });
+  return { cle: [connu, k, 'aire'], enonce: `<p>${o[0]} est ${quoi}${e}. Le rapport est $k = ${num(k)}$.</p><p>${inverse ? `Après ${k > 1 ? 'l’agrandissement' : 'la réduction'}, l’aire ${o[1]} est de $${num(T)}$ cm². Calcule l’aire de départ.` : `Au départ, l’aire ${o[1]} est de $${num(S)}$ cm². Calcule la nouvelle aire.`}</p>`,
+    etapes: [qCarre(k), qA], seul: [qCarre(k), qA], copie: [`$k² = ${num(k)}² = ${num(k * k)}$`, ...(inverse ? [`Aire de départ $= ‹${num(T)}/${num(k * k)}›$`, box(`Aire de départ $= ${num(S)}$ cm²`)] : [`Nouvelle aire $= ${num(S)} * ${num(k * k)}$`, box(`Nouvelle aire $= ${num(T)}$ cm²`)])] };
+}
+/* Le triangle AMN est une réduction du triangle ABC. La figure respecte l'aire S donnée. */
+function confAire(points, AB, AM, S, pied, pap, u = 'cm') {
+  const h = 2 * S / AB, AC = Math.hypot(pied * AB, h), BC = Math.hypot((1 - pied) * AB, h);
+  return conf(points, AB, AC, BC, AM, AC * AM / AB, pap, u);
+}
+const nomQuadri = c => c.n.M + c.n.B + c.n.C + c.n.N;
+function aireThales(c, S) {
+  const k = fix(c.L.AM / c.L.AB), s = fix(S * k * k), n = c.n, u2 = c.u + '²';
+  return { k, s, qK: Qn(`Le triangle $${n.AMN}$ est une réduction du triangle $${n.ABC}$. Quel est le rapport $k$ ?`, k, '', { aide: `La figure d’arrivée est $${n.AMN}$. On calcule $${rap(c, 0)}$.`, erreurs: [[1 / k, 'Le rapport d’une réduction est plus petit que $1$.']], pourquoi: `$k = ${rap(c, 0)} = ${rapN(c, 0)} = ${num(k)}$.`, defaut: `Calcule $${rap(c, 0)}$.` }),
+    qA: Qn(`Quelle est l’aire du triangle $${n.AMN}$ ?`, s, u2, { aide: `L’aire est multipliée par $k² = ${num(k)}²$.`, erreurs: [[S * k, 'Tu as multiplié l’aire par $k$. Il faut multiplier par $k²$.']], pourquoi: `$${num(S)} * ${num(k)}² = ${num(s)}$, donc l’aire est de $${num(s)}$ ${u2}.`, defaut: 'Multiplie l’aire du grand triangle par $k²$.' }),
+    qQ: Qn(`Quelle est l’aire du quadrilatère $${nomQuadri(c)}$ ?`, S - s, u2, { aide: 'On enlève l’aire du petit triangle à l’aire du grand triangle.', erreurs: [[s, `C’est l’aire du triangle $${n.AMN}$.`]], pourquoi: `$${num(S)} - ${num(s)} = ${num(S - s)}$, donc l’aire est de $${num(S - s)}$ ${u2}.`, defaut: 'Fais une soustraction.' }),
+    copie: [[`Les droites ${droites(c)} sont parallèles, donc le triangle $${n.AMN}$ est une réduction du triangle $${n.ABC}$.`, `$k = ${rap(c, 0)} = ${rapN(c, 0)} = ${num(k)}$`], [`Aire de $${n.AMN} = ${num(S)} * ${num(k)}²$`, box(`Aire de $${n.AMN} = ${num(s)}$ ${u2}`)], [`Aire de $${nomQuadri(c)} = ${num(S)} - ${num(s)}$`, box(`Aire de $${nomQuadri(c)} = ${num(S - s)}$ ${u2}`)]] };
+}
+function exoAireThales(ex) {
+  let c, S;
+  if (ex) { S = 50; c = confAire('ABCMN', 15, 6, S, .4, false); }
+  else for (;;) {
+    const [p, q] = pick([[1, 2], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [3, 10], [7, 10]]), t = R(2, 9) / 2, AB = q * t; S = R(10, 90);
+    if (AB < 5 || AB > 18 || fix(S * p * p / q / q * 100) % 1 || fix(p * t * 10) % 1) continue;
+    c = confAire(pick(NOMS), AB, p * t, S, pick([.35, .4, .6, .65]), chance(.4));
+    if (belleForme(c.L.AB, c.L.AC, c.L.BC)) break;
+  }
+  const x = aireThales(c, S), quadri = !c.pap, qs = [x.qK, x.qA, ...(quadri ? [x.qQ] : [])];
+  return { cle: [c.L.AM, c.L.AB, S], enonce: `<p>${position(c)} ${paralleles(c)}</p><p>On donne ${donnees(c, ['AM', 'AB'])}. L’aire du triangle $${c.n.ABC}$ est de $${num(S)}$ cm². Calcule l’aire du triangle $${c.n.AMN}$${quadri ? `, puis l’aire du quadrilatère $${nomQuadri(c)}$` : ''}.</p>${figure(c, { AM: 1, AB: 1 }, { fixe: ex })}`,
+    etapes: qs, seul: qs, copie: x.copie.slice(0, quadri ? 3 : 2).flat() };
+}
+
+/* ---------- 7. Problèmes ---------- */
+const PERP = ['Parce que les deux droites sont perpendiculaires à une même droite.', 'Parce que les longueurs sont proportionnelles.', 'Parce qu’on le voit sur la figure.'];
+/* Triangles emboîtés : un petit objet vertical et un grand. Papillon : la largeur d'une rivière ou d'une route. */
+const HAUTEURS = [
+  { t: c => `Un bâton $[${c.n.MN}]$ et un arbre $[${c.n.BC}]$ sont verticaux. Le sol est horizontal. Au soleil, le bout de leurs deux ombres est au même point $${c.n.A}$.`, q: 'la hauteur de l’arbre', h: [10, 20], x: 'Quelle est la hauteur de l’arbre ?' },
+  { t: c => `Pour mesurer un mur vertical $[${c.n.BC}]$, on plante un piquet vertical $[${c.n.MN}]$. Une élève place son œil au point $${c.n.A}$, au ras du sol. Elle voit le haut du piquet et le haut du mur sur une même ligne. Le sol est horizontal.`, q: 'la hauteur du mur', h: [8, 15], x: 'Quelle est la hauteur du mur ?' },
+  { pap: true, t: c => `On veut mesurer la largeur $${c.n.BC}$ d’une rivière sans la traverser. Un arbre se trouve au point $${c.n.C}$, sur l’autre rive. Sur notre rive, on plante trois piquets alignés aux points $${c.n.B}$, $${c.n.A}$ et $${c.n.M}$, puis un piquet au point $${c.n.N}$, aligné avec $${c.n.A}$ et $${c.n.C}$.`, q: 'la largeur de la rivière', h: [40, 120], x: 'Quelle est la largeur de la rivière ?' },
+  { pap: true, t: c => `On veut mesurer la longueur $${c.n.BC}$ d’un étang. On ne peut pas marcher sur l’eau. On place les points $${c.n.A}$, $${c.n.M}$ et $${c.n.N}$ sur la terre ferme. Les droites $(${c.n.MB})$ et $(${c.n.NC})$ se coupent en $${c.n.A}$.`, q: 'la longueur de l’étang', h: [60, 150], x: 'Quelle est la longueur de l’étang ?' }];
+const perp = c => `Les droites ${droites(c)} sont perpendiculaires à $(${c.pap ? c.n.MB : c.n.AB})$.`;
+const lignePerp = c => `Les droites ${droites(c)} sont perpendiculaires à $(${c.pap ? c.n.MB : c.n.AB})$, donc elles sont parallèles.`;
+const qPerp = c => Qc(`Pourquoi les droites ${droites(c)} sont-elles parallèles ?`, PERP[0], PERP, { aide: 'Regarde les deux angles droits codés sur la figure.', pourquoi: `${perp(c)} Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.`, defaut: 'Il faut une propriété de géométrie. Regarde les angles droits.' });
+const enonceHauteur = (c, s, approche) => `<p>${s.t(c)} ${perp(c)}</p><p>On mesure ${donnees(c, ['AM', 'AB', 'MN'])}. Calcule ${s.q}.${approche ? ' Arrondis au dixième.' : ''}</p>${figure(c, { AM: 1, AB: 1, MN: 1, BC: '?' }, { droit: true, neutre: true, legende: 'Les deux angles droits sont codés.' })}`;
+const copieHauteur = (c, s, approche) => [lignePerp(c), jeSais(c)[0], ...thales(c), ...copieCalcul(c, 'BC', 0, approche), `${s.q[0].toUpperCase() + s.q.slice(1)} est ${approche ? 'd’environ' : 'de'} $${num(approche ? dixieme(calcul(c, 'BC', 0).brut) : c.L.BC)}$ ${c.u}.`];
+function exoHauteur(ex) {
+  let c, s = ex ? HAUTEURS[2] : pick(HAUTEURS);
+  if (ex) c = confDroit('ABCMN', 20, 25, 8, true);
+  else for (;;) {
+    const [p, q] = pick([[1, 2], [1, 3], [1, 4], [2, 5], [2, 3], [3, 10]]), h = R(...s.h) / 10, AM = R(12, s.pap ? 140 : 32) / 10, AB = fix(AM * q / p), BC = fix(h * q / p);
+    if (h / AM < .5 || h / AM > 1.3 || fix(AB * 10) % 1 || fix(BC * 10) % 1 || new Set([h, AM, AB, BC, fix(AB - AM)]).size < 5) continue;
+    c = confDroit(pick(NOMS), AB, BC, AM, s.pap); break;
+  }
+  return { cle: valeurs(c, ['MN', 'AM', 'AB', 'BC']), enonce: enonceHauteur(c, s), etapes: [qPerp(c), qRapports(c, true), qCalcul(c, 'BC', 0), { ...qLongueur(c, 'BC', 0), q: s.x }], seul: [qPerp(c), { ...qLongueur(c, 'BC', 0), q: s.x }], copie: copieHauteur(c, s) };
+}
+const LIEUX = [
+  { pap: true, u: 'cm', f: 10, t: n => `Une table pliante est vue de côté. Ses deux pieds $[${n.MB}]$ et $[${n.NC}]$ se croisent en $${n.A}$. Le sol est la droite $(${n.BC})$. Le plateau est posé sur les points $${n.M}$ et $${n.N}$.`, q: 'Le plateau est-il parallèle au sol ?', oui: 'Le plateau est parallèle au sol.', non: 'Le plateau n’est pas parallèle au sol.' },
+  { pap: true, u: 'm', f: 10, t: n => `Deux chemins droits $[${n.MB}]$ et $[${n.NC}]$ se croisent en $${n.A}$. Une rue passe par $${n.B}$ et $${n.C}$. Une autre rue passe par $${n.M}$ et $${n.N}$.`, q: 'Les deux rues sont-elles parallèles ?', oui: 'Les deux rues sont parallèles.', non: 'Les deux rues ne sont pas parallèles.' },
+  { u: 'm', f: 1, t: n => `Le triangle $${n.ABC}$ représente le toit d’une maison. On fixe une poutre $[${n.MN}]$ entre les deux pentes. Le point $${n.M}$ est sur $[${n.AB}]$ et le point $${n.N}$ est sur $[${n.AC}]$. Le plafond est la droite $(${n.BC})$.`, q: 'La poutre est-elle parallèle au plafond ?', oui: 'La poutre est parallèle au plafond.', non: 'La poutre n’est pas parallèle au plafond.' }];
+function exoVerifier(ex) {
+  const s = ex ? LIEUX[0] : pick(LIEUX), c = ex ? conf('ABCMN', 80, 70, 90, 48, 42, true) : tirerConf({ u: s.u, facteur: s.f, ecart: chance(.5), pap: !!s.pap }), n = c.n;
+  const x = ex || chance(.5) ? preuveMorceau(c) : { cles: ['AM', 'AB', 'AN', 'AC'], qs: [...produitsDe(c).qs, qConclure(c)], copie: copieParalleles(c) };
+  return { cle: valeurs(c, [...x.cles, 'AB']), enonce: `<p>${s.t(n)}</p><p>On mesure ${donnees(c, x.cles)}. ${s.q}</p>${figure(c, Object.fromEntries(x.cles.map(k => [k, 1])), { fixe: true, neutre: true, legende: 'La figure ne suffit pas pour répondre.' })}`,
+    etapes: x.qs, seul: x.qs, copie: [...x.copie, c.par ? s.oui : s.non] };
+}
+/* Pythagore dans le triangle ABC rectangle en B, puis Thalès */
+const qPythagore = c => { const L = c.L, a = fix(L.AB ** 2), b = fix(L.BC ** 2); return Qn(`Combien mesure $[${c.n.AC}]$ ?`, L.AC, c.u, { aide: `Le triangle $${c.n.ABC}$ est rectangle en $${c.n.B}$. On utilise le théorème de Pythagore. $[${c.n.AC}]$ est l’hypoténuse.`, erreurs: [[L.AB + L.BC, 'On n’ajoute pas les longueurs. On ajoute les carrés des longueurs.'], [a + b, `C’est le carré de $${c.n.AC}$. Il faut encore prendre la racine carrée.`]],
+  pourquoi: `$${c.n.AC}² = ${num(L.AB)}² + ${num(L.BC)}² = ${num(a + b)}$, donc $${c.n.AC} = √(${num(a + b)}) = ${num(L.AC)}$ ${c.u}.`, defaut: `Écris $${c.n.AC}² = ${c.n.AB}² + ${c.n.BC}²$.` }); };
+const copiePythagore = c => { const L = c.L, a = fix(L.AB ** 2), b = fix(L.BC ** 2), n = c.n; return [`Je sais que $${n.ABC}$ est un triangle rectangle en $${n.B}$.`, 'Le théorème de Pythagore me permet d’écrire que :', `$${n.AC}² = ${n.AB}² + ${n.BC}²$`, `$${n.AC}² = ${num(L.AB)}² + ${num(L.BC)}² = ${num(a)} + ${num(b)} = ${num(a + b)}$`, `$${n.AC}$ est une longueur, donc $${n.AC} = √(${num(a + b)})$`, box(`$${n.AC} = ${num(L.AC)}$ ${c.u}`)]; };
+const CABLES = [
+  { t: n => `Un mât vertical $[${n.BC}]$ est tenu par un câble tendu $[${n.AC}]$, fixé au sol en $${n.A}$. Un poteau vertical $[${n.MN}]$ touche le câble au point $${n.N}$. Le sol est horizontal.` },
+  { pap: true, t: n => `Sur le plan d’un jardin, le triangle $${n.ABC}$ est rectangle en $${n.B}$. Le chemin $[${n.NC}]$ traverse la haie $[${n.MB}]$ au point $${n.A}$. L’allée $[${n.MN}]$ est perpendiculaire à la haie.` }];
+function exoPythagore(ex) {
+  const s = ex ? CABLES[0] : pick(CABLES);
+  let c;
+  if (ex) c = confDroit('ABCMN', 8, 6, 2);
+  else for (;;) {
+    const [x, y] = shuffle(pick([[3, 4], [3, 4], [8, 15], [20, 21], [5, 12]])), f = pick([.1, .2, .3, .4, .5, .6, .8, 1, 1.5, 2, 3]), [p, q] = pick(COEFS), AB = fix(x * f), BC = fix(y * f);
+    if (AB < 3 || AB > 30 || BC / AB < .5 || BC / AB > 1.4 || [AB * p / q, BC * p / q, Math.hypot(AB, BC) * p / q].some(v => fix(v * 10) % 1 || v < 1)) continue;
+    c = confDroit(pick(NOMS), AB, BC, fix(AB * p / q), s.pap); if (new Set([AB, BC, c.L.AC, c.L.AM, c.L.AN]).size === 5) break;
+  }
+  const n = c.n, qAN = qLongueur(c, 'AN', 0);
+  return { cle: valeurs(c, ['AB', 'BC', 'AM']), enonce: `<p>${s.t(n)}</p><p>On donne ${donnees(c, ['AB', 'BC', 'AM'])}. Calcule $${n.AC}$, puis $${n.AN}$.</p>${figure(c, { AB: 1, BC: 1, AM: 1, AN: '?' }, { droit: true, neutre: true, legende: 'Les deux angles droits sont codés.' })}`,
+    etapes: [qPythagore(c), qPerp(c), qRapports(c, true), qCalcul(c, 'AN', 0), qAN], seul: [qPythagore(c), qAN], copie: [...copiePythagore(c), lignePerp(c), jeSais(c)[0], ...thales(c), ...copieCalcul(c, 'AN', 0)] };
+}
+
+/* =====================================================================
+   5. LES SEPT PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const deuxFigures = (a, b) => `<div class="deux">${a}${b}</div>`;
+const figCours = (c, cles, o = {}, plus = {}) => figure(c, { ...Object.fromEntries(cles.map(k => k[0] === '?' ? [k.slice(1), '?'] : [k, 1])), ...plus }, { fixe: true, ...o });
+const EMB = conf('ABCMN', 10, 11, 9, 6, 6.6), PAP = conf('ABCMN', 10, 11, 9, 6, 6.6, true);
+const C1 = conf('ABCMN', 15, 14, 12, 5, 14 / 3), C2 = conf('EFGHK', 10, 12, 11, 7.5, 9, true), C3 = conf('ABCMN', 9, 11, 10, 4, 44 / 9);
+const CE = conf('ABCMN', 15, 10, 13, 6, 4), EQ4 = equation(false, 1, 6, 6, 4, 10);
+const C4 = conf('ABCMN', 12, 9, 10, 8, 6), C5 = conf('RSTUV', 15, 10, 14, 9, 6, true);
+const C6 = conf('ABCMN', 16, 12, 13, 4, 3, true), C7 = conf('EFGHK', 8, 7, 6, 5, 4), C8 = confDroit('ABCMN', 10, 6, 3), C9 = confAire('ABCMN', 10, 5, 40, .4, false);
+
+const PARTIES = [
+  { id: 'rep', onglet: 'Repérer', titre: 'Repérer la figure et écrire les rapports', desc: 'Reconnaître des triangles emboîtés et un papillon, écrire l’égalité des trois rapports, savoir si on peut utiliser le théorème.',
+    retenir: 'Deux côtés qui passent par le sommet commun se correspondent s’ils sont sur la même droite. Les côtés du petit triangle vont au numérateur, les côtés du grand triangle vont au dénominateur.',
+    niveaux: ['Les côtés qui se correspondent', 'Écrire les trois rapports', 'Peut-on l’utiliser ?'], gen: (n, ex) => [exoCotes, exoRapports, exoPeutOn][n - 1](ex),
+    cours: () => '<p>En quatrième, le petit triangle était placé dans le grand triangle. On dit que les triangles sont emboîtés. En troisième, les deux triangles peuvent aussi être placés de part et d’autre du sommet commun. On dit que la figure est un papillon.</p>' +
+      deuxFigures(figCours(EMB, [], { legende: 'Triangles emboîtés' }), figCours(PAP, [], { legende: 'Papillon' })) +
+      cadre('Théorème de Thalès', `<p>Les droites $(BM)$ et $(CN)$ se coupent en $A$. Si les droites $(MN)$ et $(BC)$ sont parallèles, alors :</p><p class="expression">$${egaliteRapports(EMB)}$</p>`) +
+      '<p>L’égalité est la même pour les deux figures. Les longueurs du petit triangle sont proportionnelles aux longueurs du grand triangle.</p>' + tableauCotes(EMB) +
+      cadre('Méthode pour écrire les rapports', liste(['Je repère le sommet commun. Ici, c’est $A$.', 'Je suis la droite $(BM)$. Je lis $[AM]$, puis $[AB]$.', 'Je suis la droite $(CN)$. Je lis $[AN]$, puis $[AC]$.', 'Je termine avec les côtés parallèles, $[MN]$ et $[BC]$.'])) +
+      attention('Dans un papillon, $[AM]$ correspond à $[AB]$, car ces deux côtés sont sur la même droite. $[AM]$ ne correspond pas à $[AC]$.') +
+      '<p><b>Pourquoi est-ce vrai ?</b> On retrouve les triangles semblables du chapitre 4. On code les angles égaux dans le papillon.</p>' +
+      figCours(PAP, [], { arcs: 'AB', legende: 'Les angles égaux sont codés de la même façon.' }) +
+      seyes('Démonstration', ['Les angles $^BAC^$ et $^MAN^$ sont opposés par le sommet, donc ils ont la même mesure.', 'Les droites $(MN)$ et $(BC)$ sont parallèles. Les angles alternes-internes $^AMN^$ et $^ABC^$ ont donc la même mesure.', 'Les triangles $AMN$ et $ABC$ ont deux paires d’angles de même mesure. Ils sont donc semblables.', 'Les longueurs de leurs côtés homologues sont donc proportionnelles.', `$${egaliteRapports(PAP)}$`]) },
+  { id: 'calc', onglet: 'Calculer', titre: 'Calculer une longueur', desc: 'Calculer une ou deux longueurs dans des triangles emboîtés ou dans un papillon, donner une valeur arrondie au dixième.',
+    retenir: 'J’écris les trois rapports. Je garde celui qui contient deux longueurs connues et celui qui contient la longueur cherchée. Je termine avec la règle de 3.',
+    niveaux: ['Triangles emboîtés', 'Papillon', 'Deux longueurs', 'Arrondir au dixième'], gen: (n, ex) => [exoEmboites, exoPapillon, exoDeux, exoArrondi][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['J’écris ce que je sais : les points alignés et les droites parallèles.', 'J’écris l’égalité des trois rapports avec les lettres.', 'Je garde deux rapports et je remplace par les longueurs connues.', 'Je calcule avec la règle de 3. Je multiplie les deux nombres voisins de la longueur cherchée, puis je divise par le nombre en diagonale.'])) +
+      `<p>${position(C1)} ${paralleles(C1)} On donne ${donnees(C1, ['AM', 'AB', 'BC'])}. Calcule $MN$.</p>${figCours(C1, ['AM', 'AB', 'BC', '?MN'])}` +
+      seyes('Exemple 1', [...jeSais(C1), ...thales(C1), ...copieCalcul(C1, 'MN', 0)]) +
+      `<p>${position(C2)} ${paralleles(C2)} On donne ${donnees(C2, ['AM', 'AB', 'AN'])}. Calcule $EG$.</p>${figCours(C2, ['AM', 'AB', 'AN', '?AC'])}` +
+      seyes('Exemple 2', [...jeSais(C2), ...thales(C2), ...copieCalcul(C2, 'AC', 0)]) +
+      attention('Je vérifie toujours mon résultat. Un côté du petit triangle est plus court que le côté du grand triangle qui lui correspond.') +
+      '<p>Quand la division ne tombe pas juste, on donne une valeur arrondie avec le signe $≈$. Par exemple, si $AM = 4$ cm, $AB = 9$ cm et $AC = 11$ cm :</p>' +
+      seyes('Exemple 3', copieCalcul(C3, 'AN', 0, true)) },
+  { id: 'eq', onglet: 'Équations', titre: 'Résoudre une équation avec deux rapports', desc: 'Trouver x quand il est au numérateur, au dénominateur ou dans une expression comme x + 3.',
+    retenir: 'J’écris l’égalité des deux produits en diagonale. Je divise les deux membres par le même nombre. S’il y a une expression comme $x + 3$, je la garde entre parenthèses et je termine en cherchant $x$.',
+    niveaux: ['$x$ au numérateur', '$x$ au dénominateur', 'Une expression à la place de $x$', 'Dans une figure'], gen: (n, ex) => [e => exoEquation(e, true), e => exoEquation(e, false), e => exoEquation(e, false, true), exoEquationFigure][n - 1](ex),
+    cours: () => '<p>Quand on remplace les longueurs dans l’égalité de Thalès, on obtient une équation. La règle de 3 donne vite la réponse. On peut aussi résoudre l’équation, comme au chapitre 2. C’est utile quand la longueur cherchée est écrite avec une expression.</p>' +
+      cadre('Propriété', '<p>On suppose que $b$ et $d$ ne sont pas nuls. Si $‹a/b› = ‹c/d›$, alors $a * d = b * c$.</p>') +
+      cadre('Méthode', liste(['J’écris l’égalité des deux produits en diagonale.', 'Je calcule le produit des deux nombres connus.', 'Je divise les deux membres par le nombre qui multiplie $x$.'])) +
+      '<p>L’inconnue est au numérateur.</p>' + seyes('Exemple 1', equation(true, 1, 0, 6, 7, 4).copie) +
+      '<p>L’inconnue est au dénominateur. La méthode est la même.</p>' + seyes('Exemple 2', equation(false, 1, 0, 8, 5, 12).copie) +
+      '<p>Il y a une expression à la place de $x$. Je l’écris entre parenthèses. Je trouve d’abord la valeur de $x + 3$, puis je trouve $x$.</p>' + seyes('Exemple 3', equation(true, 1, 3, 8, 15, 12).copie) +
+      attention('Je n’oublie pas les parenthèses. Le nombre $12$ multiplie toute l’expression $x + 3$, et pas seulement $x$.') +
+      `<p>${position(CE)} ${paralleles(CE)} On donne ${donnees(CE, ['AM', 'AN', 'AC'])}. On note $x$ la longueur $MB$, en centimètres. Calcule $x$.</p>${figCours(CE, ['AM', 'AN', 'AC'], {}, { MB: '<tspan class="ital">x</tspan>' })}` +
+      seyes('Exemple 4', ['$AB = x + 6$', ...jeSais(CE), ...thales(CE), `D’où : ${EQ4.copie[0]}`, ...EQ4.copie.slice(1), '$MB = 9$ cm']) },
+  { id: 'mor', onglet: 'Avec un morceau', titre: 'Utiliser une longueur qui n’est pas un côté', desc: 'Calculer d’abord le côté utile, trouver une longueur d’un bout à l’autre, corriger la copie d’un élève.',
+    retenir: '$[BM]$ et $[CN]$ ne sont pas dans les rapports du théorème. Je calcule d’abord un côté de l’un des deux triangles, avec une addition ou une soustraction.',
+    niveaux: ['Triangles emboîtés', 'Papillon', 'Corriger une copie'], gen: (n, ex) => [e => exoMorceau(e, false), e => exoMorceau(e, true), exoCopieCalcul][n - 1](ex),
+    cours: () => '<p>Les rapports du théorème de Thalès contiennent seulement des côtés des deux triangles. La longueur $BM$ n’est pas un côté de l’un des deux triangles.</p>' +
+      deuxFigures(figCours(EMB, [], { legende: 'Dans les triangles emboîtés, $AB = AM + MB$.' }), figCours(PAP, [], { legende: 'Dans le papillon, $BM = BA + AM$.' })) +
+      cadre('Méthode', '<ul><li>Si l’énoncé donne $BM$, je calcule d’abord $AB$. Dans des triangles emboîtés, $AB = AM + MB$. Dans un papillon, $AB = BM - AM$.</li><li>Si l’énoncé demande $CN$, je calcule d’abord $AN$ ou $AC$ avec le théorème de Thalès. Je termine par une soustraction pour des triangles emboîtés, ou par une addition pour un papillon.</li></ul>') +
+      `<p>${position(C4)} ${paralleles(C4)} On donne ${donnees(C4, ['AM', 'MB', 'AN'])}. Calcule $AC$.</p>${figCours(C4, ['AM', 'MB', 'AN', '?AC'])}` +
+      seyes('Exemple 1', [ligneAB(C4), ...jeSais(C4), ...thales(C4), ...copieCalcul(C4, 'AC', 0)]) +
+      `<p>${position(C5)} ${paralleles(C5)} On donne ${donnees(C5, ['AM', 'AB', 'AC'])}. Calcule $TV$.</p>${figCours(C5, ['AM', 'AB', 'AC'])}` +
+      seyes('Exemple 2', [...jeSais(C5), ...thales(C5), ...copieNC(C5, 'AN')]) },
+  { id: 'par', onglet: 'Parallèles ?', titre: 'Savoir si des droites sont parallèles', desc: 'Prouver que deux droites sont parallèles, ou qu’elles ne le sont pas, et corriger la copie d’un élève.',
+    retenir: 'Je calcule séparément les deux produits en diagonale. Si les rapports sont égaux, les droites sont parallèles (réciproque). S’ils sont différents, elles ne sont pas parallèles (contraposée).',
+    niveaux: ['Avec les côtés', 'Une longueur à calculer ou à convertir', 'Corriger une copie'], gen: (n, ex) => [exoParalleles, exoParallelesMorceaux, exoCopieParalleles][n - 1](ex),
+    cours: () => cadre('Réciproque du théorème de Thalès', '<p>Les points $A$, $M$, $B$ d’une part et les points $A$, $N$, $C$ d’autre part sont alignés dans le même ordre. Si $‹AM/AB› = ‹AN/AC›$, alors les droites $(MN)$ et $(BC)$ sont parallèles.</p>') +
+      cadre('Contraposée du théorème de Thalès', '<p>Les points $A$, $M$, $B$ d’une part et les points $A$, $N$, $C$ d’autre part sont alignés. Si $‹AM/AB› ≠ ‹AN/AC›$, alors les droites $(MN)$ et $(BC)$ ne sont pas parallèles.</p>') +
+      cadre('Comparer deux rapports', '<p>On suppose que $b$ et $d$ ne sont pas nuls. Je calcule les deux produits en diagonale.</p><ul><li>Si $a * d = b * c$, alors $‹a/b› = ‹c/d›$.</li><li>Si $a * d ≠ b * c$, alors $‹a/b› ≠ ‹c/d›$.</li></ul>') +
+      `<p>${position(C6)} On donne ${donnees(C6, ['AM', 'AB', 'AN', 'AC'])}. Les droites ${droites(C6)} sont-elles parallèles ?</p>${figCours(C6, ['AM', 'AB', 'AN', 'AC'], FIG_NEUTRE)}` +
+      seyes('Exemple 1', copieParalleles(C6)) +
+      `<p>${position(C7)} On donne ${donnees(C7, ['AM', 'AB', 'AN', 'AC'])}. Les droites ${droites(C7)} sont-elles parallèles ?</p>${figCours(C7, ['AM', 'AB', 'AN', 'AC'])}` +
+      seyes('Exemple 2', copieParalleles(C7)) +
+      attention('Je ne compare pas des valeurs arrondies. Je n’écris pas non plus que les rapports sont égaux avant de l’avoir vérifié. Si les longueurs ne sont pas dans la même unité, je commence par les convertir.') +
+      '<p><b>Pourquoi faut-il le même ordre ?</b> Sur cette figure, les rapports $‹AM/AB›$ et $‹AN/AC›$ sont égaux. Pourtant, les droites $(MN)$ et $(BC)$ ne sont pas parallèles. Le point $M$ est entre $A$ et $B$, mais le point $N$ n’est pas entre $A$ et $C$.</p>' +
+      figCours(conf('ABCMN', 10, 9, 11, 5, 4.5), [], { ordre: true, neutre: true, legende: 'Les points ne sont pas alignés dans le même ordre.' }) },
+  { id: 'agr', onglet: 'Agrandir, réduire', titre: 'Agrandir ou réduire une figure', desc: 'Trouver le rapport d’un agrandissement ou d’une réduction, calculer des longueurs et des aires.',
+    retenir: 'Les longueurs sont multipliées par $k$. Les aires sont multipliées par $k²$. Les angles ne changent pas.',
+    niveaux: ['Le rapport et les longueurs', 'Les aires', 'Avec le théorème de Thalès'], gen: (n, ex) => [exoRapport, exoAire, exoAireThales][n - 1](ex),
+    cours: () => '<p>Quand on agrandit ou quand on réduit une figure, toutes ses longueurs sont multipliées par un même nombre $k$, positif. Ce nombre est le rapport.</p>' +
+      cadre('Trouver le rapport', '<p class="expression">$k =$ <span class="frac"><span>longueur d’arrivée</span><span>longueur de départ</span></span></p><ul><li>Si $k > 1$, c’est un agrandissement.</li><li>Si $k < 1$, c’est une réduction.</li></ul>') +
+      cadre('Propriété', '<p>Dans un agrandissement ou une réduction de rapport $k$ :</p><ul><li>les longueurs sont multipliées par $k$ ;</li><li>les aires sont multipliées par $k²$ ;</li><li>les angles gardent la même mesure, et les droites parallèles restent parallèles.</li></ul>') +
+      '<p>Un rectangle mesure $6$ cm sur $2$ cm. On l’agrandit. Sa longueur devient $24$ cm.</p>' +
+      seyes('Exemple 1', ['$k = ‹24/6› = 4$', 'Nouvelle largeur $= 2 * 4 = 8$ cm', 'Aire de départ $= 6 * 2 = 12$ cm²', 'Nouvelle aire $= 12 * 4² = 12 * 16$', box('Nouvelle aire $= 192$ cm²')]) +
+      attention('L’aire n’est pas multipliée par $k$. Ici, $k = 4$ et l’aire est multipliée par $4² = 16$. On peut vérifier, car $24 * 8 = 192$.') +
+      '<p>Dans la figure du théorème de Thalès, si les droites $(MN)$ et $(BC)$ sont parallèles, alors le petit triangle $AMN$ est une réduction du grand triangle $ABC$. Le rapport est $k = ‹AM/AB›$.</p>' +
+      `<p>${position(C9)} ${paralleles(C9)} On donne ${donnees(C9, ['AM', 'AB'])}. L’aire du triangle $ABC$ est de $40$ cm². Calcule l’aire du triangle $AMN$, puis l’aire du quadrilatère $MBCN$.</p>${figCours(C9, ['AM', 'AB'])}` +
+      seyes('Exemple 2', aireThales(C9, 40).copie.flat()) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Calculer une hauteur ou une largeur, vérifier une construction, utiliser Pythagore puis Thalès.',
+    retenir: 'Je cherche d’abord le petit triangle et le grand triangle. Je me demande ensuite si je dois calculer une longueur ou prouver que des droites sont parallèles.',
+    niveaux: ['Des hauteurs et des largeurs', 'Une construction à vérifier', 'Pythagore, puis Thalès'], gen: (n, ex) => [exoHauteur, exoVerifier, exoPythagore][n - 1](ex),
+    cours: () => cadre('Choisir le bon résultat', '<div class="defile"><table><tr><th>Je sais</th><th>Je cherche</th><th>J’utilise</th></tr><tr><td>Les droites sont parallèles.</td><td>une longueur</td><td>le théorème de Thalès</td></tr><tr><td>Les rapports sont égaux.</td><td>si les droites sont parallèles</td><td>la réciproque</td></tr><tr><td>Les rapports sont différents.</td><td>si les droites sont parallèles</td><td>la contraposée</td></tr></table></div>') +
+      cadre('Prouver que deux droites sont parallèles pour utiliser le théorème', '<ul><li>Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.</li><li>Si deux angles alternes-internes ont la même mesure, alors les droites sont parallèles.</li></ul>') +
+      enonceHauteur(C8, HAUTEURS[1]) + seyes('Exemple', copieHauteur(C8, HAUTEURS[1])) +
+      attention('Le théorème de Pythagore sert aussi à calculer une longueur, mais il faut un triangle rectangle. Dans certains problèmes, on utilise les deux théorèmes l’un après l’autre.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const A2 = conf('PRSTU', 6, 7, 8, 4.2, 4.9, true), A3 = conf('FGHKL', 10, 12, 11, 5.5, 6.6), A4 = confAire('VGDEF', 4.5, 2.7, 12, .5, false, 'm'), A5 = confDroit('ABCMN', 9.6, 7.2, 3.6);
+const B2 = conf('EABCD', 8, 9.5, 7.5, 3.2, 3.8, true), B3 = conf('OIJKL', 60, 66, 70, 36, 39, true), B5 = confDroit('ABCMN', 14.5, 8.4 * 14.5 / 6.5, 6.5, true);
+const OUTILS = ['le théorème de Thalès', 'la réciproque du théorème de Thalès', 'la contraposée du théorème de Thalès'];
+const EGALITES = ['$‹OR/OV› = ‹OS/OW›$', '$‹OR/OW› = ‹OS/OV›$', '$‹OR/OV› = ‹OW/OS›$'];
+const MANQUE = ['Il faut savoir que les droites $(RS)$ et $(TU)$ sont parallèles.', 'Il faut savoir que le triangle $IRS$ est rectangle.', 'Il faut savoir que $I$ est le milieu de $[RT]$.'];
+const MARIE = ['Oui, l’aire est divisée par $6$.', 'Non, l’aire est divisée par $3$.', 'Non, l’aire est divisée par $9$.'];
+const KARIM = ['Karim a mis ensemble des côtés qui ne sont pas sur la même droite.', 'Karim a utilisé la longueur $AC$ à la place d’un côté.', 'Karim a oublié que les droites sont parallèles.'];
+const CORDE = ['Oui, elle est assez longue.', 'Non, elle est trop courte.'];
+const T4 = aireThales(A4, 12);
+const DS = {
+  A: [
+    { titre: 'Questions rapides', intro: '', qs: [
+      pt(1, Qc('Je veux prouver que deux droites ne sont pas parallèles. Quel résultat est-ce que j’utilise ?', OUTILS[2], OUTILS), ['J’utilise la contraposée du théorème de Thalès.']),
+      pt(1, Qc('Les droites $(RV)$ et $(SW)$ se coupent en $O$. Le point $O$ est entre $R$ et $V$. Les droites $(RS)$ et $(VW)$ sont parallèles. Quelle égalité est juste ?', EGALITES[0], EGALITES), ['$[OR]$ et $[OV]$ sont sur la même droite. $[OS]$ et $[OW]$ sont sur l’autre droite.', box('$‹OR/OV› = ‹OS/OW›$')]),
+      pt(1, Qn('On agrandit un logo. Toutes ses longueurs sont multipliées par $7$. Par combien son aire est-elle multipliée ?', 49, '', { erreurs: [[7, 'C’est le rapport des longueurs.']] }), ['$7² = 49$', 'L’aire est multipliée par $49$.'])] },
+    { titre: 'Deux équations', intro: '<p>Résous chaque équation. Écris toutes les étapes.</p>', qs: [
+      pt(1, Qn('$‹9/x› = ‹6/5›$', 7.5, '', { erreurs: [[45, 'C’est la valeur de $6x$.']] }), equation(false, 1, 0, 9, 6, 5).copie),
+      pt(2, Qn('$‹x + 4/14› = ‹5/7›$', 6, '', { erreurs: [[10, 'C’est la valeur de $x + 4$.']] }), equation(true, 1, 4, 14, 5, 7).copie)] },
+    { titre: 'Le papillon', intro: `<p>${position(A2)} ${paralleles(A2)} On donne ${donnees(A2, ['AM', 'AB', 'AC', 'MN'])}.</p>${figCours(A2, ['AM', 'AB', 'AC', 'MN'])}`, qs: [
+      pt(1, Qr('Écris l’égalité des trois rapports donnée par le théorème de Thalès.', A2), [...jeSais(A2), thales(A2)[0], box(`$${egaliteRapports(A2)}$`)]),
+      pt(1.5, Qn('Calcule $PU$.', 4.9, 'cm'), copieCalcul(A2, 'AN', 0)),
+      pt(1.5, Qn('Calcule $RS$.', 8, 'cm'), copieCalcul(A2, 'BC', 0))] },
+    { titre: 'Parallèles ou non ?', intro: `<p>${position(A3)} On donne ${donnees(A3, ['AM', 'MB', 'AN', 'AC'])}.</p>${figCours(A3, ['AM', 'MB', 'AN', 'AC'], { neutre: true, legende: 'La figure ne suffit pas pour répondre.' })}`, qs: [
+      pt(1, Qn('Calcule la longueur $FG$.', 10, 'cm'), [ligneAB(A3)]),
+      pt(2.5, Qc('Que peut-on dire des droites $(KL)$ et $(GH)$ ? Justifie.', CONCLUSIONS[0], CONCLUSIONS), copieParalleles(A3))] },
+    { titre: 'La voile', intro: `<p>Une voile a la forme du triangle $VGD$. On coud un ruban entre les points $E$ et $F$. Le point $E$ est sur $[VG]$, le point $F$ est sur $[VD]$ et la droite $(EF)$ est parallèle à $(GD)$. On donne ${donnees(A4, ['AM', 'AB'])}. L’aire de la voile $VGD$ est de $12$ m².</p>${figCours(A4, ['AM', 'AB'])}`, qs: [
+      pt(1, Qn('Le triangle $VEF$ est une réduction du triangle $VGD$. Calcule le rapport de cette réduction.', .6, ''), ['$k = ‹VE/VG› = ‹2,7/4,5›$', box('$k = 0,6$')]),
+      pt(1, Qn('Calcule l’aire du triangle $VEF$.', 4.32, 'm²', { erreurs: [[7.2, 'L’aire est multipliée par $k²$, et non par $k$.']] }), T4.copie[1]),
+      pt(1, Qn('Calcule l’aire du quadrilatère $EGDF$.', 7.68, 'm²'), T4.copie[2])] },
+    { titre: 'Le câble', intro: `<p>${CABLES[0].t(A5.n)} On donne ${donnees(A5, ['AB', 'BC', 'AM'])}.</p>${figCours(A5, ['AB', 'BC', 'AM'], { droit: true, neutre: true, legende: 'Les deux angles droits sont codés.' })}`, qs: [
+      pt(1, Qn('Calcule la longueur $AC$ du câble.', 12, 'm'), copiePythagore(A5)),
+      pt(.5, Qc('Pourquoi les droites $(MN)$ et $(BC)$ sont-elles parallèles ?', PERP[0], PERP), [lignePerp(A5)]),
+      pt(2, Qn('À quelle distance de $A$ le poteau touche-t-il le câble ?', 4.5, 'm'), [jeSais(A5)[0], ...thales(A5), ...copieCalcul(A5, 'AN', 0), 'Le poteau touche le câble à $4,5$ m du point $A$.'])] }
+  ],
+  B: [
+    { titre: 'Questions rapides', intro: '', qs: [
+      pt(1, Qc('Les droites $(RT)$ et $(SU)$ se coupent en $I$. Que faut-il savoir de plus pour utiliser le théorème de Thalès dans les triangles $IRS$ et $ITU$ ?', MANQUE[0], MANQUE), ['Il faut savoir que les droites $(RS)$ et $(TU)$ sont parallèles.']),
+      pt(1, Qc('Dans un exercice, on sait que deux droites sont parallèles et on cherche une longueur. Quel résultat utilise-t-on ?', OUTILS[0], OUTILS), ['On utilise le théorème de Thalès.']),
+      pt(1, Qc('Marie dit : « Si je divise toutes les longueurs d’un motif par $3$, alors son aire est divisée par $6$. » A-t-elle raison ?', MARIE[2], MARIE), ['Les longueurs sont divisées par $3$, donc l’aire est divisée par $3² = 9$.', 'Marie a tort.'])] },
+    { titre: 'Deux équations', intro: '<p>Résous chaque équation. Écris toutes les étapes.</p>', qs: [
+      pt(1, Qn('$‹x/11› = ‹6/4›$', 16.5, '', { erreurs: [[66, 'C’est la valeur de $4x$.']] }), equation(true, 1, 0, 11, 6, 4).copie),
+      pt(2, Qn('$‹15/x + 2› = ‹6/8›$', 18, '', { erreurs: [[20, 'C’est la valeur de $x + 2$.']] }), equation(false, 1, 2, 15, 6, 8).copie)] },
+    { titre: 'La copie de Karim', intro: `<p>${position(B2)} ${paralleles(B2)} On donne ${donnees(B2, ['AM', 'AB', 'AC'])}. On demande de calculer $ED$.</p>${figCours(B2, ['AM', 'AB', 'AC', '?AN'])}<p>Voici la copie de Karim. Sa réponse est fausse.</p>${copieEleve(['$‹EC/EB› = ‹ED/EA›$', '$‹3,2/9,5› = ‹ED/8›$', '$ED = ‹3,2 * 8/9,5› ≈ 2,7$ cm'])}`, qs: [
+      pt(1, Qc('Quelle erreur Karim a-t-il faite ?', KARIM[0], KARIM), ['$[EC]$ et $[EB]$ ne sont pas sur la même droite. $[EC]$ correspond à $[EA]$.']),
+      pt(2, Qn('Quelle est la bonne valeur de $ED$ ?', 3.8, 'cm', { erreurs: [[2.7, 'C’est la réponse de Karim.']] }), [...jeSais(B2), ...thales(B2), ...copieCalcul(B2, 'AN', 0)])] },
+    { titre: 'La table pliante', intro: `<p>${LIEUX[0].t(B3.n)} On mesure ${donnees(B3, ['AM', 'MB', 'AN', 'AC'])}.</p>${figCours(B3, ['AM', 'AN', 'AC'], { neutre: true, legende: 'La figure ne suffit pas pour répondre.' })}`, qs: [
+      pt(1, Qn('Calcule la longueur $OI$.', 60, 'cm'), [ligneAB(B3)]),
+      pt(2.5, Qc('Le plateau est-il parallèle au sol ? Que peut-on dire des droites $(KL)$ et $(IJ)$ ? Justifie.', CONCLUSIONS[2], CONCLUSIONS), [...copieParalleles(B3), 'Le plateau n’est pas parallèle au sol.'])] },
+    { titre: 'L’affiche', intro: '<p>Une photo rectangulaire mesure $15$ cm de longueur et $12$ cm de largeur. On l’agrandit pour faire une affiche. La longueur de l’affiche est de $37,5$ cm.</p>', qs: [
+      pt(1, Qn('Calcule le rapport de cet agrandissement.', 2.5, '', { erreurs: [[.4, 'C’est le rapport qui permet de passer de l’affiche à la photo.']] }), ['$k = ‹37,5/15›$', box('$k = 2,5$')]),
+      pt(1, Qn('Calcule la largeur de l’affiche.', 30, 'cm'), ['$12 * 2,5 = 30$', 'La largeur de l’affiche est de $30$ cm.']),
+      pt(1, Qn('Calcule l’aire de la photo, puis utilise le rapport pour calculer l’aire de l’affiche.', 1125, 'cm²', { erreurs: [[180, 'C’est l’aire de la photo.'], [450, 'L’aire est multipliée par $k²$, et non par $k$.']] }), ['Aire de la photo $= 15 * 12 = 180$ cm²', 'Aire de l’affiche $= 180 * 2,5²$', box('Aire de l’affiche $= 1125$ cm²')])] },
+    { titre: 'La rivière', intro: `<p>${HAUTEURS[2].t(B5)} ${perp(B5)} On mesure ${donnees(B5, ['AM', 'AB', 'MN'])}.</p>${figure(B5, { AM: 1, AB: 1, MN: 1, BC: '?' }, { droit: true, neutre: true, legende: 'Les deux angles droits sont codés.' })}`, qs: [
+      pt(1, Qc('Pourquoi les droites $(MN)$ et $(BC)$ sont-elles parallèles ?', PERP[0], PERP), [lignePerp(B5)]),
+      pt(2.5, Qn('Calcule la largeur $BC$ de la rivière. Arrondis au dixième.', 18.7, 'm', { brut: 8.4 * 14.5 / 6.5 }), [jeSais(B5)[0], ...thales(B5), ...copieCalcul(B5, 'BC', 0, true), 'La largeur de la rivière est d’environ $18,7$ m.']),
+      pt(1, Qc('On veut tendre une corde de $B$ à $C$. La corde mesure $19$ m. Est-elle assez longue ?', CORDE[0], CORDE), ['$19 > 18,7$', 'La corde est assez longue.'])] }
+  ]
+};
+/* Longueurs réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([cleEq(9, 6, 5), cleEq(14, 5, 7), cleEq(11, 6, 4), cleEq(15, 6, 8), 4.2, 4.9, 5.6, 5.5, 4.5, 6.6, 2.7, 9.6, 7.2, 3.6, 6.4, 3.2, 9.5, 3.8, 36, 96, 60, 39, 66, 37.5, 6.5, 14.5, 8.4, 18.7].map(String));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe thales-3e-)
+   ===================================================================== */
+const PREFIXE = 'thales-3e-', CODE = 'TH3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 4);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 4; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre avec son unité, nom d'un segment, égalité de rapports à compléter, ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const cases = [], saisie = (nomCase, largeur) => {
+    const i = dom('input', 'saisie');
+    Object.assign(i, { type: 'text', inputMode: t.type === 'nombre' ? 'decimal' : 'text', autocomplete: 'off', spellcheck: false, maxLength: largeur });
+    i.setAttribute('aria-label', nomCase); cases.push(i);
+    return i;
+  };
+  const fermer = () => cases.forEach(i => i.disabled = true);
+  if (t.type === 'rapports') {
+    /* Trois fractions à compléter. La réponse est la suite des six segments, séparés par « | ». */
+    const g = dom('div', 'trous');
+    g.setAttribute('role', 'group'); g.setAttribute('aria-label', nom);
+    PAIRES.forEach((p, r) => {
+      const f = dom('span', 'frac');
+      ['numérateur', 'dénominateur'].forEach((place, k) => {
+        const i = saisie(`${nom}, ${place} du rapport ${r + 1}`, 4), s = dom('span');
+        if (t.pre && !k) { i.value = t.c.n[p[0]]; i.readOnly = true; }
+        s.append(i); f.append(s);
+      });
+      if (r) g.append('=');
+      g.append(f);
+    });
+    el.append(g);
+    const libres = () => cases.filter(i => !i.readOnly);
+    return { el, lire: () => libres().some(i => i.value.trim()) ? cases.map(i => i.value).join('|') : '', remettre: v => { const l = String(v || '').split('|'); cases.forEach((i, n) => i.value = l[n] || i.value); }, fermer };
+  }
+  const i = saisie(nom + (t.type === 'segment' ? ', un segment' : ', un nombre') + (t.u ? `, en ${{ cm: 'centimètres', m: 'mètres', 'cm²': 'centimètres carrés', 'm²': 'mètres carrés' }[t.u]}` : ''), 16);
+  i.placeholder = t.type === 'segment' ? 'Deux lettres' : 'Nombre';
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. Utilise la virgule pour un nombre décimal.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+/* On refuse un exercice qui reprend une longueur des D.S., une figure où deux étiquettes se touchent, ou l'exercice précédent. */
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 400 || !/data-note="[1-9]/.test(o.enonce) && !o.cle.some(c => RESERVE.has(String(c))) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Thalès, du triangle au papillon · Sujet ${s}</h2><p><b>55 minutes · Calculatrice autorisée · Note sur 20.</b> Rédige tes réponses sur ta feuille et encadre tes résultats. Écris les trois rapports avant de calculer une longueur.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Utilise la virgule pour un nombre décimal.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit que les points sont alignés et que les droites sont parallèles', 'écrit les rapports avec les lettres avant de calculer', 'utilisé seulement des côtés des deux triangles', 'nommé la réciproque ou la contraposée pour conclure', 'multiplié les aires par le carré du rapport', 'répondu aux problèmes par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 55 minutes, avec calculatrice et avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

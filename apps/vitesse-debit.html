@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 15 : Vitesse et débit – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.temps{width:4.2em}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+svg.figure{display:block;width:100%;max-width:460px;height:auto;margin:10px 0;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:15px}
+svg.figure text{fill:var(--encre)}
+svg.figure .axe{fill:var(--accent);font-weight:700}
+svg.figure path{fill:none}
+svg.figure .grille{stroke:#cdd6ea}
+svg.figure .axes{stroke:var(--encre);stroke-width:1.8}
+svg.figure .courbe{stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+svg.figure .lecture{stroke:var(--faux);stroke-width:2;stroke-dasharray:6 4}
+svg.figure circle{fill:var(--faux)}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+.prop td{text-align:center;min-width:64px}
+.seyes .prop{margin:0;font-size:1rem}
+.seyes .prop th,.seyes .prop td{height:32px;padding:0 .7em;line-height:28px}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 15 : Vitesse et débit</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+/* Vrai si n s'écrit avec au plus d chiffres après la virgule */
+const court = (n, d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6;
+const entre = ([a, b, pas = 1]) => fix(a + pas * R(0, Math.floor((b - a) / pas + 1e-9)));
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres seules en italique */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![\p{L}&])[a-zA-Z](?![\p{L};])/gu, '<i>$&</i>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|<\/span>) (?=(?:km|m|min|h|s|L|m³)(?![\p{L}’]))/gu, '\u00a0').replace(/(?<=\u00a0h) (?=<span|\d)/g, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres à la française : virgule, espace entre les classes. */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',').replace(/^-?\d{4,}/, c => c.replace(/\B(?=(\d{3})+$)/g, '\u202f'));
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+/* Quantité avec son unité, durée (en minutes) et heure de la journée */
+const qte = (n, u) => `$${num(n)}$ ${u}`;
+const duree = (t, u = ['h', 'min']) => [[Math.floor(t / 60), u[0]], [t % 60, u[1]]].filter(p => p[0]).map(p => qte(...p)).join(' ');
+const heure = t => `$${Math.floor(t / 60)}$ h` + (t % 60 ? ` $${String(t % 60).padStart(2, '0')}$` : '');
+
+/* ---------- Tableau de proportionnalité et règle de 3 : une des quatre cases contient « x » ---------- */
+const KM = 'Distance (km)', MIN = 'Durée (min)', LITRES = 'Volume (L)';
+const tableau = (l1, a, l2, b) => `<div class="defile"><table class="prop">${[[l1, a], [l2, b]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${num(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+function regle(l1, a, l2, b) {
+  const g = [...a, ...b], i = g.indexOf('x'), diag = g[3 - i], [p, q] = [0, 1, 2, 3].filter(k => k !== i && k !== 3 - i).map(k => g[k]);
+  const calcul = (u, v, w) => `$‹${num(u)} * ${num(v)}/${num(w)}›$`, bon = calcul(p, q, diag), x = fix(p * q / diag), tab = tableau(l1, a, l2, b);
+  return { tab, x, bon,
+    etape: Qc('Quel calcul donne $x$ avec la règle de 3 ?', bon, shuffle([bon, calcul(p, diag, q), calcul(diag, q, p)]), { aide: `On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.${tab}`, pourquoi: `Les voisins de $x$ sont $${num(p)}$ et $${num(q)}$. Le nombre en diagonale est $${num(diag)}$.`, defaut: 'Repère les deux voisins de $x$, puis le nombre en diagonale.' }),
+    copie: [tab, `$x = ${bon.slice(1)}`, box(`$x = ${num(x)}$`)], egal: `${bon.slice(0, -1)} = ${num(x)}$` };
+}
+
+/* ---------- Graphique : pts = points à relier, en unités des axes ---------- */
+function graphique({ xmax, xpas, ymax, ypas, pts, xl, yl, lire = [], aria }) {
+  const W = 380, H = 270, g = 44, b = 40, h = 30, d = 12, X = x => fix(g + x / xmax * (W - g - d)), Y = y => fix(H - b - y / ymax * (H - b - h));
+  let s = '';
+  for (let x = 0; x <= xmax + 1e-9; x += xpas) s += `<path class="grille" d="M${X(x)} ${Y(0)}V${Y(ymax)}"/><text x="${X(x)}" y="${H - b + 17}" text-anchor="middle">${num(x)}</text>`;
+  for (let y = 0; y <= ymax + 1e-9; y += ypas) s += `<path class="grille" d="M${X(0)} ${Y(y)}H${X(xmax)}"/>` + (y ? `<text x="${g - 7}" y="${Y(y) + 5}" text-anchor="end">${num(y)}</text>` : '');
+  s += `<path class="axes" d="M${X(0)} ${h - 10}V${Y(0)}H${W - 2}"/><text class="axe" x="4" y="14">${yl}</text><text class="axe" x="${W - 2}" y="${H - 4}" text-anchor="end">${xl}</text>`;
+  for (const [x, y] of lire) s += `<path class="lecture" d="M${X(x)} ${Y(0)}V${Y(y)}H${X(0)}"/>`;
+  s += `<path class="courbe" d="M${pts.map(p => X(p[0]) + ' ' + Y(p[1])).join('L')}"/>` + lire.map(([x, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5"/>`).join('');
+  return `<svg class="figure" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${s}</svg>`;
+}
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, u, brut, aide, pourquoi, erreurs, defaut, options }
+   type « nombre », « choix » ou « temps » (deux cases ; a est donné dans la plus petite unité, us contient les deux unités).
+   u : unité affichée à côté du champ. brut : valeur exacte quand a est arrondi au dixième. jour : vrai pour une heure de la journée.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const autres = (l, a) => (l || []).filter(e => Math.abs(e[0] - a) > 1e-9);
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o, erreurs: autres(o.erreurs, a) });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options: [...new Set(options)], ...o });
+const Qt = (q, a, o = {}) => ({ type: 'temps', q, a: fix(a), us: ['h', 'min'], ...o, erreurs: autres(o.erreurs, a) });
+
+const UNITES = /\s*(km\s*\/\s*h|m\s*\/\s*s|m\s*\/\s*h|l\s*\/\s*min|l\s*\/\s*h|l\s*\/\s*s|km|min|m³|m3|m|h|s|l|litres?|minutes?|heures?|secondes?)\.?$/i;
+const NOMS = { litre: 'l', minute: 'min', heure: 'h', seconde: 's', m3: 'm³' };
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = n => { const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9); return { etat: 'faux', msg: e && e[1] || t.defaut || 'Ce n’est pas la bonne réponse.' }; };
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'temps') {
+    const [g, p] = s.split(';').map(c => c.trim());
+    if (!g || !p) return { etat: 'avis', msg: 'Remplis les deux cases. Écris 0 si c’est nécessaire.' };
+    if (!/^\d+$/.test(g) || !/^\d+$/.test(p)) return { etat: 'avis', msg: 'Écris un nombre entier dans chaque case.' };
+    if (+p >= 60) return { etat: 'avis', msg: `Il y a trop ${t.us[1] === 's' ? 'de secondes' : 'de minutes'}. Le nombre de la deuxième case doit être plus petit que 60.` };
+    const n = 60 * g + +p;
+    return n === t.a ? { etat: 'juste' } : faux(n);
+  }
+  const unite = UNITES.exec(s);
+  if (unite) {
+    let u = unite[1].toLowerCase().replace(/\s/g, ''); u = NOMS[u] || NOMS[u.replace(/s$/, '')] || u;
+    if (u !== (t.u || '').toLowerCase()) return { etat: 'avis', msg: `L’unité attendue est écrite à côté de la case${t.u ? ` (${t.u})` : ''}. Écris seulement un nombre.` };
+    s = s.slice(0, unite.index);
+  }
+  const n = s.replace(/\s/g, '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre. Utilise la virgule pour un nombre décimal.' };
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  if (t.brut !== undefined && Math.abs(t.brut - t.a) > 1e-9 && Math.abs(n - t.brut) < .06) return { etat: 'avis', msg: 'Tu es très proche. Vérifie l’arrondi au dixième.' };
+  return faux(+n);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'temps' ? (t.jour ? heure(t.a) : duree(t.a, t.us)) : `$${num(t.a)}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    quantités utilisées (pour ne jamais donner une quantité des D.S. blancs) :
+            t durée en minutes, d distance en km, v vitesse en km/h, V volume en L, r débit en L/min, s vitesse en m/s
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+/* Réunit deux petites questions indépendantes en un exercice */
+const deux = l => ({
+  cle: l.map(i => i.cle), enonce: `<p>Réponds à ces deux questions.</p><ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.map(i => i.fin), copie: l.flatMap(i => i.copie)
+});
+
+/* ---------- 1. Durées ---------- */
+function versMinutes(t) {
+  const h = Math.floor(t / 60), m = t % 60, q = `Convertis ${duree(t)} en minutes.`, l = `$${h} * 60 + ${m} = ${t}$`;
+  const o = { u: 'min', erreurs: [[100 * h + m, 'Une heure dure 60 minutes, et non 100 minutes.'], [60 * h, `Il reste à ajouter les ${m} minutes.`]], pourquoi: l + '.', defaut: 'Convertis d’abord les heures en minutes.' };
+  return { cle: 't' + t, q, fin: Qn(q, t, o), copie: [l, box(`${duree(t)} $= ${t}$ min`)],
+    etapes: [Qn(`Combien de minutes y a-t-il dans $${h}$ h ?`, 60 * h, { u: 'min', aide: 'Une heure dure 60 minutes.', pourquoi: `$${h} * 60 = ${60 * h}$.`, defaut: 'Multiplie le nombre d’heures par 60.' }), Qn(q, t, { ...o, aide: `Ajoute les $${m}$ minutes.` })] };
+}
+function depuisPetite(t, us) {
+  const [G, P] = us, h = Math.floor(t / 60), m = t % 60, sec = P === 's', q = `Convertis $${t}$ ${P} en ${sec ? 'minutes et secondes' : 'heures et minutes'}.`;
+  const o = { us, erreurs: [[60 * Math.floor(t / 100) + t % 100, `Il faut diviser par 60, et non par 100.`]], pourquoi: `$${t} = ${h} * 60 + ${m}$.`, defaut: `Cherche combien de fois 60 est contenu dans $${t}$.` };
+  return { cle: 't' + t, q, fin: Qt(q, t, o), copie: [`$${t} = ${h} * 60 + ${m}$`, box(`$${t}$ ${P} $=$ ${duree(t, us)}`)],
+    etapes: [Qn(`Combien de fois 60 est-il contenu dans $${t}$ ?`, h, { aide: `Cherche dans la table de 60 : 60, 120, 180, 240, 300…`, pourquoi: `$${h} * 60 = ${60 * h}$ et $${h + 1} * 60 = ${60 * h + 60}$. Ce dernier nombre est trop grand.`, defaut: 'Compte de 60 en 60 sans dépasser le nombre.' }), Qt(q, t, { ...o, aide: `Il reste $${t} - ${60 * h}$ ${sec ? 'secondes' : 'minutes'}.` })] };
+}
+function exoMinutes(ex) {
+  if (ex) return deux([versMinutes(195), depuisPetite(146, ['h', 'min'])]);
+  const t = () => { let n; do n = R(65, 290); while (n % 60 < 4); return n; };
+  return deux(shuffle([versMinutes(t()), depuisPetite(t(), ['h', 'min']), depuisPetite(t(), ['min', 's'])]).slice(0, 2));
+}
+function versDecimal(t) {
+  const h = Math.floor(t / 60), m = t % 60, v = fix(t / 60), q = `Convertis ${duree(t)} en heures. Donne une écriture décimale.`, l = `$‹${m}/60› = ${num(m / 60)}$`;
+  const o = { u: 'h', erreurs: [[fix(h + m / 100), `$${m}$ minutes, ce n’est pas $${num(m / 100)}$ heure. Il faut diviser $${m}$ par 60.`], [fix(m / 60), h ? 'Il reste à ajouter les heures entières.' : '']], pourquoi: `$${h} + ${num(m / 60)} = ${num(v)}$.`, defaut: `Divise $${m}$ par 60, puis ajoute les heures entières.` };
+  return { cle: 't' + t, q, fin: Qn(q, v, { ...o, pourquoi: `${l} et ${o.pourquoi}` }), copie: [l, box(`${duree(t)} $= ${num(v)}$ h`)],
+    etapes: [Qn(`Convertis $${m}$ min en heures.`, m / 60, { u: 'h', erreurs: [[m / 100, 'Une heure dure 60 minutes, et non 100 minutes. Divise par 60.']], aide: 'Une minute, c’est une heure divisée par 60. Divise par 60.', pourquoi: l + '.', defaut: 'Divise par 60.' }), Qn(q, v, { ...o, aide: `Ajoute ce résultat aux heures entières.` })] };
+}
+function depuisDecimal(t) {
+  const h = Math.floor(t / 60), m = t % 60, v = fix(t / 60), p = fix(m / 60), q = `Convertis $${num(v)}$ h en heures et minutes.`, l = `$${num(p)} * 60 = ${m}$`;
+  const naif = Number(String(p).slice(2)), o = { erreurs: [[60 * h + naif, `$${num(p)}$ heure, ce n’est pas $${naif}$ minutes. Il faut multiplier $${num(p)}$ par 60.`]], pourquoi: `${l}, donc $${num(v)}$ h $=$ ${duree(t)}.`, defaut: `Multiplie $${num(p)}$ par 60 pour trouver les minutes.` };
+  return { cle: 't' + t, q, fin: Qt(q, t, o), copie: [`$${num(v)} = ${h} + ${num(p)}$`, l, box(`$${num(v)}$ h $=$ ${duree(t)}`)],
+    etapes: [Qn(`On écrit $${num(v)} = ${h} + ${num(p)}$. Combien de minutes y a-t-il dans $${num(p)}$ h ?`, m, { u: 'min', erreurs: [[naif, 'Une heure ne dure pas 100 minutes. Il faut multiplier par 60.']], aide: 'Une heure dure 60 minutes. Multiplie par 60.', pourquoi: l + '.', defaut: 'Multiplie par 60.' }), Qt(q, t, { ...o, aide: 'Écris les heures entières, puis les minutes que tu viens de calculer.' })] };
+}
+function exoVersDecimal(ex) { return deux(ex ? [versDecimal(168), versDecimal(87)] : [versDecimal(60 * R(1, 2) + 6 * R(1, 9)), versDecimal(60 * R(3, 5) + 3 * R(1, 19))]); }
+function exoDepuisDecimal(ex) { return deux(ex ? [depuisDecimal(258), depuisDecimal(81)] : [depuisDecimal(60 * R(1, 2) + 6 * R(1, 9)), depuisDecimal(60 * R(3, 5) + pick([6 * R(1, 9), 15, 45, 3 * R(1, 19)]))]); }
+
+const VOYAGES = [['Un train part', 'Il arrive', 'Quelle est la durée du trajet ?', 'Le trajet dure', 'À quelle heure arrive-t-il ?', 'Le train arrive à'], ['Un car scolaire part', 'Il arrive', 'Quelle est la durée du trajet ?', 'Le trajet dure', 'À quelle heure arrive-t-il ?', 'Le car arrive à'], ['Une randonnée commence', 'Elle se termine', 'Quelle est la durée de la randonnée ?', 'La randonnée dure', 'À quelle heure se termine-t-elle ?', 'La randonnée se termine à'], ['Un match commence', 'Il se termine', 'Quelle est la durée du match ?', 'Le match dure', 'À quelle heure se termine-t-il ?', 'Le match se termine à']];
+const finir = (D, t, q, o = {}) => {
+  const A = D + t, m = D % 60 + t % 60;
+  return Qt(q, A, { jour: true, erreurs: [[A - 60, 'Quand les minutes dépassent 60, il faut ajouter une heure.'], [Math.floor(D / 60) * 60 + D % 60 + Math.round(t / 60 * 100), 'Une heure dure 60 minutes, et non 100.']], aide: 'Ajoute d’abord les heures entières, puis les minutes.', defaut: 'Ajoute les heures, puis les minutes. Quand on atteint 60 minutes, on compte une heure de plus.', pourquoi: `${duree(t)} après ${heure(D)}, il est ${heure(A)}.${m >= 60 ? ` En effet, $${D % 60} + ${t % 60} = ${m}$, et $${m}$ min $=$ ${duree(m)}.` : ''}`, ...o });
+};
+function exoHoraires(ex) {
+  const c = ex ? VOYAGES[0] : pick(VOYAGES);
+  let D = 60 * R(7, 15) + 5 * R(3, 11), t = 5 * R(14, 50);
+  if (ex) { D = 8 * 60 + 25; t = 170; }
+  const A = D + t, h1 = Math.ceil(D / 60) * 60, h2 = Math.floor(A / 60) * 60;
+  if (!ex && (h1 === D || A % 60 === 0 || h2 <= h1 || (A % 60) > (D % 60))) return exoHoraires();
+  const cle = ['t' + t, 'c' + D, 'c' + A];
+  if (!ex && chance(.35)) {
+    const q = finir(D, t, c[4]);
+    return { cle, enonce: `<p>${c[0]} à ${heure(D)}. ${c[3]} ${duree(t)}. ${c[4]}</p>`, seul: [q],
+      etapes: [finir(D, Math.floor(t / 60) * 60, `Ajoute d’abord les heures. Quelle heure est-il ${duree(Math.floor(t / 60) * 60)} après ${heure(D)} ?`, { erreurs: [], aide: 'Seul le nombre d’heures change.', defaut: 'Ajoute seulement les heures entières.' }), { ...q, aide: `Ajoute maintenant $${t % 60}$ minutes. Quand on atteint 60 minutes, on compte une heure de plus.` }],
+      copie: [`${heure(D)} $+$ ${duree(Math.floor(t / 60) * 60)} $=$ ${heure(D + Math.floor(t / 60) * 60)}`, `$${D % 60}$ min $+$ $${t % 60}$ min $= ${D % 60 + t % 60}$ min $=$ ${duree(D % 60 + t % 60)}`, box(`${c[5]} ${heure(A)}.`)] };
+  }
+  const a = h1 - D, b = h2 - h1, e = A - h2;
+  const q = Qt(c[2], t, { erreurs: [[t + 60, 'Tu as compté une heure de trop.'], [Math.floor(A / 60) * 60 + D % 60 - Math.floor(D / 60) * 60 - A % 60, 'Attention à l’ordre de la soustraction. Avance plutôt d’heure en heure.']], aide: 'Ajoute les trois durées.', pourquoi: `$${a} + ${e} = ${a + e}$, donc la durée est ${b ? duree(b) + ' et ' : ''}$${a + e}$ min${a + e >= 60 ? `, soit ${duree(t)}` : ''}.`, defaut: `Va d’abord jusqu’à ${heure(h1)}, puis avance d’heure en heure.` });
+  return { cle, enonce: `<p>${c[0]} à ${heure(D)}. ${c[1]} à ${heure(A)}. ${c[2]}</p>`, seul: [{ ...q, pourquoi: `De ${heure(D)} à ${heure(h1)}, il y a $${a}$ min. De ${heure(h1)} à ${heure(h2)}, il y a ${duree(b)}. De ${heure(h2)} à ${heure(A)}, il y a $${e}$ min.` }],
+    etapes: [Qn(`Combien de minutes y a-t-il de ${heure(D)} à ${heure(h1)} ?`, a, { u: 'min', erreurs: [[100 - D % 60, 'Une heure dure 60 minutes, et non 100.']], aide: 'On avance jusqu’à la prochaine heure entière.', pourquoi: `$60 - ${D % 60} = ${a}$.`, defaut: `Calcule $60 - ${D % 60}$.` }),
+      Qn(`Combien d’heures y a-t-il de ${heure(h1)} à ${heure(h2)} ?`, b / 60, { u: 'h', aide: 'Compte les heures entières.', pourquoi: `$${h2 / 60} - ${h1 / 60} = ${b / 60}$.`, defaut: 'Calcule la différence entre les deux heures.' }),
+      Qn(`Combien de minutes y a-t-il de ${heure(h2)} à ${heure(A)} ?`, e, { u: 'min', aide: 'Lis les minutes de l’heure de fin.', pourquoi: `Il y a $${e}$ minutes.`, defaut: 'Lis les minutes de l’heure de fin.' }), q],
+    copie: [`De ${heure(D)} à ${heure(h1)}, il y a $${a}$ min.`, `De ${heure(h1)} à ${heure(h2)}, il y a ${duree(b)}.`, `De ${heure(h2)} à ${heure(A)}, il y a $${e}$ min.`, `$${a}$ min $+$ $${e}$ min $= ${a + e}$ min${a + e >= 60 ? ` $=$ ${duree(a + e)}` : ''}`, box(`${c[3]} ${duree(t)}.`)] };
+}
+
+/* ---------- Déplacements : v en km/h, t en minutes, d en km ---------- */
+const MOBILES = [
+  { un: 'Un groupe de randonneurs', du: 'du groupe', il: 'il', va: 'marche', v: [3, 5.5, .5], T: [20, 200], H: [2, 4] },
+  { un: 'Une cycliste', du: 'de la cycliste', il: 'elle', va: 'roule', v: [14, 27], T: [15, 170], H: [2, 4] },
+  { un: 'Une trottinette électrique', du: 'de la trottinette', il: 'elle', va: 'roule', v: [12, 24], T: [5, 54] },
+  { un: 'Un bus', du: 'du bus', il: 'il', va: 'roule', v: [18, 39], T: [10, 80] },
+  { un: 'Une voiture', du: 'de la voiture', il: 'elle', va: 'roule', v: [45, 110], T: [10, 170], H: [2, 5] },
+  { un: 'Un train', du: 'du train', il: 'il', va: 'roule', v: [90, 270, 3], T: [20, 170], H: [2, 5] },
+  { un: 'Un bateau', du: 'du bateau', il: 'il', va: 'avance', v: [18, 42], T: [20, 170], H: [2, 6] },
+  { un: 'Un avion', du: 'de l’avion', il: 'il', va: 'vole', v: [600, 900, 30], T: [40, 170], H: [2, 6] }
+];
+const BREF = [5, 6, 10, 12, 15, 18, 20, 24, 25, 30, 35, 36, 40, 45, 48, 50, 54], LONG = [70, 72, 75, 80, 84, 90, 96, 100, 105, 108, 130, 144, 155, 160, 165, 170];
+const trajet = (c, v, t) => ({ c, v, t, d: fix(v * t / 60), cle: ['v' + v, 't' + t, 'd' + fix(v * t / 60)] });
+function tirerTrajet(T) {
+  for (;;) {
+    const c = pick(MOBILES), v = entre(c.v), t = pick(T), d = v * t / 60;
+    if (t >= c.T[0] && t <= c.T[1] && court(d, v > 60 ? 0 : 1) && Math.abs(v - t) > .01 && Math.abs(d - t) > .01) return trajet(c, v, t);
+  }
+}
+const parH = v => qte(v, 'km/h');
+const conclusion = s => `La vitesse moyenne ${s.c.du} est de ${parH(s.v)}.`;
+const CONST = 'À vitesse constante, la distance est proportionnelle à la durée.';
+const EN60 = 'La vitesse en km/h est la distance parcourue en 60 min.';
+
+/* ---------- 2. Vitesse moyenne ---------- */
+function exoVitesseHeures(ex) {
+  const c = ex ? MOBILES[6] : pick(MOBILES.filter(m => m.H));
+  const v = ex ? 23 : entre(c.v), h = ex ? 4 : entre(c.H), d = fix(v * h);
+  if (h === v || h === 1) return exoVitesseHeures(ex);
+  const q = 'Quelle est sa vitesse moyenne ?', bon = `$‹${num(d)}/${h}›$`;
+  const fin = o => Qn(q, v, { u: 'km/h', erreurs: [[fix(d * h), 'Il faut diviser, et non multiplier. En 1 h, la distance parcourue est plus petite.'], [d, `C’est la distance parcourue en $${h}$ h. On cherche la distance parcourue en 1 h.`]], pourquoi: `${bon.slice(0, -1)} = ${num(v)}$.`, defaut: 'Divise la distance par la durée.', ...o });
+  return { cle: ['v' + v, 'd' + d], enonce: `<p>${c.un} parcourt ${qte(d, 'km')} en $${h}$ h. ${q}</p>`,
+    etapes: [Qc('Quel calcul faut-il faire ?', bon, shuffle([bon, `$${num(d)} * ${h}$`, `$‹${h}/${num(d)}›$`]), { aide: 'La vitesse moyenne en km/h, c’est la distance parcourue en 1 h.', pourquoi: `En $${h}$ h, la distance est ${qte(d, 'km')}. En 1 h, elle est $${h}$ fois plus petite. On divise la distance par la durée.`, defaut: 'On cherche la distance parcourue en 1 h.' }), fin({ aide: 'Fais la division.' })],
+    seul: [fin({})], copie: [`$v = ‹d/t›$`, `$v = ‹${num(d)}/${h}›$`, box(`$v = ${num(v)}$ km/h`), conclusion({ c, v })] };
+}
+const regleV = s => regle(KM, [s.d, 'x'], MIN, [s.t, 60]);
+const qVitesse = (s, q, o = {}) => Qn(q, s.v, { u: 'km/h', erreurs: [[s.d, `C’est la distance parcourue en $${s.t}$ min, et non en 60 min.`], [fix(s.d * s.t / 60), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.'], [fix(s.d / s.t), 'Tu as trouvé la distance parcourue en 1 min. Il en faut 60 fois plus.'], ...(s.t > 60 ? [[fix(Math.round(s.d / (Math.floor(s.t / 60) + s.t % 60 / 100) * 10) / 10), `${duree(s.t)}, ce n’est pas $${num(Math.floor(s.t / 60) + s.t % 60 / 100)}$ h.`]] : [])], pourquoi: regleV(s).egal + '.', defaut: 'Cherche la distance parcourue en 60 minutes.', ...o });
+const qMinutes = (t, o = {}) => ({ ...versMinutes(t).fin, q: `Convertis la durée ${duree(t)} en minutes.`, aide: 'Une heure dure 60 minutes.', ...o });
+function exoVitesseMinutes(ex, long) {
+  const s = ex ? (long ? trajet(MOBILES[4], 81, 100) : trajet(MOBILES[1], 25, 36)) : tirerTrajet(long ? LONG : BREF), r = regleV(s), q = 'Quelle est sa vitesse moyenne en km/h ?', bon = 'en 60 minutes';
+  return { cle: s.cle, enonce: `<p>${s.c.un} parcourt ${qte(s.d, 'km')} en ${duree(s.t)}. ${q}</p>`,
+    etapes: [...(long ? [qMinutes(s.t)] : []), Qc('La vitesse en km/h, c’est la distance parcourue…', bon, [`en $${s.t}$ minutes`, bon, 'en 100 minutes'], { aide: 'Dans « km/h », le h veut dire « heure ».', pourquoi: `Une heure dure 60 minutes. On appelle $x$ la distance parcourue en 60 minutes.${r.tab}`, defaut: 'Combien de minutes y a-t-il dans une heure ?' }), r.etape, qVitesse(s, q, { aide: 'Fais ce calcul avec la calculatrice.' })],
+    seul: [...(long ? [qMinutes(s.t)] : []), qVitesse(s, q)], copie: [...(long ? [`${duree(s.t)} $= ${s.t}$ min`] : []), EN60, ...r.copie, conclusion(s)] };
+}
+function exoComparer(ex) {
+  const [v, T, quoi] = ex ? [0, 0, 'à vélo'] : pick([[[15, 26], [10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 48, 50, 54, 70, 80], 'à vélo'], [[8, 14], [10, 15, 20, 24, 25, 30, 36, 40, 45, 50, 54, 70], 'en courant'], [[3, 6, .5], [20, 24, 30, 36, 40, 45, 50, 70, 80, 90], 'à pied']]);
+  let a, b; const [A, B] = ex ? ['Emma', 'Léo'] : shuffle(PRENOMS);
+  if (ex) { a = trajet({}, 19, 30); b = trajet({}, 18.5, 48); }
+  else {
+    a = trajet({}, entre(v), pick(T)); b = trajet({}, chance(.12) ? a.v : fix(a.v + pick([-2, -1, 1, 2, .5, -.5])), pick(T));
+    if (a.t === b.t || !court(a.d, 1) || !court(b.d, 1) || b.v < v[0] || (a.v !== b.v && (a.v - b.v) * (a.d - b.d) > 0 && chance(.7))) return exoComparer();
+  }
+  const Q = 'Qui a la plus grande vitesse moyenne ?', EG = 'Les deux vitesses sont égales.', bon = a.v === b.v ? EG : a.v > b.v ? A : B;
+  const e = (n, s) => qVitesse(s, `Quelle est la vitesse moyenne ${de(n)} ?`, { aide: `Cherche la distance parcourue en 60 minutes.${regleV(s).tab}` });
+  const etapes = [e(A, a), e(B, b), Qc(Q, bon, [A, B, EG], { aide: 'Compare les deux vitesses, et non les deux distances.', pourquoi: a.v === b.v ? `Les deux vitesses sont égales à ${parH(a.v)}.` : `$${num(Math.max(a.v, b.v))} > ${num(Math.min(a.v, b.v))}$. On compare les vitesses, car les durées sont différentes.`, defaut: 'Compare les deux vitesses que tu as calculées.' })];
+  return { cle: [...a.cle, ...b.cle], enonce: `<p>${A} parcourt ${qte(a.d, 'km')} ${quoi} en ${duree(a.t)}. ${B} parcourt ${qte(b.d, 'km')} ${quoi} en ${duree(b.t)}. ${Q}</p>`, etapes, seul: etapes,
+    copie: [`Vitesse moyenne ${de(A)}`, ...regleV(a).copie, `Vitesse moyenne ${de(B)}`, ...regleV(b).copie, a.v === b.v ? `$${num(a.v)} = ${num(b.v)}$` : `$${num(a.v)} ${a.v > b.v ? '>' : '<'} ${num(b.v)}$`, box(bon === EG ? EG : `${bon} a la plus grande vitesse moyenne.`)] };
+}
+const dixieme = n => Math.round(n * 10) / 10, signe = (n, a) => Math.abs(n - a) < 1e-9 ? '=' : '≈';
+function exoCopie(ex) {
+  const cas = ex ? 0 : R(0, 3), qui = ex ? 'Zoé' : pick(PRENOMS), s = ex ? trajet(MOBILES[4], 66, 90) : tirerTrajet(cas === 0 ? LONG.filter(t => t % 60 > 9) : cas === 1 ? LONG : BREF.filter(t => t > 9)), { d, t, v } = s;
+  if (!ex && cas === 3 && (t / d < 1)) return exoCopie();
+  const faussement = Math.floor(t / 60) + t % 60 / 100, div = (a, b) => { const n = dixieme(a / b); return `$‹${num(a)}/${num(b)}› ${signe(a / b, n)} ${num(n)}$`; };
+  const E = [`§ a remplacé ${duree(t)} par $${num(faussement)}$ h.`, '§ a multiplié la distance par la durée au lieu de diviser.', '§ a donné la distance parcourue en 1 min, et non en 1 h.', '§ a divisé la durée par la distance.'].map(e => e.replace('§', qui));
+  if (cas === 2 && dixieme(d / t) < .2) return exoCopie(ex);
+  const h = fix(t / 60);
+  if (cas === 1 && !court(h, 2)) return exoCopie(ex);
+  const l = [div(d, faussement), `$${num(d)} * ${num(h)} = ${num(d * h)}$`, div(d, t), div(t, d)][cas], rep = [dixieme(d / faussement), fix(d * h), dixieme(d / t), dixieme(t / d)][cas];
+  const pourquoi = [`Une heure dure 60 minutes, donc ${duree(t)} n’est pas égal à $${num(faussement)}$ h.`, 'La vitesse moyenne est égale à la distance divisée par la durée.', `La durée est en minutes, donc le résultat est en kilomètres par minute. Il en faut 60 fois plus pour une heure.`, 'La vitesse moyenne est égale à la distance divisée par la durée. Les deux nombres sont inversés.'][cas];
+  const choix = cas === 0 ? [0, 1, 3] : cas === 1 ? [1, 0, 3].filter(k => k || t % 60) : [cas, 5 - cas, 1];
+  const q = 'Quelle est sa vitesse moyenne en km/h ?', etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], shuffle(choix.map(k => E[k])), { aide: 'Refais l’exercice sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais l’exercice toi-même, puis compare avec la copie.' }), qVitesse(s, `Écris la bonne réponse. ${q}`, { aide: `Cherche la distance parcourue en 60 minutes.${regleV(s).tab}` })];
+  return { cle: s.cle, enonce: `<p>${s.c.un} parcourt ${qte(d, 'km')} en ${duree(t)}. ${q}</p><p>Voici la copie ${de(qui)}.</p><blockquote><p>${l}</p><p>La vitesse moyenne est de ${parH(rep)}.</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: [...(t > 60 ? [`${duree(t)} $= ${t}$ min`] : []), EN60, ...regleV(s).copie, conclusion(s)] };
+}
+
+/* ---------- 3. Distance et durée ---------- */
+const sens = s => Qc(`« Une vitesse de ${parH(s.v)} » veut dire que l’on parcourt…`, `${qte(s.v, 'km')} en 60 minutes`, shuffle([`${qte(s.v, 'km')} en 60 minutes`, `60 km en $${num(s.v)}$ minutes`, `${qte(s.v, 'km')} en 1 minute`]), { aide: 'Dans « km/h », le h veut dire « heure ».', defaut: 'Une heure dure 60 minutes.' });
+const vaA = s => `${s.c.un} ${s.c.va} à la vitesse constante de ${parH(s.v)}.`;
+function exoDistance(ex, fixe) {
+  const s = fixe || (ex ? trajet(MOBILES[5], 132, 50) : tirerTrajet(chance(.65) ? BREF : LONG)), long = s.t > 60, r = regle(KM, [s.v, 'x'], MIN, [60, s.t]), q = `Quelle distance parcourt-${s.c.il} en ${duree(s.t)} ?`;
+  const fin = o => Qn(q, s.d, { u: 'km', erreurs: [[fix(s.v * s.t), 'La vitesse est en km/h, mais la durée est en minutes. Fais un tableau avec 60 min.'], [fix(s.v * 60 / s.t), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.'], [s.v, 'C’est la distance parcourue en 1 h.']], pourquoi: r.egal + '.', defaut: `En 60 min, la distance est ${qte(s.v, 'km')}. Fais un tableau de proportionnalité.`, ...o });
+  return { cle: s.cle, enonce: `<p>${vaA(s)} ${q}</p>`,
+    etapes: [{ ...sens(s), pourquoi: `Une heure dure 60 minutes.` }, ...(long ? [qMinutes(s.t)] : []), { ...r.etape, q: `On appelle $x$ la distance cherchée.${r.tab}${r.etape.q}`, aide: 'On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.' }, fin({ aide: long ? `La durée dépasse 1 h, donc la distance est plus grande que ${qte(s.v, 'km')}.` : `La durée est plus petite que 1 h, donc la distance est plus petite que ${qte(s.v, 'km')}.` })],
+    seul: [fin({})], copie: [...(long ? [`${duree(s.t)} $= ${s.t}$ min`] : []), CONST, ...r.copie, `La distance parcourue est de ${qte(s.d, 'km')}.`] };
+}
+const regleT = s => regle(KM, [s.v, s.d], MIN, [60, 'x']);
+const qDuree = (s, q, o = {}) => Qn(q, s.t, { u: 'min', erreurs: [[fix(s.v * s.d), 'Il ne faut pas multiplier la vitesse par la distance. Fais un tableau de proportionnalité.'], [fix(s.d / s.v), 'C’est la durée en heures. On demande des minutes.'], [fix(s.v * 60 / s.d), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.']], pourquoi: regleT(s).egal + '.', defaut: `En 60 min, la distance est ${qte(s.v, 'km')}. Fais un tableau de proportionnalité.`, ...o });
+const etapesDuree = (s, q) => { const r = regleT(s); return [{ ...sens(s), pourquoi: 'Une heure dure 60 minutes.' }, { ...r.etape, q: `On appelle $x$ la durée cherchée, en minutes.${r.tab}${r.etape.q}`, aide: 'On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.' }, qDuree(s, q, { aide: `Compare la distance avec ${qte(s.v, 'km')} pour savoir si la durée dépasse 60 minutes.` })]; };
+function exoDuree(ex, fixe) {
+  const s = fixe || (ex ? trajet(MOBILES[4], 75, 104) : tirerTrajet(chance(.5) ? BREF : LONG)), long = s.t > 60, q = `En combien de minutes parcourt-${s.c.il} ${qte(s.d, 'km')} ?`;
+  const c = long ? [Qt('Écris cette durée en heures et minutes.', s.t, { aide: `Cherche combien de fois 60 est contenu dans $${s.t}$.`, pourquoi: `$${s.t} = ${Math.floor(s.t / 60)} * 60 + ${s.t % 60}$.`, defaut: `Cherche combien de fois 60 est contenu dans $${s.t}$.` })] : [];
+  return { cle: s.cle, enonce: `<p>${vaA(s)} ${q}${long ? ' Écris ensuite cette durée en heures et minutes.' : ''}</p>`, etapes: [...etapesDuree(s, q), ...c], seul: [qDuree(s, q), ...c],
+    copie: [CONST, ...regleT(s).copie, long ? `Le trajet dure $${s.t}$ min, soit ${duree(s.t)}.` : `Le trajet dure $${s.t}$ min.`] };
+}
+function exoArrivee(ex) {
+  const s = ex ? trajet(MOBILES[3], 32, 45) : tirerTrajet(chance(.5) ? BREF.filter(t => t > 15) : LONG), D = ex ? 7 * 60 + 35 : 60 * R(7, 17) + 5 * R(1, 11), q = 'À quelle heure arrive-t-' + s.c.il + ' ?', A = D + s.t;
+  const q1 = 'Quelle est la durée du trajet en minutes ?', fin = finir(D, s.t, q);
+  if (!ex && A % 60 === 0) return exoArrivee();
+  return { cle: [...s.cle, 'c' + D, 'c' + A], enonce: `<p>${s.c.un} part à ${heure(D)} et ${s.c.va} à la vitesse constante de ${parH(s.v)}. ${phrase(s.c.il)} parcourt ${qte(s.d, 'km')}. ${q}</p>`,
+    etapes: [...etapesDuree(s, q1), fin], seul: [qDuree(s, q1), fin],
+    copie: [CONST, ...regleT(s).copie, `La durée du trajet est de ${duree(s.t)}.`, box(`${heure(D)} $+$ ${duree(s.t)} $=$ ${heure(A)}`), `L’heure d’arrivée est ${heure(A)}.`] };
+}
+function exoGraphique(ex) {
+  const [c, pas, m] = ex ? [MOBILES[5], 20, 2] : pick([[MOBILES[1], 2, 3], [MOBILES[1], 4, 2], [MOBILES[1], 2.5, 2], [MOBILES[4], 10, 3], [MOBILES[5], 20, 3], [MOBILES[5], 20, 2], [MOBILES[5], 30, 2], [MOBILES[3], 5, 2], [MOBILES[6], 4, 3], [MOBILES[6], 5, 2]]);
+  const v = 3 * m * pas, noeuds = m === 2 ? [10, 20, 30, 40, 50] : [20, 40], [t1, t2] = ex ? [20, 50] : shuffle(noeuds), d1 = v * t1 / 60, d2 = v * t2 / 60, s = trajet(c, v, t1);
+  const g = lire => graphique({ xmax: 50, xpas: 10, ymax: pas * (m === 2 ? 6 : 8), ypas: pas, pts: [[0, 0], [50, v * 50 / 60]], lire, xl: 'Durée (en min)', yl: 'Distance (en km)', aria: `Distance parcourue en fonction de la durée. La droite passe par l’origine et par le point (${t1} ; ${num(d1)}).` });
+  const q1 = Qn(`Lis sur le graphique la distance parcourue en $${t1}$ min.`, d1, { u: 'km', aide: `Pars de $${t1}$ sur l’axe des durées, monte jusqu’à la droite, puis lis la distance à gauche.`, pourquoi: `On part de $${t1}$ sur l’axe des durées.${g([[t1, d1]])}`, defaut: 'Vérifie les graduations des deux axes.' });
+  const q2 = Qn(`Lis sur le graphique la durée nécessaire pour parcourir ${qte(d2, 'km')}.`, t2, { u: 'min', aide: `Pars de $${num(d2)}$ sur l’axe des distances, va jusqu’à la droite, puis descends.`, pourquoi: `On part de $${num(d2)}$ sur l’axe des distances.${g([[t2, d2]])}`, defaut: 'Vérifie les graduations des deux axes.' });
+  const q3 = o => qVitesse(s, 'Quelle est sa vitesse en km/h ?', o);
+  return { cle: ['g' + v + t1 + t2], enonce: `<p>Ce graphique représente la distance parcourue par ${c.un.toLowerCase()} en fonction de la durée.</p>${g([])}<p>Lis une distance et une durée sur le graphique, puis calcule la vitesse en km/h.</p>`,
+    etapes: [q1, q2, q3({ aide: `Utilise ta première lecture. Cherche la distance parcourue en 60 minutes.${regleV(s).tab}`, pourquoi: `${regleV(s).egal}. La droite passe par l’origine, donc la vitesse est constante.` })], seul: [q1, q2, q3({})],
+    copie: [`En $${t1}$ min, la distance parcourue est ${qte(d1, 'km')}.`, `Pour parcourir ${qte(d2, 'km')}, il faut $${t2}$ min.`, EN60, ...regleV(s).copie, `La vitesse est de ${parH(v)}.`] };
+}
+
+/* ---------- 4. Débit : r en L/min, t en minutes, V en litres ---------- */
+const ROBINETS = [
+  { un: 'Un robinet', du: 'du robinet', il: 'il', r: [6, 19], T: [3, 18] },
+  { un: 'Une fontaine', du: 'de la fontaine', il: 'elle', r: [4, 15], T: [5, 45] },
+  { un: 'Un tuyau d’arrosage', du: 'du tuyau', il: 'il', r: [12, 28], T: [6, 45] },
+  { un: 'Une pompe', du: 'de la pompe', il: 'elle', r: [30, 95, 5], T: [8, 48] },
+  { un: 'Une pompe', du: 'de la pompe', il: 'elle', r: [110, 240, 10], T: [8, 48] }
+];
+const QV = 'À débit constant, le volume est proportionnel à la durée.';
+function ecoulement(c, r, t) { return { c, r, t, V: r * t, cle: ['r' + r, 'V' + r * t, 't' + t] }; }
+function tirerEcoulement() { for (;;) { const c = pick(ROBINETS), s = ecoulement(c, entre(c.r), entre(c.T)); if (s.r !== s.t) return s; } }
+const qDebit = (s, q, o = {}) => Qn(q, s.r, { u: 'L/min', erreurs: [[s.V * s.t, 'Il faut diviser, et non multiplier. En 1 min, le volume est plus petit.'], [s.V, `C’est le volume versé en $${s.t}$ min. On cherche le volume versé en 1 min.`]], pourquoi: `$‹${num(s.V)}/${s.t}› = ${s.r}$.`, defaut: 'Divise le volume par la durée.', ...o });
+function exoDebit(ex) {
+  const s = ex ? ecoulement(ROBINETS[0], 13, 8) : tirerEcoulement(), bon = `$‹${num(s.V)}/${s.t}›$`, q = 'Quel est son débit en L/min ?';
+  return { cle: s.cle, enonce: `<p>${s.c.un} verse ${qte(s.V, 'L')} d’eau en $${s.t}$ min. ${q}</p>`,
+    etapes: [Qc('Quel calcul faut-il faire ?', bon, shuffle([bon, `$${num(s.V)} * ${s.t}$`, `$‹${s.t}/${num(s.V)}›$`]), { aide: 'Le débit en L/min, c’est le volume versé en 1 min.', pourquoi: 'On cherche le volume versé en 1 min. On divise le volume par la durée.', defaut: 'On cherche le volume versé en 1 min.' }), qDebit(s, q, { aide: 'Fais la division.' })],
+    seul: [qDebit(s, q)], copie: [`débit $= ‹${num(s.V)}/${s.t}›$`, box(`débit $= ${s.r}$ L/min`), `Le débit ${s.c.du} est de ${qte(s.r, 'L/min')}.`] };
+}
+function exoVolumeDuree(ex) {
+  const vol = ex ? false : chance(.5), s = ex ? ecoulement(ROBINETS[2], 24, 15) : tirerEcoulement(), r = vol ? regle(LITRES, [s.r, 'x'], MIN, [1, s.t]) : regle(LITRES, [s.r, s.V], MIN, [1, 'x']);
+  const dit = `${s.c.un} a un débit constant de ${qte(s.r, 'L/min')}.`, q = vol ? `Quel volume d’eau verse-t-${s.c.il} en $${s.t}$ min ?` : `En combien de minutes verse-t-${s.c.il} ${qte(s.V, 'L')} d’eau ?`, un = `${qte(s.r, 'L')} en 1 minute`;
+  const fin = o => vol ? Qn(q, s.V, { u: 'L', erreurs: [[s.r + s.t, 'On ne peut pas ajouter des litres et des minutes.']], pourquoi: r.egal + '.', defaut: `En 1 min, il coule ${qte(s.r, 'L')}. Combien en $${s.t}$ min ?`, ...o })
+    : Qn(q, s.t, { u: 'min', erreurs: [[s.V * s.r, 'Il faut diviser, et non multiplier.'], [s.V - s.r, 'Il ne faut pas soustraire. Fais un tableau de proportionnalité.']], pourquoi: r.egal + '.', defaut: `En 1 min, il coule ${qte(s.r, 'L')}. Cherche combien de fois $${s.r}$ est contenu dans $${num(s.V)}$.`, ...o });
+  return { cle: s.cle, enonce: `<p>${dit} ${q}</p>`,
+    etapes: [Qc(`« Un débit de ${qte(s.r, 'L/min')} » veut dire qu’il coule…`, un, shuffle([un, `1 L en $${s.r}$ minutes`, `${qte(s.r, 'L')} en 60 minutes`]), { aide: 'Dans « L/min », la barre se lit « par ». On lit « litres par minute ».', pourquoi: `« L/min » se lit « litres par minute ».`, defaut: 'Lis « litres par minute ».' }),
+      { ...r.etape, q: `On appelle $x$ ${vol ? 'le volume cherché' : 'la durée cherchée'}.${r.tab}${r.etape.q}`, aide: 'On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.' }, fin({ aide: 'Fais ce calcul avec la calculatrice.' })],
+    seul: [fin({})], copie: [QV, ...r.copie, vol ? `Le volume versé est de ${qte(s.V, 'L')}.` : `Il faut $${s.t}$ min.`] };
+}
+function exoGrapheDebit(ex) {
+  const [pas, m] = ex ? [20, 1] : pick([[10, 1], [10, 2], [10, 3], [20, 1], [20, 2], [20, 3], [50, 1], [50, 2], [30, 2], [40, 1], [6, 2], [8, 1], [12, 2]]), r = pas * m / 2, t1 = ex ? 6 : pick([2, 4, 6, 8]), V1 = r * t1, t3 = ex ? 17 : R(11, 30), V3 = r * t3, ymax = pas * (m === 1 ? 5 : m === 2 ? 8 : 12);
+  const s = ecoulement({ du: 'du robinet' }, r, t1), g = lire => graphique({ xmax: 8, xpas: 1, ymax, ypas: m === 3 ? 2 * pas : pas, pts: [[0, 0], [8, 8 * r]], lire, xl: 'Durée (en min)', yl: 'Volume (en L)', aria: `Volume d’eau en fonction de la durée. La droite passe par l’origine et par le point (${t1} ; ${V1}).` });
+  if (m === 3 && t1 % 4) return exoGrapheDebit(ex);
+  const q1 = Qn(`Lis sur le graphique le volume versé en $${t1}$ min.`, V1, { u: 'L', aide: `Pars de $${t1}$ sur l’axe des durées, monte jusqu’à la droite, puis lis le volume à gauche.`, pourquoi: `On part de $${t1}$ sur l’axe des durées.${g([[t1, V1]])}`, defaut: 'Vérifie les graduations des deux axes.' });
+  const q2 = qDebit(s, 'Quel est le débit en L/min ?', { aide: 'Utilise ta lecture. Divise le volume par la durée.' });
+  const q3 = Qn(`Le débit reste constant. En combien de minutes verse-t-on ${qte(V3, 'L')} ?`, t3, { u: 'min', erreurs: [[V3 * r, 'Il faut diviser, et non multiplier.']], aide: `Le graphique est trop petit. Divise $${num(V3)}$ par le débit.`, pourquoi: `$‹${num(V3)}/${r}› = ${t3}$.`, defaut: `En 1 min, il coule ${qte(r, 'L')}.` });
+  return { cle: ['r' + r, 'V' + V3], enonce: `<p>On remplit une cuve vide avec un robinet. Ce graphique représente le volume d’eau dans la cuve en fonction de la durée.</p>${g([])}<p>Lis un volume, calcule le débit, puis calcule la durée nécessaire pour verser ${qte(V3, 'L')}.</p>`,
+    etapes: [q1, q2, q3], seul: [q1, q2, q3], copie: [`En $${t1}$ min, le volume versé est ${qte(V1, 'L')}.`, box(`débit $= ‹${V1}/${t1}› = ${r}$ L/min`), box(`$‹${num(V3)}/${r}› = ${t3}$`), `Il faut $${t3}$ min pour verser ${qte(V3, 'L')}.`] };
+}
+function exoComparerDebits(ex) {
+  const [A, B, EG] = ['Le robinet $A$', 'Le robinet $B$', 'Les deux débits sont égaux.'];
+  const a = ex ? ecoulement({}, 11, 12) : ecoulement({}, R(6, 24), R(3, 20)), b = ex ? ecoulement({}, 14, 9) : ecoulement({}, chance(.12) ? a.r : a.r + pick([-3, -2, -1, 1, 2, 3]), R(3, 20));
+  if (!ex && (a.t === b.t || (a.r !== b.r && (a.r - b.r) * (a.V - b.V) > 0 && chance(.7)))) return exoComparerDebits();
+  const Q = 'Quel robinet a le plus grand débit ?', bon = a.r === b.r ? EG : a.r > b.r ? A : B, e = (n, s) => qDebit(s, `Quel est le débit du robinet $${n}$ ?`, { aide: 'Divise le volume par la durée.' });
+  const etapes = [e('A', a), e('B', b), Qc(Q, bon, [A, B, EG], { aide: 'Compare les deux débits, et non les deux volumes.', pourquoi: a.r === b.r ? `Les deux débits sont égaux à ${qte(a.r, 'L/min')}.` : `$${Math.max(a.r, b.r)} > ${Math.min(a.r, b.r)}$. On compare les débits, car les durées sont différentes.`, defaut: 'Compare les deux débits que tu as calculés.' })];
+  return { cle: [...a.cle, ...b.cle], enonce: `<p>Le robinet $A$ verse ${qte(a.V, 'L')} en $${a.t}$ min. Le robinet $B$ verse ${qte(b.V, 'L')} en $${b.t}$ min. ${Q}</p>`, etapes, seul: etapes,
+    copie: [`Le débit du robinet $A$ est $‹${a.V}/${a.t}› = ${a.r}$ L/min.`, `Le débit du robinet $B$ est $‹${b.V}/${b.t}› = ${b.r}$ L/min.`, `$${a.r} ${a.r > b.r ? '>' : a.r < b.r ? '<' : '='} ${b.r}$`, box(bon === EG ? EG : `${bon} a le plus grand débit.`)] };
+}
+
+/* ---------- 5. Changer d'unité ---------- */
+const RAPIDES = [['Un chien court', 6, 12, .5], ['Un cheval galope', 11, 17, .5], ['Le vent souffle', 11, 32, .5], ['Une athlète court', 5, 9, .5], ['Un pigeon vole', 14, 22, .5], ['Un train roule', 35, 75, 1], ['Un faucon pèlerin plonge', 65, 95, 5]];
+function etapesKmh(v, q) {
+  const m = v * 3600, k = fix(v * 3.6);
+  return [Qn(`${phrase(q.debut)} Quelle distance en mètres est parcourue en 1 h ?`, m, { u: 'm', erreurs: [[v * 60, 'Tu as calculé la distance parcourue en 1 min. Une heure dure 3 600 s.']], aide: 'Une heure dure 3 600 secondes.', pourquoi: `En 1 s, la distance est ${qte(v, 'm')}. En 1 h, elle est 3 600 fois plus grande, et $${num(v)} * ${num(3600)} = ${num(m)}$.`, defaut: 'Multiplie par le nombre de secondes contenues dans une heure.' }),
+    Qn(q.fin, k, { u: 'km/h', erreurs: [[m, 'Cette distance est en mètres. Convertis-la en kilomètres.'], [v / 3.6, 'Il faut multiplier par 3 600, puis diviser par 1 000.']], aide: 'Convertis cette distance en kilomètres. 1 km = 1 000 m.', pourquoi: `$‹${num(m)}/${num(1000)}› = ${num(k)}$. On parcourt ${qte(k, 'km')} en 1 h.`, defaut: 'Divise le nombre de mètres par 1 000.' })];
+}
+const copieKmh = v => [`$${num(v)} * ${num(3600)} = ${num(v * 3600)}$`, `$‹${num(v * 3600)}/${num(1000)}› = ${num(v * 3.6)}$`, box(`${qte(v, 'm/s')} $= ${num(v * 3.6)}$ km/h`)];
+const finKmh = (v, q) => Qn(q, v * 3.6, { u: 'km/h', erreurs: [[fix(v * 3600), 'Cette distance est en mètres. Convertis-la en kilomètres.'], [dixieme(v / 3.6), 'Il faut multiplier par 3 600, puis diviser par 1 000.'], [fix(v * .06), 'Une heure dure 3 600 s, et non 60 s.']], pourquoi: `$${num(v)} * ${num(3600)} = ${num(v * 3600)}$ et $‹${num(v * 3600)}/${num(1000)}› = ${num(v * 3.6)}$.`, defaut: 'Cherche la distance en mètres parcourue en 3 600 s, puis convertis-la en kilomètres.' });
+function exoVersKmh(ex) {
+  const c = ex ? RAPIDES[1] : pick(RAPIDES), v = ex ? 12.5 : entre(c.slice(1)), q = 'Convertis cette vitesse en km/h.';
+  return { cle: ['s' + v, 'v' + fix(v * 3.6)], enonce: `<p>${c[0]} à ${qte(v, 'm/s')}. ${q}</p>`, etapes: etapesKmh(v, { debut: 'cherche d’abord la distance parcourue en une heure.', fin: q }), seul: [finKmh(v, q)], copie: copieKmh(v) };
+}
+function exoVersMs(ex) {
+  const exact = ex || chance(.5), v = ex ? 63 : exact ? 9 * R(2, 32) : 5 * R(4, 26), brut = v / 3.6, a = dixieme(brut), arr = Math.abs(brut - a) > 1e-9;
+  if (!ex && !exact && !arr) return exoVersMs();
+  const c = v < 30 ? 'Une cycliste roule' : v < 50 ? 'Un scooter roule' : v < 131 ? 'Une voiture roule' : 'Un train roule', q = `Convertis cette vitesse en m/s.${arr ? ' Arrondis au dixième.' : ''}`;
+  const fin = o => Qn(q, a, { u: 'm/s', brut, erreurs: [[fix(v * 3.6), 'Tu as fait la conversion dans l’autre sens.'], [dixieme(v / 60), 'Une heure dure 3 600 s, et non 60 s.']], pourquoi: `$‹${num(v * 1000)}/${num(3600)}› ${arr ? '≈' : '='} ${num(a)}$. On parcourt ${arr ? 'environ ' : ''}${qte(a, 'm')} en 1 s.`, defaut: 'Convertis la distance en mètres, puis divise par le nombre de secondes contenues dans une heure.', ...o });
+  return { cle: ['v' + v], enonce: `<p>${c} à ${parH(v)}. ${q}</p>`,
+    etapes: [Qn('Combien de mètres sont parcourus en 1 h ?', v * 1000, { u: 'm', aide: '1 km = 1 000 m.', pourquoi: `${qte(v, 'km')} $= ${num(v * 1000)}$ m.`, defaut: 'Convertis les kilomètres en mètres.' }), Qn('Combien de secondes y a-t-il dans 1 h ?', 3600, { u: 's', erreurs: [[60, 'Il y a 60 minutes dans une heure, et 60 secondes dans une minute.']], aide: 'Il y a 60 minutes dans une heure, et 60 secondes dans une minute.', pourquoi: `$60 * 60 = ${num(3600)}$.`, defaut: 'Calcule 60 × 60.' }), fin({ aide: 'Divise la distance en mètres par la durée en secondes.' })],
+    seul: [fin({})], copie: [`${qte(v, 'km')} $= ${num(v * 1000)}$ m`, `1 h $= ${num(3600)}$ s`, `$‹${num(v * 1000)}/${num(3600)}› ${arr ? '≈' : '='} ${num(a)}$`, box(`${parH(v)} $${arr ? '≈' : '='} ${num(a)}$ m/s`)] };
+}
+const L1000 = { aide: '1 m³ = 1 000 L.', defaut: 'Un mètre cube contient 1 000 litres.' };
+function exoUnitesDebit(ex) {
+  const g = ex ? 3 : R(0, 4), k = [R(6, 60), 60 * R(5, 40) + 30 * R(0, 1), 3 * R(1, 30), 6, pick([.5, 1.5, 2, 3, 4, 5, 6, 8, 12, 15])][g], qui = ['Un robinet a', 'Une fontaine a', 'Une pompe a', 'Une pompe a', 'Une rivière a'][g];
+  const [u, w] = [['L/min', 'L/h'], ['L/h', 'L/min'], ['m³/h', 'L/min'], ['m³/h', 'L/min'], ['m³/s', 'L/min']][g], q = `Convertis ce débit en ${w}.`;
+  const L = k * 1000, a = fix([k * 60, k / 60, L / 60, L / 60, L * 60][g]);
+  const l1 = `$${num(k)}$ m³ $= ${num(L)}$ L`, l2 = [`$${num(k)} * 60 = ${num(a)}$`, `$‹${num(k)}/60› = ${num(a)}$`, `$‹${num(L)}/60› = ${num(a)}$`, `$‹${num(L)}/60› = ${num(a)}$`, `$${num(L)} * 60 = ${num(a)}$`][g];
+  const fin = o => Qn(q, a, { u: w, erreurs: [[fix(k * 60), g === 0 ? '' : g === 1 ? 'En 1 min, il coule moins d’eau qu’en 1 h. Il faut diviser.' : 'Convertis d’abord les mètres cubes en litres.'], [fix(k / 60), g ? 'Convertis d’abord les mètres cubes en litres.' : 'En 1 h, il coule plus d’eau qu’en 1 min. Il faut multiplier.'], [L, 'Tu as converti le volume. Il reste à convertir la durée.']], pourquoi: `${g > 1 ? l1 + ' et ' : ''}${l2}.`, defaut: ['En 1 h, il coule 60 fois plus d’eau qu’en 1 min.', 'En 1 min, il coule 60 fois moins d’eau qu’en 1 h.', 'Convertis d’abord les mètres cubes en litres.', '', 'Convertis d’abord les mètres cubes en litres.'][g], ...o });
+  const op = ['Il faut multiplier par 60.', 'Il faut diviser par 60.'], mult = g === 0 || g === 4;
+  return { cle: ['q' + k + u], enonce: `<p>${qui} un débit de ${qte(k, u)}. ${q}</p>`,
+    etapes: [...(g > 1 ? [Qn(`Convertis ${qte(k, 'm³')} en litres.`, L, { u: 'L', ...L1000, pourquoi: l1 + '.' })] : []),
+      Qc(`On connaît le volume qui coule en 1 ${{ L: 'min', m: 'h' }[0] || u.split('/')[1]}. Comment trouver le volume qui coule en 1 ${w.split('/')[1]} ?`, mult ? op[0] : op[1], [...op, 'Le nombre ne change pas.'], { aide: 'Est-ce que la durée devient plus longue ou plus courte ?', pourquoi: g === 4 ? 'Une minute dure 60 secondes, donc il coule 60 fois plus d’eau.' : mult ? 'Une heure dure 60 minutes, donc il coule 60 fois plus d’eau.' : 'Une minute est 60 fois plus courte qu’une heure, donc il coule 60 fois moins d’eau.', defaut: 'Demande-toi s’il coule plus d’eau ou moins d’eau.' }), fin({ aide: mult ? 'Multiplie par 60.' : 'Divise par 60.' })],
+    seul: [fin({})], copie: [...(g > 1 ? [l1] : []), l2, box(`${qte(k, u)} $= ${num(a)}$ ${w}`)] };
+}
+function exoComparerUnites(ex) {
+  const [A, a0, a1, B] = ex ? ['Un kangourou', 0, 0, 'Un scooter'] : pick([['Un cheval', 11, 17, 'Une voiture en ville'], ['Un chien', 7, 12, 'Un scooter'], ['Un dauphin', 8, 14, 'Un bateau'], ['Une antilope', 18, 25, 'Une voiture'], ['Un pigeon', 14, 22, 'Un train régional'], ['Une athlète', 5, 9, 'Une cycliste']]);
+  const s = ex ? 13 : entre([a0, a1, .5]), k = fix(s * 3.6), v = ex ? 45 : chance(.12) ? k : Math.round(k + pick([-9, -7, -4, -3, 3, 4, 6, 8])), EG = 'Les deux vitesses sont égales.', bon = k === v ? EG : k > v ? A : B, Q = 'Qui est le plus rapide ?';
+  if (k !== v && Math.abs(k - v) < 1) return exoComparerUnites(ex);
+  const c = Qc(Q, bon, [A, B, EG], { aide: 'Compare les deux vitesses en km/h.', pourquoi: k === v ? `Les deux vitesses sont égales à ${parH(v)}.` : `$${num(Math.max(k, v))} > ${num(Math.min(k, v))}$.`, defaut: 'Compare les deux vitesses dans la même unité.' }), q = `Convertis ${qte(s, 'm/s')} en km/h.`;
+  return { cle: ['s' + s, 'v' + v, 'v' + k], enonce: `<p>${A} se déplace à ${qte(s, 'm/s')}. ${B} se déplace à ${parH(v)}. ${Q}</p>`, etapes: [...etapesKmh(s, { debut: 'pour comparer, il faut la même unité. On convertit la première vitesse.', fin: q }), c], seul: [finKmh(s, q), c],
+    copie: [...copieKmh(s), `$${num(k)} ${k > v ? '>' : k < v ? '<' : '='} ${num(v)}$`, box(bon === EG ? EG : `${bon} a la plus grande vitesse.`)] };
+}
+
+/* ---------- 6. Problèmes ---------- */
+const TYPES = ['Je connais une distance et une durée. Je cherche une vitesse.', 'Je connais une vitesse et une durée. Je cherche une distance.', 'Je connais une vitesse et une distance. Je cherche une durée.', 'Je connais un volume et une durée. Je cherche un débit.'];
+function exoChoisir(ex) {
+  const i = ex ? 1 : R(0, 3), o = ex ? exoDistance(false, trajet(MOBILES[6], 34, 75)) : [() => exoVitesseMinutes(false, chance(.5)), () => exoDistance(), () => exoDuree(), () => exoDebit()][i]();
+  const q = Qc('Que cherche-t-on dans ce problème ?', TYPES[i], TYPES, { aide: 'Regarde les unités. Les km/h indiquent une vitesse, les km une distance, les L un volume.', pourquoi: ['L’énoncé donne des kilomètres et une durée.', 'L’énoncé donne des km/h et une durée.', 'L’énoncé donne des km/h et des kilomètres.', 'L’énoncé donne des litres et une durée.'][i], defaut: 'Relis l’énoncé et regarde les unités.' });
+  return { ...o, etapes: [q, ...o.etapes], seul: [q, ...o.seul] };
+}
+function exoDeuxEtapes(ex) {
+  const [c, vA, vB, T] = ex ? [MOBILES[4]] : pick([[MOBILES[4], [30, 50], [70, 110], [20, 24, 25, 30, 35, 40, 45, 50, 55, 70, 75, 80, 90]], [MOBILES[1], [10, 16], [19, 28], [15, 20, 25, 30, 35, 40, 45, 50, 55, 70]], [MOBILES[3], [18, 26], [32, 50], [10, 15, 20, 25, 30, 35, 40, 45]]]);
+  let a, b;
+  if (ex) { a = trajet(c, 48, 25); b = trajet(c, 96, 65); }
+  else { [a, b] = shuffle([trajet(c, entre(vA), pick(T)), trajet(c, entre(vB), pick(T))]); }
+  const d = fix(a.d + b.d), t = a.t + b.t, v = fix(d * 60 / t), s = { c, d, t, v }, moy = fix((a.v + b.v) / 2);
+  if (!ex && (!court(a.d, 0) || !court(b.d, 0) || !court(v, 1) || a.t === b.t || t === 60 || Math.abs(v - moy) < .5)) return exoDeuxEtapes();
+  const q = 'Quelle est sa vitesse moyenne sur tout le trajet ?';
+  const etapes = [Qn('Quelle est la distance totale ?', d, { u: 'km', aide: 'Ajoute les deux distances.', pourquoi: `$${num(a.d)} + ${num(b.d)} = ${num(d)}$.`, defaut: 'Ajoute les deux distances.' }), Qn('Quelle est la durée totale en minutes ?', t, { u: 'min', aide: 'Convertis chaque durée en minutes, puis ajoute les deux durées.', pourquoi: `$${a.t} + ${b.t} = ${t}$.`, defaut: 'Convertis chaque durée en minutes avant d’ajouter.' }),
+    qVitesse(s, q, { erreurs: autres([[moy, 'La vitesse moyenne n’est pas la moyenne des deux vitesses, car les deux durées sont différentes.'], [d, 'C’est la distance totale. On cherche la distance parcourue en 60 min.'], [fix(d / t), 'Tu as trouvé la distance parcourue en 1 min.']], v), aide: `Utilise la distance totale et la durée totale.${regleV(s).tab}`, defaut: 'Utilise la distance totale et la durée totale.' })];
+  return { cle: [...a.cle, ...b.cle, 'd' + d, 't' + t, 'v' + v], enonce: `<p>${c.un} parcourt d’abord ${qte(a.d, 'km')} en ${duree(a.t)}. Ensuite, ${c.il} parcourt ${qte(b.d, 'km')} en ${duree(b.t)}. ${q}</p>`, etapes, seul: etapes,
+    copie: [`La distance totale est $${num(a.d)} + ${num(b.d)} = ${num(d)}$ km.`, ...[a, b].filter(e => e.t > 60).map(e => `${duree(e.t)} $= ${e.t}$ min`), `La durée totale est $${a.t} + ${b.t} = ${t}$ min.`, EN60, ...regleV(s).copie, conclusion(s)] };
+}
+const graphePause = (o, lire = []) => { const { t1, p, t2, d1, d2, pas } = o, T = t1 + p + t2, D = d1 + d2; return graphique({ xmax: Math.ceil((T + 1) / 10) * 10, xpas: 10, ymax: Math.ceil((D + .1) / pas) * pas, ypas: pas, pts: [[0, 0], [t1, d1], [t1 + p, d1], [T, D]], lire, xl: 'Durée depuis le départ (en min)', yl: 'Distance (en km)', aria: `La distance augmente jusqu’à ${d1} km en ${t1} min, reste égale à ${d1} km jusqu’à ${t1 + p} min, puis augmente jusqu’à ${D} km à ${T} min.` }); };
+function exoPause(ex) {
+  let o;
+  if (ex) o = { t1: 40, p: 10, t2: 50, d1: 10, d2: 14, pas: 2, c: MOBILES[1] };
+  else {
+    const velo = chance(.6), pas = velo ? 2 : 10, V = velo ? [12, 25] : [45, 100];
+    for (;;) {
+      o = { t1: 10 * R(2, 5), p: 10 * R(1, 3), t2: 10 * R(2, 6), d1: pas * R(1, 9), d2: pas * R(1, 9), pas, c: MOBILES[velo ? 1 : 4] };
+      const T = o.t1 + o.p + o.t2, ok = (d, t, V) => { const v = d * 60 / t; return court(v, 1) && v >= V[0] && v <= V[1]; };
+      if (T <= 110 && T !== 60 && o.t1 !== 60 && o.d1 + o.d2 <= 12 * pas && ok(o.d1, o.t1, V) && ok(o.d2, o.t2, V) && ok(o.d1 + o.d2, T, [1, 999]) && o.d1 / o.t1 !== o.d2 / o.t2) break;
+    }
+  }
+  const { t1, p, t2, d1, d2, c } = o, T = t1 + p + t2, D = d1 + d2, a = { c, d: d1, t: t1, v: fix(d1 * 60 / t1) }, s = { c, d: D, t: T, v: fix(D * 60 / T) };
+  const etapes = [Qn('Combien de temps la pause dure-t-elle ?', p, { u: 'min', erreurs: [[t1, 'C’est l’heure du début de la pause. Il faut aussi lire la fin.'], [t1 + p, 'C’est la fin de la pause. Il faut aussi lire le début.']], aide: 'Pendant la pause, la distance ne change pas. La ligne est horizontale.', pourquoi: `La ligne est horizontale entre $${t1}$ min et $${t1 + p}$ min, et $${t1 + p} - ${t1} = ${p}$.`, defaut: 'Cherche la partie horizontale du graphique.' }),
+    Qn('Quelle est la distance totale parcourue ?', D, { u: 'km', aide: 'Lis la distance du dernier point.', pourquoi: `Le dernier point est à $${T}$ min et à ${qte(D, 'km')}.`, defaut: 'Lis la distance du dernier point.' }),
+    qVitesse(a, 'Quelle est la vitesse moyenne avant la pause ?', { aide: `Lis la distance parcourue avant la pause, puis cherche la distance parcourue en 60 min.${regleV(a).tab}` }),
+    qVitesse(s, 'Quelle est la vitesse moyenne sur tout le trajet, pause comprise ?', { erreurs: autres([[fix(D * 60 / (t1 + t2)), 'Il faut aussi compter la durée de la pause.']], s.v), aide: `Utilise la distance totale et la durée totale.${regleV(s).tab}`, defaut: 'Utilise la distance totale et la durée totale, pause comprise.' })];
+  return { cle: ['g' + Object.values(o).slice(0, 5)], enonce: `<p>${c.un} fait un trajet avec une pause. Ce graphique représente la distance parcourue en fonction de la durée.</p>${graphePause(o)}<p>Trouve la durée de la pause, la distance totale, la vitesse moyenne avant la pause et la vitesse moyenne sur tout le trajet.</p>`, etapes, seul: etapes,
+    copie: [`La durée de la pause est $${t1 + p} - ${t1} = ${p}$ min.`, `La distance totale est ${qte(D, 'km')}.`, 'Vitesse moyenne avant la pause', ...regleV(a).copie, `Avant la pause, la vitesse moyenne est de ${parH(a.v)}.`, 'Vitesse moyenne sur tout le trajet', ...regleV(s).copie, `Sur tout le trajet, la vitesse moyenne est de ${parH(s.v)}.`] };
+}
+function exoRemplir(ex) {
+  const [un, L, l, h, r] = ex ? ['Une piscine', 8, 3, 1.5, 80] : pick([['Une piscine', R(6, 10), R(3, 5), pick([1.2, 1.4, 1.5]), pick([40, 50, 60, 75, 80, 90, 100])], ['Un bassin', R(2, 5), R(2, 4), pick([.5, .6, .8]), pick([20, 25, 30, 40, 50])], ['Une citerne', R(2, 4), pick([1.5, 2]), pick([1, 1.2, 1.5]), pick([25, 30, 40, 50, 60])]]);
+  const V = fix(L * l * h), Lt = V * 1000, t = fix(Lt / r);
+  if (!ex && (!court(t, 0) || t < 65 || t > 1400 || !court(V, 1) || l > L || r / 60 === 1)) return exoRemplir();
+  const reg = regle(LITRES, [r, Lt], MIN, [1, 'x']), nom = un.replace(/^Une /, 'la ').replace(/^Un /, 'le ');
+  const etapes = [Qn(`Quel est le volume ${{ 'la': 'de la', 'le': 'du' }[nom.slice(0, 2)]} ${nom.slice(3)} en m³ ?`, V, { u: 'm³', aide: 'Volume d’un pavé droit = longueur × largeur × hauteur.', pourquoi: `$${L} * ${num(l)} * ${num(h)} = ${num(V)}$.`, defaut: 'Multiplie les trois dimensions.' }), Qn('Convertis ce volume en litres.', Lt, { u: 'L', ...L1000, pourquoi: `$${num(V)} * ${num(1000)} = ${num(Lt)}$.` }),
+    Qn('Quelle est la durée du remplissage en minutes ?', t, { u: 'min', erreurs: [[Lt * r, 'Il faut diviser, et non multiplier.'], [fix(V / r), 'Le débit est en litres par minute. Utilise le volume en litres.']], aide: `En 1 min, il coule ${qte(r, 'L')}.${reg.tab}`, pourquoi: reg.egal + '.', defaut: 'Divise le volume en litres par le débit.' }),
+    Qt('Écris cette durée en heures et minutes.', t, { aide: `Cherche combien de fois 60 est contenu dans $${num(t)}$.`, pourquoi: `$${num(t)} = ${Math.floor(t / 60)} * 60 + ${t % 60}$.`, defaut: `Cherche combien de fois 60 est contenu dans $${num(t)}$.` })];
+  return { cle: ['V' + Lt, 'r' + r + 'x' + V], enonce: `<p>${un} a la forme d’un pavé droit. Sa longueur est de ${qte(L, 'm')}, sa largeur est de ${qte(l, 'm')} et sa hauteur est de ${qte(h, 'm')}. On remplit entièrement ${nom} avec une pompe qui a un débit de ${qte(r, 'L/min')}. Combien de temps faut-il ?</p>`, etapes, seul: etapes,
+    copie: [`$${L} * ${num(l)} * ${num(h)} = ${num(V)}$`, `Le volume est de ${qte(V, 'm³')}, soit ${qte(Lt, 'L')}.`, QV, ...reg.copie, `Il faut $${num(t)}$ min, soit ${duree(t)}.`] };
+}
+
+/* =====================================================================
+   4. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'durees', onglet: 'Durées', titre: 'Calculer avec des durées', desc: 'Convertir des heures et des minutes, utiliser l’écriture décimale, calculer la durée d’un trajet.',
+    retenir: 'Une heure dure 60 minutes. $1$ h $30$ min est égal à $1,5$ h, et non à $1,30$ h.',
+    niveaux: ['Heures et minutes', 'Vers l’écriture décimale', 'Depuis l’écriture décimale', 'Horaires'], gen: (n, ex) => [exoMinutes, exoVersDecimal, exoDepuisDecimal, exoHoraires][n - 1](ex),
+    cours: () => cadre('À connaître', `<p>1 h = 60 min, 1 min = 60 s et 1 h = 3 600 s.</p>`) +
+      seyes('Exemple 1', ['$2$ h $35$ min $= 2 * 60$ min $+ 35$ min $= 155$ min', '$200$ min $= 3 * 60$ min $+ 20$ min $=$ $3$ h $20$ min']) +
+      cadre('L’écriture décimale', liste(['Pour passer des minutes aux heures, je divise par 60.', 'Pour passer des heures aux minutes, je multiplie par 60.'])) +
+      seyes('Exemple 2', ['Je convertis $1$ h $12$ min en heures.', '$‹12/60› = 0,2$', box('$1$ h $12$ min $= 1,2$ h'), 'Je convertis $3,6$ h en heures et minutes.', '$0,6 * 60 = 36$', box('$3,6$ h $=$ $3$ h $36$ min')]) +
+      `<div class="defile"><table><tr><th>Durée</th><td>15 min</td><td>30 min</td><td>45 min</td><td>6 min</td></tr><tr><th>En heures</th><td>0,25 h</td><td>0,5 h</td><td>0,75 h</td><td>0,1 h</td></tr></table></div>` +
+      attention('$1$ h $30$ min n’est pas égal à $1,30$ h. Une demi-heure s’écrit $0,5$ h.') +
+      cadre('Calculer la durée d’un trajet', '<p>J’avance jusqu’à la prochaine heure entière, puis d’heure en heure, puis jusqu’à l’heure d’arrivée.</p>') +
+      `<p>Un car part à ${heure(580)} et arrive à ${heure(725)}. Quelle est la durée du trajet ?</p>` +
+      seyes('Exemple 3', [`De ${heure(580)} à ${heure(600)}, il y a $20$ min.`, `De ${heure(600)} à ${heure(720)}, il y a $2$ h.`, `De ${heure(720)} à ${heure(725)}, il y a $5$ min.`, box('Le trajet dure $2$ h $25$ min.')]) },
+  { id: 'vitesse', onglet: 'Vitesse', titre: 'Calculer une vitesse moyenne', desc: 'Calculer une vitesse en km/h quand la durée est en heures ou en minutes, comparer deux vitesses.',
+    retenir: 'La vitesse en km/h est la distance parcourue en 1 h, c’est-à-dire en 60 min. Quand la durée est en minutes, je fais un tableau de proportionnalité avec 60 min.',
+    niveaux: ['Durée en heures', 'Durée en minutes', 'Durée en heures et minutes', 'Comparer deux vitesses', 'Corriger une copie'], gen: (n, ex) => [exoVitesseHeures, exoVitesseMinutes, e => exoVitesseMinutes(e, true), exoComparer, exoCopie][n - 1](ex),
+    cours: () => cadre('Définition', '<p>La vitesse moyenne est égale à la distance divisée par la durée.</p><p>$v = ‹d/t›$</p><p>Quand la distance $d$ est en km et la durée $t$ en h, la vitesse $v$ est en km/h.</p>') +
+      '<p>Un car parcourt $174$ km en $3$ h. Quelle est sa vitesse moyenne ?</p>' +
+      seyes('Exemple 1', ['$v = ‹174/3›$', box('$v = 58$ km/h'), 'La vitesse moyenne du car est de $58$ km/h.']) +
+      cadre('Quand la durée est en minutes', '<p>La vitesse en km/h est la distance parcourue en 60 min. Je fais un tableau de proportionnalité, puis j’utilise la règle de 3.</p>') +
+      '<p>Une cycliste parcourt $9$ km en $25$ min. Quelle est sa vitesse moyenne en km/h ?</p>' +
+      seyes('Exemple 2', [EN60, ...regle(KM, [9, 'x'], MIN, [25, 60]).copie, 'La vitesse moyenne de la cycliste est de $21,6$ km/h.']) +
+      '<p>Quand la durée est en heures et minutes, je la convertis d’abord en minutes. Une voiture parcourt $96$ km en $1$ h $20$ min. Quelle est sa vitesse moyenne en km/h ?</p>' +
+      seyes('Exemple 3', ['$1$ h $20$ min $= 80$ min', EN60, ...regle(KM, [96, 'x'], MIN, [80, 60]).copie, 'La vitesse moyenne de la voiture est de $72$ km/h.']) +
+      '<p>On peut aussi écrire la durée en heures, sous forme décimale. Une athlète court $15$ km en $1$ h $15$ min.</p>' +
+      seyes('Autre méthode', ['$1$ h $15$ min $= 1,25$ h', '$v = ‹15/1,25›$', box('$v = 12$ km/h')]) +
+      attention('Une vitesse moyenne de $72$ km/h ne veut pas dire que la voiture roule toujours à $72$ km/h. Elle peut ralentir ou accélérer.') },
+  { id: 'distance', onglet: 'Distance et durée', titre: 'Calculer une distance ou une durée', desc: 'Utiliser une vitesse constante pour calculer une distance, une durée ou une heure d’arrivée. Lire un graphique.',
+    retenir: 'À vitesse constante, la distance est proportionnelle à la durée. Dans le tableau, j’écris la vitesse au-dessus de 60 min.',
+    niveaux: ['Calculer une distance', 'Calculer une durée', 'Heure d’arrivée', 'Lire un graphique'], gen: (n, ex) => [exoDistance, exoDuree, exoArrivee, exoGraphique][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>À vitesse constante, la distance est proportionnelle à la durée.</p><p>Rouler à $90$ km/h, c’est parcourir $90$ km en 60 min.</p>') +
+      '<p>Un train roule à la vitesse constante de $240$ km/h. Quelle distance parcourt-il en $35$ min ?</p>' +
+      seyes('Exemple 1', [CONST, ...regle(KM, [240, 'x'], MIN, [60, 35]).copie, 'Le train parcourt $140$ km.']) +
+      '<p>Quand la durée est un nombre entier d’heures, je calcule directement $d = v * t$. En $3$ h, ce train parcourt $240 * 3 = 720$ km.</p>' +
+      '<p>Une voiture roule à la vitesse constante de $65$ km/h. En combien de temps parcourt-elle $91$ km ?</p>' +
+      seyes('Exemple 2', [CONST, ...regle(KM, [65, 91], MIN, [60, 'x']).copie, 'Le trajet dure $84$ min, soit $1$ h $24$ min.']) +
+      cadre('Sur un graphique', '<p>À vitesse constante, les points sont alignés avec l’origine. Je peux lire une distance ou une durée.</p>') +
+      graphique({ xmax: 50, xpas: 10, ymax: 30, ypas: 5, pts: [[0, 0], [50, 25]], lire: [[40, 20]], xl: 'Durée (en min)', yl: 'Distance (en km)', aria: 'Droite qui passe par l’origine et par le point (40 ; 20).' }) +
+      seyes('Exemple 3', ['En $40$ min, la distance parcourue est $20$ km.', ...regle(KM, [20, 'x'], MIN, [40, 60]).copie, 'La vitesse est de $30$ km/h.']) +
+      attention('Il ne faut pas multiplier des km/h par des minutes. Je fais un tableau avec 60 min.') },
+  { id: 'debit', onglet: 'Débit', titre: 'Calculer avec un débit', desc: 'Calculer un débit, un volume ou une durée, lire un graphique, comparer deux débits.',
+    retenir: 'Le débit en L/min est le volume qui coule en 1 min. À débit constant, le volume est proportionnel à la durée.',
+    niveaux: ['Calculer un débit', 'Calculer un volume ou une durée', 'Lire un graphique', 'Comparer deux débits'], gen: (n, ex) => [exoDebit, exoVolumeDuree, exoGrapheDebit, exoComparerDebits][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Le débit est égal au volume divisé par la durée.</p><p>débit $= ‹volume/durée›$</p><p>Un débit de $15$ L/min veut dire qu’il coule $15$ L en 1 min.</p>') +
+      '<p>Un robinet verse $108$ L d’eau en $9$ min. Quel est son débit ?</p>' +
+      seyes('Exemple 1', ['débit $= ‹108/9›$', box('débit $= 12$ L/min'), 'Le débit du robinet est de $12$ L/min.']) +
+      cadre('Propriété', `<p>${QV}</p>`) +
+      '<p>Un tuyau a un débit constant de $16$ L/min. Quel volume d’eau verse-t-il en $25$ min ?</p>' +
+      seyes('Exemple 2', [QV, ...regle(LITRES, [16, 'x'], MIN, [1, 25]).copie, 'Le tuyau verse $400$ L.']) +
+      '<p>En combien de temps ce tuyau verse-t-il $720$ L d’eau ?</p>' +
+      seyes('Exemple 3', [QV, ...regle(LITRES, [16, 720], MIN, [1, 'x']).copie, 'Il faut $45$ min.']) +
+      attention('Pour comparer deux robinets, on compare les débits, et non les volumes. Un robinet peut verser plus d’eau parce qu’il coule plus longtemps.') },
+  { id: 'unites', onglet: 'Changer d’unité', titre: 'Changer l’unité d’une vitesse ou d’un débit', desc: 'Passer des m/s aux km/h et des km/h aux m/s, convertir un débit, comparer deux vitesses.',
+    retenir: `Je convertis la distance (ou le volume), puis la durée. 1 km = 1 000 m, 1 h = 3 600 s et 1 m³ = 1 000 L.`,
+    niveaux: ['Des m/s aux km/h', 'Des km/h aux m/s', 'Convertir un débit', 'Comparer deux vitesses'], gen: (n, ex) => [exoVersKmh, exoVersMs, exoUnitesDebit, exoComparerUnites][n - 1](ex),
+    cours: () => cadre('Des m/s aux km/h', liste(['Je calcule la distance en mètres parcourue en 1 h. Je multiplie par 3 600.', 'Je convertis cette distance en kilomètres. Je divise par 1 000.'])) +
+      seyes('Exemple 1', ['Je convertis $15$ m/s en km/h.', ...copieKmh(15)]) +
+      cadre('Des km/h aux m/s', liste(['Je convertis les kilomètres en mètres. Je multiplie par 1 000.', 'Je calcule la distance parcourue en 1 s. Je divise par 3 600.'])) +
+      seyes('Exemple 2', ['Je convertis $108$ km/h en m/s.', `$108$ km $= ${num(108000)}$ m`, `1 h $= ${num(3600)}$ s`, `$‹${num(108000)}/${num(3600)}› = 30$`, box('$108$ km/h $= 30$ m/s')]) +
+      cadre('Pour vérifier', '<p>Le nombre de km/h est toujours plus grand que le nombre de m/s. Par exemple, $15$ m/s $= 54$ km/h.</p>') +
+      cadre('Convertir un débit', '<p>En 1 h, il coule 60 fois plus d’eau qu’en 1 min. En 1 min, il coule 60 fois plus d’eau qu’en 1 s.</p>') +
+      seyes('Exemple 3', ['Je convertis $25$ L/min en L/h.', `$25 * 60 = ${num(1500)}$`, box(`$25$ L/min $= ${num(1500)}$ L/h`), 'Je convertis $9$ m³/h en L/min.', `$9$ m³ $= ${num(9000)}$ L`, `$‹${num(9000)}/60› = 150$`, box('$9$ m³/h $= 150$ L/min')]) +
+      attention('Pour comparer deux vitesses ou deux débits, il faut la même unité.') },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Choisir le bon calcul, étudier un trajet en deux étapes ou avec une pause, remplir une piscine.',
+    retenir: 'Je regarde les unités pour savoir ce que je connais et ce que je cherche. Pour une vitesse moyenne, j’utilise toujours la distance totale et la durée totale.',
+    niveaux: ['Choisir le bon calcul', 'Un trajet en deux étapes', 'Un trajet avec une pause', 'Remplir une piscine'], gen: (n, ex) => [exoChoisir, exoDeuxEtapes, exoPause, exoRemplir][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je regarde les unités. Les km/h indiquent une vitesse, les km une distance et les L/min un débit.', 'Je convertis les durées dans la même unité.', 'Je fais un tableau de proportionnalité, puis j’utilise la règle de 3.', 'Je réponds par une phrase avec la bonne unité.'])) +
+      cadre('Un trajet en deux étapes', '<p>La vitesse moyenne se calcule avec la distance totale et la durée totale.</p>') +
+      '<p>Une voiture parcourt $30$ km en $20$ min, puis $30$ km en $1$ h. Quelle est sa vitesse moyenne sur tout le trajet ?</p>' +
+      seyes('Exemple 1', ['La distance totale est $30 + 30 = 60$ km.', 'La durée totale est $20 + 60 = 80$ min.', EN60, ...regle(KM, [60, 'x'], MIN, [80, 60]).copie, 'La vitesse moyenne de la voiture est de $45$ km/h.']) +
+      attention('La voiture roule à $90$ km/h, puis à $30$ km/h. La vitesse moyenne n’est pas de $60$ km/h, car la deuxième étape dure plus longtemps que la première.') +
+      cadre('Remplir une piscine', '<p>Je calcule le volume en m³, je le convertis en litres, puis j’utilise le débit.</p>') +
+      '<p>Une piscine contient $24$ m³ d’eau. On la remplit avec un débit de $40$ L/min. Combien de temps faut-il ?</p>' +
+      seyes('Exemple 2', [`$24$ m³ $= ${num(24000)}$ L`, QV, ...regle(LITRES, [40, 24000], MIN, [1, 'x']).copie, 'Il faut $600$ min, soit $10$ h.']) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const u = u => ({ u });
+const DS = {
+  A: [
+    { titre: 'Calculer de tête', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Convertis $3$ h $25$ min en minutes.', 205, u('min')), ['$3 * 60 + 25 = 205$', box('$3$ h $25$ min $= 205$ min')]),
+      pt(1, Qn('Convertis $0,7$ h en minutes.', 42, u('min')), ['$0,7 * 60 = 42$', box('$0,7$ h $= 42$ min')]),
+      pt(1, Qt('Un bus part à $7$ h $48$ et arrive à $9$ h $13$. Quelle est la durée du trajet ?', 85), ['De $7$ h $48$ à $8$ h, il y a $12$ min.', 'De $8$ h à $9$ h $13$, il y a $1$ h $13$ min.', box('Le trajet dure $1$ h $25$ min.')]),
+      pt(1, Qn('Une personne marche à la vitesse constante de $6,5$ km/h. Quelle distance parcourt-elle en $2$ h ?', 13, u('km')), [box('$6,5 * 2 = 13$'), 'Elle parcourt $13$ km.'])] },
+    { titre: 'Le train', intro: '<p>Un train parcourt $189$ km en $2$ h $15$ min.</p>', qs: [
+      pt(1, Qn('Convertis la durée du trajet en minutes.', 135, u('min')), [box('$2$ h $15$ min $= 135$ min')]),
+      pt(2, Qn('Quelle est la vitesse moyenne du train en km/h ?', 84, u('km/h')), [EN60, ...regle(KM, [189, 'x'], MIN, [135, 60]).copie, 'La vitesse moyenne du train est de $84$ km/h.']),
+      pt(1.5, Qn('Le train roule ensuite à la vitesse constante de $84$ km/h. Quelle distance parcourt-il en $55$ min ?', 77, u('km')), [CONST, ...regle(KM, [84, 'x'], MIN, [60, 55]).copie, 'Le train parcourt $77$ km.'])] },
+    { titre: 'L’arrosage', intro: '<p>Une pompe verse $516$ L d’eau en $12$ min. Son débit est constant.</p>', qs: [
+      pt(1, Qn('Quel est le débit de la pompe en L/min ?', 43, u('L/min')), [box('débit $= ‹516/12› = 43$ L/min')]),
+      pt(1.5, Qn('En combien de minutes cette pompe verse-t-elle $989$ L ?', 23, u('min')), [QV, ...regle(LITRES, [43, 989], MIN, [1, 'x']).copie, 'Il faut $23$ min.']),
+      pt(1, Qn('Convertis le débit de la pompe en L/h.', 2580, u('L/h')), [`$43 * 60 = ${num(2580)}$`, box(`$43$ L/min $= ${num(2580)}$ L/h`)])] },
+    { titre: 'L’autruche et le lion', intro: '<p>Une autruche court à $19,5$ m/s. Un lion court à $68$ km/h.</p>', qs: [
+      pt(2, Qn('Convertis la vitesse de l’autruche en km/h.', 70.2, u('km/h')), copieKmh(19.5)),
+      pt(1, Qc('Quel animal est le plus rapide ?', 'L’autruche', ['L’autruche', 'Le lion', 'Les deux vitesses sont égales.']), ['$70,2 > 68$', box('L’autruche est plus rapide que le lion.')]),
+      pt(1, Qn('L’autruche garde cette vitesse. En combien de secondes parcourt-elle $312$ m ?', 16, u('s')), [box('$‹312/19,5› = 16$'), 'L’autruche parcourt $312$ m en $16$ s.'])] },
+    { titre: 'Le départ en vacances', intro: '<p>Une famille part en voiture à $14$ h $20$. La voiture roule à la vitesse constante de $78$ km/h. La famille doit parcourir $143$ km.</p>', qs: [
+      pt(2, Qn('Quelle est la durée du trajet en minutes ?', 110, u('min')), [CONST, ...regle(KM, [78, 143], MIN, [60, 'x']).copie, 'Le trajet dure $110$ min.']),
+      pt(1, Qt('Écris cette durée en heures et minutes.', 110), ['$110 = 1 * 60 + 50$', box('$110$ min $=$ $1$ h $50$ min')]),
+      pt(1, Qt('À quelle heure la famille arrive-t-elle ?', 970, { jour: true }), [box('$14$ h $20$ $+$ $1$ h $50$ min $=$ $16$ h $10$'), 'La famille arrive à $16$ h $10$.'])] }
+  ],
+  B: [
+    { titre: 'Questions rapides', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Convertis $1$ h $54$ min en heures. Donne une écriture décimale.', 1.9, u('h')), ['$‹54/60› = 0,9$', box('$1$ h $54$ min $= 1,9$ h')]),
+      pt(1, Qt('Un film commence à $20$ h $35$ et dure $1$ h $50$ min. À quelle heure se termine-t-il ?', 1345, { jour: true }), ['$20$ h $35$ $+$ $1$ h $=$ $21$ h $35$', '$35$ min $+ 50$ min $= 85$ min $=$ $1$ h $25$ min', box('Le film se termine à $22$ h $25$.')]),
+      pt(1, Qn('Un robinet a un débit de $17$ L/min. Quel volume d’eau verse-t-il en $6$ min ?', 102, u('L')), [box('$17 * 6 = 102$'), 'Le robinet verse $102$ L.']),
+      pt(1, Qn('Un escargot avance de $14$ m en $4$ h. Quelle est sa vitesse moyenne en m/h ?', 3.5, u('m/h')), ['$v = ‹14/4›$', box('$v = 3,5$ m/h')])] },
+    { titre: 'La copie de Nora', intro: '<p>Nora a répondu à deux questions. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Question 1</th><td>Un voilier parcourt $52$ km en $2$ h $30$ min. Quelle est sa vitesse moyenne ?</td><td>$‹52/2,3› ≈ 22,6$<br>La vitesse moyenne est de $22,6$ km/h.</td></tr><tr><th>Question 2</th><td>Une pompe a un débit de $35$ L/min. En combien de temps verse-t-elle $490$ L ?</td><td>$490 * 35 = 17\u202f150$<br>Il faut $17\u202f150$ min.</td></tr></table></div>', qs: [
+      pt(1, Qc('Quelle erreur Nora a-t-elle faite à la question 1 ?', 'Elle a remplacé 2 h 30 min par 2,3 h.', ['Elle a divisé la durée par la distance.', 'Elle a remplacé 2 h 30 min par 2,3 h.', 'Elle devait multiplier la distance par la durée.']), [box('$2$ h $30$ min $= 2,5$ h et non $2,3$ h')]),
+      pt(1.5, Qn('Quelle est la bonne réponse à la question 1 ?', 20.8, u('km/h')), ['$2$ h $30$ min $= 150$ min', ...regle(KM, [52, 'x'], MIN, [150, 60]).copie, 'La vitesse moyenne du voilier est de $20,8$ km/h.']),
+      pt(0.5, Qc('Quelle erreur Nora a-t-elle faite à la question 2 ?', 'Elle a multiplié au lieu de diviser.', ['Elle a oublié de convertir les litres.', 'Elle a mal calculé la multiplication.', 'Elle a multiplié au lieu de diviser.']), [box('Il faut diviser le volume par le débit.')]),
+      pt(1, Qn('Quelle est la bonne réponse à la question 2 ?', 14, u('min')), [box('$‹490/35› = 14$'), 'Il faut $14$ min.'])] },
+    { titre: 'La sortie à vélo', intro: `<p>Karim fait une sortie à vélo avec une pause. Ce graphique représente la distance parcourue en fonction de la durée.</p>${graphePause({ t1: 30, p: 20, t2: 30, d1: 8, d2: 10, pas: 2 })}`, qs: [
+      pt(1, Qn('Combien de temps la pause dure-t-elle ?', 20, u('min')), [box('$50 - 30 = 20$'), 'La pause dure $20$ min.']),
+      pt(0.5, Qn('Quelle est la distance totale parcourue par Karim ?', 18, u('km')), [box('La distance totale est de $18$ km.')]),
+      pt(1.5, Qn('Quelle est la vitesse moyenne de Karim avant la pause ?', 16, u('km/h')), [EN60, ...regle(KM, [8, 'x'], MIN, [30, 60]).copie, 'Avant la pause, la vitesse moyenne est de $16$ km/h.']),
+      pt(1.5, Qn('Quelle est la vitesse moyenne de Karim sur toute la sortie, pause comprise ?', 13.5, u('km/h')), [EN60, ...regle(KM, [18, 'x'], MIN, [80, 60]).copie, 'Sur toute la sortie, la vitesse moyenne est de $13,5$ km/h.'])] },
+    { titre: 'La rivière', intro: '<p>Une petite rivière a un débit constant de $2,6$ m³/s.</p>', qs: [
+      pt(1, Qn('Convertis ce débit en L/s.', 2600, u('L/s')), [`$2,6 * ${num(1000)} = ${num(2600)}$`, box(`$2,6$ m³/s $= ${num(2600)}$ L/s`)]),
+      pt(1, Qn('Convertis ce débit en L/min.', 156000, u('L/min')), [`$${num(2600)} * 60 = ${num(156000)}$`, box(`$2,6$ m³/s $= ${num(156000)}$ L/min`)]),
+      pt(1.5, Qn('En combien de secondes s’écoule-t-il $91$ m³ d’eau ?', 35, u('s')), [box('$‹91/2,6› = 35$'), 'Il faut $35$ s.'])] },
+    { titre: 'L’autocar', intro: '<p>Un autocar parcourt d’abord $28$ km en $45$ min pour sortir d’une ville. Ensuite, il parcourt $105$ km en $1$ h $35$ min sur une route.</p>', qs: [
+      pt(0.5, Qn('Quelle est la distance totale ?', 133, u('km')), [box('$28 + 105 = 133$'), 'La distance totale est de $133$ km.']),
+      pt(1, Qn('Quelle est la durée totale en minutes ?', 140, u('min')), ['$1$ h $35$ min $= 95$ min', box('$45 + 95 = 140$'), 'La durée totale est de $140$ min.']),
+      pt(2, Qn('Quelle est la vitesse moyenne de l’autocar sur tout le trajet ?', 57, u('km/h')), [EN60, ...regle(KM, [133, 'x'], MIN, [140, 60]).copie, 'La vitesse moyenne de l’autocar est de $57$ km/h.']),
+      pt(0.5, Qc('Un passager affirme : « L’autocar a roulé tout le temps à cette vitesse. » A-t-il raison ?', 'Non, c’est seulement une vitesse moyenne.', ['Oui, la vitesse moyenne est toujours la vitesse du véhicule.', 'Non, c’est seulement une vitesse moyenne.', 'Non, l’autocar a roulé moins vite sur la route qu’en ville.']), [box('Il a tort. L’autocar a roulé moins vite en ville que sur la route.')])] }
+  ]
+};
+/* Quantités réservées aux D.S. : les exercices ne les proposent jamais (même codage que « cle »). */
+const RESERVE = new Set('t205 t42 t85 t135 t110 t114 t150 t140 t95 c468 c553 c860 c970 c1235 c1345 v6.5 v84 v78 v68 v70.2 v20.8 v13.5 v16 v57 d189 d77 d143 d52 d28 d105 d133 r43 V516 V989 r17 V102 r35 V490 s19.5 q43L/min q2.6m³/s'.split(' '));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe vitesse-debit-)
+   ===================================================================== */
+const PREFIXE = 'vitesse-debit-', CODE = 'VD4';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+const EN_LETTRES = { h: 'heures', min: 'minutes', s: 'secondes', km: 'kilomètres', m: 'mètres', L: 'litres', 'm³': 'mètres cubes', 'km/h': 'kilomètres par heure', 'm/s': 'mètres par seconde', 'L/min': 'litres par minute', 'L/h': 'litres par heure' };
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre avec son unité, choix, ou deux cases pour une durée. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const saisie = (cls, inputMode, placeholder, label) => { const i = dom('input', cls); Object.assign(i, { type: 'text', inputMode, autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder }); i.setAttribute('aria-label', label); return i; };
+  if (t.type === 'temps') {
+    const cases = t.us.map(u => saisie('saisie temps', 'numeric', '', `${nom}, ${EN_LETTRES[u]}`));
+    cases.forEach((c, k) => el.append(c, dom('span', 'unite', t.jour && k ? '' : t.us[k])));
+    return { el, lire: () => cases.some(c => c.value.trim()) ? cases.map(c => c.value).join(';') : '', remettre: v => (v || '').split(';').forEach((x, k) => { if (cases[k]) cases[k].value = x; }), fermer: () => cases.forEach(c => c.disabled = true) };
+  }
+  const i = saisie('saisie', 'decimal', 'Nombre', nom + (t.u ? `, en ${EN_LETTRES[t.u] || t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Vitesse et débit · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['converti les durées en minutes avant de calculer', 'fait un tableau de proportionnalité avec 60 min pour les vitesses en km/h', 'écrit le calcul complet et pas seulement le résultat', 'utilisé la même unité avant de comparer', 'répondu par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 13 : Proportionnalité et échelles – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+
+
+/* Fractions des échelles */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* Figures : tableaux fléchés, plans, motifs */
+svg{font-family:var(--maths);font-weight:400;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+svg.figure{display:block;max-width:100%;height:auto;margin:10px auto}
+svg.pose{display:block;max-width:100%;height:auto;margin:6px 0}
+.seyes svg.pose{margin:0}
+.demande svg,.pourquoi svg{margin:8px 0}
+.motifs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 34px;margin:10px 0 14px}
+.motifs figure{margin:0}
+.motifs svg.figure{margin:0 auto 4px}
+.motifs figcaption{text-align:center;font-size:.95em;line-height:1.4}
+table.valeurs td{text-align:center;min-width:3.4em}
+table.valeurs th{font-weight:400}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,.motifs,table,svg{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+ .seyes),.cours p:has(+ svg.figure),.cours svg.figure,.cours .retenir:has(+ svg.figure){break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:1pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  svg.figure{max-width:9cm;margin:5pt auto}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .motifs{gap:4pt 24pt;margin:3pt 0 4pt}
+  .ds-exo{margin-top:8pt;padding-top:2pt}
+  .ds-exo h3{margin:3pt 0}
+  .ds-exo p{margin:3pt 0}
+  .cours svg.pose{zoom:.68}
+  .cours h3{margin:0 0 4pt}
+  .cours .defile table{margin:2pt 0}
+  .cours .motifs svg.figure{zoom:.75}
+  .cours p{margin:4pt 0}
+  .cours .retenir,.cours .seyes{margin:0 0 7pt}
+  .cours .seyes{line-height:1.5;padding:6pt 14pt}
+  .ds-exo .motifs svg.figure{zoom:.8}
+  .ds-exo p:has(+ .motifs),.ds-exo p:has(+ .defile){break-after:avoid}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 13 : Proportionnalité et échelles</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   * → ×   - → −   espace fine entre les classes de la partie entière   [[…]] en rouge   {a/b} → fraction */
+const classes = s => s.replace(/\d+(,\d+)?/g, n => { const [e, d] = n.split(','); return e.replace(/\B(?=(\d{3})+$)/g, '\u202f') + (d ? ',' + d : ''); });
+function maths(s) {
+  const html = classes(s).replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\{([^/{}]+)\/([^/{}]+)\}/g, (_, a, b) => `<span class="frac" role="math" aria-label="${a} sur ${b}"><span>${a}</span><span>${b}</span></span>`)
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  return `<span class="m${s.length < 26 ? ' court' : ''}">${html}</span>`;
+}
+/* Une espace insécable précède : ; ? ! € et ». */
+const tx = s => String(s).replace(/ (?=[:;?!€»])/g, '\u00a0').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const num = n => String(fix(n)).replace('.', ',');
+const euros = n => `$${Number.isInteger(fix(n)) ? n : fix(n).toFixed(2).replace('.', ',')}$ €`;
+const box = s => `<span class="box">${s}</span>`;
+const maj = s => s[0].toUpperCase() + s.slice(1), min = s => s[0].toLowerCase() + s.slice(1);
+const de = mot => /^[aeiouéœh]/i.test(mot) ? 'd’' + mot : 'de ' + mot;
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', VERT = '#2f7a45', GRIS = '#8a93a8';
+const svg = (w, h, corps, titre, cls = 'figure') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (x1, y1, x2, y2, c = BLEU, l = 1.8, plus = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${l}" fill="none" ${plus}/>`;
+const texte = (x, y, t, c = BLEU, taille = 18, plus = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${taille}" fill="${c}" ${plus}>${classes(String(t))}</text>`;
+const affiche = v => typeof v === 'number' ? num(v) : v;
+
+/* ---------- Tableau simple, pour les énoncés ---------- */
+const tableau = (l1, l2, xs, ys) => `<div class="defile"><table class="valeurs">${[[l1, xs], [l2, ys]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${v === '?' ? '[[?]]' : affiche(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---------- Tableau avec flèches, pour les corrections ----------
+   arcs : [colonne de départ, colonne d'arrivée, texte], la même flèche est dessinée en haut et en bas.
+   signes : textes placés entre les colonnes, en haut et en bas (additions). */
+function fleches(l1, l2, xs, ys, { arcs = [], signes = [] } = {}) {
+  const L = 132, C = 74, W = L + C * xs.length + 4, nu = !arcs.length && !signes.length, H = nu ? 96 : 192, y0 = nu ? 8 : 56, h = 40, cx = i => 2 + L + (i + .5) * C;
+  const etiquette = (t, y) => {
+    const l = ['']; for (const m of t.split(' ')) { if ((l.at(-1) + ' ' + m).length > 17) l.push(m); else l[l.length - 1] = (l.at(-1) + ' ' + m).trim(); }
+    return l.map((s, i) => texte(2 + L / 2, y + 20 + 5 + (i - (l.length - 1) / 2) * 16, s, BLEU, 15)).join('');
+  };
+  let s = `<rect x="2" y="${y0}" width="${L + C * xs.length}" height="${2 * h}" fill="#fff"/><rect x="2" y="${y0}" width="${L}" height="${2 * h}" fill="#f4f6fb"/><rect x="2" y="${y0}" width="${L + C * xs.length}" height="${2 * h}" fill="none" stroke="${BLEU}" stroke-width="1.6"/>` + trait(2, y0 + h, W - 2, y0 + h, BLEU, 1.6);
+  xs.forEach((_, i) => { s += trait(2 + L + i * C, y0, 2 + L + i * C, y0 + 2 * h, BLEU, 1.6); });
+  s += etiquette(l1, y0) + etiquette(l2, y0 + h);
+  [xs, ys].forEach((t, j) => t.forEach((v, i) => { s += texte(cx(i), y0 + j * h + 27, affiche(v), v === '?' ? ROUGE : BLEU, 19); }));
+  for (const [i, j, t] of arcs) {
+    const a = cx(i) + (j > i ? 6 : -6), b = cx(j) - (j > i ? 6 : -6), m = (a + b) / 2, d = j > i ? 1 : -1;
+    s += `<path d="M${a} 51Q${m} 21 ${b} 50M${b - 9 * d} 43L${b} 50L${b - 1 * d} 39" fill="none" stroke="${ROUGE}" stroke-width="1.8"/>` + texte(m, 27, t, ROUGE, 18, 'font-weight="600"');
+    s += `<path d="M${a} 141Q${m} 171 ${b} 142M${b - 9 * d} 149L${b} 142L${b - 1 * d} 153" fill="none" stroke="${ROUGE}" stroke-width="1.8"/>` + texte(m, 175, t, ROUGE, 18, 'font-weight="600"');
+  }
+  signes.forEach((t, i) => { const x = 2 + L + (i + 1) * C; s += texte(x, 46, t, ROUGE, 24, 'font-weight="600"') + texte(x, 160, t, ROUGE, 24, 'font-weight="600"'); });
+  return svg(W, H, s, `Tableau de proportionnalité. ${l1} : ${xs.map(affiche).join(' ; ')}. ${l2} : ${ys.map(affiche).join(' ; ')}.`, 'pose');
+}
+
+/* ---------- Plan : deux lieux, la longueur mesurée et la légende « 1 cm » ---------- */
+function plan(a, b, d) {
+  const c = 26, W = 13.6 * c, x1 = (13.6 - d) / 2 * c, x2 = x1 + d * c, y = 62;
+  let s = `<rect x="1" y="1" width="${W - 2}" height="118" rx="6" fill="#eef7f0" stroke="${VERT}" stroke-width="1.6"/>`;
+  s += trait(x1, y, x2, y, ROUGE, 2.4) + [x1, x2].map(x => `<circle cx="${x}" cy="${y}" r="5" fill="${BLEU}"/>`).join('');
+  s += texte(W / 2, 100, `${num(d)} cm sur le plan`, ROUGE, 17);
+  s += `<text x="${Math.max(8, x1 - 20)}" y="38" font-size="17" fill="${BLEU}">${a}</text><text x="${Math.min(W - 8, x2 + 20)}" y="38" font-size="17" text-anchor="end" fill="${BLEU}">${b}</text>`;
+  return svg(W, 120, s, `Plan. La distance entre ${a} et ${b} mesure ${num(d)} cm sur le plan.`);
+}
+
+/* ---------- Motifs évolutifs ----------
+   À l'étape n, il y a a × n + b objets. trace(n) donne [largeur, hauteur, dessin]. */
+const K = 24;
+const carreau = (i, j, f = '#cfe6d6') => `<rect x="${i * K}" y="${j * K}" width="${K}" height="${K}" fill="${f}" stroke="${VERT}" stroke-width="1.6"/>`;
+const allumette = (x1, y1, x2, y2) => { const l = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / l * 3.5, v = (y2 - y1) / l * 3.5; return `<path d="M${x1 + u} ${y1 + v}L${x2 - u} ${y2 - v}" stroke="#a8641c" stroke-width="3.4" stroke-linecap="round"/>`; };
+const suite = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const A = 30, HT = 26;
+const MOTIFS = {
+  carres: { a: 3, b: 1, obj: 'allumettes', depart: 'l’allumette de gauche', trace: n => [n * A, A, allumette(0, 0, 0, A) + suite(n, i => allumette(i * A, 0, i * A + A, 0) + allumette(i * A, A, i * A + A, A) + allumette(i * A + A, 0, i * A + A, A))] },
+  triangles: { a: 3, b: 0, obj: 'allumettes', trace: n => [n * 38 - 8, HT, suite(n, i => allumette(i * 38, HT, i * 38 + A, HT) + allumette(i * 38, HT, i * 38 + A / 2, 0) + allumette(i * 38 + A / 2, 0, i * 38 + A, HT))] },
+  frise: { a: 2, b: 1, obj: 'allumettes', depart: 'l’allumette de gauche', trace: n => { const p = i => [i * A / 2, i % 2 ? 0 : HT]; return [(n + 1) * A / 2, HT, allumette(...p(0), ...p(1)) + suite(n, i => allumette(...p(i), ...p(i + 2)) + allumette(...p(i + 1), ...p(i + 2)))]; } },
+  coin: { a: 2, b: 1, obj: 'carreaux', depart: 'le carreau du coin', trace: n => [(n + 1) * K, (n + 1) * K, carreau(0, n, '#f3d9a4') + suite(n, i => carreau(0, i) + carreau(i + 1, n))] },
+  croix: { a: 4, b: 1, obj: 'carreaux', depart: 'le carreau du centre', trace: n => [(2 * n + 1) * K, (2 * n + 1) * K, carreau(n, n, '#f3d9a4') + suite(n, i => carreau(i, n) + carreau(n + 1 + i, n) + carreau(n, i) + carreau(n, n + 1 + i))] },
+  tables: { a: 2, b: 2, obj: 'chaises', depart: 'les $2$ chaises des bouts', trace: n => { const r = (x, y, f) => `<circle cx="${x}" cy="${y}" r="7" fill="${f}" stroke="${BLEU}" stroke-width="1.6"/>`; return [n * 34 + 36, 66, r(8, 33, '#f3d9a4') + r(n * 34 + 28, 33, '#f3d9a4') + suite(n, i => `<rect x="${18 + i * 34}" y="18" width="34" height="30" fill="#e6ecfa" stroke="${BLEU}" stroke-width="1.6"/>` + r(35 + i * 34, 8, '#cfe6d6') + r(35 + i * 34, 58, '#cfe6d6'))]; } },
+  double: { a: 2, b: 0, obj: 'carreaux', trace: n => [n * K, 2 * K, suite(n, i => carreau(i, 0) + carreau(i, 1))] },
+  tours: { a: 4, b: 0, obj: 'carreaux', trace: n => [n * K, 4 * K, suite(n, i => suite(4, j => carreau(i, j)))] },
+  /* réservés aux D.S. blancs et au cours */
+  hexagones: { a: 5, b: 1, obj: 'allumettes', trace: n => { const w = 46, p = 14, h = 30; return [n * w, h + 2 * p, allumette(0, p, 0, p + h) + suite(n, i => { const x = i * w; return allumette(x, p, x + w / 2, 0) + allumette(x + w / 2, 0, x + w, p) + allumette(x + w, p, x + w, p + h) + allumette(x, p + h, x + w / 2, h + 2 * p) + allumette(x + w / 2, h + 2 * p, x + w, p + h); })]; } },
+  cinq: { a: 5, b: 0, obj: 'carreaux', trace: n => [n * K, 5 * K, suite(n, i => suite(5, j => carreau(i, j)))] },
+  u: { a: 2, b: 3, obj: 'carreaux', trace: n => [3 * K, (n + 1) * K, suite(3, i => carreau(i, n)) + suite(n, i => carreau(0, i) + carreau(2, i))] },
+  rangee: { a: 1, b: 2, obj: 'carreaux', depart: 'les $2$ carreaux jaunes', trace: n => [(n + 1) * K, 2 * K, carreau(0, 0, '#f3d9a4') + carreau(0, 1, '#f3d9a4') + suite(n, i => carreau(i + 1, 1))] },
+  /* le nombre d'objets ajoutés change à chaque étape */
+  plein: { carre: true, obj: 'carreaux', trace: n => [n * K, n * K, suite(n, i => suite(n, j => carreau(i, j)))] }
+};
+const compte = (m, n) => m.carre ? n * n : m.a * n + m.b;
+const motif = (m, n) => { const [w, h, s] = m.trace(n); return svg(w + 6, h + 6, `<g transform="translate(3 3)">${s}</g>`, `Motif à l’étape ${n} : ${compte(m, n)} ${m.obj}`); };
+const etapesMotif = (m, liste = [1, 2, 3]) => `<div class="motifs">${liste.map(n => `<figure>${motif(m, n)}<figcaption>Étape $${n}$</figcaption></figure>`).join('')}</div>`;
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options, figure }, type « nombre » ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(€|euros?|km|cm|mm|m|kg|g|L|min|h)$/i, '');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${num(t.a)}$`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle     nombres utilisés, pour ne jamais redonner ceux des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée
+   ===================================================================== */
+const cle = (x, y) => `${num(x)}→${num(y)}`;
+const OUI = 'Oui', NON = 'Non';
+
+/* Situations de proportionnalité. dit : phrase complète ; court : deuxième valeur ; ks : valeurs possibles pour une unité. */
+const SITU = {
+  pommes: { l1: 'Masse (kg)', l2: 'Prix (€)', u: '€', en: 'en euros', max: 20, ks: [1.5, 2, 2.5, 3, 3.5, 4], y: () => R(7, 40) / 2,
+    dit: (x, y) => `$${x}$ kg de pommes coûtent ${y}.`, court: (x, y) => `$${x}$ kg de ces pommes coûtent ${y}.`, q: x => `Combien coûtent $${x}$ kg de ces pommes ?`, fin: (x, y) => `$${x}$ kg de pommes coûtent ${y}.`,
+    un: 'le prix de $1$ kg de pommes', de1: y => `$1$ kg de pommes coûte ${y}.`, g1: 'la masse', g2: 'le prix', raison: 'Le prix est proportionnel à la masse.' },
+  cahiers: { l1: 'Nombre de cahiers', l2: 'Prix (€)', u: '€', en: 'en euros', max: 30, ks: [1.5, 2, 2.5, 3, 3.5], y: () => R(7, 30) / 2,
+    dit: (x, y) => `$${x}$ cahiers identiques coûtent ${y}.`, court: (x, y) => `$${x}$ de ces cahiers coûtent ${y}.`, q: x => `Combien coûtent $${x}$ de ces cahiers ?`, fin: (x, y) => `$${x}$ cahiers coûtent ${y}.`,
+    un: 'le prix de $1$ cahier', de1: y => `$1$ cahier coûte ${y}.`, g1: 'le nombre de cahiers', g2: 'le prix', raison: 'Le prix est proportionnel au nombre de cahiers.' },
+  farine: { l1: 'Nombre de personnes', l2: 'Farine (g)', u: 'g', en: 'en grammes', max: 40, ks: [40, 50, 60, 70, 80], y: () => R(8, 30) * 10,
+    dit: (x, y) => `Pour faire un gâteau pour $${x}$ personnes, il faut ${y} de farine.`, court: (x, y) => `Pour $${x}$ personnes, il en faut ${y}.`, q: x => `Quelle masse de farine faut-il pour $${x}$ personnes ?`, fin: (x, y) => `Il faut ${y} de farine pour $${x}$ personnes.`,
+    un: 'la masse de farine pour $1$ personne', de1: y => `Il faut ${y} de farine pour $1$ personne.`, g1: 'le nombre de personnes', g2: 'la masse de farine', raison: 'La masse de farine est proportionnelle au nombre de personnes.' },
+  eau: { l1: 'Durée (min)', l2: 'Quantité d’eau (L)', u: 'L', en: 'en litres', max: 30, ks: [6, 8, 11, 12, 15], y: () => R(16, 60),
+    dit: (x, y) => `Un robinet coule toujours de la même façon. Il verse ${y} d’eau en $${x}$ min.`, court: (x, y) => `Il en verse ${y} en $${x}$ min.`, q: x => `Quelle quantité d’eau verse-t-il en $${x}$ min ?`, fin: (x, y) => `Le robinet verse ${y} d’eau en $${x}$ min.`,
+    un: 'la quantité d’eau versée en $1$ min', de1: y => `Il verse ${y} d’eau en $1$ min.`, g1: 'la durée', g2: 'la quantité d’eau', raison: 'La quantité d’eau est proportionnelle à la durée.' },
+  velo: { l1: 'Durée (h)', l2: 'Distance (km)', u: 'km', en: 'en kilomètres', max: 8, ks: [14, 15, 16, 18, 20], y: x => x * R(12, 22),
+    dit: (x, y) => `Un cycliste roule toujours à la même vitesse. Il parcourt ${y} en $${x}$ h.`, court: (x, y) => `Il parcourt ${y} en $${x}$ h.`, q: x => `Quelle distance parcourt-il en $${x}$ h ?`, fin: (x, y) => `Le cycliste parcourt ${y} en $${x}$ h.`,
+    un: 'la distance parcourue en $1$ h', de1: y => `Il parcourt ${y} en $1$ h.`, g1: 'la durée', g2: 'la distance', raison: 'La distance est proportionnelle à la durée.' }
+};
+const val = (s, y) => s.u === '€' ? euros(y) : `$${num(y)}$ ${s.u}`;
+const quelle = s => `${/^la/.test(s.un) ? 'Quelle' : 'Quel'} est ${s.un}, ${s.en} ?`;
+
+/* ---------- 1. Reconnaître ---------- */
+/* [phrase, première grandeur, deuxième grandeur, « on double », question, conclusion, raison, proportionnel ?] */
+const CAS = [
+  ['Au marché, les poires coûtent $3$ € le kilogramme.', 'la masse de poires', 'le prix', 'Le prix est-il proportionnel à la masse ?', 'Le prix est proportionnel à la masse.', 'On multiplie toujours la masse par $3$ pour trouver le prix.', 1],
+  ['Une voiture roule toujours à la même vitesse. Elle parcourt $80$ km en une heure.', 'la durée du trajet', 'la distance', 'La distance est-elle proportionnelle à la durée ?', 'La distance est proportionnelle à la durée.', 'On multiplie toujours la durée en heures par $80$ pour trouver la distance.', 1],
+  ['On s’intéresse au côté et au périmètre d’un carré.', 'le côté du carré', 'son périmètre', 'Le périmètre d’un carré est-il proportionnel à son côté ?', 'Le périmètre d’un carré est proportionnel à son côté.', 'On multiplie toujours le côté par $4$ pour trouver le périmètre.', 1],
+  ['À la fête foraine, chaque tour de manège coûte $2$ €.', 'le nombre de tours', 'le prix', 'Le prix est-il proportionnel au nombre de tours ?', 'Le prix est proportionnel au nombre de tours.', 'On multiplie toujours le nombre de tours par $2$ pour trouver le prix.', 1],
+  ['Un robinet verse $9$ L d’eau par minute. Il coule toujours de la même façon.', 'la durée', 'la quantité d’eau', 'La quantité d’eau est-elle proportionnelle à la durée ?', 'La quantité d’eau est proportionnelle à la durée.', 'On multiplie toujours la durée en minutes par $9$ pour trouver la quantité d’eau en litres.', 1],
+  ['Lucas a $11$ ans et il chausse du $37$.', 'l’âge', 'la pointure', 'La pointure est-elle proportionnelle à l’âge ?', 'La pointure n’est pas proportionnelle à l’âge.', 'À $22$ ans, Lucas ne chaussera pas du $74$.', 0],
+  ['Au cinéma, un billet coûte $8$ €, quelle que soit la durée du film.', 'la durée du film', 'le prix du billet', 'Le prix du billet est-il proportionnel à la durée du film ?', 'Le prix du billet n’est pas proportionnel à la durée du film.', 'Pour un film deux fois plus long, le prix reste $8$ €.', 0],
+  ['Au club de judo, on paie $20$ € d’inscription, puis $5$ € par séance.', 'le nombre de séances', 'le prix total', 'Le prix total est-il proportionnel au nombre de séances ?', 'Le prix total n’est pas proportionnel au nombre de séances.', '$1$ séance coûte $25$ € et $2$ séances coûtent $30$ €. Or le double de $25$ € est $50$ €.', 0],
+  ['On s’intéresse au côté et à l’aire d’un carré.', 'le côté du carré', 'son aire', 'L’aire d’un carré est-elle proportionnelle à son côté ?', 'L’aire d’un carré n’est pas proportionnelle à son côté.', 'Un carré de côté $1$ cm a une aire de $1$ cm². Un carré de côté $2$ cm a une aire de $4$ cm², et pas $2$ cm².', 0],
+  ['Une crêpe coûte $1$ €. Un lot de $6$ crêpes coûte $5$ €.', 'le nombre de crêpes', 'le prix', 'Le prix est-il proportionnel au nombre de crêpes ?', 'Le prix n’est pas proportionnel au nombre de crêpes.', 'Si le prix était proportionnel, $6$ crêpes coûteraient $6$ €.', 0],
+  ['À $2$ ans, Zoé mesurait $86$ cm.', 'l’âge', 'la taille', 'La taille est-elle proportionnelle à l’âge ?', 'La taille n’est pas proportionnelle à l’âge.', 'À $4$ ans, Zoé ne mesurait pas $172$ cm.', 0]
+];
+function exoSituation(ex) {
+  const i = ex ? 7 : R(0, CAS.length - 1), [phrase, g1, g2, question, conclusion, raison, prop] = CAS[i];
+  const verdict = Qc(question, prop ? OUI : NON, [OUI, NON], { aide: 'Pour répondre oui, il faut que l’on multiplie toujours par le même nombre.', pourquoi: `${raison} ${conclusion}`, defaut: 'Imagine que la première grandeur est multipliée par $2$. Que devient l’autre ?' });
+  const autres = shuffle(CAS.filter(c => c[1] !== g1 && c[2] !== g2 && c[1] !== g2)).slice(0, 2), couple = c => `${maj(c[1])} et ${c[2]}`;
+  return {
+    cle: ['cas' + i], enonce: `<p>${phrase}</p><p>${question}</p>`,
+    etapes: [
+      Qc('Quelles sont les deux grandeurs ?', couple(CAS[i]), ex ? [couple(CAS[i]), couple(CAS[0]), couple(CAS[5])] : shuffle([CAS[i], ...autres]).map(couple), { aide: 'Une grandeur est quelque chose que l’on peut mesurer ou compter.', pourquoi: `On compare ${g1} et ${g2}.`, defaut: 'Relis la question de l’énoncé.' }),
+      Qc(`On multiplie ${g1} par $2$. Est-ce que ${g2} est toujours multiplié${/^(la|son aire)/.test(g2) ? 'e' : ''} par $2$ ?`, prop ? OUI : NON, [OUI, NON], { aide: 'Fais un essai avec des nombres simples.', pourquoi: raison, defaut: 'Fais un essai avec $1$, puis avec $2$.' }), verdict],
+    seul: [verdict], copie: [raison, box(conclusion)]
+  };
+}
+const RELEVES = [
+  ['Nombre de stylos', 'Prix (€)', 'Combien coûte un stylo', 'un stylo', '€', [1.5, 2, 2.5, 3], 'Le prix', 'proportionnel au nombre de stylos'],
+  ['Volume de béton (m³)', 'Masse de ciment (kg)', 'Quelle est la masse de ciment pour $1$ m³ de béton', '$1$ m³', 'kg', [300, 320, 350], 'La masse de ciment', 'proportionnelle au volume de béton'],
+  ['Durée (h)', 'Distance à vélo (km)', 'Quelle est la distance parcourue en $1$ h', '$1$ h', 'km', [15, 18, 20, 22], 'La distance', 'proportionnelle à la durée'],
+  ['Nombre de photos', 'Prix (€)', 'Combien coûte une photo', 'une photo', '€', [4, 5, 6, 8], 'Le prix', 'proportionnel au nombre de photos']
+];
+function exoTableau(ex) {
+  const [l1, l2, q1, une, u, ks, G, prop0] = ex ? RELEVES[3] : pick(RELEVES), k = ex ? 9 : pick(ks), prop = ex ? false : chance(.5);
+  const xs = ex ? [2, 4, 10] : shuffle([2, 3, 4, 5, 6, 8, 10]).slice(0, 3).sort((a, b) => a - b), ks3 = [k, k, k];
+  if (!prop) ks3[ex ? 2 : R(1, 2)] = ex ? 7 : fix(k + pick([-1, 1]) * (k >= 100 ? 10 : k > 10 ? 2 : k > 3 ? 1 : .5));
+  const ys = xs.map((x, i) => fix(x * ks3[i])), v = x => u === '€' ? euros(x) : `$${num(x)}$ ${u}`, t = tableau(l1, l2, xs, ys);
+  const conclusion = `${G} ${prop ? 'est' : 'n’est pas'} ${prop0}.`;
+  const verdict = Qc(`${G} est-${/^La/.test(G) ? 'elle' : 'il'} ${prop0} ?`, prop ? OUI : NON, [OUI, NON], { aide: 'Compare les résultats des trois divisions. Ils doivent être tous égaux.', pourquoi: prop ? `Les trois résultats sont égaux à $${num(k)}$. On multiplie toujours par $${num(k)}$.` : 'Les trois résultats ne sont pas tous égaux. On ne multiplie pas toujours par le même nombre.', defaut: 'Il faut trouver le même résultat dans toutes les colonnes.' });
+  const div = xs.map((x, i) => Qn(`Regarde la colonne $${x}$. ${q1} ?`, ks3[i], { aide: `Calcule $${num(ys[i])} ÷ ${x}$.`, pourquoi: `$${num(ys[i])} ÷ ${x} = ${num(ks3[i])}$, donc on trouve ${v(ks3[i])} pour ${une}.`, defaut: `Divise $${num(ys[i])}$ par $${x}$.` }));
+  return {
+    cle: xs.map((x, i) => cle(x, ys[i])), enonce: `<p>Voici un tableau de valeurs.</p>${t}<p>${G} est-${/^La/.test(G) ? 'elle' : 'il'} ${prop0} ?</p>`,
+    etapes: [...div, verdict],
+    seul: [div[0], verdict],
+    copie: [...xs.map((x, i) => `$${num(ys[i])} ÷ ${x} = ${num(ks3[i])}$`), prop ? 'Les résultats sont tous égaux.' : 'Les résultats ne sont pas tous égaux.', box(conclusion)]
+  };
+}
+
+/* ---------- 2. Multiplier ou ajouter ---------- */
+function exoMultiplier(ex) {
+  const s = ex ? SITU.farine : pick(Object.values(SITU)), m = ex ? 4 : pick([2, 3, 4, 5, 10]), a = ex ? 3 : R(2, 7), b = a * m;
+  if (b > s.max) return exoMultiplier(ex);
+  const ya = ex ? 140 : fix(s.y(a)), yb = fix(ya * m), monte = ex || chance(.6);
+  const [x1, y1, x2, y2] = monte ? [a, ya, b, yb] : [b, yb, a, ya], op = monte ? '*' : '÷', verbe = monte ? 'multiplier' : 'diviser', d = Math.abs(x2 - x1);
+  const ajoute = fix(monte ? y1 + d : y1 - d), T = fleches(s.l1, s.l2, [x1, x2], [y1, y2], { arcs: [[0, 1, `${monte ? '×' : '÷'} ${m}`]] });
+  const fin = Qn(`${s.q(x2)} Réponds ${s.en}.`, y2, { erreurs: [[ajoute, `Tu as ${monte ? 'ajouté' : 'enlevé'} $${d}$ des deux côtés. Dans une situation de proportionnalité, on multiplie ou on divise par le même nombre.`], [y1, 'Tu as redonné la valeur de l’énoncé.']].filter(e => e[0] !== y2), aide: `Calcule $${num(y1)} ${op} ${m}$.`, pourquoi: `${T}$${num(y1)} ${op} ${m} = ${num(y2)}$, donc ${min(s.fin(x2, val(s, y2)))}`, defaut: 'Refais ce calcul.' });
+  const bon = monte ? `On multiplie aussi par $${m}$.` : `On divise aussi par $${m}$.`;
+  return {
+    cle: [cle(x1, y1), cle(x2, y2)], enonce: `<p>${s.dit(x1, val(s, y1))} ${s.q(x2)}</p>`,
+    etapes: [
+      Qn(`Par quel nombre faut-il ${verbe} $${x1}$ pour obtenir $${x2}$ ?`, m, { erreurs: [[d, `$${d}$ est l’écart entre les deux nombres. Cherche plutôt une ${monte ? 'multiplication' : 'division'}.`]].filter(e => e[0] !== m), aide: monte ? `Cherche dans la table de $${x1}$.` : `Cherche combien de fois il y a $${x2}$ dans $${x1}$.`, pourquoi: `$${x1} ${op} ${m} = ${x2}$.`, defaut: `Vérifie en calculant $${x1} ${op}$ ta réponse.` }),
+      Qc(`Que fait-on alors pour ${s.g2} ?`, bon, shuffle([bon, monte ? `On ajoute $${d}$.` : `On enlève $${d}$.`, 'On ne change rien.']), { aide: 'Les deux grandeurs sont proportionnelles.', pourquoi: `${s.raison} Quand on ${monte ? 'multiplie' : 'divise'} une grandeur par $${m}$, on ${monte ? 'multiplie' : 'divise'} l’autre par $${m}$.`, defaut: 'On fait la même multiplication ou la même division sur les deux grandeurs.' }), fin],
+    seul: [fin], copie: [T, `$${x1} [[${op} ${m}]] = ${x2}$`, `$${num(y1)} [[${op} ${m}]] = ${num(y2)}$`, box(s.fin(x2, val(s, y2)))]
+  };
+}
+function exoAjouter(ex) {
+  const s = ex ? SITU.pommes : pick(Object.values(SITU)), k = ex ? 2.5 : pick(s.ks), plus = ex || chance(.6);
+  let a = ex ? 5 : R(2, 10), b = ex ? 2 : R(2, 9);
+  if (a < b) [a, b] = [b, a];
+  const c = plus ? a + b : a - b;
+  if (a === b || a > s.max || c > s.max || c < 2 || c === b || [2, 3, 4, 5, 10].some(m => c === a * m || c === b * m) && !ex) return exoAjouter(ex);
+  const [ya, yb, yc] = [a, b, c].map(x => fix(x * k)), o = plus ? '+' : '-', T = fleches(s.l1, s.l2, [a, b, c], [ya, yb, yc], { signes: [plus ? '+' : '−', '='] });
+  const fin = Qn(`${s.q(c)} Réponds ${s.en}.`, yc, { aide: `Calcule $${num(ya)} ${o} ${num(yb)}$.`, erreurs: [[fix(plus ? ya - yb : ya + yb), plus ? `$${c}$ est plus grand que $${a}$. Le résultat doit être plus grand que $${num(ya)}$.` : `$${c}$ est plus petit que $${a}$. Le résultat doit être plus petit que $${num(ya)}$.`]], pourquoi: `${T}$${num(ya)} ${o} ${num(yb)} = ${num(yc)}$, donc ${min(s.fin(c, val(s, yc)))}`, defaut: 'Refais ce calcul.' });
+  const calc = `$${a} ${o} ${b}$`, bon = plus ? `On ajoute $${num(ya)}$ et $${num(yb)}$.` : `On soustrait $${num(yb)}$ à $${num(ya)}$.`;
+  return {
+    cle: [cle(a, ya), cle(b, yb), cle(c, yc)], enonce: `<p>${s.dit(a, val(s, ya))} ${s.court(b, val(s, yb))} ${s.q(c)}</p>`,
+    etapes: [
+      Qc(`Comment obtient-on $${c}$ avec $${a}$ et $${b}$ ?`, calc, [`$${a} + ${b}$`, `$${a} - ${b}$`, `$${a} * ${b}$`], { aide: 'Calcule chaque proposition.', pourquoi: `$${a} ${o} ${b} = ${c}$.`, defaut: `Le résultat doit être $${c}$.` }),
+      Qc(`Que fait-on alors pour ${s.g2} ?`, bon, [`On ajoute $${num(ya)}$ et $${num(yb)}$.`, `On soustrait $${num(yb)}$ à $${num(ya)}$.`], { aide: 'On fait la même opération avec les valeurs qui correspondent.', pourquoi: `${s.raison} On fait la même opération sur les deux lignes du tableau.`, defaut: 'Regarde l’opération de la question précédente.' }), fin],
+    seul: [fin], copie: [T, `$${a} ${o} ${b} = ${c}$`, `$${num(ya)} ${o} ${num(yb)} = ${num(yc)}$`, box(s.fin(c, val(s, yc)))]
+  };
+}
+
+/* ---------- 3. Passer par l'unité ---------- */
+function exoUnite(ex) {
+  const s = ex ? SITU.cahiers : pick(Object.values(SITU)), k = ex ? 2.5 : pick(s.ks), a = ex ? 4 : R(2, 9), c = ex ? 7 : R(2, 12);
+  if (a === c || a > s.max || c > s.max || c % a === 0 || a % c === 0) return exoUnite(ex);
+  const ya = fix(a * k), yc = fix(c * k), T = fleches(s.l1, s.l2, [a, 1, c], [ya, k, yc], { arcs: [[0, 1, `÷ ${a}`], [1, 2, `× ${c}`]] });
+  const Q1 = Qn(quelle(s), k, { erreurs: [[fix(ya * a), 'Tu as multiplié. Pour une seule unité, le résultat est plus petit.']], aide: `Calcule $${num(ya)} ÷ ${a}$.`, pourquoi: `$${num(ya)} ÷ ${a} = ${num(k)}$, donc ${min(s.de1(val(s, k)))}`, defaut: `Partage $${num(ya)}$ en $${a}$ parts égales.` });
+  const fin = Qn(`${s.q(c)} Réponds ${s.en}.`, yc, { erreurs: [[fix(ya + c - a), 'On n’ajoute pas le même nombre aux deux grandeurs. Passe par l’unité.'], [k, `C’est la valeur pour une unité. On demande la valeur pour $${c}$.`]].filter(e => e[0] !== yc), aide: `Calcule $${num(k)} * ${c}$.`, pourquoi: `${T}$${num(k)} * ${c} = ${num(yc)}$, donc ${min(s.fin(c, val(s, yc)))}`, defaut: 'Refais les deux calculs.' });
+  const options = [s.un, `${s.g1} pour $1$ ${s.u}`, `${s.g1} et ${s.g2} ensemble`].map(maj);
+  return {
+    cle: [cle(a, ya), cle(c, yc)], enonce: `<p>${s.dit(a, val(s, ya))} ${s.q(c)}</p>`,
+    etapes: [Qc('Que cherche-t-on d’abord ?', options[0], ex ? options : shuffle(options), { aide: `$${c}$ n’est pas un multiple de $${a}$. On passe par $1$.`, pourquoi: `Je cherche d’abord ${s.un}. Ensuite, je pourrai calculer toutes les autres valeurs.`, defaut: `On veut connaître ${s.g2}. Cherche donc sa valeur pour une unité.` }), Q1, fin],
+    seul: [fin], copie: [T, `$${num(ya)} [[÷ ${a}]] = ${num(k)}$`, s.de1(val(s, k)), `$${num(k)} [[* ${c}]] = ${num(yc)}$`, box(s.fin(c, val(s, yc)))]
+  };
+}
+function exoCompleter(ex) {
+  const s = ex ? SITU.eau : pick(Object.values(SITU)), k = ex ? 11 : pick(s.ks.filter(Number.isInteger)), [a, c, d] = ex ? [3, 5, 7] : shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+  if ([a, c, d].some(x => x > s.max) || [a, c, d].includes(k)) return exoCompleter(ex);
+  const ya = a * k, yc = c * k, yd = d * k, vide = tableau(s.l1, s.l2, [a, c, '?'], [ya, '?', yd]);
+  const Q1 = Qn(quelle(s), k, { aide: `Calcule $${ya} ÷ ${a}$.`, pourquoi: `$${ya} ÷ ${a} = ${k}$, donc ${min(s.de1(val(s, k)))}`, defaut: 'Utilise la colonne complète.' });
+  const Q2 = Qn(`Quel nombre manque sous $${c}$ ?`, yc, { aide: `On passe de la première ligne à la deuxième en multipliant par $${k}$.`, pourquoi: `$${c} * ${k} = ${yc}$.`, defaut: `Multiplie $${c}$ par $${k}$.`, erreurs: [[ya + c - a, 'On n’ajoute pas le même nombre aux deux lignes.']].filter(e => e[0] !== yc) });
+  const Q3 = Qn(`Quel nombre manque au-dessus de $${yd}$ ?`, d, { aide: `On cherche combien de fois il y a $${k}$ dans $${yd}$.`, pourquoi: `$${yd} ÷ ${k} = ${d}$. Vérification : $${d} * ${k} = ${yd}$.`, defaut: `Pour remonter de la deuxième ligne à la première, on divise par $${k}$.`, erreurs: [[yd * k, 'Tu as multiplié. Pour remonter à la première ligne, on divise.']] });
+  return {
+    cle: [cle(a, ya), cle(c, yc), cle(d, yd)], enonce: `<p>${s.raison} Complète le tableau.</p>${vide}`,
+    etapes: [Q1, Q2, Q3], seul: [Q2, Q3],
+    copie: [fleches(s.l1, s.l2, [a, c, d], [ya, yc, yd]), `$${ya} ÷ ${a} = ${k}$`, s.de1(val(s, k)), `$${c} [[* ${k}]] = ${yc}$`, `$${yd} [[÷ ${k}]] = ${d}$`, box(`Les nombres manquants sont $${yc}$ et $${d}$.`)]
+  };
+}
+function exoCercle(ex) {
+  const i = ex ? 0 : R(0, 3), rayon = ex ? true : chance(.5), d = ex ? 6 : [pick([4, 5, 8, 12]), pick([50, 70, 40]), pick([2, 3, 9, 7]), pick([20, 30, 9, 11])][i];
+  const u = ['m', 'cm', 'm', 'cm'][i], [objet, nom, phrase] = [['Un bassin rond', 'du tour du bassin', 'Le tour du bassin'], ['Une roue de vélo', 'du tour de la roue', 'Le tour de la roue'], ['Un manège rond', 'du tour du manège', 'Le tour du manège'], ['Une assiette ronde', 'du tour de l’assiette', 'Le tour de l’assiette']][i];
+  const r = fix(d / 2), L = fix(3.14 * d);
+  const Q1 = Qn(`Quel est le diamètre, en ${u} ?`, d, { erreurs: rayon ? [[r, 'Tu as donné le rayon.']] : [], aide: 'Le diamètre est le double du rayon.', pourquoi: `$${num(r)} * 2 = ${d}$. Le diamètre est $${d}$ ${u}.`, defaut: 'Multiplie le rayon par $2$.' });
+  const fin = Qn(`Quelle est la longueur du cercle, en ${u} ? Utilise $3,14$.`, L, { erreurs: rayon ? [[fix(3.14 * r), 'Tu as multiplié le rayon par $3,14$. Il faut multiplier le diamètre.']] : [[fix(6.28 * d), 'L’énoncé donne déjà le diamètre. Il ne faut pas le doubler.']], aide: `Pose la multiplication $3,14 * ${d}$ sur ton cahier.`, pourquoi: `$3,14 * ${d} = ${num(L)}$. ${phrase} mesure environ $${num(L)}$ ${u}.`, defaut: 'Vérifie la multiplication et la place de la virgule.' });
+  return {
+    cle: [cle(d, L)], enonce: `<p>${objet} a un ${rayon ? 'rayon' : 'diamètre'} de $${num(rayon ? r : d)}$ ${u}. Quelle est, environ, la longueur ${nom} ?</p>`,
+    etapes: [
+      Qc('Un cercle de diamètre $1$ cm a une longueur d’environ $3,14$ cm. Par quoi faut-il multiplier le diamètre pour trouver la longueur du cercle ?', 'Par environ $3,14$', ['Par $2$', 'Par environ $3,14$', 'Par $4$'], { aide: 'La longueur du cercle est proportionnelle à son diamètre. On multiplie toujours par le même nombre.', pourquoi: 'La longueur du cercle est proportionnelle à son diamètre. On multiplie le diamètre par $π$, et $π ≈ 3,14$.', defaut: 'Lis la valeur pour un diamètre de $1$ cm.' }),
+      ...(rayon ? [Q1] : [Qc(`Que mesure $${d}$ ${u} dans l’énoncé ?`, 'Le diamètre', ['Le rayon', 'Le diamètre'], { aide: 'Relis l’énoncé.', pourquoi: `L’énoncé donne directement le diamètre, qui est $${d}$ ${u}.`, defaut: 'Relis la première phrase de l’énoncé.' })]), fin],
+    seul: [fin], copie: [...(rayon ? [`Diamètre : $${num(r)} * 2 = ${d}$`] : []), `$P ≈ 3,14 * ${d}$`, `$P ≈ ${num(L)}$`, box(`${phrase} mesure environ $${num(L)}$ ${u}.`)]
+  };
+}
+
+/* ---------- 4. Échelles ---------- */
+/* [dénominateur, distance réelle pour 1 cm, unité] */
+const ECHELLES = [[100, 1, 'm'], [200, 2, 'm'], [500, 5, 'm'], [1000, 10, 'm'], [2500, 25, 'm'], [5000, 50, 'm'], [10000, 100, 'm'], [100000, 1, 'km'], [200000, 2, 'km'], [500000, 5, 'km'], [1000000, 10, 'km']];
+const CM = { m: 100, km: 100000 };
+const sens1 = (r, u) => `$1$ cm sur le plan représente $${num(r)}$ ${u} dans la réalité.`;
+const convertit = (n, r, u) => `$${n}$ cm = $${num(r)}$ ${u}`;
+const qConvertit = (n, r, u) => Qn(`Convertis $${n}$ cm en ${u}.`, r, { erreurs: u === 'm' ? [[fix(n / 1000), '$1$ m = $100$ cm, et pas $1000$ cm.'], [fix(n / 10), 'Tu as converti en décimètres.']] : [[fix(n / 1000), '$1$ km = $1000$ m, mais $1$ km = $100000$ cm.'], [fix(n / 100), 'Tu as converti en mètres. Il faut des kilomètres.']], aide: `$1$ ${u} = $${CM[u]}$ cm. Divise par $${CM[u]}$.`, pourquoi: `$${n} ÷ ${CM[u]} = ${num(r)}$, donc ${convertit(n, r, u)}.`, defaut: `Divise par $${CM[u]}$.` });
+function exoLire(ex) {
+  const [n, r, u] = ex ? [2000, 20, 'm'] : pick(ECHELLES), direct = ex || chance(.6);
+  if (direct) {
+    const o = [`$${n}$ cm dans la réalité`, `$${n}$ m dans la réalité`, `$${n}$ km dans la réalité`];
+    return {
+      cle: ['e' + n], enonce: `<p>Un plan est à l’échelle ${maths(`{1/${n}}`)}. Que représente $1$ cm sur ce plan, en ${u} ?</p>`,
+      etapes: [Qc('$1$ cm sur le plan représente…', o[0], o, { aide: 'Dans une échelle, les deux nombres sont dans la même unité.', pourquoi: `L’échelle ${maths(`{1/${n}}`)} signifie que $1$ cm sur le plan représente $${n}$ cm dans la réalité.`, defaut: 'Garde la même unité, le centimètre, pour les deux longueurs.' }), qConvertit(n, r, u)],
+      seul: [Qn(`$1$ cm sur le plan représente combien de ${u} dans la réalité ?`, r, { erreurs: [[n, `$${n}$ est la longueur réelle en centimètres. Convertis en ${u}.`]], pourquoi: `${convertit(n, r, u)}.`, defaut: `$1$ ${u} = $${CM[u]}$ cm.` })],
+      copie: [`$1$ cm sur le plan représente $${n}$ cm dans la réalité.`, convertit(n, r, u), box(sens1(r, u))]
+    };
+  }
+  const fin = Qn(`L’échelle s’écrit ${maths('{1/?}')}. Quel nombre faut-il écrire à la place du point d’interrogation ?`, n, { erreurs: [[r, 'Les deux longueurs doivent être en centimètres.']].filter(e => e[0] !== n), aide: `$1$ cm sur le plan représente $${n}$ cm dans la réalité.`, pourquoi: `$1$ cm représente $${n}$ cm, donc l’échelle est ${maths(`{1/${n}}`)}.`, defaut: `Convertis d’abord $${r}$ ${u} en centimètres.` });
+  return {
+    cle: ['e' + n], enonce: `<p>Sur un plan, $1$ cm représente $${r}$ ${u} dans la réalité. Quelle est l’échelle de ce plan ?</p>`,
+    etapes: [Qn(`Convertis $${r}$ ${u} en cm.`, n, { aide: `$1$ ${u} = $${CM[u]}$ cm. Multiplie par $${CM[u]}$.`, pourquoi: `$${r} * ${CM[u]} = ${n}$, donc $${r}$ ${u} = $${n}$ cm.`, defaut: `Multiplie par $${CM[u]}$.` }), fin],
+    seul: [fin], copie: [`$${r}$ ${u} = $${n}$ cm`, `$1$ cm sur le plan représente $${n}$ cm dans la réalité.`, box(`L’échelle est ${maths(`{1/${n}}`)}.`)]
+  };
+}
+const OBJETS = { petit: [['le salon', 'La longueur du salon'], ['le garage', 'La longueur du garage'], ['le jardin', 'La longueur du jardin']], moyen: [['L’école', 'La piscine'], ['La mairie', 'La gare'], ['Le stade', 'Le collège']], grand: [['Valclair', 'Monbois'], ['Rivelle', 'Sapigny'], ['Hautpré', 'Boisjoli']] };
+/* D : longueur réelle, pour que le salon ne mesure pas 60 m. */
+function lieu(n, ex, D) {
+  if (n <= 500) { const [o, L] = ex || D > 10 ? OBJETS.petit[2] : pick(OBJETS.petit); return { plan: 'Le plan d’une maison', mesure: d => `Sur ce plan, ${o} mesure ${d} de long.`, reel: D => `Dans la réalité, ${o} mesure ${D} de long.`, dist: `la longueur ${({ 'le salon': 'du salon', 'le garage': 'du garage', 'le jardin': 'du jardin' })[o]}`, fin: D => `${L} est ${D} dans la réalité.`, finPlan: d => `${L} est ${d} sur le plan.`, fig: () => '' }; }
+  const grand = n >= 100000, [a, b] = pick(grand ? OBJETS.grand : OBJETS.moyen), bas = s => grand ? s : s[0].toLowerCase() + s.slice(1), et = `${bas(a)} et ${bas(b)}`;
+  return { plan: grand ? 'La carte d’une région' : 'Le plan d’un quartier', mesure: () => `On a mesuré la distance entre ${et}.`, reel: D => `Dans la réalité, il y a ${D} entre ${et}.`, dist: `la distance entre ${et}`, fin: D => `Il y a ${D} entre ${et} dans la réalité.`, finPlan: d => `Il y a ${d} entre ${et} sur le plan.`, fig: d => plan(a, b, d) };
+}
+function exoVersReel(ex) {
+  const [n, r, u] = ex ? [400, 4, 'm'] : pick(ECHELLES), d = ex ? 4.5 : chance(.65) ? R(2, 12) : R(3, 19) / 2, D = fix(d * r), l = lieu(n, ex, D);
+  if (d === 1 || n >= 1000 && n <= 10000 && D < 40 || r === 1 && Number.isInteger(d) && chance(.7)) return exoVersReel(ex);
+  const dd = `$${num(d)}$ cm`, DD = `$${num(D)}$ ${u}`, T = fleches('Sur le plan (cm)', `Réalité (${u})`, [1, d], [r, D], { arcs: [[0, 1, `× ${num(d)}`]] });
+  const fin = Qn(`Quelle est ${l.dist} dans la réalité, en ${u} ?`, D, { erreurs: [[fix(d * n), `C’est la longueur réelle en centimètres. Convertis en ${u}.`], [fix(d / r), 'La longueur réelle est plus grande que la longueur sur le plan. Il faut multiplier.']].filter(e => e[0] !== D), aide: `$1$ cm représente $${r}$ ${u}. Il y a $${num(d)}$ cm.`, pourquoi: `${T}$${r} * ${num(d)} = ${num(D)}$, donc ${min(l.fin(DD))}`, defaut: `Multiplie $${r}$ par $${num(d)}$.` });
+  return {
+    cle: [`e${n}-${num(d)}`], enonce: `<p>${l.plan} est à l’échelle ${maths(`{1/${n}}`)}. ${l.mesure(dd)} Quelle est ${l.dist} dans la réalité ?</p>${l.fig(d)}`,
+    etapes: [Qc('Que signifie cette échelle ?', `$1$ cm sur le plan représente $${n}$ cm dans la réalité.`, [`$1$ cm sur le plan représente $${n}$ cm dans la réalité.`, `$1$ cm sur le plan représente $${n}$ ${u} dans la réalité.`, `$${n}$ cm sur le plan représentent $1$ cm dans la réalité.`], { aide: 'Les deux longueurs sont dans la même unité. Le plan est plus petit que la réalité.', pourquoi: 'Le premier nombre concerne le plan, le deuxième concerne la réalité.', defaut: 'Garde la même unité pour les deux longueurs.' }),
+      qConvertit(n, r, u), fin],
+    seul: [fin], copie: [`$1$ cm représente $${n}$ cm, et ${convertit(n, r, u)}.`, T, `$${r} [[* ${num(d)}]] = ${num(D)}$`, box(l.fin(DD))]
+  };
+}
+function exoVersPlan(ex) {
+  const [n, r, u] = ex ? [1500, 15, 'm'] : pick(ECHELLES.filter(e => e[1] > 1)), d = ex ? 8 : R(2, 12), D = d * r, l = lieu(n, ex, D);
+  if (d === r || n >= 1000 && n <= 10000 && D < 40) return exoVersPlan(ex);
+  const dd = `$${d}$ cm`, DD = `$${D}$ ${u}`, T = fleches('Sur le plan (cm)', `Réalité (${u})`, [1, d], [r, D], { arcs: [[0, 1, `× ${d}`]] });
+  const fin = Qn(`Quelle est ${l.dist} sur le plan, en cm ?`, d, { erreurs: [[D * r, 'Tu as multiplié. La longueur sur le plan est plus petite que la longueur réelle.']], aide: `Cherche combien de fois il y a $${r}$ ${u} dans $${D}$ ${u}.`, pourquoi: `${T}$${D} ÷ ${r} = ${d}$, donc ${min(l.finPlan(dd))}`, defaut: `Divise $${D}$ par $${r}$.` });
+  return {
+    cle: [`e${n}-${d}`], enonce: `<p>${l.plan} est à l’échelle ${maths(`{1/${n}}`)}. ${l.reel(DD)} Quelle est ${l.dist} sur le plan ?</p>`,
+    etapes: [Qc(`L’échelle dit que $1$ cm représente $${n}$ cm. Pourquoi va-t-on convertir $${n}$ cm en ${u} ?`, `Parce que la longueur réelle est donnée en ${u}.`, [`Parce que la longueur réelle est donnée en ${u}.`, `Parce que le plan est en ${u}.`], { aide: 'Regarde l’unité de la longueur réelle dans l’énoncé.', pourquoi: `Pour comparer deux longueurs, il faut la même unité. La longueur réelle est $${D}$ ${u}.`, defaut: 'Relis l’énoncé.' }), qConvertit(n, r, u), fin],
+    seul: [fin], copie: [`$1$ cm représente $${n}$ cm, et ${convertit(n, r, u)}.`, `$${D} [[÷ ${r}]] = ${d}$`, box(l.finPlan(dd))]
+  };
+}
+
+/* ---------- 5. Motifs évolutifs ---------- */
+const LIBRES = ['carres', 'triangles', 'frise', 'coin', 'croix', 'tables', 'double', 'tours'];
+const combien = (m, n) => `Combien de ${m.obj} faut-il à l’étape $${n}$ ?`.replace(/de (?=[aeiou])/, 'd’');
+const ditMotif = m => `${m.obj === 'chaises' ? 'On place des chaises autour de tables carrées, mises côte à côte' : `On construit un motif avec des ${m.obj}`}. Voici les trois premières étapes.`;
+const regle = m => `À chaque étape, on ajoute $${m.a}$ ${m.obj}.`;
+function exoRegle(ex) {
+  const id = ex ? 'coin' : pick(LIBRES), m = MOTIFS[id], c = n => compte(m, n), N = ex ? 5 : pick([5, 6]);
+  const Qa = Qn(`Combien ${de(m.obj)} ajoute-t-on à chaque étape ?`, m.a, { erreurs: [[c(1), 'C’est le nombre d’objets à l’étape $1$. Compare deux étapes qui se suivent.']].filter(e => e[0] !== m.a), aide: `Compare l’étape $1$ et l’étape $2$, puis l’étape $2$ et l’étape $3$.`, pourquoi: `$${c(1)} + ${m.a} = ${c(2)}$ et $${c(2)} + ${m.a} = ${c(3)}$. ${regle(m)}`, defaut: 'Calcule la différence entre deux étapes qui se suivent.' });
+  const fin = Qn(combien(m, N), c(N), { erreurs: [[c(N - 1), `C’est le nombre pour l’étape $${N - 1}$.`]], aide: `Pars de l’étape $3$ et ajoute $${m.a}$ jusqu’à l’étape $${N}$.`, pourquoi: `J’ajoute $${m.a}$ pour chaque nouvelle étape. À l’étape $${N}$, il y a $${c(N)}$ ${m.obj}.${etapesMotif(m, [N])}`, defaut: 'Dessine les étapes suivantes sur ton cahier.' });
+  return {
+    cle: [`${id}-${N}`], enonce: `<p>${ditMotif(m)}</p>${etapesMotif(m)}<p>Trouve la règle, puis calcule le nombre ${de(m.obj)} à l’étape $${N}$.</p>`,
+    etapes: [Qn(combien(m, 3), c(3), { aide: 'Compte sur le dessin.', pourquoi: `Aux trois premières étapes, il y a $${c(1)}$, $${c(2)}$ et $${c(3)}$ ${m.obj}.`, defaut: 'Compte de nouveau, sans rien oublier.' }), Qa, fin],
+    seul: [Qa, fin], copie: [`Étape $3$ : $${c(3)}$ ${m.obj}`, ...Array.from({ length: N - 3 }, (_, i) => `Étape $${i + 4}$ : $${c(i + 3)} [[+ ${m.a}]] = ${c(i + 4)}$`), box(`Il y a $${c(N)}$ ${m.obj} à l’étape $${N}$.`)]
+  };
+}
+function exoLoin(ex) {
+  const id = ex ? 'carres' : pick(LIBRES), m = MOTIFS[id], N = ex ? 20 : pick([10, 15, 25, 50, 100]), T = compte(m, N);
+  const calc = m.b ? `$${N} * ${m.a} + ${m.b}$` : `$${N} * ${m.a}$`, options = m.b ? [calc, `$${N} * ${m.a}$`, `$${N} * ${m.a + m.b}$`] : [calc, `$${N} * ${m.a} + 1$`, `$${N} + ${m.a}$`];
+  const lecture = m.b ? `Il y a ${m.depart}, puis $${m.a}$ ${m.obj} par étape.` : `Il y a $${m.a}$ ${m.obj} par étape, et rien d’autre.`;
+  const fin = Qn(combien(m, N), T, { erreurs: m.b ? [[N * m.a, `Tu as oublié ${m.depart}.`], [N * (m.a + m.b), `${maj(m.depart)} ne se répète${m.b > 1 ? 'nt' : ''} pas à chaque étape.`]] : [], aide: `Calcule ${calc}.`, pourquoi: `${calc.slice(0, -1)} = ${T}$. Il y a $${T}$ ${m.obj} à l’étape $${N}$.`, defaut: 'Vérifie ta règle avec l’étape $3$.' });
+  return {
+    cle: [`${id}-${N}`], enonce: `<p>${ditMotif(m)}</p>${etapesMotif(m)}<p>${combien(m, N)}</p>`,
+    etapes: [Qn(`Combien ${de(m.obj)} ajoute-t-on à chaque étape ?`, m.a, { aide: 'Compare deux étapes qui se suivent.', pourquoi: regle(m), defaut: 'Compte les objets de l’étape $1$, puis ceux de l’étape $2$.' }),
+      Qn(`On ajoute $${m.a}$ ${m.obj} par étape. À l’étape $3$, cela fait $3 * ${m.a} = ${3 * m.a}$ ${m.obj}. Combien y en a-t-il en plus sur le dessin ?`, m.b, { aide: `Compte les ${m.obj} de l’étape $3$ et enlève $${3 * m.a}$. La réponse peut être $0$.`, pourquoi: `Il y a $${compte(m, 3)}$ ${m.obj} à l’étape $3$ et $${compte(m, 3)} - ${3 * m.a} = ${m.b}$. ${lecture}`, defaut: 'Compte de nouveau les objets de l’étape $3$.' }),
+      Qc(`Quel calcul donne le nombre ${de(m.obj)} à l’étape $${N}$ ?`, calc, ex ? options : shuffle(options), { aide: 'Essaie d’abord avec l’étape $3$, que tu connais.', pourquoi: lecture + ` À l’étape $${N}$, on calcule ${calc}.`, defaut: 'Vérifie ce calcul avec l’étape $3$.' }), fin],
+    seul: [fin], copie: [lecture, `${calc.slice(0, -1)} = ${T}$`, box(`Il y a $${T}$ ${m.obj} à l’étape $${N}$.`)]
+  };
+}
+function exoPareil(ex) {
+  const id = ex ? 'tables' : pick(['triangles', 'double', 'tours', 'carres', 'frise', 'coin', 'croix', 'plein', 'plein']), m = MOTIFS[id], prop = !m.carre && !m.b, c = n => compte(m, n);
+  const Q4 = Qn(combien(m, 4), c(4), { aide: m.carre ? 'À l’étape $4$, le carré a $4$ rangées de $4$ carreaux.' : `Ajoute $${m.a}$ à l’étape $3$.`, pourquoi: m.carre ? '$4 * 4 = 16$.' : `$${c(3)} + ${m.a} = ${c(4)}$.`, defaut: 'Dessine l’étape $4$ sur ton cahier.' });
+  const verdict = Qc(`Le nombre ${de(m.obj)} est-il proportionnel au numéro de l’étape ?`, prop ? OUI : NON, [OUI, NON], { aide: 'Pour répondre oui, il faut multiplier toujours le numéro de l’étape par le même nombre.', pourquoi: prop ? `On multiplie toujours le numéro de l’étape par $${m.a}$.` : `De l’étape $2$ à l’étape $4$, le numéro est multiplié par $2$. Mais $${c(2)} * 2 = ${c(2) * 2}$, et il y a $${c(4)}$ ${m.obj}.`, defaut: 'Compare l’étape $2$ et l’étape $4$.' });
+  return {
+    cle: [`${id}-p`], enonce: `<p>${ditMotif(m)}</p>${etapesMotif(m)}<p>Le nombre ${de(m.obj)} est-il proportionnel au numéro de l’étape ?</p>`,
+    etapes: [Q4, Qc(`On passe de l’étape $2$ à l’étape $4$. Le numéro est multiplié par $2$. Le nombre ${de(m.obj)} est-il aussi multiplié par $2$ ?`, prop ? OUI : NON, [OUI, NON], { aide: `Il y a $${c(2)}$ ${m.obj} à l’étape $2$. Calcule $${c(2)} * 2$.`, pourquoi: `$${c(2)} * 2 = ${c(2) * 2}$ et il y a $${c(4)}$ ${m.obj} à l’étape $4$.`, defaut: `Compare $${c(2)} * 2$ et $${c(4)}$.` }), verdict],
+    seul: [Q4, verdict],
+    copie: prop ? [`Étape $1$ : $1 * ${m.a} = ${c(1)}$`, `Étape $2$ : $2 * ${m.a} = ${c(2)}$`, `Étape $3$ : $3 * ${m.a} = ${c(3)}$`, `On multiplie toujours le numéro de l’étape par $${m.a}$.`, box(`Le nombre ${de(m.obj)} est proportionnel au numéro de l’étape.`)]
+      : [`Étape $2$ : $${c(2)}$ ${m.obj}`, `Étape $4$ : $${c(4)}$ ${m.obj}`, `$2 [[* 2]] = 4$, mais $${c(2)} [[* 2]] = ${c(2) * 2}$ et pas $${c(4)}$.`, box(`Le nombre ${de(m.obj)} n’est pas proportionnel au numéro de l’étape.`)]
+  };
+}
+
+/* =====================================================================
+   5. LES CINQ PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => /^<svg/.test(l) ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'reco', onglet: 'Reconnaître', titre: 'Reconnaître la proportionnalité', desc: 'Dire si deux grandeurs sont proportionnelles, dans une situation ou dans un tableau.',
+    retenir: 'Deux grandeurs sont proportionnelles quand on passe toujours de l’une à l’autre en multipliant par le même nombre.',
+    niveaux: ['Dans une situation', 'Dans un tableau'], gen: (n, ex) => [exoSituation, exoTableau][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Deux grandeurs sont <strong>proportionnelles</strong> quand on passe des valeurs de l’une aux valeurs de l’autre en multipliant toujours par le même nombre.</p><p>Ce nombre s’appelle le <strong>coefficient de proportionnalité</strong>.</p>') +
+      '<p>Le raisin coûte $4$ € le kilogramme.</p>' + tableau('Masse (kg)', 'Prix (€)', [1, 2, 3, 6], [4, 8, 12, 24]) +
+      '<p>On multiplie toujours la masse par $4$ pour trouver le prix. Le prix est proportionnel à la masse.</p>' +
+      cadre('Méthode avec un tableau', liste(['Dans chaque colonne, je divise le nombre du bas par le nombre du haut.', 'Si tous les résultats sont égaux, les grandeurs sont proportionnelles.', 'Si un seul résultat est différent, elles ne sont pas proportionnelles.'])) +
+      tableau('Durée (h)', 'Distance (km)', [2, 3, 5], [24, 36, 55]) +
+      seyes('Exemple', ['$24 ÷ 2 = 12$', '$36 ÷ 3 = 12$', '$55 ÷ 5 = 11$', box('La distance n’est pas proportionnelle à la durée.')]) +
+      attention('Deux grandeurs peuvent augmenter ensemble sans être proportionnelles. Un enfant grandit avec l’âge, mais sa taille ne double pas quand son âge double.') },
+  { id: 'lin', onglet: 'Multiplier, ajouter', titre: 'Multiplier ou ajouter', desc: 'Calculer une valeur en multipliant, en divisant ou en ajoutant des colonnes.',
+    retenir: 'Quand deux grandeurs sont proportionnelles, si je multiplie l’une par un nombre, je multiplie l’autre par ce même nombre. Je peux aussi ajouter deux colonnes.',
+    niveaux: ['Multiplier ou diviser', 'Ajouter ou soustraire'], gen: (n, ex) => [exoMultiplier, exoAjouter][n - 1](ex),
+    cours: () => cadre('Propriété 1', '<p>Quand deux grandeurs sont proportionnelles, si l’une est multipliée ou divisée par un nombre, l’autre est multipliée ou divisée par ce même nombre.</p>') +
+      '<p>$5$ places de concert identiques coûtent $90$ €. Combien coûtent $15$ places ?</p>' +
+      seyes('Exemple 1', [fleches('Nombre de places', 'Prix (€)', [5, 15], [90, 270], { arcs: [[0, 1, '× 3']] }), '$5 [[* 3]] = 15$', '$90 [[* 3]] = 270$', box('$15$ places coûtent $270$ €.')]) +
+      cadre('Propriété 2', '<p>Dans un tableau de proportionnalité, on peut ajouter ou soustraire deux colonnes. On obtient une nouvelle colonne du même tableau.</p>') +
+      '<p>$3$ kg de cerises coûtent $21$ €. $5$ kg de ces cerises coûtent $35$ €. Combien coûtent $8$ kg de ces cerises ?</p>' +
+      seyes('Exemple 2', [fleches('Masse (kg)', 'Prix (€)', [3, 5, 8], [21, 35, 56], { signes: ['+', '='] }), '$3 + 5 = 8$', '$21 + 35 = 56$', box('$8$ kg de cerises coûtent $56$ €.')]) +
+      attention('Je n’ajoute jamais le même nombre aux deux lignes. $5$ places coûtent $90$ €. Avec $10$ places de plus, on ne paie pas seulement $10$ € de plus.') },
+  { id: 'unite', onglet: 'Passer par l’unité', titre: 'Passer par l’unité', desc: 'Chercher la valeur pour une unité, puis toutes les autres. Calculer la longueur d’un cercle.',
+    retenir: 'Je cherche la valeur pour $1$ en divisant. Ensuite, je multiplie pour trouver la valeur demandée.',
+    niveaux: ['Chercher une valeur', 'Compléter un tableau', 'La longueur d’un cercle'], gen: (n, ex) => [exoUnite, exoCompleter, exoCercle][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je cherche la valeur pour $1$ unité avec une division.', 'Je multiplie cette valeur par le nombre d’unités demandé.'])) +
+      '<p>$5$ L de peinture couvrent $60$ m². Quelle surface peut-on peindre avec $8$ L de cette peinture ?</p>' +
+      seyes('Exemple 1', [fleches('Peinture (L)', 'Surface (m²)', [5, 1, 8], [60, 12, 96], { arcs: [[0, 1, '÷ 5'], [1, 2, '× 8']] }), '$60 [[÷ 5]] = 12$', '$1$ L de peinture couvre $12$ m².', '$12 [[* 8]] = 96$', box('On peut peindre $96$ m² avec $8$ L.')]) +
+      '<p>Cette méthode marche toujours, même sans multiplication simple entre $5$ et $8$.</p>' +
+      cadre('La longueur d’un cercle', '<p>La longueur d’un cercle est proportionnelle à son diamètre. On multiplie toujours le diamètre par le nombre $π$, et $π ≈ 3,14$.</p><p>$P = π * D$, donc $P ≈ 3,14 * D$.</p>') +
+      tableau('Diamètre (cm)', 'Longueur du cercle, environ (cm)', [1, 2, 10], [3.14, 6.28, 31.4]) +
+      '<p>Une table ronde a un rayon de $50$ cm. Quelle est, environ, la longueur du tour de la table ?</p>' +
+      seyes('Exemple 2', ['Diamètre : $50 * 2 = 100$', '$P ≈ 3,14 * 100$', '$P ≈ 314$', box('Le tour de la table mesure environ $314$ cm.')]) +
+      attention('Il faut multiplier le diamètre, et pas le rayon. Le diamètre est le double du rayon.') },
+  { id: 'ech', onglet: 'Échelles', titre: 'Les échelles', desc: 'Comprendre l’échelle d’un plan ou d’une carte et calculer des distances.',
+    retenir: 'À l’échelle ${1/1000}$, $1$ cm sur le plan représente $1000$ cm dans la réalité. Je convertis ensuite en mètres ou en kilomètres.',
+    niveaux: ['Lire une échelle', 'Du plan à la réalité', 'De la réalité au plan'], gen: (n, ex) => [exoLire, exoVersReel, exoVersPlan][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Un plan ou une carte est <strong>à l’échelle</strong> quand les distances sur le plan sont proportionnelles aux distances réelles.</p><p>L’échelle ${1/600}$ signifie que $1$ cm sur le plan représente $600$ cm dans la réalité. Les deux longueurs sont dans la même unité.</p>') +
+      cadre('Conversions utiles', '<ul><li>$1$ m = $100$ cm</li><li>$1$ km = $1000$ m = $100000$ cm</li></ul>') +
+      cadre('Méthode', liste(['Je lis l’échelle : je trouve ce que représente $1$ cm sur le plan.', 'Je convertis cette longueur en mètres ou en kilomètres.', 'Pour trouver une distance réelle, je multiplie. Pour trouver une distance sur le plan, je divise.'])) +
+      '<p>Le plan d’un collège est à l’échelle ${1/600}$. Sur ce plan, la cour mesure $5$ cm de long. Quelle est la longueur réelle de la cour ?</p>' +
+      seyes('Exemple 1', ['$1$ cm représente $600$ cm, et $600$ cm = $6$ m.', fleches('Sur le plan (cm)', 'Réalité (m)', [1, 5], [6, 30], { arcs: [[0, 1, '× 5']] }), '$6 [[* 5]] = 30$', box('La cour mesure $30$ m de long.')]) +
+      '<p>Dans la réalité, le bâtiment de ce collège mesure $42$ m de long. Quelle est sa longueur sur le plan ?</p>' +
+      seyes('Exemple 2', ['$1$ cm représente $6$ m.', '$42 [[÷ 6]] = 7$', box('Le bâtiment mesure $7$ cm sur le plan.')]) +
+      attention('L’échelle ${1/600}$ ne veut pas dire que $1$ cm représente $600$ m. Je garde la même unité, puis je convertis.') },
+  { id: 'motifs', onglet: 'Motifs', titre: 'Les motifs évolutifs', desc: 'Trouver la règle d’un motif, prévoir une étape lointaine et voir si c’est proportionnel.',
+    retenir: 'Je cherche ce que l’on ajoute à chaque étape et ce qui était là au départ. S’il y a quelque chose en plus au départ, ce n’est pas proportionnel.',
+    niveaux: ['Trouver la règle', 'Prévoir une étape lointaine', 'Proportionnel ou pas ?'], gen: (n, ex) => [exoRegle, exoLoin, exoPareil][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Un <strong>motif évolutif</strong> est une suite de dessins qui grandit en suivant une règle.</p>') +
+      cadre('Méthode', liste(['Je compte les objets des premières étapes.', 'Je cherche combien on en ajoute à chaque étape.', 'Je cherche s’il y en a en plus au départ.', 'Je calcule le nombre d’objets d’une étape lointaine, sans la dessiner.'])) +
+      etapesMotif(MOTIFS.rangee) +
+      seyes('Exemple 1', ['Il y a $2$ carreaux jaunes, puis $1$ carreau par étape.', 'Étape $40$ : $40 * 1 + 2 = 42$', box('Il y a $42$ carreaux à l’étape $40$.')]) +
+      '<p>De l’étape $1$ à l’étape $2$, le numéro est multiplié par $2$. Le nombre de carreaux passe de $3$ à $4$ : il n’est pas multiplié par $2$. Le nombre de carreaux n’est pas proportionnel au numéro de l’étape.</p>' +
+      etapesMotif({ ...MOTIFS.tours, a: 3, trace: n => [n * K, 3 * K, suite(n, i => suite(3, j => carreau(i, j)))] }) +
+      seyes('Exemple 2', ['Il y a $3$ carreaux par étape, et rien d’autre.', 'Étape $40$ : $40 * 3 = 120$', box('Il y a $120$ carreaux à l’étape $40$.')]) +
+      '<p>Dans l’exemple 2, on multiplie toujours le numéro de l’étape par $3$. Le nombre de carreaux est proportionnel au numéro de l’étape.</p>' +
+      attention('Ajouter toujours le même nombre ne suffit pas pour être proportionnel. Il faut aussi qu’il n’y ait rien en plus au départ.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const DS = {
+  A: [
+    { titre: 'Proportionnel ou pas ?', intro: '', qs: [
+      pt(1, Qc('Un magasin loue des vélos. Il fait payer $7$ € pour chaque heure. Le prix est-il proportionnel à la durée ?', OUI, [OUI, NON]), ['On multiplie toujours la durée en heures par $7$.', box('Le prix est proportionnel à la durée.')]),
+      pt(1, Qc('Une plante mesurait $12$ cm après $10$ jours et $15$ cm après $20$ jours. La taille de cette plante est-elle proportionnelle au nombre de jours ?', NON, [OUI, NON]), ['$10 [[* 2]] = 20$, mais $12 [[* 2]] = 24$ et pas $15$.', box('La taille n’est pas proportionnelle au nombre de jours.')]),
+      pt(1, Qn('Voici les prix payés pour des tickets de tombola identiques. Combien coûte un ticket, en euros ?', 4.5, { figure: tableau('Nombre de tickets', 'Prix (€)', [4, 6, 9], [18, 27, 40.5]) }), ['$18 ÷ 4 = 4,5$', box('Un ticket coûte $4,50$ €.')]),
+      pt(1, Qc('Dans ce tableau, le prix est-il proportionnel au nombre de tickets ?', OUI, [OUI, NON]), ['$27 ÷ 6 = 4,5$', '$40,5 ÷ 9 = 4,5$', 'Les résultats sont tous égaux à $4,5$.', box('Le prix est proportionnel au nombre de tickets.')])] },
+    { titre: 'La salade de riz', intro: '<p>Pour préparer une salade pour $4$ personnes, il faut $260$ g de riz et $6$ tomates. Les quantités sont proportionnelles au nombre de personnes.</p>', qs: [
+      pt(1, Qn('Quelle masse de riz faut-il pour $12$ personnes, en grammes ?', 780), [fleches('Nombre de personnes', 'Riz (g)', [4, 12], [260, 780], { arcs: [[0, 1, '× 3']] }), '$260 [[* 3]] = 780$', box('Il faut $780$ g de riz.')]),
+      pt(1, Qn('Quelle masse de riz faut-il pour $2$ personnes, en grammes ?', 130), ['$260 [[÷ 2]] = 130$', box('Il faut $130$ g de riz.')]),
+      pt(1.5, Qn('Utilise les deux résultats précédents. Quelle masse de riz faut-il pour $14$ personnes, en grammes ?', 910), ['$12 + 2 = 14$', '$780 + 130 = 910$', box('Il faut $910$ g de riz.')]),
+      pt(1.5, Qn('Combien de tomates faut-il pour $10$ personnes ?', 15), [fleches('Nombre de personnes', 'Tomates', [4, 1, 10], [6, 1.5, 15], { arcs: [[0, 1, '÷ 4'], [1, 2, '× 10']] }), '$6 [[÷ 4]] = 1,5$', '$1,5 [[* 10]] = 15$', box('Il faut $15$ tomates.')])] },
+    { titre: 'La nappe ronde', intro: '<p>Une nappe ronde a un rayon de $80$ cm. On veut coudre un ruban tout autour.</p>', qs: [
+      pt(1, Qn('Quel est le diamètre de la nappe, en cm ?', 160), ['$80 * 2 = 160$', box('Le diamètre est $160$ cm.')]),
+      pt(2, Qn('Quelle longueur de ruban faut-il environ, en cm ? Utilise $3,14$.', 502.4), ['$P ≈ 3,14 * 160$', '$P ≈ 502,4$', box('Il faut environ $502,4$ cm de ruban.')])] },
+    { titre: 'Le plan de la salle de sport', intro: '<p>Le plan d’une salle de sport est à l’échelle ${1/300}$.</p>', qs: [
+      pt(1, Qn('Que représente $1$ cm sur ce plan, en mètres ?', 3), ['$1$ cm représente $300$ cm, et $300$ cm = $3$ m.', box('$1$ cm représente $3$ m.')]),
+      pt(1.5, Qn('Sur le plan, le couloir mesure $6,5$ cm de long. Quelle est sa longueur réelle, en mètres ?', 19.5), ['$3 [[* 6,5]] = 19,5$', box('Le couloir mesure $19,5$ m.')]),
+      pt(1.5, Qn('Dans la réalité, le terrain mesure $24$ m de long. Quelle est sa longueur sur le plan, en cm ?', 8), ['$24 [[÷ 3]] = 8$', box('Le terrain mesure $8$ cm sur le plan.')])] },
+    { titre: 'Les hexagones', intro: `<p>On construit un motif avec des allumettes. Voici les trois premières étapes.</p>${etapesMotif(MOTIFS.hexagones)}`, qs: [
+      pt(1, Qn('Combien d’allumettes faut-il à l’étape $4$ ?', 21), ['Étape $3$ : $16$ allumettes', '$16 [[+ 5]] = 21$', box('Il faut $21$ allumettes à l’étape $4$.')]),
+      pt(1.5, Qn('Combien d’allumettes faut-il à l’étape $20$ ?', 101), ['Il y a l’allumette de gauche, puis $5$ allumettes par étape.', '$20 * 5 + 1 = 101$', box('Il faut $101$ allumettes à l’étape $20$.')]),
+      pt(1.5, Qc('Le nombre d’allumettes est-il proportionnel au numéro de l’étape ?', NON, [OUI, NON]), ['Étape $2$ : $11$ allumettes', 'Étape $4$ : $21$ allumettes', '$2 [[* 2]] = 4$, mais $11 [[* 2]] = 22$ et pas $21$.', box('Le nombre d’allumettes n’est pas proportionnel au numéro de l’étape.')])] }
+  ],
+  B: [
+    { titre: 'La copie de Malo', intro: '<p>$6$ croissants identiques coûtent $5,40$ €. On cherche le prix de $9$ croissants. Malo a écrit : « $6 + 3 = 9$ et $5,40 + 3 = 8,40$, donc $9$ croissants coûtent $8,40$ €. » Sa réponse est fausse.</p>', qs: [
+      pt(1.5, Qc('Quelle est l’erreur de Malo ?', 'Il a ajouté le même nombre aux deux grandeurs.', ['Il s’est trompé dans l’addition $5,40 + 3$.', 'Il a ajouté le même nombre aux deux grandeurs.', 'Il devait enlever $3$ au lieu d’ajouter $3$.']), ['$3$ croissants de plus ne coûtent pas forcément $3$ € de plus.', box('Malo a ajouté le même nombre aux deux grandeurs.')]),
+      pt(1, Qn('Quel est le prix d’un croissant, en euros ?', .9), ['$5,40 [[÷ 6]] = 0,90$', box('Un croissant coûte $0,90$ €.')]),
+      pt(1.5, Qn('Quel est le prix de $9$ croissants, en euros ?', 8.1), ['$0,90 [[* 9]] = 8,10$', box('$9$ croissants coûtent $8,10$ €.')])] },
+    { titre: 'La pompe', intro: `<p>Une pompe vide une cave inondée. La quantité d’eau pompée est proportionnelle à la durée.</p>${tableau('Durée (min)', 'Quantité d’eau (L)', [5, 12, '?'], [45, '?', 72])}`, qs: [
+      pt(1, Qn('Quelle quantité d’eau est pompée en $1$ min, en litres ?', 9), ['$45 [[÷ 5]] = 9$', box('La pompe aspire $9$ L en $1$ min.')]),
+      pt(1.5, Qn('Quelle quantité d’eau est pompée en $12$ min, en litres ?', 108), ['$9 [[* 12]] = 108$', box('La pompe aspire $108$ L en $12$ min.')]),
+      pt(1.5, Qn('Combien de minutes faut-il pour pomper $72$ L ?', 8), ['$72 [[÷ 9]] = 8$', 'Vérification : $8 * 9 = 72$', box('Il faut $8$ min.')])] },
+    { titre: 'Les tarifs de la piscine', intro: `<p>La piscine propose deux tarifs.</p><div class="defile"><table class="valeurs"><tr><th>Nombre d’entrées</th><td>$2$</td><td>$5$</td><td>$10$</td></tr><tr><th>Prix avec le tarif Bleu (€)</th><td>$13$</td><td>$32,50$</td><td>$65$</td></tr><tr><th>Prix avec le tarif Vert (€)</th><td>$28$</td><td>$40$</td><td>$60$</td></tr></table></div>`, qs: [
+      pt(2, Qc('Avec quel tarif le prix est-il proportionnel au nombre d’entrées ?', 'Le tarif Bleu seulement', ['Le tarif Bleu seulement', 'Le tarif Vert seulement', 'Les deux tarifs']), ['Tarif Bleu : $13 ÷ 2 = 6,5$ ; $32,5 ÷ 5 = 6,5$ ; $65 ÷ 10 = 6,5$', 'Tarif Vert : $28 ÷ 2 = 14$ ; $40 ÷ 5 = 8$', box('Le prix est proportionnel avec le tarif Bleu seulement.')]),
+      pt(1, Qn('Combien coûtent $7$ entrées avec le tarif Bleu, en euros ?', 45.5), ['$2 + 5 = 7$', '$13 + 32,50 = 45,50$', box('$7$ entrées coûtent $45,50$ €.')]),
+      pt(1, Qc('Quel tarif est le moins cher pour $10$ entrées ?', 'Le tarif Vert', ['Le tarif Bleu', 'Le tarif Vert']), ['$60 < 65$', box('Le tarif Vert est le moins cher pour $10$ entrées.')])] },
+    { titre: 'La carte de la randonnée', intro: '<p>Sur une carte, $1$ cm représente $4$ km dans la réalité.</p>', qs: [
+      pt(1.5, Qn('L’échelle de la carte s’écrit ${1/?}$. Quel nombre faut-il écrire à la place du point d’interrogation ?', 400000), ['$4$ km = $400000$ cm', '$1$ cm représente $400000$ cm.', box('L’échelle est ${1/400000}$.')]),
+      pt(1, Qn('Sur la carte, deux refuges sont à $7$ cm l’un de l’autre. Quelle est la distance réelle, en kilomètres ?', 28), ['$4 [[* 7]] = 28$', box('Les refuges sont à $28$ km l’un de l’autre.')]),
+      pt(1.5, Qn('La randonnée mesure $50$ km. Quelle est sa longueur sur la carte, en cm ?', 12.5), ['$50 [[÷ 4]] = 12,5$', box('La randonnée mesure $12,5$ cm sur la carte.')])] },
+    { titre: 'Deux motifs', intro: `<p>Emma et Noé construisent chacun un motif avec des carreaux.</p><p><b>Le motif d’Emma</b></p>${etapesMotif(MOTIFS.cinq)}<p><b>Le motif de Noé</b></p>${etapesMotif(MOTIFS.u)}`, qs: [
+      pt(1, Qn('Combien de carreaux faut-il à l’étape $4$ du motif de Noé ?', 11), ['Étape $3$ : $9$ carreaux', '$9 [[+ 2]] = 11$', box('Il faut $11$ carreaux à l’étape $4$.')]),
+      pt(1.5, Qn('Combien de carreaux faut-il à l’étape $30$ du motif de Noé ?', 63), ['Il y a les $3$ carreaux du bas, puis $2$ carreaux par étape.', '$30 * 2 + 3 = 63$', box('Il faut $63$ carreaux à l’étape $30$.')]),
+      pt(1.5, Qc('Pour quel motif le nombre de carreaux est-il proportionnel au numéro de l’étape ?', 'Le motif d’Emma seulement', ['Le motif d’Emma seulement', 'Le motif de Noé seulement', 'Les deux motifs']), ['Emma : on multiplie toujours le numéro de l’étape par $5$.', 'Noé : il y a $5$ carreaux à l’étape $1$ et $7$ à l’étape $2$, et pas $10$.', box('C’est proportionnel pour le motif d’Emma seulement.')])] }
+  ]
+};
+/* Nombres réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([[4, 18], [6, 27], [9, 40.5], [4, 260], [12, 780], [2, 130], [14, 910], [4, 6], [10, 15], [160, 502.4], [6, 5.4], [9, 8.1], [5, 45], [12, 108], [8, 72], [2, 13], [5, 32.5], [10, 65], [2, 28], [5, 40], [10, 60], [7, 45.5]].map(([a, b]) => cle(a, b)));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe proportionnalite-6e-)
+   ===================================================================== */
+const PREFIXE = 'proportionnalite-6e-', CODE = 'ECH';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Question ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Question suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à la question ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Proportionnalité et échelles · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions, sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>${q.figure || ''}`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => { const nom = `<b>${'abcde'[j]})</b>`, [l, ...suite] = q.corr; return l.startsWith('<svg') ? [nom, l, ...suite] : [`${nom} ${l}`, ...suite]; })));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['vérifié que les grandeurs sont proportionnelles avant de calculer', 'multiplié ou divisé les deux grandeurs par le même nombre', 'converti les longueurs dans la bonne unité pour les échelles', 'cherché ce qui est ajouté et ce qui était là au départ dans un motif', 'répondu à chaque problème par une phrase avec l’unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

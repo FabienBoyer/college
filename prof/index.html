@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Espace professeur · Je révise mes maths</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/polices.css?v=20261122-3">
+  <link rel="stylesheet" href="../style.css?v=20261223-1">
+  <link rel="stylesheet" href="prof.css?v=20261223-1">
+  <script src="../masque.js?v=20261223-1" defer></script>
+  <script src="../applications.js?v=20261223-1" defer></script>
+  <script src="prof.js?v=20261223-1" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back-home" href="../">← Toutes les classes</a>
+      <p class="author">Fabien Boyer · Mathématiques · Collège</p>
+      <h1><span>Espace professeur</span></h1>
+      <p class="intro">Ouvrir ou masquer les applications aux élèves.</p>
+    </header>
+    <main>
+      <form id="connexion" class="card" hidden>
+        <h2>Connexion</h2>
+        <p>Le mot de passe est ton jeton GitHub. Il est gardé sur cet appareil et il n’est envoyé qu’à GitHub.</p>
+        <input type="text" name="username" value="prof-college" autocomplete="username" hidden>
+        <label for="jeton">Jeton GitHub</label>
+        <input type="password" id="jeton" name="password" autocomplete="current-password" spellcheck="false" required>
+        <label class="rester"><input type="checkbox" id="rester" checked> Rester connecté sur cet appareil (à décocher sur un ordinateur du collège)</label>
+        <button class="button" type="submit">Se connecter</button>
+        <details>
+          <summary>Je n’ai pas encore de jeton</summary>
+          <ol>
+            <li><a id="creer" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Site+college+%28prof%29&amp;description=Ouvrir+et+masquer+les+applications&amp;expires_in=366&amp;contents=write">Ouvre la page de création du jeton</a>. Le nom, la durée et l’autorisation sont déjà remplis.</li>
+            <li>Dans « Repository access », choisis « Only select repositories », puis le dépôt <b>college</b> et aucun autre.</li>
+            <li>Vérifie que la seule autorisation ajoutée est « Contents : Read and write ». GitHub ajoute « Metadata : Read-only » tout seul.</li>
+            <li>Clique sur « Generate token », copie le jeton et colle-le ici.</li>
+          </ol>
+          <p>Le jeton est valable un an. S’il est perdu, supprime-le sur GitHub et crée-en un autre.</p>
+        </details>
+      </form>
+
+      <div id="tableau" hidden>
+        <div id="listes"></div>
+        <div class="barre">
+          <button class="button" type="button" id="enregistrer" disabled>Enregistrer</button>
+          <button class="button ghost" type="button" id="deconnexion">Se déconnecter</button>
+        </div>
+      </div>
+      <p id="message" role="status"></p>
+      <noscript><div class="card"><p>Active JavaScript pour ouvrir cette page.</p></div></noscript>
+    </main>
+  </div>
+</body>
+</html>

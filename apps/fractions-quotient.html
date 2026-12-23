@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 9 : Fractions (1) – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+
+/* Figures : barres, bandes, disques, demi-droite graduée, division posée */
+svg{font-family:var(--maths);font-weight:400;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+svg.figure{display:block;max-width:100%;height:auto;margin:10px auto}
+svg.pose{display:block;max-width:100%;margin:6px 0}
+.seyes svg.pose{margin:0}
+.demande svg,.pourquoi svg{margin:8px 0}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.saisie-frac{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px;width:5.5em}
+.saisie-frac .saisie{width:100%;text-align:center}
+.saisie-frac .barre{height:2px;background:var(--texte)}
+.placer{width:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.placer:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.placer.ferme{cursor:default}
+.consigne{width:100%;margin:0;color:var(--gris);font-size:.95em;text-align:center}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+      .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie:not(.dessin),.dessin input,.dessin>span,.dessin .retour-eleve,.consigne,.curseur,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,svg{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+ .seyes),.cours p:has(+ svg.figure),.cours svg.figure,.cours .retenir:has(+ svg.figure){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  svg.figure{max-width:9cm;margin:5pt auto}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .ds-saisie.dessin{border:0;background:none;padding:0}
+  .dessin .options,.dessin .options.phrases{display:flex;gap:4pt 22pt}
+  .dessin .options label,.dessin .options label:has(:checked){border:0;background:none;padding:0;min-height:0}
+  .dessin .options label::before{content:"□"}
+  .seyes h4{margin:0 0 4pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 9 : Fractions (1)</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres en italique   espace fine entre les classes de la partie entière */
+const classes = s => s.replace(/\d+(,\d+)?/g, n => { const [e, d] = n.split(','); return e.replace(/\B(?=(\d{3})+$)/g, '\u202f') + (d ? ',' + d : ''); });
+function maths(s) {
+  const f = t => classes(t).replace(/\*/g, '×').replace(/-/g, '−').replace(/[a-zA-Z]/g, '<i>$&</i>');
+  const html = s.split(/(‹[^›]*›)/).map(p => {
+    if (p[0] !== '‹') return f(p);
+    const [a, b] = p.slice(1, -1).split('/');
+    return `<span class="frac" role="math" aria-label="${a} sur ${b}"><span>${f(a)}</span><span>${f(b)}</span></span>`;
+  }).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Une espace insécable précède les signes doubles et les unités. */
+const tx = s => String(s).replace(/ (?=[:;?!€»])|(?<=\$) (?=(?:cm|km|kg|m|L)(?:[ .,<]|$))/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\$([^$]+)\$/g, (_, f) => maths(f));
+const num = n => String(fix(n)).replace('.', ',');
+const box = s => `<span class="box">${s}</span>`;
+const maj = s => s[0].toUpperCase() + s.slice(1);
+
+/* =====================================================================
+   2. FIGURES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', VERT = '#2f7a45', ORANGE = '#b45309', GRIS = '#8a93a8';
+const svg = (w, h, corps, titre, cls = 'figure') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${titre}">${corps}</svg>`;
+const trait = (x1, y1, x2, y2, c = BLEU, l = 1.8, plus = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${l}" fill="none" ${plus}/>`;
+const texte = (x, y, t, c = BLEU, taille = 18, plus = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${taille}" fill="${c}" ${plus}>${classes(String(t))}</text>`;
+
+/* ---------- Division posée ----------
+   A : dividende, b : diviseur, dec : nombre de chiffres voulus après la virgule du quotient (0 : division euclidienne).
+   Chaque pas : { fin : rang du dernier chiffre utilisé, val : nombre à diviser, q : chiffre du quotient, p = q × b, r }. */
+function division(A, b, dec = 0) {
+  const [e, d = ''] = num(A).split(','), chiffres = (e + d.slice(0, dec)).padEnd(e.length + dec, '0'), n = chiffres.length;
+  const vrais = e.length + Math.min(d.length, dec), pas = [];
+  let i = 1;
+  while (i < e.length && +chiffres.slice(0, i) < b) i++;
+  let val = +chiffres.slice(0, i);
+  for (let f = i; ; f++) {
+    const q = Math.floor(val / b), r = val - q * b;
+    pas.push({ fin: f, val, q, p: q * b, r });
+    if (f === n || (r === 0 && f >= vrais)) break;
+    val = r * 10 + +chiffres[f];
+  }
+  const D = { A, b, dec, chiffres, entiers: e.length, vrais, pas, utiles: Math.max(vrais, pas.at(-1).fin), reste: pas.at(-1).r };
+  D.quotient = +ecritQuotient(D, pas.length).replace(',', '.');
+  return D;
+}
+/* Quotient écrit après k pas. La virgule est posée dès que l'on abaisse le chiffre des dixièmes. */
+function ecritQuotient(D, k) {
+  let s = '';
+  for (let i = 0; i < k; i++) { s += D.pas[i].q; if (D.pas[i].fin === D.entiers && D.pas[i + 1]) s += ','; }
+  return s;
+}
+/* Dessin de la division après k pas : soustractions écrites, chiffres abaissés en orange. */
+function poser(D, k = D.pas.length) {
+  const C = 17, L = 32, x = i => 26 + i * C, nb = D.utiles, xb = x(nb) + 8;
+  const ch = (i, y, c, col = BLEU, plus = '') => texte(x(i) + C / 2, y, c, col, 21, plus);
+  const nombre = (v, fin, y, col, plus) => [...String(v)].reverse().map((c, j) => ch(fin - 1 - j, y, c, col, plus)).join('');
+  let s = '', y = 23;
+  for (let i = 0; i < nb; i++) s += ch(i, y, D.chiffres[i], i < D.vrais ? BLEU : GRIS);
+  if (nb > D.entiers) s += texte(x(D.entiers), y, ',', BLEU, 21);
+  const large = Math.max(String(D.b).length, ecritQuotient(D, D.pas.length).length) * 11.5 + 16;
+  s += `<text x="${xb + 9}" y="${y}" font-size="21" fill="${BLEU}">${D.b}</text>` + trait(xb, 32, xb + large, 32);
+  s += `<text x="${xb + 9}" y="${y + L}" font-size="21" fill="${ROUGE}" font-weight="600">${ecritQuotient(D, k)}</text>`;
+  let ligne = false;
+  for (let i = 0; i < k; i++) {
+    const { fin, q, p, r } = D.pas[i], suivant = D.pas[i + 1];
+    if (q) {
+      const taille = Math.max(String(p).length, String(D.pas[i].val).length);
+      y += L; s += nombre(p, fin, y) + texte(x(fin - taille) - 7, y, '−', BLEU, 21) + trait(x(fin - taille) - 4, y + 9, x(fin) + 1, y + 9);
+      y += L; s += nombre(r, fin, y, suivant ? BLEU : VERT, suivant ? '' : 'font-weight="600"'); ligne = true;
+    }
+    if (suivant && ligne) s += ch(fin, y, D.chiffres[fin], ORANGE);
+  }
+  const h = Math.max(64, Math.ceil((y + 9) / 32) * 32);
+  return svg(xb + large + 6, h, trait(xb, 4, xb, h - 4) + s, `Division posée de ${num(D.A)} par ${D.b}`, 'pose');
+}
+
+/* ---------- Fraction écrite dans une figure ---------- */
+const fracT = (x, y, a, b, c = BLEU, t = 16) => texte(x, y - 4, a, c, t) + trait(x - t * .3 * String(Math.max(a, b)).length - 2, y + 1, x + t * .3 * String(Math.max(a, b)).length + 2, y + 1, c, 1.4) + texte(x, y + t, b, c, t);
+
+/* ---------- Schéma en barres ----------
+   haut : ce que vaut la barre entière ; cases : textes des parts, « a/b » pour une fraction. */
+function barres({ haut, cases, bas = '' }) {
+  const W = 440, x0 = 10, larg = W - 20, c = larg / cases.length, H = cases.some(t => t.includes('/')) ? 50 : 36;
+  let s = `<rect x="${x0}" y="8" width="${larg}" height="36" fill="#e6ecfa" stroke="${BLEU}" stroke-width="1.8"/>` + texte(W / 2, 32, haut);
+  cases.forEach((t, i) => {
+    const x = x0 + (i + .5) * c;
+    s += `<rect x="${x0 + i * c}" y="44" width="${c}" height="${H}" fill="${t === '…' ? '#fff' : '#eef7f0'}" stroke="${BLEU}" stroke-width="1.8"/>` + (t.includes('/') ? fracT(x, 68, ...t.split('/')) : texte(x, 44 + H / 2 + 6, t, t === '?' ? ROUGE : BLEU));
+  });
+  if (bas) s += texte(W / 2, 68 + H, bas, BLEU, 17);
+  return svg(W, 52 + H + (bas ? 24 : 0), s, `Schéma en barres : la barre entière vaut ${haut} et elle est partagée en ${cases.length} parts égales`);
+}
+const repete = (t, n) => n <= 9 ? Array(n).fill(t) : [t, t, t, '…', t];
+
+/* ---------- Bandes : chaque bande est une unité partagée en b parts ----------
+   colorie(bande, part) dit si la part est coloriée. */
+function bandes(nb, b, colorie, titre) {
+  const W = 360, h = 30, pas = 40; let s = '';
+  for (let j = 0; j < nb; j++) for (let i = 0; i < b; i++) s += `<rect x="${10 + i * (W - 20) / b}" y="${6 + j * pas}" width="${(W - 20) / b}" height="${h}" fill="${colorie(j, i) ? '#9fd0ae' : '#fff'}" stroke="${BLEU}" stroke-width="1.8"/>`;
+  return svg(W, nb * pas + 2, s, titre);
+}
+/* n parts coloriées à la suite */
+const bandesFraction = (n, b) => bandes(Math.ceil(n / b), b, (j, i) => j * b + i < n, `${Math.ceil(n / b)} bandes partagées chacune en ${b} parts égales, ${n} parts coloriées en tout`);
+/* a bandes partagées entre b personnes : la part d'une personne est coloriée */
+const bandesPartage = (a, b) => bandes(a, b, (j, i) => i === 0, `${a} bandes partagées chacune en ${b} parts égales, une part coloriée dans chaque bande`);
+function disques(n, b) {
+  const nb = Math.ceil(n / b), r = 50; let s = '';
+  for (let j = 0; j < nb; j++) {
+    const cx = 60 + j * 120, p = k => { const t = 2 * Math.PI * k / b - Math.PI / 2; return `${(cx + r * Math.cos(t)).toFixed(1)} ${(58 + r * Math.sin(t)).toFixed(1)}`; };
+    for (let i = 0; i < b; i++) s += `<path d="M${cx} 58L${p(i)}A${r} ${r} 0 0 1 ${p(i + 1)}z" fill="${j * b + i < n ? '#9fd0ae' : '#fff'}" stroke="${BLEU}" stroke-width="1.8"/>`;
+  }
+  return svg(nb * 120, 116, s, `${nb} disques partagés chacun en ${b} parts égales, ${n} parts coloriées en tout`);
+}
+/* La même longueur, partagée en a unités puis en b parts égales */
+function doubleBarre(a, b) {
+  const W = 440, L = W - 20; let s = '';
+  for (let i = 0; i < a; i++) s += `<rect x="${10 + i * L / a}" y="8" width="${L / a}" height="34" fill="#e6ecfa" stroke="${BLEU}" stroke-width="1.8"/>` + texte(10 + (i + .5) * L / a, 31, '1', BLEU, 17);
+  for (let i = 0; i < b; i++) s += `<rect x="${10 + i * L / b}" y="42" width="${L / b}" height="50" fill="${i ? '#fff' : '#9fd0ae'}" stroke="${BLEU}" stroke-width="1.8"/>` + fracT(10 + (i + .5) * L / b, 66, a, b);
+  return svg(W, 100, s, `Une barre de ${a} unités partagée en ${b} parts égales. Chaque part vaut ${a} sur ${b}.`);
+}
+
+/* ---------- Demi-droite graduée ----------
+   b : parts dans chaque unité ; u : nombre d'unités ; pts : [graduation, nom, fraction écrite ou non] ; chemin : trait vert de 0 à cette graduation. */
+const AXE = { W: 420, x0: 20, fin: 34 };
+const pasAxe = f => (AXE.W - AXE.x0 - AXE.fin) / (f.b * f.u);
+function axe({ b, u, pts = [], chemin = 0, curseur = null }) {
+  const p = pasAxe({ b, u }), x = i => AXE.x0 + i * p, y = 46;
+  let s = trait(x(0), y, AXE.W - 8, y) + `<path d="M${AXE.W - 4} ${y}l-11 -5v10z" fill="${BLEU}"/>`;
+  if (chemin) s += trait(x(0), y, x(chemin), y, VERT, 5);
+  for (let i = 0; i <= b * u; i++) { const e = i % b === 0; s += trait(x(i), y - (e ? 11 : 6), x(i), y + (e ? 11 : 6), BLEU, e ? 2.4 : 1.5); if (e) s += texte(x(i), y + 32, i / b, BLEU, 20); }
+  for (const [i, nom, montre] of pts) s += trait(x(i) - 5, y - 5, x(i) + 5, y + 5, ROUGE, 2.6) + trait(x(i) - 5, y + 5, x(i) + 5, y - 5, ROUGE, 2.6) + texte(x(i), y - 18, nom, ROUGE, 20, 'font-style="italic"') + (montre ? fracT(x(i), y + 32, i, b, ROUGE, 17) : '');
+  if (curseur !== null) s += `<g class="curseur">${trait(x(curseur) - 6, y - 6, x(curseur) + 6, y + 6, ORANGE, 3)}${trait(x(curseur) - 6, y + 6, x(curseur) + 6, y - 6, ORANGE, 3)}</g>`;
+  return svg(AXE.W, 100, s, `Demi-droite graduée de 0 à ${u}. Chaque unité est partagée en ${b} parts égales.${pts.map(t => ` Point ${t[1]} sur la graduation numéro ${t[0]} après 0.`).join('')}`);
+}
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options, figure }
+     « nombre »    a est un nombre entier ou décimal
+     « fraction »  a est écrit « 5/3 » ; toute fraction égale est acceptée, sauf si exact est vrai ;
+                   si mixte est vrai, la case du bas peut rester vide et la réponse peut être un entier
+     « placer »    a est le numéro de la graduation, f décrit la demi-droite
+     « choix »     a est l'une des options
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qf = (q, a, b, o = {}) => ({ type: 'fraction', q, a: `${a}/${b}`, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+const Qp = (q, f, a, o = {}) => ({ type: 'placer', q, f, a, ...o });
+const couple = s => { const [n, d = 1] = String(s).split('/').map(Number); return [n, d]; };
+const egales = (r, s) => { const [a, b] = couple(r), [c, d] = couple(s); return a * d === b * c; };
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', placer: 'Touche la demi-droite pour placer le point.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'placer') { const e = (t.erreurs || []).find(e => e[0] === +s); return +s === t.a ? { etat: 'juste' } : faux(e && e[1]); }
+  if (t.type === 'fraction') {
+    let [n, d] = s.split('/').map(x => x.replace(/[\s\u202f\u00a0]/g, ''));
+    if (!d && n && t.mixte) d = '1';
+    if (!n || !d) return { etat: 'avis', msg: 'Complète le numérateur et le dénominateur.' };
+    if (!/^\d+$/.test(n + d)) return { etat: 'avis', msg: 'Écris un nombre entier dans chaque case.' };
+    if (!+d) return { etat: 'avis', msg: 'Le dénominateur ne peut pas être égal à $0$.' };
+    const r = `${+n}/${+d}`;
+    if (r === t.a || !t.exact && egales(r, t.a)) return { etat: 'juste' };
+    const e = (t.erreurs || []).find(e => egales(e[0], r));
+    return faux(e && e[1]);
+  }
+  const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(cm|km|m|kg|g|L)$/i, '');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+  if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const fr = (a, b) => `‹${a}/${b}›`;
+const reponse = t => ({ choix: () => t.a, placer: () => `la graduation numéro $${t.a}$ après $0$`, fraction: () => t.mixte && couple(t.a)[1] === 1 ? `$${couple(t.a)[0]}$` : `$‹${t.a}›$`, nombre: () => `$${num(t.a)}$` })[t.type]();
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle     fractions utilisées, pour ne jamais redonner celles des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée
+   ===================================================================== */
+const OUI = 'Oui', NON = 'Non';
+const INVERSE = 'Tu as échangé le numérateur et le dénominateur.';
+
+/* ---------- 1. Lire une fraction ---------- */
+const MOTS = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];
+const PARTS = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième', 6: 'sixième', 7: 'septième', 8: 'huitième', 9: 'neuvième', 10: 'dixième', 11: 'onzième', 12: 'douzième', 15: 'quinzième', 20: 'vingtième' };
+const nomPart = (b, n = 1) => PARTS[b] + (n > 1 && b !== 3 ? 's' : '');
+const lettres = (a, b) => `${MOTS[a]} ${nomPart(b, a)}`;
+function exoLire(ex) {
+  const b = ex ? 4 : +pick(Object.keys(PARTS)), a = ex ? 7 : R(1, 20), versChiffres = ex || chance(.5);
+  if (a === b) return exoLire(ex);
+  const l = lettres(a, b), piege = b < 5 ? `Le mot « ${nomPart(b)} » correspond au dénominateur $${b}$.` : `Le mot « ${nomPart(b)} » vient du nombre $${b}$.`;
+  if (versChiffres) {
+    const fin = Qf(`Écris « ${l} » sous la forme d’une fraction.`, a, b, { exact: true, erreurs: [[`${b}/${a}`, INVERSE]], aide: 'Le numérateur est en haut. Le dénominateur est en bas.', pourquoi: `Il y a $${a}$ ${nomPart(b, a)}, donc la fraction est $${fr(a, b)}$.`, defaut: 'Le premier mot donne le numérateur. Le deuxième mot donne le dénominateur.' });
+    return {
+      cle: [`${a}/${b}`], enonce: `<p>Écris en chiffres la fraction « ${l} ».</p>`,
+      etapes: [Qn('Quel est le numérateur ?', a, { erreurs: [[b, 'Ce nombre est le dénominateur.']], aide: 'Le numérateur dit combien de parts on prend. C’est le premier mot.', pourquoi: `On prend $${a}$ parts, donc le numérateur est $${a}$.`, defaut: 'Lis le premier mot.' }),
+        Qn('Quel est le dénominateur ?', b, { erreurs: [[a, 'Ce nombre est le numérateur.']], aide: 'Le dénominateur donne son nom à la part. C’est le deuxième mot.', pourquoi: piege, defaut: 'Lis le deuxième mot.' }), fin],
+      seul: [fin], copie: [`${maj(l)} s’écrit ${box(`$${fr(a, b)}$`)}`]
+    };
+  }
+  const autres = Object.keys(PARTS).map(Number).filter(d => d !== b);
+  const opts = [...new Set([l, PARTS[a] && MOTS[b] ? lettres(b, a) : lettres(a, pick(autres)), lettres(a, pick(autres)), lettres(a === 20 ? 19 : a + 1, b)])];
+  const fin = Qc(`Comment se lit la fraction $${fr(a, b)}$ ?`, l, shuffle(opts), { aide: 'On lit d’abord le numérateur, puis le nom de la part.', pourquoi: `Le numérateur est $${a}$. ${piege} On lit « ${l} ».`, defaut: 'Lis le nombre du haut, puis cherche le nom de la part avec le nombre du bas.' });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>Écris en toutes lettres la fraction $${fr(a, b)}$.</p>`,
+    etapes: [Qn('Combien de parts prend-on ?', a, { erreurs: [[b, 'Ce nombre est le dénominateur. Il dit en combien de parts on partage l’unité.']], aide: 'Le nombre de parts prises est le numérateur.', pourquoi: `Le numérateur est $${a}$.`, defaut: 'Regarde le nombre du haut.' }), fin],
+    seul: [fin], copie: [`$${fr(a, b)}$ se lit ${box(l)}`]
+  };
+}
+function exoFigure(ex) {
+  const rond = ex ? true : chance(.5), b = ex ? 6 : pick([3, 4, 5, 6, 8]), n = ex ? 11 : R(1, 3 * b - 1);
+  if (n % b === 0) return exoFigure(ex);
+  const nb = Math.ceil(n / b), quoi = rond ? 'disque' : 'bande', f = rond ? disques(n, b) : bandesFraction(n, b);
+  const fin = Qf('Quelle fraction de l’unité est coloriée ?', n, b, { erreurs: [[`${b}/${n}`, INVERSE], ...(nb > 1 ? [[`${n}/${nb * b}`, `L’unité est un seul ${quoi === 'disque' ? 'disque' : 'rectangle'}. Compte les parts d’une seule unité pour le dénominateur.`]] : []), ...(2 * n !== nb * b ? [[`${nb * b - n}/${b}`, 'Tu as compté les parts blanches.']] : [])], aide: 'Le dénominateur est le nombre de parts dans une unité. Le numérateur est le nombre de parts coloriées.', pourquoi: `Chaque part est un ${nomPart(b)} de l’unité et $${n}$ ${n > 1 ? 'parts sont coloriées' : 'part est coloriée'}, donc la fraction est $${fr(n, b)}$.${n > b ? ` On a colorié plus d’une unité.` : ''}`, defaut: 'Compte les parts d’une seule unité, puis les parts coloriées.' });
+  return {
+    cle: [`${n}/${b}`], enonce: `<p>L’unité est l’aire d’${rond ? 'un disque' : 'une bande'}. Quelle fraction de l’unité est coloriée ?</p>${f}`,
+    etapes: [Qn(`En combien de parts égales ${rond ? 'un disque est-il partagé' : 'une bande est-elle partagée'} ?`, b, { erreurs: nb > 1 ? [[nb * b, `Compte les parts d’${rond ? 'un seul disque' : 'une seule bande'}.`]] : [], aide: 'Compte toutes les parts d’une seule unité, les blanches aussi.', pourquoi: `L’unité est partagée en $${b}$ parts égales. Chaque part est un ${nomPart(b)}. Le dénominateur est $${b}$.`, defaut: 'Compte toutes les parts d’une seule unité.' }),
+      Qn('Combien de parts sont coloriées en tout ?', n, { aide: nb > 1 ? 'Compte les parts coloriées dans toutes les unités.' : 'Compte les parts vertes.', pourquoi: `Le numérateur est $${n}$.`, defaut: 'Compte encore une fois les parts vertes.' }), fin],
+    seul: [fin], copie: [`L’unité est partagée en $${b}$ parts égales.`, `Nombre de parts coloriées : $${n}$`, box(`La fraction est $${fr(n, b)}$.`)]
+  };
+}
+
+/* ---------- 2. La fraction est un quotient ---------- */
+const OBJETS = [['barres de céréales', 'barre de céréales'], ['tablettes de chocolat', 'tablette de chocolat'], ['barres de nougat', 'barre de nougat'], ['bandes de papier', 'bande de papier']];
+function exoPartager(ex) {
+  const a = ex ? 3 : R(2, 5), b = ex ? 4 : R(3, 8), [des, une] = ex ? OBJETS[0] : pick(OBJETS);
+  if (a % b === 0) return exoPartager(ex);
+  const mot = une.split(' ')[0];
+  const fin = Qf(`Quelle fraction d’une ${mot} chaque enfant reçoit-il ?`, a, b, { erreurs: [[`${b}/${a}`, `${INVERSE} On partage $${a}$ ${mot}s en $${b}$.`], [`1/${b}`, `C’est ce qu’il reçoit dans une seule ${mot}. Il y a $${a}$ ${mot}s.`], [`${a}/${a * b}`, `L’unité est une seule ${mot}, qui contient $${b}$ morceaux.`]], aide: `Chaque morceau est un ${nomPart(b)} de ${mot}.`, pourquoi: `Chaque enfant reçoit $${a}$ ${nomPart(b, a)} de ${mot}. On a partagé $${a}$ en $${b}$ parts égales : $${a} ÷ ${b} = ${fr(a, b)}$.`, defaut: `Partage $${a}$ en $${b}$ parts égales.` });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>On partage équitablement $${a}$ ${des} entre $${b}$ enfants. Quelle fraction d’une ${mot} chaque enfant reçoit-il ?</p>`,
+    etapes: [Qn(`On coupe chaque ${mot} en parts égales, une part pour chaque enfant. En combien de parts coupe-t-on chaque ${mot} ?`, b, { erreurs: [[a, `C’est le nombre de ${mot}s.`]], aide: `Il y a $${b}$ enfants.`, pourquoi: `Il faut une part par enfant, donc on coupe chaque ${mot} en $${b}$ parts égales. Chaque morceau est un ${nomPart(b)} de ${mot}.`, defaut: 'Compte les enfants.' }),
+      Qn(`Un enfant prend un morceau dans chaque ${mot}. Combien de morceaux a-t-il en tout ?${bandesPartage(a, b)}`, a, { erreurs: [[1, `Il prend un morceau dans chacune des $${a}$ ${mot}s.`], [a * b, 'C’est le nombre total de morceaux pour tous les enfants.']], aide: 'Compte les morceaux verts.', pourquoi: `Il y a $${a}$ ${mot}s, donc il a $${a}$ morceaux.`, defaut: 'Compte les morceaux verts.' }), fin],
+    seul: [fin], copie: [`$${a} ÷ ${b} = ${fr(a, b)}$`, box(`Chaque enfant reçoit $${fr(a, b)}$ de ${mot}.`)]
+  };
+}
+function exoDivision(ex) {
+  const b = ex ? 8 : R(3, 19), a = ex ? 5 : R(2, 30), type = ex ? 'f' : pick(['f', 'q', 'd']);
+  if (a % b === 0) return exoDivision(ex);
+  const F = `$${fr(a, b)}$`, D = `$${a} ÷ ${b}$`;
+  if (type === 'd') {
+    const fin = Qc(`Quelle division est égale à ${F} ?`, D, shuffle([D, `$${b} ÷ ${a}$`, `$${a * b} ÷ ${b}$`]), { aide: 'La barre de fraction remplace le signe de division.', pourquoi: `${F} est le quotient de $${a}$ par $${b}$ : $${fr(a, b)} = ${a} ÷ ${b}$.`, defaut: 'Le numérateur est écrit en premier dans la division.' });
+    return { cle: [`${a}/${b}`], enonce: `<p>Écris la fraction ${F} sous la forme d’une division.</p>`,
+      etapes: [Qn('Quel nombre partage-t-on ?', a, { erreurs: [[b, 'Ce nombre est le diviseur.']], aide: 'Le nombre que l’on partage est le dividende. C’est le numérateur de la fraction.', pourquoi: `Le numérateur est $${a}$, donc le dividende est $${a}$.`, defaut: 'Regarde le nombre du haut.' }), fin], seul: [fin], copie: [`$${fr(a, b)} = $ ${box(D)}`] };
+  }
+  const fin = Qf('Écris ce quotient sous la forme d’une fraction.', a, b, { erreurs: [[`${b}/${a}`, `${INVERSE} L’ordre compte dans une division.`]], aide: 'Le dividende devient le numérateur. Le diviseur devient le dénominateur.', pourquoi: `$${a} ÷ ${b} = ${fr(a, b)}$.`, defaut: 'Relis les deux nombres dans l’ordre.' });
+  return {
+    cle: [`${a}/${b}`], enonce: type === 'f' ? `<p>Écris le quotient ${D} sous la forme d’une fraction.</p>` : `<p>Écris le quotient de $${a}$ par $${b}$ sous la forme d’une fraction.</p>`,
+    etapes: [Qn('Quel est le dividende ?', a, { erreurs: [[b, 'Ce nombre est le diviseur.']], aide: 'Le dividende est le nombre que l’on partage. Il est donné en premier.', pourquoi: `On partage $${a}$. Le dividende $${a}$ sera le numérateur.`, defaut: 'Prends le premier nombre.' }),
+      Qn('Quel est le diviseur ?', b, { erreurs: [[a, 'Ce nombre est le dividende.']], aide: 'Le diviseur est le nombre par lequel on divise.', pourquoi: `On divise par $${b}$. Le diviseur $${b}$ sera le dénominateur.`, defaut: 'Prends le deuxième nombre.' }), fin],
+    seul: [fin], copie: [`$${a} ÷ ${b} = $ ${box(F)}`]
+  };
+}
+
+/* ---------- 3. Produits à trou ---------- */
+const trou = (b, a, avant) => avant ? `${b} * ? = ${a}` : `? * ${b} = ${a}`;
+const verifProduit = (a, b) => `Vérification : $${b} * ${fr(a, b)} = ${a}$`;
+function exoTrou(ex) {
+  const b = ex ? 6 : R(3, 15), a = ex ? 11 : R(2, 30), avant = ex ? true : chance(.6);
+  if (a % b === 0) return exoTrou(ex);
+  const e = trou(b, a, avant), D = `$${a} ÷ ${b}$`;
+  const fin = Qf('Quel est le nombre caché ? Écris-le sous la forme d’une fraction.', a, b, { erreurs: [[`${b}/${a}`, `${INVERSE} Le résultat du produit est $${a}$ : il va au numérateur.`]], aide: `Le nombre qui, multiplié par $${b}$, donne $${a}$ est le quotient de $${a}$ par $${b}$.`, pourquoi: `$${a} ÷ ${b} = ${fr(a, b)}$. Le nombre caché est $${fr(a, b)}$.`, defaut: `Le nombre caché est le quotient de $${a}$ par $${b}$.` });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>Trouve le nombre caché dans l’égalité $${e}$.</p>`,
+    etapes: [
+      Qc(`${barres({ haut: String(a), cases: repete('?', b) })}Quelle opération donne le nombre caché ?`, D, shuffle([D, `$${b} ÷ ${a}$`, `$${a} * ${b}$`]), { aide: `$${b}$ parts égales font $${a}$ en tout. On cherche la valeur d’une part.`, pourquoi: `Je partage $${a}$ en $${b}$ parts égales. Je calcule ${D}.`, defaut: `Le total est $${a}$. C’est lui que l’on partage.` }), fin,
+      Qn(`Vérifie. Combien vaut $${b} * ${fr(a, b)}$ ?`, a, { aide: `Dans l’égalité de départ, remplace le point d’interrogation par $${fr(a, b)}$.`, pourquoi: `$${b} * ${fr(a, b)} = ${a}$. L’égalité est vérifiée.`, defaut: 'Relis l’égalité de départ.' })],
+    seul: [fin], copie: [`$${e}$`, `$${a} ÷ ${b} = ${fr(a, b)}$`, box(`Le nombre caché est $${fr(a, b)}$.`), verifProduit(a, b)]
+  };
+}
+function exoDefinition(ex) {
+  const b = ex ? 9 : R(3, 20), a = ex ? 2 : R(2, 30), type = ex ? 'p' : pick(['p', 'n']);
+  if (a % b === 0 || b % a === 0 && !ex) return exoDefinition(ex);
+  const F = fr(a, b);
+  const phrase = Qn(`Complète la phrase : $${F}$ est le nombre qui, multiplié par ${type === 'p' ? `$${b}$, donne…` : `…, donne $${a}$.`}`, type === 'p' ? a : b, { erreurs: [[type === 'p' ? b : a, 'Relis la définition du quotient.']], aide: `$${F}$ est le quotient de $${a}$ par $${b}$.`, pourquoi: `$${F}$ est le nombre qui, multiplié par le dénominateur $${b}$, donne le numérateur $${a}$.`, defaut: 'La réponse est écrite dans la fraction.' });
+  if (type === 'p') {
+    const avant = ex ? true : chance(.5), e = avant ? `${b} * ${F}` : `${F} * ${b}`;
+    const fin = Qn(`Combien vaut $${e}$ ?`, a, { erreurs: [[a * b, 'Tu as multiplié le numérateur, mais il faut aussi tenir compte du dénominateur.'], [b, 'Ce nombre est le dénominateur.']], aide: 'Utilise la phrase que tu viens de compléter.', pourquoi: `On multiplie $${F}$ par son dénominateur, donc on obtient son numérateur : $${e} = ${a}$.`, defaut: `$${F}$ est le nombre qui, multiplié par $${b}$, donne…` });
+    return { cle: [`${a}/${b}`], enonce: `<p>Calcule $${e}$.</p>`, etapes: [phrase, fin], seul: [fin], copie: [`$${e} = $ ${box(`$${a}$`)}`] };
+  }
+  const fin = Qn(`Par quel nombre faut-il multiplier $${F}$ pour obtenir $${a}$ ?`, b, { erreurs: [[a, 'Ce nombre est le résultat du produit.']], aide: 'Utilise la phrase que tu viens de compléter.', pourquoi: `$${b} * ${F} = ${a}$, donc il faut multiplier par $${b}$.`, defaut: 'Regarde le dénominateur.' });
+  return { cle: [`${a}/${b}`], enonce: `<p>Par quel nombre faut-il multiplier $${F}$ pour obtenir $${a}$ ?</p>`, etapes: [phrase, fin], seul: [fin], copie: [`$${b} * ${F} = ${a}$`, box(`Il faut multiplier par $${b}$.`)] };
+}
+function exoEntierOuFraction(ex) {
+  const b = ex ? 4 : R(3, 9), entier = ex ? false : chance(.5), k = R(2, 10), a = ex ? 15 : entier ? b * k : R(b + 1, 10 * b), avant = ex ? true : chance(.6);
+  if (!entier && a % b === 0 || k === b) return exoEntierOuFraction(ex);
+  const e = trou(b, a, avant), q = Math.floor(a / b);
+  const fin = Qf('Quel est le nombre caché ? Si c’est un nombre entier, laisse la case du bas vide.', entier ? k : a, entier ? 1 : b, { mixte: true, erreurs: [[`${b}/${a}`, `${INVERSE} C’est $${a}$ que l’on partage.`], [`${a * b}/1`, 'Tu as multiplié. Le nombre caché est plus petit que le résultat du produit.'], [`${a - b}/1`, 'Tu as soustrait. L’égalité contient une multiplication.'], [`${q}/1`, `$${b} * ${q} = ${b * q}$. On n’obtient pas $${a}$.`], [`${q + 1}/1`, `$${b} * ${q + 1} = ${b * (q + 1)}$. On n’obtient pas $${a}$.`]].filter(x => !entier || !egales(x[0], `${k}/1`)), aide: entier ? `Cherche dans la table de $${b}$.` : `Le nombre caché est le quotient de $${a}$ par $${b}$.`, pourquoi: entier ? `$${b} * ${k} = ${a}$, donc le nombre caché est $${k}$.` : `Aucun nombre entier ne convient. Le nombre caché est le quotient $${a} ÷ ${b} = ${fr(a, b)}$.`, defaut: `Cherche d’abord dans la table de $${b}$.` });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>Trouve le nombre caché dans l’égalité $${e}$.</p>`,
+    etapes: [Qc(`Le nombre $${a}$ est-il dans la table de $${b}$ ?`, entier ? OUI : NON, [OUI, NON], { aide: `Récite la table de $${b}$ : $${b}$, $${2 * b}$, $${3 * b}$…`, pourquoi: entier ? `$${b} * ${k} = ${a}$. Le nombre caché est un nombre entier.` : `$${b} * ${q} = ${b * q}$ et $${b} * ${q + 1} = ${b * (q + 1)}$. Le nombre $${a}$ n’est pas dans la table, donc aucun nombre entier ne convient.`, defaut: `Récite la table de $${b}$ jusqu’à atteindre ou dépasser $${a}$.` }), fin],
+    seul: [fin], copie: entier ? [`$${e}$`, `$${a} ÷ ${b} = ${k}$`, box(`Le nombre caché est $${k}$.`)] : [`$${e}$`, `$${a} ÷ ${b} = ${fr(a, b)}$`, box(`Le nombre caché est $${fr(a, b)}$.`), verifProduit(a, b)]
+  };
+}
+
+/* ---------- 4. Écriture décimale ---------- */
+const poseFrac = (a, b, dec = 2) => division(a, b, dec);
+/* Nombre de chiffres après la virgule du quotient exact, ou null si la division ne s'arrête pas avant les millièmes. */
+const decimales = (a, b) => [0, 1, 2, 3].find(d => a * 10 ** d % b === 0) ?? null;
+function exoFractionEntiere(ex) {
+  const b = ex ? 6 : R(2, 9), k = ex ? 4 : R(2, 10), a = b * k, lire = ex ? true : chance(.5);
+  if (k === b) return exoFractionEntiere(ex);
+  if (lire) {
+    const fin = Qn(`À quel nombre entier la fraction $${fr(a, b)}$ est-elle égale ?`, k, { erreurs: [[a - b, 'Tu as soustrait. La barre de fraction est une division.'], [a * b, 'Tu as multiplié. La barre de fraction est une division.']], aide: `Cherche dans la table de $${b}$.`, pourquoi: `$${b} * ${k} = ${a}$, donc $${fr(a, b)} = ${k}$.`, defaut: `Quand tu multiplies ta réponse par $${b}$, tu dois obtenir $${a}$.` });
+    return { cle: [`${a}/${b}`], enonce: `<p>Écris la fraction $${fr(a, b)}$ sous la forme d’un nombre entier.</p>`,
+      etapes: [Qc('Quelle division faut-il faire ?', `$${a} ÷ ${b}$`, shuffle([`$${a} ÷ ${b}$`, `$${b} ÷ ${a}$`]), { aide: 'La barre de fraction remplace le signe de division.', pourquoi: `$${fr(a, b)}$ est le quotient de $${a}$ par $${b}$.`, defaut: 'On divise le numérateur par le dénominateur.' }), fin], seul: [fin], copie: [`$${fr(a, b)} = ${a} ÷ ${b}$`, `$${fr(a, b)} = $ ${box(`$${k}$`)}`] };
+  }
+  const fin = Qn(`Quel est le numérateur caché dans l’égalité $${k} = ${fr('?', b)}$ ?`, a, { erreurs: [[k, `$${fr(k, b)}$ n’est pas égal à $${k}$. Il faut que la division donne $${k}$.`], [k + b, 'Tu as ajouté. Il faut une multiplication.']], aide: `Quel nombre faut-il diviser par $${b}$ pour obtenir $${k}$ ?`, pourquoi: `$${k} * ${b} = ${a}$, donc $${a} ÷ ${b} = ${k}$ et $${k} = ${fr(a, b)}$.`, defaut: `Quand tu divises ta réponse par $${b}$, tu dois obtenir $${k}$.` });
+  return { cle: [`${a}/${b}`], enonce: `<p>Complète l’égalité $${k} = ${fr('?', b)}$.</p>`,
+    etapes: [Qn(`Dans une unité, combien y a-t-il de ${nomPart(b, 2)} ?`, b, { aide: `Une unité est partagée en ${nomPart(b, 2)}.`, pourquoi: `$1 = ${fr(b, b)}$. Dans une unité, il y a $${b}$ ${nomPart(b, 2)}.`, defaut: 'Regarde le dénominateur.' }), fin], seul: [fin], copie: [`$${k} * ${b} = ${a}$`, `$${k} = $ ${box(`$${fr(a, b)}$`)}`] };
+}
+function exoDecimale(ex) {
+  const b = ex ? 4 : pick([2, 4, 5, 5, 8]), a = ex ? 11 : R(1, b === 8 ? 15 : 39), d = decimales(a, b);
+  if (!d) return exoDecimale(ex);
+  const v = a / b, q = Math.floor(v), r = a - b * q, D = poseFrac(a, b, d);
+  const fin = Qn(`Quelle est l’écriture décimale de $${fr(a, b)}$ ?`, v, { erreurs: [[+num(v).replace(',', ''), 'Tu as oublié la virgule au quotient.'], [+`${a}.${b}`, 'La barre de fraction n’est pas une virgule. C’est une division.'], [q, 'La division n’est pas terminée. Il y a un reste.']].filter(e => e[0] !== v), aide: `Termine la division posée de $${a}$ par $${b}$ sur ton cahier.`, pourquoi: `${poser(D)}Le reste est $0$, donc $${fr(a, b)} = ${num(v)}$.`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>Donne l’écriture décimale de la fraction $${fr(a, b)}$.</p>`,
+    etapes: [Qc('Quelle division faut-il poser ?', `$${a} ÷ ${b}$`, shuffle([`$${a} ÷ ${b}$`, `$${b} ÷ ${a}$`]), { aide: 'On divise le numérateur par le dénominateur.', pourquoi: `$${fr(a, b)} = ${a} ÷ ${b}$. Je pose cette division.`, defaut: 'Le numérateur est le dividende.' }),
+      Qn(`En $${a}$, combien de fois $${b}$ ?`, q, { aide: `Cherche dans la table de $${b}$. Si le nombre est plus petit que $${b}$, la réponse est $0$.`, pourquoi: `$${q} * ${b} = ${q * b}$ et $${q + 1} * ${b} = ${(q + 1) * b}$. J’écris $${q}$ au quotient et il reste $${r}$.`, defaut: `Cherche le plus grand multiple de $${b}$ qui ne dépasse pas $${a}$.` }),
+      Qn(`Il reste $${r}$. J’écris la virgule au quotient et j’ajoute un zéro à droite du reste. Quel nombre faut-il maintenant diviser par $${b}$ ?`, r * 10, { erreurs: [[r, 'N’oublie pas d’ajouter le zéro.']], aide: `$${r}$ unités, c’est combien de dixièmes ?`, pourquoi: `$${r}$ ${r > 1 ? 'unités font' : 'unité fait'} $${r * 10}$ dixièmes. Je continue la division avec $${r * 10}$.`, defaut: `Écris $${r}$, puis un zéro à sa droite.` }), fin],
+    seul: [fin], copie: [poser(D), `$${fr(a, b)} = $ ${box(`$${num(v)}$`)}`]
+  };
+}
+function exoArret(ex) {
+  const fini = ex ? false : chance(.35), b = ex ? 6 : fini ? pick([4, 5, 2]) : pick([3, 3, 6, 9, 9]), a = ex ? 5 : R(1, 29), D = poseFrac(a, b);
+  if (a % b === 0 || fini !== [1, 2].includes(decimales(a, b))) return exoArret(ex);
+  const v = D.quotient, F = fr(a, b), ega = `$${F} = ${num(v)}$`, app = `$${F} ≈ ${num(v)}$`;
+  const q1 = Qn(`Pose la division de $${a}$ par $${b}$ et arrête-toi aux centièmes si elle n’est pas terminée. Quel quotient obtiens-tu ?`, v, { erreurs: [[fix(v + .01), 'On ne demande pas d’arrondir. Garde le chiffre que donne la division.']], aide: 'Ajoute des zéros après la virgule du dividende pour continuer.', pourquoi: `${poser(D)}Le quotient obtenu est $${num(v)}$.`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' });
+  const q3 = Qc('Quelle écriture est correcte ?', fini ? ega : app, [ega, app], { aide: 'Le signe $=$ est réservé aux valeurs exactes. Le signe $≈$ veut dire « environ égal à ».', pourquoi: fini ? `Le reste est $0$, donc $${num(v)}$ est la valeur exacte du quotient : ${ega}.` : `La division ne s’arrête pas, donc $${num(v)}$ est seulement une valeur approchée : ${app}. La valeur exacte est la fraction $${F}$.`, defaut: 'Regarde si la division s’est arrêtée.' });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>La fraction $${F}$ est-elle égale à un nombre décimal ? Pose la division pour le savoir.</p>`,
+    etapes: [q1, Qn('Quel est le dernier reste ?', D.reste, { aide: 'C’est le résultat de la dernière soustraction.', pourquoi: D.reste ? `Le dernier reste est $${D.reste}$. Le reste d’avant était aussi $${D.reste}$.` : 'Le dernier reste est $0$.', defaut: 'Refais la dernière soustraction.' }),
+      Qc('La division s’arrête-t-elle ?', fini ? OUI : NON, [OUI, NON], { aide: 'La division s’arrête quand le reste est $0$. Si le même reste revient sans cesse, elle ne s’arrête jamais.', pourquoi: fini ? 'Le reste est $0$. La division s’arrête.' : `Il reste toujours $${D.reste}$. On recommence sans cesse le même calcul, donc la division ne s’arrête jamais.`, defaut: 'Regarde les deux derniers restes.' }), q3],
+    seul: [q1, q3], copie: fini ? [poser(D), 'Le reste est $0$.', box(ega)] : [poser(D), 'La division ne s’arrête pas.', box(app), `La valeur exacte est $${F}$.`]
+  };
+}
+
+/* ---------- 5. Demi-droite graduée ---------- */
+const demiDroite = () => { const b = pick([2, 3, 4, 5, 6, 7, 8]), u = b > 5 ? 2 : 3; return { b, u, i: R(1, b * u - 1), nom: pick(['A', 'B', 'E', 'M', 'P']) }; };
+function exoAbscisse(ex) {
+  const { b, u, i, nom } = ex ? { b: 4, u: 3, i: 5, nom: 'A' } : demiDroite();
+  if (i % b === 0) return exoAbscisse(ex);
+  const fin = Qf(`Quelle est l’abscisse du point $${nom}$ ?`, i, b, { erreurs: [[`${b}/${i}`, INVERSE], [`${i}/${b * u}`, 'Compte les parts d’une seule unité pour trouver le dénominateur.'], [`${i}/${b + 1}`, 'Compte les intervalles entre $0$ et $1$, et non les traits.'], [`${i + 1}/${b}`, 'Compte les intervalles depuis $0$, et non les traits.'], [`${i % b}/${b}`, 'Compte les parts à partir de $0$.']].filter(e => !egales(e[0], `${i}/${b}`)), aide: 'Le dénominateur est le nombre de parts dans une unité. Le numérateur est le nombre de parts depuis $0$.', pourquoi: `Je compte $${i}$ ${nomPart(b, i)} depuis $0$. L’abscisse de $${nom}$ est $${fr(i, b)}$.${axe({ b, u, pts: [[i, nom, true]], chemin: i })}`, defaut: 'Compte les parts de $0$ à $1$, puis les parts de $0$ jusqu’au point.' });
+  return {
+    cle: [`${i}/${b}`], enonce: `<p>Lis l’abscisse du point $${nom}$ sur la demi-droite graduée. Donne-la sous la forme d’une fraction.</p>${axe({ b, u, pts: [[i, nom]] })}`,
+    etapes: [Qn('En combien de parts égales chaque unité est-elle partagée ?', b, { erreurs: [[b + 1, 'Tu as compté les traits. Compte les intervalles entre $0$ et $1$.'], [b - 1, 'Tu as compté les petits traits. Compte les intervalles entre $0$ et $1$.'], [b * u, 'Compte seulement les parts entre $0$ et $1$.']], aide: 'Compte les intervalles entre $0$ et $1$, et non les traits.', pourquoi: `Il y a $${b}$ parts égales entre $0$ et $1$. Chaque part vaut un ${nomPart(b)}.`, defaut: 'Compte les intervalles entre $0$ et $1$.' }),
+      Qn(`Combien de parts y a-t-il entre $0$ et le point $${nom}$ ?`, i, { erreurs: [[i + 1, 'Tu as compté le trait du $0$. Compte les intervalles.'], ...(i > b ? [[i % b, 'Compte les parts à partir de $0$.']] : [])], aide: `Pars de $0$ et compte les intervalles un par un.${i > b ? ` De $0$ à $1$, il y en a déjà $${b}$.` : ''}`, pourquoi: `Il y a $${i}$ ${i > 1 ? 'parts' : 'part'} entre $0$ et $${nom}$.`, defaut: 'Recommence en partant de $0$.' }), fin],
+    seul: [fin], copie: [`Une unité contient $${b}$ parts égales.`, `De $0$ à $${nom}$, je compte $${i}$ ${i > 1 ? 'parts' : 'part'}.`, box(`L’abscisse de $${nom}$ est $${fr(i, b)}$.`)]
+  };
+}
+function exoPlacer(ex) {
+  const { b, u, i, nom } = ex ? { b: 6, u: 2, i: 7, nom: 'M' } : demiDroite();
+  if (i % b === 0) return exoPlacer(ex);
+  const F = fr(i, b), fin = Qp(`Place le point $${nom}$ d’abscisse $${F}$.`, { b, u, nom }, i, { erreurs: [[i + 1, 'Tu es une part trop loin. Le trait du $0$ ne compte pas.'], [i - 1, 'Il manque une part.'], ...(i <= u ? [[i * b, `Le numérateur $${i}$ est un nombre de parts, et non d’unités.`]] : [])], aide: `Pars de $0$ et avance de $${i}$ ${i > 1 ? 'parts' : 'part'}.`, pourquoi: `Je pars de $0$ et j’avance de $${i}$ ${nomPart(b, i)}.${axe({ b, u, pts: [[i, nom, true]], chemin: i })}`, defaut: `Pars de $0$ et compte $${i}$ ${i > 1 ? 'intervalles' : 'intervalle'}.` });
+  return {
+    cle: [`${i}/${b}`], enonce: `<p>Place le point $${nom}$ d’abscisse $${F}$ sur la demi-droite graduée.</p>`,
+    etapes: [Qn('En combien de parts égales faut-il partager chaque unité ?', b, { erreurs: [[i, 'Ce nombre est le numérateur.']], aide: 'Regarde le dénominateur de la fraction.', pourquoi: `Le dénominateur est $${b}$, donc je partage chaque unité en $${b}$ parts égales.`, defaut: 'Regarde le nombre du bas.' }),
+      Qn('De combien de parts faut-il avancer depuis $0$ ?', i, { erreurs: [[b, 'Ce nombre est le dénominateur.']], aide: 'Regarde le numérateur de la fraction.', pourquoi: `Le numérateur est $${i}$, donc j’avance de $${i}$ ${i > 1 ? 'parts' : 'part'}.`, defaut: 'Regarde le nombre du haut.' }), fin],
+    seul: [fin], copie: [`Je partage chaque unité en $${b}$ parts égales.`, `J’avance de $${i}$ ${i > 1 ? 'parts' : 'part'} depuis $0$.`, axe({ b, u, pts: [[i, nom, true]], chemin: i })]
+  };
+}
+
+/* ---------- 6. Problèmes ---------- */
+/* Chaque situation : énoncé, question, unité, début de la réponse, valeur de b imposée. */
+const MESURES = { m: 'mètres', cm: 'centimètres', km: 'kilomètres', kg: 'kilogrammes', L: 'litres' };
+const SITUATIONS = [
+  { s: (a, b) => `Un ruban de $${a}$ m est coupé en $${b}$ morceaux de même longueur.`, q: 'Quelle est la longueur d’un morceau ?', u: 'm', fin: 'Un morceau mesure' },
+  { s: (a, b) => `On verse $${a}$ L de jus de pomme dans $${b}$ carafes. Chaque carafe reçoit la même quantité.`, q: 'Quelle quantité de jus y a-t-il dans une carafe ?', u: 'L', fin: 'Une carafe contient', max: 2 },
+  { s: (a, b) => `On répartit $${a}$ kg de farine dans $${b}$ sacs. Les sacs ont tous la même masse.`, q: 'Quelle est la masse d’un sac ?', u: 'kg', fin: 'Un sac pèse' },
+  { s: (a, b) => `En $${b}$ tours de lac, une cycliste parcourt $${a}$ km.`, q: 'Quelle est la longueur d’un tour ?', u: 'km', fin: 'Un tour mesure' },
+  { s: a => `Un carré a un périmètre de $${a}$ cm.`, q: 'Quelle est la longueur d’un côté ?', u: 'cm', fin: 'Un côté mesure', b: 4, note: 'Les $4$ côtés d’un carré ont la même longueur.' },
+  { s: a => `Un triangle équilatéral a un périmètre de $${a}$ cm.`, q: 'Quelle est la longueur d’un côté ?', u: 'cm', fin: 'Un côté mesure', b: 3, note: 'Les $3$ côtés d’un triangle équilatéral ont la même longueur.' }];
+function situation(valeurs) {
+  for (;;) {
+    const S = pick(SITUATIONS), b = S.b || pick(valeurs), a = R(2, 29);
+    if (valeurs.includes(b) && a % b && a / b < (S.max || 9)) return { S, a, b };
+  }
+}
+const etapeCalcul = (S, a, b) => Qc('Quel calcul faut-il faire ?', `$${a} ÷ ${b}$`, shuffle([`$${a} ÷ ${b}$`, `$${b} ÷ ${a}$`, `$${a} * ${b}$`]), { aide: `${S.note ? S.note + ' ' : ''}Cherche la quantité à partager et le nombre de parts égales.`, pourquoi: `${S.note ? S.note + ' ' : ''}Je partage $${a}$ ${S.u} en $${b}$ parts égales.${barres({ haut: `${a} ${S.u}`, cases: repete('?', b) })}`, defaut: 'On divise la quantité que l’on partage par le nombre de parts.' });
+const etapeExacte = (S, a, b) => Qf(`${S.q} Donne la valeur exacte, en ${MESURES[S.u]}, sous la forme d’une fraction.`, a, b, { erreurs: [[`${b}/${a}`, `${INVERSE} C’est $${a}$ ${S.u} que l’on partage.`]], aide: 'Un quotient peut s’écrire sous la forme d’une fraction. Il est inutile de poser la division.', pourquoi: `$${a} ÷ ${b} = ${fr(a, b)}$. ${S.fin} $${fr(a, b)}$ ${S.u}.`, defaut: 'La quantité que l’on partage est au numérateur.' });
+function exoProbleme(ex) {
+  const { S, a, b } = ex ? { S: SITUATIONS[0], a: 8, b: 5 } : situation([3, 4, 5, 6, 7, 8, 9]), fin = etapeExacte(S, a, b);
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>${S.s(a, b)} ${S.q} Donne la valeur exacte sous la forme d’une fraction.</p>`,
+    etapes: [etapeCalcul(S, a, b), fin, Qn(`Vérifie. Combien vaut $${b} * ${fr(a, b)}$ ?`, a, { aide: `$${fr(a, b)}$ est le nombre qui, multiplié par $${b}$, donne…`, pourquoi: `$${b} * ${fr(a, b)} = ${a}$. Avec $${b}$ parts, je retrouve bien $${a}$ ${S.u}.`, defaut: 'On doit retrouver la quantité de départ.' })],
+    seul: [fin], copie: [`$${a} ÷ ${b} = ${fr(a, b)}$`, box(`${S.fin} $${fr(a, b)}$ ${S.u}.`)]
+  };
+}
+function exoExacteApprochee(ex) {
+  const fini = ex ? false : chance(.35), { S, a, b } = ex ? { S: SITUATIONS[2], a: 14, b: 3 } : situation(fini ? [4, 5] : [3, 6, 7, 9]);
+  if (!fini && [0, 1, 2].includes(decimales(a, b))) return exoExacteApprochee(ex);
+  const F = fr(a, b), D = poseFrac(a, b), v = D.quotient, exacte = etapeExacte(S, a, b);
+  const arr = Math.round(a / b * 10) / 10, bas = Math.floor(a / b * 10) / 10, c = Math.floor(a / b * 100) % 10;
+  const dec = fini ? Qn(`Donne cette valeur sous la forme d’un nombre décimal, en ${MESURES[S.u]}.`, v, { aide: `Pose la division de $${a}$ par $${b}$.`, pourquoi: `${poser(D)}La division s’arrête, donc $${F} = ${num(v)}$.`, defaut: 'Vérifie chaque soustraction et la place de la virgule.' })
+    : Qn(`Donne l’arrondi au dixième de cette valeur, en ${MESURES[S.u]}.`, arr, { erreurs: [[v, 'Garde un seul chiffre après la virgule.'], [fix(c >= 5 ? bas : bas + .1), `Le chiffre des centièmes est $${c}$. Relis la règle des arrondis.`]], aide: 'Pose la division jusqu’aux centièmes. Si le chiffre des centièmes est 0, 1, 2, 3 ou 4, on garde le chiffre des dixièmes. Sinon, on lui ajoute 1.', pourquoi: `${poser(D)}Le chiffre des centièmes est $${c}$, donc $${F} ≈ ${num(arr)}$.`, defaut: 'Pose la division jusqu’aux centièmes, puis regarde le chiffre des centièmes.' });
+  return {
+    cle: [`${a}/${b}`], enonce: `<p>${S.s(a, b)} ${S.q} Donne la valeur exacte sous la forme d’une fraction, puis ${fini ? 'sous la forme d’un nombre décimal' : 'son arrondi au dixième'}.</p>`,
+    etapes: [etapeCalcul(S, a, b), exacte, dec], seul: [exacte, dec],
+    copie: fini ? [`$${a} ÷ ${b} = ${F}$`, poser(D), `$${F} = ${num(v)}$`, box(`${S.fin} $${num(v)}$ ${S.u}.`)] : [`$${a} ÷ ${b} = ${F}$`, box(`${S.fin} exactement $${F}$ ${S.u}.`), poser(D), `$${F} ≈ ${num(arr)}$`, box(`${S.fin} environ $${num(arr)}$ ${S.u}.`)]
+  };
+}
+
+/* =====================================================================
+   5. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => /^<svg/.test(l) ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'lire', onglet: 'Lire une fraction', titre: 'Lire et écrire une fraction', desc: 'Revoir le numérateur et le dénominateur, lire une fraction, reconnaître la fraction d’une unité.',
+    retenir: 'Le dénominateur dit en combien de parts égales on partage l’unité. Le numérateur dit combien de parts on prend.',
+    niveaux: ['Des mots aux chiffres', 'Une unité partagée'], gen: (n, ex) => [exoLire, exoFigure][n - 1](ex),
+    cours: () => cadre('Vocabulaire', '<p>Dans la fraction $‹4/7›$ :</p><ul><li>$4$ est le <strong>numérateur</strong>. On prend $4$ parts.</li><li>$7$ est le <strong>dénominateur</strong>. On partage l’unité en $7$ parts égales.</li></ul><p>On lit « quatre septièmes ».</p>') +
+      '<p>L’unité est l’aire de la bande.</p>' + bandesFraction(4, 7) +
+      cadre('Lire une fraction', '<p>On lit le numérateur, puis le dénominateur avec la terminaison « ième ». Il y a trois exceptions.</p><div class="defile"><table><tr><th>Dénominateur</th><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><th>On lit</th><td>demi</td><td>tiers</td><td>quart</td></tr></table></div>') +
+      seyes('Exemples', ['$‹3/2›$ se lit « trois demis ».', '$‹2/3›$ se lit « deux tiers ».', '$‹3/4›$ se lit « trois quarts ».', '$‹6/11›$ se lit « six onzièmes ».']) +
+      '<p>On peut prendre plus de parts qu’il n’y en a dans une unité. L’unité est ici l’aire d’un disque.</p>' + disques(7, 5) +
+      '<p>Un disque est partagé en $5$ parts égales et $7$ parts sont coloriées. On a colorié $‹7/5›$ de l’unité.</p>' +
+      attention('Pour trouver le dénominateur, je compte les parts d’une seule unité. Dans les deux disques, il y a $10$ parts, mais le dénominateur est $5$.') },
+  { id: 'quot', onglet: 'Le quotient', titre: 'La fraction est un quotient', desc: 'Comprendre pourquoi 3 ÷ 4 est égal à trois quarts et passer de la division à la fraction.',
+    retenir: '$a ÷ b = ‹a/b›$. Le dividende est le numérateur. Le diviseur est le dénominateur.',
+    niveaux: ['Partager plusieurs unités', 'De la division à la fraction'], gen: (n, ex) => [exoPartager, exoDivision][n - 1](ex),
+    cours: () => '<p>On partage équitablement $2$ tablettes de chocolat entre $3$ enfants. Je coupe chaque tablette en $3$ parts égales. Chaque enfant prend une part dans chaque tablette.</p>' + bandesPartage(2, 3) +
+      '<p>Chaque enfant reçoit $2$ parts. Chaque part est un tiers de tablette. Il reçoit donc $‹2/3›$ de tablette.</p>' +
+      seyes('Exemple 1', ['$2 ÷ 3 = ‹2/3›$', box('Chaque enfant reçoit $‹2/3›$ de tablette.')]) +
+      cadre('Propriété', '<p>Une fraction est le résultat exact d’une division. Si $a$ et $b$ sont deux nombres entiers et si $b$ n’est pas égal à $0$, alors :</p><p>$a ÷ b = ‹a/b›$</p><p>On dit que $‹a/b›$ est le <strong>quotient</strong> de $a$ par $b$.</p>') +
+      '<p>On peut aussi le voir avec une seule barre. Je partage une barre de $5$ unités en $3$ parts égales. Chaque part vaut $5 ÷ 3$, c’est-à-dire $‹5/3›$.</p>' + doubleBarre(5, 3) +
+      seyes('Exemple 2', ['Le quotient de $12$ par $7$ est $‹12/7›$.', '$1 ÷ 9 = ‹1/9›$']) +
+      attention('L’ordre compte. $2 ÷ 3 = ‹2/3›$, mais $3 ÷ 2 = ‹3/2›$. On ne peut pas diviser par $0$, donc le dénominateur n’est jamais $0$.') },
+  { id: 'trou', onglet: 'Produits à trou', titre: 'Compléter un produit à trou', desc: 'Trouver le nombre caché dans une égalité comme 3 × ? = 5, même quand aucun entier ne convient.',
+    retenir: '$‹a/b›$ est le nombre qui, multiplié par $b$, donne $a$. On a donc $b * ‹a/b› = a$.',
+    niveaux: ['Trouver la fraction cachée', 'Multiplier par le dénominateur', 'Entier ou fraction ?'], gen: (n, ex) => [exoTrou, exoDefinition, exoEntierOuFraction][n - 1](ex),
+    cours: () => '<p>Je cherche le nombre caché dans l’égalité $3 * ? = 5$.</p>' + barres({ haut: '5', cases: repete('?', 3) }) +
+      '<p>$3 * 1 = 3$ et $3 * 2 = 6$. Aucun nombre entier ne convient. Le nombre caché est la valeur d’une part quand on partage $5$ en $3$ parts égales. C’est le quotient de $5$ par $3$.</p>' +
+      seyes('Exemple 1', ['$3 * ? = 5$', '$5 ÷ 3 = ‹5/3›$', box('Le nombre caché est $‹5/3›$.'), 'Vérification : $3 * ‹5/3› = 5$']) +
+      cadre('Définition', '<p>Le quotient de $a$ par $b$ est le nombre qui, multiplié par $b$, donne $a$.</p><p>$b * ‹a/b› = a$</p>') +
+      seyes('Exemple 2', ['$8 * ‹5/8› = 5$', '$‹12/7› * 7 = 12$', 'Il faut multiplier $‹6/5›$ par $5$ pour obtenir $6$.']) +
+      cadre('Méthode', liste(['Je cherche le nombre caché dans la table de multiplication.', 'Si un nombre entier convient, je l’écris.', 'Sinon, j’écris le quotient sous la forme d’une fraction.', 'Je vérifie avec la multiplication.'])) +
+      cadre('Bilan : les différents sens de $‹7/5›$', '<ul><li>C’est $7$ parts quand on partage l’unité en $5$ parts égales.</li><li>C’est $7$ fois un cinquième.</li><li>C’est le quotient de $7$ par $5$ : $‹7/5› = 7 ÷ 5$.</li><li>C’est le nombre qui, multiplié par $5$, donne $7$ : $5 * ‹7/5› = 7$.</li></ul>') +
+      attention('Le résultat du produit est toujours au numérateur. Pour $3 * ? = 5$, la réponse est $‹5/3›$ et non $‹3/5›$.') },
+  { id: 'deci', onglet: 'Écriture décimale', titre: 'Donner l’écriture décimale d’une fraction', desc: 'Reconnaître une fraction égale à un entier, poser la division, distinguer valeur exacte et valeur approchée.',
+    retenir: 'Je divise le numérateur par le dénominateur. Si la division ne s’arrête pas, la fraction est la seule écriture exacte et j’utilise le signe $≈$ pour une valeur approchée.',
+    niveaux: ['Un nombre entier', 'Un nombre décimal', 'Exacte ou approchée ?'], gen: (n, ex) => [exoFractionEntiere, exoDecimale, exoArret][n - 1](ex),
+    cours: () => cadre('Méthode', '<p>Pour trouver l’écriture décimale d’une fraction, je divise le numérateur par le dénominateur. Il y a trois cas.</p>') +
+      '<p><strong>Premier cas.</strong> Le quotient est un nombre entier.</p>' + seyes('Exemple 1', ['$‹18/3› = 18 ÷ 3$', `$‹18/3› = $ ${box('$6$')}`]) +
+      '<p>Tout nombre entier peut s’écrire sous la forme d’une fraction. Par exemple, $6 = ‹6/1› = ‹12/2› = ‹18/3›$.</p>' +
+      '<p><strong>Deuxième cas.</strong> La division s’arrête. Le quotient est un nombre décimal.</p>' + seyes('Exemple 2', [poser(division(13, 4, 2)), `$‹13/4› = $ ${box('$3,25$')}`]) +
+      '<p><strong>Troisième cas.</strong> La division ne s’arrête jamais. La fraction n’est pas un nombre décimal.</p>' + seyes('Exemple 3', [poser(division(2, 3, 2)), 'Il reste toujours $2$.', box('$‹2/3› ≈ 0,66$')]) +
+      '<p>Dans l’exemple 3, $‹2/3›$ est la valeur exacte et $0,66$ est une valeur approchée.</p>' +
+      cadre('À connaître par cœur', '<div class="defile"><table><tr><th>Fraction</th><td>$‹1/2›$</td><td>$‹1/4›$</td><td>$‹3/4›$</td><td>$‹1/5›$</td><td>$‹1/10›$</td></tr><tr><th>Écriture décimale</th><td>$0,5$</td><td>$0,25$</td><td>$0,75$</td><td>$0,2$</td><td>$0,1$</td></tr></table></div>') +
+      attention('La barre de fraction n’est pas une virgule. $‹13/4›$ n’est pas égal à $13,4$.') },
+  { id: 'axe', onglet: 'Demi-droite graduée', titre: 'Utiliser une demi-droite graduée', desc: 'Lire l’abscisse d’un point et placer une fraction en comptant les parts depuis 0.',
+    retenir: 'Le dénominateur dit en combien de parts égales on partage chaque unité. Le numérateur dit de combien de parts on avance depuis $0$.',
+    niveaux: ['Lire une abscisse', 'Placer un point'], gen: (n, ex) => [exoAbscisse, exoPlacer][n - 1](ex),
+    cours: () => cadre('Définition', '<p>Sur une demi-droite graduée, chaque point est repéré par un nombre. Ce nombre est l’<strong>abscisse</strong> du point.</p>') +
+      cadre('Méthode', liste(['Je partage chaque unité en parts égales. Le dénominateur donne le nombre de parts.', 'Je pars de $0$ et j’avance. Le numérateur donne le nombre de parts.'])) +
+      '<p>Je place le point $A$ d’abscisse $‹5/3›$.</p>' + axe({ b: 3, u: 3, pts: [[5, 'A', true]], chemin: 5 }) +
+      seyes('Exemple', ['Je partage chaque unité en $3$ parts égales.', 'J’avance de $5$ parts depuis $0$.', box('$A$ a pour abscisse $‹5/3›$.')]) +
+      '<p>Si je reporte $3$ fois la longueur $‹5/3›$ à partir de $0$, j’arrive à $5$. On retrouve l’égalité $3 * ‹5/3› = 5$.</p>' +
+      attention('Je compte les intervalles et non les traits. Entre $0$ et $1$, il y a ici $2$ petits traits, mais $3$ parts.') },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes de partage', desc: 'Donner la valeur exacte d’une part avec une fraction, puis une valeur approchée si on en a besoin.',
+    retenir: 'La fraction donne la valeur exacte d’une part. Pour mesurer ou pour comparer avec un objet réel, je calcule ensuite une valeur décimale, exacte ou approchée.',
+    niveaux: ['La valeur exacte', 'Exacte, puis décimale'], gen: (n, ex) => [exoProbleme, exoExacteApprochee][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je cherche la quantité que l’on partage et le nombre de parts égales.', 'J’écris la division, puis le quotient sous la forme d’une fraction. C’est la valeur exacte.', 'Si on me le demande, je pose la division pour donner une valeur décimale.', 'Je réponds par une phrase, avec l’unité.'])) +
+      '<p>On répartit $11$ kg de terreau dans $9$ pots. Chaque pot reçoit la même masse. Quelle masse de terreau y a-t-il dans un pot ?</p>' + barres({ haut: '11 kg', cases: repete('?', 9) }) +
+      seyes('Exemple', ['$11 ÷ 9 = ‹11/9›$', box('Il y a exactement $‹11/9›$ kg dans un pot.'), poser(division(11, 9, 2)), '$‹11/9› ≈ 1,2$', box('Il y a environ $1,2$ kg dans un pot.')]) +
+      attention('On n’écrit pas $‹11/9› = 1,2$, car la division ne s’arrête pas. $9 * 1,2 = 10,8$, et non $11$.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const DS = {
+  A: [
+    { titre: 'Lire et écrire', intro: '', qs: [
+      pt(1, Qf('Écris en chiffres la fraction « neuf huitièmes ».', 9, 8, { exact: true }), [box('$‹9/8›$')]),
+      pt(1, Qc('Comment se lit la fraction $‹4/3›$ ?', 'quatre tiers', ['quatre troisièmes', 'trois quarts', 'quatre tiers']), [box('On lit « quatre tiers ».')]),
+      pt(1, Qf('L’unité est l’aire d’une bande. Quelle fraction de l’unité est coloriée ?', 10, 7, { figure: bandesFraction(10, 7) }), ['Une bande est partagée en $7$ parts égales et $10$ parts sont coloriées.', box('La fraction est $‹10/7›$.')])] },
+    { titre: 'Fractions et quotients', intro: '', qs: [
+      pt(1, Qf('Écris le quotient de $8$ par $11$ sous la forme d’une fraction.', 8, 11), [`$8 ÷ 11 = $ ${box('$‹8/11›$')}`]),
+      pt(1, Qc('Quelle division est égale à $‹13/9›$ ?', '$13 ÷ 9$', ['$9 ÷ 13$', '$13 ÷ 9$', '$13 - 9$']), [`$‹13/9› = $ ${box('$13 ÷ 9$')}`]),
+      pt(2, Qf('On partage équitablement $5$ tablettes de chocolat entre $7$ amis. Quelle fraction d’une tablette chacun reçoit-il ?', 5, 7), ['$5 ÷ 7 = ‹5/7›$', box('Chacun reçoit $‹5/7›$ de tablette.')])] },
+    { titre: 'Nombres cachés', intro: '', qs: [
+      pt(1, Qf('Trouve le nombre caché dans l’égalité $9 * ? = 14$.', 14, 9), ['$14 ÷ 9 = ‹14/9›$', box('Le nombre caché est $‹14/9›$.')]),
+      pt(1, Qf('Trouve le nombre caché dans l’égalité $? * 8 = 3$.', 3, 8), ['$3 ÷ 8 = ‹3/8›$', box('Le nombre caché est $‹3/8›$.')]),
+      pt(1, Qn('Calcule $12 * ‹7/12›$.', 7), [`$12 * ‹7/12› = $ ${box('$7$')}`]),
+      pt(1, Qn('Par quel nombre faut-il multiplier $‹10/3›$ pour obtenir $10$ ?', 3), ['$3 * ‹10/3› = 10$', box('Il faut multiplier par $3$.')])] },
+    { titre: 'Écritures décimales', intro: '<p>Pose les divisions sur ta feuille.</p>', qs: [
+      pt(1, Qn('À quel nombre entier la fraction $‹42/7›$ est-elle égale ?', 6), ['$7 * 6 = 42$', `$‹42/7› = $ ${box('$6$')}`]),
+      pt(1.5, Qn('Donne l’écriture décimale de $‹9/4›$.', 2.25), [poser(division(9, 4, 2)), `$‹9/4› = $ ${box('$2,25$')}`]),
+      pt(1.5, Qn('Pose la division de $17$ par $3$ et arrête-toi aux centièmes. Quel quotient obtiens-tu ?', 5.66), [poser(division(17, 3, 2)), box('Le quotient obtenu est $5,66$.')]),
+      pt(1, Qc('Quelle écriture est correcte ?', '$‹17/3› ≈ 5,66$', ['$‹17/3› = 5,66$', '$‹17/3› ≈ 5,66$']), ['Il reste toujours $2$. La division ne s’arrête pas.', box('$‹17/3› ≈ 5,66$')])] },
+    { titre: 'La demi-droite graduée', intro: '', qs: [
+      pt(1, Qf('Quelle est l’abscisse du point $A$ ? Donne-la sous la forme d’une fraction.', 9, 5, { figure: axe({ b: 5, u: 3, pts: [[9, 'A']] }) }), ['Une unité contient $5$ parts et je compte $9$ parts depuis $0$.', box('L’abscisse de $A$ est $‹9/5›$.')]),
+      pt(1, Qp('Place le point $B$ d’abscisse $‹13/5›$.', { b: 5, u: 3, nom: 'B' }, 13), ['J’avance de $13$ parts depuis $0$.', axe({ b: 5, u: 3, pts: [[13, 'B', true]], chemin: 13 })])] },
+    { titre: 'La guirlande', intro: '<p>Une guirlande de $16$ m est coupée en $9$ morceaux de même longueur.</p>', qs: [
+      pt(1, Qf('Quelle est la longueur exacte d’un morceau, en mètres ? Donne une fraction.', 16, 9), ['$16 ÷ 9 = ‹16/9›$', box('Un morceau mesure exactement $‹16/9›$ m.')]),
+      pt(1, Qn('Donne l’arrondi au dixième de cette longueur, en mètres.', 1.8), [poser(division(16, 9, 2)), 'Le chiffre des centièmes est $7$.', '$‹16/9› ≈ 1,8$', box('Un morceau mesure environ $1,8$ m.')])] }
+  ],
+  B: [
+    { titre: 'La copie d’Adam', intro: '<p>Adam a fait trois erreurs dans son devoir.</p><div class="defile"><table><tr><th>Première ligne</th><td>$5 ÷ 12 = ‹12/5›$</td></tr><tr><th>Deuxième ligne</th><td>$10 * ‹3/10› = 30$</td></tr><tr><th>Troisième ligne</th><td>$‹7/3› = 2,33$</td></tr></table></div>', qs: [
+      pt(1, Qf('Corrige la première ligne. À quelle fraction le quotient $5 ÷ 12$ est-il égal ?', 5, 12), [`$5 ÷ 12 = $ ${box('$‹5/12›$')}`]),
+      pt(1, Qn('Corrige la deuxième ligne. Combien vaut $10 * ‹3/10›$ ?', 3), [`$10 * ‹3/10› = $ ${box('$3$')}`]),
+      pt(2, Qc('Pourquoi la troisième ligne est-elle fausse ?', 'La division de $7$ par $3$ ne s’arrête pas.', ['La division de $7$ par $3$ ne s’arrête pas.', 'Il fallait diviser $3$ par $7$.', 'La virgule est mal placée.']), [poser(division(7, 3, 2)), 'Il reste toujours $1$. Adam devait écrire $‹7/3› ≈ 2,33$.', box('La division ne s’arrête pas.')])] },
+    { titre: 'Devinettes', intro: '', qs: [
+      pt(1, Qf('Quand on me multiplie par $11$, on obtient $4$. Quelle fraction suis-je ?', 4, 11), ['$11 * ‹4/11› = 4$', box('La fraction est $‹4/11›$.')]),
+      pt(1, Qf('Je suis le quotient de $15$ par $8$. Quelle fraction suis-je ?', 15, 8), ['$15 ÷ 8 = ‹15/8›$', box('La fraction est $‹15/8›$.')]),
+      pt(1, Qn('Je suis un nombre entier et je suis égal à $‹63/9›$. Qui suis-je ?', 7), ['$9 * 7 = 63$', '$‹63/9› = 7$', box('Le nombre est $7$.')]),
+      pt(1, Qn('Je suis une fraction égale à $8$. Mon dénominateur est $5$. Quel est mon numérateur ?', 40), ['$8 * 5 = 40$', '$‹40/5› = 8$', box('Le numérateur est $40$.')])] },
+    { titre: 'La course', intro: `<p>Des élèves courent le long d’un canal. La demi-droite est graduée en kilomètres. Le départ est au point d’abscisse $0$ et le point $R$ est le stand de ravitaillement.</p>${axe({ b: 6, u: 3, pts: [[13, 'R']] })}`, qs: [
+      pt(1, Qn('En combien de parts égales chaque kilomètre est-il partagé ?', 6), [box('Chaque kilomètre est partagé en $6$ parts égales.')]),
+      pt(1, Qf('À combien de kilomètres du départ se trouve le stand ? Donne une fraction.', 13, 6), ['Je compte $13$ parts depuis $0$.', box('Le stand est à $‹13/6›$ km du départ.')]),
+      pt(1, Qp('L’arrivée $S$ se trouve à $‹17/6›$ km du départ. Place le point $S$.', { b: 6, u: 3, nom: 'S' }, 17), ['J’avance de $17$ parts depuis $0$.', axe({ b: 6, u: 3, pts: [[17, 'S', true]], chemin: 17 })])] },
+    { titre: 'Le goûter', intro: '<p>On verse $12$ L de jus de fruits dans $5$ pichets. Chaque pichet reçoit la même quantité. On partage aussi équitablement $4$ grandes galettes entre $9$ enfants.</p>', qs: [
+      pt(1, Qf('Quelle quantité de jus y a-t-il dans un pichet, en litres ? Donne une fraction.', 12, 5), ['$12 ÷ 5 = ‹12/5›$', box('Un pichet contient $‹12/5›$ L.')]),
+      pt(1.5, Qn('Écris cette quantité sous la forme d’un nombre décimal.', 2.4), [poser(division(12, 5, 1)), '$‹12/5› = 2,4$', box('Un pichet contient $2,4$ L.')]),
+      pt(1.5, Qf('Quelle fraction d’une galette chaque enfant reçoit-il ?', 4, 9), ['$4 ÷ 9 = ‹4/9›$', box('Chaque enfant reçoit $‹4/9›$ de galette.')])] },
+    { titre: 'Les deux potagers', intro: '<p>Un potager carré a un périmètre de $29$ m. Un potager en forme de triangle équilatéral a un périmètre de $20$ m.</p>', qs: [
+      pt(1, Qf('Quelle est la longueur exacte d’un côté du carré, en mètres ? Donne une fraction.', 29, 4), ['Les $4$ côtés ont la même longueur.', '$29 ÷ 4 = ‹29/4›$', box('Un côté du carré mesure $‹29/4›$ m.')]),
+      pt(1.5, Qn('Écris cette longueur sous la forme d’un nombre décimal.', 7.25), [poser(division(29, 4, 2)), '$‹29/4› = 7,25$', box('Un côté du carré mesure $7,25$ m.')]),
+      pt(1, Qf('Quelle est la longueur exacte d’un côté du triangle, en mètres ? Donne une fraction.', 20, 3), ['Les $3$ côtés ont la même longueur.', '$20 ÷ 3 = ‹20/3›$', box('Un côté du triangle mesure $‹20/3›$ m.')]),
+      pt(1.5, Qn('Donne l’arrondi au dixième de cette longueur, en mètres.', 6.7), [poser(division(20, 3, 2)), 'Le chiffre des centièmes est $6$.', '$‹20/3› ≈ 6,7$', box('Un côté du triangle mesure environ $6,7$ m.')])] }
+  ]
+};
+/* Fractions réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['9/8', '4/3', '10/7', '8/11', '13/9', '5/7', '14/9', '3/8', '7/12', '10/3', '42/7', '9/4', '17/3', '9/5', '13/5', '16/9',
+  '5/12', '3/10', '7/3', '4/11', '15/8', '63/9', '40/5', '13/6', '17/6', '12/5', '4/9', '29/4', '20/3']);
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe fractions-quotient-)
+   ===================================================================== */
+const PREFIXE = 'fractions-quotient-', CODE = 'FQ6';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, fraction, point à placer ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'placer') return champPlacer(t, nom, el);
+  const saisie = (etiquette, place, decimal) => {
+    const i = dom('input', 'saisie');
+    Object.assign(i, { type: 'text', inputMode: decimal ? 'decimal' : 'numeric', autocomplete: 'off', spellcheck: false, maxLength: decimal ? 20 : 6, placeholder: place });
+    i.setAttribute('aria-label', etiquette);
+    return i;
+  };
+  if (t.type === 'fraction') {
+    const g = dom('div', 'saisie-frac'), h = saisie(nom + ', numérateur', ''), b = saisie(nom + ', dénominateur', '');
+    g.append(h, dom('span', 'barre'), b); el.append(g);
+    return { el, lire: () => h.value.trim() || b.value.trim() ? `${h.value.trim()}/${b.value.trim()}` : '', remettre: v => { [h.value, b.value] = [...(v || '').split('/'), ''].slice(0, 2); }, fermer: () => { h.disabled = b.disabled = true; } };
+  }
+  const i = saisie(nom, 'Nombre', true);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; } };
+}
+/* Demi-droite sur laquelle l'élève pose un point : au doigt, à la souris ou avec les flèches du clavier. */
+function champPlacer(t, nom, el) {
+  const z = dom('div', 'placer'), info = dom('p', 'consigne'), max = t.f.b * t.f.u;
+  let choix = null, ferme = false;
+  z.tabIndex = 0;
+  for (const [k, v] of [['role', 'slider'], ['aria-label', nom + '. Utilise les flèches pour déplacer le point.'], ['aria-valuemin', 0], ['aria-valuemax', max]]) z.setAttribute(k, v);
+  const dessiner = () => {
+    z.innerHTML = axe({ ...t.f, curseur: choix });
+    info.innerHTML = tx(choix === null ? `Touche la demi-droite pour placer le point $${t.f.nom}$.` : 'Touche un autre endroit pour déplacer ton point.');
+    z.setAttribute('aria-valuenow', choix ?? 0); z.setAttribute('aria-valuetext', choix === null ? 'Point non placé' : `Graduation numéro ${choix} après 0`);
+  };
+  const poserPoint = n => { choix = Math.min(max, Math.max(0, n)); dessiner(); z.dispatchEvent(new Event('input', { bubbles: true })); };
+  z.addEventListener('click', e => {
+    if (ferme) return;
+    const r = z.querySelector('svg').getBoundingClientRect();
+    poserPoint(Math.round(((e.clientX - r.left) * AXE.W / r.width - AXE.x0) / pasAxe(t.f)));
+  });
+  z.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d && !ferme) { e.preventDefault(); poserPoint((choix ?? 0) + d); }
+  });
+  dessiner(); el.append(z, info);
+  return { el, lire: () => choix === null ? '' : String(choix), remettre: v => { choix = v ? +v : null; dessiner(); }, fermer: () => { ferme = true; z.classList.add('ferme'); z.tabIndex = -1; info.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', maj(reponse(t))), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Fractions (1) · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions, sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>${q.figure || ''}`), z = dom('div', 'ds-saisie' + (q.type === 'placer' || q.type === 'choix' ? ' dessin' : '')), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => { const nom = `<b>${'abcde'[j]})</b>`, [l, ...suite] = q.corr; return l.startsWith('<svg') ? [nom, l, ...suite] : [`${nom} ${l}`, ...suite]; })));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit la division avant la fraction', 'mis le bon nombre au numérateur', 'vérifié mes produits à trou avec une multiplication', 'réservé le signe $=$ aux valeurs exactes', 'répondu à chaque problème par une phrase avec l’unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 13 : Fonctions (3), fonctions affines – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+svg.figure{display:block;width:100%;max-width:370px;height:auto;margin:10px 0;font-family:var(--maths);font-size:14px}
+svg.figure.large{max-width:460px;font-size:15px}
+svg.figure text{fill:var(--encre);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg.figure path{fill:none}
+svg.figure .axe{fill:var(--accent);font-weight:700;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif}
+svg.figure .cote{font-size:20px}
+svg.figure .nom{font-size:17px;font-weight:700}
+svg.figure .grille{stroke:#cdd6ea}
+svg.figure .axes{stroke:var(--encre);stroke-width:1.8}
+svg.figure .courbe{stroke:#7044a3;stroke-width:2.8}
+svg.figure .courbe.c1{stroke:#0f6f7d}svg.figure .courbe.c2{stroke:#a65300}svg.figure .courbe.c3{stroke:#1b2333}
+svg.figure .nom.c0{fill:#7044a3}svg.figure .nom.c1{fill:#0f6f7d}svg.figure .nom.c2{fill:#a65300}svg.figure .nom.c3{fill:#1b2333}
+svg.figure path.depart{stroke:#b8322a;stroke-width:2;stroke-dasharray:6 4}
+svg.figure path.arrivee{stroke:#2c4fb5;stroke-width:2;stroke-dasharray:6 4}
+svg.figure path.pointe{stroke:none}
+svg.figure path.pas{stroke-dasharray:none;stroke-width:2.6}
+svg.figure .nom.depart{fill:#b8322a}svg.figure .nom.arrivee{fill:#2c4fb5}
+svg.figure .curseur{stroke:#5b6478;stroke-width:1.5}
+svg.figure .pointe.depart,svg.figure circle.depart,svg.figure circle.pt{fill:#b8322a}
+svg.figure .pointe.arrivee,svg.figure circle.arrivee{fill:#2c4fb5}
+.repere-clic{width:100%;max-width:370px;cursor:crosshair;background:#fff;border:2px solid #cfd8ea;border-radius:8px;touch-action:manipulation}
+.repere-clic.ferme{cursor:default}
+.repere-clic:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.repere-clic svg.figure{margin:0}
+.repere-clic+.etat{width:100%;margin:0}
+.fig-copie{margin:0 0 16px;background:#fff;border-radius:6px;max-width:370px}
+.unite{font-family:var(--maths);font-size:1.1rem}
+.prop td{text-align:center;min-width:56px}
+.seyes .prop{margin:16px 0;font-size:1rem}
+.m sub{font-size:.7em;line-height:0}
+blockquote p{margin:.2em 0}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,svg.figure{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+.seyes),.cours p:has(+svg),.cours svg:has(+.seyes){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  svg.figure{max-width:255px;margin:4px 0}
+  .ds-exo{margin-top:8pt;line-height:1.3}
+  .ds-exo .ds-question{margin:5pt 0}
+  .ds-exo p{margin:5pt 0}
+  svg.figure.large{max-width:260px}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 13 : Fonctions (3), fonctions affines</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6 || 0;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction (jamais l'une dans l'autre)   ^2 → ²   * → ×   - → −   d_1 → indice   lettres en italique   [[…]] en rouge */
+function maths(s) {
+  const f = t => t.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>').replace(/_(\d)/g, '<sub>$1</sub>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.replace(/[[\]‹›]/g, '').length < 28 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|<\/span>) (?=(?:km|kg|m|cm|min|h|s|L|g|€|%)(?![\p{L}’]))/gu, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\p{L}+-(?:t-)?(?:on|ils?|elles?|tu|delà)(?!\p{L})/gu, '<span style="white-space:nowrap">$&</span>');
+
+/* Nombres et expressions du premier degré */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',');
+const eur = n => Number.isInteger(fix(n)) ? num(n) : fix(n).toFixed(2).replace('.', ',');
+const mono = (c, d, v = 'x') => d === 0 ? num(c) : (Math.abs(c) === 1 ? (c < 0 ? '-' : '') : num(c)) + v;
+const lin = (a, b, v = 'x') => [[a, 1], [b, 0]].filter(q => q[0]).map(([c, d], i) => i ? (c < 0 ? ' - ' : ' + ') + mono(Math.abs(c), d, v) : mono(c, d, v)).join('') || '0';
+/* Nombre exact n/d. t : écriture (entier, nombre décimal ou fraction irréductible) ; v : valeur ; frac : vrai si l'écriture est une fraction */
+function rat(n, d = 1) {
+  while (!Number.isInteger(fix(n)) || !Number.isInteger(fix(d))) { n *= 10; d *= 10; }
+  n = fix(n); d = fix(d);
+  const g = gcd(n, d) * (d < 0 ? -1 : 1); n = n / g || 0; d /= g;
+  let r = d; for (const p of [2, 5]) while (r % p === 0) r /= p;
+  return { n, d, v: n / d, frac: r > 1, t: r > 1 ? `${n < 0 ? '-' : ''}‹${Math.abs(n)}/${d}›` : num(n / d) };
+}
+const mul = (r, s) => rat(r.n * s.n, r.d * s.d);
+const quo = (r, s) => rat(r.n * s.d, r.d * s.n);
+const par = r => r.v < 0 ? `(${r.t})` : r.t;
+const som = (r, s) => rat(r.n * s.d + s.n * r.d, r.d * s.d);
+const opp = r => rat(-r.n, r.d);
+const absT = r => r.t.replace('-', '');
+/* Un prix : l'écriture garde deux chiffres après la virgule */
+const E = r => ({ ...r, t: eur(r.v) });
+/* Le terme ax */
+const ax = (r, v = 'x') => (r.v === 1 ? '' : r.v === -1 ? '-' : r.t) + v;
+/* Une fonction affine : { r, b } pour x ↦ rx + b */
+const Af = (a, b) => ({ r: a.t ? a : rat(a), b: b.t ? b : rat(b) });
+const sg = b => (b.v < 0 ? ' - ' : ' + ') + absT(b);
+const af = (A, v = 'x') => A.r.v ? ax(A.r, v) + (A.b.v ? sg(A.b) : '') : A.b.t;
+const img = (A, x) => som(mul(A.r, x), A.b);
+const cleF = A => fix(A.r.v) + '|' + fix(A.b.v);
+/* Polynôme [c0, c1, c2] */
+const poly = p => [[p[2] || 0, 'x^2'], [p[1] || 0, 'x'], [p[0], '']].filter(q => q[0]).map(([c, l], i) => (i ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : '') + (Math.abs(c) === 1 && l ? '' : num(Math.abs(c))) + l).join('') || '0';
+
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+
+/* Tableau à deux lignes */
+const tableau = (l1, a, l2, b) => `<div class="defile"><table class="prop">${[[l1, a], [l2, b]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${num(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---------- Figures ----------
+   L'écart horizontal est en rouge et l'écart vertical en bleu. */
+const triangle = (x, y, dx, dy, c) => `<path class="pointe ${c}" d="M${x + 6 * dx} ${y + 6 * dy}L${x - 5 * dx + 5 * dy} ${y - 5 * dy - 5 * dx}L${x - 5 * dx - 5 * dy} ${y - 5 * dy + 5 * dx}Z"/>`;
+/* Repère centré gradué de 1 en 1. droites : { a, b, nom, c } ; pts : { x, y, nom } ;
+   pas : { x, y, dx, dy }, l'escalier qui montre le coefficient directeur ; curseur : [x, y] */
+function repere({ n = 5, droites = [], pas = [], pts = [], aria = '', curseur }) {
+  const u = 28, g = 14, W = 2 * n * u + 2 * g, X = x => fix(g + (x + n) * u), Y = y => fix(g + (n - y) * u), e = 1e-9;
+  let s = '', noms = '', grad = '';
+  for (let i = -n; i <= n; i++) s += `<path class="grille" d="M${X(i)} ${Y(n)}V${Y(-n)}M${X(-n)} ${Y(i)}H${X(n)}"/>`;
+  s += `<path class="axes" d="M${X(-n)} ${Y(0)}H${X(n) + 8}m-6 -4l6 4l-6 4M${X(0)} ${Y(-n)}V${Y(n) - 8}m-4 6l4 -6l4 6"/>`;
+  for (let i = -n; i <= n; i++) if (i) grad += `<text class="grad" x="${X(i)}" y="${Y(0) + 16}" text-anchor="middle">${num(i).replace('-', '−')}</text><text class="grad" x="${X(0) - 6}" y="${Y(i) + 5}" text-anchor="end">${num(i).replace('-', '−')}</text>`;
+  grad += `<text class="grad" x="${X(0) - 6}" y="${Y(0) + 16}" text-anchor="end">0</text>`;
+  /* Le nom d'une droite se place à côté d'elle, le plus loin possible des autres droites, des axes et des autres noms. */
+  const places = [];
+  const etiquette = (a, b, p, q, nom, c) => {
+    let top = null; const l = Math.hypot(1, a);
+    for (let k = 0; k <= 20; k++) for (const cote of [1, -1]) {
+      const x = p + (q - p) * k / 20 - cote * a / l * .72, y = a * (p + (q - p) * k / 20) + b + cote / l * .72;
+      if (Math.abs(x) > n - .5 || Math.abs(y) > n - .3) continue;
+      const loin = Math.min(...droites.map(d => Math.abs(d.a * x + (d.b || 0) - y) / Math.hypot(1, d.a)), .85 * Math.abs(x + .3), .85 * Math.abs(y + .2), ...places.map(z => Math.hypot(z[0] - x, z[1] - y) / 1.6));
+      if (!top || loin > top[2] + .01) top = [x, y, loin];
+    }
+    places.push(top);
+    return `<text class="nom c${c}" x="${X(top[0])}" y="${Y(top[1]) + 5}" text-anchor="middle">(d<tspan dy="4" font-size="11">${nom}</tspan><tspan dy="-4">)</tspan></text>`;
+  };
+  droites.forEach(({ a, b = 0, nom, c = 0 }) => {
+    const xs = [-n, n, (n - b) / a, (-n - b) / a].filter(x => Math.abs(x) <= n + e && Math.abs(a * x + b) <= n + e).sort((p, q) => p - q), p = xs[0], q = xs.at(-1);
+    s += `<path class="courbe c${c}" d="M${X(p)} ${Y(a * p + b)}L${X(q)} ${Y(a * q + b)}"/>`;
+    if (nom) noms += etiquette(a, b, p, q, nom, c);
+  });
+  for (const { x, y, dx, dy } of pas) {
+    const px = X(x + dx), sens = Math.sign(dy), my = (Y(y) + Y(y + dy)) / 2, ty = Math.abs(my - Y(0)) < 12 ? Y(0) - 13 : my;
+    s += `<path class="depart pas" d="M${X(x)} ${Y(y)}H${px}"/><path class="arrivee pas" d="M${px} ${Y(y)}V${Y(y + dy)}"/>` + triangle((X(x) + px) / 2, Y(y), 1, 0, 'depart') + triangle(px, my, 0, -sens, 'arrivee');
+    noms += `<text class="nom depart" x="${(X(x) + px) / 2}" y="${Y(y) + (sens > 0 ? 19 : -9)}" text-anchor="middle">+${dx}</text><text class="nom arrivee" x="${px + 9}" y="${ty + 5}">${dy > 0 ? '+' : '−'}${Math.abs(dy)}</text>`;
+  }
+  /* Les graduations passent devant les droites pour rester lisibles. */
+  s += grad;
+  if (curseur) s += `<path class="curseur" d="M${X(curseur[0]) - 9} ${Y(curseur[1])}h18m-9 -9v18"/>`;
+  /* Le nom d'un point se place du côté le plus éloigné des droites. */
+  for (const p of pts) {
+    s += `<circle class="pt" cx="${X(p.x)}" cy="${Y(p.y)}" r="5"/>`;
+    if (!p.nom) continue;
+    const loin = ([h, v]) => Math.abs(p.x + h * .6) > n || Math.abs(p.y + v * .6) > n ? -1 : Math.min(9, ...droites.map(d => Math.abs(d.a * (p.x + h * .5) + (d.b || 0) - p.y - v * .5) / Math.hypot(1, d.a)));
+    const [h, v] = [[1, 1], [-1, 1], [1, -1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]].reduce((m, c) => loin(c) > loin(m) + .05 ? c : m);
+    noms += `<text class="nom" x="${X(p.x) + (v ? 8 : 11) * h}" y="${Y(p.y) + (v > 0 ? -8 : v ? 20 : 6)}" text-anchor="${h > 0 ? 'start' : h ? 'end' : 'middle'}">${p.nom}</text>`;
+  }
+  return `<svg class="figure repere" viewBox="0 0 ${W} ${W}" role="img" aria-label="${aria}">${s}${noms}</svg>`;
+}
+/* Graphique d'un problème : droites { a, b, nom, c }, axes gradués par pas */
+function graphique({ xmax, xpas, ymax, ypas, droites, xl, yl, aria }) {
+  const W = 380, H = 300, g = 46, b = 42, h = 32, d = 12, X = x => fix(g + x / xmax * (W - g - d)), Y = y => fix(H - b - y / ymax * (H - b - h));
+  let s = '';
+  for (let x = 0; x <= xmax + 1e-9; x += xpas) s += `<path class="grille" d="M${X(x)} ${Y(0)}V${Y(ymax)}"/><text class="grad" x="${X(x)}" y="${H - b + 17}" text-anchor="middle">${num(x)}</text>`;
+  for (let y = 0; y <= ymax + 1e-9; y += ypas) s += `<path class="grille" d="M${X(0)} ${Y(y)}H${X(xmax)}"/>` + (y ? `<text class="grad" x="${g - 7}" y="${Y(y) + 5}" text-anchor="end">${num(y)}</text>` : '');
+  s += `<path class="axes" d="M${X(0)} ${h - 10}V${Y(0)}H${W - 2}"/><text class="axe" x="4" y="14">${yl}</text><text class="axe" x="${W - 2}" y="${H - 4}" text-anchor="end">${xl}</text>`;
+  /* Le nom d'une droite se place à côté d'elle, le plus loin possible des autres droites. */
+  const places = [], ecart = (D, x, y) => { const p = D.a * (Y(1) - Y(0)) / (X(1) - X(0)); return Math.abs(Y(D.b || 0) + p * (x - X(0)) - y) / Math.hypot(1, p); };
+  for (const D of droites) {
+    const { a, b: o = 0, nom, c = 0 } = D, q = Math.min(xmax, a > 0 ? (ymax - o) / a : a < 0 ? -o / a : xmax);
+    s += `<path class="courbe c${c}" d="M${X(0)} ${Y(o)}L${X(q)} ${Y(a * q + o)}"/>`;
+    if (!nom) continue;
+    let top = null;
+    for (let k = 4; k <= 24; k++) for (const cote of [1, -1]) {
+      const p = a * (Y(1) - Y(0)) / (X(1) - X(0)), l = Math.hypot(1, p), x = X(q * k / 24) + cote * p / l * 20, y = Y(a * q * k / 24 + o) - cote / l * 20;
+      if (x < X(0) + 22 || x > W - 24 || y < h + 4 || y > Y(0) - 12) continue;
+      const loin = Math.min(...droites.map(z => ecart(z, x, y)), ...places.map(z => Math.hypot(z[0] - x, z[1] - y) / 2));
+      if (!top || loin > top[2] + .1) top = [x, y, loin];
+    }
+    places.push(top);
+    s += `<text class="nom c${c}" x="${top[0]}" y="${top[1] + 5}" text-anchor="middle">(d<tspan dy="4" font-size="11">${nom}</tspan><tspan dy="-4">)</tspan></text>`;
+  }
+  return `<svg class="figure large" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${s}</svg>`;
+}
+
+/* =====================================================================
+   2. LECTURE ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Lit une expression tapée par l'élève. Chaque morceau porte son polynôme p = [c0, c1, c2, …].
+   2/3x se lit « deux tiers de x ». Une écriture illisible déclenche une erreur dont le texte est montré à l'élève. */
+function lire(texte) {
+  const stop = msg => { throw new Error(msg); };
+  if (/\d\s+\d/.test(texte)) stop('Il manque un signe entre deux nombres.');
+  const s = texte.toLowerCase().replace(/[‹›]/g, '').replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/²/g, '^2').replace(/,/g, '.').replace(/\s/g, '').replace(/^[a-z]\(x\)=/, '');
+  let i = 0;
+  const plus = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, j) => (a[j] || 0) + k * (b[j] || 0));
+  const mult = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, j) => b.forEach((y, k) => r[j + k] += x * y)); return r; };
+  function atome() {
+    let n;
+    const nb = /^(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?/.exec(s.slice(i, i + 20));
+    if (nb) { if (nb[2] && !+nb[2]) stop('On ne divise pas par 0.'); i += nb[0].length; n = { t: 'nombre', p: [nb[1] / (nb[2] || 1)] }; }
+    else if (s[i] === 'x') { i++; n = { t: 'lettre', p: [0, 1] }; }
+    else if (s[i] === '(') {
+      i++; const e = expression();
+      if (s[i++] !== ')') stop('Il manque une parenthèse fermante.');
+      n = { t: e.p.slice(1).some(c => c) ? 'parenthese' : 'nombre', p: e.p.slice(1).some(c => c) ? e.p : [e.p[0]] };
+    }
+    else if (i >= s.length) stop('Ton expression n’est pas terminée.');
+    else if (/[a-z=]/.test(s[i])) stop('Écris seulement l’expression, avec la lettre $x$.');
+    else stop('Je ne comprends pas cette écriture. Vérifie les signes et les parenthèses.');
+    if (s.startsWith('^2', i)) { i += 2; n = { t: n.t === 'lettre' ? 'carre' : 'calcul', p: mult(n.p, n.p) }; }
+    else if (s[i] === '^') stop('Pour le carré, utilise la touche ².');
+    return n;
+  }
+  function produit() {
+    const f = [atome()]; let croix = false, div = 1;
+    while (i < s.length && !'+-)'.includes(s[i])) {
+      if (s[i] === '*') {
+        i++; croix = true;
+        if (s[i] === '-') stop('Après le signe ×, mets le nombre négatif entre parenthèses.');
+      } else if (s[i] === '/') {
+        i++; const d = atome();
+        if (d.t !== 'nombre' || !d.p[0]) stop('Je ne comprends pas cette division.');
+        div *= d.p[0]; continue;
+      } else if (/\d/.test(s[i])) stop(f.at(-1).t === 'nombre' ? 'Il manque un signe entre deux nombres.' : 'Écris le nombre devant la lettre ou devant la parenthèse.');
+      f.push(atome());
+    }
+    const p = f.map(n => n.p).reduce(mult).map(c => c / div);
+    return f.length === 1 ? { ...f[0], p } : { t: 'produit', f, croix, p };
+  }
+  function expression() {
+    const termes = []; let p = [0];
+    do {
+      let k = 1;
+      if (s[i] === '+' || s[i] === '-') k = s[i++] === '-' ? -1 : 1;
+      if (s[i] === '+' || s[i] === '-') stop('Deux signes se suivent. Mets le nombre négatif entre parenthèses.');
+      const n = produit();
+      termes.push({ k, n }); p = plus(p, n.p, k);
+    } while (s[i] === '+' || s[i] === '-');
+    return { t: 'somme', termes, p };
+  }
+  const e = expression();
+  if (i < s.length) stop('Vérifie les parenthèses.');
+  return e;
+}
+const memePoly = (a, b, e = 1e-7) => Array.from({ length: Math.max(a.length, b.length) }).every((_, i) => Math.abs((a[i] || 0) - (b[i] || 0)) < e);
+
+/* Défaut d'écriture d'une expression réduite, ou null. */
+const DEFAUTS = {
+  croix: 'On n’écrit pas le signe × entre un nombre et une lettre. Supprime-le.',
+  un: 'On n’écrit pas le nombre 1 devant la lettre. Supprime-le.',
+  calcul: 'Ton expression est juste, mais elle n’est pas réduite. Termine le calcul.'
+};
+function defautReduit(e) {
+  const degres = [];
+  for (const { n } of e.termes) {
+    let d = { nombre: 0, lettre: 1, carre: 2 }[n.t];
+    if (n.t === 'produit' && n.f.length === 2 && n.f[0].t === 'nombre' && /lettre|carre/.test(n.f[1].t)) {
+      if (n.croix) return 'croix';
+      if (n.f[0].p[0] === 1) return 'un';
+      d = n.f[1].t === 'lettre' ? 1 : 2;
+    }
+    if (d === undefined || degres.includes(d) || !n.p[d] && e.termes.length > 1) return 'calcul';
+    degres.push(d);
+  }
+  return null;
+}
+
+/* Une question : { q, a, type, u, aff, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » (entier, décimal ou fraction ; aff est l'écriture affichée ; u est l'unité),
+   « expr » (expression réduite en x), « droite » (deux points d'une droite, placés sur le repère) ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const sansBonne = (o, a) => ({ ...o, erreurs: (o.erreurs || []).filter(e => Math.abs(e[0] - a) > 1e-9) });
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a, ...sansBonne(o, a) });
+const Qr = (q, r, o = {}) => Qn(q, r.v, { aff: r.t, ...o });
+const Qe = (q, a, o = {}) => ({ type: 'expr', q, a, ...o });
+const Qd = (q, A, exemple, o = {}) => ({ type: 'droite', q, A, exemple, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  const avis = msg => ({ etat: 'avis', msg }), juste = { etat: 'juste' };
+  if (!s) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', droite: 'Place deux points sur le repère avant de valider.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? juste : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  if (t.type === 'droite') {
+    const pts = s.split(' ').map(p => p.split(';').map(Number));
+    if (pts.length < 2) return avis('Il faut deux points pour tracer une droite.');
+    if (pts[0][0] === pts[1][0]) return faux('Tes deux points ont la même abscisse. Ils donnent une droite verticale, qui ne représente pas une fonction.');
+    const hors = pts.find(([x, y]) => Math.abs(t.A.r.v * x + t.A.b.v - y) > 1e-9);
+    if (!hors) return juste;
+    return faux(`Le point de coordonnées $(${hors.join(' ; ')})$ n’est pas sur la droite. Calcule l’image de $${hors[0]}$ et compare avec $${hors[1]}$.`);
+  }
+  if (t.type === 'nombre') {
+    const unite = /\s*(%|€|euros?|kg|km|cm|min|m|g|h|s|L)$/i.exec(s);
+    if (unite) {
+      const u = unite[1].replace(/^euros?$/i, '€');
+      if (u !== t.u) return avis(t.u ? `Vérifie l’unité. Ici, la réponse est en ${t.u}.` : u === '%' ? 'Ici, on n’attend pas un pourcentage. Écris seulement un nombre.' : 'Écris seulement un nombre, sans unité.');
+      s = s.slice(0, unite.index);
+    }
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(/^[a-z](\([^)]*\))?=/i, '').replace(/^\((.*)\)$/, '$1');
+    const m = /^([+-]?\d+(?:\.\d+)?)(?:\/([+-]?\d+(?:\.\d+)?))?$/.exec(n);
+    if (!m || m[2] !== undefined && !+m[2]) return avis('Écris seulement un nombre. Pour une fraction, utilise la touche /.');
+    const r = m[1] / (m[2] ?? 1);
+    if (Math.abs(r - t.a) < 1e-9) return juste;
+    if (t.aff?.includes('‹') && Math.abs(r - t.a) < .02) return avis('C’est une valeur approchée. Écris la valeur exacte sous la forme d’une fraction.');
+    const e = (t.erreurs || []).find(e => Math.abs(e[0] - r) < 1e-9);
+    return faux(e ? e[1] : Math.abs(r + t.a) < 1e-9 ? 'Vérifie le signe de ta réponse.' : '');
+  }
+  let e;
+  try { e = lire(s); } catch (x) { return avis(x.message); }
+  const but = lire(t.a).p;
+  if (memePoly(e.p, but)) { const d = defautReduit(e); return d ? avis(DEFAUTS[d]) : juste; }
+  if (but[1] && !e.p[1] && !e.p[2]) return avis('Il manque la lettre $x$. Écris l’expression complète.');
+  if (t.a.includes('‹') && memePoly(e.p, but, .02)) return avis('C’est une valeur approchée. Écris le coefficient sous la forme d’une fraction.');
+  return faux((t.erreurs || []).find(r => memePoly(e.p, lire(r[0]).p))?.[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'droite' ? `par exemple la droite qui passe par les points $(${t.exemple[0].join(' ; ')})$ et $(${t.exemple[1].join(' ; ')})$` : `$${t.type === 'nombre' ? t.aff || (t.u === '€' ? eur(t.a) : num(t.a)) : t.a}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    fonctions utilisées, écrites « a|b » (pour ne jamais donner celles des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const NOMF = () => pick(['f', 'g', 'h']);
+const nonNul = (a, b) => { let n; do n = R(a, b); while (!n); return n; };
+/* Une fonction affine tirée au hasard. pd, pf : part des coefficients décimaux et des fractions */
+const ENTIERS = [2, 3, 4, 5, 6, 7, 8, -2, -3, -4, -5, -6, -7];
+const DECIMAUX = [0.5, 1.5, 2.5, -0.5, -1.5, -2.5, 0.2, 0.4];
+const FRACTIONS = [[1, 3], [2, 3], [4, 3], [5, 3], [-1, 3], [-2, 3], [-4, 3], [3, 7], [5, 6]];
+function tirerA(pd = .2, pf = .2) {
+  const p = Math.random();
+  return Af(p < pf ? rat(...pick(FRACTIONS)) : rat(pick(p < pf + pd ? DECIMAUX : ENTIERS)), nonNul(-9, 9));
+}
+/* Un nombre de départ pour lequel les calculs restent simples */
+const nombreX = r => rat(r.frac ? r.d * nonNul(-3, 4) : r.d > 1 ? pick([-10, -8, -6, -4, 2, 4, 6, 10, 20]) : chance(.15) ? pick([0.5, 1.5, 2.5, -0.5]) : nonNul(-8, 9));
+/* Réunit plusieurs petites questions indépendantes en un exercice */
+const deux = (intro, l) => ({
+  cle: l.map(i => i.cle), enonce: `${intro}<ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.flatMap(i => i.seul), copie: l.flatMap(i => i.copie)
+});
+
+/* ---------- 1. Reconnaître une fonction affine ---------- */
+const NONAFF = 'Elle n’est pas affine.', AFF = (a, b) => `Elle est affine, avec $a = ${a}$ et $b = ${b}$.`;
+const N_AFF = 'Elle est affine, mais ni linéaire ni constante.', N_LIN = 'Elle est linéaire, donc affine.', N_CST = 'Elle est constante, donc affine.';
+const NATURES = [N_AFF, N_LIN, N_CST, NONAFF];
+const nature = A => !A.b.v ? N_LIN : !A.r.v ? N_CST : N_AFF;
+const raisonNature = A => !A.b.v ? `C’est la forme $ax + b$ avec $a = ${A.r.t}$ et $b = 0$.` : !A.r.v ? `C’est la forme $ax + b$ avec $a = 0$ et $b = ${A.b.t}$. Tous les nombres ont la même image.` : `C’est la forme $ax + b$ avec $a = ${A.r.t}$ et $b = ${A.b.t}$.`;
+
+/* Trouver a et b. sens 1 : l'énoncé écrit b en premier ; 2 : ax s'écrit avec une barre de fraction */
+function trouverAB(F, a, b, sens = 0) {
+  const A = Af(a, b), e = sens === 1 ? `${A.b.t} ${A.r.v < 0 ? '-' : '+'} ${ax(rat(Math.abs(A.r.n), A.r.d))}` : sens === 2 ? `‹x/${A.r.d}›${sg(A.b)}` : af(A), bon = AFF(A.r.t, A.b.t);
+  const o = [...new Set([bon, AFF(A.b.t, A.r.t), AFF(opp(A.r).t, A.b.t), AFF(A.r.t, opp(A.b).t)])];
+  const dit = sens === 1 ? `$${e} = ${af(A)}$. ` : sens === 2 ? `Diviser par $${A.r.d}$, c’est multiplier par $‹1/${A.r.d}›$. ` : '';
+  const q = `$${F}(x) = ${e}$`;
+  return { cle: cleF(A), q,
+    etapes: [Qr(`On compare $${F}(x) = ${e}$ avec la forme $ax + b$. Combien vaut $a$ ?`, A.r, { erreurs: [[A.b.v, 'Tu as donné $b$. Le nombre $a$ est celui qui multiplie $x$.'], ...(sens === 2 ? [[A.r.d, 'Le nombre $x$ est divisé, et non multiplié. Écris une fraction.']] : [])], aide: 'C’est le nombre qui multiplie $x$, avec son signe.', pourquoi: `${dit}Le nombre $x$ est multiplié par $${A.r.t}$.`, defaut: 'Cherche le nombre qui multiplie $x$, avec son signe.' }),
+      Qr('Combien vaut $b$ ?', A.b, { erreurs: [[A.r.v, 'Tu as donné $a$. Le nombre $b$ est celui que l’on ajoute.']], aide: A.b.v < 0 ? 'Soustraire un nombre, c’est ajouter son opposé.' : 'C’est le nombre qui est ajouté, sans la lettre $x$.', pourquoi: `$b = ${A.b.t}$${A.b.v < 0 ? `, car soustraire $${absT(A.b)}$, c’est ajouter $${A.b.t}$` : ''}. La fonction $${F}$ est affine.`, defaut: 'Cherche le nombre qui n’est pas multiplié par $x$, avec son signe.' })],
+    seul: [Qc(`Que peut-on dire de la fonction $${F}$ définie par $${F}(x) = ${e}$ ?`, bon, shuffle(o), { pourquoi: `${dit}Le nombre $x$ est multiplié par $${A.r.t}$, puis on ajoute $${A.b.t}$.`, defaut: 'Le nombre $a$ multiplie $x$. Le nombre $b$ est ajouté.' })],
+    copie: [`$${F}(x) = ${e}${e === af(A) ? '' : ` = ${af(A)}`}$`, box(`$${F}$ est affine, avec $a = ${A.r.t}$ et $b = ${A.b.t}$.`)] };
+}
+function trouverNature(F, g, n, m) {
+  const A = { lin: () => Af(n, 0), cst: () => Af(0, n) }[g]?.();
+  const e = A ? af(A) : g === 'carre' ? `${n}x^2${sg(rat(m))}` : `‹${n}/x›${sg(rat(m))}`, bon = A ? nature(A) : NONAFF;
+  const raison = A ? raisonNature(A) : g === 'carre' ? '$x^2 = x * x$. On ne multiplie pas $x$ par un nombre fixé.' : 'On divise par $x$. On ne multiplie pas $x$ par un nombre fixé.';
+  const q = o => Qc(`Que peut-on dire de la fonction $${F}$ définie par $${F}(x) = ${e}$ ?`, bon, NATURES, { pourquoi: raison, erreurs: [[N_LIN, 'Une fonction linéaire a une formule de la forme $ax$.'], [N_CST, 'Une fonction constante donne la même image à tous les nombres.'], [NONAFF, 'Cette formule peut s’écrire sous la forme $ax + b$. Pense aux cas où $a$ ou $b$ est égal à $0$.']].filter(x => x[0] !== bon), defaut: 'Compare la formule avec la forme $ax + b$.', ...o });
+  return { cle: A ? cleF(A) : F + e, q: `$${F}(x) = ${e}$`, etapes: [q({ aide: 'Peut-on écrire cette formule sous la forme $ax + b$ ? Le nombre $a$ ou le nombre $b$ peut être égal à $0$.' })], seul: [q()],
+    copie: [`$${F}(x) = ${e}$`, box(`$${F}$ ${A ? (g === 'lin' ? 'est linéaire, donc affine.' : 'est constante, donc affine.') : 'n’est pas de la forme $ax + b$. Elle n’est pas affine.'}`)] };
+}
+function exoFormules(ex) {
+  const intro = '<p>Ces fonctions sont-elles affines ? Si oui, précise $a$ et $b$.</p>';
+  if (ex) return deux(intro, [trouverAB('f', -3, 8, 1), trouverNature('g', 'cst', 12)]);
+  const u = pick([() => [pick(ENTIERS), nonNul(-12, 12), 0], () => [pick(ENTIERS), R(1, 12), 1], () => [rat(1, R(2, 9)), nonNul(-9, 9), 2], () => [rat(...pick(FRACTIONS)), nonNul(-9, 9), 0]])();
+  if (Math.abs(u[0].v ?? u[0]) === Math.abs(u[1])) return exoFormules(ex);
+  return deux(intro, shuffle([trouverAB('f', ...u), trouverNature('g', ...pick([() => ['lin', pick(ENTIERS)], () => ['cst', nonNul(-15, 15)], () => ['carre', R(2, 6), nonNul(-9, 9)], () => ['inv', R(2, 9), nonNul(-9, 9)]])())]));
+}
+
+function exoReduire(ex) {
+  const F = ex ? 'f' : NOMF(), g = ex ? 0 : R(0, 4), S = n => `${n < 0 ? '-' : '+'} ${Math.abs(n)}`;
+  let e, dev, P, aide;
+  if (g === 0) {
+    const [k, a, b, c] = ex ? [-2, 5, -4, 3] : [pick([2, 3, 4, 5, -2, -3]), R(2, 5), nonNul(-6, 6), nonNul(-9, 9)];
+    e = `${k}(${lin(a, b)}) ${S(c)}`; dev = `${lin(k * a, k * b)} ${S(c)}`; P = [k * b + c, k * a]; aide = 'Développe d’abord la parenthèse, puis réduis.';
+  } else if (g === 1) {
+    const b = pick([-8, -5, -4, -3, 2, 3, 5, 7]), c = nonNul(-9, 9);
+    e = `x(${lin(1, b)}) - x^2 ${S(c)}`; dev = `x^2 ${S(b)}x - x^2 ${S(c)}`; P = [c, b]; aide = 'Développe d’abord la parenthèse. $x * x = x^2$.';
+  } else if (g === 2) {
+    const a = R(6, 11), b = nonNul(-9, 9), c = R(2, 4), d = nonNul(-9, 9);
+    e = `${lin(a, b)} - (${lin(c, d)})`; dev = `${lin(a, b)} - ${c}x ${S(-d)}`; P = [b - d, a - c]; aide = 'Supprime la parenthèse précédée du signe −. Pense à changer les signes.';
+  } else if (g === 3) {
+    const p = pick([2, 3, 4, 5]), q = pick([-3, 2, 6, 7]);
+    e = `(x + ${p})(${lin(1, q)}) - x^2`; dev = `x^2 ${S(q)}x + ${p}x ${S(p * q)} - x^2`; P = [p * q, p + q]; aide = 'Utilise la double distributivité, puis réduis.';
+  } else {
+    const a = R(2, 5), b = nonNul(-6, 6), c = nonNul(-9, 9);
+    if (Math.abs(b) === 1) return exoReduire(ex);
+    e = `x(${lin(a, b)}) ${S(c)}`; dev = ''; P = [c, b, a]; aide = 'Développe la parenthèse. $x * x = x^2$.';
+  }
+  if (Math.abs(P[1]) <= 1) return exoReduire(ex);
+  const r = poly(P), A = P[2] ? null : Af(P[1], P[0]), bon = A ? (A.b.v ? AFF(A.r.t, A.b.t) : N_LIN) : NONAFF;
+  const leurres = A ? [NONAFF, ...(A.b.v ? [AFF(A.b.t, A.r.t), AFF(A.r.t, opp(A.b).t)] : [N_CST])] : [AFF(num(P[2]), num(P[0])), AFF(num(P[1]), num(P[0]))];
+  const q1 = o => Qe(`Développe et réduis l’expression de $${F}(x)$.`, r, { pourquoi: dev ? `$${dev} = ${r}$.` : `$${e} = ${r}$.`, defaut: 'Refais le calcul en faisant attention aux signes.', ...o });
+  const q2 = o => Qc(`Que peut-on dire de la fonction $${F}$ ?`, bon, shuffle([...new Set([bon, ...leurres])]), { pourquoi: A ? raisonNature(A) : `Il reste le terme $${num(P[2])}x^2$. La formule n’est pas de la forme $ax + b$.`, defaut: 'Compare l’expression réduite avec la forme $ax + b$.', ...o });
+  return { cle: [A ? cleF(A) : e, e], enonce: `<p>On donne $${F}(x) = ${e}$. La fonction $${F}$ est-elle affine ?</p>`,
+    etapes: [q1({ aide }), q2({ aide: 'Compare l’expression réduite avec la forme $ax + b$.' })], seul: [q1(), q2()],
+    copie: [`$${F}(x) = ${e}$`, ...(dev ? [`$${F}(x) = ${dev}$`] : []), `$${F}(x) = ${r}$`, box(!A ? `$${F}$ n’est pas affine.` : A.b.v ? `$${F}$ est affine, avec $a = ${A.r.t}$ et $b = ${A.b.t}$.` : `$${F}$ est linéaire, donc affine.`)] };
+}
+
+/* Situations : § est le nombre répété x fois, ¤ est le nombre fixe, s = -1 quand la quantité diminue */
+const SITUATIONS = [
+  { F: 'p', t: 'Au bowling, la location des chaussures coûte ¤ €. Chaque partie coûte § €. On appelle $x$ le nombre de parties et $p(x)$ le prix payé en euros.', a: [5, 6, 7], b: [2, 3, 4], s: 1 },
+  { F: 'h', t: 'Un bambou mesure ¤ cm. Il grandit de § cm par jour. On appelle $x$ le nombre de jours et $h(x)$ la hauteur du bambou en centimètres.', a: [8, 12, 15], b: [30, 45, 50], s: 1 },
+  { F: 'n', t: 'Un livre compte ¤ pages. Lina en lit § par jour. On appelle $x$ le nombre de jours de lecture et $n(x)$ le nombre de pages qui restent à lire.', a: [15, 20, 25], b: [300, 320, 450], s: -1 },
+  { F: 't', t: 'Au pied d’une montagne, il fait ¤ degrés. La température baisse de § degrés quand on monte de $1$ km. On appelle $x$ l’altitude gagnée en kilomètres et $t(x)$ la température en degrés.', a: [6, 6.5], b: [18, 20, 23], s: -1 },
+  { F: 'c', t: 'Un abonnement à un site de films coûte ¤ € par mois, quel que soit le nombre de films regardés. On appelle $x$ le nombre de films regardés dans le mois et $c(x)$ le prix payé en euros.', a: [0], b: [9, 12, 14], s: 1, type: 1 },
+  { F: 'm', t: 'Une feuille de papier pèse § g. On appelle $x$ le nombre de feuilles et $m(x)$ la masse totale en grammes.', a: [4.5, 5], b: [0], s: 1, type: 1 },
+  { F: 'k', t: 'La largeur d’un rectangle est $x$ cm. Sa longueur mesure ¤ cm de plus que sa largeur. On appelle $k(x)$ l’aire de ce rectangle en centimètres carrés.', b: [2, 3, 5], type: 2 }
+];
+function situation(c, a = pick(c.a || [0]), b = pick(c.b)) {
+  const { F } = c, A = c.type === 2 ? null : Af(c.s * a, b), e = A ? af(A) : `x^2 + ${b}x`, bon = A ? nature(A) : NONAFF;
+  const pourquoi = !A ? `La longueur est $x + ${b}$. L’aire est $x(x + ${b}) = ${e}$.` : !a ? `Le prix ne dépend pas de $x$. Donc $${F}(x) = ${e}$.` : `On ${c.s < 0 ? `part de $${b}$ et on retire $x$ fois` : 'compte $x$ fois'} $${num(a)}$${c.s > 0 && b ? `, puis on ajoute $${b}$` : ''}. Donc $${F}(x) = ${e}$.`;
+  const err = !A ? [[lin(1, b), 'C’est la longueur du rectangle.'], [lin(4, 2 * b), 'C’est le périmètre du rectangle.']] : !a ? [[lin(b, 0), 'Le prix est le même pour un film ou pour dix films.']] : [[lin(b, c.s * a), `C’est le nombre $${num(a)}$ qui est répété $x$ fois.`], ...(c.s < 0 ? [[lin(a, b), 'La quantité diminue. Vérifie le signe.'], [lin(a, -b), `On part de $${b}$, puis on retire.`]] : []), ...(b ? [[lin(c.s * a, 0), `Il ne faut pas oublier $${b}$.`]] : [])];
+  const q1 = o => Qe(`Écris $${F}(x)$ en fonction de $x$.`, e, { pourquoi, erreurs: err, defaut: 'Essaie d’abord avec un nombre simple, par exemple $10$. Quel calcul fais-tu ?', ...o });
+  const q2 = o => Qc(`Que peut-on dire de la fonction $${F}$ ?`, bon, NATURES, { pourquoi: A ? raisonNature(A) : 'Il y a un terme en $x^2$. La formule n’est pas de la forme $ax + b$.', defaut: 'Compare ta formule avec la forme $ax + b$.', ...o });
+  return { cle: A ? cleF(A) : 'aire', q: c.t.replace('§', `$${num(a)}$`).replace('¤', `$${b}$`), etapes: [q1({ aide: 'Imagine que $x = 10$. Écris le calcul, puis remplace $10$ par $x$.' }), q2({ aide: 'Regarde s’il y a un terme en $x$ et un nombre seul.' })], seul: [q1(), q2()],
+    copie: [`$${F}(x) = ${e}$`, box(`$${F}$ ${A ? (!A.b.v ? 'est linéaire, donc affine.' : !A.r.v ? 'est constante, donc affine.' : `est affine, avec $a = ${A.r.t}$ et $b = ${A.b.t}$.`) : 'n’est pas affine.'}`)] };
+}
+function exoSituations(ex) {
+  const intro = '<p>Dans chaque situation, écris la formule de la fonction, puis dis si elle est affine.</p>';
+  if (ex) return deux(intro, [situation(SITUATIONS[0], 6, 3), situation(SITUATIONS[2], 20, 320)]);
+  return deux(intro, shuffle([situation(pick(SITUATIONS.filter(s => !s.type))), situation(pick(SITUATIONS.filter(s => s.type)))]));
+}
+
+/* ---------- 2. Image et antécédent ---------- */
+/* Calcul de l'image, une ligne par étape. f : écriture des résultats (pour les euros) */
+const calcul = (A, x) => (A.r.v === 1 ? x.t : A.r.v === -1 ? '-' + par(x) : `${A.r.t} * ${par(x)}`) + (A.b.v ? sg(A.b) : '');
+function lignesImage(F, A, x, f = r => r) {
+  const g = `${F}(${x.t})`, p = f(mul(A.r, x)), l = [calcul(A, x), p.t + (A.b.v ? sg(A.b) : '')];
+  return [...new Set(A.b.v ? l : [l[0]])].map(c => `$${g} = ${c}$`).concat(box(`$${g} = ${f(img(A, x)).t}$`));
+}
+function qImage(F, A, x, o = {}) {
+  const y = (o.f || (r => r))(img(A, x));
+  return Qr(o.q || `Calcule $${F}(${x.t})$.`, y, { erreurs: [[A.r.v * (x.v + A.b.v), 'La multiplication est prioritaire. Multiplie d’abord, puis ajoute.'], [A.r.v * x.v, `Tu as oublié $${absT(A.b)}$ dans la formule.`], [A.r.v * x.v - A.b.v, 'Vérifie le signe du dernier nombre de la formule.'], [A.r.v + x.v + A.b.v, `Dans $${ax(A.r)}$, le nombre $x$ est multiplié par $${A.r.t}$.`], [(x.v - A.b.v) / A.r.v, `Tu as cherché l’antécédent de $${x.t}$. Ici, on demande son image.`]].filter(e => A.b.v || e[0] !== A.r.v * x.v), pourquoi: `$${F}(${x.t}) = ${calcul(A, x)} = ${y.t}$.`, defaut: `Remplace $x$ par $${x.t}$ dans la formule.`, ...o });
+}
+function exoImage(ex) {
+  const F = ex ? 'f' : NOMF(), A = ex ? Af(-4, 7) : tirerA(.25, .2);
+  let m, p; if (ex) [m, p] = [rat(-3), rat(2.5)]; else do { m = nombreX(A.r); p = nombreX(A.r); } while (m.v === p.v || Math.abs(m.v) === 1);
+  const c = calcul(A, m), prod = mul(A.r, m), qp = `Calcule l’image de $${p.t}$ par la fonction $${F}$.`;
+  return { cle: [cleF(A), m.t, p.t], enonce: `<p>On considère la fonction affine $${F}$ définie par $${F}(x) = ${af(A)}$. Calcule $${F}(${m.t})$, puis l’image de $${p.t}$ par la fonction $${F}$.</p>`,
+    etapes: [Qc(`Quel calcul donne $${F}(${m.t})$ ?`, `$${c}$`, shuffle([`$${c}$`, `$${A.r.t} + ${par(m)}${sg(A.b)}$`, `$${A.r.t} * (${m.t}${sg(A.b)})$`]), { aide: `Remplace $x$ par $${m.t}$ dans $${af(A)}$.`, pourquoi: `$${ax(A.r)}$ veut dire $${A.r.t} * x$. On remplace $x$ par $${m.t}$.${m.v < 0 ? ' Le nombre négatif s’écrit entre parenthèses.' : ''}`, defaut: `$${ax(A.r)}$ est une multiplication.` }),
+      Qr(`La multiplication est prioritaire. Calcule $${A.r.t} * ${par(m)}$.`, prod, { aide: A.r.frac ? `Multiplie $${num(Math.abs(m.v))}$ par $${Math.abs(A.r.n)}$, puis divise par $${A.r.d}$. Pense au signe.` : 'Pense à la règle des signes.', pourquoi: `$${A.r.t} * ${par(m)} = ${prod.t}$.`, defaut: 'Refais la multiplication et vérifie le signe.' }),
+      qImage(F, A, m, { q: `Termine le calcul de $${F}(${m.t})$.`, aide: `Calcule $${prod.t}${sg(A.b)}$.` }), qImage(F, A, p, { q: qp, aide: `Calculer l’image de $${p.t}$, c’est calculer $${F}(${p.t})$.` })],
+    seul: [qImage(F, A, m), qImage(F, A, p, { q: qp })], copie: [...lignesImage(F, A, m), ...lignesImage(F, A, p)] };
+}
+
+/* Résolution de ax + b = y, avec l'opération en rouge sur les deux membres.
+   o : v (nom de l'inconnue), u (unité de la réponse), f (écriture des résultats intermédiaires) */
+function resoudre(A, y, o = {}) {
+  const { r, b } = A, v = o.v || 'x', z = (o.f || (n => n))(som(y, opp(b))), x = quo(z, r), e = `${af(A, v)} = ${y.t}`, copie = [`$${e}$`], etapes = [];
+  if (b.v) {
+    const op = (b.v > 0 ? ' - ' : ' + ') + absT(b);
+    copie.push(`$${af(A, v)}[[${op}]] = ${y.t}[[${op}]]$`, `$${ax(r, v)} = ${z.t}$`);
+    etapes.push(Qr(`${b.v > 0 ? 'Soustrais' : 'Ajoute'} $${absT(b)}$ aux deux membres de $${e}$. À gauche, il reste $${ax(r, v)}$. Combien trouves-tu à droite ?`, z, { erreurs: [[y.v + b.v, `Vérifie l’opération. Il faut calculer $${y.t}${op}$.`]], aide: `Calcule $${y.t}${op}$.`, pourquoi: `$${y.t}${op} = ${z.t}$, donc $${ax(r, v)} = ${z.t}$.`, defaut: `Calcule $${y.t}${op}$.` }));
+  }
+  let k = r, w = z;
+  if (r.frac) {
+    k = rat(r.n); w = mul(z, rat(r.d));
+    copie.push(`$${ax(r, v)}[[ * ${r.d}]] = ${z.t}[[ * ${r.d}]]$`, `$${ax(k, v)} = ${w.t}$`);
+    if (k.v !== 1) etapes.push(Qr(`Multiplie les deux membres de $${ax(r, v)} = ${z.t}$ par $${r.d}$. À gauche, il reste $${ax(k, v)}$. Combien trouves-tu à droite ?`, w, { aide: `Calcule $${z.t} * ${r.d}$.`, pourquoi: `$${z.t} * ${r.d} = ${w.t}$, donc $${ax(k, v)} = ${w.t}$.`, defaut: `Calcule $${z.t} * ${r.d}$.` }));
+  }
+  if (k.v !== 1) copie.push(`$‹${ax(k, v)}/[[${k.t}]]› = ‹${w.t}/[[${k.t}]]›$`, `$${v} = ${x.t}$`);
+  const fois = r.frac && k.v === 1;
+  const q = s => Qr(s, x, { u: o.u, erreurs: [[y.v / r.v, `Tu as oublié $${absT(b)}$. Commence par ${b.v > 0 ? 'le soustraire' : 'l’ajouter'} aux deux membres.`], [(y.v + b.v) / r.v, `Vérifie la première étape. Il faut ${b.v > 0 ? 'soustraire' : 'ajouter'} $${absT(b)}$ aux deux membres.`], [z.v - r.v, `$${ax(r, v)}$ est une multiplication. Il faut diviser et non soustraire.`], [r.v / z.v, `Tu as divisé dans le mauvais sens. Divise $${z.t}$ par $${r.t}$.`], [r.v * y.v + b.v, `Tu as calculé une image. Il faut résoudre $${e}$.`]].filter(e => b.v || e[0] !== y.v / r.v),
+    aide: fois ? `Multiplie les deux membres de $${ax(r, v)} = ${z.t}$ par $${r.d}$.` : `Divise les deux membres de $${ax(k, v)} = ${w.t}$ par $${k.t}$.`, pourquoi: `Je ${fois ? 'multiplie' : 'divise'} les deux membres par $${fois ? r.d : k.t}$. J’obtiens $${v} = ${x.t}$.`, defaut: `Résous l’équation $${e}$.` });
+  return { x, e, copie, etapes, q };
+}
+const choixEquation = (A, y, q) => { const bon = `$${af(A)} = ${y.t}$`; return Qc(q, bon, shuffle([bon, `$x = ${calcul(A, y)}$`, `$${ax(A.r)} = ${y.t}$`]), { aide: `On connaît l’image, $${y.t}$. On cherche le nombre de départ $x$.`, pourquoi: `On cherche le nombre $x$ dont l’image est $${y.t}$.`, defaut: `L’image est $${y.t}$. Reprends la formule complète de la fonction.` }); };
+function antecedent(F, A, y) {
+  const s = resoudre(A, y), q = `Quel est l’antécédent de $${y.t}$ par la fonction $${F}$ ?`;
+  return { ...s, etapes: [choixEquation(A, y, `Chercher l’antécédent de $${y.t}$, c’est résoudre quelle équation ?`), ...s.etapes, s.q(q)], seul: s.q(q), copie: [`$${F}(x) = ${y.t}$`, ...s.copie, box(`L’antécédent de $${y.t}$ est $${s.x.t}$.`)] };
+}
+function exoAntecedent(ex) {
+  const F = ex ? 'g' : NOMF(), A = ex ? Af(-5, 3) : tirerA(.2, .2);
+  let x; do x = ex ? rat(4) : nombreX(A.r); while (Math.abs(x.v) === 1);
+  if (!ex && A.r.d === 1 && chance(.25)) x = rat(nonNul(-8, 8), Math.abs(A.r.n));
+  const y = img(A, x), a = antecedent(F, A, y);
+  if (!ex && (y.frac || y.v === A.b.v || [y.v, a.x.v].some(v => !v))) return exoAntecedent(ex);
+  return { cle: [cleF(A), y.t], enonce: `<p>On considère la fonction affine $${F}$ définie par $${F}(x) = ${af(A)}$. Calcule l’antécédent de $${y.t}$ par la fonction $${F}$.</p>`,
+    etapes: [...a.etapes, qImage(F, A, x, { q: `Vérifie ta réponse. Combien vaut $${F}(${x.t})$ ?`, aide: 'Tu dois retrouver le nombre de l’énoncé.' })], seul: [a.seul], copie: [...a.copie, 'Vérification', `$${F}(${x.t}) = ${calcul(A, x)} = ${y.t}$`] };
+}
+function exoCompleter(ex) {
+  const F = ex ? 'h' : NOMF(), A = ex ? Af(rat(2, 3), -4) : tirerA(.25, .35), O = rat(0);
+  let m, x; if (ex) [m, x] = [rat(-3), rat(9)]; else do { m = nombreX(A.r); x = nombreX(A.r); } while (m.v === x.v || [m, x].some(z => Math.abs(z.v) === 1));
+  const y = img(A, x), T = tableau('$x$', [m.t, 0, '?'], `$${F}(x)$`, ['?', '?', y.t]), s = resoudre(A, y), qa = s.q(`Quel nombre faut-il écrire au-dessus de $${y.t}$ ?`);
+  const q = z => o => qImage(F, A, z, { q: `Quel nombre faut-il écrire sous $${z.t}$ ?`, ...o });
+  if (!ex && !y.v) return exoCompleter(ex);
+  return { cle: [cleF(A), y.t], enonce: `<p>On considère la fonction affine $${F}$ définie par $${F}(x) = ${af(A)}$. Complète ce tableau de valeurs.</p>${T}`,
+    etapes: [q(m)({ aide: `C’est l’image de $${m.t}$.` }), q(O)({ aide: `Multiplier par $0$ donne $0$.`, pourquoi: `$${F}(0) = ${A.r.t} * 0${sg(A.b)} = ${A.b.t}$. L’image de $0$ est toujours le nombre $b$.` }),
+      Qc(`Pour trouver le nombre écrit au-dessus de $${y.t}$, que faut-il faire ?`, `Résoudre $${s.e}$.`, shuffle([`Résoudre $${s.e}$.`, `Calculer $${F}(${y.t})$.`]), { aide: 'La première ligne contient les nombres de départ. La deuxième ligne contient leurs images.', pourquoi: `$${y.t}$ est sur la ligne des images. On cherche son antécédent.`, defaut: `Sur quelle ligne se trouve $${y.t}$ ?` }), ...s.etapes, qa],
+    seul: [q(m)(), q(O)(), qa], copie: [...lignesImage(F, A, m), box(`$${F}(0) = ${A.b.t}$`), ...s.copie.slice(0, -1), box(s.copie.at(-1)), tableau('$x$', [m.t, 0, x.t], `$${F}(x)$`, [img(A, m).t, A.b.t, y.t])] };
+}
+
+/* ---------- 3. Représentation graphique ---------- */
+/* Escalier [p, q] : on avance de p, puis l'ordonnée varie de q. La droite coupe l'axe des ordonnées en (0 ; b). */
+const PENTES = [[1, 1], [1, 2], [1, 3], [1, 4], [2, 1], [2, 3], [2, 5], [3, 1], [3, 2], [3, 4], [4, 1], [4, 3]].flatMap(([p, q]) => [[p, q], [p, -q]]);
+function tirerDroite(bmax = 4) {
+  for (;;) { const [p, q] = pick(PENTES), b = nonNul(-bmax, bmax); if (Math.abs(b + q) <= 5) return { p, q, b, A: Af(rat(q, p), b) }; }
+}
+const ariaD = d => `Droite qui passe par les points (0 ; ${d.b}) et (${d.p} ; ${d.b + d.q}).`;
+const varie = q => q > 0 ? `on monte de $${q}$` : q < 0 ? `on descend de $${-q}$` : 'on reste à la même hauteur';
+const SIGNES = ['Il est positif.', 'Il est négatif.', 'Il est égal à $0$.'], SIGNES_B = ['Elle est positive.', 'Elle est négative.', 'Elle est égale à $0$.'], signe = (n, t = SIGNES) => t[n > 0 ? 0 : n < 0 ? 1 : 2];
+function exoSignes(ex) {
+  const F = ex ? 'f' : NOMF(), d = ex ? { p: 2, q: -3, b: 4 } : pick([tirerDroite, tirerDroite, tirerDroite, () => ({ p: 1, q: 0, b: nonNul(-4, 4) }), () => { const [p, q] = pick(PENTES); return { p, q, b: 0 }; }])(), A = Af(rat(d.q, d.p), d.b);
+  const f = (pts = []) => repere({ droites: [{ a: A.r.v, b: d.b }], pts, aria: ariaD(d) });
+  const q1 = o => Qc('Que peut-on dire du coefficient directeur $a$ ?', signe(d.q), SIGNES, { pourquoi: d.q > 0 ? 'De gauche à droite, la droite monte. Donc $a$ est positif.' : d.q < 0 ? 'De gauche à droite, la droite descend. Donc $a$ est négatif.' : 'La droite est horizontale. Donc $a = 0$ et la fonction est constante.', defaut: 'Suis la droite de gauche à droite. Est-ce qu’elle monte ou est-ce qu’elle descend ?', ...o });
+  const q2 = o => Qc('Que peut-on dire de l’ordonnée à l’origine $b$ ?', signe(d.b, SIGNES_B), SIGNES_B, { pourquoi: d.b ? `La droite coupe l’axe des ordonnées ${d.b > 0 ? 'au-dessus' : 'au-dessous'} de l’origine.` : 'La droite passe par l’origine. La fonction est linéaire.', defaut: 'Regarde l’endroit où la droite coupe l’axe vertical.', ...o });
+  const q3 = o => Qn('Quelle est la valeur de $b$ ?', d.b, { pourquoi: `La droite passe par le point $(0 ; ${d.b})$, donc $b = ${d.b}$.${f([{ x: 0, y: d.b, nom: '' }])}`, defaut: 'Lis l’ordonnée du point où la droite coupe l’axe vertical.', ...o });
+  return { cle: [cleF(A), 'signes'], enonce: `<p>Cette droite représente une fonction affine $${F}$ définie par $${F}(x) = ax + b$. Trouve le signe de $a$, puis le signe et la valeur de $b$.</p>${f()}`,
+    etapes: [q1({ aide: 'Suis la droite de gauche à droite.' }), q2({ aide: 'C’est l’ordonnée du point où la droite coupe l’axe vertical.' }), q3({ aide: 'Lis la graduation sur l’axe vertical.' })], seul: [q1(), q2(), q3()],
+    copie: [`La droite ${d.q > 0 ? 'monte' : d.q < 0 ? 'descend' : 'est horizontale'}.`, box(d.q ? `$a$ est ${d.q > 0 ? 'positif' : 'négatif'}.` : '$a = 0$'), `La droite passe par $(0 ; ${d.b})$.`, box(`$b = ${d.b}$`)] };
+}
+/* Lecture de la formule sur une droite */
+const lignesFormule = (F, d, A) => [`La droite passe par $(0 ; ${d.b})$, donc $b = ${d.b}$.`, `Quand on avance de $${d.p}$, ${varie(d.q)}.`, `$a = ‹${d.q}/${d.p}›${`‹${d.q}/${d.p}›` === A.r.t ? '' : ` = ${A.r.t}`}$`, box(`$${F}(x) = ${af(A)}$`)];
+const qFormule = (F, A, o) => Qe(o?.q || `Écris l’expression de $${F}(x)$.`, af(A), { erreurs: [[af({ r: A.b, b: A.r }), 'Tu as échangé $a$ et $b$. Le nombre $a$ multiplie $x$.'], [af({ r: opp(A.r), b: A.b }), 'Vérifie le signe de $a$. La droite monte-t-elle ou descend-elle ?'], ...(A.r.v ? [[af({ r: quo(rat(1), A.r), b: A.b }), 'Tu as divisé dans le mauvais sens. On divise l’écart vertical par l’écart horizontal.']] : []), [af({ r: A.r, b: rat(0) }), 'Tu as oublié $b$.']], pourquoi: `$a = ${A.r.t}$ et $b = ${A.b.t}$, donc $${F}(x) = ${af(A)}$.`, defaut: `Lis $b$ sur l’axe vertical. Pour $a$, pars de ce point et rejoins un autre point du quadrillage.`, ...o });
+function exoFormuleGraphe(ex) {
+  const F = ex ? 'g' : NOMF(), d = ex ? { p: 3, q: 2, b: -1, A: Af(rat(2, 3), -1) } : tirerDroite(), { p, q, b, A } = d, B = { x: 0, y: b, nom: '' };
+  const f = (pts = [], pas = []) => repere({ droites: [{ a: A.r.v, b }], pts, pas, aria: ariaD(d) });
+  return { cle: [cleF(A), 'graphe'], enonce: `<p>Cette droite représente une fonction affine $${F}$. Détermine l’expression de $${F}(x)$.</p>${f()}`,
+    etapes: [Qn(`On sait que $${F}(x) = ax + b$. Lis l’ordonnée à l’origine $b$.`, b, { aide: 'C’est l’ordonnée du point où la droite coupe l’axe vertical.', pourquoi: `La droite passe par le point $(0 ; ${b})$, donc $b = ${b}$.${f([B])}`, defaut: 'Lis l’ordonnée du point où la droite coupe l’axe vertical.' }),
+      Qn(`Pars du point $(0 ; ${b})$ et avance de $${p}$. De combien l’ordonnée varie-t-elle pour rejoindre la droite ? Écris un nombre négatif si on descend.`, q, { erreurs: [[b + q, 'Tu as donné l’ordonnée du point d’arrivée. On cherche de combien elle a varié.']], aide: 'Compte les carreaux dans le sens vertical.', pourquoi: `Quand on avance de $${p}$, ${varie(q)}.${f([B, { x: p, y: b + q, nom: '' }], [{ x: 0, y: b, dx: p, dy: q }])}`, defaut: 'Compte les carreaux et vérifie le signe.' }),
+      Qr('Combien vaut le coefficient directeur $a$ ?', A.r, { erreurs: [[p / q, 'Tu as divisé dans le mauvais sens.']], aide: `Divise l’écart vertical par l’écart horizontal.${A.r.frac ? ' La division ne tombe pas juste. Écris une fraction.' : ''}`, pourquoi: `$a = ‹${q}/${p}›${`‹${q}/${p}›` === A.r.t ? '' : ` = ${A.r.t}`}$.`, defaut: `Divise $${q}$ par $${p}$.` }), qFormule(F, A, { aide: 'Remplace $a$ et $b$ dans $ax + b$.' })],
+    seul: [qFormule(F, A)], copie: lignesFormule(F, d, A) };
+}
+function exoTracer(ex) {
+  const F = ex ? 'f' : NOMF(), d = ex ? { p: 2, q: -3, b: 3, A: Af(-1.5, 3) } : tirerDroite();
+  const { p, q, b, A } = d, x = rat(p), dessin = repere({ droites: [{ a: A.r.v, b }], pts: [{ x: 0, y: b, nom: 'A' }, { x: p, y: b + q, nom: 'B' }], aria: ariaD(d) }), fig = `<div class="fig-copie">${dessin}</div>`;
+  const qd = o => Qd('Clique sur le repère pour placer deux points de la droite. La droite se trace toute seule.', A, [[0, b], [p, b + q]], { pourquoi: `Les points $A(0 ; ${b})$ et $B(${p} ; ${b + q})$ conviennent.${dessin}`, defaut: 'Calcule les images de deux nombres, puis place les deux points.', ...o });
+  return { cle: [cleF(A), 'tracer'], enonce: `<p>Trace la représentation graphique de la fonction affine $${F}$ définie par $${F}(x) = ${af(A)}$.</p>`,
+    etapes: [qImage(F, A, rat(0), { q: `Il faut deux points pour tracer une droite. On commence par $x = 0$. Calcule $${F}(0)$.`, aide: 'L’image de $0$ se lit directement dans la formule.', pourquoi: `$${F}(0) = ${b}$. La droite passe par le point $(0 ; ${b})$.` }),
+      qImage(F, A, x, { q: `On choisit ensuite $x = ${p}$${A.r.d > 1 ? ' pour obtenir un nombre entier' : ''}. Calcule $${F}(${p})$.`, aide: `Remplace $x$ par $${p}$ dans la formule.` }), qd({ aide: `Place les points de coordonnées $(0 ; ${F}(0))$ et $(${p} ; ${F}(${p}))$.` })],
+    seul: [qd()], copie: [`$${F}$ est affine, donc sa représentation graphique est une droite.`, `$${F}(0) = ${b}$`, ...lignesImage(F, A, x), `La droite passe par $A(0 ; ${b})$ et $B(${p} ; ${b + q})$.`, fig] };
+}
+const D = i => `$(d_${i + 1})$`;
+function exoReconnaitre(ex) {
+  const F = ex ? 'f' : NOMF(), G = F === 'g' ? 'h' : 'g';
+  let f, g, c, z;
+  if (ex) [f, z, g, c] = [{ p: 1, q: 2, b: -3 }, { p: 1, q: -2, b: -3 }, { p: 3, q: -1, b: 2 }, { p: 1, q: 0, b: 4 }];
+  else for (;;) {
+    f = tirerDroite(3); g = tirerDroite(3); c = { p: 1, q: 0, b: nonNul(-4, 4) }; z = pick([{ ...f, q: -f.q }, { ...f, b: -f.b }]);
+    const l = [f, z, g, c].map(d => d.q / d.p);
+    if (Math.abs(z.b + z.q) <= 5 && Math.abs(Math.atan(l[0]) - Math.atan(l[2])) > .3 && Math.abs(Math.atan(l[1]) - Math.atan(l[2])) > .3 && new Set([f.b, g.b, c.b]).size === 3) break;
+  }
+  const T = [f, z, g, c].map(d => ({ ...d, A: Af(rat(d.q, d.p), d.b) })), ordre = ex ? [2, 0, 3, 1] : shuffle([0, 1, 2, 3]), place = i => D(ordre.indexOf(i)), toutes = [0, 1, 2, 3].map(D);
+  const fig = repere({ droites: ordre.map((k, i) => ({ a: T[k].A.r.v, b: T[k].b, nom: i + 1, c: i })), aria: 'Quatre droites dans un repère. ' + ordre.map((k, i) => `d${i + 1} : ${ariaD(T[k])}`).join(' ') });
+  const A = T[0].A, x = rat(f.p);
+  const q1 = o => Qc('Quelle droite représente une fonction constante ?', place(3), toutes, { pourquoi: `La droite ${place(3)} est horizontale.`, defaut: 'Tous les nombres ont la même image. La droite est donc horizontale.', ...o });
+  const q2 = o => Qc(`Quelle droite représente la fonction $${F}$ définie par $${F}(x) = ${af(A)}$ ?`, place(0), toutes, { pourquoi: `$b = ${f.b}$ et $a$ est ${f.q > 0 ? 'positif' : 'négatif'}. La droite ${place(0)} coupe l’axe vertical en $${f.b}$ et elle ${f.q > 0 ? 'monte' : 'descend'}.`, defaut: 'Cherche où la droite coupe l’axe vertical, puis regarde si elle monte ou si elle descend.', ...o });
+  const q3 = o => qFormule(G, T[2].A, { q: `La droite ${place(2)} représente une fonction $${G}$. Écris l’expression de $${G}(x)$.`, ...o });
+  return { cle: [...T.map(t => cleF(t.A)), 'quatre'], enonce: `<p>On a tracé quatre droites dans le même repère.</p>${fig}`,
+    etapes: [q1({ aide: 'Une fonction constante donne la même image à tous les nombres.' }), Qn(`On donne $${F}(x) = ${af(A)}$. En quelle ordonnée la droite qui représente $${F}$ coupe-t-elle l’axe vertical ?`, f.b, { aide: 'C’est l’ordonnée à l’origine $b$.', pourquoi: `$${F}(0) = ${f.b}$.`, defaut: 'Lis le nombre $b$ dans la formule.' }), q2({ aide: `Le coefficient directeur est $${A.r.t}$. Son signe dit si la droite monte ou si elle descend.` }), q3({ aide: `Lis $b$ sur l’axe vertical. Ensuite, avance de $${g.p}$ et compte les carreaux.` })],
+    seul: [q1(), q2(), q3()], copie: [box(`${place(3)} est horizontale. Elle représente une fonction constante.`), `$${F}(0) = ${f.b}$`, ...lignesImage(F, A, x).slice(0, 1).map(l => l.replace(/\$$/, ` = ${f.b + f.q}$`)), box(`${place(0)} passe par $(0 ; ${f.b})$ et $(${f.p} ; ${f.b + f.q})$. Elle représente $${F}$.`), `Pour ${place(2)} :`, ...lignesFormule(G, T[2], T[2].A)] };
+}
+
+/* ---------- 4. Déterminer une fonction affine ---------- */
+/* On connaît f(0) = b et f(m) = n */
+function avecOrigine(F, A, m) {
+  const n = img(A, m), s = resoudre({ r: m, b: A.b }, n, { v: 'a' }), qf = o => Qe(`Écris l’expression de $${F}(x)$.`, af(A), { erreurs: [[af({ r: A.b, b: A.r }), 'Tu as échangé $a$ et $b$.'], [af({ r: quo(n, m), b: A.b }), `Tu as oublié $b$ dans le calcul de $a$. Vérifie avec l’image de $${m.t}$.`]], pourquoi: `$a = ${A.r.t}$ et $b = ${A.b.t}$, donc $${F}(x) = ${af(A)}$.`, defaut: `Vérifie ta formule. L’image de $0$ doit être $${A.b.t}$ et l’image de $${m.t}$ doit être $${n.t}$.`, ...o });
+  return { n, qf, copie: [`$${F}(x) = ax + b$`, `$${F}(0) = ${A.b.t}$, donc $b = ${A.b.t}$.`, `$${F}(${m.t}) = ${n.t}$`, ...s.copie, box(`$${F}(x) = ${af(A)}$`), 'Vérification', `$${F}(${m.t}) = ${calcul(A, m)} = ${n.t}$`],
+    etapes: [Qr('La fonction est affine, donc sa formule est de la forme $ax + b$. Combien vaut $b$ ?', A.b, { erreurs: [[n.v, 'Le nombre $b$ est l’image de $0$.']], aide: 'Le nombre $b$ est l’image de $0$.', pourquoi: `$${F}(0) = a * 0 + b = b$ et $${F}(0) = ${A.b.t}$, donc $b = ${A.b.t}$.`, defaut: 'Quelle est l’image de $0$ ?' }),
+      Qc(`On remplace $x$ par $${m.t}$. Quelle équation obtient-on ?`, `$${s.e}$`, shuffle([`$${s.e}$`, `$${ax(m, 'a')} = ${n.t}$`, `$${af({ r: n, b: A.b }, 'a')} = ${m.t}$`]), { aide: `$${F}(${m.t}) = a * ${par(m)}${sg(A.b)}$.`, pourquoi: `$${F}(${m.t}) = ${n.t}$. On écrit $${ax(m, 'a')}$ avec le nombre devant la lettre.`, defaut: `L’image de $${m.t}$ est $${n.t}$. N’oublie pas $b$.` }), ...s.etapes, s.q('Combien vaut $a$ ?'), qf({ aide: 'Remplace $a$ et $b$ dans $ax + b$.' })] };
+}
+function exoOrigine(ex) {
+  const F = ex ? 'f' : NOMF(), A = ex ? Af(3, -5) : tirerA(.3, .2);
+  let m = rat(4); if (!ex) do m = nombreX(A.r); while (Math.abs(m.v) === 1 || m.d > 1);
+  const c = avecOrigine(F, A, m), g = ex ? 0 : R(0, 1);
+  if (!ex && [0, m.v, A.b.v].includes(c.n.v)) return exoOrigine(ex);
+  return { cle: [cleF(A), m.t], enonce: g ? `<p>La droite qui représente une fonction affine $${F}$ passe par les points $A(0 ; ${A.b.t})$ et $B(${m.t} ; ${c.n.t})$. Détermine l’expression de $${F}(x)$.</p>` : `<p>$${F}$ est une fonction affine. On sait que $${F}(0) = ${A.b.t}$ et $${F}(${m.t}) = ${c.n.t}$. Détermine l’expression de $${F}(x)$.</p>`, etapes: c.etapes, seul: [c.qf()], copie: c.copie };
+}
+/* On connaît f(m) = n et f(p) = q, avec m < p */
+function avecDeux(F, A, m, p, f = r => r) {
+  const n = f(img(A, m)), q = f(img(A, p)), dy = f(som(q, opp(n))), dx = som(p, opp(m)), k = f(mul(A.r, m)), brut = `‹${dy.t}/${dx.t}›`, op = (k.v > 0 ? ' - ' : ' + ') + absT(k);
+  const ecart = `‹${q.t} - ${par(n)}/${p.t} - ${par(m)}›`, B = som(n, opp(k));
+  const qa = o => Qr('Combien vaut le coefficient $a$ ?', A.r, { erreurs: [[dx.v / dy.v, 'Tu as divisé dans le mauvais sens. L’écart entre les images est au numérateur.'], [-A.r.v, 'Vérifie le signe. Il faut faire les deux soustractions dans le même ordre.'], [q.v / p.v, 'Cette fonction n’est pas forcément linéaire. Il faut utiliser les écarts.'], [n.v / m.v, 'Cette fonction n’est pas forcément linéaire. Il faut utiliser les écarts.']], pourquoi: `$a = ${brut}${brut === A.r.t ? '' : ` = ${A.r.t}`}$.`, defaut: `Calcule $${ecart}$.`, ...o });
+  const qf = o => Qe(o?.q || `Écris l’expression de $${F}(x)$.`, af(A), { erreurs: [[af({ r: quo(dx, dy), b: A.b }), 'Tu as divisé dans le mauvais sens pour calculer $a$.'], [af({ r: A.r, b: n }), `Tu as pris $b = ${n.t}$. Mais $${n.t}$ est l’image de $${m.t}$, et non celle de $0$.`], [af({ r: A.r, b: q }), `Tu as pris $b = ${q.t}$. Mais $${q.t}$ est l’image de $${p.t}$, et non celle de $0$.`], [af({ r: A.r, b: rat(0) }), 'Tu as trouvé $a$. Il reste à calculer $b$.']], pourquoi: `$a = ${A.r.t}$ et $b = ${A.b.t}$, donc $${F}(x) = ${af(A)}$.`, defaut: `Vérifie ta formule avec l’image de $${m.t}$ et l’image de $${p.t}$.`, ...o });
+  return { n, q, ecart, qa, qf,
+    copie: [`$${F}(x) = ax + b$`, `$a = ‹${F}(${p.t}) - ${F}(${m.t})/${p.t} - ${par(m)}›$`, `$a = ${ecart}$`, `$a = ${brut}${brut === A.r.t ? '' : ` = ${A.r.t}`}$`, `$${F}(${m.t}) = ${n.t}$`, `$${A.r.t} * ${par(m)} + b = ${n.t}$`, `$${k.t} + b = ${n.t}$`, `$${k.t} + b[[${op}]] = ${n.t}[[${op}]]$`, `$b = ${A.b.t}$`, box(`$${F}(x) = ${af(A)}$`), 'Vérification', `$${F}(${p.t}) = ${calcul(A, p)} = ${q.t}$`],
+    etapes: [Qr(`On passe de $${m.t}$ à $${p.t}$. Quel est l’écart entre ces deux nombres de départ ?`, dx, { aide: `Calcule $${p.t} - ${par(m)}$.`, pourquoi: `$${p.t} - ${par(m)} = ${dx.t}$. C’est l’écart horizontal.`, defaut: `Calcule $${p.t} - ${par(m)}$.` }),
+      Qr('Quel est l’écart entre leurs images, dans le même ordre ? Écris un nombre négatif si les images diminuent.', dy, { erreurs: [[-dy.v, 'Garde le même ordre pour les deux soustractions.']], aide: `Calcule $${q.t} - ${par(n)}$.`, pourquoi: `$${q.t} - ${par(n)} = ${dy.t}$. C’est l’écart vertical.`, defaut: `Calcule $${q.t} - ${par(n)}$.` }),
+      qa({ aide: `Divise l’écart vertical par l’écart horizontal.${A.r.frac ? ' La division ne tombe pas juste. Écris une fraction.' : ''}` }),
+      Qr(`On sait maintenant que $${F}(x) = ${ax(A.r)} + b$ et que $${F}(${m.t}) = ${n.t}$. Donc $${k.t} + b = ${n.t}$. Combien vaut $b$ ?`, B, { erreurs: [[n.v + k.v, `Vérifie l’opération. Il faut calculer $${n.t}${op}$.`]], aide: `${k.v > 0 ? 'Soustrais' : 'Ajoute'} $${absT(k)}$ aux deux membres.`, pourquoi: `$${A.r.t} * ${par(m)} = ${k.t}$ et $b = ${n.t}${op} = ${A.b.t}$.`, defaut: `Calcule $${n.t}${op}$.` }), qf({ aide: 'Remplace $a$ et $b$ dans $ax + b$.' })] };
+}
+function tirerDeux() {
+  for (;;) {
+    const A = tirerA(.25, .2), [m, p] = [nombreX(A.r), nombreX(A.r)].sort((x, y) => x.v - y.v), n = img(A, m), q = img(A, p);
+    if (m.d === 1 && p.d === 1 && p.v - m.v > 1 && n.d === 1 && q.d === 1 && ![m, p].some(z => Math.abs(z.v) === 1) && n.v && q.v && A.r.v * m.v && Math.abs(q.v - n.v) !== p.v - m.v) return [A, m, p];
+  }
+}
+function exoDeuxImages(ex) {
+  const F = ex ? 'g' : NOMF(), [A, m, p] = ex ? [Af(-3, 2), rat(-2), rat(4)] : tirerDeux(), c = avecDeux(F, A, m, p), g = ex ? 0 : R(0, 2);
+  const s = [`<p>$${F}$ est une fonction affine. On sait que $${F}(${m.t}) = ${c.n.t}$ et $${F}(${p.t}) = ${c.q.t}$.`, `<p>$${F}$ est une fonction affine. L’image de $${m.t}$ est $${c.n.t}$. L’antécédent de $${c.q.t}$ est $${p.t}$.`, `<p>La droite qui représente une fonction affine $${F}$ passe par les points $A(${m.t} ; ${c.n.t})$ et $B(${p.t} ; ${c.q.t})$.`][g];
+  return { cle: [cleF(A), m.t, p.t], enonce: `${s} Détermine l’expression de $${F}(x)$.</p>`, etapes: c.etapes, seul: [c.qa(), c.qf()], copie: c.copie };
+}
+function exoCopie(ex) {
+  const F = ex ? 'h' : NOMF(), qui = ex ? 'Inès' : pick(PRENOMS), cas = ex ? 0 : R(0, 2);
+  let [A, m, p] = ex ? [Af(2, 5), rat(3), rat(9)] : tirerDeux();
+  const c = avecDeux(F, A, m, p), { n, q } = c, dx = p.v - m.v, dy = q.v - n.v;
+  if (!ex && (cas === 1 && n.v > 0 || cas === 0 && !Number.isInteger(m.v * dx / dy))) return exoCopie(ex);
+  const af0 = [rat(dx, dy), rat(q.v + n.v, dx), A.r][cas], b0 = cas === 2 ? n : som(n, opp(mul(af0, m)));
+  if (Math.abs(af0.v) < 1e-9 || b0.frac || cas === 0 && Math.abs(af0.v - A.r.v) < 1e-9) return exoCopie(ex);
+  const E = [`${qui} a divisé dans le mauvais sens pour calculer $a$.`, `${qui} a fait une erreur de signe en calculant l’écart entre les images.`, `${qui} a confondu $b$ avec l’image de $${m.t}$.`];
+  const eg = (s, r) => s === r.t ? s : `${s} = ${r.t}`;
+  const lignes = [[`$a = ${eg(`‹${p.t} - ${par(m)}/${q.t} - ${par(n)}›`, af0)}$`, `$b = ${b0.t}$`], [`$a = ‹${q.t} - ${absT(n)}/${p.t} - ${par(m)}› = ${af0.t}$`, `$b = ${b0.t}$`], [`$a = ${c.ecart} = ${A.r.t}$`, `$${F}(${m.t}) = ${n.t}$, donc $b = ${n.t}$.`]][cas];
+  const pourquoi = ['L’écart entre les images doit être au numérateur.', `$${q.t} - ${par(n)} = ${num(dy)}$. Soustraire un nombre négatif, c’est ajouter son opposé.`, `Le nombre $b$ est l’image de $0$. Ici, $${n.t}$ est l’image de $${m.t}$.`][cas];
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], shuffle(E), { aide: 'Refais le calcul sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais le calcul toi-même, puis compare avec la copie.' }), c.qf({ q: `Écris la bonne expression de $${F}(x)$.`, aide: `Avec la bonne formule, $${F}(${m.t}) = ${n.t}$ et $${F}(${p.t}) = ${q.t}$.` })];
+  return { cle: [cleF(A), m.t, p.t], enonce: `<p>$${F}$ est une fonction affine. On sait que $${F}(${m.t}) = ${n.t}$ et $${F}(${p.t}) = ${q.t}$. ${qui} cherche l’expression de $${F}(x)$ et écrit ceci.</p><blockquote>${lignes.map(l => `<p>${l}</p>`).join('')}<p>$${F}(x) = ${af({ r: af0, b: b0 })}$</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: c.copie };
+}
+
+/* ---------- 5. Comparer deux fonctions ---------- */
+/* Résolution de A(x) = B(x), avec le coefficient de A plus grand que celui de B */
+function egaliser(A, B, o = {}) {
+  const f = o.f || (r => r), C = { r: f(som(A.r, opp(B.r))), b: A.b }, s = resoudre(C, B.b, o), op = (B.r.v > 0 ? ' - ' : ' + ') + ax({ ...B.r, v: Math.abs(B.r.v), t: absT(B.r) }), e = `${af(A)} = ${af(B)}`;
+  const reste = o2 => Qe(`On résout $${e}$. ${B.r.v > 0 ? 'Soustrais' : 'Ajoute'} $${op.slice(3)}$ aux deux membres. À droite, il reste $${B.b.t}$. Qu’obtiens-tu à gauche ?`, af(C), { aide: `Réduis $${af(A)}${op}$.`, pourquoi: `$${af(A)}${op} = ${af(C)}$, donc $${s.e}$.`, defaut: 'Regroupe les termes en $x$.', ...o2 });
+  return { ...s, e, etapes: [...(B.r.v ? [reste()] : []), ...s.etapes], q: t => ({ ...s.q(t), defaut: `Résous l’équation $${e}$.` }), copie: [`$${e}$`, ...(B.r.v ? [`$${af(A)}[[${op}]] = ${af(B)}[[${op}]]$`] : []), ...s.copie.slice(B.r.v ? 0 : 1)] };
+}
+function exoIntersection(ex) {
+  let f, g, x0, y0;
+  if (ex) { f = Af(2, -1); g = Af(-1, 5); [x0, y0] = [2, 3]; }
+  else for (;;) {
+    const [p, q] = pick(PENTES), [r, s] = pick([...PENTES, [1, 0]]); x0 = nonNul(-3, 3); y0 = nonNul(-4, 4);
+    f = Af(rat(q, p), rat(y0 * p - q * x0, p)); g = Af(rat(s, r), rat(y0 * r - s * x0, r));
+    if (f.b.d === 1 && g.b.d === 1 && Math.abs(f.b.v) <= 5 && Math.abs(g.b.v) <= 5 && f.b.v !== g.b.v && Math.abs(Math.atan(f.r.v) - Math.atan(g.r.v)) > .5 && Math.abs(x0) + Math.abs(y0) > 1) break;
+  }
+  const haut = f.r.v > g.r.v ? ['f', 'g', 1, 2] : ['g', 'f', 2, 1], plus = x0 < 4, t = x0 + 1;
+  const fig = pts => repere({ droites: [{ a: f.r.v, b: f.b.v, nom: 1, c: 0 }, { a: g.r.v, b: g.b.v, nom: 2, c: 1 }], pts, aria: `Deux droites qui se coupent au point (${x0} ; ${y0}).` });
+  const q1 = o => Qn('Pour quel nombre $x$ a-t-on $f(x) = g(x)$ ? Réponds avec le graphique.', x0, { erreurs: [[y0, 'C’est l’ordonnée du point d’intersection. Le nombre $x$ se lit sur l’axe horizontal.']], pourquoi: `Les deux droites se coupent au point $I(${x0} ; ${y0})$. La solution est son abscisse.${fig([{ x: x0, y: y0, nom: 'I' }])}`, defaut: 'Cherche le point d’intersection des deux droites et lis son abscisse.', ...o });
+  const q2 = o => Qn(`Quelle est alors la valeur commune de $f(x)$ et de $g(x)$ ?`, y0, { erreurs: [[x0, 'C’est l’abscisse du point d’intersection. L’image se lit sur l’axe vertical.']], pourquoi: `$f(${x0}) = g(${x0}) = ${y0}$. C’est l’ordonnée du point d’intersection.`, defaut: 'Lis l’ordonnée du point d’intersection.', ...o });
+  const S = ['$f(x)$ est plus grand que $g(x)$.', '$g(x)$ est plus grand que $f(x)$.'];
+  const q3 = o => Qc(`On prend un nombre $x$ plus grand que $${x0}$. Que peut-on dire ?`, S[haut[0] === 'f' ? 0 : 1], S, { pourquoi: `À droite du point d’intersection, la droite ${D(haut[2] - 1)} est au-dessus de la droite ${D(haut[3] - 1)}.`, defaut: 'Regarde quelle droite est au-dessus de l’autre, à droite du point d’intersection.', ...o });
+  return { cle: [cleF(f), cleF(g)], enonce: `<p>La droite $(d_1)$ représente la fonction $f$. La droite $(d_2)$ représente la fonction $g$.</p>${fig([])}<p>Compare les deux fonctions avec ce graphique.</p>`,
+    etapes: [q1({ aide: 'Quand $f(x) = g(x)$, les deux droites ont un point commun.' }), q2({ aide: 'C’est l’ordonnée du point d’intersection.' }), q3({ aide: 'Regarde la partie du graphique située à droite du point d’intersection.' })], seul: [q1(), q2(), q3()],
+    copie: [`Les droites se coupent au point $I(${x0} ; ${y0})$.`, box(`$f(x) = g(x)$ pour $x = ${x0}$.`), `$f(${x0}) = g(${x0}) = ${y0}$`, `Pour $x$ plus grand que $${x0}$, ${D(haut[2] - 1)} est au-dessus de ${D(haut[3] - 1)}.`, box(`$${haut[0]}(x)$ est alors plus grand que $${haut[1]}(x)$.`)] };
+}
+function exoEquation(ex) {
+  let A, B, x;
+  if (ex) { A = Af(5, -4); B = Af(2, 8); x = rat(4); }
+  else for (;;) {
+    const c = nonNul(-5, 5), k = R(2, 6); x = rat(chance(.25) ? pick([0.5, 1.5, 2.5, -0.5, -1.5]) : nonNul(-6, 7));
+    A = Af(c + k, nonNul(-9, 9)); B = Af(c, img(A, x).v - c * x.v);
+    if (A.r.v && Math.abs(A.r.v) > 1 && Math.abs(c) > 1 && B.b.v && B.b.d === 1 && Math.abs(B.b.v) < 30 && Math.abs(x.v) !== 1) break;
+  }
+  const s = egaliser(A, B), y = img(A, x), bon = `$${s.e}$`;
+  const qx = s.q('Pour quel nombre $x$ a-t-on $f(x) = g(x)$ ?'), qy = o => qImage('f', A, x, { q: `Les droites qui représentent $f$ et $g$ se coupent en un point. Quelle est l’ordonnée de ce point ?`, defaut: `Calcule $f(${x.t})$.`, ...o });
+  return { cle: [cleF(A), cleF(B)], enonce: `<p>On donne $f(x) = ${af(A)}$ et $g(x) = ${af(B)}$. Calcule les coordonnées du point d’intersection des deux droites qui représentent $f$ et $g$.</p>`,
+    etapes: [Qc('Quelle équation faut-il résoudre ?', bon, shuffle([bon, `$${af(A)} = 0$`, `$(${af(A)}) + (${af(B)}) = 0$`]), { aide: 'Au point d’intersection, les deux images sont égales.', pourquoi: 'On cherche $x$ tel que $f(x) = g(x)$.', defaut: 'Au point d’intersection, $f(x) = g(x)$.' }), ...s.etapes, qx, qy({ aide: `Calcule $f(${x.t})$.` })], seul: [qx, qy()],
+    copie: [`$f(x) = g(x)$`, ...s.copie, `$f(${x.t}) = ${calcul(A, x)} = ${y.t}$`, box(`Le point d’intersection est $I(${x.t} ; ${y.t})$.`), 'Vérification', `$g(${x.t}) = ${calcul(B, x)} = ${y.t}$`] };
+}
+
+/* ---------- 6. Problèmes ---------- */
+/* ¤ : le montant fixe ; § : le montant répété. qi et qa contiennent le nombre donné à la place de § */
+const ABOS = [
+  { F: 'p', s: 'Une salle de sport demande ¤ € d’inscription, puis § € par séance.', x: 'le nombre de séances', y: 'le prix payé en euros', a: [4, 5.5, 6, 7], b: [25, 30, 35], m: [6, 30], ux: '', uy: '€', qi: 'Combien paie-t-on pour § séances ?', qa: 'On a payé § €. Combien de séances a-t-on faites ?', ri: 'On paie § € pour ¤ séances.', ra: 'On a fait § séances.' },
+  { F: 'c', s: 'Une plombière demande ¤ € de déplacement, puis § € par heure de travail.', x: 'la durée du travail en heures', y: 'le prix payé en euros', a: [40, 42, 48], b: [25, 30, 35], m: [2, 9], ux: 'h', uy: '€', qi: 'Combien paie-t-on pour § h de travail ?', qa: 'La facture est de § €. Combien de temps le travail a-t-il duré ?', ri: 'On paie § €.', ra: 'Le travail a duré § h.' },
+  { F: 'p', s: 'Pour une journée, une agence loue une voiture ¤ €, puis § € par kilomètre.', x: 'la distance parcourue en kilomètres', y: 'le prix payé en euros', a: [0.2, 0.25, 0.4], b: [35, 40, 45], m: [40, 360, 20], ux: 'km', uy: '€', qi: 'Combien paie-t-on pour § km ?', qa: 'On a payé § €. Quelle distance a-t-on parcourue ?', ri: 'On paie § €.', ra: 'On a parcouru § km.' },
+  { F: 'm', s: 'Une remorque vide pèse ¤ kg. On la charge avec des sacs de ciment de § kg chacun.', x: 'le nombre de sacs', y: 'la masse totale en kilogrammes', a: [25, 35], b: [180, 240, 310], m: [4, 18], ux: '', uy: 'kg', qi: 'Quelle est la masse totale avec § sacs ?', qa: 'La masse totale est de § kg. Combien de sacs a-t-on chargés ?', ri: 'La masse totale est de § kg.', ra: 'On a chargé § sacs.' }
+];
+function exoAbonnement(ex) {
+  const c = ex ? ABOS[0] : pick(ABOS), f = c.uy === '€' ? E : r => r, [lo, hi, pas = 1] = c.m, tir = () => lo + pas * R(0, (hi - lo) / pas), A = Af(f(rat(ex ? 6.5 : pick(c.a))), rat(ex ? 28 : pick(c.b)));
+  let [m, n] = ex ? [12, 20] : [tir(), tir()]; if (m === n) n += pas; m = rat(m); n = rat(n);
+  const y1 = f(img(A, m)), y2 = f(img(A, n)), s = resoudre(A, y2, { f, u: c.ux || undefined }), P = (t, a, b) => t.replace('§', `$${a.t}$`).replace('¤', `$${b?.t}$`);
+  const qf = o => Qe(`Écris $${c.F}(x)$ en fonction de $x$.`, af(A), { erreurs: [[af({ r: A.b, b: A.r }), `C’est le nombre $${A.r.t}$ qui est répété $x$ fois.`], [ax(A.r), `Il ne faut pas oublier $${A.b.t}$.`]], pourquoi: `On compte $x$ fois $${A.r.t}$, puis on ajoute $${A.b.t}$. La fonction $${c.F}$ est affine.`, defaut: 'Essaie avec $x = 10$. Quel calcul fais-tu ?', ...o });
+  const qi = o => qImage(c.F, A, m, { q: P(c.qi, m), f, u: c.uy, defaut: `Calcule $${c.F}(${m.t})$.`, ...o }), qa = s.q(P(c.qa, y2));
+  return { cle: [cleF(A), c.F + m.t], enonce: `<p>${P(c.s, A.r, A.b)} On appelle $x$ ${c.x} et $${c.F}(x)$ ${c.y}.</p><p>Écris $${c.F}(x)$ en fonction de $x$. ${P(c.qi, m)} ${P(c.qa, y2)}</p>`,
+    etapes: [qf({ aide: 'Imagine que $x = 10$. Écris le calcul, puis remplace $10$ par $x$.' }), qi({ aide: `C’est l’image de $${m.t}$.` }), choixEquation(A, y2, 'Quelle équation permet de répondre à la dernière question ?'), ...s.etapes, qa], seul: [qf(), qi(), qa],
+    copie: [box(`$${c.F}(x) = ${af(A)}$`), ...lignesImage(c.F, A, m, f), P(c.ri, y1, m), ...s.copie.slice(0, -1), box(s.copie.at(-1)), P(c.ra, n)] };
+}
+/* Une quantité qui diminue. v : [abscisse où la quantité devient nulle, quantité au départ] ; pas : graduations ; L : valeurs de x pour le calcul */
+const BAISSES = [
+  { F: 'v', s: 'On vide une piscine gonflable avec une pompe. Ce graphique donne le volume d’eau qui reste en fonction de la durée.', x: 'la durée en minutes', y: 'le volume restant en litres', xl: 'Durée (en min)', yl: 'Volume (en L)', ux: 'min', uy: 'L', pas: [10, 50], v: [[60, 300], [50, 400], [70, 350]], L: [7, 13, 24, 36], q0: 'Quel est le volume d’eau au départ ?', qz: 'Au bout de combien de temps la piscine est-elle vide ?', qi: 'Quel volume d’eau reste-t-il après § min ?', r0: 'Au départ, il y a § L d’eau.', rz: 'La piscine est vide au bout de § min.', ri: 'Il reste § L d’eau.' },
+  { F: 'h', s: 'On allume une bougie. Ce graphique donne la hauteur de la bougie en fonction de la durée.', x: 'la durée en heures', y: 'la hauteur en centimètres', xl: 'Durée (en h)', yl: 'Hauteur (en cm)', ux: 'h', uy: 'cm', pas: [1, 2], v: [[10, 20], [8, 12], [6, 18], [8, 20]], L: [2.5, 3.5, 4.5, 5.5], q0: 'Quelle est la hauteur de la bougie au départ ?', qz: 'Au bout de combien de temps la bougie est-elle entièrement brûlée ?', qi: 'Quelle est la hauteur de la bougie après § h ?', r0: 'Au départ, la bougie mesure § cm.', rz: 'La bougie est entièrement brûlée au bout de § h.', ri: 'La bougie mesure § cm.' },
+  { F: 'c', s: 'Une voiture part avec le réservoir plein. Ce graphique donne la quantité de carburant qui reste en fonction de la distance parcourue.', x: 'la distance en kilomètres', y: 'la quantité de carburant en litres', xl: 'Distance (en km)', yl: 'Carburant (en L)', ux: 'km', uy: 'L', pas: [100, 10], v: [[800, 40], [600, 30], [500, 40], [1000, 60]], L: [150, 250, 350, 450], q0: 'Quelle quantité de carburant y a-t-il au départ ?', qz: 'Après quelle distance le réservoir est-il vide ?', qi: 'Quelle quantité de carburant reste-t-il après § km ?', r0: 'Au départ, il y a § L de carburant.', rz: 'Le réservoir est vide après § km.', ri: 'Il reste § L de carburant.' }
+];
+function exoBaisse(ex) {
+  const c = ex ? BAISSES[2] : pick(BAISSES), [z, b] = ex ? c.v[0] : pick(c.v), A = Af(rat(-b, z), b), m = rat(ex ? 250 : pick(c.L)), y = img(A, m), P = (t, a) => t.replace('§', `$${num(a)}$`);
+  const g = graphique({ xmax: z + c.pas[0], xpas: c.pas[0], ymax: b + c.pas[1], ypas: c.pas[1], droites: [{ a: A.r.v, b }], xl: c.xl, yl: c.yl, aria: `Une droite qui descend du point (0 ; ${b}) au point (${z} ; 0).` });
+  const q0 = o => Qn(`${c.q0} Réponds avec le graphique.`, b, { u: c.uy, pourquoi: `La droite passe par le point $(0 ; ${b})$, donc $${c.F}(0) = ${b}$.`, defaut: 'Au départ, $x = 0$. Regarde où la droite coupe l’axe vertical.', ...o });
+  const qz = o => Qn(`${c.qz} Réponds avec le graphique.`, z, { u: c.ux, pourquoi: `La droite passe par le point $(${z} ; 0)$, donc $${c.F}(${z}) = 0$.`, defaut: `On cherche $x$ tel que $${c.F}(x) = 0$. Regarde où la droite coupe l’axe horizontal.`, ...o });
+  const qf = o => Qe(`Écris $${c.F}(x)$ en fonction de $x$.`, af(A), { erreurs: [[af({ r: opp(A.r), b: A.b }), 'La quantité diminue. Vérifie le signe de $a$.'], [af({ r: quo(rat(1), A.r), b: A.b }), 'Tu as divisé dans le mauvais sens pour calculer $a$.']], pourquoi: `$b = ${b}$ et $a = ‹${-b}/${z}› = ${A.r.t}$, donc $${c.F}(x) = ${af(A)}$.`, defaut: `Vérifie ta formule. $${c.F}(0)$ doit être égal à $${b}$ et $${c.F}(${z})$ doit être égal à $0$.`, ...o });
+  const qi = o => qImage(c.F, A, m, { q: P(c.qi, m.v) + ' Réponds avec un calcul.', u: c.uy, defaut: `Calcule $${c.F}(${m.t})$ avec la formule.`, ...o });
+  return { cle: [cleF(A), m.t], enonce: `<p>${c.s} On appelle $x$ ${c.x} et $${c.F}(x)$ ${c.y}.</p>${g}<p>Lis deux informations sur le graphique, puis détermine $${c.F}(x)$. ${P(c.qi, m.v)}</p>`,
+    etapes: [q0({ aide: 'Au départ, $x = 0$.' }), qz({ aide: `On cherche $x$ tel que $${c.F}(x) = 0$.` }), Qr(`Quand $x$ augmente de $${z}$, $${c.F}(x)$ varie de $${-b}$. Combien vaut le coefficient directeur $a$ ?`, A.r, { erreurs: [[-A.r.v, 'La quantité diminue. Vérifie le signe.']], aide: `Divise $${-b}$ par $${z}$.`, pourquoi: `$a = ‹${-b}/${z}› = ${A.r.t}$.`, defaut: `Divise $${-b}$ par $${z}$.` }), qf({ aide: 'Remplace $a$ et $b$ dans $ax + b$.' }), qi({ aide: `Calcule $${c.F}(${m.t})$ avec la formule.` })],
+    seul: [q0(), qz(), qf(), qi()], copie: [`La droite passe par $(0 ; ${b})$, donc $b = ${b}$.`, P(c.r0, b), `La droite passe par $(${z} ; 0)$.`, P(c.rz, z), `$a = ‹0 - ${b}/${z} - 0› = ‹${-b}/${z}› = ${A.r.t}$`, box(`$${c.F}(x) = ${af(A)}$`), ...lignesImage(c.F, A, m), P(c.ri, y.v)] };
+}
+/* Deux tarifs : v contient [a1, b1, a2, b2]. Le tarif A devient plus cher que le tarif B à partir d'un certain nombre. */
+const TARIFS = [
+  { s: 'Un cinéma propose deux tarifs.', A: 'Tarif A : § € par séance.', B: 'Tarif B : une carte à ¤ €, puis § € par séance.', x: 'le nombre de séances', n: 'séances', v: [[9, 0, 5, 28], [8, 0, 5.5, 30], [10, 0, 7.5, 20]], m: 5 },
+  { s: 'Une piscine propose deux tarifs.', A: 'Tarif A : § € par entrée.', B: 'Tarif B : un abonnement de ¤ €, puis § € par entrée.', x: 'le nombre d’entrées', n: 'entrées', v: [[6, 0, 3.5, 25], [7, 0, 4, 36], [5, 0, 3, 24]], m: 5 },
+  { s: 'Un opérateur de téléphone propose deux abonnements.', A: 'Tarif A : ¤ € par mois, puis § € par minute.', B: 'Tarif B : ¤ € par mois, puis § € par minute.', x: 'le nombre de minutes', n: 'minutes', v: [[0.3, 19, 0.2, 29], [0.25, 12, 0.1, 21], [0.3, 15, 0.2, 24]], m: 30 }
+];
+function exoTarifs(ex) {
+  const c = ex ? TARIFS[1] : pick(TARIFS), [a, b, a2, b2] = ex ? [7, 0, 4.5, 30] : pick(c.v), A = Af(E(rat(a)), rat(b)), B = Af(E(rat(a2)), rat(b2)), s = egaliser(A, B, { f: E }), x0 = s.x, m = rat(x0.v + c.m * (ex ? 1 : pick([-1, 1])));
+  const ya = E(img(A, m)), yb = E(img(B, m)), P = (t, C) => t.replace('§', `$${C.r.t}$`).replace('¤', `$${C.b.t}$`), moins = m.v < x0.v ? 'A' : 'B', T = ['Le tarif A.', 'Le tarif B.'], bon = `Le tarif ${moins}.`;
+  const qf = (F, C, o) => Qe(`Écris $${F}(x)$ en fonction de $x$.`, af(C), { erreurs: [[af({ r: C.b, b: C.r }), `C’est le nombre $${C.r.t}$ qui est répété $x$ fois.`]], pourquoi: C.b.v ? `On compte $x$ fois $${C.r.t}$, puis on ajoute $${C.b.t}$.` : `On compte $x$ fois $${C.r.t}$. Il n’y a rien à ajouter.`, defaut: 'Essaie avec $x = 10$. Quel calcul fais-tu ?', ...o });
+  const qc = o => Qc(`Quel est le tarif le moins cher pour $${m.t}$ ${c.n} ?`, bon, T, { pourquoi: `Avec le tarif A, on paie $${ya.t}$ €. Avec le tarif B, on paie $${yb.t}$ €.`, defaut: `Calcule $f(${m.t})$ et $g(${m.t})$, puis compare.`, ...o });
+  const qx = s.q(`Pour combien ${/^[aeiou]/.test(c.n) ? 'd’' : 'de '}${c.n} les deux tarifs donnent-ils le même prix ?`), qp = o => Qc(`On prévoit plus de $${x0.t}$ ${c.n}. Quel tarif faut-il choisir ?`, 'Le tarif B.', T, { pourquoi: `Le prix augmente de $${A.r.t}$ € à chaque fois avec le tarif A, et seulement de $${B.r.t}$ € avec le tarif B. Au-delà de $${x0.t}$ ${c.n}, le tarif B est donc le moins cher.`, defaut: 'Compare les deux coefficients directeurs.', ...o });
+  return { cle: [cleF(A), cleF(B), m.t], enonce: `<p>${c.s}</p><ul><li>${P(c.A, A)}</li><li>${P(c.B, B)}</li></ul><p>On appelle $x$ ${c.x}. On note $f(x)$ le prix en euros avec le tarif A et $g(x)$ le prix en euros avec le tarif B. Compare les deux tarifs.</p>`,
+    etapes: [qf('f', A, { aide: 'Imagine que $x = 10$. Écris le calcul, puis remplace $10$ par $x$.' }), qf('g', B, { aide: 'Il y a un montant fixe et un montant répété $x$ fois.' }), qImage('f', A, m, { f: E, u: '€', aide: `Remplace $x$ par $${m.t}$ dans $${af(A)}$.` }), qImage('g', B, m, { f: E, u: '€', aide: `Remplace $x$ par $${m.t}$ dans $${af(B)}$.` }), qc({ aide: 'Compare les deux prix.' }), choixEgal(s.e, A, B), ...s.etapes, qx, qp({ aide: `Avec le tarif B, le prix augmente moins vite.` })],
+    seul: [qf('f', A), qf('g', B), qc(), qx, qp()],
+    copie: [box(`$f(x) = ${af(A)}$`), box(`$g(x) = ${af(B)}$`), `$f(${m.t}) = ${calcul(A, m)} = ${ya.t}$`, `$g(${m.t}) = ${calcul(B, m)} = ${yb.t}$`, `Pour $${m.t}$ ${c.n}, le tarif ${moins} est le moins cher.`, ...s.copie.slice(0, -1), box(s.copie.at(-1)), `Les prix sont égaux pour $${x0.t}$ ${c.n}.`, `Au-delà de $${x0.t}$ ${c.n}, le tarif B est le moins cher.`] };
+}
+const choixEgal = (e, A, B, f = 'f', g = 'g') => Qc('On cherche quand les deux prix sont égaux. Quelle équation faut-il résoudre ?', `$${e}$`, shuffle([`$${e}$`, `$${af(A)} = 0$`, `$${af(A)} = ${B.b.t}$`]), { aide: `Les deux prix sont $${f}(x)$ et $${g}(x)$.`, pourquoi: `On cherche $x$ tel que $${f}(x) = ${g}(x)$.`, defaut: `On cherche $x$ tel que $${f}(x) = ${g}(x)$.` });
+/* Trois formules, comme au brevet : [prix à l'unité, abonnement, prix réduit, forfait, ymax] */
+const LIEUX = [['Un parc de loisirs', 'entrées', 'entrée'], ['Une patinoire', 'entrées', 'entrée'], ['Un club de tennis', 'heures de jeu', 'heure de jeu'], ['Un musée', 'visites', 'visite']];
+const TROIS = [[10, 20, 5, 60, 80], [15, 40, 5, 90, 110], [6, 20, 2, 40, 50], [12, 30, 6, 90, 110]];
+function exoTrois(ex) {
+  const [lieu, N, un] = ex ? LIEUX[1] : pick(LIEUX), [a, b, c, k, ymax] = ex ? TROIS[0] : pick(TROIS), A = Af(a, 0), B = Af(c, b), C = Af(0, k), s = egaliser(A, B), x1 = s.x, x2 = (k - b) / c, F = [A, B, C], L = ['A', 'B', 'C'];
+  const ordre = ex ? [2, 0, 1] : shuffle([0, 1, 2]), ou = i => D(ordre.indexOf(i)), toutes = [0, 1, 2].map(D), fig = graphique({ xmax: 12, xpas: 1, ymax, ypas: 10, droites: ordre.map((i, j) => ({ a: F[i].r.v, b: F[i].b.v, nom: j + 1, c: j })), xl: `Nombre d’${N}`.replace(/d’(?=[hv])/, h => N.startsWith('visites') ? 'de ' : h), yl: 'Prix (en €)', aria: 'Trois droites : ' + ordre.map((i, j) => `d${j + 1} passe par (0 ; ${F[i].b.v}) et (${x1.t} ; ${num(F[i].r.v * x1.v + F[i].b.v)})`).join(', ') + '.' });
+  const entre = R(x1.v + 1, x2 - 1), m = ex ? 6 : pick([R(2, x1.v - 1), entre, entre, 11]), prix = F.map(G => G.r.v * m + G.b.v), best = prix.indexOf(Math.min(...prix)), T = L.map(l => `La formule ${l}.`);
+  const qB = o => Qe('On appelle $x$ le nombre d’' + N + '. On note $A(x)$ le prix payé avec la formule A et $B(x)$ le prix payé avec la formule B. Écris $B(x)$.', af(B), { erreurs: [[af({ r: B.b, b: B.r }), `C’est le nombre $${c}$ qui est répété $x$ fois.`]], pourquoi: `On compte $x$ fois $${c}$, puis on ajoute $${b}$.`, defaut: 'Essaie avec $x = 10$. Quel calcul fais-tu ?', ...o });
+  const q1 = (i, o) => Qc(`Quelle droite représente la formule ${L[i]} ?`, ou(i), toutes, { pourquoi: [`Avec la formule A, le prix est $${a}x$. La fonction est linéaire. La droite ${ou(0)} passe par l’origine.`, `Avec la formule B, le prix est $${af(B)}$. La droite ${ou(1)} coupe l’axe vertical en $${b}$.`, `Avec la formule C, le prix est toujours $${k}$ €. La fonction est constante. La droite ${ou(2)} est horizontale.`][i], defaut: 'Cherche si la fonction est linéaire, constante ou seulement affine.', ...o });
+  const qm = o => Qc(`Quelle est la formule la moins chère pour $${m}$ ${N} ? Réponds avec le graphique.`, T[best], T, { pourquoi: `Pour $x = ${m}$, la droite ${ou(best)} est la plus basse des trois.`, defaut: `Pars de $${m}$ sur l’axe horizontal et cherche la droite la plus basse.`, ...o });
+  const qx = s.q(`Pour combien d’${N} les formules A et B donnent-elles le même prix ? Réponds avec un calcul.`);
+  const qc = o => Qn(`Pour combien d’${N} les formules B et C donnent-elles le même prix ? Réponds avec le graphique.`, x2, { erreurs: [[x1.v, 'C’est le point d’intersection des droites des formules A et B.'], [k / a, 'C’est le point d’intersection des droites des formules A et C.']], pourquoi: `Les droites ${ou(1)} et ${ou(2)} se coupent au point $(${x2} ; ${k})$. Au-delà, la droite ${ou(2)} est la plus basse et la formule C est la moins chère.`, defaut: `Cherche le point d’intersection des droites ${ou(1)} et ${ou(2)}.`, ...o });
+  const fr = q => ({ ...q, q: accord(q.q) });
+  return { cle: [cleF(A), cleF(B), cleF(C), m + lieu], enonce: accord(`<p>${lieu} propose trois formules pour l’année.</p><ul><li>Formule A : $${a}$ € par ${un}.</li><li>Formule B : un abonnement de $${b}$ €, puis $${c}$ € par ${un}.</li><li>Formule C : un forfait de $${k}$ €, avec un nombre illimité d’${N}.</li></ul><p>Le graphique représente le prix payé avec chaque formule.</p>${fig}<p>Compare les trois formules.</p>`),
+    etapes: [q1(0, { aide: 'Avec cette formule, le prix est proportionnel au nombre d’' + N + '.' }), q1(2, { aide: 'Avec cette formule, le prix est toujours le même.' }), qB({ aide: 'Il y a un montant fixe et un montant répété $x$ fois.' }), qm({ aide: 'La formule la moins chère correspond à la droite la plus basse.' }), { ...choixEgal(s.e, A, B, 'A', 'B'), q: 'On cherche quand les formules A et B donnent le même prix. Quelle équation faut-il résoudre ?' }, ...s.etapes, qx, qc({ aide: 'Cherche le point d’intersection des deux droites.' })].map(fr).map(q => q.aide ? { ...q, aide: accord(q.aide) } : q),
+    seul: [q1(0), qB(), qm(), qx, qc()].map(fr),
+    copie: [`${ou(0)} passe par l’origine. Elle représente la formule A.`, `${ou(2)} est horizontale. Elle représente la formule C.`, `${ou(1)} représente la formule B.`, box(`$B(x) = ${af(B)}$`), `Pour $x = ${m}$, la droite ${ou(best)} est la plus basse.`, box(`La formule ${L[best]} est la moins chère pour $${m}$ ${N}.`), ...s.copie.slice(0, -1), box(s.copie.at(-1)), `Les formules A et B donnent le même prix pour $${x1.t}$ ${N}.`, `Les droites ${ou(1)} et ${ou(2)} se coupent au point $(${x2} ; ${k})$.`, box(`Les formules B et C donnent le même prix pour $${x2}$ ${N}.`), box(`Au-delà de $${x2}$ ${N}, la formule C est la moins chère.`)] };
+}
+/* « d’visites » s'écrit « de visites » */
+const accord = s => s.replace(/d’visites/g, 'de visites');
+
+/* =====================================================================
+   4. LES SIX PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const ECART = '<span class="frac"><span>écart vertical</span><span>écart horizontal</span></span>';
+
+const PARTIES = [
+  { id: 'rec', onglet: 'Reconnaître', titre: 'Reconnaître une fonction affine', desc: 'Trouver $a$ et $b$ dans une formule, réduire une expression, traduire une situation.',
+    retenir: 'Une fonction affine multiplie $x$ par un nombre $a$, puis ajoute un nombre $b$. Sa formule est $f(x) = ax + b$.',
+    niveaux: ['Avec une formule', 'Réduire d’abord', 'Avec une situation'], gen: (n, ex) => [exoFormules, exoReduire, exoSituations][n - 1](ex),
+    cours: () => cadre('Définition', '<p>$a$ et $b$ sont deux nombres fixés. Une fonction affine est une fonction dont la formule peut s’écrire $f(x) = ax + b$.</p>') +
+      seyes('Exemple 1', ['$f(x) = 3x - 2$', box('$f$ est affine, avec $a = 3$ et $b = -2$.'), '$g(x) = 9 - 4x = -4x + 9$', box('$g$ est affine, avec $a = -4$ et $b = 9$.')]) +
+      attention('Le nombre $a$ est toujours celui qui multiplie $x$, même quand il est écrit en deuxième. On prend les nombres avec leur signe.') +
+      cadre('Deux cas particuliers', '<p>Si $b = 0$, alors $f(x) = ax$. La fonction est linéaire.</p><p>Si $a = 0$, alors $f(x) = b$. Tous les nombres ont la même image. La fonction est constante.</p>') +
+      '<p>Les fonctions linéaires et les fonctions constantes sont donc des fonctions affines. La fonction $h$ définie par $h(x) = 2x^2 + 5$ n’est pas affine, à cause du carré.</p><p>Parfois, il faut réduire l’expression avant de conclure.</p>' +
+      seyes('Exemple 2', ['$f(x) = 3(2x + 5) - 7$', '$f(x) = 6x + 15 - 7$', '$f(x) = 6x + 8$', box('$f$ est affine, avec $a = 6$ et $b = 8$.')]) },
+  { id: 'img', onglet: 'Image et antécédent', titre: 'Calculer une image et un antécédent', desc: 'Remplacer $x$ par un nombre, résoudre une équation, compléter un tableau.',
+    retenir: 'Pour calculer une image, je multiplie par $a$, puis j’ajoute $b$. Pour calculer un antécédent, je résous une équation.',
+    niveaux: ['Calculer une image', 'Calculer un antécédent', 'Compléter un tableau'], gen: (n, ex) => [exoImage, exoAntecedent, exoCompleter][n - 1](ex),
+    cours: () => cadre('Calculer une image', '<p>On remplace $x$ par le nombre donné. On multiplie d’abord, puis on ajoute $b$. Un nombre négatif s’écrit entre parenthèses.</p>') +
+      '<p>On donne $f(x) = 3x - 2$. Calculer l’image de $-3$ et l’image de $0$.</p>' + seyes('Exemple 1', [...lignesImage('f', Af(3, -2), rat(-3)), '$f(0) = 3 * 0 - 2$', box('$f(0) = -2$')]) +
+      cadre('Propriété', '<p>L’image de $0$ par la fonction affine $f$ est le nombre $b$, car $f(0) = a * 0 + b = b$.</p>') +
+      cadre('Calculer un antécédent', '<p>Chercher l’antécédent d’un nombre $k$, c’est résoudre l’équation $ax + b = k$. Quand $a$ n’est pas égal à $0$, chaque nombre a un seul antécédent.</p>') +
+      '<p>On donne $f(x) = 3x - 2$. Calculer l’antécédent de $13$.</p>' + seyes('Exemple 2', [...antecedent('f', Af(3, -2), rat(13)).copie, 'Vérification', '$f(5) = 3 * 5 - 2 = 13$']) +
+      '<p>On donne $g(x) = ‹2/3›x + 5$. Calculer l’antécédent de $9$. On supprime le dénominateur avant de diviser.</p>' + seyes('Exemple 3', antecedent('g', Af(rat(2, 3), 5), rat(9)).copie) },
+  { id: 'graph', onglet: 'Graphique', titre: 'Lire et tracer une représentation graphique', desc: 'Trouver le signe de $a$ et de $b$, retrouver la formule, tracer une droite.',
+    retenir: 'La droite coupe l’axe vertical en $b$. Quand on avance de $1$, l’ordonnée varie de $a$. Deux points suffisent pour tracer la droite.',
+    niveaux: ['Trouver les signes', 'Retrouver la formule', 'Tracer la droite', 'Reconnaître une droite'], gen: (n, ex) => [exoSignes, exoFormuleGraphe, exoTracer, exoReconnaitre][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>La représentation graphique d’une fonction affine $f$ définie par $f(x) = ax + b$ est une droite.</p><ul><li>Le nombre $b$ s’appelle l’ordonnée à l’origine. La droite passe par le point $(0 ; b)$.</li><li>Le nombre $a$ s’appelle le coefficient directeur. Quand on avance de $1$, l’ordonnée varie de $a$.</li></ul>') +
+      `<p>Voici la droite qui représente la fonction $f$ définie par $f(x) = 2x - 1$. Elle coupe l’axe vertical en $-1$. Quand on avance de $1$, on monte de $2$.</p>${repere({ droites: [{ a: 2, b: -1 }], pts: [{ x: 0, y: -1, nom: '' }, { x: 1, y: 1, nom: '' }], pas: [{ x: 0, y: -1, dx: 1, dy: 2 }], aria: 'Droite qui passe par (0 ; −1) et (1 ; 1).' })}` +
+      cadre('Allure de la droite', '<ul><li>Si $a$ est positif, la droite monte.</li><li>Si $a$ est négatif, la droite descend.</li><li>Si $a = 0$, la droite est horizontale. La fonction est constante.</li><li>Si $b = 0$, la droite passe par l’origine. La fonction est linéaire.</li></ul><p>Deux droites qui ont le même coefficient directeur sont parallèles.</p>') +
+      cadre('Tracer la droite', liste(['Je place le point $(0 ; b)$.', 'Je choisis un nombre et je calcule son image. J’obtiens un deuxième point.', 'Je trace la droite qui passe par ces deux points.'])) +
+      '<p>Représenter la fonction $g$ définie par $g(x) = 3 - ‹x/2›$.</p>' + seyes('Exemple 1', ['$g(0) = 3$', '$g(2) = 3 - ‹2/2› = 2$', 'La droite passe par $A(0 ; 3)$ et $B(2 ; 2)$.', `<div class="fig-copie">${repere({ droites: [{ a: -.5, b: 3 }], pts: [{ x: 0, y: 3, nom: 'A' }, { x: 2, y: 2, nom: 'B' }], aria: 'Droite qui passe par A(0 ; 3) et B(2 ; 2).' })}</div>`]) +
+      cadre('Retrouver la formule', `${liste(['Je lis $b$ sur l’axe vertical.', 'Je pars du point $(0 ; b)$ et je rejoins un autre point du quadrillage. Je compte les deux écarts.', `Je calcule $a =$ ${ECART}.`])}`) +
+      `<p>Retrouver la formule de la fonction $h$ représentée par cette droite.</p>${repere({ droites: [{ a: -4 / 3, b: 2 }], pts: [{ x: 0, y: 2, nom: '' }, { x: 3, y: -2, nom: '' }], pas: [{ x: 0, y: 2, dx: 3, dy: -4 }], aria: 'Droite qui passe par (0 ; 2) et (3 ; −2).' })}` + seyes('Exemple 2', lignesFormule('h', { p: 3, q: -4, b: 2 }, Af(rat(-4, 3), 2))) },
+  { id: 'det', onglet: 'Trouver la formule', titre: 'Déterminer une fonction affine par le calcul', desc: 'Utiliser l’image de $0$, utiliser deux nombres et leurs images, corriger une copie.',
+    retenir: 'Je calcule d’abord $a$ avec les écarts. Ensuite, je remplace $x$ par un nombre dont je connais l’image, et je trouve $b$.',
+    niveaux: ['Avec l’image de $0$', 'Avec deux images', 'Corriger une copie'], gen: (n, ex) => [exoOrigine, exoDeuxImages, exoCopie][n - 1](ex),
+    cours: () => cadre('Quand on connaît l’image de $0$', '<p>L’image de $0$ donne directement $b$. On remplace ensuite $x$ par l’autre nombre pour trouver $a$.</p>') +
+      '<p>$f$ est une fonction affine. On sait que $f(0) = 9$ et $f(5) = -1$. Déterminer $f(x)$.</p>' + seyes('Exemple 1', avecOrigine('f', Af(-2, 9), rat(5)).copie) +
+      cadre('Quand on connaît deux nombres et leurs images', `<p>On connaît $f(m)$ et $f(p)$. Le coefficient directeur est</p><p>$a =$ ${ECART} $= ‹f(p) - f(m)/p - m›$</p><p>On fait les deux soustractions dans le même ordre.</p>`) +
+      '<p>$g$ est une fonction affine. On sait que $g(2) = -7$ et $g(6) = 5$. Déterminer $g(x)$.</p>' + seyes('Exemple 2', avecDeux('g', Af(3, -13), rat(2), rat(6)).copie) +
+      attention('Le nombre $b$ est l’image de $0$. Ici, $-7$ est l’image de $2$, donc $-7$ n’est pas égal à $b$.') },
+  { id: 'cmp', onglet: 'Comparer', titre: 'Comparer deux fonctions affines', desc: 'Lire un point d’intersection et résoudre l’équation $f(x) = g(x)$.',
+    retenir: 'Au point d’intersection de deux droites, les deux images sont égales. Son abscisse est la solution de l’équation $f(x) = g(x)$.',
+    niveaux: ['Avec un graphique', 'Avec une équation'], gen: (n, ex) => [exoIntersection, exoEquation][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>L’abscisse du point d’intersection des deux droites est le nombre $x$ tel que $f(x) = g(x)$.</p>') +
+      `<p>On donne $f(x) = 3x - 4$ et $g(x) = x$. Sur le graphique, les droites se coupent au point $I(2 ; 2)$. À droite de ce point, $(d_1)$ est au-dessus de $(d_2)$, donc $f(x)$ est plus grand que $g(x)$.</p>${repere({ droites: [{ a: 3, b: -4, nom: 1, c: 0 }, { a: 1, b: 0, nom: 2, c: 1 }], pts: [{ x: 2, y: 2, nom: 'I' }], aria: 'Deux droites qui se coupent au point I(2 ; 2).' })}` +
+      '<p>Un graphique donne parfois une valeur approchée. Un calcul donne la valeur exacte.</p>' +
+      seyes('Exemple', ['$f(x) = g(x)$', ...egaliser(Af(3, -4), Af(1, 0)).copie, '$f(2) = 3 * 2 - 4 = 2$', box('Le point d’intersection est $I(2 ; 2)$.'), 'Vérification', '$g(2) = 2$']) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Étudier un abonnement, une quantité qui diminue, plusieurs tarifs comme au brevet.',
+    retenir: 'Le montant fixe est $b$. Le montant répété $x$ fois est $a$. Pour comparer deux tarifs, je cherche quand les prix sont égaux.',
+    niveaux: ['Un montant fixe', 'Une quantité qui diminue', 'Deux tarifs', 'Trois formules'], gen: (n, ex) => [exoAbonnement, exoBaisse, exoTarifs, exoTrois][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['J’écris ce que représentent $x$ et $f(x)$, avec leurs unités.', 'Je cherche le montant fixe, qui est $b$, et le montant répété $x$ fois, qui est $a$. Si la quantité diminue, $a$ est négatif.', 'Si je connais $x$, je calcule une image. Si je connais $f(x)$, je résous une équation.', 'Je réponds par une phrase avec l’unité.'])) +
+      '<p>Un photographe propose deux tarifs. Avec le tarif A, on paie $3$ € par photo. Avec le tarif B, on paie $24$ € de frais fixes, puis $1$ € par photo. Pour combien de photos les prix sont-ils égaux ? Quel tarif faut-il choisir pour $20$ photos ?</p>' +
+      seyes('Exemple', ['$f(x) = 3x$', '$g(x) = x + 24$', ...egaliser(Af(3, 0), Af(1, 24)).copie.map((l, i, t) => i === t.length - 1 ? box(l) : l), 'Les prix sont égaux pour $12$ photos.', '$f(20) = 3 * 20 = 60$', '$g(20) = 20 + 24 = 44$', box('Pour $20$ photos, il faut choisir le tarif B.')]) +
+      cadre('Avec un graphique', '<p>Pour un nombre $x$ donné, le tarif le moins cher correspond à la droite la plus basse.</p>') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VF = ['Vrai', 'Faux'];
+const encadrer = l => [...l.slice(0, -1), box(l.at(-1))];
+const DS = {
+  A: [
+    { titre: 'Automatismes', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qc('Une seule de ces fonctions n’est pas affine. Laquelle ?', '$h(x) = 4x^2 + 1$', ['$f(x) = 7 - 9x$', '$g(x) = ‹x/8›$', '$h(x) = 4x^2 + 1$', '$k(x) = -15$']), ['$x$ est au carré dans $4x^2 + 1$.', box('$h$ n’est pas affine.')]),
+      pt(1, Qn('On donne $f(x) = -6x + 11$. Calcule l’image de $-4$ par la fonction $f$.', 35), lignesImage('f', Af(-6, 11), rat(-4))),
+      pt(1, Qn('On donne $f(x) = -6x + 11$. Calcule l’antécédent de $29$ par la fonction $f$.', -3), antecedent('f', Af(-6, 11), rat(29)).copie),
+      pt(1, Qn('Quel est le coefficient directeur de la droite qui représente la fonction $g$ définie par $g(x) = 13 - 8x$ ?', -8), ['$g(x) = 13 - 8x = -8x + 13$', box('Le coefficient directeur est $-8$.')])] },
+    { titre: 'Dans un repère', intro: `<p>La droite ci-dessous représente une fonction affine $f$.</p>${repere({ droites: [{ a: 1.5, b: -2 }], aria: 'Droite qui passe par les points (0 ; −2) et (2 ; 1).' })}`, qs: [
+      pt(1, Qn('Lis sur le graphique l’ordonnée à l’origine de cette droite.', -2), ['La droite passe par $(0 ; -2)$.', box('$b = -2$')]),
+      pt(2, Qe('Détermine l’expression de $f(x)$.', '1,5x - 2'), lignesFormule('f', { p: 2, q: 3, b: -2 }, Af(1.5, -2)).slice(1)),
+      pt(2, Qd('On donne $h(x) = -2x + 4$. Trace dans le même repère la droite qui représente la fonction $h$. <span class="ecran">Sur l’écran, place deux points de cette droite.</span>', Af(-2, 4), [[0, 4], [2, 0]]), ['$h(0) = 4$', '$h(2) = -2 * 2 + 4 = 0$', box('La droite passe par $A(0 ; 4)$ et $B(2 ; 0)$.'), `<div class="fig-copie">${repere({ droites: [{ a: -2, b: 4 }], pts: [{ x: 0, y: 4, nom: 'A' }, { x: 2, y: 0, nom: 'B' }], aria: 'Droite qui passe par A(0 ; 4) et B(2 ; 0).' })}</div>`])] },
+    { titre: 'Déterminer une fonction', intro: '<p>$g$ est une fonction affine. On sait que $g(-4) = -19$ et $g(6) = 31$.</p>', qs: [
+      pt(3, Qe('Détermine l’expression de $g(x)$.', '5x + 1'), avecDeux('g', Af(5, 1), rat(-4), rat(6)).copie),
+      pt(1, Qc('Le point $C(10 ; 52)$ est-il sur la droite qui représente la fonction $g$ ? Justifie ta réponse sur ta feuille.', 'Non', ['Oui', 'Non']), ['$g(10) = 5 * 10 + 1 = 51$', '$51 ≠ 52$', box('Le point $C$ n’est pas sur la droite.')])] },
+    { titre: 'La citerne', intro: '<p>Une citerne contient $480$ L d’eau. Une pompe retire $16$ L par minute. On appelle $x$ la durée en minutes et $v(x)$ le volume d’eau restant en litres.</p>', qs: [
+      pt(1, Qe('Écris $v(x)$ en fonction de $x$.', '-16x + 480', { erreurs: [['16x + 480', 'Le volume diminue.']] }), [box('$v(x) = -16x + 480$')]),
+      pt(1, Qn('Quel volume d’eau reste-t-il après $12$ min ?', 288, { u: 'L' }), [...lignesImage('v', Af(-16, 480), rat(12)), 'Il reste $288$ L d’eau.']),
+      pt(1, Qn('Au bout de combien de temps la citerne est-elle vide ?', 30, { u: 'min' }), ['$v(x) = 0$', ...encadrer(resoudre(Af(-16, 480), rat(0)).copie), 'La citerne est vide au bout de $30$ min.'])] },
+    { titre: 'Le mur d’escalade', intro: '<p>Une salle d’escalade propose deux tarifs.</p><ul><li>Tarif A : $8,50$ € par séance.</li><li>Tarif B : une carte à $45$ €, puis $4$ € par séance.</li></ul><p>On appelle $x$ le nombre de séances. On note $f(x)$ le prix en euros avec le tarif A et $g(x)$ le prix en euros avec le tarif B. On a donc $f(x) = 8,50x$.</p>', qs: [
+      pt(1, Qe('Écris $g(x)$ en fonction de $x$.', '4x + 45'), [box('$g(x) = 4x + 45$')]),
+      pt(1, Qc('Quel est le tarif le moins cher pour $7$ séances ?', 'Le tarif A.', ['Le tarif A.', 'Le tarif B.']), ['$f(7) = 8,50 * 7 = 59,50$', '$g(7) = 4 * 7 + 45 = 73$', box('Pour $7$ séances, le tarif A est le moins cher.')]),
+      pt(2, Qn('Pour combien de séances les deux tarifs donnent-ils le même prix ?', 10), [...encadrer(egaliser(Af(E(rat(8.5)), 0), Af(4, 45), { f: E }).copie), 'Les deux prix sont égaux pour $10$ séances.'])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux', intro: '<p>Fais cet exercice sans calculatrice. Pour chaque affirmation, écris si elle est vraie ou fausse. Justifie ta réponse sur ta feuille.</p>', qs: [
+      pt(1, Qc('On donne $f(x) = -5x + 8$. L’image de $-3$ par la fonction $f$ est $-7$.', 'Faux', VF), ['$f(-3) = -5 * (-3) + 8 = 15 + 8 = 23$', box('L’affirmation est fausse.')]),
+      pt(1, Qc('La fonction $g$ définie par $g(x) = 3(4x - 5) + 15$ est linéaire.', 'Vrai', VF), ['$g(x) = 12x - 15 + 15$', '$g(x) = 12x$', box('L’affirmation est vraie.')]),
+      pt(1, Qc('On donne $h(x) = 4x - 14$. L’antécédent de $0$ par la fonction $h$ est $3,5$.', 'Vrai', VF), ['$h(3,5) = 4 * 3,5 - 14 = 14 - 14 = 0$', box('L’affirmation est vraie.')]),
+      pt(1, Qc('Les droites qui représentent les fonctions $k$ et $m$ définies par $k(x) = 9x + 2$ et $m(x) = -9x + 2$ sont parallèles.', 'Faux', VF), ['Les coefficients directeurs $9$ et $-9$ sont différents.', box('L’affirmation est fausse.')])] },
+    { titre: 'Trois droites', intro: `<p>On a tracé trois droites dans le même repère.</p>${repere({ droites: [{ a: 0, b: -3, nom: 1, c: 0 }, { a: 2, b: 1, nom: 2, c: 1 }, { a: -.5, b: 4, nom: 3, c: 2 }], aria: 'La droite d1 passe par (0 ; −3) et (2 ; −3). La droite d2 passe par (0 ; 1) et (1 ; 3). La droite d3 passe par (0 ; 4) et (2 ; 3).' })}`, qs: [
+      pt(1, Qc('Quelle droite représente une fonction constante ?', '$(d_1)$', ['$(d_1)$', '$(d_2)$', '$(d_3)$']), ['$(d_1)$ est horizontale.', box('$(d_1)$ représente une fonction constante.')]),
+      pt(1, Qc('Quelle droite représente la fonction $f$ définie par $f(x) = -0,5x + 4$ ?', '$(d_3)$', ['$(d_1)$', '$(d_2)$', '$(d_3)$']), ['$f(0) = 4$', '$f(2) = -0,5 * 2 + 4 = 3$', box('$(d_3)$ passe par $(0 ; 4)$ et $(2 ; 3)$. Elle représente $f$.')]),
+      pt(2, Qe('La droite $(d_2)$ représente une fonction affine $g$. Détermine l’expression de $g(x)$.', '2x + 1'), lignesFormule('g', { p: 1, q: 2, b: 1 }, Af(2, 1)))] },
+    { titre: 'Deux programmes de calcul', intro: '<p>Voici deux programmes de calcul.</p><ul><li>Programme P : choisir un nombre, ajouter $5$, multiplier le résultat par $3$, puis soustraire le double du nombre de départ.</li><li>Programme Q : choisir un nombre, le multiplier par $4$, puis soustraire $9$.</li></ul><p>On appelle $x$ le nombre de départ. On note $p(x)$ et $q(x)$ les résultats des deux programmes.</p>', qs: [
+      pt(2, Qe('Exprime $p(x)$ en fonction de $x$. Développe et réduis l’expression.', 'x + 15'), ['$p(x) = 3(x + 5) - 2x$', '$p(x) = 3x + 15 - 2x$', box('$p(x) = x + 15$')]),
+      pt(2, Qn('Pour quel nombre de départ les deux programmes donnent-ils le même résultat ?', 8), ['$q(x) = p(x)$', ...encadrer(egaliser(Af(4, -9), Af(1, 15)).copie), 'Vérification', '$p(8) = 8 + 15 = 23$ et $q(8) = 4 * 8 - 9 = 23$'])] },
+    { titre: 'La bougie', intro: `<p>Ce graphique donne la hauteur d’une bougie en fonction de la durée. On appelle $x$ la durée en heures et $h(x)$ la hauteur en centimètres.</p>${graphique({ xmax: 18, xpas: 2, ymax: 27, ypas: 3, droites: [{ a: -1.5, b: 24 }], xl: 'Durée (en h)', yl: 'Hauteur (en cm)', aria: 'Une droite qui descend du point (0 ; 24) au point (16 ; 0).' })}`, qs: [
+      pt(1, Qn('Quelle est la hauteur de la bougie au départ ?', 24, { u: 'cm' }), ['$h(0) = 24$', box('Au départ, la bougie mesure $24$ cm.')]),
+      pt(2, Qe('Détermine l’expression de $h(x)$.', '-1,5x + 24'), ['$b = 24$', 'La droite passe par $(0 ; 24)$ et $(16 ; 0)$.', '$a = ‹0 - 24/16 - 0› = ‹-24/16› = -1,5$', box('$h(x) = -1,5x + 24$')]),
+      pt(1, Qn('Au bout de combien de temps la bougie mesure-t-elle $10,5$ cm ?', 9, { u: 'h' }), [...encadrer(resoudre(Af(-1.5, 24), rat(10.5)).copie), 'La bougie mesure $10,5$ cm au bout de $9$ h.'])] },
+    { titre: 'Le camion', intro: '<p>Une agence loue un camion. Le prix à payer est une fonction affine de la distance parcourue. Pour $80$ km, on paie $74$ €. Pour $200$ km, on paie $110$ €. On appelle $x$ la distance en kilomètres et $p(x)$ le prix en euros.</p>', qs: [
+      pt(2, Qe('Détermine l’expression de $p(x)$.', '0,3x + 50'), avecDeux('p', Af(.3, 50), rat(80), rat(200)).copie),
+      pt(1, Qn('Quel est le prix à payer pour $350$ km ?', 155, { u: '€' }), [...lignesImage('p', Af(.3, 50), rat(350)), 'Le prix à payer est de $155$ €.']),
+      pt(1, Qn('On dispose de $140$ €. Quelle distance peut-on parcourir ?', 300, { u: 'km' }), [...encadrer(resoudre(Af(.3, 50), rat(140)).copie), 'On peut parcourir $300$ km.'])] }
+  ]
+};
+/* Fonctions réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['-9|7', '0.125|0', '0|-15', '-6|11', '-8|13', '1.5|-2', '-2|4', '5|1', '-16|480', '8.5|0', '4|45', '-5|8', '12|0', '4|-14', '9|2', '-9|2', '0|-3', '2|1', '-0.5|4', '1|15', '4|-9', '-1.5|24', '0.3|50']);
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe fonctions-affines-)
+   ===================================================================== */
+const PREFIXE = 'fonctions-affines-', CODE = 'FA3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Repère sur lequel l'élève place deux points du quadrillage, avec la souris, le doigt ou le clavier.
+   Un clic sur un point déjà placé l'enlève. Un troisième point efface les deux premiers. */
+function champDroite(el, nom) {
+  const zone = dom('div', 'repere-clic'), dit = dom('p', 'etat');
+  let pts = [], curseur = null, ferme = false;
+  zone.tabIndex = 0; zone.setAttribute('role', 'application'); zone.setAttribute('aria-label', nom + ', repère. Déplace le curseur avec les flèches du clavier et place un point avec la touche Entrée.');
+  dit.setAttribute('aria-live', 'polite');
+  const C = p => `$(${p.join(' ; ')})$`;
+  const dessiner = () => {
+    const [p, q] = pts, a = q && q[0] !== p[0] ? (q[1] - p[1]) / (q[0] - p[0]) : null;
+    zone.innerHTML = repere({ droites: a === null ? [] : [{ a, b: p[1] - a * p[0] }], pts: pts.map(([x, y]) => ({ x, y, nom: '' })), curseur, aria: 'Repère gradué de −5 à 5.' });
+    dit.innerHTML = tx(!p ? 'Aucun point n’est placé.' : !q ? `Premier point : ${C(p)}. Place un deuxième point.` : `Tes points : ${C(p)} et ${C(q)}. Pour recommencer, clique ailleurs.`);
+  };
+  const borne = v => Math.max(-5, Math.min(5, Math.round(v))) || 0;
+  const placer = (x, y) => {
+    if (ferme) return;
+    const n = [borne(x), borne(y)], deja = pts.findIndex(p => p.join() === n.join());
+    if (deja >= 0) pts.splice(deja, 1); else pts = pts.length === 2 ? [n] : [...pts, n];
+    dessiner(); el.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  /* Le repère mesure 308 unités de large : marge 14, carreau 28. */
+  zone.addEventListener('click', e => { const r = zone.querySelector('svg').getBoundingClientRect(), k = 308 / r.width; curseur = null; placer(((e.clientX - r.left) * k - 14) / 28 - 5, 5 - ((e.clientY - r.top) * k - 14) / 28); });
+  zone.addEventListener('keydown', e => {
+    if (ferme) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (d) { e.preventDefault(); curseur = (curseur || [0, 0]).map((v, i) => borne(v + d[i])); dessiner(); }
+    else if (curseur && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); placer(...curseur); }
+  });
+  dessiner(); el.append(zone, dit);
+  return { el, lire: () => pts.map(p => p.join(';')).join(' '), remettre: v => { if (/^-?\d;-?\d( -?\d;-?\d)?$/.test(v || '')) { pts = v.split(' ').map(p => p.split(';').map(Number)); dessiner(); } }, fermer: () => { ferme = true; curseur = null; dessiner(); zone.classList.add('ferme'); zone.removeAttribute('tabindex'); } };
+}
+
+/* Champ de réponse : nombre ou expression (avec petites touches), droite à tracer, ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'droite') return champDroite(el, nom);
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: { expr: 'Expression', nombre: 'Nombre' }[t.type] });
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom + (t.u ? `, en ${t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  /* Ce que l'élève tape au clavier prend tout de suite l'allure des mathématiques. */
+  i.addEventListener('input', () => {
+    const fin = i.value.length - i.selectionEnd, v = i.value.replace(/\^2/g, '²').replace(/\*/g, '×').replace(/-/g, '−');
+    if (v !== i.value) { i.value = v; i.setSelectionRange(v.length - fin, v.length - fin); }
+  });
+  const touches = dom('div', 'touches');
+  for (const c of t.type === 'nombre' ? ['−', '/'] : ['x', '+', '−', '/', '²'])
+    touches.append(bouton(/[a-z]/.test(c) ? `$${c}$` : c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, ''));
+  touches.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', 'Écrire ' + b.textContent));
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici. Pour une fraction, utilise la touche /.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', phrase(reponse(t))), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Fonctions affines · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Pour une fraction, utilise la touche /.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['multiplié avant d’ajouter dans les calculs d’images', 'écrit l’opération faite sur les deux membres de chaque équation', 'calculé $a$ avec les deux écarts dans le même ordre', 'justifié avec $a$ et $b$ quand il y a une droite', 'répondu aux problèmes par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>
