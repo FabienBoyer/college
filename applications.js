@@ -559,6 +559,18 @@ window.APPLICATIONS_ELEVES = [
     ]
   },
   {
+    titre: "Sujets de brevet 2026",
+    titreCourt: "Tous les sujets de 2026",
+    resume: "Neuf sujets, à choisir dans un menu, avec la correction étape par étape.",
+    ajout: "2026-12-23",
+    niveau: "3e",
+    section: "brevets",
+    theme: "Brevet",
+    description: "Tous les sujets du brevet 2026 dans une seule page. Choisis ton sujet, cherche sur ta feuille, puis vérifie tes réponses. La correction s’ouvre étape par étape et se range dans une copie de brevet que tu peux imprimer.",
+    parties: ["Partie 1 · Automatismes", "Exercices", "Ma copie"],
+    url: "apps/brevets-2026.html"
+  },
+  {
     titre: "Brevet · Amérique du Sud, novembre 2026",
     titreCourt: "Amérique du Sud · novembre 2026",
     ajout: "2026-12-02",
