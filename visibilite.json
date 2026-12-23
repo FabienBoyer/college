@@ -54,7 +54,6 @@
     "apps/vitesse-debit.html": false,
     "apps/probabilites-4e.html": false,
     "apps/revisions-epreuves-communes-1.html": true,
-    "apps/brevets-2026.html": false,
-    "apps/brevet-amerique-sud-2026-11.html": true
+    "apps/brevets-2026.html": true
   }
 }

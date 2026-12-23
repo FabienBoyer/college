@@ -68,7 +68,7 @@ Une page de classe a deux parties :
   `sectionParNiveau: { "3e": "revisions" }` change l’encadré sur une seule page de classe.
 
 Une fiche avec `ajout: "2026-12-02"` porte un badge « Nouveau » pendant 15 jours.
-Les sujets de brevet sont rangés dans `brevets/`, les fiches de révision en PDF dans `revisions-3e/`.
+Les sujets de brevet sont tous dans `apps/brevets-2026.html`, les fiches de révision en PDF dans `revisions-3e/`.
 
 ## Applications masquées et espace professeur
 

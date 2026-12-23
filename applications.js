@@ -559,30 +559,16 @@ window.APPLICATIONS_ELEVES = [
     ]
   },
   {
-    titre: "Sujets de brevet 2026",
-    titreCourt: "Tous les sujets de 2026",
-    resume: "Neuf sujets, à choisir dans un menu, avec la correction étape par étape.",
+    titre: "Sujets de brevet",
+    titreCourt: "Tous les sujets de 2026 et les sujets de référence 2027",
+    resume: "Douze sujets, à choisir dans un menu, avec la correction étape par étape.",
     ajout: "2026-12-23",
     niveau: "3e",
     section: "brevets",
     theme: "Brevet",
-    description: "Tous les sujets du brevet 2026 dans une seule page. Choisis ton sujet, cherche sur ta feuille, puis vérifie tes réponses. La correction s’ouvre étape par étape et se range dans une copie de brevet que tu peux imprimer.",
+    description: "Les dix sujets du brevet 2026 et les deux sujets de référence pour 2027, dans une seule page. Choisis ton sujet, cherche sur ta feuille, puis vérifie tes réponses. La correction s’ouvre étape par étape et se range dans une copie de brevet que tu peux imprimer.",
     parties: ["Partie 1 · Automatismes", "Exercices", "Ma copie"],
     url: "apps/brevets-2026.html"
-  },
-  {
-    titre: "Brevet · Amérique du Sud, novembre 2026",
-    titreCourt: "Amérique du Sud · novembre 2026",
-    ajout: "2026-12-02",
-    niveau: "3e",
-    section: "brevets",
-    theme: "Brevet",
-    description: "Le sujet complet du brevet, à faire d’abord sur une feuille. Pour chaque question, tu peux vérifier ton résultat, demander un coup de pouce et lire la correction rédigée. La partie 1 propose un chrono de 20 minutes.",
-    parties: ["Partie 1 · Automatismes", "Exercice 1", "Exercice 2", "Exercice 3", "Exercice 4"],
-    url: "apps/brevet-amerique-sud-2026-11.html",
-    liens: [
-      { texte: "Sujet (PDF)", url: "brevets/amerique-sud-2026-11/sujet.pdf" }
-    ]
   },
   {
     titre: "Devoir commun de mathématiques 2025-2026",
