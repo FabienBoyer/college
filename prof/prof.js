@@ -17,6 +17,7 @@
   let finValidite = 0;
   let enLigne = {};              // état publié
   const choix = new Map();       // changements pas encore enregistrés : url → true (ouverte) ou false
+  const cours = new Map();       // chapitres en cours pas encore enregistrés : "6e" → 6
 
   function dire(texte, genre = "") { $("message").textContent = texte; $("message").className = genre; }
 
@@ -54,7 +55,7 @@
   function oublier() {
     laissezPasser = ""; finValidite = 0;
     localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); localStorage.removeItem(CLE_PROF);
-    choix.clear();
+    choix.clear(); cours.clear();
     document.querySelector("main").append($("message"));
     $("nouveau-passe").reset(); $("changer-passe").open = false;
     $("tableau").hidden = true; $("connexion").hidden = false; $("passe").value = "";
@@ -129,6 +130,35 @@
     if (texte !== undefined) n.textContent = texte;
     return n;
   }
+  function compter() {
+    const n = choix.size + cours.size;
+    $("enregistrer").disabled = !n;
+    $("enregistrer").textContent = n > 1 ? `Enregistrer ${n} changements` : "Enregistrer";
+  }
+  const coursActuel = (niveau) => window.MASQUE.enCours[niveau] ?? (window.CHAPITRE_EN_COURS || {})[niveau];
+  function reglageCours(niveau, urls) {
+    const p = el("p", "en-cours");
+    const label = el("label", "", "Chapitre en cours");
+    const liste = el("select");
+    label.htmlFor = liste.id = "cours-" + niveau;
+    const actuel = coursActuel(niveau);
+    if (actuel === undefined) liste.append(new Option("Aucun", ""));
+    for (const u of urls) {
+      const f = fiches.get(u);
+      if (f.numero !== undefined) liste.append(new Option(`${f.numero}. ${f.titre}${ouverte(u) ? "" : " (masqué)"}`, f.numero));
+    }
+    liste.value = String(cours.get(niveau) ?? actuel ?? "");
+    liste.addEventListener("change", () => {
+      const n = Number(liste.value);
+      if (!n || n === actuel) cours.delete(niveau); else cours.set(niveau, n);
+      p.classList.toggle("modifie", cours.has(niveau));
+      const url = urls.find((u) => fiches.get(u).numero === n);
+      dire(url && !ouverte(url) ? `Ce chapitre est masqué : ouvre-le aussi, sinon les élèves de ${niveau} ne le verront pas.` : "");
+      compter();
+    });
+    p.append(label, liste);
+    return p;
+  }
   function ligne(url) {
     const f = fiches.get(url);
     const li = el("li");
@@ -146,8 +176,7 @@
       b.setAttribute("aria-checked", String(oui));
       li.classList.toggle("modifie", choix.has(url));
       etat.textContent = (oui ? "Visible par les élèves" : "Masquée aux élèves") + (choix.has(url) ? ", à enregistrer" : "");
-      $("enregistrer").disabled = !choix.size;
-      $("enregistrer").textContent = choix.size > 1 ? `Enregistrer ${choix.size} changements` : "Enregistrer";
+      compter();
     };
     b.addEventListener("click", () => {
       const nouveau = !ouverte(url);
@@ -172,11 +201,10 @@
       h.append(el("sup", "", "e"));
       const ul = el("ul");
       ul.append(...ici.map(ligne));
-      s.append(h, ul);
+      s.append(h, reglageCours(niveau, ici), ul);
       return [s];
     }));
-    $("enregistrer").disabled = !choix.size;
-    if (!choix.size) $("enregistrer").textContent = "Enregistrer";
+    compter();
   }
 
   /* ---------- Enregistrement ---------- */
@@ -187,15 +215,17 @@
   async function ecrire() {
     const envoi = {};
     for (const [url, oui] of choix) envoi[cleApp(url)] = oui && (window.MASQUE.depart[url] === true || aujourdhui()); // une ancienne application rouverte n'est pas « nouvelle »
+    for (const [niveau, n] of cours) envoi["en-cours-" + niveau] = "chapitre" + String(n).padStart(2, "0");
     await demander(`${SERVICE.base}/visibilite.json?auth=${await passer()}`, { method: "PATCH", body: JSON.stringify(envoi) });
     for (const url of choix.keys()) enLigne[url] = envoi[cleApp(url)];
+    for (const [niveau, n] of cours) window.MASQUE.enCours[niveau] = n;
   }
   $("enregistrer").addEventListener("click", async () => {
     $("tableau").inert = true;
     dire("Enregistrement…");
     try {
       await ecrire();
-      choix.clear();
+      choix.clear(); cours.clear();
       afficher();
       dire("C’est enregistré. Les élèves voient le changement en rechargeant la page.", "ok");
     } catch (e) {

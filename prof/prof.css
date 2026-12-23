@@ -31,3 +31,7 @@
 #changer-passe{margin-top:26px}
 #changer-passe summary{min-height:44px;padding:.5em 0;color:var(--ink);font-weight:700;cursor:pointer}
 #nouveau-passe .button{display:flex}
+.en-cours{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:8px 12px;border-radius:10px}
+.en-cours label{font-weight:700}
+.en-cours select{flex:0 1 420px;min-width:0;max-width:100%;min-height:44px;padding:.3em .6em;font:inherit;color:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+.en-cours.modifie{background:#fff4d6}

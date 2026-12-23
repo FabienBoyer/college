@@ -60,7 +60,8 @@ devoirs communs de 4e, repris sur la page des 3e pour les révisions des épreuv
 Une page de classe a deux parties :
 
 - « Mes chapitres » : les fiches qui ont un `numero`, en tuiles compactes, dans l’ordre des numéros.
-  Le chapitre en cours est encadré : il se règle dans `CHAPITRE_EN_COURS`, en tête de `applications.js`.
+  Le chapitre en cours est encadré : il se choisit dans la page `prof/`. Sans réglage, ou si Firebase ne répond pas,
+  c’est celui de `CHAPITRE_EN_COURS`, en tête de `applications.js`.
 - La deuxième partie (« Préparer le brevet » en 3e, « Préparer le devoir commun » en 4e) : les autres
   fiches, rangées dans des encadrés selon leur champ `section` (`automatismes`, `revisions`,
   `brevets`, `devoirs`). Chaque fiche y tient sur une ligne, avec `titreCourt` et ses boutons.

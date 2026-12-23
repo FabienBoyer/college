@@ -206,7 +206,8 @@
     const sections = document.querySelector("#sections");
     const empty = document.querySelector("#empty-state");
     const sectionOf = (item) => (item.sectionParNiveau && item.sectionParNiveau[pageLevel]) || item.section || "";
-    const enCours = (window.CHAPITRE_EN_COURS || {})[pageLevel];
+    // Réglage de l'espace professeur, sinon CHAPITRE_EN_COURS de applications.js.
+    const enCours = { ...window.CHAPITRE_EN_COURS, ...(window.MASQUE && window.MASQUE.enCours) }[pageLevel];
 
     const chapters = own.filter((item) => Number.isFinite(item.numero) && item.href).sort((x, y) => x.numero - y.numero);
     const others = own.filter((item) => !chapters.includes(item));

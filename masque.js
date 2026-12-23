@@ -31,6 +31,7 @@
     cle: "AIzaSyDqgKIbaWtX-KXTAzxa9FSY80cuc-Azloc",  // clé API Web
     base: "https://college-prof-default-rtdb.europe-west1.firebasedatabase.app"  // adresse de la Realtime Database, sans / à la fin
   };
+  const NIVEAUX = ["6e", "4e", "3e"];
   const cleApp = (url) => url.replace(/^apps\//, "").replace(/\.html$/, ""); // "apps/thales-3e.html" → "thales-3e"
   let prof = false;
   try { prof = localStorage.getItem(CLE_PROF) === "1"; } catch { /* stockage bloqué */ }
@@ -55,9 +56,16 @@
       const v = ouvertures[cleApp(url)];
       if (v !== undefined) etat[url] = v;
     }
+    // Chapitre en cours de chaque classe : "en-cours-6e": "chapitre06". Sinon, applications.js décide.
+    // (Les règles de la base acceptent un booléen ou un texte de 10 caractères.)
+    window.MASQUE.enCours = {};
+    for (const niveau of NIVEAUX) {
+      const m = /^chapitre(\d\d)$/.exec(ouvertures["en-cours-" + niveau]);
+      if (m) window.MASQUE.enCours[niveau] = Number(m[1]);
+    }
     return etat;
   }
-  window.MASQUE = { charger, cleApp, SERVICE, prof, CLE_PROF, ROOT };
+  window.MASQUE = { charger, cleApp, enCours: {}, SERVICE, prof, CLE_PROF, ROOT };
 
   if (!("app" in script.dataset) || location.protocol === "file:") return;
 
