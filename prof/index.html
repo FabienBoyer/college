@@ -8,10 +8,10 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../fonts/polices.css?v=20261122-3">
   <link rel="stylesheet" href="../style.css?v=20261223-2">
-  <link rel="stylesheet" href="prof.css?v=20261223-2">
+  <link rel="stylesheet" href="prof.css?v=20261223-3">
   <script src="../masque.js?v=20261223-2" defer></script>
   <script src="../applications.js?v=20261223-2" defer></script>
-  <script src="prof.js?v=20261223-2" defer></script>
+  <script src="prof.js?v=20261223-3" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -37,6 +37,18 @@
 
       <div id="tableau" hidden>
         <div id="listes"></div>
+        <details id="changer-passe" class="card">
+          <summary>Changer mon mot de passe</summary>
+          <form id="nouveau-passe">
+            <label for="actuel">Mot de passe actuel</label>
+            <input type="password" id="actuel" autocomplete="current-password" required>
+            <label for="nouveau">Nouveau mot de passe (au moins 10 caractères)</label>
+            <input type="password" id="nouveau" autocomplete="new-password" minlength="10" required>
+            <label for="confirme">Nouveau mot de passe, une deuxième fois</label>
+            <input type="password" id="confirme" autocomplete="new-password" minlength="10" required>
+            <button class="button" type="submit">Changer le mot de passe</button>
+          </form>
+        </details>
         <div class="barre">
           <button class="button" type="button" id="enregistrer" disabled>Enregistrer</button>
           <button class="button ghost" type="button" id="deconnexion">Se déconnecter</button>

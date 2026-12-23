@@ -38,6 +38,7 @@
     if (!(e instanceof Refus)) return "Le service ne répond pas. Vérifie la connexion à Internet, puis réessaie.";
     const code = e.message;
     if (/^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL)$/.test(code)) return "L’adresse ou le mot de passe est faux.";
+    if (/^(WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET_REQUIREMENTS)$/.test(code)) return "Ce mot de passe est trop simple. Choisis-en un plus long.";
     if (code === "TOO_MANY_ATTEMPTS_TRY_LATER") return "Trop d’essais. Attends quelques minutes, puis réessaie.";
     if (code === "PERMISSION_DENIED") return "Ce compte n’a pas le droit d’ouvrir ou de masquer les applications.";
     if (SESSION_FINIE.test(code)) return "La session est terminée. Reconnecte-toi.";
@@ -55,6 +56,7 @@
     localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); localStorage.removeItem(CLE_PROF);
     choix.clear();
     document.querySelector("main").append($("message"));
+    $("nouveau-passe").reset(); $("changer-passe").open = false;
     $("tableau").hidden = true; $("connexion").hidden = false; $("passe").value = "";
   }
   function noter(jeton, duree) { laissezPasser = jeton; finValidite = Date.now() + (Number(duree) - 60) * 1000; }
@@ -91,6 +93,28 @@
     } catch (e) {
       dire(e.message === "EMAIL_NOT_FOUND" ? "Cette adresse n’a pas de compte professeur." : expliquer(e), "erreur");
     }
+  });
+  $("nouveau-passe").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if ($("nouveau").value !== $("confirme").value) { dire("Les deux nouveaux mots de passe sont différents.", "erreur"); return; }
+    dire("Changement…");
+    $("tableau").inert = true;
+    try {
+      const garder = localStorage.getItem(CLE_SESSION) !== null;
+      const { users } = await compte("lookup", { idToken: await passer() });
+      // Le mot de passe actuel est vérifié avant tout changement.
+      const actuel = await compte("signInWithPassword", { email: users[0].email, password: $("actuel").value, returnSecureToken: true });
+      const r = await compte("update", { idToken: actuel.idToken, password: $("nouveau").value, returnSecureToken: true });
+      noter(r.idToken, r.expiresIn);
+      ranger(r.refreshToken, garder);
+      $("nouveau-passe").reset();
+      $("changer-passe").open = false;
+      dire("Le mot de passe est changé. Tes autres appareils devront se reconnecter.", "ok");
+    } catch (e) {
+      if (e instanceof Refus && SESSION_FINIE.test(e.message)) oublier();
+      dire(/^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD)$/.test(e.message) ? "Le mot de passe actuel est faux." : expliquer(e), "erreur");
+    }
+    $("tableau").inert = false;
   });
   $("deconnexion").addEventListener("click", () => {
     oublier();

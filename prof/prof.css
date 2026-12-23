@@ -1,7 +1,7 @@
 #connexion h2{margin:0 0 .4em;color:var(--ink);font-size:1.25rem}
 #connexion p{margin:0 0 14px}
-#connexion label{display:block;margin:0 0 6px;font-weight:700}
-#connexion input[type=email],#connexion input[type=password]{margin-bottom:12px;width:100%;max-width:520px;min-height:44px;padding:.5em .8em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+#connexion label,#nouveau-passe label{display:block;margin:0 0 6px;font-weight:700}
+#connexion input[type=email],#connexion input[type=password],#nouveau-passe input{margin-bottom:12px;width:100%;max-width:520px;min-height:44px;padding:.5em .8em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
 #connexion label.rester{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0;font-weight:400}
 #connexion .rester input{width:20px;height:20px;flex:none}
 #connexion .actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -28,3 +28,6 @@
 #message{min-height:1.6em;font-weight:700}
 #message.erreur{color:#b8322a}
 #message.ok{color:#1f7a4d}
+#changer-passe{margin-top:26px}
+#changer-passe summary{min-height:44px;padding:.5em 0;color:var(--ink);font-weight:700;cursor:pointer}
+#nouveau-passe .button{display:flex}
