@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 16 : Probabilités – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent violet de la 4e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#7a3f98; --marge:#cfb5df;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.unite{font-family:var(--maths);font-size:1.1rem}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#faf0fc}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.fraction{display:inline-grid;gap:4px}
+.fraction .saisie{width:4.6em;text-align:center}
+.fraction .barre{height:2px;background:var(--encre)}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#faf4fc}
+svg.figure{display:block;width:100%;max-width:400px;height:auto;margin:10px 0;font-family:"Atkinson Hyperlegible","STIX Two Text",sans-serif;font-size:15px}
+svg.roue{max-width:250px}
+svg.figure text{fill:var(--encre)}
+svg.figure .axe{fill:var(--accent);font-weight:700;font-size:17px}
+svg.figure path,svg.figure circle{stroke:var(--encre);stroke-width:1.3}
+svg.figure .axes{fill:none;stroke-width:1.8}
+svg.figure .sac{fill:#fff;stroke:var(--ligne);stroke-width:2}
+svg.figure .point{fill:var(--faux);stroke:none}
+svg.figure .moyeu,svg.figure .pointe{fill:var(--encre)}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.seyes .box:has(.frac){line-height:1.3}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+.prop td,.prop tr:first-child th+th{text-align:center;min-width:64px}
+.seyes .prop{margin:0;font-size:1rem}
+.seyes .prop th,.seyes .prop td{height:32px;padding:0 .7em;line-height:28px}
+blockquote p{margin:.2em 0}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:6pt 0}
+  .ds-exo{margin-top:10pt}
+  .ds-exo p,.ds-exo ul{margin:4pt 0}
+  .ds-exo table{margin:2pt 0}
+  .ds-exo th,.ds-exo td{padding:1pt 6pt}
+  .ds-exo .frac{margin:0 .15em}
+  .ds-exo svg.roue{max-width:165px;margin:4px 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../4e/">← Toutes les applications</a>
+  <h1><span>Chapitre 16 : Probabilités</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 4<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const somme = t => fix(t.reduce((a, b) => a + b, 0));
+const suite = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const pgcd = (a, b) => b ? pgcd(b, a % b) : a;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres seules en italique */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![\p{L}&’])[a-zA-Z](?![\p{L};’])/gu, '<i>$&</i>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant % et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/ (?=[?!:;»%])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
+/* Nombres à la française : virgule, espace entre les classes. */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',').replace(/^-?\d{4,}/, c => c.replace(/\B(?=(\d{3})+$)/g, '\u202f'));
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+const enumere = t => t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t.at(-1);
+/* Probabilité n sur N : fraction, puis fraction simplifiée si c'est possible (sans les $) */
+const F = (n, N) => `‹${n}/${N}›`;
+const simple = (n, N) => { const g = pgcd(n, N); return [n / g, N / g]; };
+const egalites = (n, N) => pgcd(n, N) > 1 ? `${F(n, N)} = ${F(...simple(n, N))}` : F(n, N);
+const pourcent = p => `$${num(p * 100)}$ %`;
+
+/* ---------- Figures ---------- */
+/* nom : [masculin, féminin, couleur de remplissage, lettre écrite sur la figure] */
+const COULEURS = { rouge: ['rouge', 'rouge', '#efb3ab', 'R'], vert: ['vert', 'verte', '#aedbb9', 'V'], bleu: ['bleu', 'bleue', '#b0c6f3', 'B'], jaune: ['jaune', 'jaune', '#f8e291', 'J'], noir: ['noir', 'noire', '#c9ccd4', 'N'] };
+const NOMS_C = Object.keys(COULEURS);
+const LEGENDE = c => `${COULEURS[c][3]} = ${COULEURS[c][0]}`;
+/* Boules ou jetons d'un sac, rangés par lignes de 8 ; comp = [[couleur, effectif], …] */
+function dessinSac(s) {
+  const l = s.comp.flatMap(([c, n]) => Array(n).fill(c)), ordre = l.map((c, i) => [(i * 7 + 3) % 17, c]).sort((a, b) => a[0] - b[0]).map(e => e[1]), H = 26 + 42 * Math.ceil(l.length / 8);
+  return `<svg class="figure" viewBox="0 0 360 ${H}" style="max-width:360px" role="img" aria-label="${s.comp.map(([c, n]) => `${n} ${s.o.n}s ${accord(s, c)}s`).join(', ')}."><rect class="sac" x="2" y="2" width="356" height="${H - 4}" rx="18"/>${ordre.map((c, i) => `<circle cx="${33 + 42 * (i % 8)}" cy="${34 + 42 * Math.floor(i / 8)}" r="17" fill="${COULEURS[c][2]}"/><text x="${33 + 42 * (i % 8)}" y="${39 + 42 * Math.floor(i / 8)}" text-anchor="middle">${COULEURS[c][3]}</text>`).join('')}</svg>`;
+}
+/* Roue : t = liste de [couleur, taille] ; un secteur de taille 2 est deux fois plus grand qu'un secteur de taille 1 */
+function dessinRoue(t) {
+  const T = somme(t.map(e => e[1])), P = (a, r) => `${fix(130 + r * Math.sin(2 * Math.PI * a / T))} ${fix(136 - r * Math.cos(2 * Math.PI * a / T))}`;
+  let a = 0, s = '';
+  for (const [c, k] of t) {
+    const m = P(a + k / 2, 78).split(' ');
+    s += `<path d="M130 136L${P(a, 112)}A112 112 0 ${k > T / 2 ? 1 : 0} 1 ${P(a + k, 112)}Z" style="fill:${COULEURS[c][2]}"/><text x="${m[0]}" y="${+m[1] + 6}" text-anchor="middle">${COULEURS[c][3]}</text>`;
+    a += k;
+  }
+  const cs = [...new Set(t.map(e => e[0]))];
+  return `<svg class="figure roue" viewBox="0 0 260 276" role="img" aria-label="Roue. ${cs.map(c => { const l = t.filter(e => e[0] === c).map(e => e[1]), n = l.length; return `${n} secteur${n > 1 ? 's' : ''} ${COULEURS[c][0]}${n > 1 ? 's' : ''}${T === t.length ? '' : `, soit ${somme(l)} parts sur ${T}`}`; }).join(', ')}.">${s}<circle class="moyeu" cx="130" cy="136" r="7"/><path class="pointe" d="M120 8H140L130 28Z"/></svg><p class="etat">${cs.map(LEGENDE).join(', ')}</p>`;
+}
+/* Échelle de 0 à 1 partagée en n parts égales ; points = [[lettre ou étiquette, rang], …] ; extremes : écrit « impossible » et « certain » */
+function dessinEchelle(n, points, extremes) {
+  const X = k => fix(40 + 320 * k / n);
+  return `<svg class="figure" viewBox="0 0 400 ${extremes ? 108 : 92}" role="img" aria-label="Échelle de 0 à 1 partagée en ${n} parts égales. ${points.map(([l, k]) => `Le point ${l} est à la graduation ${k}`).join('. ')}."><path class="axes" d="M${X(0)} 46H${X(n)}"/>${suite(0, n).map(k => `<path class="axes" d="M${X(k)} ${k % n ? 39 : 34}V${k % n ? 53 : 58}"/>`).join('')}<text x="${X(0)}" y="78" text-anchor="middle">0</text><text x="${X(n)}" y="78" text-anchor="middle">1</text>${extremes ? `<text x="${X(0)}" y="100" text-anchor="middle">impossible</text><text x="${X(n)}" y="100" text-anchor="middle">certain</text>` : ''}${points.map(([l, k]) => `<circle class="point" cx="${X(k)}" cy="46" r="6"/><text class="axe" x="${X(k)}" y="26" text-anchor="middle">${l}</text>`).join('')}</svg>`;
+}
+/* Tableau : première ligne d'en-têtes, puis les autres lignes */
+const cellule = v => typeof v === 'number' ? `$${num(v)}$` : v;
+const tableau = lignes => `<div class="defile"><table class="prop">${lignes.map((l, i) => `<tr>${l.map((v, j) => i && j ? `<td>${cellule(v)}</td>` : `<th>${cellule(v)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { type, q, a, u, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » : a est un nombre, u l'unité affichée à côté du champ.
+   type « proba »  : a = [n, N]. L'élève écrit une fraction dans deux cases. Toute fraction égale est acceptée.
+   type « choix »  : a est l'une des options.
+   type « issues » : a est la liste des options à cocher.
+   erreurs : liste de [mauvaise réponse, explication] ; pour « proba », la mauvaise réponse est un couple.
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o, erreurs: (o.erreurs || []).filter(e => Math.abs(e[0] - a) > 1e-9) });
+const Qp = (q, a, o = {}) => ({ type: 'proba', q, a, ...o, erreurs: (o.erreurs || []).filter(e => e[0][0] * a[1] !== e[0][1] * a[0]) });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options: [...new Set(options)], ...o });
+const Qi = (q, a, options, o = {}) => ({ type: 'issues', q, a: a.map(String), options: options.map(String), ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: { choix: 'Choisis une réponse.', issues: 'Coche au moins une réponse.' }[t.type] || 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'issues') {
+    const l = s.split('|'), trop = l.filter(x => !t.a.includes(x)), manque = t.a.filter(x => !l.includes(x));
+    if (!trop.length && !manque.length) return { etat: 'juste' };
+    return faux([trop.length ? `${trop.length > 1 ? 'Des réponses cochées ne conviennent' : 'Une réponse cochée ne convient'} pas.` : '', manque.length ? 'Il manque au moins une réponse.' : '', t.defaut || ''].filter(Boolean).join(' '));
+  }
+  if (t.type === 'proba') {
+    const [h, b] = s.split(';').map(c => c.replace(/\s/g, ''));
+    if (!h || !b) return { etat: 'avis', msg: 'Remplis les deux cases de la fraction.' };
+    if (!/^\d+$/.test(h) || !/^\d+$/.test(b)) return { etat: 'avis', msg: 'Écris un nombre entier dans chaque case.' };
+    if (+b === 0) return { etat: 'avis', msg: 'Le dénominateur ne peut pas être égal à 0.' };
+    if (h * t.a[1] === b * t.a[0]) return { etat: 'juste' };
+    const e = t.erreurs.find(e => e[0][0] * b === e[0][1] * h);
+    return faux(+h > +b ? 'Une probabilité ne peut pas être plus grande que 1. Le nombre total d’issues s’écrit au dénominateur.' : e && e[1]);
+  }
+  if (/%$/.test(s)) {
+    if (t.u !== '%') return { etat: 'avis', msg: 'On demande une écriture décimale, et non un pourcentage.' };
+    s = s.slice(0, -1);
+  }
+  const n = s.replace(/\s/g, '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre. Utilise la virgule pour un nombre décimal.' };
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  const e = t.erreurs.find(e => Math.abs(e[0] - n) < 1e-9);
+  return faux(e && e[1]);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'issues' ? t.a.map(x => /^\d+$/.test(x) ? `$${x}$` : x).join(' ; ') : t.type === 'proba' ? `$${egalites(...t.a)}$` : `$${num(t.a)}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    situations utilisées (pour ne jamais donner une situation des D.S. blancs) :
+            s + effectifs rangés pour un sac ou une roue, n + nombre de faces + événement pour un dé ou des cartes,
+            p + probabilité donnée dans l'énoncé
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+const probaDe = e => `la probabilité d’${e}`;
+
+/* ---------- Dé ou cartes numérotées de 1 à N ---------- */
+const de_ = N => ({ N, de: true, dit: `On lance un dé équilibré. Ses $${N}$ faces sont numérotées de $1$ à $${N}$.`, egal: `Les $${N}$ faces ont la même probabilité d’être obtenues.` });
+const cartes = N => ({ N, dit: `On tire au hasard une carte parmi $${N}$ cartes numérotées de $1$ à $${N}$.`, egal: `Les $${N}$ cartes ont la même probabilité d’être tirées.` });
+const tirerNumeros = (min = 6, max = 30) => { let x; do x = chance(.45) ? de_(pick([6, 8, 10, 12, 20])) : cartes(R(9, 30)); while (x.N < min || x.N > max); return x; };
+/* Événement : t = son nom, f = test, contr = nom du contraire, pieges = faux contraires, note = remarque utile */
+const EV = {
+  pair: () => ({ id: 'pair', t: 'obtenir un nombre pair', f: k => k % 2 === 0, contr: 'obtenir un nombre impair', pieges: ['obtenir un multiple de $3$', 'obtenir un nombre plus grand que $2$'], note: 'Les nombres pairs sont $2$, $4$, $6$… Ils se suivent de $2$ en $2$.' }),
+  impair: () => ({ id: 'impair', t: 'obtenir un nombre impair', f: k => k % 2 === 1, contr: 'obtenir un nombre pair', pieges: ['obtenir un multiple de $3$', 'obtenir un nombre plus grand que $1$'], note: 'Les nombres impairs sont $1$, $3$, $5$… Ils se suivent de $2$ en $2$.' }),
+  mult: m => ({ id: 'mult' + m, t: `obtenir un multiple de $${m}$`, f: k => k % m === 0, contr: `obtenir un nombre qui n’est pas un multiple de $${m}$`, pieges: [`obtenir un multiple de $${m + 1}$`, `obtenir un nombre plus petit que $${m}$`], note: `Les multiples de $${m}$ sont $${m}$, $${2 * m}$, $${3 * m}$…` }),
+  div: d => ({ id: 'div' + d, t: `obtenir un diviseur de $${d}$`, f: k => d % k === 0, contr: `obtenir un nombre qui n’est pas un diviseur de $${d}$`, pieges: [`obtenir un multiple de $${d}$`, `obtenir un nombre plus petit que $${d}$`], note: `Les diviseurs de $${d}$ sont ${enumere(suite(1, d).filter(k => d % k === 0).map(k => `$${k}$`))}.` }),
+  sup: a => ({ id: 'sup' + a, t: `obtenir un nombre plus grand que $${a}$`, f: k => k > a, contr: `obtenir un nombre inférieur ou égal à $${a}$`, pieges: [`obtenir un nombre plus petit que $${a}$`, `obtenir le nombre $${a}$`], note: `Le nombre $${a}$ n’est pas plus grand que $${a}$.` }),
+  inf: a => ({ id: 'inf' + a, t: `obtenir un nombre plus petit que $${a}$`, f: k => k < a, contr: `obtenir un nombre supérieur ou égal à $${a}$`, pieges: [`obtenir un nombre plus grand que $${a}$`, `obtenir le nombre $${a}$`], note: `Le nombre $${a}$ n’est pas plus petit que $${a}$.` }),
+  egal: a => ({ id: 'egal' + a, t: `obtenir le nombre $${a}$`, f: k => k === a, contr: `obtenir un nombre différent de $${a}$`, pieges: [`obtenir un nombre plus grand que $${a}$`, `obtenir un nombre plus petit que $${a}$`], note: `Une seule issue convient.` })
+};
+const issuesDe = (x, e) => suite(1, x.N).filter(e.f);
+function tirerEvenement(x, min = 2, max = 10) {
+  for (;;) {
+    const e = pick([EV.pair, EV.impair, () => EV.mult(R(3, 6)), () => EV.mult(R(3, 6)), () => EV.div(pick([6, 8, 10, 12, 14, 15, 16, 18, 20, 24])), () => EV.sup(R(2, x.N - 2)), () => EV.inf(R(3, x.N - 1))])(), n = issuesDe(x, e).length;
+    if (n >= min && n <= max && n < x.N && (e.id.slice(0, 3) !== 'div' || +e.id.slice(3) <= x.N)) return e;
+  }
+}
+const cleN = (x, e) => 'n' + x.N + e.id;
+const listeIssues = t => t.map(k => `$${k}$`).join(' ; ');
+
+/* ---------- Sac, boîte, bocal : comp = [[couleur, effectif], …] ---------- */
+const OBJETS = [{ cont: 'Un sac', dans: 'ce sac', le: 'le sac', n: 'boule', f: 1 }, { cont: 'Une boîte', dans: 'cette boîte', le: 'la boîte', n: 'jeton', f: 0 }, { cont: 'Un bocal', dans: 'ce bocal', le: 'le bocal', n: 'bille', f: 1 }, { cont: 'Une trousse', dans: 'cette trousse', le: 'la trousse', n: 'stylo', f: 0 }];
+const sac = (o, comp) => ({ o, comp, N: somme(comp.map(c => c[1])), cle: 's' + comp.map(c => c[1]).sort((a, b) => a - b) });
+const accord = (s, c) => COULEURS[c][s.o.f];
+const un = s => `${s.o.f ? 'une' : 'un'} ${s.o.n}`;
+const lesN = (s, n = s.N) => `$${n}$ ${s.o.n}s`;
+const contenu = s => `${s.o.cont} contient ${enumere(s.comp.map(([c, n], i) => `$${n}$ ${i ? '' : s.o.n + 's '}${accord(s, c)}s`))}.`;
+const tire = s => `On tire au hasard ${un(s)} dans ${s.o.dans}.`;
+const couleur = (s, ...cs) => `obtenir ${un(s)} ${cs.map(c => accord(s, c)).join(' ou ')}`;
+const pasCouleur = (s, c) => `obtenir ${un(s)} qui n’est pas ${accord(s, c)}`;
+const egalSac = s => `Les ${lesN(s)} ont la même probabilité d’être tiré${s.o.f ? 'e' : ''}s.`;
+const nb = (s, c) => s.comp.find(e => e[0] === c)[1];
+function tirerSac(k = R(2, 4), min = 2, max = 9, totaux) {
+  for (;;) { const s = sac(pick(OBJETS), shuffle(NOMS_C).slice(0, k).map(c => [c, R(min, max)])); if (!totaux || totaux.includes(s.N)) return s; }
+}
+
+/* ---------- Questions et rédaction communes ---------- */
+/* n issues favorables sur N ; quoi : ce que l'on compte (« boules vertes ») */
+function qProba(e, n, N, o = {}) {
+  return Qp(o.q || `Quelle est ${probaDe(e)} ?`, [n, N], { pourquoi: `Il y a $${n}$ ${o.fav || `issue${n > 1 ? 's' : ''} favorable${n > 1 ? 's' : ''}`} sur $${N}$, donc $p = ${egalites(n, N)}$.`, defaut: 'Écris le nombre d’issues favorables au numérateur et le nombre total d’issues au dénominateur.', ...o,
+    erreurs: [...(o.erreurs || []), [[n, N - n], 'Au dénominateur, on écrit le nombre total d’issues, et non le nombre d’issues défavorables.'], [[N - n, N], 'C’est la probabilité de l’événement contraire.'], [[1, N], `Il y a $${n}$ issue${n > 1 ? 's' : ''} favorable${n > 1 ? 's' : ''}, et non une seule.`]] });
+}
+const encadre = (n, N) => box(`$p = ${egalites(n, N)}$`);
+const conclure = (e, n, N) => `${phrase(probaDe(e))} est $${F(...simple(n, N))}$.`;
+const copieSac = (s, cs) => { const n = somme(cs.map(c => nb(s, c))); return [`$${s.comp.map(c => c[1]).join(' + ')} = ${s.N}$`, `Il y a ${lesN(s)} en tout. ${egalSac(s)}`, ...(cs.length > 1 ? [`$${cs.map(c => nb(s, c)).join(' + ')} = ${n}$`] : []), `Il y a $${n}$ ${s.o.n}s ${cs.map(c => accord(s, c) + 's').join(' ou ')} sur $${s.N}$.`, encadre(n, s.N)]; };
+const copieNumeros = (x, e) => { const l = issuesDe(x, e); return [x.egal, `Issues favorables : ${listeIssues(l)}`, `Il y a $${l.length}$ issue${l.length > 1 ? 's' : ''} favorable${l.length > 1 ? 's' : ''} sur $${x.N}$.`, encadre(l.length, x.N)]; };
+
+/* ---------- 1. Vocabulaire ---------- */
+const MOTS = ['BANANE', 'CERISE', 'TOMATE', 'CAROTTE', 'POMME', 'ANANAS', 'COLLINE', 'RIVIERE', 'BALEINE', 'PANTERE', 'ABEILLE', 'GIRAFE'];
+function exoIssues(ex) {
+  const g = ex ? 1 : R(0, 3);
+  let dit, a, plus, pourquoi, defaut = 'Une issue est un résultat possible de l’expérience.', cle;
+  if (g === 0) {
+    const x = pick([de_(6), de_(8), cartes(R(4, 9))]);
+    dit = x.dit + ` On note le numéro obtenu.`; a = suite(1, x.N); plus = [0, x.N + 1]; cle = 'v' + x.N;
+    pourquoi = `Les numéros vont de $1$ à $${x.N}$. On ne peut pas obtenir $0$ ni $${x.N + 1}$.`;
+  } else if (g === 1) {
+    const s = ex ? sac(OBJETS[0], [['rouge', 4], ['vert', 1], ['bleu', 3]]) : sac(pick(OBJETS), shuffle(NOMS_C).slice(0, R(2, 4)).map(c => [c, R(2, 5)]));
+    dit = `${ex ? 'Un sac contient $4$ boules rouges, $1$ verte et $3$ bleues.' : contenu(s)} ${tire(s)} On note sa couleur.${dessinSac(s)}`; a = s.comp.map(c => accord(s, c[0])); plus = NOMS_C.filter(c => !s.comp.some(e => e[0] === c)).slice(0, 2).map(c => accord(s, c)); cle = s.cle;
+    pourquoi = `On note la couleur. Il y a $${a.length}$ couleurs possibles : ${enumere(a)}. On écrit chaque couleur une seule fois.`;
+    defaut = 'On note la couleur. On écrit chaque couleur possible une seule fois.';
+  } else if (g === 2) {
+    const m = pick(MOTS); a = [...new Set(m)].sort(); plus = shuffle([...'AEIOULMNRST'].filter(l => !a.includes(l))).slice(0, 2); cle = 'm' + m;
+    dit = `On écrit chaque lettre du mot ${m} sur un papier. On tire au hasard un papier et on note la lettre obtenue.`;
+    pourquoi = `On écrit chaque lettre une seule fois, même si elle apparaît plusieurs fois dans le mot.`; defaut = 'Chaque lettre du mot est une issue. On l’écrit une seule fois.';
+  } else {
+    dit = 'On lance une pièce de monnaie équilibrée. On note le côté obtenu.'; a = ['pile', 'face']; plus = ['pile et face']; cle = 'piece';
+    pourquoi = 'La pièce montre un seul côté : pile ou face.'; defaut = 'La pièce ne montre qu’un seul côté.';
+  }
+  const opts = g === 3 ? [...a, ...plus] : g === 0 ? [0, ...a, plus[1]] : g === 2 ? [...a, ...plus].sort() : ex ? [...a, ...plus] : shuffle([...a, ...plus]);
+  const q1 = Qi('Quelles sont les issues possibles ? Coche-les toutes.', a, opts, { aide: 'Imagine que tu fais l’expérience. Quels résultats peux-tu noter ?', pourquoi, defaut }), q2 = Qn('Combien y a-t-il d’issues ?', a.length, { aide: 'Compte les issues que tu viens de cocher.', pourquoi: `Il y a $${a.length}$ issues.`, defaut: 'Compte les issues que tu as trouvées.' });
+  const q0 = Qc('Est-ce une expérience aléatoire ?', 'Oui, on connaît les résultats possibles, mais on ne sait pas lequel on va obtenir.', ['Oui, on connaît les résultats possibles, mais on ne sait pas lequel on va obtenir.', 'Non, on connaît le résultat à l’avance.'], { aide: 'Peut-on dire à l’avance quel résultat on va obtenir ?', pourquoi: 'On ne regarde pas la boule que l’on tire. Le résultat dépend du hasard.' });
+  return { cle: [cle], enonce: `<p>${dit}</p>`.replace(/<svg/, '</p><svg').replace('</svg></p>', '</svg>'), etapes: [...(ex ? [q0] : []), q1, q2], seul: [q1, q2], copie: [`Les issues sont : ${reponse(q1)}.`, box(`Il y a $${a.length}$ issues.`)] };
+}
+const qIssues = (x, e, o = {}) => Qi(`Quelles issues réalisent l’événement « ${e.t} » ? Coche-les toutes.`, issuesDe(x, e), suite(1, x.N), { aide: 'Teste chaque nombre, l’un après l’autre.', pourquoi: e.note, defaut: e.note, ...o });
+function exoRealiser(ex) {
+  const x = ex ? de_(10) : tirerNumeros(6, 20), e = ex ? EV.sup(7) : tirerEvenement(x), l = issuesDe(x, e);
+  const q2 = Qn('Combien d’issues réalisent cet événement ?', l.length, { aide: 'Compte les issues que tu viens de cocher.', pourquoi: `Il y a $${l.length}$ issues favorables : ${enumere(l.map(k => `$${k}$`))}.`, defaut: 'Compte les issues que tu as trouvées.' });
+  return { cle: [cleN(x, e)], enonce: `<p>${x.dit} On note le numéro obtenu.</p><p>On s’intéresse à l’événement « ${e.t} ».</p>`, etapes: [qIssues(x, e), q2], seul: [qIssues(x, e), q2], copie: [`Issues favorables : ${listeIssues(l)}`, box(`Il y a $${l.length}$ issues favorables.`)] };
+}
+const NATURE = ['Il est impossible.', 'Il est possible, mais pas certain.', 'Il est certain.'];
+function exoCertain(ex) {
+  let dit, cle, t;
+  if (ex || chance(.5)) {
+    const x = ex ? de_(8) : tirerNumeros(6, 20), e = ex ? EV.mult(3) : tirerEvenement(x), n = x.N;
+    dit = x.dit; cle = cleN(x, e);
+    t = [pick(ex ? [[EV.sup(n).t, `Le plus grand numéro est $${n}$. Aucune issue ne convient.`]] : [[EV.sup(n).t, `Le plus grand numéro est $${n}$. Aucune issue ne convient.`], [`obtenir le nombre $${n + 1}$`, `Le plus grand numéro est $${n}$.`], [`obtenir un multiple de $${n + 2}$`, `Le plus petit multiple de $${n + 2}$ différent de $0$ est $${n + 2}$. Il est trop grand.`]]),
+      [e.t, `Certaines issues conviennent : ${enumere(issuesDe(x, e).map(k => `$${k}$`))}. Les autres ne conviennent pas.`],
+      pick(ex ? [[EV.inf(n + 1).t, 'Toutes les issues conviennent.']] : [[EV.inf(n + 1).t, 'Toutes les issues conviennent.'], [EV.inf(n + 4).t, 'Toutes les issues conviennent.'], ['obtenir un diviseur ou un multiple de $1$', 'Tous les nombres entiers sont des multiples de $1$.']])];
+  } else {
+    const s = tirerSac(2), [a, b] = s.comp.map(c => c[0]), z = pick(NOMS_C.filter(c => c !== a && c !== b)); dit = `${contenu(s)} ${tire(s)}`; cle = s.cle;
+    t = [[couleur(s, z), `Il n’y a aucun${s.o.f ? 'e' : ''} ${s.o.n} ${accord(s, z)} dans ${s.o.le}.`], [couleur(s, a), `On peut aussi obtenir ${un(s)} ${accord(s, b)}.`], [couleur(s, a, b), `Il n’y a que ces deux couleurs dans ${s.o.le}.`]];
+  }
+  const ordre = ex ? [1, 2, 0] : shuffle([0, 1, 2]);
+  const qs = ordre.map(i => Qc(`Que peut-on dire de l’événement « ${t[i][0]} » ?`, NATURE[i], NATURE, { aide: 'Un événement est certain si toutes les issues le réalisent. Il est impossible si aucune issue ne le réalise.', pourquoi: `${t[i][1]}${[' Sa probabilité est $0$.', '', ' Sa probabilité est $1$.'][i]}`, defaut: 'Cherche les issues qui réalisent cet événement.' }));
+  return { cle: [cle], enonce: `<p>${dit}</p><p>Chaque événement est-il impossible, possible ou certain ?</p>`, etapes: qs, seul: qs, copie: ordre.map(i => `« ${phrase(t[i][0])} » : événement ${['impossible', 'possible', 'certain'][i]}.`) };
+}
+
+/* ---------- 2. Calculer une probabilité ---------- */
+function exoNumeros(ex) {
+  const x = ex ? cartes(16) : tirerNumeros(), e = ex ? EV.mult(5) : tirerEvenement(x), l = issuesDe(x, e), fin = o => qProba(e.t, l.length, x.N, o);
+  return { cle: [cleN(x, e)], enonce: `<p>${x.dit} Quelle est ${probaDe(e.t)} ?</p>`,
+    etapes: [Qn('Combien y a-t-il d’issues en tout ?', x.N, { aide: x.de ? 'Chaque face est une issue.' : 'Chaque carte est une issue.', pourquoi: x.egal, defaut: 'Relis l’énoncé.' }), Qn('Combien y a-t-il d’issues favorables ?', l.length, { aide: `Écris la liste des nombres qui conviennent sur ton cahier. ${e.note}`, pourquoi: `Les issues favorables sont ${enumere(l.map(k => `$${k}$`))}.`, defaut: `Écris la liste complète. ${e.note}` }), fin({ aide: 'Écris le nombre d’issues favorables au numérateur et le nombre total d’issues au dénominateur.' })],
+    seul: [fin({})], copie: [...copieNumeros(x, e), conclure(e.t, l.length, x.N)] };
+}
+const qTotal = s => Qn(`Combien y a-t-il de ${s.o.n}s en tout ?`, s.N, { erreurs: [[s.comp.length, `C’est le nombre de couleurs. Compte ${s.o.f ? 'toutes les' : 'tous les'} ${s.o.n}s.`]], aide: `Ajoute les ${s.o.n}s de toutes les couleurs.`, pourquoi: `$${s.comp.map(c => c[1]).join(' + ')} = ${s.N}$. ${egalSac(s)}`, defaut: 'Ajoute tous les nombres de l’énoncé.' });
+function qSac(s, cs, o = {}) {
+  const n = somme(cs.map(c => nb(s, c)));
+  return qProba(couleur(s, ...cs), n, s.N, { fav: `${s.o.n}s ${cs.map(c => accord(s, c) + 's').join(' ou ')}`, ...o, erreurs: [[[cs.length, s.comp.length], `Il faut compter les ${s.o.n}s, et non les couleurs.`], ...(cs.length > 1 ? cs.map(c => [[nb(s, c), s.N], 'Les deux couleurs conviennent. Il faut les compter toutes les deux.']) : [])] });
+}
+function exoSac(ex) {
+  const s = ex ? sac(OBJETS[1], [['rouge', 5], ['vert', 4], ['bleu', 6]]) : tirerSac(R(3, 4)), cs = ex ? ['vert'] : s.comp.slice(0, s.comp.length > 3 && chance(.5) ? 2 : 1).map(c => c[0]), n = somme(cs.map(c => nb(s, c))), ev = couleur(s, ...cs);
+  const fig = s.N <= 24 ? dessinSac(s) : '';
+  return { cle: [s.cle], enonce: `<p>${contenu(s)} ${tire(s)}</p>${fig}<p>Quelle est ${probaDe(ev)} ?</p>`,
+    etapes: [qTotal(s), Qn(`Combien y a-t-il de ${s.o.n}s ${cs.map(c => accord(s, c) + 's').join(' ou ')} ?`, n, { aide: 'Relis l’énoncé.', pourquoi: cs.length > 1 ? `$${cs.map(c => nb(s, c)).join(' + ')} = ${n}$.` : `L’énoncé donne ce nombre. Il y a $${n}$ issues favorables.`, defaut: 'Relis l’énoncé.' }), qSac(s, cs, { aide: `Écris le nombre total de ${s.o.n}s au dénominateur.` })],
+    seul: [qSac(s, cs)], copie: [...copieSac(s, cs), conclure(ev, n, s.N)] };
+}
+function melange(t) { for (let e = 0; e < 200; e++) { const u = shuffle(t); if (u.every((c, i) => c !== u[(i + 1) % u.length])) return u; } return shuffle(t); }
+function exoRoue(ex) {
+  const N = ex ? 9 : pick([6, 8, 9, 10, 12]);
+  let e; do e = ex ? [2, 4, 3] : [R(1, N - 3), R(1, N - 3)]; while (!ex && (e.push(N - e[0] - e[1]), e[2] < 1 || new Set(e).size === 1 || 3 * e[0] === N));
+  const cs = ex ? ['bleu', 'jaune', 'rouge'] : shuffle(NOMS_C).slice(0, 3), l = ex ? ['jaune', 'bleu', 'jaune', 'rouge', 'jaune', 'rouge', 'jaune', 'bleu', 'rouge'] : melange(cs.flatMap((c, i) => Array(e[i]).fill(c))), c = cs[0], n = e[0], C = COULEURS[c][0], ev = `obtenir ${C}`, qui = ex ? 'Léo' : pick(PRENOMS);
+  const NON = 'Non, car les couleurs n’ont pas toutes le même nombre de secteurs.', s1 = n > 1 ? 's' : '';
+  const fin = o => qProba(ev, n, N, { fav: `secteur${s1} ${C}${s1}`, erreurs: [[[1, 3], 'Il faut compter les secteurs, et non les couleurs.']], ...o });
+  return { cle: ['r' + [...e].sort((a, b) => a - b)], enonce: `<p>On fait tourner cette roue. Ses secteurs ont tous la même taille. On note la couleur obtenue.</p>${dessinRoue(l.map(c => [c, 1]))}<p>Quelle est ${probaDe(ev)} ?</p>`,
+    etapes: [Qc(`${qui} dit : « Il y a trois couleurs, donc la probabilité est $‹1/3›$. » A-t-on le droit de raisonner ainsi ?`, NON, ['Oui, car il y a trois issues.', NON], { aide: 'Regarde si toutes les couleurs ont la même chance d’être obtenues.', pourquoi: 'Ce sont les secteurs qui ont tous la même probabilité. On compte donc les secteurs.', defaut: 'Compte les secteurs de chaque couleur.' }), Qn('Combien y a-t-il de secteurs en tout ?', N, { aide: 'Compte tous les secteurs de la roue.', pourquoi: `Les $${N}$ secteurs ont la même taille, donc ils ont la même probabilité.`, defaut: 'Compte encore une fois, en partant du haut.' }), fin({ aide: `Compte les secteurs marqués ${COULEURS[c][3]}.` })],
+    seul: [fin({})], copie: [`Les $${N}$ secteurs ont la même taille, donc ils ont la même probabilité.`, `Il y a $${n}$ secteur${s1} ${C}${s1} sur $${N}$.`, encadre(n, N), conclure(ev, n, N)] };
+}
+/* ev : liste de [question, colonnes favorables] */
+const ENQUETES = [
+  { intro: 'On a demandé à des élèves comment ils viennent au collège.', tete: 'Moyen de transport', cols: ['à pied', 'en bus', 'en voiture', 'à vélo'], min: [5, 6, 4, 2], max: [12, 14, 9, 6], ev: [['L’élève vient en bus', [1]], ['L’élève vient à pied', [0]], ['L’élève vient à pied ou à vélo', [0, 3]], ['L’élève vient en bus ou en voiture', [1, 2]]] },
+  { intro: 'On a demandé à des élèves combien de frères et sœurs ils ont.', tete: 'Nombre de frères et sœurs', cols: ['0', '1', '2', '3'], min: [3, 7, 5, 1], max: [7, 14, 9, 4], ev: [['L’élève a exactement 1 frère ou sœur', [1]], ['L’élève a au moins 2 frères et sœurs', [2, 3]], ['L’élève a au plus 1 frère ou sœur', [0, 1]], ['L’élève n’a pas de frère ni de sœur', [0]]] },
+  { intro: 'On a demandé à des élèves quel sport ils préfèrent.', tete: 'Sport préféré', cols: ['football', 'natation', 'danse', 'tennis'], min: [6, 4, 3, 2], max: [13, 9, 8, 6], ev: [['L’élève préfère la natation', [1]], ['L’élève préfère la danse', [2]], ['L’élève préfère le football ou le tennis', [0, 3]], ['L’élève préfère la natation ou la danse', [1, 2]]] },
+  { intro: 'On a demandé à des élèves combien de fois par semaine ils mangent à la cantine.', tete: 'Nombre de repas par semaine', cols: ['0', '1', '2', '3', '4'], min: [2, 1, 3, 4, 8], max: [6, 4, 7, 9, 15], ev: [['L’élève mange 4 fois par semaine à la cantine', [4]], ['L’élève mange au moins 3 fois par semaine à la cantine', [3, 4]], ['L’élève ne mange jamais à la cantine', [0]], ['L’élève mange au plus 2 fois par semaine à la cantine', [0, 1, 2]]] }
+];
+const MOTS_MOINS = '« Au moins 2 » veut dire 2 ou plus. « Au plus 2 » veut dire 2 ou moins.';
+function exoTableau(ex) {
+  const E = ex ? ENQUETES[1] : pick(ENQUETES), v = ex ? [7, 12, 6, 3] : E.cols.map((_, i) => R(E.min[i], E.max[i])), N = somme(v), [ev, ks] = ex ? E.ev[1] : pick(E.ev), l = ks.map(i => v[i]), n = somme(l), moins = /au (moins|plus)/.test(ev);
+  const q = `Quelle est la probabilité de l’événement « ${ev} » ?`, fin = o => qProba('', n, N, { q, fav: 'élèves', erreurs: l.length > 1 ? l.map(k => [[k, N], 'Plusieurs colonnes conviennent. Il faut les compter toutes.']) : [], ...o });
+  return { cle: ['e' + v], enonce: `<p>${E.intro} Voici les résultats.</p>${tableau([[E.tete, ...E.cols.map(c => /^\d$/.test(c) ? `$${c}$` : c)], ['Nombre d’élèves', ...v]])}<p>On choisit au hasard un de ces élèves. ${q}</p>`,
+    etapes: [Qn('Combien d’élèves ont répondu ?', N, { erreurs: [[v.length, 'C’est le nombre de colonnes. Ajoute les nombres d’élèves.']], aide: 'Ajoute les nombres de la deuxième ligne.', pourquoi: `$${v.join(' + ')} = ${N}$. Les $${N}$ élèves ont la même probabilité d’être choisis.`, defaut: 'Ajoute tous les nombres de la deuxième ligne.' }),
+      Qn('Combien d’élèves réalisent cet événement ?', n, { aide: moins ? MOTS_MOINS : 'Cherche la bonne colonne ou les bonnes colonnes.', pourquoi: l.length > 1 ? `$${l.join(' + ')} = ${n}$.` : `On lit $${n}$ dans le tableau.`, defaut: moins ? MOTS_MOINS : 'Relis l’événement, puis cherche dans le tableau.' }), fin({ aide: 'Écris le nombre total d’élèves au dénominateur.' })],
+    seul: [fin({})], copie: [`$${v.join(' + ')} = ${N}$`, `Il y a $${N}$ élèves. Ils ont la même probabilité d’être choisis.`, ...(l.length > 1 ? [`$${l.join(' + ')} = ${n}$`] : []), `Il y a $${n}$ élèves qui conviennent sur $${N}$.`, encadre(n, N)] };
+}
+function exoCopie(ex) {
+  let s, c, n; do { s = ex ? sac(OBJETS[0], [['rouge', 5], ['vert', 6], ['bleu', 2]]) : tirerSac(3); c = s.comp[0][0]; n = nb(s, c); } while (2 * n >= s.N || 3 * n === s.N);
+  const cas = ex ? 0 : R(0, 3), qui = ex ? 'Inès' : pick(PRENOMS), a = accord(s, c), ev = couleur(s, c), p = s.o.n;
+  const l = [`Il y a $${n}$ ${p}s ${a}s et $${s.N - n}$ autres ${p}s. La probabilité est $${F(n, s.N - n)}$.`, `Il y a $3$ couleurs. La probabilité est $‹1/3›$.`, `On obtient ${un(s)} ${a} ou une autre couleur. Il y a deux possibilités, donc la probabilité est $‹1/2›$.`, `Il y a $${n}$ ${p}s ${a}s sur $${s.N}$ ${p}s. La probabilité est $${F(s.N, n)}$.`][cas];
+  const E = [`§ a écrit au dénominateur le nombre d’autres ${p}s, et non le nombre total de ${p}s.`, `§ a compté les couleurs, et non les ${p}s.`, '§ pense que ces deux possibilités ont la même probabilité.', '§ a inversé le numérateur et le dénominateur.'].map(e => e.replace('§', qui));
+  const P = [`Au dénominateur, on écrit le nombre total de ${p}s, donc $${s.N}$.`, `Les couleurs n’ont pas la même probabilité. Ce sont les ${p}s qui ont la même probabilité.`, `Il y a moins de ${p}s ${a}s que d’autres ${p}s, donc les deux possibilités n’ont pas la même probabilité.`, 'Une probabilité est toujours comprise entre $0$ et $1$. Le nombre total s’écrit au dénominateur.'][cas];
+  const choix = [E[cas], ...shuffle(E.filter((_, i) => i !== cas)).slice(0, 2)], e = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], ex ? [choix[1], choix[0], choix[2]] : shuffle(choix), { aide: 'Refais l’exercice sur ton cahier, puis compare avec la copie.', pourquoi: P, defaut: 'Refais l’exercice toi-même, puis compare avec la copie.' }), qSac(s, [c], { q: `Écris la bonne réponse. Quelle est ${probaDe(ev)} ?`, aide: `Compte d’abord le nombre total de ${p}s.` })];
+  return { cle: [s.cle], enonce: `<p>${contenu(s)} ${tire(s)} Quelle est ${probaDe(ev)} ?</p><p>Voici la copie ${de(qui)}.</p><blockquote><p>${l}</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes: e, seul: e, copie: [...copieSac(s, [c]), conclure(ev, n, s.N)] };
+}
+
+/* ---------- 3. Écrire et comparer ---------- */
+function exoFormes(ex) {
+  const N = ex ? 20 : pick([4, 5, 10, 20, 25, 50]); let n; do n = ex ? 11 : R(1, N - 1); while (pgcd(n, N) > 1);
+  const p = n / N, sens = ex ? 0 : R(0, 1), k = fix(p * 100), jeu = ex ? 'Dans une tombola, la probabilité de gagner un lot est de' : pick(['Dans une tombola, la probabilité de gagner un lot est de', 'À la fête foraine, la probabilité de gagner une peluche est de', 'Dans un jeu vidéo, la probabilité de gagner la partie est de']);
+  if (!sens) {
+    const a = Qn('Donne l’écriture décimale de cette probabilité.', p, { erreurs: [[k, 'C’est le nombre du pourcentage. Une probabilité est comprise entre $0$ et $1$.'], [fix(N / n), 'Tu as inversé les deux nombres.']], aide: `Divise $${n}$ par $${N}$, ou écris une fraction de dénominateur $100$.`, pourquoi: `$${F(n, N)} = ${num(p)}$.`, defaut: `Divise $${n}$ par $${N}$.` }), b = Qn('Écris cette probabilité en pourcentage.', k, { u: '%', erreurs: [[p, 'Il faut multiplier l’écriture décimale par $100$.'], [n, `Il y a $${n}$ chances sur $${N}$, et non sur $100$.`]], aide: 'Multiplie l’écriture décimale par $100$.', pourquoi: `$${num(p)} = ${F(k, 100)}$, soit ${pourcent(p)}.`, defaut: 'Multiplie l’écriture décimale par $100$.' });
+    return { cle: ['p' + fix(p)], enonce: `<p>${jeu} $${F(n, N)}$. On dit aussi qu’il y a $${n}$ chance${n > 1 ? 's' : ''} sur $${N}$ de gagner. Écris cette probabilité sous forme décimale, puis en pourcentage.</p>`, etapes: [a, b], seul: [a, b], copie: [`$${F(n, N)} = ${num(p)}$`, `$${num(p)} = ${F(k, 100)}$`, box(`$${F(n, N)} = ${num(p)} =$ ${pourcent(p)}`)] };
+  }
+  const a = Qn('Donne l’écriture décimale de cette probabilité.', p, { erreurs: [[k, 'Il faut diviser par $100$.'], [fix(k / 10), 'Il faut diviser par $100$, et non par $10$.']], aide: 'Un pourcentage est une fraction de dénominateur $100$.', pourquoi: `$${F(k, 100)} = ${num(p)}$.`, defaut: 'Divise par $100$.' }), b = Qp('Écris cette probabilité sous la forme d’une fraction.', [k, 100], { aide: 'Un pourcentage est une fraction de dénominateur $100$.', pourquoi: `${pourcent(p)} $= ${egalites(k, 100)}$.`, defaut: 'Écris une fraction de dénominateur $100$.' });
+  return { cle: ['p' + fix(p)], enonce: `<p>${jeu} ${pourcent(p)}. Écris cette probabilité sous forme décimale, puis sous la forme d’une fraction.</p>`, etapes: [a, b], seul: [a, b], copie: [`${pourcent(p)} $= ${F(k, 100)} = ${num(p)}$`, box(`${pourcent(p)} $= ${num(p)} = ${F(n, N)}$`)] };
+}
+const DEMI = ['Il a moins d’une chance sur deux de se réaliser.', 'Il a exactement une chance sur deux de se réaliser.', 'Il a plus d’une chance sur deux de se réaliser.'];
+function exoEchelle(ex) {
+  let s, g, k, c, n;
+  do { s = ex ? sac(OBJETS[0], [['rouge', 10], ['vert', 6]]) : tirerSac(R(2, 3), 1, 14); [c, n] = s.comp[0]; g = simple(n, s.N)[1]; if (g < 5) g *= 2; k = n * g / s.N; } while (!ex && (g < 5 || g > 12 || s.comp.some(e => e[1] < 2)));
+  const autres = shuffle(suite(1, g - 1).filter(j => j !== k)), rangs = ex ? [2, 3, 5, 7] : [k, ...autres.slice(0, 3)].sort((a, b) => a - b), pts = rangs.map((r, i) => ['ABCD'[i], r]), bon = `le point $${pts.find(p => p[1] === k)[0]}$`, ev = couleur(s, c), m = Math.sign(2 * n - s.N) + 1;
+  const q1 = o => qSac(s, [c], o), q2 = Qc('L’échelle va de $0$ à $1$. Quel point correspond à cette probabilité ?', bon, pts.map(p => `le point $${p[0]}$`), { aide: `L’échelle est partagée en $${g}$ parts égales. Chaque graduation vaut $${F(1, g)}$.${g !== s.N ? ` Écris ta fraction avec le dénominateur $${g}$.` : ''}`, pourquoi: `${g !== s.N ? `$${F(n, s.N)} = ${F(k, g)}$. ` : ''}On compte $${k}$ graduation${k > 1 ? 's' : ''} à partir de $0$.`, defaut: `Chaque graduation vaut $${F(1, g)}$.` }), q3 = Qc(`Que peut-on dire de l’événement « ${ev} » ?`, DEMI[m], DEMI, { aide: 'Compare la probabilité avec $‹1/2›$, qui est au milieu de l’échelle.', pourquoi: `La moitié de $${s.N}$ est $${num(s.N / 2)}$, et ${m === 1 ? `$${n} = ${num(s.N / 2)}$` : `$${n} ${m ? '>' : '<'} ${num(s.N / 2)}$`}.`, defaut: 'Le milieu de l’échelle correspond à $‹1/2›$.' });
+  return { cle: [s.cle], enonce: `<p>${contenu(s)} ${tire(s)} On veut placer ${probaDe(ev)} sur cette échelle.</p>${dessinEchelle(g, pts)}`, etapes: [q1({ aide: `Compte d’abord le nombre total de ${s.o.n}s.` }), q2, q3], seul: [q1({}), q2, q3],
+    copie: [`$${s.comp.map(c => c[1]).join(' + ')} = ${s.N}$`, encadre(n, s.N), `L’échelle est partagée en $${g}$ parts égales.`, `${phrase(bon)} correspond à $${F(k, g)}$.`, `$${F(n, s.N)} ${'<=>'[m]} ‹1/2›$`, DEMI[m].replace('Il', 'Cet événement')] };
+}
+const FINIS = [4, 5, 8, 10, 16, 20, 25, 40, 50];
+const EGALES = 'Les deux probabilités sont égales.';
+const compare = (a, b) => a === b ? '=' : a > b ? '>' : '<';
+/* Lignes et question pour comparer deux probabilités [n, N] avec leur écriture décimale */
+const decimale = ([n, N]) => `$${F(n, N)} = ${num(n / N)}$`;
+function exoComparer(ex) {
+  const o = ex ? OBJETS[0] : pick(OBJETS), c = ex ? 'rouge' : pick(NOMS_C), d = ex ? 'vert' : pick(NOMS_C.filter(k => k !== c));
+  let a, b, essai = 0;
+  do { const t = () => { const N = pick(FINIS.slice(0, 7)), n = R(1, N - 2); return sac(o, [[c, n], [d, N - n]]); }; a = ex ? sac(o, [[c, 3], [d, 2]]) : t(); b = ex ? sac(o, [[c, 4], [d, 4]]) : t(); essai++; }
+  while (!ex && (a.N === b.N || a.comp.concat(b.comp).some(e => e[1] < 2) || Math.abs(nb(a, c) / a.N - nb(b, c) / b.N) > .3 || (essai < 60 && (nb(a, c) / a.N - nb(b, c) / b.N) * (nb(a, c) - nb(b, c)) > 0)));
+  const pa = [nb(a, c), a.N], pb = [nb(b, c), b.N], x = fix(pa[0] / pa[1]), y = fix(pb[0] / pb[1]), m = `${o.le} `, noms = ['$A$', '$B$'].map(n => m + n), Q = `Dans quel cas a-t-on la plus grande probabilité d’${couleur(a, c)} ?`, CH = [...noms.map(n => `Avec ${n}`), EGALES], bon = CH[x > y ? 0 : x < y ? 1 : 2];
+  const e = (s, i, o2) => qSac(s, [c], { q: `On tire au hasard ${un(s)} dans ${noms[i]}. Quelle est ${probaDe(couleur(s, c))} ?`, ...o2 }), aide = { aide: `Écris le nombre total de ${o.n}s au dénominateur.` };
+  const qf = Qc(Q, bon, CH, { aide: `Écris les deux probabilités sous forme décimale. $${F(...pa)} = ${pa[0]} ÷ ${pa[1]}$ et $${F(...pb)} = ${pb[0]} ÷ ${pb[1]}$.`, pourquoi: `${decimale(pa)} et ${decimale(pb)}. ${x === y ? EGALES : 'On compare les probabilités, et non les nombres de ' + o.n + 's.'}`, defaut: 'Compare les écritures décimales des deux probabilités.' });
+  return { cle: [a.cle, b.cle], enonce: `<ul>${[a, b].map((s, i) => `<li>${phrase(noms[i])} contient ${enumere(s.comp.map(([k, n], j) => `$${n}$ ${j ? '' : o.n + 's '}${accord(s, k)}s`))}.</li>`).join('')}</ul><p>On veut ${couleur(a, c)}. ${Q}</p>`, etapes: [e(a, 0, aide), e(b, 1, aide), qf], seul: [e(a, 0), e(b, 1), qf],
+    copie: [`Avec ${noms[0]} : $${a.comp[0][1]} + ${a.comp[1][1]} = ${a.N}$`, box(decimale(pa)), `Avec ${noms[1]} : $${b.comp[0][1]} + ${b.comp[1][1]} = ${b.N}$`, box(decimale(pb)), `$${num(x)} ${compare(x, y)} ${num(y)}$`, x === y ? EGALES : `La probabilité est plus grande avec ${noms[x > y ? 0 : 1]}.`] };
+}
+
+/* ---------- 4. Événement contraire ---------- */
+const SITUATIONS = [
+  ['On choisit au hasard un élève et on lui demande combien il a de frères et sœurs.', 'L’élève a au moins 2 frères et sœurs', 'L’élève a 0 ou 1 frère ou sœur', ['L’élève a exactement 2 frères et sœurs', 'L’élève a plus de 2 frères et sœurs'], '« Au moins 2 » veut dire 2 ou plus.'],
+  ['On choisit au hasard un élève et on lui demande combien de livres il a lus ce mois-ci.', 'L’élève n’a lu aucun livre', 'L’élève a lu au moins un livre', ['L’élève a lu exactement un livre', 'L’élève a lu tous les livres'], 'S’il n’est pas vrai que l’élève n’a lu aucun livre, alors il en a lu un ou plus.'],
+  ['On tire au hasard une carte dans un jeu de 32 cartes.', 'La carte est rouge', 'La carte est noire', ['La carte est un pique', 'La carte est un roi noir'], 'Une carte est rouge (cœur ou carreau) ou noire (pique ou trèfle).'],
+  ['On choisit au hasard un jour de la semaine.', 'Le jour est un samedi ou un dimanche', 'Le jour va du lundi au vendredi', ['Le jour est un lundi', 'Le jour est un vendredi'], 'Si le jour n’est ni un samedi ni un dimanche, il peut être un lundi, un mardi, un mercredi, un jeudi ou un vendredi.'],
+  ['On choisit au hasard un élève du collège.', 'L’élève est en 4e ou en 3e', 'L’élève est en 6e ou en 5e', ['L’élève est en 6e', 'L’élève n’est pas en 3e'], 'Le collège a quatre niveaux : 6e, 5e, 4e et 3e.']
+];
+const AIDE_CONTR = 'L’événement contraire se réalise quand l’événement ne se réalise pas.';
+function exoTrouver(ex) {
+  if (ex || chance(.65)) {
+    const x = ex ? de_(6) : tirerNumeros(6, 20), e = ex ? EV.sup(4) : tirerEvenement(x), contr = suite(1, x.N).filter(k => !e.f(k)), opts = [e.contr, ...e.pieges];
+    const q1 = qIssues(x, e), q2 = Qi('Coche toutes les issues qui réalisent l’événement contraire.', contr, suite(1, x.N), { aide: 'Ce sont toutes les autres issues.', pourquoi: 'On prend toutes les issues qui restent.', defaut: 'Prends toutes les issues qui ne réalisent pas le premier événement.' }), q3 = Qc(`Quel est l’événement contraire de « ${e.t} » ?`, e.contr, ex ? [e.pieges[0], e.contr, e.pieges[1]] : shuffle(opts), { aide: AIDE_CONTR, pourquoi: e.id.slice(0, 3) === 'sup' || e.id.slice(0, 3) === 'inf' ? `${e.note} L’issue $${e.id.slice(3)}$ réalise donc l’événement contraire.` : 'Chaque issue réalise soit l’événement, soit son contraire.', defaut: 'Vérifie que toutes les issues sont bien dans l’un des deux événements.' });
+    return { cle: [cleN(x, e)], enonce: `<p>${x.dit}</p><p>On cherche l’événement contraire de « ${e.t} ».</p>`, etapes: [q1, q2, q3], seul: [q2, q3], copie: [`Issues qui réalisent l’événement : ${listeIssues(issuesDe(x, e))}`, `Issues qui réalisent le contraire : ${listeIssues(contr)}`, `L’événement contraire est « ${e.contr} ».`] };
+  }
+  if (chance(.4)) {
+    const s = tirerSac(3), c = s.comp[0][0], q = Qc(`Quel est l’événement contraire de « ${couleur(s, c)} » ?`, couleur(s, s.comp[1][0], s.comp[2][0]), shuffle([couleur(s, s.comp[1][0], s.comp[2][0]), couleur(s, s.comp[1][0]), couleur(s, s.comp[2][0])]), { aide: AIDE_CONTR, pourquoi: `Si on n’obtient pas ${un(s)} ${accord(s, c)}, on obtient l’une des deux autres couleurs.`, defaut: 'Cherche toutes les autres couleurs.' });
+    return { cle: [s.cle], enonce: `<p>${contenu(s)} ${tire(s)}</p>`, etapes: [q], seul: [q], copie: [`L’événement contraire est « ${q.a} ».`] };
+  }
+  const [dit, t, contr, p, note] = pick(SITUATIONS), q = Qc(`Quel est l’événement contraire de « ${t} » ?`, contr, shuffle([contr, ...p]), { aide: AIDE_CONTR, pourquoi: note, defaut: note });
+  return { cle: ['c' + t], enonce: `<p>${dit}</p>`, etapes: [q], seul: [q], copie: [`L’événement contraire est « ${contr} ».`] };
+}
+const HASARDS = [['qu’il pleuve demain', 'qu’il ne pleuve pas demain'], ['de gagner à une loterie', 'de perdre à cette loterie'], ['qu’un train arrive en retard', 'que ce train n’arrive pas en retard'], ['qu’une joueuse réussisse son lancer franc', 'qu’elle rate son lancer franc'], ['qu’une graine germe', 'que cette graine ne germe pas']];
+const REGLE_CONTR = 'La somme des probabilités d’un événement et de son contraire est égale à $1$.';
+const REGLE_SOMME = 'La somme de toutes les probabilités est égale à $1$.';
+function exoContraire(ex) {
+  const [a, b] = ex ? HASARDS[0] : pick(HASARDS), g = ex ? 0 : R(0, 2), q = `Quelle est la probabilité ${b} ?`;
+  let n, N, d, fin, l;
+  if (g === 0) {
+    do { N = R(5, 12); n = ex ? 4 : R(1, N - 1); if (ex) N = 9; } while (pgcd(n, N) > 1);
+    d = `$${F(n, N)}$`; l = `$p = 1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${F(N - n, N)}$`;
+    fin = o => Qp(q, [N - n, N], { erreurs: [[[n, N], 'C’est la probabilité donnée dans l’énoncé. On cherche celle du contraire.'], [[N, n], 'Il ne faut pas inverser la fraction. Il faut calculer $1$ moins la probabilité.']], aide: `Écris $1$ sous la forme $${F(N, N)}$, puis soustrais les numérateurs.`, pourquoi: `$1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${F(N - n, N)}$.`, defaut: `Calcule $1 - ${F(n, N)}$.`, ...o });
+  } else {
+    N = 100; do n = chance(.5) ? 5 * R(1, 19) : R(3, 97); while (n === 50); const p = n / 100, pc = g === 2;
+    d = pc ? pourcent(p) : `$${num(p)}$`; l = pc ? `$${100} - ${n} = ${100 - n}$` : `$p = 1 - ${num(p)} = ${num(1 - p)}$`;
+    fin = o => Qn(q, pc ? 100 - n : 1 - p, { u: pc ? '%' : '', erreurs: [[pc ? n : p, 'C’est la probabilité donnée dans l’énoncé. On cherche celle du contraire.'], ...(pc ? [] : [[10 - p, 'La somme des deux probabilités est égale à $1$.'], [fix(1.1 - p), 'Vérifie ta retenue. La somme des deux probabilités est égale à $1$.']])], aide: pc ? 'La somme des deux pourcentages est égale à $100$ %.' : 'Pose la soustraction si tu en as besoin.', pourquoi: pc ? l + '.' : `$1 - ${num(p)} = ${num(1 - p)}$.`, defaut: pc ? 'La somme des deux pourcentages est égale à $100$ %.' : 'La somme des deux probabilités est égale à $1$.', ...o });
+  }
+  const bon = 'On calcule $1$ moins cette probabilité.', c = Qc('Comment trouver la probabilité de l’événement contraire ?', bon, [bon, 'On garde la même probabilité.', g ? 'On divise $1$ par cette probabilité.' : 'On inverse la fraction.'], { aide: 'L’un des deux événements se réalise toujours.', pourquoi: g === 2 ? `${REGLE_CONTR} En pourcentage, $1$ s’écrit $100$ %.` : REGLE_CONTR, defaut: REGLE_CONTR });
+  return { cle: ['p' + fix(n / N)], enonce: `<p>La probabilité ${a} est de ${d}. ${q}</p>`, etapes: [c, fin({})], seul: [fin({ aide: undefined })], copie: [REGLE_CONTR, l.startsWith('$p') ? box(l) : `En pourcentage, $1$ s’écrit $100$ %.`, ...(l.startsWith('$p') ? [] : [box(l)]), `La probabilité ${b} est de ${reponse(fin({}))}.`] };
+}
+function exoPasser(ex) {
+  if (ex || chance(.6)) {
+    const s = ex ? sac(OBJETS[0], [['noir', 4], ['rouge', 9], ['vert', 6], ['jaune', 6]]) : tirerSac(4, 2, 12), c = s.comp[0][0], n = nb(s, c), N = s.N, ev = pasCouleur(s, c);
+    const fin = Qp(`Quelle est ${probaDe(ev)} ?`, [N - n, N], { erreurs: [[[n, N], `C’est ${probaDe(couleur(s, c))}. On cherche celle du contraire.`]], aide: `Calcule $1 - ${F(n, N)}$.`, pourquoi: `$1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${egalites(N - n, N)}$.`, defaut: 'Calcule $1$ moins la probabilité de l’événement contraire.' });
+    return { cle: [s.cle], enonce: `<p>${contenu(s)} ${tire(s)} Quelle est ${probaDe(ev)} ?</p>`,
+      etapes: [Qc(`Quel est l’événement contraire de « ${ev} » ?`, couleur(s, c), [couleur(s, s.comp[1][0]), couleur(s, c), couleur(s, s.comp[1][0], s.comp[2][0])], { aide: AIDE_CONTR, pourquoi: `Il est plus rapide de compter les ${s.o.n}s ${accord(s, c)}s que ${s.o.f ? 'toutes' : 'tous'} les autres.`, defaut: AIDE_CONTR }), qTotal(s), qSac(s, [c], { aide: `Écris le nombre total de ${s.o.n}s au dénominateur.` }), fin], seul: [fin],
+      copie: [...copieSac(s, [c]).slice(0, 2), `${phrase(probaDe(couleur(s, c)))} est $${F(n, N)}$.`, REGLE_CONTR, box(`$p = 1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${egalites(N - n, N)}$`), conclure(ev, N - n, N)] };
+  }
+  const x = tirerNumeros(9, 30), e = pick([() => EV.egal(R(2, x.N - 1)), () => EV.mult(R(4, 7)), () => EV.mult(R(4, 7))])(), l = issuesDe(x, e), n = l.length, N = x.N;
+  const fin = Qp(`Quelle est ${probaDe(e.contr)} ?`, [N - n, N], { erreurs: [[[n, N], `C’est ${probaDe(e.t)}. On cherche celle du contraire.`]], aide: `Calcule $1 - ${F(n, N)}$.`, pourquoi: `$1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${egalites(N - n, N)}$.`, defaut: 'Calcule $1$ moins la probabilité de l’événement contraire.' });
+  return { cle: [cleN(x, e)], enonce: `<p>${x.dit} Quelle est ${probaDe(e.contr)} ?</p>`,
+    etapes: [Qc(`Quel est l’événement contraire de « ${e.contr} » ?`, e.t, shuffle([e.t, ...e.pieges]), { aide: AIDE_CONTR, pourquoi: 'Cet événement a peu d’issues favorables. Il est plus rapide de les compter.', defaut: AIDE_CONTR }), qProba(e.t, n, N, { aide: `Écris la liste des issues favorables. ${e.note}`, pourquoi: `Il y a $${n}$ issue${n > 1 ? 's' : ''} favorable${n > 1 ? 's' : ''} : ${enumere(l.map(k => `$${k}$`))}.` }), fin], seul: [fin],
+    copie: [x.egal, `Il y a $${n}$ issue${n > 1 ? 's' : ''} pour « ${e.t} » : ${listeIssues(l)}`, `${phrase(probaDe(e.t))} est $${F(n, N)}$.`, REGLE_CONTR, box(`$p = 1 - ${F(n, N)} = ${F(N, N)} - ${F(n, N)} = ${egalites(N - n, N)}$`), conclure(e.contr, N - n, N)] };
+}
+function exoCompleter(ex) {
+  let v; do { v = ex ? [.4, .25, .2, .15] : [1, 2, 3].map(() => 5 * R(1, 8) / 100); if (!ex) v.push(fix(1 - somme(v))); } while (!ex && (v[3] < .05 || new Set(v).size < 4));
+  const cs = ex ? ['rouge', 'bleu', 'vert', 'jaune'] : shuffle(NOMS_C).slice(0, 4), i = ex ? 3 : R(0, 3), A = v.filter((_, j) => j !== i), S = somme(A), [j, k] = ex ? [0, 2] : shuffle([0, 1, 2, 3].filter(j => j !== i)), n = cs.map(c => COULEURS[c][0]), l1 = `$${A.map(num).join(' + ')} = ${num(S)}$`, l2 = `$1 - ${num(S)} = ${num(v[i])}$`, l3 = `$${num(v[j])} + ${num(v[k])} = ${num(v[j] + v[k])}$`;
+  const q2 = o => Qn(`Quelle est ${probaDe('obtenir ' + n[i])} ?`, v[i], { erreurs: [[S, 'C’est la somme des trois probabilités connues. Il faut calculer ce qui manque pour arriver à $1$.'], [.25, 'Les secteurs n’ont pas la même taille. Les couleurs n’ont donc pas la même probabilité.']], pourquoi: `${l2}.`, defaut: 'La somme de toutes les probabilités est égale à $1$.', ...o }), q3 = Qn(`Quelle est ${probaDe(`obtenir ${n[j]} ou ${n[k]}`)} ?`, v[j] + v[k], { aide: 'Ajoute les probabilités de ces deux couleurs.', pourquoi: `${l3}.`, defaut: 'Ajoute les probabilités de ces deux couleurs.' });
+  return { cle: ['t' + [...v].sort()], enonce: `<p>Une roue a quatre secteurs qui n’ont pas la même taille. Ce tableau donne la probabilité d’obtenir chaque couleur. Une probabilité manque.</p>${tableau([['Couleur', ...n], ['Probabilité', ...v.map((p, m) => m === i ? '…' : p)]])}<p>Calcule la probabilité d’obtenir ${n[i]}, puis celle d’obtenir ${n[j]} ou ${n[k]}.</p>`,
+    etapes: [Qn('Quelle est la somme des trois probabilités connues ?', S, { aide: 'Ajoute les trois nombres du tableau.', pourquoi: `${l1}.`, defaut: 'Pose l’addition. Aligne les virgules.' }), q2({ aide: 'On obtient toujours l’une des quatre couleurs. La somme des quatre probabilités est donc égale à $1$.' }), q3], seul: [q2({}), q3],
+    copie: [l1, REGLE_SOMME, box(l2), `La probabilité d’obtenir ${n[i]} est $${num(v[i])}$.`, box(l3), `La probabilité d’obtenir ${n[j]} ou ${n[k]} est $${num(v[j] + v[k])}$.`] };
+}
+
+/* ---------- 5. Problèmes ---------- */
+/* Tableau à double entrée : g = noms des deux lignes, h = noms des deux colonnes, v = [[a, b], [c, d]] */
+const CROISES = [
+  { intro: 'Des élèves de 4e sont demi-pensionnaires ou externes.', g: ['Filles', 'Garçons'], h: ['Demi-pensionnaires', 'Externes'], un: 'un de ces élèves', qui: 'élèves', L: ['une fille', 'un garçon'], C: ['un élève demi-pensionnaire', 'un élève externe'], X: [['une fille demi-pensionnaire', 'une fille externe'], ['un garçon demi-pensionnaire', 'un garçon externe']], parmi: ['demi-pensionnaires', 'externes'] },
+  { intro: 'Un cinéma a vendu des places à des adultes et à des enfants pour deux films.', g: ['Adultes', 'Enfants'], h: ['Comédie', 'Dessin animé'], un: 'un de ces spectateurs', qui: 'spectateurs', L: ['un adulte', 'un enfant'], C: ['un spectateur de la comédie', 'un spectateur du dessin animé'], X: [['un adulte qui voit la comédie', 'un adulte qui voit le dessin animé'], ['un enfant qui voit la comédie', 'un enfant qui voit le dessin animé']], parmi: ['spectateurs de la comédie', 'spectateurs du dessin animé'] },
+  { intro: 'Dans un refuge, il y a des chats et des chiens. Certains sont adultes, les autres sont jeunes.', g: ['Chats', 'Chiens'], h: ['Adultes', 'Jeunes'], un: 'un de ces animaux', qui: 'animaux', L: ['un chat', 'un chien'], C: ['un animal adulte', 'un animal jeune'], X: [['un chat adulte', 'un jeune chat'], ['un chien adulte', 'un jeune chien']], parmi: ['animaux adultes', 'jeunes animaux'] }
+];
+const tableCroisee = (K, v, T) => tableau([['', ...K.h, 'Total'], [K.g[0], v[0][0], v[0][1], T[0]], [K.g[1], v[1][0], v[1][1], T[1]], ['Total', T[2], T[3], T[4]]]);
+function exoCroise(ex) {
+  const K = ex ? CROISES[0] : pick(CROISES), [a, b, c, d] = ex ? [17, 11, 14, 8] : [R(6, 24), R(4, 19), R(5, 23), R(3, 18)], N = a + b + c + d, i = ex ? 0 : R(0, 1), j = ex ? 1 : R(0, 1), v = [[a, b], [c, d]], T = [a + b, c + d, a + c, b + d, N], P = '…';
+  const q1 = Qn(`Quel nombre faut-il écrire dans la case « Total » de la colonne « ${K.h[1]} » ?`, b + d, { aide: `Utilise la ligne « Total ». Il y a $${N}$ ${K.qui}, dont $${a + c}$ dans la première colonne.`, pourquoi: `$${N} - ${a + c} = ${b + d}$.`, defaut: 'Utilise la dernière ligne du tableau.' });
+  const q2 = Qn(`Quel nombre faut-il écrire à l’intersection de la ligne « ${K.g[1]} » et de la colonne « ${K.h[1]} » ?`, d, { aide: `Il y a $${b + d}$ ${K.qui} dans cette colonne, dont $${b}$ sur la première ligne.`, pourquoi: `$${b + d} - ${b} = ${d}$.`, defaut: 'Utilise les autres nombres de cette colonne.' });
+  const nl = T[i], nx = v[i][j], nc = T[2 + j], pl = o => Qp(`On choisit au hasard ${K.un}. Quelle est la probabilité d’obtenir ${K.L[i]} ?`, [nl, N], { aide: `Le total de cette ligne est le nombre d’issues favorables. Il y a $${N}$ issues en tout.`, pourquoi: `$p = ${egalites(nl, N)}$.`, defaut: `Écris $${N}$ au dénominateur.`, ...o });
+  const px = Qp(`Quelle est la probabilité d’obtenir ${K.X[i][j]} ?`, [nx, N], { erreurs: [[[nx, nl], `On choisit parmi tous les ${K.qui}. Le dénominateur est $${N}$.`], [[nx, nc], `On choisit parmi tous les ${K.qui}. Le dénominateur est $${N}$.`]], aide: 'Cherche la case qui est sur la bonne ligne et dans la bonne colonne.', pourquoi: `$p = ${egalites(nx, N)}$.`, defaut: 'Cherche la bonne case, puis divise par le nombre total.' });
+  const pp = Qp(`On choisit maintenant au hasard parmi les ${K.parmi[j]} seulement. Quelle est la probabilité d’obtenir ${K.L[i]} ?`, [nx, nc], { erreurs: [[[nx, N], `On choisit seulement parmi les ${K.parmi[j]}. Il n’y a plus $${N}$ issues.`]], aide: `Il n’y a plus que $${nc}$ issues.`, pourquoi: `$p = ${egalites(nx, nc)}$.`, defaut: `On choisit seulement parmi les ${K.parmi[j]}. Le dénominateur change.` });
+  const e = [q1, q2, pl({}), px, pp];
+  return { cle: ['w' + [a, b, c, d]], enonce: `<p>${K.intro} Ce tableau est incomplet.</p>${tableCroisee(K, [[a, b], [c, P]], [a + b, P, a + c, P, N])}<p>Complète le tableau, puis calcule les probabilités.</p>`, etapes: e, seul: e,
+    copie: [`$${N} - ${a + c} = ${b + d}$ et $${b + d} - ${b} = ${d}$`, tableCroisee(K, v, T), `Il y a $${nl}$ issues favorables sur $${N}$.`, box(`Pour ${K.L[i]} : $p = ${egalites(nl, N)}$`), `Il y a $${nx}$ issues favorables sur $${N}$.`, box(`Pour ${K.X[i][j]} : $p = ${egalites(nx, N)}$`), `Il y a $${nc}$ ${K.parmi[j]}, dont $${nx}$ ${nx > 1 ? 'issues favorables' : 'issue favorable'}.`, box(`$p = ${egalites(nx, nc)}$`)] };
+}
+function exoRetrouver(ex) {
+  const s0 = { o: ex ? OBJETS[0] : pick(OBJETS) }, c = ex ? 'rouge' : pick(NOMS_C), a = accord(s0, c), p = s0.o.n, tot = ex ? false : chance(.5);
+  let n, N, k; do { N = R(4, 11); n = R(1, N - 1); k = R(3, 9); if (ex) [n, N, k] = [5, 8, 6]; } while (pgcd(n, N) > 1);
+  const f = n * k, T = N * k, [h, b] = tot ? [f, 'x'] : ['x', T], x = tot ? T : f, eq = `$${F(h, b)} = ${F(n, N)}$`, calc = tot ? `‹${f} * ${N}/${n}›` : `‹${T} * ${n}/${N}›`;
+  const q = tot ? `Combien y a-t-il de ${p}s en tout ?` : `Combien y a-t-il de ${p}s ${a}s ?`;
+  const fin = o => Qn(q, x, { erreurs: tot ? [[fix(f * n / N), `Il y a plus de ${p}s en tout que de ${p}s ${a}s.`]] : [[fix(T * N / n), `Il y a moins de ${p}s ${a}s que de ${p}s en tout.`], [n, `La fraction $${F(n, N)}$ a peut-être été simplifiée. Il n’y a pas forcément $${n}$ ${p}s ${a}s.`]], aide: `Multiplie les deux voisins de $x$, puis divise par le nombre en diagonale.`, pourquoi: `$x = ${calc} = ${x}$.`, defaut: `Écris l’égalité ${eq}, puis utilise la règle de 3.`, ...o });
+  const op = [eq, `$${F(h, b)} = ${F(N, n)}$`, `$${F(b, h)} = ${F(n, N)}$`];
+  return { cle: ['x' + f + ',' + T], enonce: `<p>${s0.o.cont} contient ${tot ? `des ${p}s de plusieurs couleurs, dont $${f}$ ${p}s ${a}s` : `$${T}$ ${p}s de plusieurs couleurs`}. On tire au hasard ${un(s0)}. ${phrase(probaDe(`obtenir ${un(s0)} ${a}`))} est $${F(n, N)}$. ${q}</p>`,
+    etapes: [Qc(`On appelle $x$ le nombre ${tot ? 'total de ' + p + 's' : `de ${p}s ${a}s`}. Quelle égalité peut-on écrire ?`, eq, ex ? [op[1], op[0], op[2]] : shuffle(op), { aide: `La probabilité est égale au nombre de ${p}s ${a}s divisé par le nombre total de ${p}s.`, pourquoi: `Le nombre de ${p}s ${a}s est au numérateur, et le nombre total de ${p}s est au dénominateur.`, defaut: `Écris le nombre de ${p}s ${a}s au numérateur.` }), fin({})], seul: [fin({ aide: undefined })],
+    copie: [`On appelle $x$ le nombre ${tot ? 'total de ' + p + 's' : `de ${p}s ${a}s`}.`, eq, `$x = ${calc}$`, box(`$x = ${x}$`), tot ? `Il y a $${x}$ ${p}s en tout.` : `Il y a $${x}$ ${p}s ${a}s.`, 'Vérification', `$${F(f, T)} = ${F(n, N)}$`] };
+}
+const JEU = ['Oui, les deux joueurs ont la même probabilité de gagner.', 'Non, les deux joueurs n’ont pas la même probabilité de gagner.'];
+function exoEquitable(ex) {
+  let x, e, g, n, m; const egal = chance(.4), [A, B] = ex ? ['Lina', 'Tom'] : shuffle(PRENOMS).slice(0, 2);
+  do { x = ex ? de_(10) : tirerNumeros(8, 24); e = ex ? EV.mult(4) : tirerEvenement(x, 2, 8); g = ex ? EV.inf(4) : tirerEvenement(x, 2, 8); n = issuesDe(x, e).length; m = issuesDe(x, g).length; } while (!ex && (issuesDe(x, e).some(g.f) || (n === m) !== egal));
+  const q = (P, v, k) => qProba(v.t, k, x.N, { q: `Quelle est la probabilité ${/^[AEI]/.test(P) ? 'qu’' : 'que '}${P} gagne ?`, aide: `Écris la liste des issues favorables. ${v.note}`, pourquoi: `Les issues favorables sont ${enumere(issuesDe(x, v).map(i => `$${i}$`))}. $p = ${egalites(k, x.N)}$.` }), bon = JEU[n === m ? 0 : 1];
+  const w = [q(A, e, n), q(B, g, m), Qc('Le jeu est-il équitable ?', bon, JEU, { aide: 'Un jeu est équitable quand les joueurs ont la même probabilité de gagner.', pourquoi: `$${F(n, x.N)} ${compare(n, m)} ${F(m, x.N)}$.`, defaut: 'Compare les deux probabilités.' })];
+  return { cle: [cleN(x, e), cleN(x, g)], enonce: `<p>${A} et ${B} jouent ensemble. ${x.dit}</p><ul><li>${A} gagne si on peut ${e.t}.</li><li>${B} gagne si on peut ${g.t}.</li></ul><p>Le jeu est-il équitable ?</p>`.replace(/si on peut obtenir/g, 'si on obtient'), etapes: w, seul: w,
+    copie: [x.egal, `${A} gagne avec : ${listeIssues(issuesDe(x, e))}`, box(`Pour ${A} : $p = ${F(n, x.N)}$`), `${B} gagne avec : ${listeIssues(issuesDe(x, g))}`, box(`Pour ${B} : $p = ${F(m, x.N)}$`), `$${F(n, x.N)} ${compare(n, m)} ${F(m, x.N)}$`, `Le jeu ${n === m ? 'est' : 'n’est pas'} équitable.`] };
+}
+const EFFET = ['La probabilité augmente.', 'La probabilité diminue.', 'La probabilité ne change pas.'];
+function exoAjouter(ex) {
+  const o = ex ? OBJETS[0] : pick(OBJETS), [c, d] = ex ? ['rouge', 'vert'] : shuffle(NOMS_C); let r, v, i, j;
+  do { [r, v] = ex ? [4, 6] : [R(2, 16), R(2, 16)]; [i, j] = ex ? [6, 4] : pick([[R(1, 6), 0], [0, R(1, 6)], [R(1, 5), R(1, 5)]]); } while (!ex && !(FINIS.includes(r + v) && FINIS.includes(r + v + i + j)));
+  const s = sac(o, [[c, r], [d, v]]), t = sac(o, [[c, r + i], [d, v + j]]), x = fix(r / s.N), y = fix((r + i) / t.N), ev = couleur(s, c), a = accord(s, c), b = accord(s, d), S = k => k > 1 ? 's' : '';
+  const plus = i && j ? `$${i}$ ${o.n}${S(i)} ${a}${S(i)} et $${j}$ ${b}${S(j)}` : `$${i || j}$ ${o.n}${S(i || j)} ${i ? a : b}${S(i || j)}`, bon = EFFET[y > x ? 0 : y < x ? 1 : 2];
+  const q1 = f => qSac(s, [c], { q: `Quelle est ${probaDe(ev)} avant l’ajout ?`, ...f }), qt = Qn(`Combien y a-t-il de ${o.n}s en tout après l’ajout ?`, t.N, { erreurs: [[s.N, `C’est le nombre de ${o.n}s avant l’ajout.`]], aide: `Il ne faut pas oublier les ${o.n}s que l’on ajoute.`, pourquoi: `$${s.N} + ${i + j} = ${t.N}$.`, defaut: `Ajoute les nouve${o.f ? 'lles' : 'aux'} ${o.n}s.` });
+  const q2 = f => qSac(t, [c], { q: `Quelle est ${probaDe(ev)} après l’ajout ?`, ...f }), q3 = Qc('Quel est l’effet de cet ajout ?', bon, EFFET, { aide: `$${F(r, s.N)} = ${r} ÷ ${s.N}$ et $${F(r + i, t.N)} = ${r + i} ÷ ${t.N}$.`, pourquoi: `${decimale([r, s.N])} et ${decimale([r + i, t.N])}.`, defaut: 'Compare les écritures décimales des deux probabilités.' });
+  return { cle: [s.cle, t.cle], enonce: `<p>${contenu(s)} ${tire(s)}</p><p>On remet ${o.f ? 'cette' : 'ce'} ${o.n} dans ${o.le}, puis on ajoute ${plus} et on recommence. La probabilité d’${ev} change-t-elle ?</p>`, etapes: [q1({ aide: `Compte d’abord le nombre total de ${o.n}s.` }), qt, q2({ aide: `Il y a maintenant $${r + i}$ ${o.n}s ${a}s.` }), q3], seul: [q1({}), q2({}), q3],
+    copie: [`Avant l’ajout : $${r} + ${v} = ${s.N}$`, box(decimale([r, s.N])), `Après l’ajout : $${r + i} + ${v + j} = ${t.N}$`, box(decimale([r + i, t.N])), `$${num(y)} ${compare(y, x)} ${num(x)}$`, bon] };
+}
+
+/* =====================================================================
+   4. LES CINQ PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const C_SAC = sac(OBJETS[0], [['rouge', 5], ['vert', 2], ['bleu', 4]]), C_TOTAL = sac(OBJETS[0], [['noir', 6], ['jaune', 8], ['bleu', 11]]);
+
+const PARTIES = [
+  { id: 'voc', onglet: 'Vocabulaire', titre: 'Décrire une expérience aléatoire', desc: 'Trouver les issues d’une expérience, trouver celles qui réalisent un événement, reconnaître un événement certain ou impossible.',
+    retenir: 'Une issue est un résultat possible de l’expérience. Un événement est réalisé par une ou plusieurs issues, ou par aucune.',
+    niveaux: ['Les issues', 'Réaliser un événement', 'Certain, possible, impossible'], gen: (n, ex) => [exoIssues, exoRealiser, exoCertain][n - 1](ex),
+    cours: () => cadre('Définitions', '<ul><li>Une expérience est aléatoire quand on connaît tous les résultats possibles, mais qu’on ne sait pas lequel on va obtenir.</li><li>Une issue est un résultat possible de l’expérience.</li><li>Un événement est réalisé par certaines issues. Ce sont les issues favorables à cet événement.</li></ul>') +
+      '<p>On lance un dé équilibré. Ses $6$ faces sont numérotées de $1$ à $6$. On s’intéresse à l’événement « obtenir un nombre plus grand que $2$ ».</p>' +
+      seyes('Exemple 1', ['Les issues sont : $1$ ; $2$ ; $3$ ; $4$ ; $5$ ; $6$', 'Issues favorables : $3$ ; $4$ ; $5$ ; $6$', box('Il y a $4$ issues favorables.')]) +
+      cadre('Certain ou impossible', '<ul><li>Un événement est certain quand toutes les issues le réalisent.</li><li>Un événement est impossible quand aucune issue ne le réalise.</li></ul>') +
+      seyes('Exemple 2', ['« Obtenir un nombre plus petit que $7$ » : événement certain.', '« Obtenir le nombre $9$ » : événement impossible.']) +
+      attention('$2$ n’est pas plus grand que $2$. L’issue $2$ ne réalise donc pas l’événement « obtenir un nombre plus grand que $2$ ».') },
+  { id: 'calcul', onglet: 'Calculer', titre: 'Calculer une probabilité', desc: 'Utiliser un dé, des cartes, un sac, une roue ou un tableau, et corriger une copie.',
+    retenir: 'Quand toutes les issues ont la même probabilité, $p = ‹nombre d’issues favorables/nombre total d’issues›$.',
+    niveaux: ['Avec des numéros', 'Avec un sac', 'Avec une roue', 'Avec un tableau', 'Corriger une copie'], gen: (n, ex) => [exoNumeros, exoSac, exoRoue, exoTableau, exoCopie][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Quand toutes les issues ont la même probabilité, la probabilité d’un événement est :</p><p>$p = ‹nombre d’issues favorables/nombre total d’issues›$</p>') +
+      `<p>${contenu(C_SAC)} ${tire(C_SAC)} Quelle est ${probaDe(couleur(C_SAC, 'rouge'))} ?</p>${dessinSac(C_SAC)}` +
+      seyes('Exemple 1', [...copieSac(C_SAC, ['rouge']), conclure(couleur(C_SAC, 'rouge'), 5, 11)]) +
+      '<p>On peut dire aussi que l’on a « $5$ chances sur $11$ » d’obtenir une boule rouge.</p>' +
+      attention('Il y a trois couleurs, mais la probabilité n’est pas $‹1/3›$ pour chaque couleur. Il y a plus de boules bleues que de boules vertes. Ce sont les boules qui ont toutes la même probabilité, et non les couleurs.') +
+      cadre('Quand les issues n’ont pas la même probabilité', '<p>Sur cette roue, il y a deux secteurs, mais ils n’ont pas la même taille.</p>') + dessinRoue([['bleu', 1], ['jaune', 3]]) +
+      '<p>Le secteur bleu occupe un quart de la roue. La probabilité d’obtenir bleu est donc $‹1/4›$, et non $‹1/2›$.</p>' },
+  { id: 'formes', onglet: 'Écrire et comparer', titre: 'Écrire et comparer des probabilités', desc: 'Passer de la fraction à l’écriture décimale et au pourcentage, utiliser une échelle, comparer deux probabilités.',
+    retenir: 'Une probabilité est un nombre compris entre $0$ et $1$. Pour comparer deux probabilités, je les écris sous forme décimale.',
+    niveaux: ['Fraction, décimal, pourcentage', 'Sur une échelle', 'Comparer'], gen: (n, ex) => [exoFormes, exoEchelle, exoComparer][n - 1](ex),
+    cours: () => cadre('Propriété', '<ul><li>Une probabilité est un nombre compris entre $0$ et $1$.</li><li>La probabilité d’un événement impossible est $0$.</li><li>La probabilité d’un événement certain est $1$.</li></ul>') + dessinEchelle(4, [['¼', 1], ['½', 2], ['¾', 3]], true) +
+      '<p>Un événement de probabilité $‹1/2›$ a une chance sur deux de se réaliser.</p>' +
+      cadre('Trois écritures', '<p>On peut écrire une probabilité avec une fraction, un nombre décimal ou un pourcentage.</p>') +
+      seyes('Exemple 1', ['$‹3/5› = 0,6$', '$0,6 = ‹60/100›$', box('$‹3/5› = 0,6 =$ $60$ %')]) +
+      cadre('Comparer deux probabilités', liste(['Je calcule chaque probabilité.', 'J’écris les deux probabilités sous forme décimale.', 'Je compare les deux nombres décimaux.'])) +
+      '<p>Le sac $A$ contient $3$ boules noires sur $4$ boules. Le sac $B$ contient $7$ boules noires sur $10$ boules. Avec quel sac a-t-on la plus grande probabilité d’obtenir une boule noire ?</p>' +
+      seyes('Exemple 2', ['Avec le sac $A$ : $‹3/4› = 0,75$', 'Avec le sac $B$ : $‹7/10› = 0,7$', '$0,75 > 0,7$', box('La probabilité est plus grande avec le sac $A$.')]) +
+      attention('Le sac $B$ contient plus de boules noires, mais la probabilité est plus petite. On compare les probabilités, et non les nombres de boules.') },
+  { id: 'contraire', onglet: 'Événement contraire', titre: 'Utiliser l’événement contraire', desc: 'Trouver l’événement contraire, calculer sa probabilité, compléter un tableau de probabilités.',
+    retenir: 'La somme des probabilités d’un événement et de son contraire est égale à $1$. Je calcule donc $1$ moins la probabilité.',
+    niveaux: ['Trouver le contraire', 'Calculer sa probabilité', 'Passer par le contraire', 'Compléter un tableau'], gen: (n, ex) => [exoTrouver, exoContraire, exoPasser, exoCompleter][n - 1](ex),
+    cours: () => cadre('Définition', '<p>L’événement contraire se réalise quand l’événement ne se réalise pas.</p>') +
+      '<p>On lance un dé équilibré à $6$ faces, numérotées de $1$ à $6$.</p>' +
+      seyes('Exemple 1', ['« Obtenir un nombre plus petit que $3$ » : $1$ ; $2$', 'L’événement contraire : $3$ ; $4$ ; $5$ ; $6$', box('C’est « obtenir un nombre supérieur ou égal à $3$ ».')]) +
+      attention('Le contraire de « plus petit que $3$ » n’est pas « plus grand que $3$ ». Il ne faut pas oublier l’issue $3$.') +
+      cadre('Propriété', `<p>${REGLE_CONTR}</p>`) +
+      `<p>${contenu(C_TOTAL)} ${tire(C_TOTAL)} Quelle est ${probaDe(pasCouleur(C_TOTAL, 'noir'))} ?</p>` +
+      seyes('Exemple 2', [...copieSac(C_TOTAL, ['noir']).slice(0, 2), `${phrase(probaDe(couleur(C_TOTAL, 'noir')))} est $‹6/25›$.`, REGLE_CONTR, box('$p = 1 - ‹6/25› = ‹25/25› - ‹6/25› = ‹19/25›$'), conclure(pasCouleur(C_TOTAL, 'noir'), 19, 25)]) +
+      cadre('Somme des probabilités', '<p>La somme des probabilités de toutes les issues est égale à $1$.</p>') +
+      `<p>Une roue a trois secteurs de tailles différentes. Quelle est la probabilité d’obtenir vert ?</p>${tableau([['Couleur', 'rouge', 'bleu', 'vert'], ['Probabilité', .5, .2, '…']])}` +
+      seyes('Exemple 3', ['$0,5 + 0,2 = 0,7$', REGLE_SOMME, box('$1 - 0,7 = 0,3$'), 'La probabilité d’obtenir vert est $0,3$.']) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Utiliser un tableau à double entrée, retrouver un nombre de boules, étudier un jeu, modifier le contenu d’un sac.',
+    retenir: 'Je cherche toujours le nombre total d’issues en premier. Si on choisit seulement dans un groupe, le total est celui de ce groupe.',
+    niveaux: ['Tableau à double entrée', 'Retrouver un nombre', 'Un jeu équitable', 'Ajouter des boules'], gen: (n, ex) => [exoCroise, exoRetrouver, exoEquitable, exoAjouter][n - 1](ex),
+    cours: () => cadre('Avec un tableau à double entrée', '<p>Je complète d’abord le tableau. Je cherche ensuite parmi qui on choisit : c’est le nombre total d’issues.</p>') +
+      `<p>Un club de sport propose le handball et l’escrime. On choisit au hasard un de ses adhérents.</p>${tableau([['', 'Handball', 'Escrime', 'Total'], ['Filles', 16, 13, 29], ['Garçons', 14, 7, 21], ['Total', 30, 20, 50]])}` +
+      seyes('Exemple 1', ['Il y a $13$ filles qui font de l’escrime sur $50$ adhérents.', box('Pour une fille qui fait de l’escrime : $p = ‹13/50›$')]) +
+      '<p>On choisit maintenant au hasard un adhérent parmi ceux qui font de l’escrime.</p>' +
+      seyes('Exemple 2', ['Il y a $13$ filles sur $20$ adhérents.', box('Pour une fille : $p = ‹13/20›$')]) +
+      cadre('Retrouver un nombre de boules', '<p>J’appelle $x$ le nombre cherché. J’écris l’égalité de deux fractions, puis j’utilise la règle de 3.</p>') +
+      '<p>Un sac contient $30$ boules. La probabilité d’obtenir une boule verte est $‹2/5›$. Combien y a-t-il de boules vertes ?</p>' +
+      seyes('Exemple 3', ['On appelle $x$ le nombre de boules vertes.', '$‹x/30› = ‹2/5›$', '$x = ‹30 * 2/5›$', box('$x = 12$'), 'Il y a $12$ boules vertes.']) +
+      cadre('Jeu équitable', '<p>Un jeu est équitable quand les joueurs ont la même probabilité de gagner.</p>') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const D_LIVRES = tableau([['Nombre de livres', '$0$', '$1$', '$2$', '$3$', '$4$'], ['Nombre d’élèves', 6, 11, 8, 4, 3]]);
+const D_ROUE = dessinRoue([1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0].map(g => [g ? 'vert' : 'rouge', 1]));
+const DS = {
+  A: [
+    { titre: 'Le dé à 12 faces', intro: '<p>Fais cet exercice sans calculatrice. On lance un dé équilibré. Ses $12$ faces sont numérotées de $1$ à $12$.</p>', qs: [
+      pt(1, Qi('Quelles issues réalisent l’événement « obtenir un diviseur de $12$ » ? Coche-les toutes.', [1, 2, 3, 4, 6, 12], suite(1, 12)), ['Issues favorables : $1$ ; $2$ ; $3$ ; $4$ ; $6$ ; $12$']),
+      pt(1, Qp('Quelle est la probabilité d’obtenir un diviseur de $12$ ?', [6, 12]), ['Les $12$ faces ont la même probabilité d’être obtenues.', 'Il y a $6$ issues favorables sur $12$.', box('$p = ‹6/12› = ‹1/2›$')]),
+      pt(0.5, Qc('Que peut-on dire de l’événement « obtenir un nombre plus petit que $13$ » ?', NATURE[2], NATURE), ['Toutes les issues conviennent. L’événement est certain.']),
+      pt(0.5, Qc('Quel est l’événement contraire de « obtenir un nombre plus grand que $9$ » ?', EV.sup(9).contr, [EV.inf(9).t, EV.egal(9).t, EV.sup(9).contr]), [`L’événement contraire est « ${EV.sup(9).contr} ».`]),
+      pt(1, Qn('Un autre jeu fait gagner avec une probabilité de $‹3/20›$. Écris cette probabilité en pourcentage.', 15, { u: '%' }), ['$‹3/20› = ‹15/100›$', box('$‹3/20› = 0,15 =$ $15$ %')])] },
+    { titre: 'La boîte de jetons', intro: '<p>Une boîte contient $9$ jetons rouges, $14$ verts, $5$ bleus et $12$ jaunes. On tire au hasard un jeton dans cette boîte.</p>', qs: [
+      pt(0.5, Qn('Combien y a-t-il de jetons en tout ?', 40), [box('$9 + 14 + 5 + 12 = 40$')]),
+      pt(1, Qp('Quelle est la probabilité d’obtenir un jeton jaune ?', [12, 40]), ['Les $40$ jetons ont la même probabilité d’être tirés.', 'Il y a $12$ jetons jaunes sur $40$.', box('$p = ‹12/40› = ‹3/10›$')]),
+      pt(1, Qp('Quelle est la probabilité d’obtenir un jeton rouge ou bleu ?', [14, 40]), ['$9 + 5 = 14$', 'Il y a $14$ jetons rouges ou bleus sur $40$.', box('$p = ‹14/40› = ‹7/20›$')]),
+      pt(1, Qp('Quelle est la probabilité d’obtenir un jeton qui n’est pas jaune ?', [28, 40]), [REGLE_CONTR, box('$p = 1 - ‹3/10› = ‹10/10› - ‹3/10› = ‹7/10›$')]),
+      pt(1.5, Qp('On remet le jeton dans la boîte, puis on ajoute $10$ jetons jaunes. Quelle est maintenant la probabilité d’obtenir un jeton jaune ?', [22, 50]), ['$12 + 10 = 22$ et $40 + 10 = 50$', 'Il y a $22$ jetons jaunes sur $50$.', box('$p = ‹22/50› = ‹11/25›$')])] },
+    { titre: 'La roue', intro: `<p>Une roue a quatre secteurs de tailles différentes. Ce tableau donne la probabilité d’obtenir chaque couleur. Une probabilité manque.</p>${tableau([['Couleur', 'rouge', 'bleu', 'vert', 'jaune'], ['Probabilité', .15, .3, '…', .2]])}`, qs: [
+      pt(1.5, Qn('Quelle est la probabilité d’obtenir vert ?', .35), ['$0,15 + 0,3 + 0,2 = 0,65$', REGLE_SOMME, box('$1 - 0,65 = 0,35$'), 'La probabilité d’obtenir vert est $0,35$.']),
+      pt(1, Qn('Quelle est la probabilité d’obtenir bleu ou jaune ?', .5), [box('$0,3 + 0,2 = 0,5$')]),
+      pt(1, Qc('Quelle couleur a la plus grande probabilité d’être obtenue ?', 'vert', ['rouge', 'bleu', 'vert', 'jaune']), ['$0,35 > 0,3 > 0,2 > 0,15$', box('C’est la couleur verte.')]),
+      pt(0.5, Qc('Lou dit : « Il y a quatre couleurs, donc chaque couleur a une probabilité de $‹1/4›$. » Est-ce vrai ?', 'Non, car les secteurs n’ont pas la même taille.', ['Oui, car il y a quatre issues.', 'Non, car les secteurs n’ont pas la même taille.', 'Non, car il faut écrire un nombre décimal.']), ['C’est faux. Les secteurs n’ont pas la même taille, donc les couleurs n’ont pas la même probabilité.'])] },
+    { titre: 'Le club de sport', intro: `<p>Un club compte $75$ adhérents. Chaque adhérent pratique un seul sport. Ce tableau est incomplet.</p>${tableau([['', 'Judo', 'Natation', 'Total'], ['Moins de 15 ans', 21, '…', 45], ['15 ans ou plus', '…', '…', '…'], ['Total', 33, '…', 75]])}`, qs: [
+      pt(1, Qn('Combien d’adhérents de moins de 15 ans pratiquent la natation ?', 24), [box('$45 - 21 = 24$'), `Voici le tableau complet.`, tableau([['', 'Judo', 'Natation', 'Total'], ['Moins de 15 ans', 21, 24, 45], ['15 ans ou plus', 12, 18, 30], ['Total', 33, 42, 75]])]),
+      pt(1, Qp('On choisit au hasard un adhérent du club. Quelle est la probabilité qu’il pratique le judo ?', [33, 75]), ['Il y a $33$ issues favorables sur $75$.', box('$p = ‹33/75› = ‹11/25›$')]),
+      pt(1, Qp('Quelle est la probabilité qu’il ait moins de 15 ans et qu’il pratique la natation ?', [24, 75]), ['Il y a $24$ issues favorables sur $75$.', box('$p = ‹24/75› = ‹8/25›$')]),
+      pt(1.5, Qp('On choisit maintenant au hasard un adhérent parmi ceux qui pratiquent la natation. Quelle est la probabilité qu’il ait 15 ans ou plus ?', [18, 42]), ['Il y a $42$ adhérents qui pratiquent la natation, dont $18$ ont 15 ans ou plus.', box('$p = ‹18/42› = ‹3/7›$')])] },
+    { titre: 'Les perles', intro: '<p>Un bocal contient des perles noires et des perles blanches. Il y a $18$ perles noires. On tire au hasard une perle. La probabilité d’obtenir une perle noire est $‹3/7›$.</p>', qs: [
+      pt(1.5, Qn('Combien y a-t-il de perles en tout ?', 42), ['On appelle $x$ le nombre total de perles.', '$‹18/x› = ‹3/7›$', '$x = ‹18 * 7/3›$', box('$x = 42$'), 'Il y a $42$ perles en tout.']),
+      pt(1, Qn('Combien y a-t-il de perles blanches ?', 24), [box('$42 - 18 = 24$'), 'Il y a $24$ perles blanches.'])] }
+  ],
+  B: [
+    { titre: 'Questions rapides', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qp('On écrit chaque lettre du mot COLLEGE sur un papier. On tire au hasard un papier. Quelle est la probabilité d’obtenir la lettre L ?', [2, 7]), ['Les $7$ papiers ont la même probabilité d’être tirés.', 'La lettre L est écrite sur $2$ papiers.', box('$p = ‹2/7›$')]),
+      pt(1, Qn('La probabilité qu’il neige demain est de $72$ %. Quelle est la probabilité qu’il ne neige pas demain ?', 28, { u: '%' }), [REGLE_CONTR, 'En pourcentage, $1$ s’écrit $100$ %.', box('$100 - 72 = 28$'), 'La probabilité qu’il ne neige pas demain est de $28$ %.']),
+      pt(1, Qp('Une probabilité est égale à $0,45$. Écris-la sous la forme d’une fraction.', [45, 100]), [box('$0,45 = ‹45/100› = ‹9/20›$')]),
+      pt(0.5, Qc('La probabilité d’un événement est $‹3/8›$. Que peut-on dire de cet événement ?', DEMI[0], DEMI), ['$‹1/2› = ‹4/8›$ et $‹3/8› < ‹4/8›$', DEMI[0]]),
+      pt(0.5, Qc('Quelle est la probabilité d’un événement impossible ?', '$0$', ['$0$', '$‹1/2›$', '$1$']), [box('$p = 0$')])] },
+    { titre: 'La copie de Hugo', intro: '<p>Hugo a répondu à deux questions. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Question 1</th><td>Un sac contient $7$ boules rouges, $5$ vertes et $4$ bleues. On tire au hasard une boule. Quelle est la probabilité d’obtenir une boule rouge ?</td><td>$p = ‹7/9›$</td></tr><tr><th>Question 2</th><td>On tire au hasard une carte parmi $15$ cartes numérotées de $1$ à $15$. Quelle est la probabilité d’obtenir un multiple de $4$ ?</td><td>$p = ‹15/3› = 5$</td></tr></table></div>', qs: [
+      pt(1, Qc('Quelle erreur Hugo a-t-il faite à la question 1 ?', 'Il a écrit au dénominateur le nombre de boules qui ne sont pas rouges.', ['Il a compté les couleurs, et non les boules.', 'Il a écrit au dénominateur le nombre de boules qui ne sont pas rouges.', 'Il a oublié les boules bleues.']), ['$5 + 4 = 9$. C’est le nombre de boules qui ne sont pas rouges.', 'Au dénominateur, on écrit le nombre total de boules.']),
+      pt(1, Qp('Quelle est la bonne réponse à la question 1 ?', [7, 16]), ['$7 + 5 + 4 = 16$', 'Il y a $7$ boules rouges sur $16$.', box('$p = ‹7/16›$')]),
+      pt(1, Qc('Comment peut-on voir tout de suite que la réponse à la question 2 est fausse ?', 'Une probabilité ne peut pas être plus grande que $1$.', ['Une probabilité ne peut pas être un nombre entier.', 'Une probabilité ne peut pas être plus grande que $1$.', 'Une probabilité est toujours plus petite que $‹1/2›$.']), [box('$5 > 1$'), 'Une probabilité est toujours comprise entre $0$ et $1$.']),
+      pt(1, Qp('Quelle est la bonne réponse à la question 2 ?', [3, 15]), ['Issues favorables : $4$ ; $8$ ; $12$', 'Il y a $3$ issues favorables sur $15$.', box('$p = ‹3/15› = ‹1/5›$')])] },
+    { titre: 'À la kermesse', intro: `<p>Deux stands proposent un jeu.</p><ul><li>Au stand $A$, on fait tourner cette roue. Ses secteurs ont tous la même taille. On gagne si on obtient vert.</li><li>Au stand $B$, on tire au hasard un ticket parmi $25$ tickets. Il y a $9$ tickets gagnants.</li></ul>${D_ROUE}`, qs: [
+      pt(1, Qp('Quelle est la probabilité de gagner au stand $A$ ?', [6, 16]), ['Les $16$ secteurs ont la même probabilité.', 'Il y a $6$ secteurs verts sur $16$.', box('$p = ‹6/16› = ‹3/8›$')]),
+      pt(1, Qp('Quelle est la probabilité de gagner au stand $B$ ?', [9, 25]), ['Il y a $9$ tickets gagnants sur $25$.', box('$p = ‹9/25›$')]),
+      pt(1, Qc('À quel stand a-t-on la plus grande probabilité de gagner ?', 'Au stand $A$', ['Au stand $A$', 'Au stand $B$', EGALES]), ['$‹3/8› = 0,375$ et $‹9/25› = 0,36$', '$0,375 > 0,36$', box('La probabilité est plus grande au stand $A$.')]),
+      pt(1.5, Qp('On modifie le stand $B$ : on retire $5$ tickets perdants avant de jouer. Quelle est maintenant la probabilité de gagner à ce stand ?', [9, 20]), ['$25 - 5 = 20$', 'Il y a toujours $9$ tickets gagnants, mais sur $20$ tickets.', box('$p = ‹9/20›$')])] },
+    { titre: 'Le jeu de Nina et Karim', intro: '<p>On lance un dé équilibré. Ses $20$ faces sont numérotées de $1$ à $20$. Nina gagne si on obtient un multiple de $3$. Karim gagne si on obtient un diviseur de $20$.</p>', qs: [
+      pt(1, Qi('Avec quelles issues Nina gagne-t-elle ? Coche-les toutes.', [3, 6, 9, 12, 15, 18], suite(1, 20)), ['Nina gagne avec : $3$ ; $6$ ; $9$ ; $12$ ; $15$ ; $18$']),
+      pt(0.5, Qp('Quelle est la probabilité que Nina gagne ?', [6, 20]), ['Il y a $6$ issues favorables sur $20$.', box('$p = ‹6/20› = ‹3/10›$')]),
+      pt(1, Qp('Quelle est la probabilité que Karim gagne ?', [6, 20]), ['Karim gagne avec : $1$ ; $2$ ; $4$ ; $5$ ; $10$ ; $20$', box('$p = ‹6/20› = ‹3/10›$')]),
+      pt(0.5, Qc('Le jeu est-il équitable ?', JEU[0], JEU), [box('Le jeu est équitable.'), 'Nina et Karim ont la même probabilité de gagner.']),
+      pt(1, Qp('Quelle est la probabilité que personne ne gagne ?', [8, 20]), ['$6 + 6 = 12$ et $20 - 12 = 8$', 'Il y a $8$ issues avec lesquelles personne ne gagne.', box('$p = ‹8/20› = ‹2/5›$')])] },
+    { titre: 'Les livres', intro: `<p>On a demandé à des élèves de 4<sup>e</sup> combien de livres ils ont lus pendant les vacances.</p>${D_LIVRES}<p>On choisit au hasard un de ces élèves.</p>`, qs: [
+      pt(0.5, Qn('Combien d’élèves ont répondu ?', 32), [box('$6 + 11 + 8 + 4 + 3 = 32$')]),
+      pt(1, Qp('Quelle est la probabilité que l’élève ait lu exactement un livre ?', [11, 32]), ['Il y a $11$ élèves qui conviennent sur $32$.', box('$p = ‹11/32›$')]),
+      pt(1, Qc('Quel est l’événement contraire de « L’élève a lu au moins un livre » ?', 'L’élève n’a lu aucun livre.', ['L’élève a lu exactement un livre.', 'L’élève a lu plus d’un livre.', 'L’élève n’a lu aucun livre.']), ['« Au moins un » veut dire un ou plus.', 'L’événement contraire est « L’élève n’a lu aucun livre ».']),
+      pt(1, Qp('Quelle est la probabilité que l’élève ait lu au moins un livre ?', [26, 32]), ['La probabilité que l’élève n’ait lu aucun livre est $‹6/32›$.', REGLE_CONTR, box('$p = 1 - ‹6/32› = ‹32/32› - ‹6/32› = ‹26/32› = ‹13/16›$')])] }
+  ]
+};
+/* Situations réservées aux D.S. : les exercices ne les proposent jamais (même codage que « cle »). */
+const RESERVE = new Set('n12div12 n12sup9 n12inf13 s5,9,12,14 s5,9,14,22 t0.15,0.2,0.3,0.35 w21,24,12,18 x18,42 p0.15 p0.72 p0.28 p0.45 p0.375 s4,5,7 n15mult4 s9,16 s9,11 n20mult3 n20div20 e6,11,8,4,3'.split(' '));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe probabilites-4e-)
+   ===================================================================== */
+const PREFIXE = 'probabilites-4e-', CODE = 'PB4';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre avec son unité, une réponse à choisir, plusieurs issues à cocher, ou deux cases pour une fraction. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix' || t.type === 'issues') {
+    const seul = t.type === 'choix', g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : '')), id = 'choix' + ++numeroChamp;
+    g.setAttribute('role', seul ? 'radiogroup' : 'group'); g.setAttribute('aria-label', nom);
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = seul ? 'radio' : 'checkbox'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', /^\d+$/.test(o) ? `$${o}$` : o)); g.append(l);
+    }
+    el.append(g);
+    const cases = [...g.querySelectorAll('input')];
+    return { el, lire: () => cases.filter(r => r.checked).map(r => r.value).join('|'), remettre: v => { const l = (v || '').split('|'); for (const r of cases) r.checked = l.includes(r.value); }, fermer: () => cases.forEach(r => r.disabled = true) };
+  }
+  const saisie = (inputMode, placeholder, label) => { const i = dom('input', 'saisie'); Object.assign(i, { type: 'text', inputMode, autocomplete: 'off', spellcheck: false, maxLength: 12, placeholder }); i.setAttribute('aria-label', label); return i; };
+  if (t.type === 'proba') {
+    const f = dom('div', 'fraction'), cases = ['numérateur', 'dénominateur'].map(m => saisie('numeric', '', `${nom}, ${m}`));
+    f.append(cases[0], dom('span', 'barre'), cases[1]); el.append(f);
+    return { el, lire: () => cases.some(c => c.value.trim()) ? cases.map(c => c.value).join(';') : '', remettre: v => (v || '').split(';').forEach((x, k) => { if (cases[k]) cases[k].value = x; }), fermer: () => cases.forEach(c => c.disabled = true) };
+  }
+  const i = saisie('decimal', 'Nombre', nom + (t.u ? ', en pourcentage' : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Probabilités · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit le nombre total d’issues', 'compté les issues favorables sans en oublier', 'dit pourquoi les issues ont la même probabilité', 'vérifié que chaque probabilité est comprise entre 0 et 1', 'répondu par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

@@ -188,6 +188,42 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/cubes-volumes.html"
   },
   {
+    numero: 15,
+    titre: "Pourcentages",
+    niveau: "6e",
+    theme: "Nombres et calculs",
+    description: "Comprendre un pourcentage, calculer de tête avec 50 %, 25 %, 10 % et 5 %, appliquer un pourcentage à une quantité, calculer un pourcentage et trouver un prix soldé. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Comprendre", "2. Repères", "3. Appliquer", "4. Calculer un pourcentage", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/pourcentages-6e.html"
+  },
+  {
+    numero: 16,
+    titre: "Aires et conversions",
+    niveau: "6e",
+    theme: "Grandeurs et mesures",
+    description: "Mesurer une aire avec un quadrillage, convertir des m², des dm² et des cm², calculer l’aire d’un rectangle, d’un carré, d’un triangle rectangle ou d’une figure composée, et distinguer l’aire du périmètre. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Compter des carreaux", "2. Unités", "3. Rectangle, carré, triangle", "4. Trouver un côté", "5. Aire ou périmètre", "6. Figures composées", "7. Problèmes", "8. D.S. blanc"],
+    url: "apps/aires-6e.html"
+  },
+  {
+    numero: 17,
+    titre: "Représentation de données",
+    niveau: "6e",
+    theme: "Organisation et gestion de données",
+    description: "Préparer une enquête, lire et filtrer un tableau, lire et construire un diagramme en barres, un diagramme circulaire et une courbe, repérer un graphique trompeur. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Enquête", "2. Tableaux", "3. Barres", "4. Circulaire", "5. Courbes", "6. Choisir et critiquer", "7. D.S. blanc"],
+    url: "apps/representation-donnees.html"
+  },
+  {
+    numero: 18,
+    titre: "Probabilités",
+    niveau: "6e",
+    theme: "Organisation et gestion de données",
+    description: "Trouver les issues d’une expérience de hasard, calculer une probabilité, comparer des probabilités, utiliser un arbre ou un tableau et répéter une expérience. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Le hasard", "2. Calculer", "3. Comparer", "4. Deux étapes", "5. Répéter", "6. D.S. blanc"],
+    url: "apps/probabilites-6e.html"
+  },
+  {
     titre: "Mes tables : calcul mental",
     ajout: "2026-12-16",
     niveau: "6e",
@@ -326,6 +362,42 @@ window.APPLICATIONS_ELEVES = [
     url: "apps/fonctions-affines.html"
   },
   {
+    numero: 14,
+    titre: "Probabilités",
+    niveau: "3e",
+    theme: "Organisation et gestion de données",
+    description: "Calculer une probabilité, utiliser l’événement contraire, étudier deux épreuves avec un tableau à double entrée, comparer fréquence et probabilité. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Calculer", "2. Événement contraire", "3. Deux épreuves", "4. Fréquences", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/probabilites-3e.html"
+  },
+  {
+    numero: 15,
+    titre: "Sphères et boules",
+    niveau: "3e",
+    theme: "Géométrie",
+    description: "Distinguer une sphère et une boule, calculer le rayon d’une section, calculer le volume d’une boule, lire une latitude et une longitude. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Sphère et boule", "2. Section par un plan", "3. Volume", "4. Latitude et longitude", "5. D.S. blanc"],
+    url: "apps/spheres.html"
+  },
+  {
+    numero: 16,
+    titre: "Volumes",
+    niveau: "3e",
+    theme: "Géométrie",
+    description: "Calculer le volume d’un solide, convertir en litres, étudier un solide composé, agrandir ou réduire un solide, résoudre des problèmes de brevet. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Volumes", "2. Unités", "3. Solides composés", "4. Agrandir, réduire", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/volumes.html"
+  },
+  {
+    numero: 17,
+    titre: "Grandeurs composées",
+    niveau: "3e",
+    theme: "Grandeurs et mesures",
+    description: "Lire et convertir des unités, calculer avec une vitesse, une masse volumique, un débit, une densité de population ou une énergie, résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Unités", "2. Vitesse", "3. Masse volumique", "4. Débit, densité…", "5. Énergie", "6. Changer d’unité", "7. Problèmes", "8. D.S. blanc"],
+    url: "apps/grandeurs-composees.html"
+  },
+  {
     numero: 1,
     titre: "Nombres relatifs",
     niveau: "4e",
@@ -462,6 +534,15 @@ window.APPLICATIONS_ELEVES = [
     description: "Calculer avec des durées, calculer une vitesse moyenne, une distance ou une durée, utiliser un débit, changer d’unité et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
     parties: ["Cours", "1. Durées", "2. Vitesse", "3. Distance et durée", "4. Débit", "5. Changer d’unité", "6. Problèmes", "7. D.S. blanc"],
     url: "apps/vitesse-debit.html"
+  },
+  {
+    numero: 16,
+    titre: "Probabilités",
+    niveau: "4e",
+    theme: "Organisation et gestion de données",
+    description: "Trouver les issues d’une expérience aléatoire, calculer une probabilité, l’écrire sous plusieurs formes, comparer deux probabilités, utiliser l’événement contraire et résoudre des problèmes. Le chapitre se termine par deux D.S. blancs.",
+    parties: ["Cours", "1. Vocabulaire", "2. Calculer", "3. Écrire et comparer", "4. Événement contraire", "5. Problèmes", "6. D.S. blanc"],
+    url: "apps/probabilites-4e.html"
   },
   {
     titre: "Révisions des épreuves communes n° 1",

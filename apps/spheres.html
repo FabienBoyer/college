@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 15 : Sphères et boules – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+svg.figure{display:block;width:100%;max-width:370px;height:auto;margin:10px 0;font-family:var(--maths);font-size:14px}
+svg.figure text{fill:var(--encre);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg.figure path{fill:none}
+svg.figure.globe{max-width:420px}
+svg.figure .contour{fill:none;stroke:var(--encre);stroke-width:2.2}
+svg.figure .trait{stroke:var(--encre);stroke-width:1.6}
+svg.figure .fin{stroke:#9aa6c4;stroke-width:1.2}
+svg.figure .cache{stroke-dasharray:5 4}
+svg.figure .rayon{stroke:#2c4fb5;stroke-width:2.2}
+svg.figure .section{stroke:#b8322a;stroke-width:2.4}
+svg.figure .disque{fill:#f8dfdc}
+svg.figure path.plan{fill:#eef2fb;stroke:#9aa6c4;stroke-width:1.2}
+svg.figure path.eau{fill:#d5e9f7}
+svg.figure .mer{fill:#f1f6fd}
+svg.figure .droit,svg.figure .fleche{stroke:var(--texte);stroke-width:1.5}
+svg.figure .pt{fill:var(--encre)}
+svg.figure .nom{font-size:17px;font-weight:700;font-style:italic}
+svg.figure .mesure{font-size:15px;fill:var(--texte)}
+svg.figure .legende,svg.figure .cardinal{font:14px "Atkinson Hyperlegible","STIX Two Text",sans-serif;fill:var(--gris)}
+svg.figure .grille{stroke:#b4c1de;stroke-width:1}
+svg.figure .equateur{stroke:#b8322a;stroke-width:2.2}
+svg.figure .greenwich{stroke:#2c4fb5;stroke-width:2.2}
+svg.figure .degre{font-size:12.5px}
+svg.figure .eq{fill:#b8322a}svg.figure .gr{fill:#2c4fb5}
+svg.figure .angle{stroke-width:1.8}
+svg.figure .a0{stroke:#7044a3}svg.figure .a1{stroke:#0f6f7d}
+svg.figure text.a0{fill:#7044a3;stroke:#fff}svg.figure text.a1{fill:#0f6f7d;stroke:#fff}
+.rac{white-space:nowrap}
+.rac>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+.fig-copie{margin:0 0 16px;background:#fff;border-radius:6px;max-width:370px}
+.unite{font-family:var(--maths);font-size:1.1rem}
+.prop td{text-align:center;min-width:56px}
+.seyes .prop{margin:16px 0;font-size:1rem}
+.m sub{font-size:.7em;line-height:0}
+blockquote p{margin:.2em 0}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,svg.figure{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+.seyes),.cours p:has(+svg),.cours svg:has(+.seyes){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  svg.figure{max-width:255px;margin:4px 0}
+  .ds-exo{margin-top:8pt;line-height:1.3}
+  .ds-exo .ds-question{margin:5pt 0}
+  .ds-exo p{margin:5pt 0}
+  svg.figure.globe{max-width:290px}
+  svg.figure .contour,svg.figure path,svg.figure ellipse{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 15 : Sphères et boules</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fix = n => Math.round(n * 1e6) / 1e6 || 0;
+/* Arrondi à n chiffres après la virgule */
+const arrondi = (v, n) => fix(Math.round(v * 10 ** n + 1e-7) / 10 ** n);
+const RANGS = ['à l’unité', 'au dixième', 'au centième'];
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   ^2 → ²   ^3 → ³   * → ×   - → −   √(a) → racine carrée   lettres en italique   [[…]] en rouge */
+function maths(s) {
+  const f = t => t.replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/(?<![\d,])\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>')
+    .replace(/√\(([^)]*)\)/g, '<span class="rac">√<span>$1</span></span>')
+    .replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.replace(/[[\]‹›]/g, '').length < 28 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité, devant un point cardinal et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|<\/span>) (?=(?:km|kg|mm|cm|dm|m|min|h|g|L|Nord|Sud|Est|Ouest)(?![\p{L}’]))/gu, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\p{L}+-(?:t-)?(?:on|ils?|elles?|tu)(?!\p{L})/gu, '<span style="white-space:nowrap">$&</span>');
+
+/* Nombres */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',');
+/* Nombre exact n/d. t : écriture (entier, nombre décimal ou fraction irréductible) ; v : valeur */
+function rat(n, d = 1) {
+  while (!Number.isInteger(fix(n)) || !Number.isInteger(fix(d))) { n *= 10; d *= 10; }
+  n = fix(n); d = fix(d);
+  const g = gcd(n, d); n /= g; d /= g;
+  let r = d; for (const p of [2, 5]) while (r % p === 0) r /= p;
+  return { n, d, v: n / d, t: r > 1 ? `‹${n}/${d}›` : num(n / d) };
+}
+const piT = k => (k.v === 1 ? '' : k.t) + 'π';
+
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+const tableau = (l1, a, l2, b) => `<div class="defile"><table class="prop">${[[l1, a], [l2, b]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${num(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---------- Figures ---------- */
+const svg = (w, h, aria, s, cls = '') => `<svg class="figure ${cls}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`;
+const r1 = v => Math.round(v * 10) / 10;
+const ligne = (a, b, cls = 'trait') => `<path class="${cls}" d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}"/>`;
+const point = ([x, y]) => `<circle class="pt" cx="${r1(x)}" cy="${r1(y)}" r="4"/>`;
+const texte = (x, y, t, cls = 'nom', ancre = 'middle') => `<text class="${cls}" x="${r1(x)}" y="${r1(y)}" text-anchor="${ancre}">${t}</text>`;
+/* Cercle horizontal vu en perspective : la partie cachée est en pointillés */
+const ellipse = (x, y, a, b, cls = 'trait') => `<path class="${cls} cache" d="M${r1(x - a)} ${r1(y)}A${r1(a)} ${r1(b)} 0 0 1 ${r1(x + a)} ${r1(y)}"/><path class="${cls}" d="M${r1(x - a)} ${r1(y)}A${r1(a)} ${r1(b)} 0 0 0 ${r1(x + a)} ${r1(y)}"/>`;
+
+/* Sphère de centre O, avec un diamètre [AB] et un point C sur le même grand cercle */
+function figSphere(n = ['O', 'A', 'B', 'C']) {
+  const x = 150, y = 125, r = 108, P = a => [x + r * Math.cos(a * Math.PI / 180), y + 30 * Math.sin(a * Math.PI / 180)], [a, b, c] = [P(205), P(25), P(115)];
+  return svg(300, 245, `Sphère de centre ${n[0]}. Le segment [${n[1]}${n[2]}] passe par ${n[0]}. Les points ${n[1]}, ${n[2]} et ${n[3]} sont sur la sphère.`,
+    `<circle class="contour" cx="${x}" cy="${y}" r="${r}"/>` + ellipse(x, y, r, 30) + ligne(a, b, 'rayon') + ligne([x, y], c, 'rayon') + [[x, y], a, b, c].map(point).join('') +
+    texte(x + 5, y - 9, n[0]) + texte(a[0] - 3, a[1] - 10, n[1], 'nom', 'end') + texte(b[0] + 8, b[1] + 17, n[2], 'nom', 'start') + texte(c[0] - 3, c[1] + 22, n[3]));
+}
+/* Section d'une sphère par un plan. t : distance OH divisée par le rayon ; l : longueurs écrites sur la figure { OM, OH, HM } */
+function figSection(t, l = {}) {
+  t = Math.max(.32, Math.min(.85, t));
+  const x = 150, y = 150, r = 108, h = y - t * r, a = Math.sqrt(1 - t * t) * r, b = .24 * a, k = Math.max(b + 14, 26);
+  return svg(300, 270, 'Une sphère de centre O coupée par un plan. La section est un cercle de centre H qui passe par le point M. Le triangle OHM est rectangle en H.',
+    `<path class="plan" d="M8 ${r1(h + k)}H246L292 ${r1(h - k)}H54Z"/><circle class="contour" cx="${x}" cy="${y}" r="${r}"/><ellipse class="disque" cx="${x}" cy="${r1(h)}" rx="${r1(a)}" ry="${r1(b)}"/>` +
+    ellipse(x, y, r, 28, 'fin') + ellipse(x, h, a, b, 'section') +
+    ligne([x, y], [x, h], 'rayon') + ligne([x, h], [x + a, h], 'rayon') + ligne([x, y], [x + a, h], 'rayon') + `<path class="droit" d="M${x + 10} ${r1(h)}V${r1(h + 10)}H${x}"/>` +
+    [[x, y], [x, h], [x + a, h]].map(point).join('') + texte(x - 6, y + 18, 'O', 'nom', 'end') + texte(x - 7, h - 5, 'H', 'nom', 'end') + texte(x + a + 8, h - 5, 'M', 'nom', 'start') +
+    (l.OM ? texte(x + a / 2 + 8, (y + h) / 2 + 17, l.OM, 'mesure', 'start') : '') + (l.OH && t > .55 ? texte(x - 7, (y + h) / 2 + 9, l.OH, 'mesure', 'end') : '') + (l.HM ? texte(x + a / 2 + 2, h - 6, l.HM, 'mesure') : ''));
+}
+/* Aquarium sphérique vu en coupe. sens 1 : la surface de l'eau est plus haut que le centre ; -1 : elle est plus bas */
+function figEau(t, sens) {
+  t = Math.max(.32, Math.min(.85, t));
+  const x = 165, y = 122, r = 104, h = y - sens * t * r, a = Math.sqrt(1 - t * t) * r, o = 25 * Math.PI / 180, ox = r * Math.sin(o), oy = y - r * Math.cos(o);
+  return svg(300, 240, `Un aquarium vu en coupe. La surface de l’eau est plus ${sens > 0 ? 'haut' : 'bas'} que le centre O. H est le centre de cette surface et M est un point du bord.`,
+    `<path class="eau" d="M${r1(x - a)} ${r1(h)}A${r} ${r} 0 ${sens > 0 ? 1 : 0} 0 ${r1(x + a)} ${r1(h)}Z"/><path class="contour" d="M${r1(x - ox)} ${r1(oy)}A${r} ${r} 0 1 0 ${r1(x + ox)} ${r1(oy)}"/>` +
+    ligne([x - a, h], [x + a, h], 'section') + ligne([x, y], [x, h], 'rayon') + ligne([x, y], [x + a, h], 'rayon') + `<path class="droit" d="M${x + 10} ${r1(h)}V${r1(h + 10 * sens)}H${x}"/>` +
+    [[x, y], [x, h], [x + a, h]].map(point).join('') + texte(x - 8, y + (sens > 0 ? 18 : -6), 'O', 'nom', 'end') + texte(x - 7, h + (sens > 0 ? -6 : 18), 'H', 'nom', 'end') + texte(x + a + 9, h + (sens > 0 ? -2 : 14), 'M', 'nom', 'start') +
+    `<path class="fleche" d="M36 ${r1(h)}V${y + r}M31 ${r1(h + 8)}L36 ${r1(h)}L41 ${r1(h + 8)}M31 ${y + r - 8}L36 ${y + r}L41 ${y + r - 8}"/><path class="fin cache" d="M36 ${r1(h)}H${r1(x - a)}M36 ${y + r}H${x}"/><text class="legende" transform="translate(24 ${r1((h + y + r) / 2)}) rotate(-90)" text-anchor="middle">Hauteur d’eau</text>`);
+}
+/* Globe terrestre, avec un quadrillage tous les 20°. pts : [nom, latitude, longitude] (Nord et Est positifs) */
+function globe(pts) {
+  const x = 190, y = 172, r = 138, f = 14 * Math.PI / 180, rd = Math.PI / 180;
+  const P = (la, lo) => { la *= rd; lo *= rd; return [x + r * Math.cos(la) * Math.sin(lo), y - r * (Math.cos(f) * Math.sin(la) - Math.sin(f) * Math.cos(la) * Math.cos(lo)), Math.sin(f) * Math.sin(la) + Math.cos(f) * Math.cos(la) * Math.cos(lo)]; };
+  const trace = (cls, g) => { let d = '', leve = true; for (const [a, b] of g) { const q = P(a, b); if (q[2] < 0) { leve = true; continue; } d += (leve ? 'M' : 'L') + r1(q[0]) + ' ' + r1(q[1]); leve = false; } return `<path class="${cls}" d="${d}"/>`; };
+  const suite = (a, b, p) => Array.from({ length: (b - a) / p + 1 }, (_, i) => a + i * p);
+  let s = `<circle class="mer" cx="${x}" cy="${y}" r="${r}"/>`;
+  for (const la of suite(-80, 80, 20)) if (la) s += trace('grille', suite(-120, 120, 3).map(lo => [la, lo]));
+  for (const lo of suite(-100, 100, 20)) if (lo) s += trace('grille', suite(-90, 90, 3).map(la => [la, lo]));
+  s += trace('equateur', suite(-120, 120, 3).map(lo => [0, lo])) + trace('greenwich', suite(-90, 90, 3).map(la => [la, 0]));
+  s += `<circle class="contour" cx="${x}" cy="${y}" r="${r}"/>`;
+  for (const lo of [-60, -40, -20, 20, 40, 60]) { const q = P(0, lo); s += texte(q[0], q[1] + 15, Math.abs(lo) + '°', 'degre eq'); }
+  for (const la of [-40, -20, 20, 40, 60]) { const q = P(la, 0); s += texte(q[0] + 3, q[1] - 4, Math.abs(la) + '°', 'degre gr', 'start'); }
+  s += texte(P(0, 0)[0] + 3, P(0, 0)[1] - 4, '0°', 'degre', 'start');
+  for (const [n, la, lo] of pts) { const q = P(la, lo); s += point(q) + texte(q[0] + (lo < 0 ? -7 : 7), q[1] - 7, n, 'nom', lo < 0 ? 'end' : 'start'); }
+  s += texte(x, 26, 'Nord', 'cardinal') + texte(x, 328, 'Sud', 'cardinal') + texte(4, y + 5, 'Ouest', 'cardinal', 'start') + texte(376, y + 5, 'Est', 'cardinal', 'end') +
+    texte(4, 350, 'Équateur', 'cardinal eq', 'start') + texte(376, 350, 'Méridien de Greenwich', 'cardinal gr', 'end');
+  return svg(380, 356, 'Globe terrestre. ' + pts.map(([n, la, lo]) => `${n} : ${coord(la, lo)}`).join(' ; ') + '.', s, 'globe');
+}
+/* Coupe de la Terre suivant un méridien, avec deux points de latitudes a et b */
+function figMeridien(a, b, n = ['A', 'B']) {
+  const x = 125, y = 122, r = 98, P = (l, k = r) => [x + k * Math.cos(l * Math.PI / 180), y - k * Math.sin(l * Math.PI / 180)];
+  const arc = (l, k, cls) => { const p = P(0, k), q = P(l, k); return `<path class="${cls}" d="M${r1(p[0])} ${r1(p[1])}A${k} ${k} 0 0 ${l > 0 ? 0 : 1} ${r1(q[0])} ${r1(q[1])}"/>`; };
+  /* Deux latitudes du même côté : la plus grande s'écrit plus loin du centre. */
+  const meme = a * b > 0, lab = (l, i) => { const loin = meme && Math.abs(l) === Math.max(Math.abs(a), Math.abs(b)), k = loin ? 44 : 32, m = loin ? (Math.min(Math.abs(a), Math.abs(b)) + Math.abs(l)) / 2 * Math.sign(l) : l / 2, p = P(m, Math.abs(l) < 25 ? 76 : k + 17); return arc(l, k, 'angle a' + i) + texte(p[0], p[1] + 5, Math.abs(l) + '°', 'mesure a' + i); };
+  const pa = P(a), pb = P(b);
+  return svg(300, 245, `La Terre coupée suivant un méridien. ${n[0]} et ${n[1]} sont sur ce méridien. O est le centre de la Terre.`,
+    `<circle class="mer" cx="${x}" cy="${y}" r="${r}"/><circle class="contour" cx="${x}" cy="${y}" r="${r}"/>` + ligne([x - r, y], [x + r, y], 'equateur') + ligne([x, y], pa, 'rayon') + ligne([x, y], pb, 'rayon') + lab(a, 0) + lab(b, 1) +
+    [[x, y], pa, pb].map(point).join('') + texte(x - 8, y - 7, 'O', 'nom', 'end') + [[a, n[0]], [b, n[1]]].map(([l, t]) => { const p = P(l, r + 12); return texte(p[0], p[1] + 5, t, 'nom', 'start'); }).join('') + texte(x + r + 6, y + 5, 'Équateur', 'cardinal eq', 'start') + texte(x, 17, 'Nord', 'cardinal') + texte(x, 240, 'Sud', 'cardinal'));
+}
+const ns = la => `${Math.abs(la)}° ${la > 0 ? 'Nord' : 'Sud'}`, eo = lo => `${Math.abs(lo)}° ${lo > 0 ? 'Est' : 'Ouest'}`;
+const coord = (la, lo) => `${ns(la)} et ${eo(lo)}`;
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, u, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » (a : réponse ; u : unité ; pour une valeur arrondie, brut : valeur non arrondie, arr : nombre de décimales, aussi : autre arrondi accepté),
+   « pi » (valeur exacte kπ, avec k entier, décimal ou fraction) ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o });
+const Qa = (q, brut, arr, o = {}) => ({ type: 'nombre', q, a: arrondi(brut, arr), brut, arr, ...o });
+const Qp = (q, k, o = {}) => ({ type: 'pi', q, k, a: k.v, ...o });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  const avis = msg => ({ etat: 'avis', msg }), juste = { etat: 'juste' };
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? juste : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  const unite = /\s*(km|kg|[cdm]?m[³3²]|[cdm]?m|g|L|°)$/i.exec(s);
+  if (unite) {
+    const u = unite[1].replace('3', '³');
+    if (u !== t.u) return avis(t.u ? `Vérifie l’unité. Ici, la réponse est en ${t.u === '°' ? 'degrés' : t.u}.` : 'Écris seulement un nombre, sans unité.');
+    s = s.slice(0, unite.index);
+  }
+  let n = s.toLowerCase().replace(/[\s\u202f\u00a0()]/g, '').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(/[×·∙]/g, '*').replace(/pi/g, 'π').replace(/^[a-z]+[=≈]/, '').replace(/^≈/, '');
+  const cherche = (r, e) => (t.erreurs || []).find(x => Math.abs(x[0] - r) <= e && Math.abs(x[0] - t.a) > e)?.[1];
+  if (t.type === 'pi') {
+    const avecPi = n.includes('π');
+    n = n.replace(/(\*?)π(\*?)/, (_, a, b) => a && b ? '*' : '');
+    if (/[*³²^π]/.test(n)) return avis('Termine le calcul. Écris un seul nombre, suivi de $π$.');
+    const m = /^(\d+(?:\.\d+)?)?(?:\/(\d+))?$/.exec(n);
+    if (!m || m[2] && !+m[2]) return avis('Écris un nombre suivi de $π$, par exemple $25π$.');
+    const r = (m[1] ?? 1) / (m[2] ?? 1);
+    if (!avecPi) return Math.abs(r - t.a) < 1e-6 ? avis('Il manque le nombre $π$ dans ta réponse.') : Math.abs(r - t.a * Math.PI) < .6 || Math.abs(r - t.a * 3.14) < .6 ? avis('C’est une valeur approchée. On demande la valeur exacte, avec le nombre $π$.') : faux(cherche(r, 1e-6));
+    if (Math.abs(r - t.a) < 1e-6) return juste;
+    if (t.k.d > 1 && Math.abs(r - t.a) < .06) return avis('C’est une valeur approchée. Écris la valeur exacte avec une fraction.');
+    return faux(cherche(r, 1e-6));
+  }
+  if (n.includes('π')) return avis('On demande un nombre sans $π$. Fais le calcul avec la touche $π$ de ta calculatrice.');
+  if (!/^\d+(\.\d+)?$/.test(n)) return avis('Écris seulement un nombre.');
+  const r = +n;
+  if (Math.abs(r - t.a) < 1e-9 || t.aussi === r) return juste;
+  if (t.brut === undefined) return faux(cherche(r, 1e-9));
+  const pas = 10 ** -t.arr;
+  if ((n.split('.')[1] || '').length > t.arr && Math.abs(r - t.brut) <= pas / 2) return avis(`Ton calcul est bon. Il reste à arrondir ${RANGS[t.arr]}.`);
+  if (t.pi && Math.abs(r - t.brut * 3.14 / Math.PI) <= pas * .51) return avis('As-tu remplacé $π$ par $3,14$ ? Utilise la touche $π$ de ta calculatrice pour obtenir un bon arrondi.');
+  if (Math.abs(r - t.brut) < pas) return faux(`Vérifie l’arrondi ${RANGS[t.arr]}. Regarde le chiffre qui suit. S’il est supérieur ou égal à $5$, on arrondit au-dessus.`);
+  return faux(cherche(r, pas * .51));
+}
+const unit = u => !u ? '' : u === '°' ? '°' : ' ' + u;
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'pi' ? `$${piT(t.k)}$${unit(t.u)}` : t.u === '°' ? `$${num(t.a)}°$` : (t.brut === undefined ? '' : 'environ ') + `$${num(t.a)}$${unit(t.u)}`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    nombres utilisés (pour ne jamais donner ceux des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+/* Réunit plusieurs petites questions indépendantes en un exercice */
+const deux = (intro, l) => ({
+  cle: l.map(i => i.cle), enonce: `${intro}<ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.flatMap(i => i.seul), copie: l.flatMap(i => i.copie)
+});
+/* Calculer le rayon quand on connaît le diamètre */
+const qRayon = (d, u, quoi, o = {}) => Qn(`Le diamètre ${quoi} mesure $${num(d)}$ ${u}. Combien mesure son rayon ?`, d / 2, { u, erreurs: [[2 * d, 'Tu as multiplié par $2$. Le rayon est la moitié du diamètre.'], [d, 'C’est le diamètre. Le rayon est la moitié du diamètre.']], aide: 'Le rayon est la moitié du diamètre.', pourquoi: `$‹${num(d)}/2› = ${num(d / 2)}$. Le rayon est la moitié du diamètre.`, defaut: `Divise $${num(d)}$ par $2$.`, ...o });
+
+/* ---------- 1. Sphère et boule ---------- */
+const POS = ['Il est sur la sphère.', 'Il est dans la boule, mais pas sur la sphère.', 'Il n’est pas dans la boule.'];
+function exoPosition(ex) {
+  const parDiametre = ex || chance(.6), r = ex ? 6 : parDiametre && chance(.5) ? R(3, 19) + .5 : R(3, 20), u = pick(['cm', 'm']), U = ex ? 'cm' : u;
+  const tire = c => c === 0 ? r : c === 1 ? fix(r - pick([.4, .8, 1, 1.5, 2])) : parDiametre && chance(.5) ? 2 * r : fix(r + pick([.3, .7, 1, 1.5, 2]));
+  const [c1, c2] = ex ? [1, 2] : shuffle([0, 1, 2]), l = ex ? [5.2, 12] : [tire(c1), tire(c2)];
+  const raison = c => ['est égale au', 'est plus petite que le', 'est plus grande que le'][c];
+  const q = (n, c, d, o = {}) => Qc(`On sait que $O${n} = ${num(d)}$ ${U}. Que peut-on dire du point $${n}$ ?`, POS[c], POS, { aide: `Compare $O${n}$ avec le rayon.`, pourquoi: `$${num(d)} ${['=', '<', '>'][c]} ${num(r)}$. La distance $O${n}$ ${raison(c)} rayon.`, defaut: parDiametre ? 'Il faut comparer cette distance avec le rayon, et non avec le diamètre.' : 'Compare cette distance avec le rayon.', ...o });
+  const res = n => [`$${n}$ est sur la sphère.`, `$${n}$ est dans la boule, mais pas sur la sphère.`, `$${n}$ n’est pas dans la boule.`], co = (n, c, d) => [`$O${n} = ${num(d)}$ ${U} et $${num(d)} ${['=', '<', '>'][c]} ${num(r)}$`, box(res(n)[c])];
+  return { cle: [`P${r}`, `P${r}|${l}`], enonce: `<p>On considère une sphère de centre $O$ et de ${parDiametre ? 'diamètre' : 'rayon'} $${num(parDiametre ? 2 * r : r)}$ ${U}. On sait que $OA = ${num(l[0])}$ ${U} et $OB = ${num(l[1])}$ ${U}. Les points $A$ et $B$ sont-ils sur la sphère ? Sont-ils dans la boule ?</p>`,
+    etapes: [...(parDiametre ? [qRayon(2 * r, U, 'de la sphère')] : []), q('A', c1, l[0]), q('B', c2, l[1])], seul: [q('A', c1, l[0]), q('B', c2, l[1])],
+    copie: [parDiametre ? `Rayon : $‹${num(2 * r)}/2› = ${num(r)}$ ${U}` : `Rayon : $${num(r)}$ ${U}`, ...co('A', c1, l[0]), ...co('B', c2, l[1])] };
+}
+function exoFigure(ex) {
+  const n = ex ? ['O', 'A', 'B', 'C'] : pick([['O', 'A', 'B', 'C'], ['I', 'R', 'S', 'T'], ['O', 'E', 'F', 'G'], ['K', 'M', 'N', 'P']]), [o, a, b, c] = n, g = ex ? 0 : R(0, 1), r = ex ? 3.5 : R(4, 37) / 2, D = 2 * r;
+  const NAT = ['Il est isocèle.', 'Il est équilatéral.', 'On ne peut rien dire.'];
+  const diam = Qc(`Que représente le segment $[${a}${b}]$ ?`, 'C’est un diamètre.', ['C’est un rayon.', 'C’est un diamètre.', 'C’est le centre.'], { aide: `Le segment $[${a}${b}]$ passe par le centre $${o}$.`, pourquoi: `$${a}$ et $${b}$ sont sur la sphère, et $[${a}${b}]$ passe par le centre $${o}$.`, defaut: `Regarde si le segment passe par le centre $${o}$.` });
+  const qr = s => Qn(`Combien mesure $[${s}]$ ?`, r, { u: 'cm', erreurs: [[D, `C’est la longueur du diamètre. $[${s}]$ est un rayon.`]], aide: `$[${s}]$ est un rayon de la sphère.`, pourquoi: g ? `$[${s}]$ est un rayon, comme $[${o}${c}]$.` : `$[${s}]$ est un rayon. $‹${num(D)}/2› = ${num(r)}$.`, defaut: 'Tous les rayons d’une sphère ont la même longueur.' });
+  const qd = Qn(`Combien mesure $[${a}${b}]$ ?`, D, { u: 'cm', erreurs: [[r, 'C’est la longueur du rayon. Le diamètre est le double du rayon.'], [r / 2, 'Tu as divisé par $2$. Le diamètre est le double du rayon.']], aide: 'Le diamètre est le double du rayon.', pourquoi: `$2 * ${num(r)} = ${num(D)}$. Le diamètre est le double du rayon.`, defaut: `Multiplie $${num(r)}$ par $2$.` });
+  const qn = Qc(`Que peut-on dire du triangle $${o}${a}${c}$ ?`, NAT[0], NAT, { aide: `Compare les longueurs $${o}${a}$ et $${o}${c}$.`, pourquoi: `$[${o}${a}]$ et $[${o}${c}]$ sont deux rayons, donc $${o}${a} = ${o}${c}$.`, erreurs: [[NAT[1], `On ne connaît pas la longueur $${a}${c}$. On sait seulement que $${o}${a} = ${o}${c}$.`]], defaut: `$[${o}${a}]$ et $[${o}${c}]$ sont deux rayons.` });
+  const seul = g ? [qr(o + a), qd, qn] : [qr(o + a), qr(o + c), qn];
+  return { cle: [`F${r}`, n.join('')], enonce: `<p>Voici une sphère de centre $${o}$. Les points $${a}$, $${b}$ et $${c}$ sont sur la sphère. Le segment $[${a}${b}]$ passe par le centre $${o}$. On sait que $${g ? o + c : a + b} = ${num(g ? r : D)}$ cm.</p>${figSphere(n)}<p>Calcule ${g ? `$${o}${a}$ et $${a}${b}$` : `$${o}${a}$ et $${o}${c}$`}, puis donne la nature du triangle $${o}${a}${c}$.</p>`,
+    etapes: [diam, ...seul], seul, copie: [`$[${a}${b}]$ est un diamètre de la sphère.`, ...(g ? [`$${o}${a} = ${o}${c} = ${num(r)}$ cm`, `$${a}${b} = 2 * ${num(r)} = ${num(D)}$ cm`] : [`$${o}${a} = ‹${a}${b}/2› = ‹${num(D)}/2› = ${num(r)}$ cm`, `$[${o}${c}]$ est un rayon, donc $${o}${c} = ${num(r)}$ cm.`]), box(`$${o}${a} = ${o}${c}$, donc $${o}${a}${c}$ est isocèle en $${o}$.`)] };
+}
+
+/* ---------- 2. Section par un plan ---------- */
+const NATS = ['Un cercle plus petit qu’un grand cercle', 'Un grand cercle', 'Un seul point', 'Aucun point'];
+function nature(lettre, r, d, parD, u) {
+  const c = d === 0 ? 1 : d < r ? 0 : d === r ? 2 : 3, nom = parD ? `diamètre $${num(2 * r)}$` : `rayon $${num(r)}$`;
+  const raison = [`$${num(d)} < ${num(r)}$. Le plan passe à l’intérieur de la sphère, mais pas par son centre.`, 'Le plan passe par le centre de la sphère.', `$${num(d)} = ${num(r)}$. Le plan touche la sphère en un seul point.`, `$${num(d)} > ${num(r)}$. Le plan est trop loin du centre. Il ne coupe pas la sphère.`][c];
+  const q = (o = {}) => Qc(`${lettre} Quelle est l’intersection du plan et de la sphère ?`, NATS[c], NATS, { aide: d ? `Compare la distance $${num(d)}$ ${u} avec le rayon.` : 'Le plan passe par le centre.', pourquoi: raison, defaut: d ? 'Compare la distance entre le plan et le centre avec le rayon de la sphère.' : 'Le plan passe par le centre de la sphère.', ...o });
+  return { cle: `N${r}|${d}`, q: `<b>${lettre}</b> La sphère a pour ${nom} ${u}. ${d ? `Le plan est à $${num(d)}$ ${u} du centre.` : 'Le plan passe par le centre.'}`,
+    etapes: [...(parD && d ? [qRayon(2 * r, u, 'de la sphère', { q: `${lettre} Le diamètre mesure $${num(2 * r)}$ ${u}. Combien mesure le rayon ?` })] : []), q()], seul: [q()],
+    copie: [`<b>${lettre}</b> ${d ? `$${num(d)} ${d < r ? '<' : d === r ? '=' : '>'} ${num(r)}$` : 'Le plan passe par le centre.'}`, box(['La section est un cercle, plus petit qu’un grand cercle.', 'La section est un grand cercle.', 'Le plan touche la sphère en un seul point.', 'Le plan ne coupe pas la sphère.'][c])] };
+}
+function exoNature(ex) {
+  const intro = '<p>Un plan et une sphère ont-ils des points communs ? Lesquels ?</p>';
+  if (ex) return deux(intro, [nature('Cas 1.', 9, 11, true, 'cm'), nature('Cas 2.', 8, 0, false, 'cm')]);
+  const cas = (l, g) => { const r = R(4, 20), D = [R(1, r - 1), 0, r, r + R(1, r - 2)][g]; return nature(l, r, D, g !== 1 && chance(.6), pick(['cm', 'm'])); }, [a, b] = shuffle([0, 0, 1, 2, 3, 3]).filter((v, i, t) => t.indexOf(v) === i);
+  return deux(intro, [cas('Cas 1.', a), cas('Cas 2.', b)]);
+}
+
+const TRIPLETS = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+/* Une sphère de rayon r coupée à la distance d ; le rayon de la section est s */
+function tirerSection(exact = .65) {
+  if (chance(exact)) for (;;) {
+    const [a, b, c] = pick(TRIPLETS), k = pick([.5, 1, 1, 1.5, 2, 3]), [d, s] = shuffle([a * k, b * k]);
+    if (c * k <= 30 && c * k >= 5) return { r: c * k, d, s, exact: true };
+  }
+  for (;;) { const r = R(6, 20), d = R(3, r - 2), s = Math.sqrt(r * r - d * d); if (!Number.isInteger(s)) return { r, d, s, exact: false }; }
+}
+/* Calculer un côté de l'angle droit du triangle OHM. x : côté cherché ; k : côté connu */
+function pythagore(r, x, k, vk, u) {
+  const c2 = fix(r * r), k2 = fix(vk * vk), x2 = fix(c2 - k2), v = Math.sqrt(x2), entier = Number.isInteger(fix(v * 10)), eg = entier ? '=' : '≈', a = entier ? fix(v) : arrondi(v, 1);
+  const erreurs = [[Math.sqrt(c2 + k2), 'Tu as ajouté les carrés. $[OM]$ est l’hypoténuse, donc il faut soustraire.'], [r - vk, 'On ne soustrait pas les longueurs. On soustrait les carrés des longueurs.'], [x2, `C’est $${x}^2$. Il reste à prendre la racine carrée.`], [x2 / 2, 'Prendre la racine carrée, ce n’est pas diviser par $2$.']];
+  const o = { u, pourquoi: `$${x}^2 = ${num(x2)}$, donc $${x} = √(${num(x2)}) ${eg} ${num(a)}$ ${u}.`, defaut: `Écris $OM^2 = OH^2 + HM^2$, puis remplace $OM$ et $${k}$.`, erreurs: erreurs.map(([e, m]) => [entier ? fix(e) : e, m]) };
+  return { a, eg, entier, q: (t, p = {}) => entier ? Qn(t, v, { ...o, ...p }) : Qa(t + ' Donne la valeur arrondie au dixième.', v, 1, { ...o, ...p }),
+    hyp: Qc('Le triangle $OHM$ est rectangle en $H$. Quelle est son hypoténuse ?', '$[OM]$', ['$[OH]$', '$[HM]$', '$[OM]$'], { aide: 'L’hypoténuse est le côté opposé à l’angle droit.', pourquoi: 'L’hypoténuse est le côté opposé à l’angle droit $H$.', defaut: 'L’angle droit est en $H$. Cherche le côté opposé à $H$.' }),
+    carre: Qn(`On écrit $OM^2 = OH^2 + HM^2$. Combien vaut $${x}^2$ ?`, x2, { erreurs: [[c2 + k2, 'Tu as ajouté. $OM^2$ est la somme, donc il faut soustraire.'], [(r - vk) ** 2, 'Calcule d’abord les deux carrés, puis soustrais.'], [2 * r - 2 * vk, `$${num(r)}^2$ veut dire $${num(r)} * ${num(r)}$.`]], aide: `$${num(r)}^2 = ${num(c2)}$ et $${num(vk)}^2 = ${num(k2)}$. Soustrais.`, pourquoi: `$${x}^2 = ${num(r)}^2 - ${num(vk)}^2 = ${num(c2)} - ${num(k2)} = ${num(x2)}$.`, defaut: `Calcule $${num(r)}^2 - ${num(vk)}^2$.` }),
+    copie: ['Je sais que $OHM$ est un triangle rectangle en $H$.', 'Le théorème de Pythagore me permet d’écrire que :', '$OM^2 = OH^2 + HM^2$', k === 'OH' ? `$${num(r)}^2 = ${num(vk)}^2 + HM^2$` : `$${num(r)}^2 = OH^2 + ${num(vk)}^2$`, k === 'OH' ? `$${num(c2)} = ${num(k2)} + HM^2$` : `$${num(c2)} = OH^2 + ${num(k2)}$`, k === 'OH' ? `$${num(c2)}[[ - ${num(k2)}]] = ${num(k2)} + HM^2[[ - ${num(k2)}]]$` : `$${num(c2)}[[ - ${num(k2)}]] = OH^2 + ${num(k2)}[[ - ${num(k2)}]]$`, `$${num(x2)} = ${x}^2$`, `$${x}$ est une longueur, donc la seule solution possible est $${x} = √(${num(x2)})$.`, box(`$${x} ${eg} ${num(a)}$ ${u}`)] };
+}
+const qOM = (r, D, u) => D ? qRayon(2 * r, u, 'de la sphère', { q: `$M$ est un point de la sphère, donc $[OM]$ est un rayon. Le diamètre mesure $${num(2 * r)}$ ${u}. Combien mesure $[OM]$ ?` }) : Qn('Combien mesure $[OM]$ ?', r, { u, aide: '$M$ est un point de la sphère. Que représente $[OM]$ ?', pourquoi: '$M$ est un point de la sphère, donc $[OM]$ est un rayon.', defaut: '$[OM]$ est un rayon de la sphère.' });
+function exoSection(ex) {
+  const { r, d } = ex ? { r: 10, d: 8 } : tirerSection(), D = ex ? false : chance(.4), u = 'cm', p = pythagore(r, 'HM', 'OH', d, u), q = 'Calcule le rayon $HM$ de la section.';
+  return { cle: [`S${r}|${d}`], enonce: `<p>Un plan coupe une sphère de centre $O$ et de ${D ? 'diamètre' : 'rayon'} $${num(D ? 2 * r : r)}$ ${u}. La section est un cercle de centre $H$. On sait que $OH = ${num(d)}$ ${u}. Le point $M$ est sur ce cercle.</p>${figSection(d / r, { OH: num(d) + ' ' + u, OM: D ? '' : num(r) + ' ' + u })}<p>${q}${p.entier ? '' : ' Donne la valeur arrondie au dixième.'}</p>`,
+    etapes: [qOM(r, D, u), p.hyp, p.carre, p.q(q, { aide: 'Utilise la touche √ de ta calculatrice.' })], seul: [p.q(q)],
+    copie: [D ? `$[OM]$ est un rayon, donc $OM = ‹${num(2 * r)}/2› = ${num(r)}$ ${u}.` : `$[OM]$ est un rayon, donc $OM = ${num(r)}$ ${u}.`, ...p.copie] };
+}
+/* Aquarium sphérique. g 0 : on cherche la hauteur d'eau ; g 1 : on cherche le rayon de la surface */
+function exoAquarium(ex) {
+  let S; do S = ex ? { r: 25, d: 7, s: 24 } : tirerSection(1); while (S.r < 12);
+  const { r, d, s } = S, sens = ex ? 1 : pick([1, -1]), g = ex ? 0 : R(0, 1), h = r + sens * d, u = 'cm', fig = figEau(d / r, sens), haut = sens > 0 ? 'plus haut' : 'plus bas';
+  const debut = `<p>Un aquarium a la forme d’une sphère de centre $O$ et de rayon $${num(r)}$ cm. La surface de l’eau est un disque de centre $H$. Le point $M$ est sur le bord de ce disque.`;
+  if (!g) {
+    const p = pythagore(r, 'OH', 'HM', s, u);
+    const qh = o => Qn('Quelle est la hauteur d’eau dans l’aquarium ?', h, { u, erreurs: [[d, 'C’est la distance $OH$. La hauteur d’eau se mesure à partir du fond.'], [r - sens * d, `La surface de l’eau est ${haut} que le centre. Faut-il ajouter ou soustraire ?`]], pourquoi: `Le centre $O$ est à $${num(r)}$ cm du fond. L’eau arrive ${haut}, donc on calcule $${num(r)} ${sens > 0 ? '+' : '-'} ${num(d)} = ${num(h)}$.`, defaut: `Le centre $O$ est à $${num(r)}$ cm du fond.`, ...o });
+    return { cle: [`S${r}|${d}`], enonce: `${debut} Le rayon de ce disque est $HM = ${num(s)}$ cm. La surface de l’eau est ${haut} que le centre $O$.</p>${fig}<p>Calcule $OH$, puis la hauteur d’eau.</p>`,
+      etapes: [qOM(r, false, u), p.hyp, p.carre, p.q('Combien mesure $[OH]$ ?', { aide: 'Utilise la touche √ de ta calculatrice.' }), qh({ aide: `Le centre $O$ est à $${num(r)}$ cm du fond. La surface de l’eau est ${haut}.` })], seul: [p.q('Combien mesure $[OH]$ ?'), qh()],
+      copie: [`$[OM]$ est un rayon, donc $OM = ${num(r)}$ ${u}.`, ...p.copie, `$${num(r)} ${sens > 0 ? '+' : '-'} ${num(d)} = ${num(h)}$`, box(`La hauteur d’eau est $${num(h)}$ cm.`)] };
+  }
+  const p = pythagore(r, 'HM', 'OH', d, u), qo = o => Qn('Combien mesure $[OH]$ ?', d, { u, erreurs: [[h, 'C’est la hauteur d’eau. $OH$ est la distance entre le centre et la surface de l’eau.']], pourquoi: `Le centre $O$ est à $${num(r)}$ cm du fond et la surface de l’eau est à $${num(h)}$ cm du fond. $${sens > 0 ? `${num(h)} - ${num(r)}` : `${num(r)} - ${num(h)}`} = ${num(d)}$.`, defaut: `Le centre $O$ est à $${num(r)}$ cm du fond. Compare avec la hauteur d’eau.`, ...o });
+  return { cle: [`S${r}|${d}`], enonce: `${debut} La hauteur d’eau est $${num(h)}$ cm.</p>${fig}<p>Calcule $OH$, puis le rayon $HM$ de la surface de l’eau.</p>`,
+    etapes: [qo({ aide: `Le centre $O$ est à $${num(r)}$ cm du fond.` }), qOM(r, false, u), p.hyp, p.carre, p.q('Calcule le rayon $HM$.', { aide: 'Utilise la touche √ de ta calculatrice.' })], seul: [qo(), p.q('Calcule le rayon $HM$.')],
+    copie: [`$OH = ${sens > 0 ? `${num(h)} - ${num(r)}` : `${num(r)} - ${num(h)}`} = ${num(d)}$ cm`, `$[OM]$ est un rayon, donc $OM = ${num(r)}$ ${u}.`, ...p.copie] };
+}
+
+/* ---------- 3. Volume de la boule ---------- */
+const V = r => 4 / 3 * Math.PI * r ** 3, kV = r => rat(4 * r ** 3, 3);
+const simple = k => k.d <= 3 && k.n < 40000;
+/* Calcul du volume d'une boule de rayon r. n : nombre de décimales de l'arrondi */
+function volume(r, u, n, quoi = 'de cette boule') {
+  const k = kV(r), v = V(r), a = arrondi(v, n), U = u + '³', c = `‹4/3› * π * ${num(r)}^3`, ex = simple(k), fx = x => fix(x);
+  const errK = [[r ** 3, 'Tu as oublié de multiplier par $‹4/3›$.'], [32 * r ** 3 / 3, 'Tu as pris le diamètre au lieu du rayon.'], [4 * r * r / 3, `Il faut calculer $${num(r)}^3$, et non $${num(r)}^2$.`], [4 * r, `$${num(r)}^3$ veut dire $${num(r)} * ${num(r)} * ${num(r)}$, et non $${num(r)} * 3$.`], [4 * r ** 3, 'Tu as oublié de diviser par $3$.'], [3 * r ** 3 / 4, 'Tu as multiplié par $‹3/4›$ au lieu de $‹4/3›$.'], [64 * r ** 3 / 27, 'Seul le rayon est au cube. On ne met pas $‹4/3›$ au cube.']];
+  const cube = Qn(`Calcule $${num(r)}^3$.`, r ** 3, { erreurs: [[3 * r, `Tu as multiplié par $3$. Il faut calculer $${num(r)} * ${num(r)} * ${num(r)}$.`], [r * r, 'C’est le carré. Multiplie encore une fois.']], aide: `$${num(r)}^3 = ${num(r)} * ${num(r)} * ${num(r)}$.`, pourquoi: `$${num(r)} * ${num(r)} * ${num(r)} = ${num(r ** 3)}$.`, defaut: `Calcule $${num(r)} * ${num(r)} * ${num(r)}$.` });
+  const calcul = Qc(`Quel calcul donne le volume ${quoi} ?`, `$${c}$`, shuffle([`$${c}$`, `$‹4/3› * π * ${num(2 * r)}^3$`, `$‹4/3› * π * ${num(r)}^2$`]), { aide: 'Le volume d’une boule de rayon $r$ est $‹4/3› * π * r^3$.', pourquoi: `Dans la formule $‹4/3› * π * r^3$, on remplace $r$ par $${num(r)}$.`, erreurs: [[`$‹4/3› * π * ${num(2 * r)}^3$`, 'Dans la formule, $r$ est le rayon, et non le diamètre.'], [`$‹4/3› * π * ${num(r)}^2$`, 'Pour un volume, le rayon est au cube.']], defaut: 'Relis la formule du volume.' });
+  const exact = o => Qp(`Quelle est la valeur exacte du volume ${quoi} ? Garde $π$ dans ta réponse.`, k, { u: U, erreurs: errK.map(([e, m]) => [fx(e), m]), pourquoi: `$‹4/3› * ${num(r ** 3)} = ${k.t}$, donc $V = ${piT(k)}$ ${U}.`, defaut: `Calcule $‹4/3› * ${num(r)}^3$, puis écris $π$.`, ...o });
+  const approche = o => Qa(`Quel est le volume ${quoi}, arrondi ${RANGS[n]} ?`, v, n, { u: U, pi: true, erreurs: [...errK.map(([e, m]) => [e * Math.PI, m]), [k.v, 'Tu as oublié de multiplier par $π$.']], pourquoi: `$V = ${ex ? piT(k) : c} ≈ ${num(a)}$ ${U}.`, defaut: `Tape $${c}$ sur ta calculatrice.`, ...o });
+  return { k, v, a, U, ex, cube, calcul, exact, approche, copie: ['$V = ‹4/3› * π * r^3$', `$V = ${c}$`, ...(ex ? [`$V = ${piT(k)}$ ${U}`] : []), `$V ≈ ${num(a)}$ ${U}`] };
+}
+const encadrer = l => [...l.slice(0, -1), box(l.at(-1))];
+function exoVolRayon(ex) {
+  const [quoi, u, l] = ex ? ['Une boule', 'cm', [9]] : pick([['Une boule en bois', 'cm', [2, 4, 5, 7, 8, 11, 4.5]], ['Un globe lumineux', 'cm', [12, 14, 15, 16, 18]], ['Une bille', 'mm', [4, 5, 7, 8, 9]], ['Un ballon-sonde', 'm', [2, 4, 5, 7]]]), r = pick(l), o = volume(r, u, V(r) > 200 ? 0 : 1);
+  const s = `<p>${quoi} a pour rayon $${num(r)}$ ${u}. Calcule son volume. Donne la valeur exacte, puis la valeur arrondie ${RANGS[V(r) > 200 ? 0 : 1]}.</p>`;
+  return { cle: [`V${r}`], enonce: s, etapes: [o.calcul, o.cube, o.exact({ aide: `Calcule $‹4/3› * ${num(r ** 3)}$, puis écris $π$.${o.k.d > 1 && o.k.t.includes('‹') ? ' Le résultat est une fraction.' : ''}` }), o.approche({ aide: 'Utilise la touche $π$ de ta calculatrice.' })], seul: [o.exact(), o.approche()], copie: encadrer(o.copie) };
+}
+const BALLES = [['Une balle de golf', 4.3, 1], ['Une balle de tennis', 6.6, 0], ['Une boule de billard', 5.7, 1], ['Un ballon de basket', 24, 0], ['Un ballon de handball', 18, 0], ['Un ballon de volley', 21, 0], ['Une balle de ping-pong', 4, 1], ['Une balle de baseball', 7.4, 0], ['Une orange', 8, 0], ['Une pastèque', 30, 0]];
+function exoVolDiametre(ex) {
+  const [quoi, D, n] = ex ? ['Un pamplemousse', 13, 0] : pick(BALLES), r = fix(D / 2), o = volume(r, 'cm', n), s = o.ex && !ex;
+  const e = o.ex ? [o.exact({ aide: `Calcule $‹4/3› * ${num(r ** 3)}$, puis écris $π$.` })] : [];
+  return { cle: [`V${r}`], enonce: `<p>${quoi} a la forme d’une boule de diamètre $${num(D)}$ cm. Calcule son volume. Donne la valeur arrondie ${RANGS[n]}.</p>`, etapes: [qRayon(D, 'cm', 'de cette boule'), o.calcul, ...e, o.approche({ aide: 'Utilise la touche $π$ de ta calculatrice.' })], seul: [qRayon(D, 'cm', 'de cette boule', { q: 'Quel est le rayon de cette boule ?' }), o.approche()], copie: [`$r = ‹${num(D)}/2› = ${num(r)}$ cm`, ...encadrer(o.copie)] };
+}
+/* Contenance d'une demi-boule */
+function pbDemi(quoi, D) {
+  const r = D / 2, o = volume(r, 'cm', 0, 'de la boule entière'), h = rat(2 * r ** 3, 3), v = V(r) / 2, cm = arrondi(v, 0), L = v / 1000;
+  const qd = p => Qa(`Quel est le volume de la demi-boule, arrondi ${RANGS[0]} ?`, v, 0, { u: 'cm³', pi: true, erreurs: [[2 * v, 'C’est le volume de la boule entière. Il faut le diviser par $2$.'], [8 * v, 'Tu as pris le diamètre au lieu du rayon.']], pourquoi: `La moitié de $${piT(o.k)}$ est $${piT(h)}$, et $${piT(h)} ≈ ${num(cm)}$.`, defaut: 'Calcule le volume de la boule entière, puis divise par $2$.', ...p });
+  const ql = p => Qa(`Quelle est la contenance ${quoi[1]} en litres, arrondie ${RANGS[1]} ?`, L, 1, { u: 'L', pi: true, erreurs: [[2 * L, 'C’est la contenance d’une boule entière. Il faut diviser par $2$.'], [8 * L, 'Tu as pris le diamètre au lieu du rayon.'], [cm, `$1$ L $= 1000$ cm³. Il faut diviser par $1000$.`], [cm / 10, '$1$ L $= 1000$ cm³. Il faut diviser par $1000$.'], [cm / 100, '$1$ L $= 1000$ cm³. Il faut diviser par $1000$.']], pourquoi: `$1$ L $= 1000$ cm³. $‹${num(cm)}/1000› ≈ ${num(arrondi(L, 1))}$.`, defaut: 'Calcule le volume en cm³. Ensuite, utilise $1$ L $= 1000$ cm³.', ...p });
+  return { cle: [`V${r}`, 'demi'], enonce: `<p>${quoi[0]} a la forme d’une demi-boule de diamètre $${D}$ cm. Quelle est sa contenance en litres ? Donne la valeur arrondie ${RANGS[1]}.</p>`,
+    etapes: [qRayon(D, 'cm', 'de cette demi-boule'), o.exact({ aide: `Calcule $‹4/3› * ${num(r)}^3$, puis écris $π$.` }), qd({ aide: 'Divise le volume de la boule entière par $2$.' }), ql({ aide: '$1$ L $= 1$ dm³ $= 1000$ cm³.' })], seul: [qd(), ql()],
+    copie: [`$r = ‹${D}/2› = ${num(r)}$ cm`, 'Volume de la boule entière', ...o.copie.slice(0, 3), 'Volume de la demi-boule', `$‹1/2› * ${o.k.t} * π = ${piT(h)}$ cm³`, `$${piT(h)} ≈ ${num(cm)}$ cm³`, '$1$ L $= 1000$ cm³', `$‹${num(cm)}/1000› ≈ ${num(arrondi(L, 1))}$`, box(`La contenance est environ $${num(arrondi(L, 1))}$ L.`)] };
+}
+/* Masse d'une boule pleine : m grammes par cm³ */
+function pbMasse(quoi, D, m, n = 1) {
+  const r = fix(D / 2), o = volume(r, 'cm', n), g = o.v * m, a = arrondi(o.a * m, 0), b = arrondi(g, 0);
+  const qm = p => Qa(`Quelle est la masse de cette boule, arrondie ${RANGS[0]} ?`, a === b ? g : o.a * m, 0, { u: 'g', aussi: b, pi: true, erreurs: [[o.v / m, 'Tu as divisé. Chaque cm³ a la même masse, donc il faut multiplier.'], [8 * g, 'Tu as pris le diamètre au lieu du rayon.'], [o.v, 'C’est le volume. Il faut encore calculer la masse.']], pourquoi: `$1$ cm³ pèse $${num(m)}$ g. $${num(o.a)} * ${num(m)} ≈ ${num(a)}$.`, defaut: `$1$ cm³ pèse $${num(m)}$ g. Multiplie le volume par $${num(m)}$.`, ...p });
+  return { cle: [`V${r}`, 'masse'], enonce: `<p>${quoi} est pleine et a pour diamètre $${num(D)}$ cm. Dans cette matière, $1$ cm³ pèse $${num(m)}$ g. Calcule le volume de la boule, puis sa masse.</p>`,
+    etapes: [qRayon(D, 'cm', 'de cette boule'), o.calcul, o.approche({ aide: 'Utilise la touche $π$ de ta calculatrice.' }), qm({ aide: `Multiplie le volume par $${num(m)}$.` })], seul: [o.approche(), qm()],
+    copie: [`$r = ‹${num(D)}/2› = ${num(r)}$ cm`, ...o.copie, `$${num(o.a)} * ${num(m)} ≈ ${num(a)}$`, box(`La masse est environ $${num(a)}$ g.`)] };
+}
+/* Nombre de boules dans un récipient de L litres */
+function pbNombre(quoi, D, L) {
+  const r = fix(D / 2), o = volume(r, 'cm', 1), c = L * 1000, n = Math.floor(c / o.v);
+  const qL = Qn(`Convertis $${num(L)}$ L en cm³.`, c, { u: 'cm³', erreurs: [[L * 100, '$1$ L $= 1000$ cm³.'], [L * 10, '$1$ L $= 1000$ cm³.']], aide: '$1$ L $= 1$ dm³ $= 1000$ cm³.', pourquoi: `$1$ L $= 1000$ cm³ et $${num(L)} * 1000 = ${num(c)}$.`, defaut: `Multiplie $${num(L)}$ par $1000$.` });
+  const qn = p => Qn(`Combien de boules entières peut-on faire ${quoi[1]} ?`, n, { erreurs: [[n + 1, 'On ne peut pas terminer la dernière boule. On garde seulement les boules entières.'], [Math.floor(c / o.v / 8), 'Tu as pris le diamètre au lieu du rayon.']], pourquoi: `$‹${num(c)}/${num(o.a)}› ≈ ${num(arrondi(c / o.a, 1))}$. On garde le nombre entier $${n}$.`, defaut: 'Divise le volume total par le volume d’une boule.', ...p });
+  return { cle: [`V${r}`, 'nombre' + L], enonce: `<p>${quoi[0].replace('§', `$${num(L)}$ L`)} On forme des boules de diamètre $${num(D)}$ cm. Calcule le volume d’une boule, puis le nombre de boules entières que l’on peut faire.</p>`,
+    etapes: [qRayon(D, 'cm', 'd’une boule'), o.calcul, o.approche({ aide: 'Utilise la touche $π$ de ta calculatrice.' }), qL, qn({ aide: 'Divise le volume total par le volume d’une boule. Garde un nombre entier.' })], seul: [o.approche(), qn()],
+    copie: [`$r = ‹${num(D)}/2› = ${num(r)}$ cm`, ...o.copie, `$${num(L)}$ L $= ${num(c)}$ cm³`, `$‹${num(c)}/${num(o.a)}› ≈ ${num(arrondi(c / o.a, 1))}$`, box(`On peut faire $${n}$ boules entières.`)] };
+}
+const DEMIS = [['Un bol', 'de ce bol'], ['Un saladier', 'de ce saladier'], ['Une casserole ronde', 'de cette casserole']];
+const MATIERES = [['Une bille en verre', [2, 2.4, 2.8], 2.5], ['Une boule en bois', [8, 9, 10, 12], .7], ['Une boule en caoutchouc', [5, 6, 7], .9], ['Une boule en marbre', [6, 7, 9], 2.7]];
+const BACS = [['Un bac contient § de glace.', 'avec ce bac'], ['Un saladier contient § de pâte.', 'avec cette pâte'], ['Un pot contient § de pâte à modeler.', 'avec cette pâte à modeler']];
+function exoProbleme(ex) {
+  if (ex) return pbDemi(DEMIS[1], 20);
+  return pick([() => { const q = R(0, 2); return pbDemi(DEMIS[q], pick([[12, 13, 14, 15], [22, 26, 28, 30], [18, 22]][q])); }, () => { const [q, l, m] = pick(MATIERES); return pbMasse(q, pick(l), m); }, () => { const i = R(0, 2); return pbNombre(BACS[i], pick([[4.6, 5, 5.4], [4, 4.4, 5], [2.4, 4, 5]][i]), pick([1.5, 2, 2.5])); }])();
+}
+
+/* ---------- 4. Se repérer sur la Terre ---------- */
+function exoCoordonnees(ex) {
+  let la, lo; if (ex) [la, lo] = [20, -40]; else do { la = pick([-40, -20, 20, 40, 60]); lo = pick([-60, -40, -20, 20, 40, 60]); } while (Math.abs(la) === Math.abs(lo));
+  /* Trois autres points, choisis pour les confusions habituelles */
+  const autres = shuffle([[Math.abs(la) === 60 ? la - 20 : -la, lo], [la, -lo], [Math.abs(lo) === 60 && lo < 0 ? -40 : lo, la]].filter(([a, b], i, t) => (a !== la || b !== lo) && t.findIndex(p => p[0] === a && p[1] === b) === i));
+  const cible = autres[0], noms = ex ? ['A', 'B', 'C', 'D'] : shuffle(['A', 'B', 'C', 'D']), pts = [[la, lo], ...autres].map((p, i) => [noms[i], ...p]).sort((p, q) => p[0] < q[0] ? -1 : 1), N = noms[0];
+  const bon = `$${ns(la).replace(' ', '$ ')} et $${eo(lo).replace(' ', '$ ')}`, C = (a, b) => `$${Math.abs(a)}°$ ${a > 0 ? 'Nord' : 'Sud'} et $${Math.abs(b)}°$ ${b > 0 ? 'Est' : 'Ouest'}`;
+  const opts = [C(la, lo), C(-la, lo), C(la, -lo), C(Math.sign(la) * Math.abs(lo), Math.sign(lo) * Math.abs(la))];
+  const qc = Qc(`Quelles sont les coordonnées géographiques du point $${N}$ ?`, opts[0], shuffle(opts), { erreurs: [[opts[1], 'Regarde si le point est au-dessus ou au-dessous de l’équateur.'], [opts[2], 'Regarde si le point est à l’est ou à l’ouest du méridien de Greenwich.'], [opts[3], 'Tu as échangé les deux nombres. La latitude se lit à partir de l’équateur.']], pourquoi: `$${N}$ est au ${la > 0 ? 'nord' : 'sud'} de l’équateur et à l’${lo > 0 ? 'est' : 'ouest'} du méridien de Greenwich.`, defaut: 'La latitude se donne en premier.' });
+  const qp = (o = {}) => Qc(`Quel point a pour coordonnées géographiques ${C(...cible)} ?`, `Le point $${noms[1]}$`, pts.map(p => `Le point $${p[0]}$`), { aide: 'Pars du croisement de l’équateur et du méridien de Greenwich.', pourquoi: `Je vais à l’${cible[1] > 0 ? 'est' : 'ouest'} jusqu’à $${Math.abs(cible[1])}°$, puis je suis le méridien vers le ${cible[0] > 0 ? 'nord' : 'sud'} jusqu’à $${Math.abs(cible[0])}°$.`, defaut: 'Le premier nombre est la latitude. Il se lit à partir de l’équateur.', ...o });
+  const cote = (q, a, l, m) => Qc(q, a, l, { pourquoi: m, aide: 'Regarde les noms écrits autour du globe.', defaut: 'Regarde les noms écrits autour du globe.' });
+  return { cle: [`G${la}|${lo}`, `G${cible.join('|')}`], enonce: `<p>Sur ce globe, les lignes sont tracées tous les $20°$. L’équateur est en rouge. Le méridien de Greenwich est en bleu.</p>${globe(pts)}<p>Donne les coordonnées géographiques du point $${N}$, puis trouve le point de coordonnées ${C(...cible)}.</p>`,
+    etapes: [cote(`Le point $${N}$ est-il au nord ou au sud de l’équateur ?`, la > 0 ? 'Au nord' : 'Au sud', ['Au nord', 'Au sud'], `Le point $${N}$ est ${la > 0 ? 'au-dessus' : 'au-dessous'} de l’équateur.`),
+      Qn(`Quelle est la latitude du point $${N}$, en degrés ?`, Math.abs(la), { u: '°', erreurs: [[Math.abs(lo), 'C’est la longitude. La latitude se lit à partir de l’équateur, sur la ligne bleue.']], aide: 'Suis le parallèle du point jusqu’à la ligne bleue.', pourquoi: `Le parallèle de $${N}$ coupe la ligne bleue à $${Math.abs(la)}°$. La latitude est $${Math.abs(la)}°$ ${la > 0 ? 'Nord' : 'Sud'}.`, defaut: `Il y a $20°$ entre deux lignes. Compte à partir de l’équateur.` }),
+      cote(`Le point $${N}$ est-il à l’est ou à l’ouest du méridien de Greenwich ?`, lo > 0 ? 'À l’est' : 'À l’ouest', ['À l’est', 'À l’ouest'], `Le point $${N}$ est à ${lo > 0 ? 'droite' : 'gauche'} de la ligne bleue.`),
+      Qn(`Quelle est la longitude du point $${N}$, en degrés ?`, Math.abs(lo), { u: '°', erreurs: [[Math.abs(la), 'C’est la latitude. La longitude se lit à partir du méridien de Greenwich, sur la ligne rouge.']], aide: 'Suis le méridien du point jusqu’à l’équateur.', pourquoi: `Le méridien de $${N}$ coupe l’équateur à $${Math.abs(lo)}°$. La longitude est $${Math.abs(lo)}°$ ${lo > 0 ? 'Est' : 'Ouest'}.`, defaut: `Il y a $20°$ entre deux lignes. Compte à partir du méridien de Greenwich.` }), qp()],
+    seul: [qc, qp()], copie: [`Latitude de $${N}$ : $${Math.abs(la)}°$ ${la > 0 ? 'Nord' : 'Sud'}`, `Longitude de $${N}$ : $${Math.abs(lo)}°$ ${lo > 0 ? 'Est' : 'Ouest'}`, box(`$${N}$ a pour coordonnées ${opts[0]}.`), box(`${C(...cible)} : c’est le point $${noms[1]}$.`)] };
+}
+/* Distance entre deux points d'un même méridien. a, b : latitudes ; lo : longitude */
+function trajet(qui, a, b, lo) {
+  const meme = a * b > 0, [g, p] = [Math.abs(a), Math.abs(b)].sort((x, y) => y - x), ang = Math.abs(a - b), km = 40000 * ang / 360, op = meme ? `${g} - ${p}` : `${Math.abs(a)} + ${Math.abs(b)}`;
+  const C = l => `$${Math.abs(l)}°$ ${l > 0 ? 'Nord' : 'Sud'}`, OPT = [`On soustrait les deux latitudes.`, `On ajoute les deux latitudes.`];
+  const qa = o => Qn('Quel est l’angle entre les rayons $[OA]$ et $[OB]$, en degrés ?', ang, { u: '°', erreurs: [[meme ? g + p : g - p, meme ? 'Les deux points sont du même côté de l’équateur. Il faut soustraire.' : 'Les deux points sont de part et d’autre de l’équateur. Il faut ajouter.']], pourquoi: `$${op} = ${ang}$.`, defaut: 'Regarde la figure. L’angle se lit à partir de l’équateur.', ...o });
+  const qk = o => Qn('Quelle est la distance parcourue ?', km, { u: 'km', erreurs: [[40000 / ang, 'Tu as divisé par l’angle. Un tour complet mesure $360°$.'], [40000 * (meme ? g + p : g - p) / 360, 'Vérifie l’angle entre les deux rayons.'], [20000 * ang / 360, 'Le tour complet mesure $40000$ km pour $360°$.'], [40000 * ang / 180, 'Un tour complet mesure $360°$, et non $180°$.']], pourquoi: `$‹40000 * ${ang}/360› = ${num(km)}$.`, defaut: `$360°$ correspondent à $40000$ km. Combien de kilomètres pour $${ang}°$ ?`, ...o });
+  return { ang, km, qa, qk, cle: [`L${a}|${b}`], enonce: `<p>${qui} part du point $A$ et suit un méridien jusqu’au point $B$. Les deux points ont pour longitude $${Math.abs(lo)}°$ ${lo > 0 ? 'Est' : 'Ouest'}. La latitude de $A$ est ${C(a)}. La latitude de $B$ est ${C(b)}. Le tour de la Terre en suivant un méridien mesure environ $40000$ km.</p>${figMeridien(a, b)}<p>Calcule la distance parcourue.</p>`,
+    etapes: [Qc('Comment calculer l’angle entre les rayons $[OA]$ et $[OB]$ ?', OPT[meme ? 0 : 1], OPT, { aide: 'Les deux points sont-ils du même côté de l’équateur ?', pourquoi: meme ? 'Les deux points sont du même côté de l’équateur.' : 'Un point est au nord et l’autre est au sud. L’équateur est entre les deux.', defaut: 'Regarde la figure. Les angles sont mesurés à partir de l’équateur.' }), qa({ aide: `Calcule $${op}$.` }), qk({ aide: `La distance est proportionnelle à l’angle.${tableau('Angle (en degrés)', [360, ang], 'Distance (en km)', [40000, '?'])}Calcule $‹40000 * ${ang}/360›$.` })],
+    seul: [qa(), qk()], copie: [`Angle : $${op} = ${ang}°$`, 'La distance est proportionnelle à l’angle.', tableau('Angle (en degrés)', [360, ang], 'Distance (en km)', [40000, '?']), `$‹40000 * ${ang}/360› = ${num(km)}$`, box(`La distance est environ $${num(km)}$ km.`)] };
+}
+function exoDistance(ex) {
+  if (ex) return trajet('Un avion', 36, -18, 20);
+  const bateau = chance(.4), L = bateau ? [36, 27, 18, -18, -27, -36] : [54, 45, 36, 27, 18, -18, -27, -36, -45];
+  let a, b; do [a, b] = [pick(L), pick(L)]; while (Math.abs(a - b) < 18 || Math.abs(a - b) > 90 || Math.abs(a) === Math.abs(b) || a * b > 0 && Math.abs(a - b) < 27);
+  return trajet(bateau ? 'Un bateau' : 'Un avion', a, b, bateau ? -30 : pick([-60, -40, 20, 30, 50, 80, 100]));
+}
+
+/* =====================================================================
+   4. LES QUATRE PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'sph', onglet: 'Sphère et boule', titre: 'Reconnaître une sphère et une boule', desc: 'Distinguer la sphère et la boule, utiliser le rayon et le diamètre.',
+    retenir: 'La sphère est la surface. La boule est pleine. Pour placer un point, je compare sa distance au centre avec le rayon.',
+    niveaux: ['Placer un point', 'Lire une figure'], gen: (n, ex) => [exoPosition, exoFigure][n - 1](ex),
+    cours: () => cadre('Définitions', '<p>$O$ est un point et $r$ est un nombre positif.</p><ul><li>La sphère de centre $O$ et de rayon $r$ est l’ensemble des points situés à la distance $r$ du point $O$.</li><li>La boule de centre $O$ et de rayon $r$ est l’ensemble des points situés à une distance du point $O$ inférieure ou égale à $r$.</li></ul>') +
+      '<p>La sphère est une surface, comme une bulle de savon. La boule est un solide plein, comme une bille.</p>' + figSphere() +
+      '<p>Sur cette figure, $[OC]$ est un rayon et $[AB]$ est un diamètre. Un cercle qui a le même centre et le même rayon que la sphère s’appelle un grand cercle.</p>' +
+      '<p>Une sphère de centre $O$ a pour diamètre $8$ cm. On sait que $OE = 4$ cm, $OF = 3,1$ cm et $OG = 5$ cm. Où sont les points $E$, $F$ et $G$ ?</p>' +
+      seyes('Exemple', ['Rayon : $‹8/2› = 4$ cm', '$OE = 4$ cm, donc $E$ est sur la sphère.', '$OF < 4$ cm, donc $F$ est dans la boule, mais pas sur la sphère.', '$OG > 4$ cm, donc $G$ n’est pas dans la boule.']) },
+  { id: 'sec', onglet: 'Section par un plan', titre: 'Couper une sphère par un plan', desc: 'Reconnaître la section, calculer son rayon avec le théorème de Pythagore.',
+    retenir: 'La section d’une sphère par un plan est un cercle. Le triangle $OHM$ est rectangle en $H$ et son hypoténuse $[OM]$ est un rayon de la sphère.',
+    niveaux: ['Reconnaître la section', 'Calculer le rayon', 'Aquarium'], gen: (n, ex) => [exoNature, exoSection, exoAquarium][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Quand un plan coupe une sphère, la section est un cercle. Quand un plan coupe une boule, la section est un disque.</p>') + figSection(.55) +
+      '<p>$O$ est le centre de la sphère, $H$ est le centre de la section et $M$ est un point de ce cercle. La droite $(OH)$ est perpendiculaire au plan. Le triangle $OHM$ est donc rectangle en $H$.</p>' +
+      cadre('Position du plan', '<p>$OH$ est la distance entre le centre et le plan. On la compare avec le rayon $r$ de la sphère.</p><ul><li>Si $OH = 0$, le plan passe par le centre. La section est un grand cercle.</li><li>Si $OH < r$, la section est un cercle.</li><li>Si $OH = r$, le plan touche la sphère en un seul point.</li><li>Si $OH > r$, le plan ne coupe pas la sphère.</li></ul>') +
+      '<p>Une sphère de centre $O$ a pour rayon $5$ cm. Un plan la coupe à $3$ cm du centre. Calculer le rayon $HM$ de la section.</p>' + seyes('Exemple', ['$[OM]$ est un rayon, donc $OM = 5$ cm.', ...pythagore(5, 'HM', 'OH', 3, 'cm').copie]) +
+      attention('Le rayon de la section est plus petit que le rayon de la sphère, sauf quand le plan passe par le centre.') },
+  { id: 'vol', onglet: 'Volume', titre: 'Calculer le volume d’une boule', desc: 'Utiliser la formule avec le rayon ou le diamètre, résoudre des problèmes.',
+    retenir: 'Le volume d’une boule de rayon $r$ est $‹4/3› * π * r^3$. Je calcule d’abord le rayon.',
+    niveaux: ['Avec le rayon', 'Avec le diamètre', 'Problèmes'], gen: (n, ex) => [exoVolRayon, exoVolDiametre, exoProbleme][n - 1](ex),
+    cours: () => cadre('Formule', '<p>Le volume $V$ d’une boule de rayon $r$ est</p><p>$V = ‹4/3› * π * r^3$</p><p>On rappelle que $r^3 = r * r * r$.</p>') +
+      '<p>Une boule a pour rayon $3$ cm. Calculer la valeur exacte de son volume, puis la valeur arrondie au dixième.</p>' + seyes('Exemple 1', encadrer(volume(3, 'cm', 1).copie)) +
+      attention('Dans la formule, $r$ est le rayon. Si l’énoncé donne le diamètre, je commence par le diviser par $2$.') +
+      '<p>Un ballon a pour diamètre $20$ cm. Calculer son volume, arrondi à l’unité.</p>' + seyes('Exemple 2', ['$r = ‹20/2› = 10$ cm', ...encadrer(volume(10, 'cm', 0).copie)]) +
+      cadre('À la calculatrice', '<p>Je tape $4 ÷ 3 * π * 10^3$. J’utilise la touche $π$, et non $3,14$. La touche $x^3$ donne le cube.</p>') +
+      cadre('Unités', '<p>$1$ dm³ $= 1000$ cm³ et $1$ L $= 1$ dm³. Donc $1$ L $= 1000$ cm³.</p>') +
+      '<p>Le ballon de l’exemple 2 a un volume d’environ $4189$ cm³. Convertir ce volume en litres.</p>' + seyes('Exemple 3', ['$1$ L $= 1000$ cm³', '$‹4189/1000› = 4,189$', box('Le volume est environ $4,2$ L.')]) },
+  { id: 'geo', onglet: 'Latitude et longitude', titre: 'Se repérer sur la Terre', desc: 'Lire une latitude et une longitude, calculer une distance le long d’un méridien.',
+    retenir: 'La latitude se mesure à partir de l’équateur, vers le nord ou vers le sud. La longitude se mesure à partir du méridien de Greenwich, vers l’est ou vers l’ouest.',
+    niveaux: ['Lire des coordonnées', 'Calculer une distance'], gen: (n, ex) => [exoCoordonnees, exoDistance][n - 1](ex),
+    cours: () => '<p>On considère que la Terre a la forme d’une boule.</p>' + cadre('Vocabulaire', '<ul><li>L’équateur est un grand cercle. Il est à la même distance des deux pôles.</li><li>Les parallèles sont les cercles situés dans des plans parallèles au plan de l’équateur.</li><li>Les méridiens sont des demi-cercles qui vont du pôle Nord au pôle Sud. Le méridien de Greenwich est celui qui porte le nombre $0°$.</li></ul>') +
+      cadre('Coordonnées géographiques', '<p>On repère un point avec deux angles.</p><ul><li>La latitude va de $0°$ à $90°$, vers le nord ou vers le sud. Elle est égale à $0°$ sur l’équateur.</li><li>La longitude va de $0°$ à $180°$, vers l’est ou vers l’ouest. Elle est égale à $0°$ sur le méridien de Greenwich.</li></ul><p>On donne la latitude en premier.</p>') +
+      globe([['A', 40, 20], ['B', -20, -60]]) + seyes('Exemple 1', ['$A$ a pour coordonnées $40°$ Nord et $20°$ Est.', '$B$ a pour coordonnées $20°$ Sud et $60°$ Ouest.']) +
+      cadre('Distance le long d’un méridien', `${liste(['Je calcule l’angle entre les deux rayons. Si les points sont du même côté de l’équateur, je soustrais les latitudes. Sinon, je les ajoute.', 'La distance est proportionnelle à l’angle. Un tour complet mesure $360°$ et environ $40000$ km.'])}`) +
+      '<p>Les points $A$ et $B$ sont sur le même méridien. La latitude de $A$ est $63°$ Nord. La latitude de $B$ est $18°$ Nord. Calculer la distance entre $A$ et $B$ le long du méridien.</p>' + figMeridien(63, 18) + seyes('Exemple 2', trajet('', 63, 18, 20).copie) }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VF = ['Vrai', 'Faux'];
+const C4 = ['$60°$ Nord et $40°$ Ouest', '$40°$ Nord et $60°$ Ouest', '$60°$ Nord et $40°$ Est', '$60°$ Sud et $40°$ Ouest'];
+const DS = {
+  A: [
+    { titre: 'Sphère et boule', intro: '<p>On considère une sphère de centre $O$ et de diamètre $17$ cm.</p>', qs: [
+      pt(1, Qn('Calcule le rayon de cette sphère.', 8.5, { u: 'cm' }), [box('$r = ‹17/2› = 8,5$ cm')]),
+      pt(1, Qc('On sait que $OA = 8,5$ cm. Où est le point $A$ ?', POS[0], POS), ['$OA = 8,5$ cm et $r = 8,5$ cm', box('$A$ est sur la sphère.')]),
+      pt(1, Qc('On sait que $OB = 9,2$ cm. Où est le point $B$ ?', POS[2], POS), ['$OB = 9,2$ cm et $9,2 > 8,5$', box('$B$ n’est pas dans la boule.')]),
+      pt(1, Qc('Le point $O$ est-il sur la sphère ? Justifie ta réponse sur ta feuille.', 'Non', ['Oui', 'Non']), ['La distance entre $O$ et le centre est $0$ cm. Elle n’est pas égale au rayon.', box('$O$ n’est pas sur la sphère.')])] },
+    { titre: 'Une section', intro: `<p>Un plan coupe une sphère de centre $O$ et de rayon $6,5$ cm. $H$ est le centre de la section et $M$ est un point de cette section. On sait que $OH = 2,5$ cm.</p>${figSection(2.5 / 6.5)}`, qs: [
+      pt(1, Qc('Quelle est la nature de la section ?', 'Un cercle', ['Un point', 'Un disque', 'Un cercle', 'Une sphère'], { erreurs: [] }), [box('La section d’une sphère par un plan est un cercle.')]),
+      pt(1, Qn('Combien mesure $[OM]$ ?', 6.5, { u: 'cm' }), ['$[OM]$ est un rayon de la sphère.', box('$OM = 6,5$ cm')]),
+      pt(3, Qn('Calcule le rayon $HM$ de la section.', 6, { u: 'cm' }), pythagore(6.5, 'HM', 'OH', 2.5, 'cm').copie)] },
+    { titre: 'Le saladier', intro: '<p>Un saladier a la forme d’une demi-boule de diamètre $24$ cm.</p>', qs: [
+      pt(3, Qp('Calcule la valeur exacte du volume de la boule entière. Garde $π$ dans ta réponse.', kV(12), { u: 'cm³' }), ['$r = ‹24/2› = 12$ cm', ...encadrer(volume(12, 'cm', 0).copie.slice(0, 3))]),
+      pt(2, Qa('Quelle est la contenance du saladier en litres ? Donne la valeur arrondie au dixième.', V(12) / 2000, 1, { u: 'L', pi: true }), ['$‹2304π/2› = 1152π$ cm³', '$1152π ≈ 3619$ cm³', '$1$ L $= 1000$ cm³', '$‹3619/1000› ≈ 3,6$', box('La contenance est environ $3,6$ L.')])] },
+    { titre: 'Sur la Terre', intro: `<p>Sur ce globe, les lignes sont tracées tous les $20°$.</p>${globe([['A', 60, -40], ['B', 40, -60], ['C', -40, 20], ['D', 20, -40]])}`, qs: [
+      pt(2, Qc('Donne les coordonnées géographiques du point $C$.', '$40°$ Sud et $20°$ Est', ['$20°$ Sud et $40°$ Est', '$40°$ Nord et $20°$ Est', '$40°$ Sud et $20°$ Est', '$40°$ Sud et $20°$ Ouest']), ['$C$ est au sud de l’équateur et à l’est du méridien de Greenwich.', box('$C$ a pour coordonnées $40°$ Sud et $20°$ Est.')]),
+      pt(1, Qc(`Quel point a pour coordonnées géographiques ${C4[0]} ?`, 'Le point $A$', ['Le point $A$', 'Le point $B$', 'Le point $C$', 'Le point $D$']), [box('C’est le point $A$.')]),
+      pt(3, Qn('Un bateau suit un méridien. Il part d’un point de latitude $27°$ Nord et arrive à un point de latitude $9°$ Sud. Le tour de la Terre en suivant un méridien mesure environ $40000$ km. Calcule la distance parcourue.', 4000, { u: 'km' }), trajet('', 27, -9, -30).copie)] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux', intro: '<p>Pour chaque affirmation, écris si elle est vraie ou fausse. Justifie ta réponse sur ta feuille.</p>', qs: [
+      pt(1, Qc('Une sphère de centre $O$ a pour diamètre $22$ cm. Si $OA = 11$ cm, alors le point $A$ est sur cette sphère.', 'Vrai', VF), ['$r = ‹22/2› = 11$ cm, donc $OA = r$.', box('L’affirmation est vraie.')]),
+      pt(1, Qc('Une sphère a pour diamètre $13$ cm. Un plan situé à $7$ cm du centre coupe cette sphère.', 'Faux', VF), ['$r = ‹13/2› = 6,5$ cm et $7 > 6,5$', box('L’affirmation est fausse.')]),
+      pt(1, Qc('Le volume d’une boule de rayon $6$ cm est égal à $288π$ cm³.', 'Vrai', VF), ['$V = ‹4/3› * π * 6^3 = ‹4/3› * π * 216 = 288π$ cm³', box('L’affirmation est vraie.')]),
+      pt(1, Qc('Un point de l’équateur a pour latitude $90°$ Nord.', 'Faux', VF), ['Un point de l’équateur a pour latitude $0°$.', box('L’affirmation est fausse.')])] },
+    { titre: 'L’aquarium', intro: `<p>Un aquarium a la forme d’une sphère de centre $O$ et de rayon $17$ cm. La surface de l’eau est un disque de centre $H$ et de rayon $HM = 15$ cm. Elle est plus haut que le centre $O$.</p>${figEau(8 / 17, 1)}`, qs: [
+      pt(3, Qn('Calcule $OH$.', 8, { u: 'cm' }), ['$[OM]$ est un rayon, donc $OM = 17$ cm.', ...pythagore(17, 'OH', 'HM', 15, 'cm').copie]),
+      pt(2, Qn('Quelle est la hauteur d’eau dans l’aquarium ?', 25, { u: 'cm' }), ['$17 + 8 = 25$', box('La hauteur d’eau est $25$ cm.')])] },
+    { titre: 'Les billes en acier', intro: '<p>Une bille en acier a la forme d’une boule pleine de diamètre $3$ cm. Une masse de $7,8$ g correspond à $1$ cm³ d’acier.</p>', qs: [
+      pt(2, Qp('Calcule la valeur exacte du volume d’une bille. Garde $π$ dans ta réponse.', kV(1.5), { u: 'cm³' }), ['$r = ‹3/2› = 1,5$ cm', ...encadrer(volume(1.5, 'cm', 1).copie.slice(0, 3))]),
+      pt(1, Qa('Donne la valeur de ce volume arrondie au dixième.', V(1.5), 1, { u: 'cm³', pi: true }), [box('$V ≈ 14,1$ cm³')]),
+      pt(1, Qa('Quelle est la masse d’une bille, arrondie à l’unité ?', V(1.5) * 7.8, 0, { u: 'g' }), ['$14,1 * 7,8 ≈ 110$', box('La masse d’une bille est environ $110$ g.')]),
+      pt(2, Qn('On dispose de $5$ kg d’acier. Combien de billes entières peut-on fabriquer ?', 45), ['$5$ kg $= 5000$ g', '$‹5000/110› ≈ 45,5$', box('On peut fabriquer $45$ billes entières.')])] },
+    { titre: 'Le voyage en avion', intro: `<p>Un avion suit un méridien. Il part du point $A$ de latitude $54°$ Nord et arrive au point $B$ de latitude $27°$ Sud. Le tour de la Terre en suivant un méridien mesure environ $40000$ km.</p>${figMeridien(54, -27)}`, qs: [
+      pt(1, Qn('Quel est l’angle entre les rayons $[OA]$ et $[OB]$, en degrés ?', 81, { u: '°' }), [box('$54 + 27 = 81°$')]),
+      pt(2, Qn('Calcule la distance parcourue.', 9000, { u: 'km' }), trajet('', 54, -27, 20).copie.slice(1)),
+      pt(2, Qn('L’avion parcourt $900$ km en $1$ heure. Combien d’heures dure le voyage ?', 10, { u: 'h' }), ['$‹9000/900› = 10$', box('Le voyage dure $10$ h.')])] }
+  ]
+};
+/* Nombres réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set(['P8.5', 'P11', 'S6.5|2.5', 'S17|8', 'N6.5|7', 'V12', 'V6', 'V1.5', 'G-40|20', 'G60|-40', 'L27|-9', 'L54|-27']);
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe spheres-)
+   ===================================================================== */
+const PREFIXE = 'spheres-', CODE = 'SP3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, valeur exacte avec π (avec petites touches), ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: t.type === 'pi' ? 'Nombre avec π' : 'Nombre' });
+  if (t.type === 'nombre') i.inputMode = 'decimal';
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom + (t.u ? `, en ${t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  const touches = dom('div', 'touches');
+  if (t.type === 'pi') for (const c of ['π', '/']) {
+    const b = bouton(c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, '');
+    b.setAttribute('aria-label', c === 'π' ? 'Écrire pi' : 'Écrire une barre de fraction'); touches.append(b);
+  }
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.' + (o.seul.some(t => t.type === 'pi') ? ' Utilise les touches $π$ et / pour écrire une valeur exacte.' : '')));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', phrase(reponse(t))), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Sphères et boules · Sujet ${s}</h2><p><b>40 minutes · Calculatrice autorisée · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Pour écrire une valeur exacte, utilise la touche $π$.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['calculé le rayon quand l’énoncé donne le diamètre', 'écrit le théorème de Pythagore avec la bonne hypoténuse', 'écrit la formule du volume avant de remplacer $r$', 'arrondi comme l’énoncé le demande', 'répondu aux problèmes par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 40 minutes, avec la calculatrice et une correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

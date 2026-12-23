@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 17 : Grandeurs composées – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+.temps{width:4.2em}
+.unite{font-family:var(--maths);font-size:1.1rem}
+.prop td{text-align:center;min-width:56px}
+.seyes .prop{margin:16px 0;font-size:1rem}
+blockquote p{margin:.2em 0}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+.seyes){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-exo{margin-top:8pt;line-height:1.3}
+  .ds-exo .ds-question{margin:5pt 0}
+  .ds-exo p{margin:5pt 0}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 17 : Grandeurs composées</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const dixieme = n => Math.round(n * 10) / 10;
+/* Vrai si n s'écrit avec au plus d chiffres après la virgule */
+const court = (n, d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6;
+const entre = ([a, b, pas = 1]) => fix(a + pas * R(0, Math.floor((b - a) / pas + 1e-9)));
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction   * → ×   - → −   lettres seules en italique   [[…]] en rouge */
+function maths(s) {
+  const f = t => t.replace(/\*/g, '×').replace(/-/g, '−').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(?<![\p{L}&])[a-zA-Z](?![\p{L};])/gu, '<i>$&</i>').replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.length < 34 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|<\/span>) (?=(?:km|kg|kWh|kW|W|mg|mm|cm|dm|mL|cL|Mo|ha|hab|m|min|g|h|s|t|L|€)(?![\p{L}’]))/gu, '\u00a0').replace(/(?<=\u00a0h) (?=<span|\d)/g, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\p{L}+-(?:t-)?(?:on|ils?|elles?)(?!\p{L})/gu, '<span style="white-space:nowrap">$&</span>');
+
+/* Nombres à la française : virgule, espace entre les classes. */
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',').replace(/^\d{4,}/, c => c.replace(/\B(?=(\d{3})+$)/g, '\u202f'));
+const eur = n => Number.isInteger(fix(n)) ? num(n) : num(Math.floor(fix(n))) + fix(n).toFixed(2).slice(-3).replace('.', ',');
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+/* Quantité avec son unité, durée (en minutes) */
+const qte = (n, u) => `$${u === '€' ? eur(n) : num(n)}$ ${u}`;
+const duree = t => [[Math.floor(t / 60), 'h'], [t % 60, 'min']].filter(p => p[0]).map(p => qte(...p)).join(' ');
+
+/* ---------- Tableau de proportionnalité et règle de 3 : une des quatre cases contient « x » ----------
+   Quand un des nombres est 1, le calcul est écrit sans ce 1. */
+const tableau = (l1, a, l2, b) => `<div class="defile"><table class="prop">${[[l1, a], [l2, b]].map(([l, t]) => `<tr><th>${l}</th>${t.map(v => `<td>$${num(v)}$</td>`).join('')}</tr>`).join('')}</table></div>`;
+const calcul = (u, v, w) => { const h = [u, v].filter(n => n !== 1).map(num).join(' * ') || '1'; return w === 1 ? `$${h}$` : `$‹${h}/${num(w)}›$`; };
+function regle(l1, a, l2, b) {
+  const g = [...a, ...b], i = g.indexOf('x'), diag = g[3 - i], [p, q] = [0, 1, 2, 3].filter(k => k !== i && k !== 3 - i).map(k => g[k]);
+  const bon = calcul(p, q, diag), x = fix(p * q / diag), tab = tableau(l1, a, l2, b);
+  return { tab, x, bon,
+    etape: Qc('Quel calcul donne $x$ avec la règle de 3 ?', bon, shuffle([bon, calcul(p, diag, q), calcul(diag, q, p)]), { aide: 'On multiplie les deux nombres voisins de $x$, puis on divise par le nombre en diagonale.', pourquoi: `Les voisins de $x$ sont $${num(p)}$ et $${num(q)}$. Le nombre en diagonale est $${num(diag)}$.${[p, q, diag].includes(1) ? ' Multiplier ou diviser par 1 ne change rien, donc on n’écrit pas le 1.' : ''}`, defaut: 'Repère les deux voisins de $x$, puis le nombre en diagonale.' }),
+    copie: [tab, `$x = ${bon.slice(1)}`, box(`$x = ${num(x)}$`)], egal: `${bon.slice(0, -1)} = ${num(x)}$` };
+}
+
+/* =====================================================================
+   2. VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, u, brut, aide, pourquoi, erreurs, defaut, options }
+   type « nombre », « choix » ou « temps » (deux cases, heures et minutes ; a est donné en minutes).
+   u : unité affichée à côté du champ. brut : valeur exacte quand a est arrondi au dixième.
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (réponse illisible, l'essai ne compte pas). */
+const autres = (l, a) => (l || []).filter(e => e[1] && Math.abs(e[0] - a) > 1e-9);
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o, erreurs: autres(o.erreurs, a) });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options: [...new Set(options)], ...o });
+const Qt = (q, a, o = {}) => ({ type: 'temps', q, a: fix(a), us: ['h', 'min'], ...o, erreurs: autres(o.erreurs, a) });
+
+const NOMS = { litre: 'l', minute: 'min', heure: 'h', seconde: 's', gramme: 'g', euro: '€', kilogramme: 'kg', kilo: 'kg', page: 'pages', mn: 'min', habitant: 'hab' };
+const unite = u => { u = u.toLowerCase().replace(/[\s.]/g, '').replace(/m3/g, 'm³').replace(/m2/g, 'm²').replace(/par/g, '/'); return u.split('/').map(p => NOMS[p] || NOMS[p.replace(/s$/, '')] || p).join('/'); };
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = n => { const e = (t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9); return { etat: 'faux', msg: e && e[1] || t.defaut || 'Ce n’est pas la bonne réponse.' }; };
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux();
+  if (t.type === 'temps') {
+    const [g, p] = s.split(';').map(c => c.trim());
+    if (!g || !p) return { etat: 'avis', msg: 'Remplis les deux cases. Écris 0 si c’est nécessaire.' };
+    if (!/^\d+$/.test(g) || !/^\d+$/.test(p)) return { etat: 'avis', msg: 'Écris un nombre entier dans chaque case.' };
+    if (+p >= 60) return { etat: 'avis', msg: 'Il y a trop de minutes. Le nombre de la deuxième case doit être plus petit que 60.' };
+    const n = 60 * g + +p;
+    return n === t.a ? { etat: 'juste' } : faux(n);
+  }
+  const m = /^([\d\s.,]*\d)\s*([a-zé€][^]*)$/i.exec(s);
+  if (m) {
+    if (!t.u || unite(m[2]) !== unite(t.u)) return { etat: 'avis', msg: `L’unité attendue est écrite à côté de la case${t.u ? ` (${t.u})` : ''}. Écris seulement un nombre.` };
+    s = m[1];
+  }
+  const n = s.replace(/\s/g, '').replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre. Utilise la virgule pour un nombre décimal.' };
+  if (Math.abs(n - t.a) < 1e-9) return { etat: 'juste' };
+  if (t.brut !== undefined && Math.abs(t.brut - t.a) > 1e-9 && Math.abs(n - t.brut) < .06) return { etat: 'avis', msg: 'Tu es très proche. Vérifie l’arrondi au dixième.' };
+  return faux(+n);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'temps' ? duree(t.a) : t.u ? qte(t.a, t.u) : `$${num(t.a)}$`;
+
+/* =====================================================================
+   3. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { enonce, etapes, seul, copie } :
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+/* Réunit deux petites questions indépendantes en un exercice */
+const deux = l => ({
+  enonce: `<p>Réponds à ces deux questions.</p><ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.map(i => i.fin), copie: l.flatMap(i => i.copie)
+});
+
+/* ---------- 1. Unités ---------- */
+/* k : 1 grande unité = k petites unités */
+const LONGUEURS = [['km', 'm', 1000], ['m', 'cm', 100], ['m', 'mm', 1000]];
+const MASSES = [['kg', 'g', 1000], ['t', 'kg', 1000], ['g', 'mg', 1000]];
+const VOLUMES = [['m³', 'L', 1000], ['L', 'mL', 1000], ['L', 'cm³', 1000], ['m³', 'dm³', 1000], ['dm³', 'cm³', 1000], ['L', 'cL', 100]];
+function conversion(n, [G, P, k], vers) {
+  const [a, b] = vers === P ? [G, P] : [P, G], fois = vers === P, res = fix(fois ? n * k : n / k), q = `Convertis ${qte(n, a)} en ${b}.`, fait = `1 ${G} = ${num(k)} ${P}`;
+  const ops = [`Je multiplie par ${num(k)}.`, `Je divise par ${num(k)}.`], bon = ops[fois ? 0 : 1], l = fois ? `$${num(n)} * ${num(k)} = ${num(res)}$` : `$‹${num(n)}/${num(k)}› = ${num(res)}$`;
+  const o = { u: b, erreurs: [[fix(fois ? n / k : n * k), fois ? `Il faut plus de ${P} que de ${G}. Le résultat doit être plus grand.` : `Il faut moins de ${G} que de ${P}. Le résultat doit être plus petit.`], [fix(res * 10), 'Compte à nouveau les zéros.'], [fix(res / 10), 'Compte à nouveau les zéros.']], pourquoi: `${fait}, donc ${l}.`, defaut: `Utilise l’égalité ${fait}.` };
+  const doubles = { 'L cm³': ' En effet, 1 L = 1 dm³ et 1 dm³ = 1 000 cm³.', 'm³ L': ' En effet, 1 m³ = 1 000 dm³ et 1 dm³ = 1 L.' }[G + ' ' + P] || '';
+  return { q, fin: Qn(q, res, o), copie: [l, box(`${qte(n, a)} $= ${num(res)}$ ${b}`)],
+    etapes: [Qc(`Comment passe-t-on des ${a} aux ${b} ?`, bon, [...ops, 'Le nombre ne change pas.'], { aide: `${fait}.`, pourquoi: `${fait}.${doubles} ${fois ? 'L’unité devient plus petite, donc le nombre devient plus grand.' : 'L’unité devient plus grande, donc le nombre devient plus petit.'}`, defaut: `Utilise l’égalité ${fait}.` }), Qn(q, res, { ...o, aide: 'Fais ce calcul.' })] };
+}
+function tirerConversion(liste) {
+  const u = pick(liste), k = u[2], versPetite = chance(.5);
+  let n; do n = versPetite ? pick([R(12, 99) / 10, R(105, 990) / 100, R(12, 95) / 100]) : R(12, 480) * k / 100; while (!versPetite && n % k === 0);
+  return conversion(n, u, versPetite ? u[1] : u[0]);
+}
+const exoLongueurs = ex => deux(ex ? [conversion(4.7, MASSES[0], 'g'), conversion(830, LONGUEURS[0], 'km')] : shuffle([tirerConversion(LONGUEURS), tirerConversion(MASSES)]));
+function exoVolumes(ex) {
+  if (ex) return deux([conversion(2.9, VOLUMES[0], 'L'), conversion(640, VOLUMES[2], 'L')]);
+  const [a, b] = shuffle(VOLUMES); return deux([tirerConversion([a]), tirerConversion([b])]);
+}
+function versHeures(t) {
+  const h = Math.floor(t / 60), m = t % 60, v = fix(t / 60), q = `Convertis ${duree(t)} en heures. Donne une écriture décimale.`, l = `$‹${m}/60› = ${num(m / 60)}$`;
+  const o = { u: 'h', erreurs: [[fix(h + m / 100), `$${m}$ min, ce n’est pas $${num(m / 100)}$ h. Il faut diviser $${m}$ par 60.`], [fix(m / 60), h ? 'Il reste à ajouter les heures entières.' : '']], pourquoi: `$${h} + ${num(m / 60)} = ${num(v)}$.`, defaut: `Divise $${m}$ par 60, puis ajoute les heures entières.` };
+  return { q, fin: Qn(q, v, { ...o, pourquoi: `${l} et ${o.pourquoi}` }), copie: [l, box(`${duree(t)} $= ${num(v)}$ h`)],
+    etapes: [Qn(`Convertis $${m}$ min en heures.`, m / 60, { u: 'h', erreurs: [[m / 100, 'Une heure dure 60 min, et non 100 min. Divise par 60.']], aide: 'Une heure dure 60 min. Divise par 60.', pourquoi: l + '.', defaut: 'Divise par 60.' }), Qn(q, v, { ...o, aide: 'Ajoute ce résultat aux heures entières.' })] };
+}
+function depuisHeures(t) {
+  const h = Math.floor(t / 60), m = t % 60, v = fix(t / 60), p = fix(m / 60), q = `Convertis $${num(v)}$ h en heures et minutes.`, l = `$${num(p)} * 60 = ${m}$`, naif = Number(String(p).slice(2));
+  const o = { erreurs: [[60 * h + naif, `$${num(p)}$ h, ce n’est pas $${naif}$ min. Il faut multiplier $${num(p)}$ par 60.`]], pourquoi: `${l}, donc $${num(v)}$ h $=$ ${duree(t)}.`, defaut: `Multiplie $${num(p)}$ par 60 pour trouver les minutes.` };
+  return { q, fin: Qt(q, t, o), copie: [`$${num(v)} = ${h} + ${num(p)}$`, l, box(`$${num(v)}$ h $=$ ${duree(t)}`)],
+    etapes: [Qn(`On écrit $${num(v)} = ${h} + ${num(p)}$. Combien de minutes y a-t-il dans $${num(p)}$ h ?`, m, { u: 'min', erreurs: [[naif, 'Une heure ne dure pas 100 min. Il faut multiplier par 60.']], aide: 'Une heure dure 60 min. Multiplie par 60.', pourquoi: l + '.', defaut: 'Multiplie par 60.' }), Qt(q, t, { ...o, aide: 'Écris les heures entières, puis les minutes que tu viens de calculer.' })] };
+}
+const exoDurees = ex => deux(ex ? [versHeures(156), depuisHeures(135)] : [versHeures(60 * R(1, 4) + pick([15, 45, 6 * R(1, 9)])), depuisHeures(60 * R(1, 5) + pick([15, 45, 6 * R(1, 9)]))]);
+
+/* ---------- Une grandeur quotient : trois exercices avec le même texte ----------
+   g : { nom, u, uA, uB, lA, lB, nA, nB, loi, a, b, q }   avec q = a / b
+     nom   nom de la grandeur (« le débit »), u son unité, uA et uB les deux unités
+     lA lB titres des lignes du tableau, nA nB noms des deux quantités
+     sens  phrase « 1 min → tant de litres » écrite à partir d'un nombre
+   cherche : « q », « a » ou « b »   dit : énoncé   q : question   conclure : phrase de réponse */
+function quotient(g, cherche, dit, question, conclure) {
+  const { a, b, q } = g, enonce = `<p>${dit} ${question}</p>`, lu = `La barre de « ${g.u} » se lit « par ». `;
+  if (cherche === 'q') {
+    const bon = `$‹${num(a)}/${num(b)}›$`, l = `${bon.slice(0, -1)} = ${num(q)}$`;
+    const fin = o => Qn(question, q, { u: g.u, erreurs: [[fix(a * b), 'Il faut diviser, et non multiplier. La barre de l’unité indique une division.'], [fix(b / a), 'Les deux nombres sont inversés. Lis l’unité dans l’ordre.'], [dixieme(b / a), 'Les deux nombres sont inversés. Lis l’unité dans l’ordre.'], [a, `On cherche la valeur pour 1 ${g.uB}.`]], pourquoi: l + '.', defaut: `Divise ${g.nA} par ${g.nB}.`, ...o });
+    return { enonce, seul: [fin()], copie: [`${g.nom.replace(/^(le|la|l’) ?/, '')} $=$ $‹${g.nA.replace(/^(le |la |l’)/, '')}/${g.nB.replace(/^(le |la |l’)/, '')}›$`, `${g.nom.replace(/^(le|la|l’) ?/, '')} $=$ ${bon}`, box(`${g.nom.replace(/^(le|la|l’) ?/, '')} $=$ ${qte(q, g.u)}`), conclure(qte(q, g.u))],
+      etapes: [Qc('Quel calcul faut-il faire ?', bon, shuffle([bon, `$${num(a)} * ${num(b)}$`, `$‹${num(b)}/${num(a)}›$`]), { aide: `L’unité est « ${g.u} ». ${lu}Elle indique une division.`, pourquoi: `${lu}On cherche ${g.nA} pour 1 ${g.uB}, donc on divise ${g.nA} par ${g.nB}.`, defaut: `Lis l’unité « ${g.u} » dans l’ordre.` }), fin({ aide: 'Fais la division avec la calculatrice.' })] };
+  }
+  const ca = cherche === 'a', r = ca ? regle(g.lA, [q, 'x'], g.lB, [1, b]) : regle(g.lA, [q, a], g.lB, [1, 'x']), u = ca ? g.uA : g.uB, n = ca ? g.nA : g.nB;
+  const fin = o => Qn(question, ca ? a : b, { u, erreurs: ca ? [[fix(q / b), `Pour 1 ${g.uB}, on a déjà ${qte(q, g.uA)}. Le résultat doit être cohérent avec le tableau.`], [fix(b / q), 'Tu as inversé deux nombres. Refais le tableau.'], [dixieme(b / q), 'Tu as inversé deux nombres. Refais le tableau.'], [fix(q + b), 'On ne peut pas ajouter deux quantités qui n’ont pas la même unité.']] : [[fix(a * q), 'Il faut diviser, et non multiplier. Refais le tableau.'], [fix(q / a), 'Tu as inversé deux nombres. Refais le tableau.'], [fix(a - q), 'Il ne faut pas soustraire. Fais un tableau de proportionnalité.']], pourquoi: r.egal + '.', defaut: `Pour 1 ${g.uB}, on a ${qte(q, g.uA)}. Fais un tableau de proportionnalité.`, ...o });
+  const juste = g.sens(qte(q, g.uA), `1 ${g.uB}`);
+  return { enonce, seul: [fin()], copie: [phrase(juste) + '.', g.loi, ...r.copie, conclure(qte(ca ? a : b, u))],
+    etapes: [Qc(`Que veut dire « ${qte(q, g.u)} » ?`, phrase(juste) + '.', shuffle([phrase(juste) + '.', phrase(g.sens(`1 ${g.uA}`, qte(q, g.uB))) + '.', phrase(g.sens(qte(q, g.uA), `100 ${g.uB}`)) + '.']), { aide: `${lu}Le nombre donne ${g.nA} pour 1 ${g.uB}.`, pourquoi: `${lu}Le nombre donne ${g.nA} pour 1 ${g.uB}.`, defaut: `Lis l’unité dans l’ordre, avec le mot « par ».` }),
+      { ...r.etape, q: `On appelle $x$ ${n}.${r.tab}${r.etape.q}` }, fin({ aide: 'Fais ce calcul avec la calculatrice.' })] };
+}
+
+/* ---------- 2. Vitesse : v en km/h, t en minutes, d en km ---------- */
+const KM = 'Distance (km)', MIN = 'Durée (min)';
+const MOBILES = [
+  { un: 'Une cycliste', du: 'de la cycliste', il: 'elle', va: 'roule', v: [14, 27], T: [15, 170] },
+  { un: 'Un bus', du: 'du bus', il: 'il', va: 'roule', v: [18, 39], T: [10, 80] },
+  { un: 'Une voiture', du: 'de la voiture', il: 'elle', va: 'roule', v: [45, 110], T: [10, 170] },
+  { un: 'Un train', du: 'du train', il: 'il', va: 'roule', v: [90, 270, 3], T: [20, 170] },
+  { un: 'Un bateau', du: 'du bateau', il: 'il', va: 'avance', v: [18, 42], T: [20, 170] },
+  { un: 'Un avion', du: 'de l’avion', il: 'il', va: 'vole', v: [600, 900, 30], T: [40, 170] }
+];
+const DUREES = [10, 12, 15, 18, 20, 24, 25, 30, 35, 36, 40, 45, 48, 50, 54, 70, 72, 75, 80, 90, 96, 100, 105, 108, 130, 144, 155, 165];
+const trajet = (c, v, t) => ({ c, v, t, d: fix(v * t / 60) });
+function tirerTrajet() {
+  for (;;) { const c = pick(MOBILES), v = entre(c.v), t = pick(DUREES), s = trajet(c, v, t); if (t >= c.T[0] && t <= c.T[1] && court(s.d, v > 60 ? 0 : 1) && v !== t && s.d !== t) return s; }
+}
+const EN60 = 'La vitesse en km/h est la distance parcourue en 60 min.';
+const CONST = 'À vitesse constante, la distance est proportionnelle à la durée.';
+const enMin = t => `${duree(t)} $= ${t}$ min`;
+const qMinutes = t => { const h = Math.floor(t / 60), m = t % 60; return Qn(`Convertis la durée ${duree(t)} en minutes.`, t, { u: 'min', erreurs: [[100 * h + m, 'Une heure dure 60 min, et non 100 min.']], aide: 'Une heure dure 60 min.', pourquoi: `$${h} * 60 + ${m} = ${t}$.`, defaut: 'Convertis les heures en minutes, puis ajoute les minutes.' }); };
+const regleV = s => regle(KM, [s.d, 'x'], MIN, [s.t, 60]);
+const qVitesse = (s, q, o = {}) => Qn(q, s.v, { u: 'km/h', erreurs: [[s.d, `C’est la distance parcourue en $${s.t}$ min, et non en 60 min.`], [fix(s.d * s.t / 60), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.'], [fix(s.d / s.t), 'Tu as trouvé la distance parcourue en 1 min. Il en faut 60 fois plus.']], pourquoi: regleV(s).egal + '.', defaut: 'Cherche la distance parcourue en 60 min.', ...o });
+function exoVitesse(ex) {
+  const s = ex ? trajet(MOBILES[2], 76, 105) : tirerTrajet(), r = regleV(s), long = s.t > 60, q = 'Quelle est sa vitesse moyenne en km/h ?', bon = 'en 60 min';
+  return { enonce: `<p>${s.c.un} parcourt ${qte(s.d, 'km')} en ${duree(s.t)}. ${q}</p>`, seul: [qVitesse(s, q)],
+    etapes: [...(long ? [qMinutes(s.t)] : []), Qc('La vitesse en km/h, c’est la distance parcourue…', bon, [`en $${s.t}$ min`, bon, 'en 100 min'], { aide: 'Dans « km/h », on lit « kilomètres par heure ».', pourquoi: `Une heure dure 60 min. On appelle $x$ la distance parcourue en 60 min.${r.tab}`, defaut: 'Combien de minutes y a-t-il dans une heure ?' }), r.etape, qVitesse(s, q, { aide: 'Fais ce calcul avec la calculatrice.' })],
+    copie: [...(long ? [enMin(s.t)] : []), EN60, ...r.copie, `La vitesse moyenne ${s.c.du} est de ${qte(s.v, 'km/h')}.`] };
+}
+const sensV = s => Qc(`Que veut dire « ${qte(s.v, 'km/h')} » ?`, `On parcourt ${qte(s.v, 'km')} en 60 min.`, shuffle([`On parcourt ${qte(s.v, 'km')} en 60 min.`, `On parcourt 60 km en ${qte(s.v, 'min')}.`, `On parcourt ${qte(s.v, 'km')} en 1 min.`]), { aide: 'Dans « km/h », on lit « kilomètres par heure ».', pourquoi: 'Une heure dure 60 min.', defaut: 'Une heure dure 60 min.' });
+const vaA = s => `${s.c.un} ${s.c.va} à la vitesse constante de ${qte(s.v, 'km/h')}.`;
+function exoDistance(ex) {
+  const s = ex ? trajet(MOBILES[4], 34, 105) : tirerTrajet(), r = regle(KM, [s.v, 'x'], MIN, [60, s.t]), long = s.t > 60, q = `Quelle distance parcourt-${s.c.il} en ${duree(s.t)} ?`;
+  const fin = o => Qn(q, s.d, { u: 'km', erreurs: [[fix(s.v * s.t), 'La vitesse est en km/h, mais la durée est en minutes. Fais un tableau avec 60 min.'], [fix(s.v * 60 / s.t), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.'], [s.v, 'C’est la distance parcourue en 1 h.']], pourquoi: r.egal + '.', defaut: `En 60 min, la distance est ${qte(s.v, 'km')}. Fais un tableau de proportionnalité.`, ...o });
+  return { enonce: `<p>${vaA(s)} ${q}</p>`, seul: [fin()], copie: [...(long ? [enMin(s.t)] : []), CONST, ...r.copie, `La distance parcourue est de ${qte(s.d, 'km')}.`],
+    etapes: [sensV(s), ...(long ? [qMinutes(s.t)] : []), { ...r.etape, q: `On appelle $x$ la distance cherchée.${r.tab}${r.etape.q}` }, fin({ aide: `La durée est plus ${long ? 'grande' : 'petite'} que 1 h, donc la distance est plus ${long ? 'grande' : 'petite'} que ${qte(s.v, 'km')}.` })] };
+}
+const enHeures = t => Qt('Écris cette durée en heures et minutes.', t, { aide: `Cherche combien de fois 60 est contenu dans $${num(t)}$.`, pourquoi: `$${num(t)} = ${Math.floor(t / 60)} * 60 + ${t % 60}$.`, defaut: `Cherche combien de fois 60 est contenu dans $${num(t)}$.` });
+function exoDuree(ex) {
+  const s = ex ? trajet(MOBILES[3], 165, 88) : tirerTrajet(), r = regle(KM, [s.v, s.d], MIN, [60, 'x']), long = s.t > 60, q = `En combien de minutes parcourt-${s.c.il} ${qte(s.d, 'km')} ?`, c = long ? [enHeures(s.t)] : [];
+  const fin = o => Qn(q, s.t, { u: 'min', erreurs: [[fix(s.v * s.d), 'Il ne faut pas multiplier la vitesse par la distance. Fais un tableau de proportionnalité.'], [fix(s.d / s.v), 'C’est la durée en heures. On demande des minutes.'], [fix(s.v * 60 / s.d), 'Tu as inversé deux nombres. Refais le tableau et cherche le nombre en diagonale.']], pourquoi: r.egal + '.', defaut: `En 60 min, la distance est ${qte(s.v, 'km')}. Fais un tableau de proportionnalité.`, ...o });
+  return { enonce: `<p>${vaA(s)} ${q}${long ? ' Écris ensuite cette durée en heures et minutes.' : ''}</p>`, seul: [fin(), ...c], copie: [CONST, ...r.copie, long ? `Le trajet dure $${s.t}$ min, soit ${duree(s.t)}.` : `Le trajet dure $${s.t}$ min.`],
+    etapes: [sensV(s), { ...r.etape, q: `On appelle $x$ la durée cherchée, en minutes.${r.tab}${r.etape.q}` }, fin({ aide: `Compare la distance avec ${qte(s.v, 'km')} pour savoir si la durée dépasse 60 min.` }), ...c] };
+}
+
+/* ---------- 3. Masse volumique : masse en g, volume en cm³ ---------- */
+const MATIERES = [['aluminium', 2.7, 'de l’aluminium'], ['fer', 7.9, 'du fer'], ['zinc', 7.1, 'du zinc'], ['cuivre', 9, 'du cuivre'], ['plomb', 11.3, 'du plomb'], ['argent', 10.5, 'de l’argent'], ['verre', 2.5, 'du verre'], ['béton', 2.4, 'du béton'], ['chêne', .7, 'du chêne'], ['pin', .5, 'du pin']];
+const OBJETS = ['Une pièce', 'Un objet plein', 'Un bloc'];
+const G_MV = (q, b) => ({ nom: 'la masse volumique', u: 'g/cm³', uA: 'g', uB: 'cm³', lA: 'Masse (g)', lB: 'Volume (cm³)', nA: 'la masse', nB: 'le volume', loi: 'La masse est proportionnelle au volume.', sens: (m, v) => `${v} de cette matière a une masse de ${m}`.replace(/^(\$(?!1\$)[^$]+\$ cm³|100 cm³) de cette matière a/, '$1 de cette matière ont'), a: fix(q * b), b, q });
+function tirerObjet() { for (;;) { const m = pick(MATIERES), b = R(12, 90) * pick([1, 1, 5]), g = G_MV(m[1], b); if (court(g.a, 1) && b !== 100) return [m, g]; } }
+function exoMasseVol(ex) {
+  const [m, g] = ex ? [MATIERES[2], G_MV(7.1, 65)] : tirerObjet(), un = ex ? 'Un objet plein' : pick(OBJETS);
+  return quotient(g, 'q', `${un} en ${m[0]} a une masse de ${qte(g.a, 'g')} et un volume de ${qte(g.b, 'cm³')}.`, `Quelle est la masse volumique ${m[2]} en g/cm³ ?`, r => `La masse volumique ${m[2]} est de ${r}.`);
+}
+const mvDe = (m, g) => `La masse volumique ${m[2]} est de ${qte(g.q, 'g/cm³')}.`;
+function exoMasse(ex) {
+  const [m, g] = ex ? [MATIERES[0], G_MV(2.7, 85)] : tirerObjet(), un = ex ? 'Une pièce' : pick(OBJETS);
+  return quotient(g, 'a', `${un} en ${m[0]} a un volume de ${qte(g.b, 'cm³')}. ${mvDe(m, g)}`, 'Quelle est sa masse en grammes ?', r => `La masse cherchée est de ${r}.`);
+}
+function exoVolume(ex) {
+  const [m, g] = ex ? [MATIERES[3], G_MV(9, 37)] : tirerObjet(), un = ex ? 'Une pièce' : pick(OBJETS);
+  return quotient(g, 'b', `${un} en ${m[0]} a une masse de ${qte(g.a, 'g')}. ${mvDe(m, g)}`, 'Quel est son volume en cm³ ?', r => `Le volume cherché est de ${r}.`);
+}
+function exoMatiere(ex) {
+  const metaux = MATIERES.slice(0, 6), i = ex ? 1 : R(0, 5), [nom, q, du] = metaux[i];
+  let b; do b = ex ? 55 : R(12, 90) * pick([1, 1, 5]); while (!court(q * b, 1));
+  const g = G_MV(q, b), l = ex ? [0, 1, 2, 4] : shuffle([i, ...shuffle([0, 1, 2, 3, 4, 5].filter(k => k !== i)).slice(0, 3)]), choix = l.map(k => metaux[k]), Q = 'En quelle matière cette statuette est-elle ?';
+  const o = quotient(g, 'q', '', 'Quelle est la masse volumique de la statuette en g/cm³ ?', r => `La masse volumique de la statuette est de ${r}.`);
+  const c = Qc(Q, phrase(nom), choix.map(m => phrase(m[0])), { aide: 'Cherche dans le tableau la masse volumique que tu viens de calculer.', pourquoi: `Dans le tableau, ${qte(q, 'g/cm³')} est la masse volumique ${du}.`, defaut: 'Compare ton résultat avec les nombres du tableau.' });
+  return { enonce: `<p>Une statuette pleine a une masse de ${qte(g.a, 'g')} et un volume de ${qte(b, 'cm³')}. ${Q}</p><div class="defile"><table class="prop"><tr><th>Matière</th><th>Masse volumique (g/cm³)</th></tr>${choix.map(m => `<tr><td>${phrase(m[0])}</td><td>$${num(m[1])}$</td></tr>`).join('')}</table></div>`, etapes: [...o.etapes, c], seul: [...o.seul, c], copie: [...o.copie, box(`La statuette est en ${nom}.`)] };
+}
+
+/* ---------- 4. Débit, densité et autres quotients ---------- */
+const G_DEBIT = (q, b) => ({ nom: 'le débit', u: 'L/min', uA: 'L', uB: 'min', lA: 'Volume (L)', lB: MIN, nA: 'le volume', nB: 'la durée', loi: 'À débit constant, le volume est proportionnel à la durée.', sens: (v, t) => `il coule ${v} en ${t}`, a: fix(q * b), b, q });
+const EAU = [['Un robinet', 'il', [6, 19], [3, 25]], ['Une fontaine', 'elle', [4, 15], [5, 45]], ['Un tuyau d’arrosage', 'il', [12, 28], [6, 45]], ['Une pompe', 'elle', [30, 95, 5], [8, 48]]];
+function exoDebit(ex, quoi) {
+  const [un, il, q, t] = ex ? EAU[2] : pick(EAU); let g; do g = ex ? G_DEBIT(26, 35) : G_DEBIT(entre(q), entre(t)); while (g.q === g.b);
+  const c = quoi || (ex ? 'b' : pick(['q', 'a', 'b'])), cst = `${un} a un débit constant de ${qte(g.q, 'L/min')}.`;
+  if (c === 'q') return quotient(g, c, `${un} verse ${qte(g.a, 'L')} d’eau en ${qte(g.b, 'min')}.`, 'Quel est son débit en L/min ?', r => `Le débit est de ${r}.`);
+  if (c === 'a') return quotient(g, c, cst, `Quel volume d’eau verse-t-${il} en ${qte(g.b, 'min')} ?`, r => `Le volume versé est de ${r}.`);
+  return quotient(g, c, cst, `En combien de minutes verse-t-${il} ${qte(g.a, 'L')} d’eau ?`, r => `Il faut ${r}.`);
+}
+const G_DENS = (q, b) => ({ nom: 'la densité', u: 'hab/km²', uA: 'habitants', uB: 'km²', lA: 'Nombre d’habitants', lB: 'Superficie (km²)', nA: 'la population', nB: 'la superficie', loi: 'À densité constante, la population est proportionnelle à la superficie.', sens: (p, s) => `il y a en moyenne ${p} sur ${s}`.replace('$1$ habitants', '$1$ habitant').replace(/(?<!\d)1 habitants/, '1 habitant'), a: q * b, b, q });
+const COMMUNES = ['Beaumont', 'Clairval', 'Rochebrune', 'Fontenoy', 'Marsanne', 'Vertpré'];
+function exoDensite(ex) {
+  const n = ex ? 'Beaumont' : pick(COMMUNES), g = ex ? G_DENS(128, 23) : G_DENS(R(65, 640), R(11, 58)), c = ex ? 'q' : pick(['q', 'q', 'a', 'b']);
+  if (c === 'q') return quotient(g, c, `La commune de ${n} compte ${qte(g.a, 'habitants')}. Sa superficie est de ${qte(g.b, 'km²')}.`, 'Quelle est sa densité de population en habitants par km² ?', r => `La densité de population est de ${r}.`);
+  if (c === 'a') return quotient(g, c, `La densité de population de ${n} est de ${qte(g.q, 'hab/km²')}. Sa superficie est de ${qte(g.b, 'km²')}.`, 'Combien d’habitants cette commune compte-t-elle ?', r => `Cette commune compte ${r}.`);
+  return quotient(g, c, `La densité de population de ${n} est de ${qte(g.q, 'hab/km²')}. Cette commune compte ${qte(g.a, 'habitants')}.`, 'Quelle est sa superficie en km² ?', r => `La superficie est de ${r}.`);
+}
+/* Des unités nouvelles : la méthode reste la même. [grandeur, tirage de q et b, énoncés pour q, a, b, questions, conclusions] */
+const NOUVELLES = [
+  { g: { nom: 'la vitesse d’impression', u: 'pages/min', uA: 'pages', uB: 'min', lA: 'Nombre de pages', lB: MIN, nA: 'le nombre de pages', nB: 'la durée', loi: 'Le nombre de pages est proportionnel à la durée.', sens: (p, t) => `on imprime ${p} en ${t}`.replace(/^on imprime 1 pages/, 'on imprime 1 page') }, q: [14, 38], b: [3, 15],
+    dit: { q: g => `Une imprimante imprime ${qte(g.a, 'pages')} en ${qte(g.b, 'min')}.`, a: g => `Une imprimante imprime ${qte(g.q, 'pages/min')}.`, b: g => `Une imprimante imprime ${qte(g.q, 'pages/min')}.` },
+    quest: { q: () => 'Quelle est sa vitesse d’impression en pages/min ?', a: g => `Combien de pages imprime-t-elle en ${qte(g.b, 'min')} ?`, b: g => `En combien de minutes imprime-t-elle ${qte(g.a, 'pages')} ?` }, fin: { q: r => `L’imprimante imprime ${r}.`, a: r => `Elle imprime ${r}.`, b: r => `Il faut ${r}.` } },
+  { g: { nom: 'la concentration', u: 'g/L', uA: 'g', uB: 'L', lA: 'Masse de sucre (g)', lB: 'Volume (L)', nA: 'la masse de sucre', nB: 'le volume', loi: 'La masse de sucre est proportionnelle au volume.', sens: (m, v) => `il y a ${m} de sucre dans ${v}` }, q: [38, 115], b: [.5, 6.5, .5],
+    dit: { q: g => `Une boisson de ${qte(g.b, 'L')} contient ${qte(g.a, 'g')} de sucre.`, a: g => `La concentration en sucre d’une boisson est de ${qte(g.q, 'g/L')}.`, b: g => `La concentration en sucre d’une boisson est de ${qte(g.q, 'g/L')}.` },
+    quest: { q: () => 'Quelle est la concentration en sucre en g/L ?', a: g => `Quelle masse de sucre y a-t-il dans ${qte(g.b, 'L')} de cette boisson ?`, b: g => `Quel volume de cette boisson contient ${qte(g.a, 'g')} de sucre ?` }, fin: { q: r => `La concentration en sucre est de ${r}.`, a: r => `La masse de sucre est de ${r}.`, b: r => `Le volume est de ${r}.` } },
+  { g: { nom: 'le prix au kilogramme', u: '€/kg', uA: '€', uB: 'kg', lA: 'Prix (€)', lB: 'Masse (kg)', nA: 'le prix', nB: 'la masse', loi: 'Le prix est proportionnel à la masse.', sens: (p, m) => `on paie ${p} pour ${m}` }, q: [12, 32], b: [.2, 2.4, .1],
+    dit: { q: g => `Un morceau de fromage de ${qte(g.b, 'kg')} coûte ${qte(g.a, '€')}.`, a: g => `Un fromage est vendu ${qte(g.q, '€/kg')}.`, b: g => `Un fromage est vendu ${qte(g.q, '€/kg')}.` },
+    quest: { q: () => 'Quel est le prix au kilogramme de ce fromage en €/kg ?', a: g => `Quel est le prix d’un morceau de ${qte(g.b, 'kg')} ?`, b: g => `Quelle est la masse d’un morceau qui coûte ${qte(g.a, '€')} ?` }, fin: { q: r => `Le fromage est vendu ${r}.`, a: r => `Le prix du morceau est de ${r}.`, b: r => `La masse du morceau est de ${r}.` } },
+  { g: { nom: 'la vitesse de téléchargement', u: 'Mo/s', uA: 'Mo', uB: 's', lA: 'Taille du fichier (Mo)', lB: 'Durée (s)', nA: 'la taille du fichier', nB: 'la durée', loi: 'À vitesse constante, la quantité de données est proportionnelle à la durée.', sens: (m, t) => `on télécharge ${m} en ${t}` }, q: [6, 48], b: [15, 95, 5],
+    dit: { q: g => `On télécharge un fichier de ${qte(g.a, 'Mo')} (mégaoctets) en ${qte(g.b, 's')}.`, a: g => `On télécharge un fichier à la vitesse constante de ${qte(g.q, 'Mo/s')} (mégaoctets par seconde).`, b: g => `On télécharge un fichier à la vitesse constante de ${qte(g.q, 'Mo/s')} (mégaoctets par seconde).` },
+    quest: { q: () => 'Quelle est la vitesse de téléchargement en Mo/s ?', a: g => `Le téléchargement dure ${qte(g.b, 's')}. Quelle est la taille du fichier en Mo ?`, b: g => `La taille du fichier est de ${qte(g.a, 'Mo')}. Combien de secondes le téléchargement dure-t-il ?` }, fin: { q: r => `La vitesse de téléchargement est de ${r}.`, a: r => `La taille du fichier est de ${r}.`, b: r => `Le téléchargement dure ${r}.` } },
+  { g: { nom: 'le rendement', u: 't/ha', uA: 't', uB: 'ha', lA: 'Masse de blé (t)', lB: 'Superficie (ha)', nA: 'la masse de blé', nB: 'la superficie', loi: 'La masse de blé est proportionnelle à la superficie.', sens: (m, s) => `on récolte ${m} de blé sur ${s}` }, q: [6.2, 9.4, .2], b: [5, 45, 5],
+    dit: { q: g => `Un agriculteur récolte ${qte(g.a, 't')} (tonnes) de blé sur un champ de ${qte(g.b, 'ha')} (hectares).`, a: g => `Le rendement d’un champ de blé est de ${qte(g.q, 't/ha')} (tonnes par hectare).`, b: g => `Le rendement d’un champ de blé est de ${qte(g.q, 't/ha')} (tonnes par hectare).` },
+    quest: { q: () => 'Quel est le rendement de ce champ en t/ha ?', a: g => `Le champ mesure ${qte(g.b, 'ha')}. Combien de tonnes de blé récolte-t-on ?`, b: g => `On récolte ${qte(g.a, 't')} de blé. Quelle est la superficie du champ en hectares ?` }, fin: { q: r => `Le rendement est de ${r}.`, a: r => `On récolte ${r} de blé.`, b: r => `La superficie du champ est de ${r}.` } }
+];
+function exoNouvelle(ex) {
+  const n = ex ? NOUVELLES[1] : pick(NOUVELLES), c = ex ? 'q' : pick(['q', 'a', 'b']); let q, b;
+  do { q = ex ? 88 : entre(n.q); b = ex ? 1.5 : entre(n.b); } while (q === b || b === 1);
+  const g = { ...n.g, q, b, a: fix(q * b) };
+  return quotient(g, c, n.dit[c](g), n.quest[c](g), n.fin[c]);
+}
+
+/* ---------- 5. Énergie : P en W ou en kW, t en minutes ou en heures, E en kWh ---------- */
+const APPAREILS = [['Un radiateur', [750, 2000, 250], [90, 300]], ['Un four', [1800, 2600, 200], [30, 105]], ['Un aspirateur', [600, 900, 50], [15, 54]], ['Une télévision', [80, 200, 20], [90, 270]], ['Un ordinateur', [50, 150, 10], [90, 420]], ['Un sèche-cheveux', [1200, 2000, 200], [6, 24]], ['Une plaque de cuisson', [1400, 2200, 200], [15, 75]]];
+const HEURES = [6, 12, 15, 18, 24, 30, 36, 42, 45, 48, 54, 72, 75, 90, 105, 120, 150, 180, 210, 240, 270, 300, 360, 420];
+const enKW = P => Qn(`Convertis $${num(P)}$ W en kW.`, P / 1000, { u: 'kW', erreurs: [[P * 1000, 'Il faut diviser. 1 kW est plus grand que 1 W.'], [P / 100, '1 kW = 1 000 W.']], aide: '1 kW = 1 000 W. Divise par 1 000.', pourquoi: `$‹${num(P)}/${num(1000)}› = ${num(P / 1000)}$.`, defaut: '1 kW = 1 000 W.' });
+const lKW = P => `$${num(P)}$ W $= ${num(P / 1000)}$ kW`;
+function qHeures(t) { const h = t / 60, m = t % 60; return Qn(`Convertis ${duree(t)} en heures. Donne une écriture décimale.`, h, { u: 'h', erreurs: [[fix(Math.floor(h) + m / 100), 'Une heure dure 60 min, et non 100 min. Divise les minutes par 60.']], aide: `Divise $${m}$ par 60${t > 60 ? ', puis ajoute les heures entières' : ''}.`, pourquoi: `$‹${m}/60› = ${num(m / 60)}$${t > 60 ? ` et $${Math.floor(h)} + ${num(m / 60)} = ${num(h)}$` : ''}.`, defaut: 'Divise les minutes par 60.' }); }
+const EPT = '$E = P * t$';
+const qEnergie = (P, h, q, o = {}) => { const E = fix(P / 1000 * h); return Qn(q, E, { u: 'kWh', erreurs: [[fix(P * h), 'La puissance doit être en kW. Convertis d’abord les watts en kilowatts.'], [fix(P / 1000 * h * 60), 'La durée doit être en heures. Convertis d’abord les minutes.'], [fix(P / 1000 / h), 'Il faut multiplier. Dans « kWh », il n’y a pas de barre de division.']], pourquoi: `$${num(P / 1000)} * ${num(h)} = ${num(E)}$.`, defaut: 'Multiplie la puissance en kW par la durée en heures.', ...o }); };
+function tirerAppareil(rangs) { for (;;) { const [un, p, d] = rangs ? APPAREILS[pick(rangs)] : pick(APPAREILS), P = entre(p), t = pick(HEURES); if (t >= d[0] && t <= d[1] && court(P * t / 60000, 3)) return [un, P, t]; } }
+function exoEnergie(ex) {
+  const [un, P, t] = ex ? ['Un four', 2600, 105] : tirerAppareil(), h = fix(t / 60), q = 'Quelle énergie consomme-t-' + (un.startsWith('Une') ? 'elle' : 'il') + ' en kWh ?', conv = t % 60 !== 0;
+  return { enonce: `<p>${un} a une puissance de ${qte(P, 'W')}. On l’utilise pendant ${duree(t)}. ${q}</p>`, seul: [qEnergie(P, h, q)],
+    etapes: [enKW(P), ...(conv ? [qHeures(t)] : []), Qc('Quel calcul donne l’énergie en kWh ?', `$${num(P / 1000)} * ${num(h)}$`, shuffle([`$${num(P / 1000)} * ${num(h)}$`, `$‹${num(P / 1000)}/${num(h)}›$`, `$${num(P)} * ${num(h)}$`]), { aide: 'Dans « kWh », il n’y a pas de barre. On multiplie des kW par des h.', pourquoi: `${EPT}, avec $P$ en kW et $t$ en h.`, defaut: 'Multiplie des kW par des h.' }), qEnergie(P, h, q, { aide: 'Fais ce calcul avec la calculatrice.' })],
+    copie: [lKW(P), ...(conv ? [`${duree(t)} $= ${num(h)}$ h`] : []), EPT, `$E = ${num(P / 1000)} * ${num(h)}$`, box(`$E = ${num(P * h / 1000)}$ kWh`), `L’énergie consommée est de ${qte(P * h / 1000, 'kWh')}.`] };
+}
+const PRIX = [.2, .21, .23, .24, .25, .26];
+const qCout = (E, p, q, o = {}) => Qn(q, E * p, { u: '€', erreurs: [[fix(E / p), 'Il faut multiplier. On paie ce prix pour chaque kWh.']], pourquoi: `$${num(E)} * ${eur(p)} = ${eur(E * p)}$.`, defaut: 'Multiplie l’énergie en kWh par le prix de 1 kWh.', ...o });
+function exoCout(ex) {
+  let un, P, h, j, p;
+  do { [un, P] = ex ? ['Un radiateur', 1750] : tirerAppareil([0, 3, 4]); h = ex ? 4 : R(2, 8); j = ex ? 25 : pick([5, 7, 10, 14, 15, 20, 28, 30]); p = ex ? .24 : pick(PRIX); } while (!court(P / 1000 * h * j * p, 2));
+  const T = h * j, E = fix(P / 1000 * T), q1 = 'Quelle est l’énergie consommée en kWh ?', q2 = 'Quel est le prix à payer ?';
+  const qT = Qn('Quelle est la durée totale d’utilisation en heures ?', T, { u: 'h', aide: 'Multiplie la durée d’un jour par le nombre de jours.', pourquoi: `$${h} * ${j} = ${T}$.`, defaut: 'Multiplie la durée d’un jour par le nombre de jours.' });
+  return { enonce: `<p>${un} a une puissance de ${qte(P, 'W')}. On l’utilise ${qte(h, 'h')} par jour pendant $${j}$ jours. Le prix de 1 kWh est de ${qte(p, '€')}. ${q1} ${q2}</p>`, seul: [qEnergie(P, T, q1), qCout(E, p, q2)],
+    etapes: [enKW(P), qT, qEnergie(P, T, q1, { aide: `${EPT}, avec $P$ en kW et $t$ en h.` }), qCout(E, p, q2, { aide: `On paie ${qte(p, '€')} pour chaque kWh.` })],
+    copie: [lKW(P), `$${h} * ${j} = ${T}$ h`, EPT, `$E = ${num(P / 1000)} * ${T}$`, box(`$E = ${num(E)}$ kWh`), `$${num(E)} * ${eur(p)} = ${eur(E * p)}$`, `Le prix à payer est de ${qte(E * p, '€')}.`] };
+}
+/* E = P × t avec une valeur inconnue : division en rouge sur les deux membres */
+const equation = (E, c, l, u) => { const g = l === 't' ? `${num(c)} * t` : `P * ${num(c)}`; return [EPT, `$${num(E)} = ${g}$`, `$‹${num(E)}/[[${num(c)}]]› = ‹${g}/[[${num(c)}]]›$`, `$${num(E / c)} = ${l}$`, box(`$${l} = ${num(E / c)}$ ${u}`)]; };
+function exoRetrouver(ex) {
+  let un, P, t; do [un, P, t] = ex ? ['Un radiateur', 1500, 210] : tirerAppareil(); while (t < 60 || t === 60 || P < 100);
+  const h = fix(t / 60), kw = P / 1000, E = fix(kw * h), temps = ex || chance(.6), c = temps ? kw : h, x = temps ? h : kw, l = temps ? 't' : 'P', u = temps ? 'h' : 'kW';
+  const q = temps ? 'Pendant combien d’heures a-t-on utilisé cet appareil ?' : 'Quelle est la puissance de cet appareil en kW ?', eq = `$${num(E)} = ${temps ? `${num(c)} * t` : `P * ${num(c)}`}$`, conv = temps && t % 60 ? [Qt('Écris cette durée en heures et minutes.', t, { aide: 'Garde les heures entières. Multiplie la partie décimale par 60.', erreurs: [[Math.floor(h) * 60 + Number(String(fix(h % 1)).slice(2)), 'Il faut multiplier la partie décimale par 60.']], pourquoi: `$${num(h % 1)} * 60 = ${t % 60}$.`, defaut: 'Multiplie la partie décimale par 60.' })] : [];
+  const fin = o => Qn(q, x, { u, erreurs: [[fix(E * c), 'Il faut diviser les deux membres de l’équation, et non multiplier.'], [fix(c / E), 'Les deux nombres sont inversés.']], pourquoi: `$‹${num(E)}/${num(c)}› = ${num(x)}$.`, defaut: `Divise les deux membres par $${num(c)}$.`, ...o });
+  return { enonce: `<p>${temps ? `${un} a une puissance de ${qte(kw, 'kW')}. Il a consommé ${qte(E, 'kWh')}.`.replace(/^(Une .*\.) Il/, '$1 Elle') : `${un} a consommé ${qte(E, 'kWh')} en ${qte(h, 'h')}.`} ${q}${conv.length ? ' Écris ensuite cette durée en heures et minutes.' : ''}</p>`, seul: [fin(), ...conv],
+    etapes: [Qc('Quelle équation obtient-on avec $E = P * t$ ?', eq, shuffle([eq, `$${num(c)} = ${num(E)} * ${l}$`, `$${l} = ${num(E)} * ${num(c)}$`]), { aide: '$E$ est l’énergie en kWh, $P$ la puissance en kW et $t$ la durée en h.', pourquoi: `On remplace $E$ par $${num(E)}$ et $${temps ? 'P' : 't'}$ par $${num(c)}$.`, defaut: 'Remplace chaque lettre par sa valeur.' }), fin({ aide: `Divise les deux membres par $${num(c)}$.` }), ...conv],
+    copie: [...equation(E, c, l, u), ...(conv.length ? [`$${num(h % 1)} * 60 = ${t % 60}$`] : []), temps ? `On a utilisé cet appareil pendant ${duree(t)}.` : `La puissance de cet appareil est de ${qte(kw, 'kW')}.`] };
+}
+
+/* ---------- 6. Changer d'unité ---------- */
+const RAPIDES = [['Un chien court', 6, 12, .5], ['Un cheval galope', 11, 17, .5], ['Le vent souffle', 11, 32, .5], ['Un pigeon vole', 14, 22, .5], ['Un train roule', 35, 75, 1]];
+const copieKmh = v => [`$${num(v)} * ${num(3600)} = ${num(v * 3600)}$`, `$‹${num(v * 3600)}/${num(1000)}› = ${num(v * 3.6)}$`, box(`${qte(v, 'm/s')} $= ${num(v * 3.6)}$ km/h`)];
+const copieMs = v => [`${qte(v, 'km')} $= ${num(v * 1000)}$ m`, `1 h $= ${num(3600)}$ s`, `$‹${num(v * 1000)}/${num(3600)}› = ${num(v / 3.6)}$`, box(`${qte(v, 'km/h')} $= ${num(v / 3.6)}$ m/s`)];
+const finKmh = (v, q) => Qn(q, v * 3.6, { u: 'km/h', erreurs: [[fix(v * 3600), 'Cette distance est en mètres. Convertis-la en kilomètres.'], [fix(v * .06), 'Une heure dure 3 600 s, et non 60 s.']], pourquoi: `$${num(v)} * ${num(3600)} = ${num(v * 3600)}$ et $‹${num(v * 3600)}/${num(1000)}› = ${num(v * 3.6)}$.`, defaut: 'Cherche la distance en mètres parcourue en 3 600 s, puis convertis-la en kilomètres.' });
+function exoUniteVitesse(ex) {
+  if (ex || chance(.5)) {
+    const c = ex ? RAPIDES[4] : pick(RAPIDES), v = ex ? 42 : entre(c.slice(1)), q = 'Convertis cette vitesse en km/h.', m = v * 3600;
+    return { enonce: `<p>${c[0]} à ${qte(v, 'm/s')}. ${q}</p>`, seul: [finKmh(v, q)], copie: copieKmh(v),
+      etapes: [Qn('Quelle distance en mètres est parcourue en 1 h ?', m, { u: 'm', erreurs: [[v * 60, 'Tu as calculé la distance parcourue en 1 min. Une heure dure 3 600 s.']], aide: 'Une heure dure 3 600 s. Multiplie par 3 600.', pourquoi: `En 1 s, la distance est ${qte(v, 'm')}. En 1 h, elle est 3 600 fois plus grande, et $${num(v)} * ${num(3600)} = ${num(m)}$.`, defaut: 'Multiplie par le nombre de secondes contenues dans une heure.' }), { ...finKmh(v, q), aide: 'Convertis cette distance en kilomètres. 1 km = 1 000 m.', pourquoi: `$‹${num(m)}/${num(1000)}› = ${num(v * 3.6)}$. On parcourt ${qte(v * 3.6, 'km')} en 1 h.` }] };
+  }
+  const v = 9 * R(2, 32), c = v < 30 ? 'Une cycliste roule' : v < 50 ? 'Un scooter roule' : v < 131 ? 'Une voiture roule' : 'Un train roule', q = 'Convertis cette vitesse en m/s.';
+  const fin = o => Qn(q, v / 3.6, { u: 'm/s', erreurs: [[fix(v * 3.6), 'Tu as fait la conversion dans l’autre sens.'], [fix(v * 1000 / 60), 'Une heure dure 3 600 s, et non 60 s.']], pourquoi: `$‹${num(v * 1000)}/${num(3600)}› = ${num(v / 3.6)}$. On parcourt ${qte(v / 3.6, 'm')} en 1 s.`, defaut: 'Convertis la distance en mètres, puis divise par 3 600.', ...o });
+  return { enonce: `<p>${c} à ${qte(v, 'km/h')}. ${q}</p>`, seul: [fin()], copie: copieMs(v),
+    etapes: [Qn('Combien de mètres sont parcourus en 1 h ?', v * 1000, { u: 'm', aide: '1 km = 1 000 m.', pourquoi: `${qte(v, 'km')} $= ${num(v * 1000)}$ m.`, defaut: 'Convertis les kilomètres en mètres.' }), Qn('Combien de secondes y a-t-il dans 1 h ?', 3600, { u: 's', erreurs: [[60, 'Il y a 60 min dans une heure, et 60 s dans une minute.']], aide: 'Il y a 60 min dans une heure, et 60 s dans une minute.', pourquoi: `$60 * 60 = ${num(3600)}$.`, defaut: 'Calcule 60 × 60.' }), fin({ aide: 'Divise la distance en mètres par la durée en secondes.' })] };
+}
+const MILLION = 1e6;
+const copieKgm3 = r => [`1 m³ $= ${num(MILLION)}$ cm³`, `$${num(r)} * ${num(MILLION)} = ${num(r * MILLION)}$`, `$${num(r * MILLION)}$ g $= ${num(r * 1000)}$ kg`, box(`${qte(r, 'g/cm³')} $= ${num(r * 1000)}$ kg/m³`)];
+const copieGcm3 = k => [`$${num(k)}$ kg $= ${num(k * 1000)}$ g`, `1 m³ $= ${num(MILLION)}$ cm³`, `$‹${num(k * 1000)}/${num(MILLION)}› = ${num(k / 1000)}$`, box(`${qte(k, 'kg/m³')} $= ${num(k / 1000)}$ g/cm³`)];
+const qMillion = Qn('Combien de cm³ y a-t-il dans 1 m³ ?', MILLION, { u: 'cm³', erreurs: [[100, '1 m = 100 cm. Pour un volume, il y a trois dimensions.'], [1000, '1 m³ = 1 000 dm³. Il faut encore convertir les dm³ en cm³.'], [10000, 'C’est le nombre de cm² dans 1 m². Pour un volume, il y a trois dimensions.']], aide: 'Un cube de 1 m de côté mesure 100 cm sur 100 cm sur 100 cm.', pourquoi: `$100 * 100 * 100 = ${num(MILLION)}$.`, defaut: 'Calcule 100 × 100 × 100.' });
+function exoUniteMasseVol(ex) {
+  const r = ex ? 1.6 : pick([R(4, 9) / 10, R(11, 29) / 10, R(65, 115) / 10, R(101, 139) / 100]), k = fix(r * 1000);
+  if (ex || chance(.5)) {
+    const q = 'Convertis cette masse volumique en kg/m³.', fin = o => Qn(q, k, { u: 'kg/m³', erreurs: [[fix(r / 1000), 'Un mètre cube est très lourd. Le nombre de kg/m³ doit être plus grand.'], [fix(r * MILLION), 'Cette masse est en grammes. Convertis-la en kilogrammes.']], pourquoi: `Un mètre cube a une masse de $${num(r * MILLION)}$ g, et $‹${num(r * MILLION)}/${num(1000)}› = ${num(k)}$.`, defaut: 'Cherche la masse de 1 m³ en grammes, puis convertis-la en kilogrammes.', ...o });
+    return { enonce: `<p>La masse volumique d’une matière est de ${qte(r, 'g/cm³')}. ${q}</p>`, seul: [fin()], copie: copieKgm3(r),
+      etapes: [qMillion, Qn('Quelle est la masse de 1 m³ de cette matière en grammes ?', r * MILLION, { u: 'g', aide: `1 cm³ a une masse de ${qte(r, 'g')}. Multiplie par $${num(MILLION)}$.`, pourquoi: `$${num(r)} * ${num(MILLION)} = ${num(r * MILLION)}$.`, defaut: `Multiplie par $${num(MILLION)}$.` }), fin({ aide: 'Convertis cette masse en kilogrammes. 1 kg = 1 000 g.' })] };
+  }
+  const q = 'Convertis cette masse volumique en g/cm³.', fin = o => Qn(q, r, { u: 'g/cm³', erreurs: [[k * 1000, 'C’est la masse de 1 m³ en grammes. On cherche la masse de 1 cm³.'], [fix(k / MILLION), 'Convertis d’abord les kilogrammes en grammes.']], pourquoi: `$‹${num(k * 1000)}/${num(MILLION)}› = ${num(r)}$.`, defaut: 'Cherche la masse de 1 m³ en grammes, puis la masse de 1 cm³.', ...o });
+  return { enonce: `<p>La masse volumique d’une matière est de ${qte(k, 'kg/m³')}. ${q}</p>`, seul: [fin()], copie: copieGcm3(k),
+    etapes: [Qn('Quelle est la masse de 1 m³ de cette matière en grammes ?', k * 1000, { u: 'g', aide: '1 kg = 1 000 g.', pourquoi: `$${num(k)} * ${num(1000)} = ${num(k * 1000)}$.`, defaut: 'Convertis les kilogrammes en grammes.' }), qMillion, fin({ aide: 'Divise la masse en grammes par le nombre de cm³.' })] };
+}
+const copieLmin = k => [`$${num(k)}$ m³ $= ${num(k * 1000)}$ L`, `$‹${num(k * 1000)}/60› = ${num(k * 1000 / 60)}$`, box(`${qte(k, 'm³/h')} $= ${num(k * 1000 / 60)}$ L/min`)];
+function exoUniteDebit(ex) {
+  if (ex || chance(.5)) {
+    const k = ex ? 5.4 : fix(.6 * R(1, 24)), a = fix(k * 1000 / 60), q = 'Convertis ce débit en L/min.', fin = o => Qn(q, a, { u: 'L/min', erreurs: [[k * 1000, 'C’est le volume qui coule en 1 h. Une minute est 60 fois plus courte.'], [fix(k / 60), 'Convertis d’abord les mètres cubes en litres.'], [k * 60000, 'En 1 min, il coule moins d’eau qu’en 1 h. Il faut diviser.']], pourquoi: `$‹${num(k * 1000)}/60› = ${num(a)}$.`, defaut: 'Convertis les mètres cubes en litres, puis divise par 60.', ...o });
+    return { enonce: `<p>Une pompe a un débit de ${qte(k, 'm³/h')}. ${q}</p>`, seul: [fin()], copie: copieLmin(k),
+      etapes: [Qn(`Convertis ${qte(k, 'm³')} en litres.`, k * 1000, { u: 'L', aide: '1 m³ = 1 000 L.', pourquoi: `$${num(k)} * ${num(1000)} = ${num(k * 1000)}$.`, defaut: '1 m³ = 1 000 L.' }), fin({ aide: 'Ce volume coule en 60 min. Divise par 60.' })] };
+  }
+  const r = pick([R(3, 40) * 5, R(4, 95)]), L = r * 60, a = fix(L / 1000), q = 'Convertis ce débit en m³/h.', fin = o => Qn(q, a, { u: 'm³/h', erreurs: [[L, 'C’est un volume en litres. Convertis-le en mètres cubes.'], [fix(r / 60), 'En 1 h, il coule plus d’eau qu’en 1 min. Il faut multiplier par 60.'], [fix(r / 1000), 'C’est le volume qui coule en 1 min.']], pourquoi: `$‹${num(L)}/${num(1000)}› = ${num(a)}$.`, defaut: 'Cherche le volume en litres qui coule en 60 min, puis convertis-le en m³.', ...o });
+  return { enonce: `<p>Une pompe a un débit de ${qte(r, 'L/min')}. ${q}</p>`, seul: [fin()], copie: [`$${r} * 60 = ${num(L)}$`, `$${num(L)}$ L $= ${num(a)}$ m³`, box(`${qte(r, 'L/min')} $= ${num(a)}$ m³/h`)],
+    etapes: [Qn('Quel volume en litres coule en 1 h ?', L, { u: 'L', aide: 'Une heure dure 60 min. Multiplie par 60.', pourquoi: `$${r} * 60 = ${num(L)}$.`, defaut: 'Multiplie par 60.' }), fin({ aide: 'Convertis ce volume en mètres cubes. 1 m³ = 1 000 L.' })] };
+}
+
+/* ---------- 7. Problèmes ---------- */
+const CHERCHES = ['Une vitesse, en km/h', 'Une masse, en g', 'Une durée, en min', 'Une énergie, en kWh'];
+function exoChoisir(ex) {
+  const i = ex ? 1 : R(0, 3), o = [() => exoVitesse(), () => ex ? quotient(G_MV(.5, 480), 'a', 'Une planche en pin a un volume de $480$ cm³. La masse volumique du pin est de $0,5$ g/cm³.', 'Quelle est sa masse en grammes ?', r => `La masse de la planche est de ${r}.`) : exoMasse(), () => exoDebit(false, 'b'), () => exoEnergie()][i]();
+  const q = Qc('Que cherche-t-on dans ce problème ?', CHERCHES[i], CHERCHES, { aide: 'Lis la question et cherche l’unité de la réponse.', pourquoi: ['L’énoncé donne une distance et une durée.', 'L’énoncé donne un volume et une masse volumique.', 'L’énoncé donne un volume et un débit.', 'L’énoncé donne une puissance et une durée.'][i], defaut: 'Relis la question à la fin de l’énoncé.' });
+  return { ...o, etapes: [q, ...o.etapes], seul: [q, ...o.seul] };
+}
+function exoObjet(ex) {
+  let L, l, h, m;
+  do { [L, l, h] = ex ? [40, 5, 3] : [R(12, 60), R(4, 11), R(2, 6)]; m = ex ? MATIERES[1] : pick(MATIERES.slice(0, 8)); } while (!ex && (h >= l || !court(L * l * h * m[1] / 1000, 3) || L * l * h === 1000));
+  const V = L * l * h, M = fix(V * m[1]), g = G_MV(m[1], V), r = regle(g.lA, [m[1], 'x'], g.lB, [1, V]);
+  const q1 = 'Quel est le volume de cette barre en cm³ ?', q2 = 'Quelle est sa masse en grammes ?', q3 = 'Quelle est sa masse en kilogrammes ?';
+  const etapes = [Qn(q1, V, { u: 'cm³', aide: 'Volume d’un pavé droit = longueur × largeur × hauteur.', erreurs: [[L + l + h, 'Il faut multiplier les trois dimensions, et non les ajouter.']], pourquoi: `$${L} * ${l} * ${h} = ${num(V)}$.`, defaut: 'Multiplie les trois dimensions.' }),
+    Qn(q2, M, { u: 'g', aide: `1 cm³ a une masse de ${qte(m[1], 'g')}.${r.tab}`, erreurs: [[fix(V / m[1]), 'Il faut multiplier. Refais le tableau.']], pourquoi: r.egal + '.', defaut: 'Fais un tableau avec 1 cm³.' }), Qn(q3, M / 1000, { u: 'kg', aide: '1 kg = 1 000 g.', pourquoi: `$‹${num(M)}/${num(1000)}› = ${num(M / 1000)}$.`, defaut: 'Divise par 1 000.' })];
+  return { enonce: `<p>Une barre en ${m[0]} a la forme d’un pavé droit. Sa longueur est de ${qte(L, 'cm')}, sa largeur est de ${qte(l, 'cm')} et sa hauteur est de ${qte(h, 'cm')}. ${mvDe(m, { q: m[1] })} Quelle est la masse de cette barre en kilogrammes ?</p>`, etapes, seul: etapes,
+    copie: [`$V = ${L} * ${l} * ${h}$`, box(`$V = ${num(V)}$ cm³`), g.loi, ...r.copie, `La masse de la barre est de ${qte(M, 'g')}, soit ${qte(M / 1000, 'kg')}.`] };
+}
+function exoCuve(ex) {
+  let r, h, d, V, t;
+  do { r = ex ? 1.2 : pick([.5, .6, .8, .9, 1, 1.1, 1.3, 1.4, 1.5, 1.6]); h = ex ? 2.5 : pick([1.2, 1.5, 1.8, 2, 2.2, 2.4, 3]); d = ex ? 50 : pick([20, 25, 30, 40, 50, 60, 75, 80, 100]); V = dixieme(Math.PI * r * r * h); t = fix(V * 1000 / d); } while (!court(t, 0) || t < 65 || t > 900 || t % 60 === 0);
+  const brut = Math.PI * r * r * h, L = fix(V * 1000), reg = regle('Volume (L)', [d, L], MIN, [1, 'x']);
+  const etapes = [Qn('Quel est le volume de la cuve en m³ ? Arrondis au dixième.', V, { u: 'm³', brut, erreurs: [[dixieme(2 * Math.PI * r * h), 'Il faut calculer le carré du rayon, et non le double du rayon.'], [dixieme(Math.PI * r * h), 'Il manque le carré du rayon.']], aide: 'Volume d’un cylindre = π × rayon² × hauteur.', pourquoi: `$π * ${num(r)}² * ${num(h)} ≈ ${num(V)}$.`, defaut: 'Calcule π × rayon² × hauteur.' }),
+    Qn('Convertis ce volume arrondi en litres.', L, { u: 'L', aide: '1 m³ = 1 000 L.', pourquoi: `$${num(V)} * ${num(1000)} = ${num(L)}$.`, defaut: '1 m³ = 1 000 L.' }),
+    Qn('Avec ce volume, quelle est la durée du remplissage en minutes ?', t, { u: 'min', erreurs: [[L * d, 'Il faut diviser, et non multiplier.'], [fix(V / d), 'Le débit est en litres par minute. Utilise le volume en litres.']], aide: `En 1 min, il coule ${qte(d, 'L')}.${reg.tab}`, pourquoi: reg.egal + '.', defaut: 'Divise le volume en litres par le débit.' }), enHeures(t)];
+  return { enonce: `<p>Une cuve vide a la forme d’un cylindre. Son rayon est de ${qte(r, 'm')} et sa hauteur est de ${qte(h, 'm')}. On la remplit avec un débit constant de ${qte(d, 'L/min')}. Combien de temps faut-il ?</p>`, etapes, seul: etapes,
+    copie: [`$V = π * ${num(r)}² * ${num(h)}$`, box(`$V ≈ ${num(V)}$ m³`), `${qte(V, 'm³')} $= ${num(L)}$ L`, 'À débit constant, le volume est proportionnel à la durée.', ...reg.copie, `Il faut environ $${num(t)}$ min, soit ${duree(t)}.`] };
+}
+function exoLampes(ex) {
+  let A, B, h, j, p;
+  do { [A, B] = ex ? [75, 11] : pick([[60, 8], [60, 9], [75, 10], [75, 12], [100, 14], [100, 15], [40, 5], [40, 6]]); h = ex ? 4 : R(2, 8); j = ex ? 250 : pick([100, 200, 250, 300, 365]); p = ex ? .2 : pick(PRIX); } while (!court(A * h * j / 1000, 2) || !court(B * h * j / 1000, 2) || !court((A - B) * h * j / 1000 * p, 2));
+  const T = h * j, a = fix(A * T / 1000), b = fix(B * T / 1000), D = fix(a - b);
+  const etapes = [Qn('Quelle est la durée totale d’utilisation en heures ?', T, { u: 'h', aide: 'Multiplie la durée d’un jour par le nombre de jours.', pourquoi: `$${h} * ${j} = ${num(T)}$.`, defaut: 'Multiplie la durée d’un jour par le nombre de jours.' }),
+    qEnergie(A, T, 'Quelle énergie l’ancienne ampoule consomme-t-elle en kWh ?', { aide: `Convertis $${A}$ W en kW, puis utilise ${EPT}.` }), qEnergie(B, T, 'Quelle énergie l’ampoule LED consomme-t-elle en kWh ?', { aide: `Convertis $${B}$ W en kW, puis utilise ${EPT}.` }),
+    qCout(D, p, 'Combien d’euros économise-t-on avec l’ampoule LED ?', { aide: `Calcule l’énergie économisée, puis multiplie par le prix de 1 kWh.`, erreurs: [[D, 'C’est l’énergie économisée en kWh. Il reste à calculer le prix.'], [fix(b * p), 'C’est le prix payé pour l’ampoule LED. On cherche l’économie.']], pourquoi: `$${num(a)} - ${num(b)} = ${num(D)}$ et $${num(D)} * ${eur(p)} = ${eur(D * p)}$.`, defaut: 'Calcule la différence des deux énergies, puis multiplie par le prix de 1 kWh.' })];
+  return { enonce: `<p>On remplace une ancienne ampoule de ${qte(A, 'W')} par une ampoule LED de ${qte(B, 'W')}. L’ampoule est allumée ${qte(h, 'h')} par jour pendant $${j}$ jours. Le prix de 1 kWh est de ${qte(p, '€')}. Combien d’euros économise-t-on ?</p>`, etapes, seul: etapes,
+    copie: [`$${h} * ${j} = ${num(T)}$ h`, `Ancienne ampoule`, `$E = ${num(A / 1000)} * ${num(T)} = ${num(a)}$ kWh`, 'Ampoule LED', `$E = ${num(B / 1000)} * ${num(T)} = ${num(b)}$ kWh`, `$${num(a)} - ${num(b)} = ${num(D)}$ kWh`, `$${num(D)} * ${eur(p)} = ${eur(D * p)}$`, box(`On économise ${qte(D * p, '€')}.`)] };
+}
+const PRENOMS = ['Tom', 'Inès', 'Léo', 'Zoé', 'Sacha', 'Lina', 'Noé', 'Emma'];
+const de = nom => /^[AEIOU]/.test(nom) ? 'd’' + nom : 'de ' + nom;
+function exoCopie(ex) {
+  const cas = ex ? 0 : R(0, 2), qui = ex ? 'Zoé' : pick(PRENOMS);
+  const E = ['§ n’a pas converti les watts en kilowatts.', '§ a mal converti la durée en heures.', '§ a multiplié au lieu de diviser.', '§ a inversé les deux nombres de la division.'].map(e => e.replace('§', qui));
+  let o, l, rep, pourquoi, choix;
+  if (cas === 0) {
+    let P, h; do { P = ex ? 850 : R(12, 48) * 50; h = ex ? 3 : R(2, 7); } while (P === 1000);
+    const q = 'Quelle énergie consomme-t-il en kWh ?', f = qEnergie(P, h, `Écris la bonne réponse. ${q}`, { aide: `Utilise ${EPT}, avec $P$ en kW et $t$ en h.`, pourquoi: `${lKW(P)} et $${num(P / 1000)} * ${h} = ${num(P * h / 1000)}$.` });
+    o = { dit: `Un appareil a une puissance de ${qte(P, 'W')}. On l’utilise pendant ${qte(h, 'h')}. ${q}`, fin: f, copie: [lKW(P), EPT, `$E = ${num(P / 1000)} * ${h}$`, box(`$E = ${num(P * h / 1000)}$ kWh`)] };
+    l = `$${num(P)} * ${h} = ${num(P * h)}$`; rep = `L’énergie est de ${qte(P * h, 'kWh')}.`; pourquoi = 'La réponse est en kWh, donc la puissance doit être en kW.'; choix = [0, 2, 1];
+  } else if (cas === 1) {
+    let s, f; do { s = trajet(MOBILES[2], R(45, 110), 60 + pick([12, 15, 18, 24, 36, 45, 48, 54])); f = 1 + (s.t - 60) / 100; } while (!court(s.d, 0));
+    const q = 'Quelle est sa vitesse moyenne en km/h ?', n = dixieme(s.d / f);
+    o = { dit: `${s.c.un} parcourt ${qte(s.d, 'km')} en ${duree(s.t)}. ${q}`, fin: qVitesse(s, `Écris la bonne réponse. ${q}`, { aide: `Cherche la distance parcourue en 60 min.${regleV(s).tab}` }), copie: [enMin(s.t), EN60, ...regleV(s).copie] };
+    l = `$‹${num(s.d)}/${num(f)}› ${court(s.d / f, 1) ? '=' : '≈'} ${num(n)}$`; rep = `La vitesse moyenne est de ${qte(n, 'km/h')}.`; pourquoi = `Une heure dure 60 min, donc ${duree(s.t)} n’est pas égal à $${num(f)}$ h.`; choix = [2, 1, 3];
+  } else {
+    const [m, g] = tirerObjet(), q = 'Quel est son volume en cm³ ?', z = quotient(g, 'b', `Un objet plein en ${m[0]} a une masse de ${qte(g.a, 'g')}. ${mvDe(m, g)}`, q, r => `Le volume est de ${r}.`);
+    o = { dit: z.enonce.slice(3, -4), fin: { ...z.seul[0], q: `Écris la bonne réponse. ${q}`, aide: `1 cm³ a une masse de ${qte(g.q, 'g')}. Fais un tableau de proportionnalité.` }, copie: z.copie.slice(0, -1) };
+    l = `$${num(g.a)} * ${num(g.q)} = ${num(g.a * g.q)}$`; rep = `Le volume est de ${qte(g.a * g.q, 'cm³')}.`; pourquoi = `Pour ${qte(g.q, 'g')}, il faut 1 cm³. On cherche combien de fois $${num(g.q)}$ est contenu dans $${num(g.a)}$.`; choix = [1, 2, 3];
+  }
+  const etapes = [Qc(`Quelle erreur trouve-t-on dans la copie ${de(qui)} ?`, E[cas], shuffle(choix.map(k => E[k])), { aide: 'Refais l’exercice sur ton cahier, puis compare avec la copie.', pourquoi, defaut: 'Refais l’exercice toi-même, puis compare avec la copie.' }), o.fin];
+  return { enonce: `<p>${o.dit}</p><p>Voici la copie ${de(qui)}.</p><blockquote><p>${l}</p><p>${rep}</p></blockquote><p>La réponse ${de(qui)} est fausse.</p>`, etapes, seul: etapes, copie: o.copie };
+}
+
+/* =====================================================================
+   4. LES SEPT PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+
+const PARTIES = [
+  { id: 'unites', onglet: 'Unités', titre: 'Lire et convertir les unités', desc: 'Convertir des longueurs, des masses, des durées et des volumes.',
+    retenir: '1 km = 1 000 m, 1 kg = 1 000 g, 1 h = 60 min, 1 m³ = 1 000 L et 1 L = 1 dm³ = 1 000 cm³.',
+    niveaux: ['Longueurs et masses', 'Durées', 'Volumes'], gen: (n, ex) => [exoLongueurs, exoDurees, exoVolumes][n - 1](ex),
+    cours: () => cadre('Lire une unité composée', '<ul><li>Dans « km/h », la barre se lit « par ». Elle indique une division. On divise des kilomètres par des heures.</li><li>Dans « kWh », il n’y a pas de barre. On multiplie des kilowatts par des heures.</li></ul>') +
+      `<div class="defile"><table><tr><th>Grandeur</th><th>Unité</th><th>Calcul</th></tr>${[['Vitesse', 'km/h', 'distance ÷ durée'], ['Masse volumique', 'g/cm³', 'masse ÷ volume'], ['Débit', 'L/min', 'volume ÷ durée'], ['Densité de population', 'hab/km²', 'nombre d’habitants ÷ superficie'], ['Énergie', 'kWh', 'puissance × durée']].map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>` +
+      cadre('Égalités à connaître', '<p>Longueurs : 1 km = 1 000 m et 1 m = 100 cm.</p><p>Masses : 1 t = 1 000 kg et 1 kg = 1 000 g.</p><p>Volumes : 1 m³ = 1 000 dm³, 1 dm³ = 1 000 cm³ et 1 dm³ = 1 L.</p><p>Durées : 1 h = 60 min, 1 min = 60 s et 1 h = 3 600 s.</p>') +
+      '<p>Quand l’unité devient plus petite, le nombre devient plus grand. Je multiplie. Quand l’unité devient plus grande, je divise.</p>' +
+      seyes('Exemple 1', ['Je convertis $1,9$ kg en g.', `$1,9 * ${num(1000)} = ${num(1900)}$`, box(`$1,9$ kg $= ${num(1900)}$ g`), 'Je convertis $750$ L en m³.', `$‹750/${num(1000)}› = 0,75$`, box('$750$ L $= 0,75$ m³')]) +
+      cadre('Durées', liste(['Pour passer des minutes aux heures, je divise par 60.', 'Pour passer des heures aux minutes, je multiplie par 60.'])) +
+      seyes('Exemple 2', ['Je convertis $2$ h $18$ min en heures.', '$‹18/60› = 0,3$', box('$2$ h $18$ min $= 2,3$ h'), 'Je convertis $1,4$ h en heures et minutes.', '$0,4 * 60 = 24$', box('$1,4$ h $=$ $1$ h $24$ min')]) +
+      attention('$1$ h $30$ min est égal à $1,5$ h, et non à $1,30$ h.') },
+  { id: 'vitesse', onglet: 'Vitesse', titre: 'Calculer avec une vitesse', desc: 'Calculer une vitesse moyenne, une distance ou une durée avec un tableau de proportionnalité.',
+    retenir: 'La vitesse en km/h est la distance parcourue en 60 min. Je fais un tableau de proportionnalité avec 60 min.',
+    niveaux: ['Calculer une vitesse', 'Calculer une distance', 'Calculer une durée'], gen: (n, ex) => [exoVitesse, exoDistance, exoDuree][n - 1](ex),
+    cours: () => cadre('Définition', '<p>La vitesse moyenne est égale à la distance divisée par la durée.</p><p>$v = ‹d/t›$</p><p>Une vitesse de $80$ km/h veut dire que l’on parcourt $80$ km en 1 h, c’est-à-dire en 60 min.</p>') +
+      '<p>Un car parcourt $52$ km en $40$ min. Quelle est sa vitesse moyenne en km/h ?</p>' +
+      seyes('Exemple 1', [EN60, ...regle(KM, [52, 'x'], MIN, [40, 60]).copie, 'La vitesse moyenne du car est de $78$ km/h.']) +
+      '<p>Un bateau avance à la vitesse constante de $32$ km/h. Quelle distance parcourt-il en $1$ h $15$ min ?</p>' +
+      seyes('Exemple 2', [enMin(75), CONST, ...regle(KM, [32, 'x'], MIN, [60, 75]).copie, 'Le bateau parcourt $40$ km.']) +
+      '<p>Une cycliste roule à la vitesse constante de $24$ km/h. En combien de temps parcourt-elle $38$ km ?</p>' +
+      seyes('Exemple 3', [CONST, ...regle(KM, [24, 38], MIN, [60, 'x']).copie, 'Le trajet dure $95$ min, soit $1$ h $35$ min.']) +
+      cadre('Avec la formule', '<p>Je peux aussi remplacer les lettres dans $v = ‹d/t›$, puis résoudre l’équation. La durée $t$ est alors en heures.</p>') +
+      '<p>Un train roule à la vitesse constante de $160$ km/h. En combien de temps parcourt-il $400$ km ?</p>' +
+      seyes('Exemple 4', ['$v = ‹d/t›$', '$160 = ‹400/t›$', '$160 [[* t]] = ‹400/t› [[* t]]$', '$160 * t = 400$', '$‹160 * t/[[160]]› = ‹400/[[160]]›$', box('$t = 2,5$ h'), 'Le trajet dure $2$ h $30$ min.']) +
+      attention('Il ne faut pas multiplier des km/h par des minutes.') },
+  { id: 'masse', onglet: 'Masse volumique', titre: 'Calculer avec une masse volumique', desc: 'Calculer une masse volumique, une masse ou un volume, reconnaître une matière.',
+    retenir: 'La masse volumique en g/cm³ est la masse de 1 cm³. Je fais un tableau de proportionnalité avec 1 cm³.',
+    niveaux: ['Calculer une masse volumique', 'Calculer une masse', 'Calculer un volume', 'Reconnaître une matière'], gen: (n, ex) => [exoMasseVol, exoMasse, exoVolume, exoMatiere][n - 1](ex),
+    cours: () => cadre('Définition', '<p>La masse volumique d’une matière est égale à la masse divisée par le volume.</p><p>masse volumique $= ‹m/V›$</p><p>La masse volumique du marbre est de $2,8$ g/cm³. Cela veut dire que 1 cm³ de marbre a une masse de $2,8$ g.</p>') +
+      '<p>Un caillou a une masse de $198$ g et un volume de $75$ cm³. Quelle est sa masse volumique ?</p>' +
+      seyes('Exemple 1', ['masse volumique $= ‹m/V›$', 'masse volumique $= ‹198/75›$', box('masse volumique $= 2,64$ g/cm³')]) +
+      '<p>Une plaque de marbre a un volume de $350$ cm³. Quelle est sa masse ?</p>' +
+      seyes('Exemple 2', ['1 cm³ de marbre a une masse de $2,8$ g.', 'La masse est proportionnelle au volume.', ...regle('Masse (g)', [2.8, 'x'], 'Volume (cm³)', [1, 350]).copie, 'La masse de la plaque est de $980$ g.']) +
+      '<p>Une boule de marbre a une masse de $154$ g. Quel est son volume ?</p>' +
+      seyes('Exemple 3', ['1 cm³ de marbre a une masse de $2,8$ g.', 'La masse est proportionnelle au volume.', ...regle('Masse (g)', [2.8, 154], 'Volume (cm³)', [1, 'x']).copie, 'Le volume de la boule est de $55$ cm³.']) +
+      '<p>Je peux aussi utiliser la formule et résoudre l’équation.</p>' +
+      seyes('Autre méthode', ['$2,8 = ‹154/V›$', '$2,8 [[* V]] = ‹154/V› [[* V]]$', '$2,8 * V = 154$', '$‹2,8 * V/[[2,8]]› = ‹154/[[2,8]]›$', box('$V = 55$ cm³')]) +
+      attention('Une masse en grammes et un volume en cm³ donnent des g/cm³. Une masse en kilogrammes et un volume en m³ donnent des kg/m³.') },
+  { id: 'quotients', onglet: 'Débit, densité…', titre: 'Débit, densité et autres quotients', desc: 'Utiliser un débit, une densité de population ou une unité nouvelle avec la même méthode.',
+    retenir: 'Je lis l’unité avec le mot « par ». Un débit de $15$ L/min veut dire qu’il coule $15$ L en 1 min.',
+    niveaux: ['Débit', 'Densité de population', 'Une unité nouvelle'], gen: (n, ex) => [exoDebit, exoDensite, exoNouvelle][n - 1](ex),
+    cours: () => cadre('La même méthode pour toutes les unités', liste(['Je lis l’unité avec le mot « par ».', 'Si je cherche cette grandeur, je divise.', 'Si je connais cette grandeur, je fais un tableau de proportionnalité avec 1.'])) +
+      cadre('Débit', '<p>Le débit est égal au volume divisé par la durée.</p>') +
+      '<p>Un robinet verse $96$ L d’eau en $8$ min. Quel est son débit ?</p>' +
+      seyes('Exemple 1', ['débit $= ‹96/8›$', box('débit $= 12$ L/min')]) +
+      '<p>En combien de temps ce robinet verse-t-il $204$ L d’eau ?</p>' +
+      seyes('Exemple 2', ['À débit constant, le volume est proportionnel à la durée.', ...regle('Volume (L)', [12, 204], MIN, [1, 'x']).copie, 'Il faut $17$ min.']) +
+      cadre('Densité de population', '<p>La densité de population est égale au nombre d’habitants divisé par la superficie.</p>') +
+      `<p>Une commune compte ${qte(1950, 'habitants')}. Sa superficie est de $13$ km². Quelle est sa densité de population ?</p>` +
+      seyes('Exemple 3', [`densité $= ‹${num(1950)}/13›$`, box('densité $= 150$ hab/km²'), 'Il y a en moyenne $150$ habitants par km².']) +
+      cadre('Une unité nouvelle', '<p>Une peinture est vendue $18$ €/L. On lit « euros par litre ». On paie $18$ € pour 1 L.</p>') +
+      attention('L’ordre de l’unité est important. Pour des L/min, je divise des litres par des minutes.') },
+  { id: 'energie', onglet: 'Énergie', titre: 'Calculer une énergie', desc: 'Calculer une énergie en kWh, un prix à payer, une durée ou une puissance.',
+    retenir: '$E = P * t$, avec $P$ en kW et $t$ en h. L’énergie $E$ est alors en kWh.',
+    niveaux: ['Calculer une énergie', 'Calculer un prix', 'Trouver une durée ou une puissance'], gen: (n, ex) => [exoEnergie, exoCout, exoRetrouver][n - 1](ex),
+    cours: () => cadre('Définition', '<p>L’énergie consommée par un appareil est égale à sa puissance multipliée par la durée d’utilisation.</p><p>$E = P * t$</p><p>Quand la puissance $P$ est en kW et la durée $t$ en h, l’énergie $E$ est en kWh (kilowattheures).</p>') +
+      cadre('Méthode', liste(['Je convertis la puissance en kW. 1 kW = 1 000 W.', 'Je convertis la durée en heures.', 'Je multiplie.'])) +
+      '<p>Un chauffage a une puissance de $800$ W. On l’utilise pendant $2$ h $15$ min. Quelle énergie consomme-t-il ?</p>' +
+      seyes('Exemple 1', [lKW(800), '$2$ h $15$ min $= 2,25$ h', EPT, '$E = 0,8 * 2,25$', box('$E = 1,8$ kWh'), 'Le chauffage consomme $1,8$ kWh.']) +
+      '<p>Le prix de 1 kWh est de $0,25$ €. Je multiplie l’énergie par ce prix, et $1,8 * 0,25 = 0,45$. Le prix à payer est de $0,45$ €.</p>' +
+      '<p>Une borne de recharge a une puissance de $7,4$ kW. En combien de temps fournit-elle $37$ kWh ?</p>' +
+      seyes('Exemple 2', [...equation(37, 7.4, 't', 'h'), 'Il faut $5$ h.']) +
+      attention('Des watts multipliés par des heures ne donnent pas des kWh. Je convertis d’abord les watts en kilowatts.') },
+  { id: 'changer', onglet: 'Changer d’unité', titre: 'Changer l’unité d’une grandeur composée', desc: 'Passer des m/s aux km/h, des g/cm³ aux kg/m³, des m³/h aux L/min.',
+    retenir: 'Je convertis les deux unités, l’une après l’autre. 1 h = 3 600 s et 1 m³ = 1 000 L = 1 000 000 cm³.',
+    niveaux: ['Vitesses', 'Masses volumiques', 'Débits'], gen: (n, ex) => [exoUniteVitesse, exoUniteMasseVol, exoUniteDebit][n - 1](ex),
+    cours: () => cadre('Méthode', '<p>Une unité composée contient deux unités. Je les convertis l’une après l’autre.</p>') +
+      seyes('Exemple 1', ['Je convertis $15$ m/s en km/h.', `En 1 s, on parcourt $15$ m. En 1 h, on parcourt ${num(3600)} fois plus.`, ...copieKmh(15)]) +
+      seyes('Exemple 2', ['Je convertis $144$ km/h en m/s.', ...copieMs(144)]) +
+      seyes('Exemple 3', ['Je convertis $2,8$ g/cm³ en kg/m³.', ...copieKgm3(2.8)]) +
+      seyes('Exemple 4', ['Je convertis $9$ m³/h en L/min.', ...copieLmin(9)]) +
+      cadre('Pour vérifier', '<ul><li>Le nombre de km/h est plus grand que le nombre de m/s.</li><li>Le nombre de kg/m³ est 1 000 fois plus grand que le nombre de g/cm³. Pour l’eau, 1 g/cm³ = 1 000 kg/m³.</li></ul>') +
+      attention('Pour comparer deux vitesses, deux débits ou deux masses volumiques, il faut la même unité.') },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Reconnaître la grandeur, calculer la masse d’une barre, remplir une cuve, comparer deux ampoules, corriger une copie.',
+    retenir: 'Je cherche l’unité de la réponse, je convertis les données, puis je calcule. Je réponds par une phrase avec l’unité.',
+    niveaux: ['Reconnaître la grandeur', 'La masse d’une barre', 'Remplir une cuve', 'Comparer deux ampoules', 'Corriger une copie'], gen: (n, ex) => [exoChoisir, exoObjet, exoCuve, exoLampes, exoCopie][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je cherche l’unité de la réponse. Elle me dit ce que je dois calculer.', 'Je vérifie les unités de l’énoncé et je convertis.', 'Je calcule.', 'Je réponds par une phrase avec l’unité.', 'Je me demande si le résultat est possible.'])) +
+      '<p>Une dalle de pierre a la forme d’un pavé droit. Sa longueur est de $50$ cm, sa largeur est de $30$ cm et sa hauteur est de $4$ cm. La masse volumique de cette pierre est de $2,3$ g/cm³. Quelle est la masse de la dalle en kilogrammes ?</p>' +
+      seyes('Exemple 1', ['$V = 50 * 30 * 4$', box(`$V = ${num(6000)}$ cm³`), 'La masse est proportionnelle au volume.', ...regle('Masse (g)', [2.3, 'x'], 'Volume (cm³)', [1, 6000]).copie, `La masse de la dalle est de $${num(13800)}$ g, soit $13,8$ kg.`]) +
+      `<p>Un réservoir contient $3$ m³ d’eau. Une pompe le vide avec un débit de $40$ L/min. Combien de temps faut-il ?</p>` +
+      seyes('Exemple 2', [`$3$ m³ $= ${num(3000)}$ L`, 'À débit constant, le volume est proportionnel à la durée.', ...regle('Volume (L)', [40, 3000], MIN, [1, 'x']).copie, 'Il faut $75$ min, soit $1$ h $15$ min.']) +
+      attention('Un résultat impossible montre une erreur d’unité. Un four ne consomme pas $2\u202f000$ kWh en une heure.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   5. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const u = u => ({ u });
+const PROP_MV = 'La masse est proportionnelle au volume.', PROP_D = 'À débit constant, le volume est proportionnel à la durée.';
+const DS = {
+  A: [
+    { titre: 'Questions rapides', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Convertis $5,2$ kg en grammes.', 5200, u('g')), [`$5,2 * ${num(1000)} = ${num(5200)}$`, box(`$5,2$ kg $= ${num(5200)}$ g`)]),
+      pt(1, Qn('Convertis $1$ h $42$ min en heures. Donne une écriture décimale.', 1.7, u('h')), ['$‹42/60› = 0,7$', box('$1$ h $42$ min $= 1,7$ h')]),
+      pt(1, Qn('Une voiture roule à la vitesse constante de $85$ km/h. Quelle distance parcourt-elle en $3$ h ?', 255, u('km')), [box('$85 * 3 = 255$'), 'La voiture parcourt $255$ km.']),
+      pt(1, Qn('Un radiateur a une puissance de $2$ kW. Quelle énergie consomme-t-il en $4,5$ h ?', 9, u('kWh')), [EPT, '$E = 2 * 4,5$', box('$E = 9$ kWh')])] },
+    { titre: 'Le trajet à moto', intro: '<p>Un motard parcourt $98$ km en $1$ h $24$ min.</p>', qs: [
+      pt(1, Qn('Convertis la durée du trajet en minutes.', 84, u('min')), [box('$1$ h $24$ min $= 84$ min')]),
+      pt(2, Qn('Quelle est la vitesse moyenne du motard en km/h ?', 70, u('km/h')), [EN60, ...regle(KM, [98, 'x'], MIN, [84, 60]).copie, 'La vitesse moyenne du motard est de $70$ km/h.']),
+      pt(1.5, Qn('Le motard roule ensuite à la vitesse constante de $70$ km/h. Quelle distance parcourt-il en $33$ min ?', 38.5, u('km')), [CONST, ...regle(KM, [70, 'x'], MIN, [60, 33]).copie, 'Le motard parcourt $38,5$ km.'])] },
+    { titre: 'La médaille ancienne', intro: `<p>Une médaille a une masse de $${num(1022)}$ g et un volume de $140$ cm³. Elle est faite d’un seul métal.</p><div class="defile"><table class="prop"><tr><th>Métal</th><th>Masse volumique (g/cm³)</th></tr><tr><td>Titane</td><td>$4,5$</td></tr><tr><td>Étain</td><td>$7,3$</td></tr><tr><td>Laiton</td><td>$8,5$</td></tr><tr><td>Or</td><td>$19,3$</td></tr></table></div>`, qs: [
+      pt(1.5, Qn('Quelle est la masse volumique de ce métal en g/cm³ ?', 7.3, u('g/cm³')), ['masse volumique $= ‹m/V›$', `masse volumique $= ‹${num(1022)}/140›$`, box('masse volumique $= 7,3$ g/cm³')]),
+      pt(1, Qc('En quel métal cette médaille est-elle ?', 'Étain', ['Titane', 'Étain', 'Laiton', 'Or']), [box('La médaille est en étain.')]),
+      pt(2, Qn('Une bague en or a une masse de $11,58$ g. Quel est son volume en cm³ ?', .6, u('cm³')), [PROP_MV, ...regle('Masse (g)', [19.3, 11.58], 'Volume (cm³)', [1, 'x']).copie, 'Le volume de la bague est de $0,6$ cm³.'])] },
+    { titre: 'Le bassin', intro: '<p>Un bassin a la forme d’un pavé droit. Sa longueur est de $4,2$ m, sa largeur est de $2,5$ m et sa hauteur est de $0,8$ m. On le remplit entièrement avec une pompe. Le débit de la pompe est de $56$ L/min.</p>', qs: [
+      pt(1, Qn('Quel est le volume du bassin en m³ ?', 8.4, u('m³')), ['$V = 4,2 * 2,5 * 0,8$', box('$V = 8,4$ m³')]),
+      pt(.5, Qn('Convertis ce volume en litres.', 8400, u('L')), [box(`$8,4$ m³ $= ${num(8400)}$ L`)]),
+      pt(1.5, Qn('Combien de minutes le remplissage dure-t-il ?', 150, u('min')), [PROP_D, ...regle('Volume (L)', [56, 8400], MIN, [1, 'x']).copie, 'Le remplissage dure $150$ min.']),
+      pt(1, Qt('Écris cette durée en heures et minutes.', 150), ['$150 = 2 * 60 + 30$', box('$150$ min $=$ $2$ h $30$ min')])] },
+    { titre: 'Le chauffage de l’atelier', intro: `<p>Un chauffage a une puissance de $${num(1250)}$ W. On l’utilise $6$ h par jour pendant $20$ jours. Le prix de 1 kWh est de $0,22$ €.</p>`, qs: [
+      pt(.5, Qn(`Convertis $${num(1250)}$ W en kW.`, 1.25, u('kW')), [box(`$${num(1250)}$ W $= 1,25$ kW`)]),
+      pt(1.5, Qn('Quelle énergie ce chauffage consomme-t-il pendant ces $20$ jours ?', 150, u('kWh')), ['$6 * 20 = 120$ h', EPT, '$E = 1,25 * 120$', box('$E = 150$ kWh')]),
+      pt(1, Qn('Quel est le prix à payer ?', 33, u('€')), [box('$150 * 0,22 = 33$'), 'Le prix à payer est de $33$ €.'])] }
+  ],
+  B: [
+    { titre: 'Calculer de tête', intro: '<p>Fais cet exercice sans calculatrice.</p>', qs: [
+      pt(1, Qn('Convertis $360$ mL en litres.', .36, u('L')), [`$‹360/${num(1000)}› = 0,36$`, box('$360$ mL $= 0,36$ L')]),
+      pt(1, Qt('Convertis $2,2$ h en heures et minutes.', 132), ['$0,2 * 60 = 12$', box('$2,2$ h $=$ $2$ h $12$ min')]),
+      pt(1, Qn('Une photocopieuse imprime $126$ pages en $6$ min. Quelle est sa vitesse d’impression en pages/min ?', 21, u('pages/min')), [box('$‹126/6› = 21$'), 'La photocopieuse imprime $21$ pages/min.']),
+      pt(1, Qn('Un cube en bois a un volume de $90$ cm³. Sa masse volumique est de $0,6$ g/cm³. Quelle est sa masse en grammes ?', 54, u('g')), [box('$0,6 * 90 = 54$'), 'La masse du cube est de $54$ g.'])] },
+    { titre: 'La copie de Nora', intro: `<p>Nora a répondu à deux questions. Ses deux réponses sont fausses.</p><div class="defile"><table><tr><th>Question 1</th><td>Un aspirateur de $650$ W fonctionne pendant $2$ h. Quelle énergie consomme-t-il en kWh ?</td><td>$650 * 2 = ${num(1300)}$<br>L’énergie est de $${num(1300)}$ kWh.</td></tr><tr><th>Question 2</th><td>Un car parcourt $63$ km en $1$ h $48$ min. Quelle est sa vitesse moyenne en km/h ?</td><td>$‹63/1,48› ≈ 42,6$<br>La vitesse moyenne est de $42,6$ km/h.</td></tr></table></div>`, qs: [
+      pt(.5, Qc('Quelle erreur Nora a-t-elle faite à la question 1 ?', 'Elle n’a pas converti les watts en kilowatts.', ['Elle a multiplié au lieu de diviser.', 'Elle n’a pas converti les watts en kilowatts.', 'Elle a mal converti la durée.']), [box('Il faut convertir les watts en kilowatts.')]),
+      pt(1, Qn('Quelle est la bonne réponse à la question 1 ?', 1.3, u('kWh')), ['$650$ W $= 0,65$ kW', EPT, '$E = 0,65 * 2$', box('$E = 1,3$ kWh')]),
+      pt(1, Qc('Quelle erreur Nora a-t-elle faite à la question 2 ?', 'Elle a remplacé 1 h 48 min par 1,48 h.', ['Elle a divisé la durée par la distance.', 'Elle devait multiplier la distance par la durée.', 'Elle a remplacé 1 h 48 min par 1,48 h.']), [box('$1$ h $48$ min $= 1,8$ h et non $1,48$ h')]),
+      pt(1.5, Qn('Quelle est la bonne réponse à la question 2 ?', 35, u('km/h')), ['$1$ h $48$ min $= 108$ min', EN60, ...regle(KM, [63, 'x'], MIN, [108, 60]).copie, 'La vitesse moyenne du car est de $35$ km/h.'])] },
+    { titre: 'Les communes', intro: `<p>La commune de Valbois compte $${num(3780)}$ habitants et sa superficie est de $42$ km². La commune de Montclair compte $${num(2964)}$ habitants et sa superficie est de $26$ km².</p>`, qs: [
+      pt(1, Qn('Quelle est la densité de population de Valbois en habitants par km² ?', 90, u('hab/km²')), [`densité $= ‹${num(3780)}/42›$`, box('densité $= 90$ hab/km²')]),
+      pt(1, Qn('Quelle est la densité de population de Montclair en habitants par km² ?', 114, u('hab/km²')), [`densité $= ‹${num(2964)}/26›$`, box('densité $= 114$ hab/km²')]),
+      pt(1, Qc('Quelle commune a la plus grande densité de population ?', 'Montclair', ['Valbois', 'Montclair', 'Les deux densités sont égales.']), ['$114 > 90$', box('Montclair a la plus grande densité de population.')]),
+      pt(1.5, Qn(`La densité de population d’une troisième commune est de $78$ hab/km². Cette commune compte $${num(4524)}$ habitants. Quelle est sa superficie en km² ?`, 58, u('km²')), ['À densité constante, la population est proportionnelle à la superficie.', ...regle('Nombre d’habitants', [78, 4524], 'Superficie (km²)', [1, 'x']).copie, 'La superficie de cette commune est de $58$ km².'])] },
+    { titre: 'La tempête', intro: '<p>Un parc ferme ses portes quand la vitesse du vent dépasse $95$ km/h. Un appareil mesure un vent de $27,5$ m/s.</p>', qs: [
+      pt(2, Qn('Convertis la vitesse du vent en km/h.', 99, u('km/h')), copieKmh(27.5)),
+      pt(1, Qc('Le parc doit-il fermer ses portes ?', 'Oui', ['Oui', 'Non']), ['$99 > 95$', box('Le parc doit fermer ses portes.')])] },
+    { titre: 'Les poutres', intro: `<p>Une poutre en acier a la forme d’un pavé droit. Sa longueur est de $3$ m, sa largeur est de $0,2$ m et sa hauteur est de $0,1$ m. La masse volumique de l’acier est de $${num(7850)}$ kg/m³.</p>`, qs: [
+      pt(1, Qn('Quel est le volume de cette poutre en m³ ?', .06, u('m³')), ['$V = 3 * 0,2 * 0,1$', box('$V = 0,06$ m³')]),
+      pt(1.5, Qn('Quelle est la masse de cette poutre en kilogrammes ?', 471, u('kg')), [PROP_MV, ...regle('Masse (kg)', [7850, 'x'], 'Volume (m³)', [1, .06]).copie, 'La masse de la poutre est de $471$ kg.']),
+      pt(1, Qn(`Une remorque peut porter au maximum $${num(1600)}$ kg. Combien de poutres peut-elle porter au maximum ?`, 3), [`$471 * 3 = ${num(1413)}$ et $471 * 4 = ${num(1884)}$`, box('La remorque peut porter au maximum $3$ poutres.')]),
+      pt(1, Qn('Convertis la masse volumique de l’acier en g/cm³.', 7.85, u('g/cm³')), copieGcm3(7850))] }
+  ]
+};
+/* Nombres remarquables d'un texte : les nombres décimaux et les nombres plus grands que 100, sauf ceux des conversions.
+   Un exercice tiré au sort n'utilise jamais dans son énoncé un nombre remarquable des D.S. */
+const COURANTS = new Set(['1000', '3600', '1000000', '0,1', '0,2', '0,5', '0,6', '0,8', '1,2', '1,5', '2,5', '4,5', '120', '140', '150']);
+const nombres = html => (html.replace(/\u202f/g, '').match(/\d+(?:,\d+)?/g) || []).filter(n => (n.includes(',') || +n > 100) && !COURANTS.has(n));
+const RESERVE = new Set(Object.values(DS).flat().flatMap(x => nombres([x.intro, ...x.qs.flatMap(q => [q.q, reponse(q), ...q.corr])].join(' '))));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe grandeurs-composees-)
+   ===================================================================== */
+const PREFIXE = 'grandeurs-composees-', CODE = 'GC3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+const EN_LETTRES = { h: 'heures', min: 'minutes', s: 'secondes', km: 'kilomètres', m: 'mètres', g: 'grammes', kg: 'kilogrammes', L: 'litres', 'm³': 'mètres cubes', 'cm³': 'centimètres cubes', 'km²': 'kilomètres carrés', kW: 'kilowatts', kWh: 'kilowattheures', '€': 'euros' };
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre avec son unité, choix, ou deux cases pour une durée. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const saisie = (cls, inputMode, placeholder, label) => { const i = dom('input', cls); Object.assign(i, { type: 'text', inputMode, autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder }); i.setAttribute('aria-label', label); return i; };
+  if (t.type === 'temps') {
+    const cases = t.us.map(u => saisie('saisie temps', 'numeric', '', `${nom}, ${EN_LETTRES[u]}`));
+    cases.forEach((c, k) => el.append(c, dom('span', 'unite', t.jour && k ? '' : t.us[k])));
+    return { el, lire: () => cases.some(c => c.value.trim()) ? cases.map(c => c.value).join(';') : '', remettre: v => (v || '').split(';').forEach((x, k) => { if (cases[k]) cases[k].value = x; }), fermer: () => cases.forEach(c => c.disabled = true) };
+  }
+  const i = saisie('saisie', 'decimal', 'Nombre', nom + (t.u ? `, en ${EN_LETTRES[t.u] || t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', phrase(reponse(t))), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple) return o;
+    if (essai > 200 || !nombres(o.enonce).some(n => RESERVE.has(n)) && o.enonce !== precedent) { precedent = o.enonce; return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Grandeurs composées · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée à partir de l’exercice 2 · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit les unités et converti les données avant de calculer', 'fait un tableau de proportionnalité avec 60 min ou avec 1', 'utilisé des kW et des heures pour une énergie en kWh', 'écrit le calcul complet et pas seulement le résultat', 'répondu par une phrase avec la bonne unité'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice sauf pour l’exercice 1, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

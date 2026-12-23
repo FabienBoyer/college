@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 17 : Représentation de données – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent vert de la 6e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#2f7a45; --marge:#a9d3b5;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+
+
+sup{font-size:.68em;line-height:0}
+/* Tableaux de données, listes de réponses, fractions */
+.donnees{margin:.7em 0;font-size:1rem;line-height:1.4;color:var(--texte)}
+.donnees td{text-align:center;font-family:var(--maths);font-size:1.08em}
+.donnees .garde>*{background:#e7f5ed;font-weight:700}
+.donnees .barree>*{color:#8a93a8;font-weight:400}
+.donnees input{width:22px;height:22px;accent-color:var(--encre);vertical-align:middle}
+.donnees label{display:flex;align-items:center;gap:.6em;min-height:34px;cursor:pointer}
+.donnees input{flex:none}
+.lettre{color:#b8322a;font-family:var(--maths);font-size:1.1em}
+.recueil{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px 10px;margin:.6em 0 1em;padding:.6em .9em;background:#f6f8fe;border-radius:8px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:var(--maths);line-height:1.15;margin:0 .15em}
+.frac>span+span{border-top:1.5px solid currentColor}
+.frac>span{padding:0 .25em}
+
+/* Figures */
+svg.figure{display:block;font-weight:400;overflow:visible;width:100%;height:auto;margin:10px auto;font-family:"Atkinson Hyperlegible","STIX Two Text","Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 20px;margin:0 0 16px;align-items:end}
+.figures figure{margin:0;text-align:center}
+.figures figcaption{font-size:.95em;line-height:1.4}
+.calque{line-height:1.4;background:#fffffff2;border-radius:6px;margin:6px 0 26px;padding:2px 8px}
+.placer,.cocher{width:100%;min-width:0}
+.ds-saisie .reponse{min-width:0;max-width:100%}
+.placer svg.figure{touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:4px auto}
+.placer svg.figure[tabindex]{cursor:pointer}
+.placer svg.figure:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.placer .consigne{margin:0;color:var(--gris);font-size:.95em;text-align:center}
+.placer .papier{display:none}
+.reglage{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.reglage .consigne{min-width:13em}
+.petit{width:46px;height:44px;flex:none;border:2px solid var(--encre2);border-radius:8px;background:#fff;color:var(--encre);font-size:1.3rem;line-height:1}
+.petit:hover{background:#eef2fb}
+.compteurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px}
+.compteurs .nom{flex:1}
+.compteurs .compte{min-width:1.6em;text-align:center;font-family:var(--maths);font-size:1.25rem}
+.puce{width:18px;height:18px;border-radius:4px;flex:none}
+@media (max-width:600px){
+  .donnees{font-size:.9rem}
+  .donnees th,.donnees td{padding:.35em .4em}
+  .reglage{gap:8px}
+  .reglage .consigne{min-width:0;flex:1}
+}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#eef7f0}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie:not(.dessin),.placer .consigne,.placer .pose,.placer .solution,.reglage,.placer:has(.papier)>:not(.papier),.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-question,.cours .seyes,.retenir,.attention{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .ds-question{margin:5pt 0;padding-top:3pt}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .ds-saisie.dessin{border:0;padding:0;background:none}
+  svg.figure{width:8.6cm;margin:5pt auto;break-inside:avoid}
+  .placer .papier{display:block}
+  .donnees{break-inside:avoid}
+  .donnees label{min-height:0}
+  .donnees input{appearance:none;-webkit-appearance:none;width:11pt;height:11pt;border:1pt solid #333;background:#fff}
+  .donnees .garde>*{background:#fff;font-weight:400}
+  .recueil{grid-template-columns:repeat(9,1fr);border:1px solid #ccc;padding:4pt 8pt}
+  .ds-exo>:not(.ds-question){break-after:avoid}
+  .ds-exo:not(:has(.ds-question svg)){break-inside:avoid}
+  .figures{grid-template-columns:repeat(2,1fr);break-inside:avoid}
+  .figures svg.figure{width:7.6cm}
+  .ds-saisie.dessin svg.figure{width:9.4cm;margin:5pt 0 5pt 1cm}
+  .calque{margin:4pt 0}
+  .seyes{padding:10pt 14pt;background:none;line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../6e/">← Toutes les applications</a>
+  <h1><span>Chapitre 17 : Représentation de données</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6;
+const num = n => String(fix(n)).replace('.', ',');
+const deci = (a, b) => R(a * 10, b * 10) / 10;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : ce qui est entre deux $ est un calcul.   * → ×   - → −   {a/b} → fraction */
+const frac = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const maths = s => `<span class="m${s.length < 24 ? ' court' : ''}">${s.replace(/\*/g, '×').replace(/-/g, '−')}</span>`;
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/\{(\d+)\/(\d+)\}/g, (_, a, b) => frac(a, b)).replace(/« /g, '«\u00a0').replace(/ ([?;:!»%€])/g, '\u00a0$1').replace(/(\d) (cm|kg|g|L|h|min|km|°C|élèves)(?![a-zà-ÿ])/g, '$1\u00a0$2');
+const box = s => `<span class="box">${s}</span>`;
+const s1 = n => n > 1 ? 's' : '';
+const pl = (n, mot) => `${num(n)} ${mot}${s1(n)}`;
+const cit = s => `« ${s} »`;
+const somme = t => fix(t.reduce((a, b) => a + b, 0));
+const plus = t => t.map(num).join(' + ');
+const rangMax = t => t.indexOf(Math.max(...t)), rangMin = t => t.indexOf(Math.min(...t));
+const maj = s => s[0].toUpperCase() + s.slice(1);
+
+/* =====================================================================
+   2. TABLEAUX ET GRAPHIQUES
+   ===================================================================== */
+const BLEU = '#1d3a8a', ROUGE = '#b8322a', GRILLE = '#c9d3ee', GRIS = '#5b6478', BARRE = '#257de0';
+/* Couleurs des secteurs, dans un ordre fixe : deux couleurs voisines restent distinctes pour un élève daltonien. */
+const COUL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'];
+const r1 = n => Math.round(n * 10) / 10;
+const svg = (w, h, corps, titre, max = w) => `<svg class="figure" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${titre}">${corps}</svg>`;
+const ligne = (x1, y1, x2, y2, c = BLEU, l = 2, o = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${c}" stroke-width="${l}" ${o}/>`;
+const texte = (x, y, t, ancre = 'middle', c = '#1b2333', taille = 16) => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${ancre}" font-size="${taille}" fill="${c}">${t}</text>`;
+const TIRETS = 'stroke-dasharray="6 5"';
+
+/* tete : titres des colonnes ; lignes : contenu, la première case de chaque ligne est un titre.
+   coche : ajoute une case à cocher devant le titre de chaque ligne ; garde : lignes à mettre en valeur. */
+function tableau(tete, lignes, { coche = false, garde } = {}) {
+  const c = v => typeof v === 'number' ? num(v) : v;
+  return `<div class="defile"><table class="donnees"><tr>${tete.map(t => `<th>${t}</th>`).join('')}</tr>${lignes.map((l, i) => `<tr${garde ? ` class="${garde.includes(i) ? 'garde' : 'barree'}"` : ''}>${l.map((v, j) => j ? `<td>${c(v)}</td>` : `<th>${coche ? `<label><input type="checkbox" value="${i}"> ${c(v)}</label>` : c(v)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+}
+const tabEffectifs = (x, noms, effs, y = 'Effectif') => tableau([x, ...noms], [[y, ...effs]]);
+const lettre = l => `<b class="lettre">${l}</b>`;
+
+/* ---------- Diagramme en barres et courbe ----------
+   d : { type: 'barres' ou 'courbe', noms, effs, x, y (titres des axes), pas (graduation), max, min } */
+const G = { x0: 52, x1: 394, y0: 222, y1: 34 };
+const plafond = (effs, pas) => (Math.floor(Math.max(...effs) / pas) + 1) * pas;
+const base = d => d.min || 0;
+const posX = (d, i) => d.type === 'courbe' ? G.x0 + 16 + i * (G.x1 - G.x0 - 32) / (d.noms.length - 1) : G.x0 + (i + .5) * (G.x1 - G.x0) / d.noms.length;
+const posY = (d, v) => G.y0 - (v - base(d)) / (d.max - base(d)) * (G.y0 - G.y1);
+/* Dessin des données ; tirets : réponse de l'élève, montrée à côté de la bonne. */
+function traceDonnees(d, effs, tirets = false) {
+  const c = tirets ? GRIS : BARRE, plein = effs.map((v, i) => [v, i]).filter(p => p[0] !== null && p[0] !== undefined);
+  if (d.type === 'courbe') {
+    const p = plein.map(([v, i]) => [posX(d, i), posY(d, v)]);
+    let s = '';
+    for (let k = 1; k < plein.length; k++) if (plein[k][1] === plein[k - 1][1] + 1) s += ligne(...p[k - 1], ...p[k], c, 2.4, tirets ? TIRETS : '');
+    return s + p.map(q => `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="5" fill="${tirets ? 'none' : c}" stroke="${tirets ? GRIS : '#fffefa'}" stroke-width="1.6"/>`).join('');
+  }
+  const l = Math.min(46, (G.x1 - G.x0) / d.noms.length * .56);
+  return plein.map(([v, i]) => `<rect x="${r1(posX(d, i) - l / 2)}" y="${r1(posY(d, v))}" width="${r1(l)}" height="${r1(G.y0 - posY(d, v))}" fill="${tirets ? 'none' : c}" stroke="${tirets ? GRIS : BLEU}" stroke-width="1.6" ${tirets ? TIRETS : ''}/>`).join('');
+}
+/* o.lire : rang d'une donnée dont on montre la lecture en rouge ; o.vide : repère sans les données. */
+function graphe(d, o = {}) {
+  let s = '';
+  for (let v = base(d); v <= d.max + 1e-9; v += d.pas) s += ligne(G.x0, posY(d, v), G.x1, posY(d, v), v === base(d) ? BLEU : GRILLE, v === base(d) ? 2 : 1) + texte(G.x0 - 8, posY(d, v) + 5, num(v), 'end');
+  if (d.type === 'courbe') d.noms.forEach((_, i) => { s += ligne(posX(d, i), G.y0, posX(d, i), G.y1, GRILLE, 1); });
+  s += ligne(G.x0, G.y0, G.x0, G.y1 - 10);
+  d.noms.forEach((n, i) => { s += texte(posX(d, i), G.y0 + 20, n); });
+  s += texte(4, 14, d.y, 'start', BLEU) + texte(G.x1 + 4, G.y0 + 44, d.x, 'end', BLEU);
+  s += `<g class="pose">${o.vide ? '' : traceDonnees(d, d.effs)}</g><g class="solution"></g>`;
+  if (o.lire !== undefined) { const x = posX(d, o.lire), y = posY(d, d.effs[o.lire]); s += (d.type === 'courbe' ? ligne(x, G.y0, x, y, ROUGE, 2, TIRETS) : '') + ligne(x, y, G.x0, y, ROUGE, 2, TIRETS); }
+  const dit = o.vide ? `Repère vide, ${d.x}, ${d.y}` : `${d.type === 'courbe' ? 'Courbe' : 'Diagramme en barres'}, ${d.y}. ${d.noms.map((n, i) => `${n}, ${num(d.effs[i])}`).join('. ')}`;
+  return svg(400, 274, s, dit, 470);
+}
+
+/* ---------- Diagramme circulaire ----------
+   parts : nombre de parts de chaque secteur ; n : nombre total de parts. Le premier secteur commence en haut.
+   o.textes : texte écrit sous chaque nom ; o.traits : montre le partage en n parts égales. */
+const surCercle = (r, t, c = [200, 122]) => [c[0] + r * Math.sin(2 * Math.PI * t), c[1] - r * Math.cos(2 * Math.PI * t)];
+function disque(noms, parts, n, o = {}) {
+  const R0 = 86;
+  let s = `<circle cx="200" cy="122" r="${R0}" fill="#fff" stroke="${BLEU}" stroke-width="2"/>`, a = 0, t = '';
+  parts.forEach((p, i) => {
+    if (!p) return;
+    const b = a + p / n, A = surCercle(R0, a), B = surCercle(R0, b);
+    s += p === n ? `<circle cx="200" cy="122" r="${R0}" fill="${COUL[i]}"/>` : `<path d="M200 122L${A.map(r1)}A${R0} ${R0} 0 ${b - a > .5 ? 1 : 0} 1 ${B.map(r1)}Z" fill="${COUL[i]}" stroke="#fffefa" stroke-width="2"/>`;
+    const m = (a + b) / 2, L = surCercle(R0 + 13, m), x = Math.sin(2 * Math.PI * m), anc = x > .25 ? 'start' : x < -.25 ? 'end' : 'middle', deux = o.textes?.[i], y = L[1] + (Math.cos(2 * Math.PI * m) > .8 ? (deux ? -14 : 2) : Math.cos(2 * Math.PI * m) < -.8 ? 12 : (deux ? -2 : 5));
+    t += texte(L[0], y, noms[i], anc) + (deux ? texte(L[0], y + 18, deux, anc) : '');
+    a = b;
+  });
+  if (o.traits) for (let k = 0; k < n; k++) s += ligne(200, 122, ...surCercle(R0, k / n), o.vide ? BLEU : '#fffefa', o.vide ? 1.2 : 1.4);
+  if (o.traits) s += `<circle cx="200" cy="122" r="${R0}" fill="none" stroke="${BLEU}" stroke-width="2"/>`;
+  return svg(400, 246, s + t, `Diagramme circulaire. ${noms.map((x, i) => parts[i] ? x + (o.textes ? ', ' + o.textes[i] : o.traits ? `, ${parts[i]} parts sur ${n}` : '') : '').filter(Boolean).join('. ')}`, 440);
+}
+
+/* ---------- Objet posé le long d'une règle ---------- */
+function regle(l, nom, forme = 0) {
+  const c = 25, x = v => 14 + v * c;
+  const objet = [
+    `<path d="M${x(0)} 34Q${x(l * .45)} 2 ${x(l)} 34Q${x(l * .45)} 66 ${x(0)} 34Z" fill="#bfe3c9" stroke="#2f7a45" stroke-width="2"/>${ligne(x(0), 34, x(l), 34, '#2f7a45', 1.4)}`,
+    `<rect x="${x(0)}" y="24" width="${r1((l - .7) * c)}" height="20" fill="#f6d9a0" stroke="${BLEU}" stroke-width="2"/><path d="M${x(l - .7)} 24L${x(l)} 34L${x(l - .7)} 44Z" fill="#fff" stroke="${BLEU}" stroke-width="2"/>`,
+    `<path d="M${x(0)} 34H${x(l)}" stroke="#c2661a" stroke-width="9"/>`][forme];
+  let s = objet + `<rect x="4" y="70" width="${x(12) + 6}" height="40" fill="#fff8df" stroke="${GRIS}"/>`;
+  for (let i = 0; i <= 24; i++) s += ligne(x(i / 2), 70, x(i / 2), i % 2 ? 78 : 84, BLEU, 1.3) + (i % 2 ? '' : texte(x(i / 2), 102, i / 2));
+  return `<figure>${svg(328, 114, s + ligne(x(l), 34, x(l), 84, ROUGE, 1.6, TIRETS), `${nom}, posé le long d’une règle graduée en demi-centimètres`)}<figcaption>${nom}</figcaption></figure>`;
+}
+
+/* =====================================================================
+   3. QUESTIONS ET VÉRIFICATION DES RÉPONSES
+   ===================================================================== */
+/* Une question : { q, a, type, aide, pourquoi, erreurs, defaut, options }
+   type « nombre », « choix », « graphe » (barres ou points à placer), « disque » (parts à colorier) ou « lignes » (lignes d'un tableau à cocher).
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas). */
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...o, erreurs: (o.erreurs || []).filter(e => e[0] !== fix(a)) });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+const Qg = (q, d, o = {}) => ({ type: 'graphe', q, d, a: d.effs.join(';'), ...o });
+const Qd = (q, noms, parts, n, o = {}) => ({ type: 'disque', q, noms, parts, n, a: parts.join(';'), ...o });
+/* T : { tete, lignes } ; bons : rangs des lignes à garder */
+const Ql = (q, T, bons, o = {}) => ({ type: 'lignes', q, T, bons, a: bons.join(';'), ...o });
+const DESSIN = ['graphe', 'disque', 'lignes'];
+
+function verifier(t, saisie) {
+  const s = String(saisie ?? '').trim();
+  const vide = { choix: 'Choisis une réponse.', nombre: 'Écris ta réponse avant de valider.', graphe: 'Complète le graphique avant de valider.', disque: 'Colorie les parts du disque avant de valider.', lignes: 'Coche les lignes à garder avant de valider.' };
+  if (!s) return { etat: 'avis', vide: true, msg: vide[t.type] };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? { etat: 'juste' } : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  if (t.type === 'nombre') {
+    const n = s.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.').replace(/(%|€|°C?|cm|kg|km|g|l|min|h|élèves?)$/i, '');
+    if (!/^\d+(\.\d+)?$/.test(n)) return { etat: 'avis', msg: 'Écris seulement un nombre, sans unité.' };
+    if (Math.abs(+n - t.a) < 1e-9) return { etat: 'juste' };
+    return faux((t.erreurs || []).find(e => Math.abs(e[0] - n) < 1e-9)?.[1]);
+  }
+  if (t.type === 'lignes') {
+    const c = s.split(';').map(Number), nom = i => cit(t.T.lignes[i][0]), trop = c.find(i => !t.bons.includes(i));
+    if (trop !== undefined) return faux(`${nom(trop)} ne convient pas. Relis sa ligne.`);
+    return c.length === t.bons.length ? { etat: 'juste' } : faux('Il manque au moins une ligne. Vérifie toutes les lignes, une par une.');
+  }
+  const v = s.split(';').map(x => x === '' ? null : +x), bon = t.type === 'graphe' ? t.d.effs : t.parts;
+  if (t.type === 'disque' && somme(v) < t.n) return { etat: 'avis', incomplet: true, msg: 'Il reste des parts à colorier.' };
+  const manque = v.indexOf(null);
+  if (manque >= 0) return { etat: 'avis', incomplet: true, msg: t.d.type === 'courbe' ? `Il manque le point au-dessus de ${t.d.noms[manque]}.` : `Il manque la barre ${cit(t.d.noms[manque])}.` };
+  const i = v.findIndex((x, k) => x !== bon[k]);
+  if (i < 0) return { etat: 'juste' };
+  if (t.type === 'disque') return faux(`Vérifie le nombre de parts de ${cit(t.noms[i])}.`);
+  return faux(`Vérifie ${t.d.type === 'courbe' ? `le point au-dessus de ${t.d.noms[i]}` : `la barre ${cit(t.d.noms[i])}`}. On monte de ${num(t.d.pas)} à chaque trait.`);
+}
+const reponse = t => t.type === 'choix' ? t.a : t.type === 'nombre' ? `$${num(t.a)}$` : t.type === 'graphe' ? graphe(t.d) : t.type === 'disque' ? disque(t.noms, t.parts, t.n, { traits: true }) : tableau(t.T.tete, t.T.lignes, { garde: t.bons });
+const attendue = t => ({ graphe: 'Le graphique attendu est dessiné en bleu. Ta réponse reste en pointillés.', disque: 'Le diagramme attendu est dessiné.', lignes: `Il fallait garder ${t.type === 'lignes' ? et(t.bons.map(i => cit(t.T.lignes[i][0]))) : ''}.` })[t.type] || (t.type === 'choix' ? `La réponse attendue est : ${t.a}${/[.?!]$/.test(t.a) ? '' : '.'}` : `La réponse attendue est ${reponse(t)}.`);
+const et = t => t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t.at(-1);
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie, figure } :
+     cle     repères utilisés pour ne pas redonner deux fois de suite le même exercice, ni les nombres des D.S. blancs
+     etapes  questions posées une par une dans l'exemple et avec de l'aide
+     seul    questions posées dans « Je m'entraîne seul »
+     copie   lignes de la correction rédigée ; figure : dessin placé au-dessus
+   Toutes les données sont inventées.
+   ===================================================================== */
+const suite = t => t.join('-');
+/* n valeurs distinctes, multiples de u */
+function valeurs(n, min, max, u = 1, ok = () => true) {
+  for (;;) { const t = Array.from({ length: n }, () => fix(u * R(Math.ceil(min / u), Math.floor(max / u)))); if (new Set(t).size === n && ok(t)) return t; }
+}
+const SUJETS = [
+  { q: 'Comment viens-tu au collège ?', x: 'Moyen de transport', noms: ['À pied', 'Bus', 'Voiture', 'Vélo'] },
+  { q: 'Quel est ton fruit préféré ?', x: 'Fruit', noms: ['Pomme', 'Banane', 'Fraise', 'Kiwi'] },
+  { q: 'Quel sport veux-tu essayer ?', x: 'Sport', noms: ['Judo', 'Tennis', 'Escalade', 'Danse'] },
+  { q: 'Quel animal voudrais-tu avoir ?', x: 'Animal', noms: ['Chat', 'Chien', 'Lapin', 'Tortue'] },
+  { q: 'Quel genre de livre préfères-tu ?', x: 'Genre', noms: ['Roman', 'BD', 'Manga', 'Conte'] }
+];
+
+/* ---------- 1. Préparer une enquête et recueillir des données ---------- */
+/* q, qui, rep : la bonne réponse, puis deux mauvaises avec leur explication */
+const ENQUETES = [
+  { but: 'Le collège veut installer un garage à vélos. Il veut savoir comment les élèves viennent au collège.',
+    q: ['Comment viens-tu au collège le plus souvent ?', ['Aimes-tu le vélo ?', 'On peut aimer le vélo et venir en bus.'], ['Le vélo est mieux que la voiture, n’est-ce pas ?', 'Cette question pousse l’élève à répondre oui.']],
+    qui: ['Des élèves de toutes les classes, choisis au hasard', ['Les élèves qui attendent le bus', 'Ces élèves vont presque tous répondre la même chose.'], ['Les professeurs du collège', 'On veut connaître les habitudes des élèves.']],
+    rep: ['À pied, à vélo, en bus, en voiture, autre', ['En bus, en voiture', 'Un élève qui vient à pied ne peut pas répondre.'], ['À pied, en bus, en transport en commun, autre', 'Le bus est un transport en commun. Deux réponses conviennent au même élève.']] },
+  { but: 'La cantine veut jeter moins de nourriture. Elle veut savoir ce que les élèves laissent le plus souvent.',
+    q: ['Que laisses-tu le plus souvent sur ton plateau ?', ['Manges-tu à la cantine tous les jours ?', 'La réponse ne dit pas ce que l’élève laisse.'], ['Les légumes ne sont pas bons, n’est-ce pas ?', 'Cette question pousse l’élève à répondre oui.']],
+    qui: ['Des élèves de tous les niveaux qui mangent à la cantine', ['Des élèves qui mangent chez eux', 'Ces élèves n’ont pas de plateau à la cantine.'], ['Seulement les élèves de ma table', 'Il y a trop peu d’élèves, et ils peuvent avoir les mêmes goûts.']],
+    rep: ['L’entrée, le plat, le pain, le dessert, rien', ['L’entrée, le dessert', 'Un élève qui laisse son pain ne peut pas répondre.'], ['Le plat, les légumes du plat, le dessert, rien', 'Les légumes font partie du plat. Deux réponses conviennent au même élève.']] },
+  { but: 'Le CDI veut acheter des livres. Il veut savoir quel genre plaît le plus aux élèves.',
+    q: ['Quel genre de livre préfères-tu ?', ['As-tu lu un livre cette semaine ?', 'La réponse ne donne pas le genre du livre.'], ['Les mangas sont les meilleurs livres, n’est-ce pas ?', 'Cette question pousse l’élève à répondre oui.']],
+    qui: ['Des élèves de toutes les classes', ['Seulement les élèves du club manga', 'Ces élèves vont presque tous répondre la même chose.'], ['Les parents des élèves', 'Les livres sont choisis pour les élèves. C’est leur avis qui compte.']],
+    rep: ['Roman, BD, manga, documentaire, autre', ['Roman, manga', 'Un élève qui préfère les BD ne peut pas répondre.'], ['Roman, roman policier, BD, manga, autre', 'Un roman policier est un roman. Deux réponses conviennent au même élève.']] },
+  { but: 'Une classe veut parler des économies d’eau. Elle veut savoir combien de temps durent les douches des élèves de 6<sup>e</sup>.',
+    q: ['Combien de minutes ta douche dure-t-elle ?', ['Aimes-tu prendre une douche ?', 'La réponse ne donne pas de durée.'], ['Tu fais attention à l’eau, n’est-ce pas ?', 'Cette question pousse l’élève à répondre oui.']],
+    qui: ['Des élèves de toutes les classes de 6<sup>e</sup>', ['Seulement les élèves du club de natation', 'Ces élèves ont peut-être des habitudes particulières.'], ['Des élèves de 3<sup>e</sup>', 'On veut connaître les habitudes des élèves de 6<sup>e</sup>.']],
+    rep: ['Moins de 5 min, de 5 à 10 min, plus de 10 min', ['Moins de 5 min, plus de 10 min', 'Un élève dont la douche dure 7 min ne peut pas répondre.'], ['Moins de 10 min, de 5 à 15 min, plus de 15 min', 'Pour une douche de 7 min, deux réponses conviennent.']] },
+  { but: 'L’infirmière veut savoir à quelle heure les élèves de 6<sup>e</sup> se couchent quand il y a école le lendemain.',
+    q: ['À quelle heure te couches-tu quand il y a école le lendemain ?', ['Es-tu en forme le matin ?', 'La réponse ne donne pas l’heure du coucher.'], ['Tu te couches trop tard, n’est-ce pas ?', 'Cette question pousse l’élève à répondre oui.']],
+    qui: ['Des élèves de toutes les classes de 6<sup>e</sup>', ['Les élèves arrivés en retard ce matin', 'Ces élèves se couchent peut-être plus tard que les autres.'], ['Des élèves de 3<sup>e</sup>', 'On veut connaître les habitudes des élèves de 6<sup>e</sup>.']],
+    rep: ['Avant 21 h, entre 21 h et 22 h, après 22 h', ['Avant 21 h, après 22 h', 'Un élève qui se couche à 21 h 30 ne peut pas répondre.'], ['Avant 22 h, entre 21 h et 23 h, après 23 h', 'Pour un coucher à 21 h 30, deux réponses conviennent.']] }
+];
+function exoPreparer(ex) {
+  const k = ex ? 0 : R(1, ENQUETES.length - 1), e = ENQUETES[k];
+  const q = (texte, c, aide, bien) => Qc(texte, c[0], ex ? [c[1][0], c[0], c[2][0]] : shuffle([c[0], c[1][0], c[2][0]]), { aide, pourquoi: bien, erreurs: c.slice(1) });
+  const t = [q('Quelle question faut-il poser ?', e.q, 'La réponse doit donner l’information cherchée. La question ne doit pas pousser vers une réponse.', 'La question donne l’information cherchée. Elle ne pousse vers aucune réponse.'),
+    q('Qui faut-il interroger ?', e.qui, 'Relis de qui on veut connaître les habitudes ou les goûts.', 'Ces élèves sont concernés, et ils sont variés.'),
+    q('Quelles réponses faut-il proposer ?', e.rep, 'Chaque élève doit trouver une réponse qui lui convient, et une seule.', 'Chaque élève trouve une réponse, et une seule.')];
+  return { cle: ['e' + k], enonce: `<p>${e.but}</p>`, etapes: t, seul: t, copie: ['Question posée', box(e.q[0]), 'Personnes interrogées', box(e.qui[0]), 'Réponses proposées', box(e.rep[0])] };
+}
+const listeReponses = t => `<ul class="recueil">${t.map(r => `<li>${r}</li>`).join('')}</ul>`;
+const LISTE_EX = [0, 1, 1, 2, 0, 3, 1, 1, 0, 2, 1, 3, 0, 1, 2, 1];
+const compter = (l, n) => Array.from({ length: n }, (_, k) => l.filter(v => v === k).length);
+function exoDepouiller(ex) {
+  const s = ex ? SUJETS[0] : pick(SUJETS), effs = ex ? compter(LISTE_EX, 4) : valeurs(4, 2, 9, 1, t => somme(t) >= 16 && somme(t) <= 24), l = ex ? LISTE_EX : shuffle(effs.flatMap((n, i) => Array(n).fill(i))), N = l.length;
+  const q = s.noms.map((n, i) => Qn(`Combien d’élèves ont répondu ${cit(n)} ?`, effs[i], { aide: 'Parcours la liste dans l’ordre. Barre chaque réponse comptée.', pourquoi: `L’effectif de ${cit(n)} est ${effs[i]}.`, defaut: 'Recompte lentement, ligne par ligne.' }));
+  const qT = Qn('Combien d’élèves ont répondu en tout ?', N, { aide: 'Ajoute les quatre effectifs. Vérifie ensuite avec le nombre de réponses de la liste.', pourquoi: `$${plus(effs)} = ${N}$. Il y a bien ${N} réponses dans la liste.`, defaut: 'Ajoute les quatre effectifs.' });
+  return { cle: ['b' + suite(effs)], enonce: `<p>On a posé cette question à des élèves : ${cit(s.q)} Voici leurs réponses.</p>${listeReponses(l.map(i => s.noms[i]))}<p>Compte les réponses, puis présente-les dans un tableau.</p>`, etapes: [...q, qT], seul: [...q, qT],
+    copie: [tabEffectifs(s.x, s.noms, effs), `$${plus(effs)} = ${N}$`, box(`${N} élèves ont répondu.`)] };
+}
+const OBJETS = [
+  { nom: 'Feuille', intro: 'Des élèves ont ramassé quatre feuilles d’arbre dans la cour.', titre: 'Feuille', la: 'la feuille', une: 'feuille', long: ['la plus longue', 'la plus courte'] },
+  { nom: 'Crayon', intro: 'Lina veut comparer ses quatre crayons.', titre: 'Crayon', la: 'le crayon', une: 'crayon', long: ['le plus long', 'le plus court'] },
+  { nom: 'Ruban', intro: 'Noé a coupé quatre morceaux de ruban.', titre: 'Ruban', la: 'le ruban', une: 'ruban', long: ['le plus long', 'le plus court'] }
+];
+function exoMesurer(ex) {
+  const k = ex ? 0 : R(0, 2), o = OBJETS[k], L = ex ? [6.5, 9, 4.5, 11] : valeurs(4, 3, 11.5, .5, t => t.filter(v => v % 1).length === 2), a = Math.max(...L), b = Math.min(...L), noms = L.map((_, i) => `${o.nom} ${i + 1}`);
+  const q = L.map((v, i) => Qn(`Quelle est la longueur ${k ? 'du ' + o.une : 'de la feuille'} ${i + 1}, en cm ?`, v, { aide: 'Suis le trait rouge jusqu’à la règle. Une petite graduation vaut 0,5 cm.', erreurs: v % 1 ? [[fix(v + .5), 'Le trait rouge s’arrête avant ce nombre.'], [fix(v - .5), 'Le trait rouge s’arrête après ce nombre. Une petite graduation vaut 0,5 cm.']] : [], pourquoi: v % 1 ? `Le trait rouge tombe au milieu, entre ${fix(v - .5)} et ${fix(v + .5)}. Je lis ${num(v)} cm.` : `Le trait rouge tombe sur la graduation ${v}. Je lis ${v} cm.`, defaut: 'Suis le trait rouge jusqu’à la règle, puis lis la graduation.' }));
+  const qE = Qn(`Combien de centimètres y a-t-il entre ${o.long[0]} et ${o.long[1]} ?`, a - b, { aide: 'Soustrais la plus petite mesure à la plus grande.', pourquoi: `$${num(a)} - ${num(b)} = ${num(a - b)}$. L’écart est ${num(a - b)} cm.`, defaut: 'Cherche la plus grande mesure et la plus petite, puis soustrais.' });
+  return { cle: ['m' + suite(L)], enonce: `<p>${o.intro} Mesure chaque longueur, puis note les mesures dans un tableau.</p><div class="figures larges">${L.map((v, i) => regle(v, noms[i], k)).join('')}</div>`, etapes: [...q, qE], seul: [...q, qE],
+    copie: [tableau([o.titre, '1', '2', '3', '4'], [['Longueur (cm)', ...L]]), `$${num(a)} - ${num(b)} = ${num(a - b)}$`, box(`L’écart est ${num(a - b)} cm.`)] };
+}
+
+/* ---------- 2. Les tableaux ---------- */
+const DOUBLES = [
+  { intro: 'Le collège a compté les élèves de 6<sup>e</sup> inscrits dans trois clubs.', coin: 'Classe', lig: ['6<sup>e</sup> A', '6<sup>e</sup> B', '6<sup>e</sup> C'], col: ['Théâtre', 'Échecs', 'Chorale'], min: 2, max: 15,
+    cas: (l, c) => `Combien d’élèves de ${l} sont inscrits au club ${c} ?`, tot: l => `Combien d’élèves de ${l} sont inscrits dans un club ?`, mx: c => `Quelle classe a le plus d’inscrits au club ${c} ?`, u: 'élèves', note: 'Un élève est inscrit dans un seul club.' },
+  { intro: 'Des élèves ont compté les oiseaux de la cour pendant trois mois.', coin: 'Mois', lig: ['Mars', 'Avril', 'Mai'], col: ['Merles', 'Pies', 'Moineaux'], min: 3, max: 28,
+    cas: (l, c) => `Combien de ${c.toLowerCase()} ont été comptés en ${l.toLowerCase()} ?`, tot: l => `Combien d’oiseaux ont été comptés en ${l.toLowerCase()} ?`, mx: c => `Quel mois a-t-on compté le plus de ${c.toLowerCase()} ?`, u: 'oiseaux', note: '' },
+  { intro: 'La cantine a pesé ses déchets, en kilogrammes, pendant trois jours.', coin: 'Jour', lig: ['Lundi', 'Mardi', 'Jeudi'], col: ['Papier', 'Plastique', 'Restes'], min: 4, max: 26,
+    cas: (l, c) => `Quelle est la masse de ${c === 'Restes' ? 'restes' : c.toLowerCase()} jetée ${l.toLowerCase()}, en kg ?`, tot: l => `Quelle masse de déchets a été jetée ${l.toLowerCase()}, en kg ?`, mx: c => `Quel jour la masse de ${c === 'Restes' ? 'restes' : c.toLowerCase()} est-elle la plus grande ?`, u: 'kg', note: '' }
+];
+DOUBLES[1].cas = (l, c) => `Combien ${{ Merles: 'de merles', Pies: 'de pies', Moineaux: 'de moineaux' }[c]} a-t-on ${c === 'Pies' ? 'comptées' : 'comptés'} en ${l.toLowerCase()} ?`;
+DOUBLES[1].mx = c => `En quel mois a-t-on compté le plus de ${c.toLowerCase()} ?`;
+function exoLireTableau(ex) {
+  const d = ex ? DOUBLES[0] : pick(DOUBLES), v = ex ? [[7, 4, 10], [12, 5, 3], [9, 8, 6]] : [0, 1, 2].map(() => valeurs(3, d.min, d.max)), i = ex ? 1 : R(0, 2), j = ex ? 0 : R(0, 2), a = ex ? 2 : (i + R(1, 2)) % 3, c = ex ? 1 : (j + R(1, 2)) % 3;
+  const col = v.map(l => l[c]); if (new Set(col).size < 3) return exoLireTableau(ex);
+  const m = rangMax(col), S = somme(v[a]);
+  const q1 = Qn(d.cas(d.lig[i], d.col[j]), v[i][j], { aide: `Cherche la ligne ${cit(d.lig[i])} et la colonne ${cit(d.col[j])}. Lis la case où elles se croisent.`, pourquoi: `La ligne ${cit(d.lig[i])} et la colonne ${cit(d.col[j])} se croisent sur ${v[i][j]}.`, defaut: 'Vérifie que tu es sur la bonne ligne et dans la bonne colonne.' });
+  const q2 = Qn(d.tot(d.lig[a]), S, { aide: `Ajoute les trois nombres de la ligne ${cit(d.lig[a])}.`, pourquoi: `$${plus(v[a])} = ${S}$.`, defaut: `Ajoute tous les nombres de la ligne ${cit(d.lig[a])}.` });
+  const q3 = Qc(d.mx(d.col[c]), d.lig[m], d.lig, { aide: `Compare les trois nombres de la colonne ${cit(d.col[c])}.`, pourquoi: `Dans la colonne ${cit(d.col[c])}, le plus grand nombre est ${col[m]}.`, defaut: `Lis seulement la colonne ${cit(d.col[c])}.` });
+  return { cle: ['d' + v.map(suite).join('/')], enonce: `<p>${d.intro} ${d.note}</p>${tableau([d.coin, ...d.col], v.map((l, k) => [d.lig[k], ...l]))}`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: [d.cas(d.lig[i], d.col[j]), box(`${v[i][j]} ${d.u}`), d.tot(d.lig[a]), `$${plus(v[a])} = ${S}$`, box(`${S} ${d.u}`), d.mx(d.col[c]), `${col[m]} est le plus grand nombre de la colonne ${cit(d.col[c])}.`, box(d.lig[m])] };
+}
+/* v : deux lignes de trois nombres ; k : colonne de la case A */
+function tableTotaux(d, v, k, noms = 'ABC') {
+  const T = v.map(somme), C = v[0].map((_, j) => v[0][j] + v[1][j]), [A, B, Z] = [...noms].map(lettre);
+  return { T, C, N: somme(T), html: tableau([d.coin, ...d.col, 'Total'], [[d.lig[0], ...v[0].map((n, j) => j === k ? A : n), T[0]], [d.lig[1], ...v[1], B], ['Total', ...C, Z]]), plein: tableau([d.coin, ...d.col, 'Total'], [[d.lig[0], ...v[0], T[0]], [d.lig[1], ...v[1], T[1]], ['Total', ...C, somme(T)]]) };
+}
+function exoCompleter(ex) {
+  const d = ex ? DOUBLES[1] : pick(DOUBLES), v = ex ? [[14, 6, 25], [11, 8, 20]] : [0, 1].map(() => valeurs(3, d.min, d.max)), k = ex ? 1 : R(0, 2), t = tableTotaux(d, v, k), au = v[0].filter((_, j) => j !== k), sa = somme(au);
+  const qA = Qn(`Quel nombre faut-il écrire dans la case ${lettre('A')} ?`, v[0][k], { aide: `Le total de la ligne ${cit(d.lig[0])} est ${t.T[0]}. Enlève les nombres que tu connais.`, erreurs: [[t.T[0] + sa, 'Le total est déjà donné. Il faut soustraire.'], [sa, `Tu as ajouté les nombres connus. Il reste à chercher ce qui manque pour arriver à ${t.T[0]}.`]], pourquoi: `$${plus(au)} = ${sa}$, puis $${t.T[0]} - ${sa} = ${v[0][k]}$.`, defaut: 'Cherche ce qui manque pour arriver au total de la ligne.' });
+  const qB = Qn(`Quel nombre faut-il écrire dans la case ${lettre('B')} ?`, t.T[1], { aide: `C’est le total de la ligne ${cit(d.lig[1])}.`, pourquoi: `$${plus(v[1])} = ${t.T[1]}$.`, defaut: `Ajoute les trois nombres de la ligne ${cit(d.lig[1])}.` });
+  const qC = Qn(`Quel nombre faut-il écrire dans la case ${lettre('C')} ?`, t.N, { aide: 'C’est le total général. Ajoute les totaux des deux lignes.', pourquoi: `$${plus(t.T)} = ${t.N}$. Je vérifie avec les totaux des colonnes : $${plus(t.C)} = ${t.N}$.`, defaut: 'Ajoute les totaux des deux lignes. Ne compte pas les nombres deux fois.', erreurs: [[2 * t.N, 'Tu as compté chaque nombre deux fois.']] });
+  return { cle: ['d' + v.map(suite).join('/')], enonce: `<p>${d.intro.replace('trois mois', 'deux mois').replace('trois jours', 'deux jours')} ${d.note} Il manque trois nombres dans le tableau.</p>${t.html}`, etapes: [qA, qB, qC], seul: [qA, qB, qC],
+    copie: [`${lettre('A')} Je pars du total de la ligne.`, `$${plus(au)} = ${sa}$`, `$${t.T[0]} - ${sa} = ${v[0][k]}$`, `${lettre('B')} J’ajoute les nombres de la ligne.`, `$${plus(v[1])} = ${t.T[1]}$`, `${lettre('C')} J’ajoute les totaux des lignes.`, `$${plus(t.T)} = ${t.N}$`, 'Vérification', `$${plus(t.C)} = ${t.N}$`, t.plein] };
+}
+/* c1, c2 : critères [colonne, borne, sens (1 : au moins, -1 : au plus), phrase] ; fin : [colonne, sens, question, copie] */
+const CHOIX = [
+  { intro: 'Le club de jeux veut acheter un jeu de société.', tete: ['Jeu', 'Joueurs (maximum)', 'Durée (min)', 'Prix (€)'], noms: ['Galop', 'Pirates', 'Volcan', 'Dragons', 'Safari', 'Comète'], tirage: () => [R(2, 8), 5 * R(3, 12), R(12, 38)],
+    c1: [1, 5, 1, 'On doit pouvoir y jouer à 5.', 'Je garde les jeux pour 5 joueurs ou plus.'], c2: [2, 30, -1, 'La partie doit durer 30 min ou moins.', 'Parmi eux, je garde les jeux de 30 min ou moins.'], fin: [3, 'Quel est le moins cher de ces jeux ?', 'le moins cher'] },
+  { intro: 'Une classe prépare une sortie en montagne et choisit une randonnée.', tete: ['Randonnée', 'Longueur (km)', 'Durée (min)', 'Trajet en car (km)'], noms: ['Le lac', 'La tour', 'Le moulin', 'La grotte', 'Le col', 'La forêt'], tirage: () => [R(3, 13), 10 * R(7, 24), R(11, 58)],
+    c1: [1, 8, -1, 'La randonnée doit mesurer 8 km ou moins.', 'Je garde les randonnées de 8 km ou moins.'], c2: [2, 150, -1, 'Elle doit durer 150 min ou moins.', 'Parmi elles, je garde celles qui durent 150 min ou moins.'], fin: [3, 'Laquelle de ces randonnées a le trajet en car le plus court ?', 'le trajet le plus court'] },
+  { intro: 'L’éco-délégué choisit une plante pour la classe.', tete: ['Plante', 'Hauteur (cm)', 'Arrosages par semaine', 'Prix (€)'], noms: ['Aloès', 'Fougère', 'Menthe', 'Lierre', 'Cactus', 'Ficus'], tirage: () => [5 * R(4, 19), R(1, 5), R(4, 19)],
+    c1: [1, 60, -1, 'La plante doit mesurer 60 cm ou moins.', 'Je garde les plantes de 60 cm ou moins.'], c2: [2, 2, -1, 'Elle doit être arrosée 2 fois par semaine ou moins.', 'Parmi elles, je garde celles qui sont arrosées 2 fois ou moins.'], fin: [3, 'Quelle est la moins chère de ces plantes ?', 'la moins chère'] }
+];
+const respecte = c => l => c[2] * (l[c[0]] - c[1]) >= 0;
+function filtrer(d, L) {
+  const g1 = L.flatMap((l, i) => respecte(d.c1)(l) ? [i] : []), g2 = g1.filter(i => respecte(d.c2)(L[i])), f = d.fin[0], b = [...g2].sort((i, j) => L[i][f] - L[j][f]);
+  return { g1, g2, choix: b[0], net: b.length > 1 && L[b[0]][f] < L[b[1]][f], piege: Math.min(...L.map(l => l[f])) < L[b[0]]?.[f] };
+}
+const FILTRE_EX = [['Galop', 6, 20, 24], ['Pirates', 4, 30, 15], ['Volcan', 5, 45, 18], ['Dragons', 8, 60, 35], ['Safari', 5, 30, 21], ['Comète', 2, 15, 12]];
+function questionsFiltre(d, L) {
+  const r = filtrer(d, L), T = { tete: d.tete, lignes: L }, nom = i => L[i][0], f = d.fin[0], dit = c => `Lis seulement la colonne ${cit(d.tete[c[0]])}. La valeur ${c[1]} convient aussi.`;
+  return { r, T, q: [
+    Ql(`${d.c1[3]} Coche les lignes qui conviennent.`, T, r.g1, { aide: dit(d.c1), pourquoi: d.c1[4] }),
+    Ql(`${d.c2[3]} Coche les lignes qui respectent les deux conditions.`, T, r.g2, { aide: `Repars des lignes gardées. ${dit(d.c2)}`, pourquoi: d.c2[4] }),
+    Qc(d.fin[1], nom(r.choix), d.noms, { aide: `Compare seulement les lignes gardées. Lis la colonne ${cit(d.tete[f])}.`, erreurs: L.map((l, i) => [l[0], r.g2.includes(i) ? `Compare encore les nombres de la colonne ${cit(d.tete[f])}.` : `${cit(l[0])} ne respecte pas les deux conditions.`]).filter(e => e[0] !== nom(r.choix)), pourquoi: `Il reste ${et(r.g2.map(i => `${cit(nom(i))} (${L[i][f]})`))}. Le plus petit nombre est ${L[r.choix][f]}.` })],
+    copie: [d.c1[4], `Il reste ${et(r.g1.map(nom))}.`, d.c2[4], `Il reste ${et(r.g2.map(nom))}.`, `$${[...r.g2].map(i => L[i][f]).sort((a, b) => a - b).join(' < ')}$`, box(`Je choisis ${cit(nom(r.choix))}, ${d.fin[2]}.`)] };
+}
+function exoFiltrer(ex) {
+  const d = ex ? CHOIX[0] : pick(CHOIX); let L, r;
+  do { L = ex ? FILTRE_EX : d.noms.map(n => [n, ...d.tirage()]); r = filtrer(d, L); } while (!ex && (r.g1.length < 3 || r.g1.length > 4 || r.g2.length !== 2 || !r.net || !r.piege));
+  const t = questionsFiltre(d, L);
+  return { cle: ['f' + L.map(l => suite(l.slice(1))).join('/')], enonce: `<p>${d.intro}</p><ul><li>${d.c1[3]}</li><li>${d.c2[3]}</li></ul>${tableau(d.tete, L)}`, etapes: t.q, seul: t.q, copie: t.copie };
+}
+
+/* ---------- 3. Le diagramme en barres ---------- */
+/* graduation de 2 en 2, de 4 en 4… : une barre peut s'arrêter au milieu de deux traits */
+const PAS = [[2, 3, 17], [4, 6, 34], [10, 15, 85], [20, 30, 170]];
+function donneesBarres(s, effs, pas) { return { type: 'barres', noms: s.noms, effs, x: s.x, y: 'Nombre d’élèves', pas, max: plafond(effs, pas) }; }
+function tirerBarres() { const [pas, a, b] = pick(PAS); return donneesBarres(pick(SUJETS), valeurs(4, a, b, pas / 2, t => { const n = t.filter(v => v % pas).length; return n > 0 && n < 4 && Math.max(...t) >= 4 * pas; }), pas); }
+const lu = (d, i) => { const v = d.effs[i]; return v % d.pas ? `La barre ${cit(d.noms[i])} s’arrête au milieu, entre ${v - d.pas / 2} et ${v + d.pas / 2}. Je lis ${v}.` : `La barre ${cit(d.noms[i])} s’arrête sur le trait ${v}.`; };
+function exoLireBarres(ex) {
+  const d = ex ? donneesBarres(SUJETS[2], [12, 7, 16, 9], 2) : tirerBarres(), e = d.effs, N = somme(e), i = e.findIndex(v => v % d.pas), a = rangMax(e), b = ex ? 1 : pick([0, 1, 2, 3].filter(k => k !== a)), D = e[a] - e[b];
+  const s = SUJETS.find(u => u.x === d.x);
+  const q0 = Qn('De combien monte-t-on quand on passe d’un trait au suivant ?', d.pas, { aide: 'Lis les nombres écrits à gauche, le long de l’axe.', pourquoi: `Les nombres sont 0, ${d.pas}, ${2 * d.pas}, ${3 * d.pas}… On monte de ${d.pas} à chaque trait.`, defaut: 'Soustrais deux nombres qui se suivent sur l’axe.' });
+  const q1 = Qn(`Combien d’élèves ont répondu ${cit(d.noms[i])} ?`, e[i], { aide: 'Va du haut de la barre jusqu’à l’axe de gauche, à l’horizontale.', erreurs: [[e[i] - d.pas / 2, 'La barre dépasse ce trait.'], [e[i] + d.pas / 2, 'La barre n’atteint pas ce trait.']], pourquoi: lu(d, i) + graphe(d, { lire: i }), defaut: 'Relis le haut de la barre. Attention à la graduation.' });
+  const q2 = Qn(`Combien d’élèves de plus ont répondu ${cit(d.noms[a])} que ${cit(d.noms[b])} ?`, D, { aide: 'Lis les deux barres, puis soustrais.', erreurs: [[e[a], `C’est l’effectif de ${cit(d.noms[a])}. On cherche l’écart.`], [e[a] + e[b], 'Tu as ajouté. On cherche l’écart entre les deux barres.']], pourquoi: `$${e[a]} - ${e[b]} = ${D}$.`, defaut: 'Lis les deux effectifs, puis soustrais.' });
+  const q3 = Qn('Combien d’élèves ont répondu en tout ?', N, { aide: 'Lis les quatre barres, puis ajoute.', pourquoi: `$${plus(e)} = ${N}$.`, defaut: 'Relis chaque barre, puis ajoute les quatre effectifs.' });
+  return { cle: ['b' + suite(e)], enonce: `<p>On a posé cette question à des élèves : ${cit(s.q)} Chaque élève a donné une seule réponse. Voici les résultats.</p>${graphe(d)}`, etapes: [q0, q1, q2, q3], seul: [q1, q2, q3],
+    copie: [tabEffectifs(d.x, d.noms, e), box(`${e[i]} élèves ont répondu ${cit(d.noms[i])}.`), `$${e[a]} - ${e[b]} = ${D}$`, box(`Il y a ${D} élèves de plus pour ${cit(d.noms[a])}.`), `$${plus(e)} = ${N}$`, box(`${N} élèves ont répondu.`)] };
+}
+function qArret(d, i, mot) {
+  const v = d.effs[i], bas = v - d.pas / 2, h = v + d.pas / 2, o = [`Sur le trait ${bas}`, `Au milieu, entre ${bas} et ${h}`, `Sur le trait ${h}`];
+  return Qc(mot, o[1], o, { aide: `Cherche ${v} entre deux nombres de l’axe.`, pourquoi: `${v} est au milieu, entre ${bas} et ${h}.`, defaut: `Place ${v} entre deux nombres de l’axe.` });
+}
+function exoConstruireBarres(ex) {
+  const d = ex ? donneesBarres(SUJETS[4], [6, 14, 11, 4], 2) : tirerBarres(), i = d.effs.findIndex(v => v % d.pas), s = SUJETS.find(u => u.x === d.x);
+  const qG = Qg('Dessine le diagramme en barres. Touche la hauteur de chaque barre, puis règle avec − et +.', d, { aide: `On monte de ${d.pas} à chaque trait. La hauteur d’une barre est son effectif.`, pourquoi: 'Chaque barre s’arrête à la hauteur de son effectif.' });
+  return { cle: ['b' + suite(d.effs)], enonce: `<p>On a posé cette question à des élèves : ${cit(s.q)} Le tableau donne les résultats.</p>${tabEffectifs(d.x, d.noms, d.effs)}<p>Représente ces données par un diagramme en barres.</p>`, etapes: [
+    Qc('Qu’écrit-on sous l’axe horizontal ?', 'Les réponses des élèves', ['Les réponses des élèves', 'Les effectifs'], { aide: 'Il y a une barre pour chaque réponse.', pourquoi: 'Il y a une barre pour chaque réponse. Les effectifs se lisent sur l’axe vertical.', defaut: 'Les effectifs donnent la hauteur des barres.' }), qArret(d, i, `On monte de ${d.pas} à chaque trait. Où s’arrête la barre ${cit(d.noms[i])} ?`), qG], seul: [qG],
+    copie: ['Je gradue l’axe vertical à partir de 0.', 'Les barres ont la même largeur.', graphe(d)] };
+}
+
+/* ---------- 4. Le diagramme circulaire ---------- */
+const PARTAGES = [[4, [2, 1, 1]], [4, [1, 2, 1]], [8, [4, 2, 1, 1]], [8, [4, 1, 1, 2]], [8, [2, 4, 1, 1]], [8, [1, 4, 1, 2]]];
+const simple = (p, n) => ({ .5: '{1/2}', .25: '{1/4}', .125: '{1/8}' })[p / n];
+const MOTS = { '{1/2}': 'C’est la moitié du disque.', '{1/4}': 'C’est le quart du disque. L’angle est droit.', '{1/8}': 'C’est la moitié d’un quart de disque. Il en faut 8 pour remplir le disque.' };
+function exoLireDisque(ex) {
+  const [n, p] = ex ? PARTAGES[2] : pick(PARTAGES), s = ex ? SUJETS[0] : pick(SUJETS), noms = s.noms.slice(0, p.length), N = ex ? 200 : n * pick([5, 6, 7, 8, 9, 10, 11, 20, 30]), i = p.findIndex(v => v / n === .25), j = ex ? 2 : pick(p.map((_, k) => k).filter(k => k !== i));
+  const O = ['{1/2}', '{1/3}', '{1/4}', '{1/8}'], e = k => N * p[k] / n, div = k => n / p[k];
+  const q = k => Qc(`Quelle fraction du disque le secteur ${cit(noms[k])} représente-t-il ?`, simple(p[k], n), O, { aide: 'Compare le secteur au demi-disque, puis au quart de disque. Le quart de disque a un angle droit.', pourquoi: MOTS[simple(p[k], n)], defaut: 'Imagine combien de secteurs identiques rempliraient tout le disque.' });
+  const qe = k => Qn(`Combien d’élèves ont répondu ${cit(noms[k])} ?`, e(k), { aide: `Prendre ${simple(p[k], n)} de ${N}, c’est diviser ${N} par ${div(k)}.`, pourquoi: `$${N} ÷ ${div(k)} = ${e(k)}$.`, defaut: `Trouve la fraction du disque, puis prends cette fraction de ${N}.` });
+  return { cle: ['c' + suite(p) + 'n' + N], enonce: `<p>On a posé cette question à ${N} élèves : ${cit(s.q)} Le diagramme circulaire donne les résultats.</p>${disque(noms, p, n)}`, etapes: [q(i), qe(i), q(j), qe(j)], seul: [q(i), qe(i), q(j), qe(j)],
+    copie: [i, j].flatMap(k => [`Le secteur ${cit(noms[k])} représente ${simple(p[k], n)} du disque.`, `$${N} ÷ ${div(k)} = ${e(k)}$`, box(`${e(k)} élèves ont répondu ${cit(noms[k])}.`)]) };
+}
+function tirerParts(k) { for (;;) { const t = Array.from({ length: k }, () => R(1, 5)); if (somme(t) === 10 && new Set(t).size > 1) return t; } }
+function exoPourcent(ex) {
+  const s = ex ? SUJETS[1] : pick(SUJETS), p = ex ? [4, 3, 1, 2] : tirerParts(4), N = ex ? 60 : 10 * R(3, 30), k = ex ? 1 : pick(p.map((_, i) => i).filter(i => p[i] > 1)), P = p[k] * 10, au = p.filter((_, i) => i !== k).map(v => v * 10), sa = somme(au), d = N / 10, E = d * p[k];
+  const q1 = Qn(`Quel pourcentage des élèves a répondu ${cit(s.noms[k])} ?`, P, { aide: 'Le disque entier représente 100 %.', erreurs: [[sa, 'C’est la somme des autres pourcentages. Cherche ce qui manque pour arriver à 100 %.']], pourquoi: `$${plus(au)} = ${sa}$, puis $100 - ${sa} = ${P}$. Le secteur représente ${P} %.`, defaut: 'Ajoute les pourcentages connus, puis cherche ce qui manque pour arriver à 100 %.' });
+  const q2 = Qn(`Calcule 10 % de ${N}.`, d, { aide: 'Prendre 10 %, c’est prendre un dixième. On divise par 10.', pourquoi: `$${N} ÷ 10 = ${d}$.`, defaut: 'Divise par 10.' });
+  const q3 = Qn(`Combien d’élèves ont répondu ${cit(s.noms[k])} ?`, E, { aide: `${P} %, c’est ${p[k]} fois 10 %.`, erreurs: [[P, `C’est le pourcentage. On cherche ${P} % de ${N} élèves.`], [d, 'C’est 10 % des élèves.']], pourquoi: `$${p[k]} * ${d} = ${E}$.`, defaut: `Calcule 10 % de ${N}, puis multiplie par ${p[k]}.` });
+  return { cle: ['c' + suite(p) + 'n' + N], enonce: `<p>On a posé cette question à ${N} élèves : ${cit(s.q)} Il manque un pourcentage sur le diagramme.</p>${disque(s.noms, p, 10, { textes: p.map((v, i) => i === k ? '?' : v * 10 + ' %') })}`, etapes: [q1, q2, q3], seul: [q1, q3],
+    copie: [`$${plus(au)} = ${sa}$`, `$100 - ${sa} = ${P}$`, box(`${P} % des élèves ont répondu ${cit(s.noms[k])}.`), `10 % de ${N}`, `$${N} ÷ 10 = ${d}$`, `${P} % de ${N}`, `$${p[k]} * ${d} = ${E}$`, box(`${E} élèves ont répondu ${cit(s.noms[k])}.`)] };
+}
+function qDisque(noms, p, part, o = {}) { return Qd('Construis le diagramme circulaire. Choisis le nombre de parts de chaque secteur avec − et +.', noms, p, 10, { aide: `Une part représente ${pl(part, 'élève')}.`, pourquoi: 'Les 10 parts sont coloriées.', ...o }); }
+function exoConstruireDisque(ex) {
+  const s = ex ? SUJETS[3] : pick(SUJETS), p = ex ? [4, 3, 1, 2] : tirerParts(4), part = ex ? 3 : R(2, 8), N = 10 * part, e = p.map(v => v * part), k = ex ? 0 : rangMax(p);
+  const q0 = Qn('Combien d’élèves ont répondu en tout ?', N, { aide: 'Ajoute les quatre effectifs.', pourquoi: `$${plus(e)} = ${N}$.` });
+  const q1 = Qn('Combien d’élèves une part du disque représente-t-elle ?', part, { aide: `Le disque représente les ${N} élèves. Il est partagé en 10 parts égales.`, pourquoi: `$${N} ÷ 10 = ${part}$. Une part représente ${part} élèves, soit 10 % des élèves.`, defaut: 'Divise le nombre total d’élèves par 10.' });
+  const q2 = Qn(`Combien de parts faut-il pour ${cit(s.noms[k])} ?`, p[k], { aide: `Cherche combien de fois il y a ${part} dans ${e[k]}.`, pourquoi: `$${e[k]} ÷ ${part} = ${p[k]}$.`, defaut: `Divise ${e[k]} par ${part}.` });
+  return { cle: ['b' + suite(e)], enonce: `<p>On a posé cette question à des élèves : ${cit(s.q)} Le tableau donne les résultats.</p>${tabEffectifs(s.x, s.noms, e)}<p>On veut représenter ces données avec un disque partagé en 10 parts égales.</p>`, etapes: [q0, q1, q2, qDisque(s.noms, p, part)], seul: [q1, qDisque(s.noms, p, part)],
+    copie: [`$${plus(e)} = ${N}$`, `$${N} ÷ 10 = ${part}$`, box(`Une part représente ${part} élèves.`), ...e.map((v, i) => `${s.noms[i]} : $${v} ÷ ${part} = ${p[i]}$, donc ${pl(p[i], 'part')}`), disque(s.noms, p, 10, { traits: true })] };
+}
+
+/* ---------- 5. Les courbes ---------- */
+const COURBES = [
+  { intro: 'Des élèves ont relevé la température de la cour pendant une journée.', y: 'Température (°C)', x: 'Heure (h)', noms: [8, 10, 12, 14, 16, 18, 20], pas: 2, min: 3, max: 25, a: n => `à ${n} h`, de: (a, b) => `de ${a} h à ${b} h`, quoi: 'la température', u: '°C', quand: 'À quelle heure', rep: n => n + ' h', est: 'la température est-elle de' },
+  { intro: 'Après un orage, on a mesuré la hauteur de l’eau d’une rivière pendant sept jours.', y: 'Hauteur de l’eau (cm)', x: 'Jour', noms: [1, 2, 3, 4, 5, 6, 7], pas: 20, min: 30, max: 190, a: n => `le jour ${n}`, de: (a, b) => `du jour ${a} au jour ${b}`, quoi: 'la hauteur de l’eau', u: 'cm', quand: 'Quel jour', rep: n => 'Le jour ' + n, est: 'la hauteur de l’eau est-elle de' },
+  { intro: 'Une cuve récupère l’eau de pluie pour le potager du collège. On a noté la quantité d’eau pendant sept jours.', y: 'Quantité d’eau (L)', x: 'Jour', noms: [1, 2, 3, 4, 5, 6, 7], pas: 10, min: 15, max: 95, a: n => `le jour ${n}`, de: (a, b) => `du jour ${a} au jour ${b}`, quoi: 'la quantité d’eau', u: 'L', quand: 'Quel jour', rep: n => 'Le jour ' + n, est: 'la quantité d’eau est-elle de' }
+];
+const donneesCourbe = (c, effs) => ({ type: 'courbe', noms: c.noms.slice(0, effs.length), effs, x: c.x, y: c.y, pas: c.pas, max: plafond(effs, c.pas) });
+/* sept valeurs distinctes qui montent jusqu'au rang m, puis descendent */
+function bosse(c) { for (;;) { const m = R(2, 4), t = valeurs(7, c.min, c.max, c.pas / 2), h = Math.max(...t), r = shuffle(t.filter(v => v !== h)), e = [...r.slice(0, m).sort((a, b) => a - b), h, ...r.slice(m).sort((a, b) => b - a)]; if (e.every((v, i) => !i || Math.abs(v - e[i - 1]) >= c.pas / 2) && e.some(v => v % c.pas) && e.some(v => !(v % c.pas))) return e; } }
+function exoLireCourbe(ex) {
+  const c = ex ? COURBES[0] : pick(COURBES), e = ex ? [7, 10, 14, 19, 18, 13, 9] : bosse(c), d = donneesCourbe(c, e), m = rangMax(e), n = d.noms, i = ex ? 2 : pick([0, 1, 2, 3, 4, 5, 6].filter(k => k !== m)), j = ex ? 5 : pick([0, 1, 2, 3, 4, 5, 6].filter(k => k !== m && k !== i));
+  const M = k => `${c.a(n[k])}`, U = v => `${v} ${c.u}`;
+  const q1 = Qn(`Quelle est ${c.quoi} ${M(i)}, en ${c.u} ?`, e[i], { aide: `Pars de ${n[i]} sur l’axe horizontal. Monte jusqu’au point, puis va vers l’axe de gauche.`, pourquoi: `${e[i] % c.pas ? `Le point est au milieu, entre ${e[i] - c.pas / 2} et ${e[i] + c.pas / 2}.` : `Le point est sur le trait ${e[i]}.`} Je lis ${U(e[i])}.${graphe(d, { lire: i })}`, defaut: 'Monte jusqu’au point, puis lis sur l’axe de gauche. Attention à la graduation.' });
+  const q2 = Qc(`${c.quand} ${c.est} ${U(e[j])} ?`, c.rep(n[j]), n.map(c.rep), { aide: `Pars de ${e[j]} sur l’axe de gauche. Va jusqu’à un point, puis descends.`, pourquoi: `Le point placé à la hauteur ${e[j]} est au-dessus de ${n[j]}.${graphe(d, { lire: j })}`, defaut: `Cherche le point placé à la hauteur ${e[j]}.` });
+  const O = [`Elle augmente ${c.de(n[0], n[m])}, puis elle diminue.`, `Elle diminue ${c.de(n[0], n[m])}, puis elle augmente.`, 'Elle augmente tout le temps.'];
+  const q3 = Qc(`Comment ${c.quoi} change-t-elle ?`, O[0], O, { aide: 'Suis la courbe de gauche à droite. Quand elle monte, la valeur augmente.', pourquoi: `La courbe monte jusqu’au point le plus haut, à ${U(e[m])}. Ensuite, elle descend.`, defaut: 'Suis la courbe de gauche à droite.' });
+  return { cle: ['b' + suite(e)], enonce: `<p>${c.intro} La courbe donne les résultats.</p>${graphe(d)}`, etapes: [q1, q2, q3], seul: [q1, q2, q3],
+    copie: [box(`${maj(M(i))}, ${c.quoi} est de ${U(e[i])}.`), box(`${maj(c.quoi)} est de ${U(e[j])} ${M(j)}.`), box(O[0])] };
+}
+const CROIT = [
+  { ...COURBES[2], intro: 'Il pleut toute la semaine. On note la quantité d’eau d’une cuve chaque jour.' },
+  { intro: 'Des élèves mesurent un plant de haricot tous les deux jours.', y: 'Hauteur (cm)', x: 'Jour', noms: [2, 4, 6, 8, 10, 12], pas: 2, min: 1, max: 19, a: n => `le jour ${n}` },
+  { intro: 'Des élèves mesurent un tournesol chaque semaine.', y: 'Hauteur (cm)', x: 'Semaine', noms: [1, 2, 3, 4, 5, 6], pas: 20, min: 10, max: 170, a: n => `la semaine ${n}` }
+];
+function exoConstruireCourbe(ex) {
+  const c = ex ? CROIT[1] : pick(CROIT), e = ex ? [2, 5, 8, 12, 15, 16] : valeurs(6, c.min, c.max, c.pas / 2, t => t.some(v => v % c.pas) && t.some(v => !(v % c.pas))).sort((a, b) => a - b), d = donneesCourbe(c, e), i = e.findIndex(v => v % c.pas);
+  const qG = Qg('Place les points. Ils se relient tout seuls. Touche la hauteur de chaque point, puis règle avec − et +.', d, { aide: `On monte de ${c.pas} à chaque trait. Place un point au-dessus de chaque nombre de l’axe horizontal.`, pourquoi: 'Chaque point est à la bonne hauteur. Je relie les points dans l’ordre.' });
+  return { cle: ['b' + suite(e)], enonce: `<p>${c.intro} Le tableau donne les mesures.</p>${tableau([c.x, ...d.noms.map(String)], [[c.y, ...e]])}<p>Représente ces données par une courbe.</p>`, etapes: [
+    Qc('Que lit-on sur l’axe horizontal ?', c.x, shuffle([c.x, c.y]), { aide: 'Le temps se place toujours sur l’axe horizontal.', pourquoi: 'Le temps se place sur l’axe horizontal.', defaut: 'Le temps se place sur l’axe horizontal.' }), qArret(d, i, `On monte de ${c.pas} à chaque trait. Où est le point placé au-dessus de ${d.noms[i]} ?`), qG], seul: [qG], copie: ['Je place le temps sur l’axe horizontal.', 'Je place les points, puis je les relie dans l’ordre.', graphe(d)] };
+}
+
+/* ---------- 6. Choisir un graphique et garder un regard critique ---------- */
+const TYPES = ['Un diagramme en barres', 'Un diagramme circulaire', 'Une courbe'];
+const RAISON = ['Le diagramme en barres sert à comparer des quantités entre elles.', 'Le diagramme circulaire montre la part de chaque réponse dans un total.', 'La courbe montre comment une grandeur change au cours du temps.'];
+const SITUATIONS = [
+  ['Comparer le nombre de livres empruntés par quatre classes', 'Comparer les longueurs de cinq fleuves', 'Comparer les nombres de buts marqués par quatre équipes', 'Comparer les masses de déchets jetées par quatre cantines', 'Comparer les prix de cinq vélos'],
+  ['Montrer la part de chaque moyen de transport parmi tous les élèves', 'Montrer la part de chaque sorte de déchets dans une poubelle', 'Montrer la part de chaque activité dans les 24 heures d’une journée', 'Montrer la part de chaque gaz dans l’air', 'Montrer la part de chaque sorte de livres dans tout le CDI'],
+  ['Montrer comment la température change pendant une journée', 'Montrer comment la taille d’un enfant change de 0 à 10 ans', 'Montrer comment le niveau d’un lac change mois après mois', 'Montrer comment le nombre d’habitants d’une ville change de 1950 à aujourd’hui', 'Montrer comment la batterie d’un téléphone se vide heure après heure']
+];
+const qType = (k, s) => Qc(`${s}. Quel graphique choisir ?`, TYPES[k], TYPES, { aide: 'Veut-on comparer des quantités, montrer des parts d’un total, ou montrer un changement au cours du temps ?', pourquoi: RAISON[k], defaut: ['On compare des quantités qui ne forment pas un total, ou dont on veut voir l’écart.', 'Le mot « part » est important. On partage un total.', 'On suit une grandeur au cours du temps.'][k] });
+function exoChoisir(ex) {
+  const o = ex ? [0, 1, 2] : shuffle([0, 1, 2]), i = o.map(() => ex ? 0 : R(1, 4)), s = o.map((k, r) => SITUATIONS[k][i[r]]), t = o.map((k, r) => qType(k, s[r]));
+  return { cle: ['t' + suite(i) + suite(o)], enonce: '<p>On veut représenter des données. Choisis le graphique le plus adapté à chaque situation.</p>', etapes: t, seul: t, copie: o.flatMap((k, r) => [s[r] + '.', RAISON[k], box(TYPES[k])]) };
+}
+const FOIS = { 2: 'doublé', 3: 'triplé', 4: 'quadruplé' }, FOIS2 = { 2: 'deux', 3: 'trois', 4: 'quatre' };
+const VENTES = [
+  { intro: 'Un magasin de vélos montre ses ventes.', y: 'Nombre de vélos', noms: ['Avril', 'Mai'], quoi: 'Nos ventes ont' },
+  { intro: 'Un club de sport montre son nombre d’inscrits.', y: 'Nombre d’inscrits', noms: ['2025', '2026'], quoi: 'Nos inscriptions ont' },
+  { intro: 'Un cinéma montre son nombre de spectateurs.', y: 'Nombre de spectateurs', noms: ['Samedi', 'Dimanche'], quoi: 'Nos entrées ont' }
+];
+const X_VENTES = ['Mois', 'Année', 'Jour'];
+function donneesTrompe(c, m, r) { const a = m + 5, b = m + 5 * r, k = VENTES.indexOf(c), d = { type: 'barres', noms: c.noms, effs: [a, b], x: X_VENTES[k] || c.x, y: c.y, pas: 5, min: m, max: b + 5 }; return { d, vrai: { ...d, min: 0, pas: 20, max: plafond([b], 20) } }; }
+function exoTrompeur(ex) {
+  const c = ex ? VENTES[0] : pick(VENTES), m = ex ? 60 : 10 * R(4, 14), r = ex ? 3 : R(2, 4), a = m + 5, b = m + 5 * r, { d, vrai } = donneesTrompe(c, m, r);
+  const N = `Non, ${b} n’est pas égal à ${r} × ${a}.`, O = [`Oui, la deuxième barre est ${FOIS2[r]} fois plus haute.`, N], P = ['L’axe vertical ne commence pas à 0.', 'Les barres n’ont pas la même largeur.', 'Les nombres de l’axe ne sont pas dans l’ordre.'];
+  const t = [Qn(`Quelle valeur lit-on pour ${cit(d.noms[0])} ?`, a, { aide: 'Va du haut de la barre jusqu’à l’axe de gauche.', pourquoi: `La première barre s’arrête à ${a}.` }), Qn(`Quelle valeur lit-on pour ${cit(d.noms[1])} ?`, b, { aide: 'Va du haut de la barre jusqu’à l’axe de gauche.', pourquoi: `La deuxième barre s’arrête à ${b}.` }),
+    Qc(`La phrase ${cit(`${c.quoi} ${FOIS[r]}`)} est-elle vraie ?`, N, O, { aide: `Calcule ${r} × ${a}, puis compare avec ${b}.`, pourquoi: `$${r} * ${a} = ${r * a}$, et on lit seulement ${b}.`, defaut: 'Compare les nombres, pas les hauteurs des barres.' }),
+    Qc('Pourquoi le graphique est-il trompeur ?', P[0], ex ? P : shuffle(P), { aide: 'Regarde le nombre écrit tout en bas de l’axe vertical.', pourquoi: `L’axe commence à ${m}. Voici le même graphique avec un axe qui commence à 0.${graphe(vrai)}`, defaut: 'Regarde le nombre écrit tout en bas de l’axe vertical.' })];
+  return { cle: ['v' + a + '-' + b], enonce: `<p>${c.intro} Le graphique porte ce titre : ${cit(`${c.quoi} ${FOIS[r]} !`)}</p>${graphe(d)}`, etapes: t, seul: t,
+    copie: [`${d.noms[0]} : ${a} ; ${d.noms[1]} : ${b}`, `$${r} * ${a} = ${r * a}$`, `$${b} < ${r * a}$`, box('La phrase est fausse.'), box('Le graphique est trompeur, car l’axe vertical ne commence pas à 0.')] };
+}
+const V = 'Vrai', F = 'Faux', NSP = 'On ne peut pas savoir';
+function exoConclure(ex) {
+  const s = ex ? SUJETS[3] : pick(SUJETS), e = ex ? [6, 12, 3, 5] : valeurs(4, 3, 17, 1, t => { const S = somme(t), M = Math.max(...t); return S % 2 === 0 && 2 * M !== S; }), d = donneesBarres(s, e, 2), N = somme(e), m = rangMax(e), p = rangMin(e), M = e[m];
+  const O = [V, F, NSP], cl = ex ? '6<sup>e</sup> A' : '6<sup>e</sup> ' + pick(['A', 'B', 'C']);
+  const lot = [
+    Qc(`Plus de la moitié des élèves interrogés ont répondu ${cit(d.noms[m])}.`, 2 * M > N ? V : F, O, { aide: `Calcule le nombre total d’élèves interrogés, puis la moitié.`, pourquoi: `$${plus(e)} = ${N}$ et $${N} ÷ 2 = ${N / 2}$. ${M} est ${2 * M > N ? 'plus grand' : 'plus petit'} que ${N / 2}.`, defaut: 'Le graphique permet de répondre. Calcule la moitié du total.' }),
+    Qc(`${cit(d.noms[p])} est la réponse la moins donnée par les élèves interrogés.`, V, O, { aide: 'Compare les hauteurs des barres.', pourquoi: `La barre ${cit(d.noms[p])} est la plus petite, avec ${e[p]} élèves.`, defaut: 'Le graphique permet de répondre. Cherche la plus petite barre.' }),
+    ex ? Qc(`Dans tout le collège, ${cit(d.noms[m])} est aussi la réponse la plus donnée.`, NSP, O, { aide: 'Relis qui a été interrogé.', pourquoi: `On a interrogé seulement la classe de ${cl}. Les autres classes peuvent répondre autrement.`, defaut: 'Relis qui a été interrogé.' })
+      : pick([() => Qc(`Dans tout le collège, ${cit(d.noms[m])} est aussi la réponse la plus donnée.`, NSP, O, { aide: 'Relis qui a été interrogé.', pourquoi: `On a interrogé seulement la classe de ${cl}. Les autres classes peuvent répondre autrement.`, defaut: 'Relis qui a été interrogé.' }), () => Qc(`L’année prochaine, la classe de ${cl} donnera les mêmes réponses.`, NSP, O, { aide: 'Le graphique parle-t-il de l’année prochaine ?', pourquoi: 'Le graphique donne les réponses de cette année. Il ne dit rien sur l’année prochaine.', defaut: 'Le graphique donne seulement les réponses de cette année.' }), () => Qc(`Les filles ont plus répondu ${cit(d.noms[m])} que les garçons.`, NSP, O, { aide: 'Le graphique sépare-t-il les filles et les garçons ?', pourquoi: 'Le graphique ne sépare pas les filles et les garçons.', defaut: 'Cette information n’est pas sur le graphique.' })])()];
+  const t = ex ? lot : shuffle(lot);
+  return { cle: ['b' + suite(e)], enonce: `<p>On a posé cette question à tous les élèves de la classe de ${cl} : ${cit(s.q)} Voici les résultats.</p>${graphe(d)}<p>Pour chaque phrase, choisis la bonne réponse.</p>`, etapes: t, seul: t, copie: t.flatMap(q => [q.q, ...(q.a === NSP ? [q.pourquoi] : [q.pourquoi]), box(q.a)]) };
+}
+
+/* =====================================================================
+   5. PARTIES DU CHAPITRE ET COURS
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => /<(svg|div)/.test(l) ? `<div class="calque">${l}</div>` : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const puces = t => `<ul>${t.map(l => `<li>${l}</li>`).join('')}</ul>`;
+const C_RECUEIL = [0, 2, 1, 2, 0, 2, 2, 1, 0, 2], C_NOMS = ['Football', 'Natation', 'Vélo'], C_EFFS = [3, 2, 5];
+const C_BARRES = { type: 'barres', noms: C_NOMS, effs: C_EFFS, x: 'Sport', y: 'Nombre d’élèves', pas: 1, max: 6 };
+const C_GOUTER = { type: 'barres', noms: ['Fruit', 'Pain', 'Gâteau', 'Rien'], effs: [10, 13, 18, 5], x: 'Goûter', y: 'Nombre d’élèves', pas: 2, max: 20 };
+const C_TEMP = { type: 'courbe', noms: [7, 9, 11, 13, 15, 17], effs: [4, 6, 11, 15, 16, 12], x: 'Heure (h)', y: 'Température (°C)', pas: 2, max: 18 };
+const C_TOTAUX = { coin: 'Club', lig: ['Robots', 'Jardin'], col: ['6<sup>e</sup>', '5<sup>e</sup>'] };
+const C_LIVRES = [['Le phare', 90, 7], ['Minuit', 240, 6], ['La clé', 120, 9], ['Tempête', 150, 12]];
+const PARTIES = [
+  { id: 'enq', onglet: 'Enquête', titre: 'Préparer une enquête et recueillir des données', desc: 'Choisir une bonne question, compter des réponses, noter des mesures dans un tableau.',
+    retenir: 'L’effectif d’une réponse est le nombre de fois où elle apparaît. La somme des effectifs est égale au nombre total de réponses.',
+    niveaux: ['Préparer', 'Compter les réponses', 'Mesurer'], gen: (n, ex) => [exoPreparer, exoDepouiller, exoMesurer][n - 1](ex),
+    cours: () => cadre('Méthode : préparer une enquête', liste(['Je choisis une question claire. Elle ne doit pas pousser vers une réponse.', 'Je choisis les personnes à interroger. Elles doivent être concernées et variées.', 'Je prépare les réponses possibles. Chaque personne doit pouvoir choisir une réponse, et une seule.'])) +
+      '<p>On a demandé à 10 élèves : « Quel sport préfères-tu regarder ? » Voici leurs réponses.</p>' + listeReponses(C_RECUEIL.map(i => C_NOMS[i])) +
+      cadre('Définition', '<p>L’<b>effectif</b> d’une réponse est le nombre de fois où elle apparaît.</p>') +
+      seyes('Exemple', [tabEffectifs('Sport', C_NOMS, C_EFFS), '$3 + 2 + 5 = 10$', box('Il y a bien 10 réponses.')]) +
+      attention('Je barre chaque réponse quand je la compte. À la fin, je vérifie que la somme des effectifs est égale au nombre de réponses.') },
+  { id: 'tab', onglet: 'Tableaux', titre: 'Lire, compléter et filtrer un tableau', desc: 'Lire un tableau à double entrée, trouver un nombre manquant, choisir avec plusieurs conditions.',
+    retenir: 'Chaque nombre du tableau se lit au croisement d’une ligne et d’une colonne. Filtrer un tableau, c’est garder seulement les lignes qui respectent une condition.',
+    niveaux: ['Lire', 'Compléter', 'Filtrer pour choisir'], gen: (n, ex) => [exoLireTableau, exoCompleter, exoFiltrer][n - 1](ex),
+    cours: () => cadre('Le tableau à double entrée', '<p>Je cherche la ligne, puis la colonne. Je lis le nombre écrit au croisement.</p><p>La dernière ligne et la dernière colonne donnent souvent les totaux.</p>') +
+      tableau(['Club', '6<sup>e</sup>', '5<sup>e</sup>', 'Total'], [['Robots', 13, lettre('A'), 22], ['Jardin', 8, 16, 24], ['Total', 21, 25, 46]]) +
+      '<p>Combien d’élèves de 5<sup>e</sup> sont au club Robots ?</p>' + seyes('Exemple', ['Le total de la ligne « Robots » est 22.', '$22 - 13 = 9$', box('Il y a 9 élèves de 5<sup>e</sup> au club Robots.'), 'Vérification', '$9 + 16 = 25$']) +
+      cadre('Méthode : filtrer un tableau', liste(['Je lis la première condition. Je garde les lignes qui la respectent.', 'Parmi ces lignes, je garde celles qui respectent la deuxième condition.', 'Je compare seulement les lignes qui restent.'])) +
+      '<p>Zoé cherche un livre de moins de 200 pages, à 10 € ou moins. Elle veut le moins cher.</p>' + tableau(['Livre', 'Pages', 'Prix (€)'], C_LIVRES) +
+      seyes('Exemple', ['Moins de 200 pages : Le phare, La clé et Tempête.', '10 € ou moins : Le phare et La clé.', '$7 < 9$', box('Zoé choisit « Le phare ».')]) +
+      attention('« 10 € ou moins » accepte 10 €. « Moins de 200 pages » n’accepte pas 200 pages.') },
+  { id: 'bar', onglet: 'Barres', titre: 'Lire et construire un diagramme en barres', desc: 'Lire la graduation, comparer des effectifs, dessiner les barres.',
+    retenir: 'La hauteur d’une barre donne l’effectif. Avant de lire, je regarde de combien on monte à chaque trait.',
+    niveaux: ['Lire', 'Construire'], gen: (n, ex) => [exoLireBarres, exoConstruireBarres][n - 1](ex),
+    cours: () => cadre('Le diagramme en barres', '<p>Il y a une barre pour chaque réponse. La hauteur de la barre donne l’effectif. Ce diagramme sert à comparer des quantités.</p>') +
+      cadre('Méthode : lire un effectif', liste(['Je regarde de combien on monte à chaque trait.', 'Je pars du haut de la barre et je vais jusqu’à l’axe de gauche.', 'Je lis le nombre. La barre peut s’arrêter entre deux traits.'])) +
+      '<p>On a demandé à des élèves ce qu’ils mangent au goûter.</p>' + graphe(C_GOUTER, { lire: 1 }) +
+      seyes('Exemple', ['On monte de 2 à chaque trait.', 'La barre « Pain » s’arrête au milieu, entre 12 et 14.', box('13 élèves mangent du pain.')]) +
+      cadre('Méthode : construire', liste(['J’écris les réponses sous l’axe horizontal.', 'Je gradue l’axe vertical à partir de 0, toujours avec le même écart.', 'Je dessine des barres de même largeur, à la bonne hauteur.', 'J’écris ce que représente chaque axe.'])) + seyes('Exemple', [tabEffectifs('Sport', C_NOMS, C_EFFS), graphe(C_BARRES)]) },
+  { id: 'cir', onglet: 'Circulaire', titre: 'Lire et construire un diagramme circulaire', desc: 'Utiliser les fractions et les pourcentages, colorier un disque partagé en 10 parts.',
+    retenir: 'Le disque entier représente toutes les réponses, donc 100 %. Plus une réponse est fréquente, plus son secteur est grand.',
+    niveaux: ['Avec des fractions', 'Avec des pourcentages', 'Construire'], gen: (n, ex) => [exoLireDisque, exoPourcent, exoConstruireDisque][n - 1](ex),
+    cours: () => cadre('Le diagramme circulaire', '<p>Le disque entier représente toutes les réponses, donc 100 %. Chaque réponse a un <b>secteur</b>. Ce diagramme sert à montrer la part de chaque réponse dans le total.</p>') +
+      cadre('À connaître', puces(['La moitié du disque représente {1/2}, donc 50 %.', 'Le quart du disque représente {1/4}, donc 25 %. Son angle est droit.', 'Un dixième du disque représente {1/10}, donc 10 %.'])) +
+      '<p>On a demandé à 120 élèves quelle saison ils préfèrent. Combien ont répondu « Printemps » ?</p>' + disque(['Été', 'Printemps', 'Automne', 'Hiver'], [5, 3, 1, 1], 10, { textes: ['50 %', '?', '10 %', '10 %'] }) +
+      seyes('Exemple', ['$50 + 10 + 10 = 70$', '$100 - 70 = 30$', '30 % des élèves ont répondu « Printemps ».', '10 % de 120', '$120 ÷ 10 = 12$', '30 % de 120', '$3 * 12 = 36$', box('36 élèves ont répondu « Printemps ».')]) +
+      cadre('Méthode : construire avec 10 parts égales', liste(['Je calcule le nombre total de réponses.', 'Je divise ce total par 10. J’obtiens le nombre de réponses d’une part.', 'Pour chaque réponse, je cherche le nombre de parts et je les colorie.'])) +
+      seyes('Exemple', [tabEffectifs('Sport', C_NOMS, C_EFFS), '$3 + 2 + 5 = 10$', '$10 ÷ 10 = 1$', 'Une part représente 1 élève.', disque(C_NOMS, C_EFFS, 10, { traits: true })]) },
+  { id: 'cou', onglet: 'Courbes', titre: 'Lire et construire une courbe', desc: 'Suivre une température ou une hauteur au cours du temps, placer des points.',
+    retenir: 'La courbe montre un changement au cours du temps. Le temps se lit sur l’axe horizontal.',
+    niveaux: ['Lire', 'Construire'], gen: (n, ex) => [exoLireCourbe, exoConstruireCourbe][n - 1](ex),
+    cours: () => cadre('La courbe', '<p>Elle montre comment une grandeur change au cours du temps. Le temps est sur l’axe horizontal. Quand la courbe monte, la grandeur augmente. Quand elle descend, la grandeur diminue.</p>') +
+      cadre('Méthode : lire une valeur', liste(['Je pars de l’heure sur l’axe horizontal.', 'Je monte jusqu’au point.', 'Je vais jusqu’à l’axe de gauche et je lis la valeur.'])) + '<p>Quelle est la température à 11 h ?</p>' + graphe(C_TEMP, { lire: 2 }) +
+      seyes('Exemple', ['On monte de 2 à chaque trait.', 'Le point est au milieu, entre 10 et 12.', box('À 11 h, la température est de 11 °C.'), box('La température augmente de 7 h à 15 h, puis elle diminue.')]) +
+      cadre('Méthode : construire', liste(['Je place le temps sur l’axe horizontal.', 'Je place un point pour chaque mesure.', 'Je relie les points dans l’ordre.'])) +
+      attention('Les mesures ont été faites à 7 h, à 9 h, à 11 h… Entre deux points, le trait donne seulement une idée de la température.') },
+  { id: 'cri', onglet: 'Choisir et critiquer', titre: 'Choisir un graphique et garder un regard critique', desc: 'Trouver le bon graphique, repérer un graphique trompeur, savoir ce qu’on peut conclure.',
+    retenir: 'Barres pour comparer, disque pour montrer les parts d’un total, courbe pour suivre un changement. Je vérifie toujours que l’axe vertical commence à 0 avant de comparer les hauteurs.',
+    niveaux: ['Choisir un graphique', 'Un graphique trompeur', 'Peut-on conclure ?'], gen: (n, ex) => [exoChoisir, exoTrompeur, exoConclure][n - 1](ex),
+    cours: () => cadre('Quel graphique choisir ?', puces(RAISON)) +
+      cadre('Un graphique peut tromper', '<p>Dans un diagramme en barres, l’axe vertical doit commencer à 0. Sinon, les écarts semblent plus grands que dans la réalité.</p>') + '<p>Voici deux graphiques faits avec les mêmes données.</p>' +
+      (d => `<div class="figures larges"><figure>${graphe({ ...d, min: 90, pas: 5, max: 110 })}<figcaption>L’axe commence à 90.</figcaption></figure><figure>${graphe({ ...d, pas: 20, max: 120 })}<figcaption>L’axe commence à 0.</figcaption></figure></div>`)({ type: 'barres', noms: ['Lundi', 'Mardi'], effs: [95, 105], x: 'Jour', y: 'Nombre de visiteurs' }) +
+      seyes('Exemple', ['À gauche, la barre « Mardi » est trois fois plus haute.', 'Pourtant, il y a 95 visiteurs lundi et 105 mardi.', '$105 - 95 = 10$', box('Il y a seulement 10 visiteurs de plus mardi.')]) +
+      cadre('Peut-on conclure ?', '<p>Une enquête donne des informations sur les personnes interrogées. Pour les autres personnes, on ne peut pas être sûr.</p>') +
+      attention('Si j’interroge seulement ma classe, je ne connais pas les goûts de tout le collège.') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const A_NOMS = ['Jardin', 'Couture', 'Cuisine', 'Vidéo'], A_LISTE = [2, 0, 3, 2, 1, 2, 0, 3, 3, 2, 0, 2, 1, 3, 2, 0, 2, 3, 0, 2, 3, 2, 0, 3, 2, 3, 0], A_EFFS = compter(A_LISTE, 4);
+const A_TAB = tableTotaux({ coin: 'Niveau', lig: ['6<sup>e</sup>', '5<sup>e</sup>'], col: ['Piscine', 'Vélo', 'Canoë'] }, [[37, 29, 18], [31, 34, 27]], 2, 'RST');
+const A_DECHETS = { type: 'barres', noms: ['Janvier', 'Février', 'Mars', 'Avril'], effs: [45, 30, 25, 10], x: 'Mois', y: 'Masse de restes (kg)', pas: 10, max: 60 };
+const A_NEIGE = { type: 'courbe', noms: [1, 2, 3, 4, 5, 6, 7], effs: [15, 40, 55, 70, 60, 35, 20], x: 'Jour', y: 'Hauteur de neige (cm)', pas: 10, max: 80 };
+const B_CAMP = { tete: ['Camping', 'Distance (km)', 'Places', 'Prix par élève (€)'], noms: ['Les Pins', 'La Rive', 'Le Pré', 'Bellevue', 'Les Dunes', 'Le Chêne'],
+  c1: [2, 28, 1], c2: [1, 90, -1], fin: [3] }, B_LIGNES = [['Les Pins', 75, 40, 17], ['La Rive', 60, 24, 11], ['Le Pré', 90, 28, 14], ['Bellevue', 130, 50, 9], ['Les Dunes', 45, 36, 16], ['Le Chêne', 110, 30, 12]];
+const B_R = filtrer(B_CAMP, B_LIGNES), B_T = { tete: B_CAMP.tete, lignes: B_LIGNES };
+const B_TROMPE = { type: 'barres', noms: ['Mars', 'Avril'], effs: [210, 230], x: 'Mois', y: 'Nombre d’abonnés', pas: 10, min: 200, max: 240 };
+const B_PLANT = { type: 'courbe', noms: [1, 2, 3, 4, 5, 6], effs: [3, 7, 8, 13, 18, 20], x: 'Semaine', y: 'Hauteur du plant (cm)', pas: 2, max: 22 };
+const B_NOMS = ['Piano', 'Guitare', 'Batterie', 'Flûte'], B_EFFS = [27, 36, 18, 9], B_PARTS = [3, 4, 2, 1];
+const DS = {
+  A: [
+    { titre: 'Les ateliers', intro: `<p>Des élèves de 6<sup>e</sup> ont répondu à la question « Quel atelier choisis-tu ? » Voici leurs réponses.</p>${listeReponses(A_LISTE.map(i => A_NOMS[i]))}`, qs: [
+      pt(1, Qn('Quel est l’effectif de la réponse « Cuisine » ?', A_EFFS[2]), [box(`L’effectif de « Cuisine » est ${A_EFFS[2]}.`)]),
+      pt(1, Qn('Quel est l’effectif de la réponse « Jardin » ?', A_EFFS[0]), [box(`L’effectif de « Jardin » est ${A_EFFS[0]}.`)]),
+      pt(1, Qn('Présente toutes les réponses dans un tableau d’effectifs. Combien d’élèves ont répondu en tout ?', somme(A_EFFS)), [tabEffectifs('Atelier', A_NOMS, A_EFFS), `$${plus(A_EFFS)} = ${somme(A_EFFS)}$`, box(`${somme(A_EFFS)} élèves ont répondu.`)]),
+      pt(1, Qc('On veut maintenant connaître les goûts de tous les élèves du collège. Qui faut-il interroger ?', 'Des élèves de tous les niveaux', ['Des élèves de 6<sup>e</sup>', 'Les élèves de l’atelier cuisine', 'Des élèves de tous les niveaux']), ['Il faut interroger des élèves variés.', box('J’interroge des élèves de tous les niveaux.')])] },
+    { titre: 'La journée sportive', intro: `<p>Chaque élève a choisi une seule activité. Il manque trois nombres dans le tableau.</p>${A_TAB.html}`, qs: [
+      pt(1, Qn(`Calcule le nombre ${lettre('R')}.`, 18), ['$37 + 29 = 66$', '$84 - 66 = 18$', box('18 élèves de 6<sup>e</sup> ont choisi le canoë.')]),
+      pt(1, Qn(`Calcule le nombre ${lettre('S')}.`, 92), ['$31 + 34 + 27 = 92$', box('Il y a 92 élèves de 5<sup>e</sup>.')]),
+      pt(1, Qn(`Calcule le nombre ${lettre('T')}.`, 176), ['$84 + 92 = 176$', 'Vérification', '$68 + 63 + 45 = 176$', box('Il y a 176 élèves en tout.')])] },
+    { titre: 'Moins de restes à la cantine', intro: `<p>Une cantine a pesé les restes de repas pendant quatre mois.</p>${tableau(['Mois', ...A_DECHETS.noms], [['Masse de restes (kg)', ...A_DECHETS.effs]])}`, qs: [
+      pt(3, Qg('Représente ces données par un diagramme en barres.', A_DECHETS), ['On monte de 10 à chaque trait.', graphe(A_DECHETS)]),
+      pt(1, Qn('De combien de kilogrammes la masse de restes a-t-elle diminué entre janvier et avril ?', 35), ['$45 - 10 = 35$', box('La masse a diminué de 35 kg.')])] },
+    { titre: 'La sortie de fin d’année', intro: `<p>240 élèves ont voté pour une sortie. Le diagramme circulaire donne les résultats.</p>${disque(['Zoo', 'Musée', 'Château', 'Plage'], [5, 2, 3, 10], 20, { textes: ['25 %', '10 %', '?', '50 %'] })}`, qs: [
+      pt(1.5, Qn('Quel pourcentage des élèves a choisi le château ?', 15), ['$25 + 10 + 50 = 85$', '$100 - 85 = 15$', box('15 % des élèves ont choisi le château.')]),
+      pt(1, Qc('Quelle fraction des élèves a choisi le zoo ?', '{1/4}', ['{1/2}', '{1/3}', '{1/4}', '{1/10}']), ['Le secteur « Zoo » est un quart du disque.', box('{1/4} des élèves ont choisi le zoo.')]),
+      pt(1, Qn('Combien d’élèves ont choisi la plage ?', 120), ['$240 ÷ 2 = 120$', box('120 élèves ont choisi la plage.')]),
+      pt(1.5, Qn('Combien d’élèves ont choisi le musée ?', 24), ['10 % de 240', '$240 ÷ 10 = 24$', box('24 élèves ont choisi le musée.')])] },
+    { titre: 'La neige', intro: `<p>Une station de ski a mesuré la hauteur de neige pendant sept jours.</p>${graphe(A_NEIGE)}`, qs: [
+      pt(1, Qn('Quelle est la hauteur de neige le jour 3, en cm ?', 55), ['Le point est au milieu, entre 50 et 60.', box('Le jour 3, il y a 55 cm de neige.')]),
+      pt(1, Qc('Quel jour la hauteur de neige est-elle de 35 cm ?', 'Le jour 6', A_NEIGE.noms.map(n => 'Le jour ' + n)), ['35 est au milieu, entre 30 et 40.', box('La hauteur est de 35 cm le jour 6.')]),
+      pt(1, Qc('Entre quels jours la hauteur de neige diminue-t-elle ?', 'Du jour 4 au jour 7', ['Du jour 1 au jour 4', 'Du jour 4 au jour 7', 'Du jour 1 au jour 7']), ['La courbe descend à partir du jour 4.', box('La hauteur diminue du jour 4 au jour 7.')]),
+      pt(1, Qn('Combien de centimètres de neige y a-t-il en plus le jour 4 que le jour 1 ?', 55), ['$70 - 15 = 55$', box('Il y a 55 cm de neige en plus.')])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux ?', intro: '<p>Dans chaque cas, dis si l’affirmation est vraie ou fausse. Justifie sur ta feuille.</p>', qs: [
+      pt(1, Qc('Pour montrer comment la taille d’un poulain change au cours des mois, une courbe est adaptée.', V, [V, F]), [RAISON[2], box('Vrai')]),
+      pt(1, Qc('Dans un diagramme circulaire, le secteur d’une réponse à 25 % est une moitié de disque.', F, [V, F]), ['25 % correspond à {1/4} du disque.', 'La moitié du disque représente 50 %.', box('Faux')]),
+      pt(1, Qc('« Les jeux vidéo sont dangereux, n’est-ce pas ? » est une bonne question pour une enquête.', F, [V, F]), ['Cette question pousse la personne à répondre oui.', box('Faux')]),
+      pt(1, Qc('On a interrogé seulement le club d’échecs. On connaît donc le jeu préféré de tout le collège.', F, [V, F]), ['Les élèves du club d’échecs n’ont pas forcément les mêmes goûts que les autres.', box('Faux')])] },
+    { titre: 'Choisir un camping', intro: '<p>Une classe de 28 élèves cherche un camping. Il doit avoir au moins 28 places. Il doit être à 90 km ou moins du collège.</p>', qs: [
+      pt(1.5, Ql('Coche les campings qui ont au moins 28 places.', B_T, B_R.g1), ['Je lis la colonne « Places ».', box(et(B_R.g1.map(i => B_LIGNES[i][0])))]),
+      pt(1.5, Qn('Combien de campings respectent les deux conditions ?', B_R.g2.length), ['Parmi ces campings, je garde ceux qui sont à 90 km ou moins.', `Il reste ${et(B_R.g2.map(i => B_LIGNES[i][0]))}.`, box(`${B_R.g2.length} campings conviennent.`)]),
+      pt(1, Qc('La classe choisit le moins cher de ces campings. Lequel est-ce ?', B_LIGNES[B_R.choix][0], B_CAMP.noms), ['$14 < 16 < 17$', box(`La classe choisit « ${B_LIGNES[B_R.choix][0]} ».`)])] },
+    { titre: 'Une publicité', intro: `<p>Une application publie ce graphique avec la phrase « Notre nombre d’abonnés a triplé en un mois ! »</p>${graphe(B_TROMPE)}`, qs: [
+      pt(1, Qn('Combien d’abonnés l’application a-t-elle en mars ?', 210), ['La barre « Mars » s’arrête sur le trait 210.', box('Il y a 210 abonnés en mars.')]),
+      pt(1, Qn('Combien d’abonnés l’application a-t-elle gagnés entre mars et avril ?', 20), ['$230 - 210 = 20$', box('L’application a gagné 20 abonnés.')]),
+      pt(1, Qc('La phrase de la publicité est-elle vraie ?', 'Non', ['Oui', 'Non']), ['$3 * 210 = 630$', '$230 < 630$', box('La phrase est fausse.')]),
+      pt(1, Qc('Pourquoi le graphique est-il trompeur ?', 'L’axe vertical commence à 200.', ['Les mois ne sont pas dans l’ordre.', 'L’axe vertical commence à 200.', 'Il manque une barre.']), ['L’axe vertical devrait commencer à 0.', box('Le graphique est trompeur, car son axe commence à 200.')])] },
+    { titre: 'Le plant de tomates', intro: `<p>Aya a mesuré un plant de tomates chaque semaine.</p>${tableau(['Semaine', ...B_PLANT.noms.map(String)], [['Hauteur (cm)', ...B_PLANT.effs]])}`, qs: [
+      pt(3, Qg('Représente ces données par une courbe.', B_PLANT), ['On monte de 2 à chaque trait.', graphe(B_PLANT)]),
+      pt(1, Qc('Entre quelles semaines le plant a-t-il gagné 4 cm ?', 'Entre les semaines 1 et 2', ['Entre les semaines 1 et 2', 'Entre les semaines 2 et 3', 'Entre les semaines 4 et 5', 'Entre les semaines 5 et 6']), ['$7 - 3 = 4$', box('Le plant a gagné 4 cm entre les semaines 1 et 2.')])] },
+    { titre: 'L’école de musique', intro: `<p>Une école de musique a noté l’instrument de chaque élève.</p>${tabEffectifs('Instrument', B_NOMS, B_EFFS)}<p>On veut construire un diagramme circulaire avec un disque partagé en 10 parts égales.</p>`, qs: [
+      pt(1, Qn('Combien d’élèves une part du disque représente-t-elle ?', 9), ['$27 + 36 + 18 + 9 = 90$', '$90 ÷ 10 = 9$', box('Une part représente 9 élèves.')]),
+      pt(2, Qd('Construis le diagramme circulaire. Écris le nom de l’instrument à côté de chaque secteur.', B_NOMS, B_PARTS, 10), [...B_EFFS.map((v, i) => `${B_NOMS[i]} : $${v} ÷ 9 = ${B_PARTS[i]}$`), disque(B_NOMS, B_PARTS, 10, { traits: true })]),
+      pt(1, Qn('Quel pourcentage des élèves joue de la guitare ?', 40), ['Une part représente 10 %.', '$4 * 10 = 40$', box('40 % des élèves jouent de la guitare.')])] }
+  ]
+};
+/* Séries réservées aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([A_EFFS, A_DECHETS.effs, A_NEIGE.effs, B_PLANT.effs, B_EFFS].map(e => 'b' + suite(e)).concat(['v210-230', 'v205-230']));
+
+/* =====================================================================
+   7. SUIVI DE L'ÉLÈVE (localStorage, préfixe donnees-6e-)
+   ===================================================================== */
+const PREFIXE = 'donnees-6e-', CODE = 'DON';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   8. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, choix, graphique, disque ou lignes d'un tableau. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => /^<svg/.test(o)) ? ' images' : t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  if (t.type === 'graphe') return champGraphe(t, nom, el);
+  if (t.type === 'disque') return champDisque(t, nom, el);
+  if (t.type === 'lignes') {
+    const z = dom('div', 'cocher', tableau(t.T.tete, t.T.lignes, { coche: true })), c = [...z.querySelectorAll('input')];
+    el.append(z);
+    return { el, lire: () => c.filter(b => b.checked).map(b => b.value).join(';'), remettre: v => { const s = v ? v.split(';') : []; c.forEach(b => b.checked = s.includes(b.value)); },
+      fermer: () => c.forEach((b, i) => { b.disabled = true; b.closest('tr').className = t.bons.includes(i) ? 'garde' : ''; }) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', inputMode: 'decimal', autocomplete: 'off', spellcheck: false, maxLength: 20, placeholder: 'Nombre' });
+  i.setAttribute('aria-label', nom);
+  el.append(i);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => i.disabled = true };
+}
+const signaler = z => z.dispatchEvent(new Event('input', { bubbles: true }));
+/* Barres ou points à placer : on touche la hauteur voulue, puis on règle avec − et +.
+   Au clavier : flèches gauche et droite pour choisir, flèches haut et bas pour régler. */
+function champGraphe(t, nom, el) {
+  const d = t.d, u = d.u || d.pas / 2, n = d.noms.length, bas = base(d);
+  const z = dom('div', 'placer', graphe(d, { vide: true })), s = z.querySelector('svg'), pose = s.querySelector('.pose'), info = dom('span', 'consigne');
+  let v = Array(n).fill(null), sel = null, ouvert = true;
+  s.setAttribute('tabindex', '0'); s.setAttribute('role', 'application'); s.setAttribute('aria-label', nom + '. Graphique à compléter : flèches gauche et droite pour choisir, flèches haut et bas pour régler.');
+  info.setAttribute('aria-live', 'polite');
+  const quoi = i => d.type === 'courbe' ? `Au-dessus de ${d.noms[i]}` : d.noms[i];
+  const dessiner = () => {
+    pose.innerHTML = (sel === null ? '' : `<rect x="${r1(posX(d, sel) - 25)}" y="${G.y1}" width="50" height="${G.y0 - G.y1}" fill="#f2a600" fill-opacity=".14"/>`) + traceDonnees(d, v);
+    info.textContent = sel === null ? 'Touche le graphique à la hauteur voulue.' : `${quoi(sel)}, ${v[sel] === null ? 'rien' : 'valeur ' + num(v[sel])}`;
+  };
+  const mettre = (i, x) => { if (!ouvert) return; sel = i; v[i] = fix(Math.min(d.max, Math.max(bas, x))); dessiner(); signaler(z); };
+  const regler = k => { const i = sel ?? 0; mettre(i, (v[i] ?? bas) + k * u); };
+  s.addEventListener('click', e => {
+    const b = s.getBoundingClientRect(), k = 400 / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
+    if (y < G.y1 - 12 || y > G.y0 + 28 || !ouvert) return;
+    let i = 0; d.noms.forEach((_, j) => { if (Math.abs(posX(d, j) - x) < Math.abs(posX(d, i) - x)) i = j; });
+    if (y > G.y0 + 6) { sel = i; return dessiner(); }
+    mettre(i, bas + Math.round((G.y0 - y) / (G.y0 - G.y1) * (d.max - bas) / u) * u);
+  });
+  s.addEventListener('keydown', e => {
+    const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, ArrowDown: 0 }[e.key];
+    if (k === undefined || !ouvert) return;
+    e.preventDefault();
+    if (k) { sel = sel === null ? 0 : Math.min(n - 1, Math.max(0, sel + k)); dessiner(); } else regler(e.key === 'ArrowUp' ? 1 : -1);
+  });
+  const moins = bouton('−', () => regler(-1), 'petit'), plusB = bouton('+', () => regler(1), 'petit'), r = dom('div', 'reglage');
+  moins.setAttribute('aria-label', 'Baisser'); plusB.setAttribute('aria-label', 'Monter');
+  r.append(moins, info, plusB); z.append(r); dessiner(); el.append(z);
+  return { el, lire: () => v.every(x => x === null) ? '' : v.map(x => x ?? '').join(';'), remettre: x => { v = x ? x.split(';').map(y => y === '' ? null : +y) : Array(n).fill(null); dessiner(); },
+    /* La correction se dessine en bleu ; les réponses fausses de l'élève restent en pointillés. */
+    fermer: () => { if (!ouvert) return; ouvert = false; sel = null; r.remove(); z.classList.add('ferme'); s.removeAttribute('tabindex'); s.setAttribute('role', 'img'); pose.innerHTML = '';
+      s.querySelector('.solution').innerHTML = traceDonnees(d, d.effs) + (v.join() === d.effs.join() ? '' : traceDonnees(d, v, true)); } };
+}
+/* Disque partagé en parts égales : un compteur par réponse, les parts se colorient dans l'ordre. */
+function champDisque(t, nom, el) {
+  const z = dom('div', 'placer'), dessin = dom('div'), r = dom('div', 'compteurs'), info = dom('p', 'consigne');
+  let v = t.parts.map(() => 0), ouvert = true;
+  const nb = t.noms.map((n, i) => {
+    const l = dom('div', 'reglage', `<i class="puce" style="background:${COUL[i]}"></i><span class="nom">${n}</span>`), c = dom('span', 'compte', '0'), b = [-1, 1].map(k => { const x = bouton(k < 0 ? '−' : '+', () => { if (!ouvert || v[i] + k < 0 || somme(v) + k > t.n) return; v[i] += k; dessiner(); signaler(z); }, 'petit'); x.setAttribute('aria-label', `${n}, ${k < 0 ? 'enlever' : 'ajouter'} une part`); return x; });
+    l.append(b[0], c, b[1]); r.append(l); return c;
+  });
+  info.setAttribute('aria-live', 'polite');
+  const dessiner = () => { const s = somme(v); dessin.innerHTML = disque(t.noms, v, t.n, { traits: true, vide: !s }); nb.forEach((c, i) => c.textContent = v[i]); info.textContent = s === t.n ? `Les ${t.n} parts sont coloriées.` : `Il reste ${pl(t.n - s, 'part')} à colorier.`; };
+  z.append(dessin, r, info, dom('div', 'papier', disque(t.noms, t.noms.map(() => 0), t.n, { traits: true, vide: true }))); dessiner(); el.append(z); z.setAttribute('role', 'group'); z.setAttribute('aria-label', nom);
+  return { el, lire: () => somme(v) ? v.join(';') : '', remettre: x => { v = x ? x.split(';').map(Number) : t.parts.map(() => 0); dessiner(); },
+    fermer: () => { ouvert = false; r.remove(); info.remove(); dessin.innerHTML = disque(t.noms, t.parts, t.n, { traits: true }); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    if (mode === 'seul' && o.figure && !o.seul.some(t => DESSIN.includes(t.type) || /<svg/.test(t.pourquoi || ''))) zone.append(dom('div', '', o.figure));
+    zone.append(dom('div', '', seyes('Correction rédigée', mode === 'seul' && o.copieSeul || o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : attendue(t)}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', o.seul.every(t => DESSIN.includes(t.type) || t.type === 'choix') ? 'Réponds directement ici.' : 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', reponse(t)), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Représentation de données · Sujet ${s}</h2><p><b>50 minutes · Sans calculatrice · Note sur 20.</b> Rédige sur ta feuille. Prévois ta règle.</p><p class="ecran">Quand tu as terminé, réponds sous les questions. Écris les nombres sans les unités.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    /* le barème suit la question, avant la figure s’il y en a une */
+    const bareme = q => { const k = q.q.search(/<(svg|div)/), t = `<small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small>`; return k < 0 ? `${q.q} ${t}` : `${q.q.slice(0, k)} ${t}${q.q.slice(k)}`; };
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcde'[j]})</b> ${bareme(q)}</div>`), z = dom('div', 'ds-saisie' + (DESSIN.includes(q.type) ? ' dessin' : '')), c = champ(q, `Exercice ${i + 1}, question ${'abcde'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcde'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide && !f.r.incomplet);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}${r.vide && q.type === 'graphe' ? 'Le graphique attendu est dessiné en bleu.' : attendue(q)}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['vérifié que la somme des effectifs est égale au nombre total de réponses', 'regardé de combien on monte à chaque trait avant de lire un graphique', 'écrit ce que représente chaque axe et gradué l’axe vertical à partir de 0', 'écrit les calculs, et pas seulement les résultats', 'répondu à chaque question par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>

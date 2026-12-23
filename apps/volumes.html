@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chapitre 16 : Volumes – Je prépare mon D.S.</title>
+<script src="../masque.js" data-app></script>
+<link rel="stylesheet" href="../fonts/polices.css">
+<style>
+/* ===== Charte du site (accent rouge de la 3e) ===== */
+:root{
+  --papier:#fbf8f1; --carte:#fffefa; --encre:#1d3a8a; --encre2:#2c4fb5; --accent:#b8322a; --marge:#e7a4a0;
+  --ligne:#dbe3f3; --texte:#1b2333; --gris:#5b6478;
+  --juste:#1f7a4d; --juste-f:#e7f5ed; --faux:#b8322a; --faux-f:#fcecea; --avis-f:#fff4d6;
+  --maths:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texte);background:var(--papier) repeating-linear-gradient(to bottom,transparent 0 31px,#e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible","STIX Two Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Écriture mathématique */
+.m{font-family:var(--maths);font-size:1.08em}
+.m.court{white-space:nowrap}
+.m i{font-style:italic}
+.rouge{color:#b8322a;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:3px .15em;white-space:nowrap}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+
+/* En-tête et onglets */
+header{padding:26px 0 10px}
+h1{margin:0;color:var(--accent);font-size:1.9rem}
+h1 span,h2.titre span{border-bottom:2px solid var(--accent)}
+header p{margin:.35em 0 0;color:var(--gris)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--encre);border-radius:7px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}
+.retour:hover{background:#eef2fb}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--encre)}
+nav button{font-size:.95rem;border:2px solid var(--encre);border-bottom:none;background:#eef2fb;color:var(--encre);padding:.45em .8em;border-radius:10px 10px 0 0;margin-bottom:-2px}
+nav button:hover{background:#fff}
+nav button.on{background:var(--carte);font-weight:700}
+main{padding:18px 0 40px}
+footer{padding:10px 0 30px;color:var(--gris);font-size:.9rem}
+
+/* Cartes, boutons, encadrés */
+.carte{position:relative;background:var(--carte);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;box-shadow:0 6px 18px -12px rgba(29,58,138,.35)}
+.carte::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--marge)}
+h2.titre{margin:0 0 .6em;color:var(--accent);font-size:1.45rem}
+.btn{background:var(--encre);color:#fff;border:2px solid var(--encre);border-radius:8px;padding:.45em 1em;min-height:44px;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--encre2)}
+.btn.clair{background:#fff;color:var(--encre)}
+.btn.clair:hover{background:#eef2fb}
+.choix-mode{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choix-mode button{font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--encre2);background:#fff;color:var(--encre2)}
+.choix-mode button.on{background:var(--encre2);color:#fff}
+.retenir{border:2px solid var(--encre);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--encre);background:#f6f8fe}
+.retenir>b{display:block;color:var(--accent);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.retenir p{margin:.2em 0}
+.attention{border-left:4px solid var(--accent);padding:.5em .8em;background:#fdf1ef}
+.attention b{color:var(--accent)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sommaire .carte{display:flex;flex-direction:column}
+.sommaire h2{font-size:1.2rem;margin:0 0 .3em;color:var(--accent)}
+.sommaire p{margin:.2em 0 1em}
+.sommaire .etat{margin:auto 0 .5em}
+.sommaire .btn{align-self:flex-start}
+.etat{font-size:.88rem;color:var(--gris)}
+
+/* Exercice pas à pas */
+.enonce>:first-child{margin-top:0}
+.etape{background:#fff;border:1px solid #e3e8f2;border-left:5px solid var(--ligne);border-radius:4px 10px 10px 4px;padding:.65em 1em .75em;margin:.8em 0}
+.etape.reussie{border-left-color:var(--juste)}
+.etape.ratee{border-left-color:#e0a63a}
+.rang{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.demande{margin:.15em 0 .45em}
+.aide{background:#f6f8fe;border-left:3px solid var(--encre2);padding:.3em .6em;margin:.2em 0 .6em;font-size:.95em}
+.modele{color:var(--encre);font-weight:700;margin:.2em 0}
+.pourquoi{background:#f4f6fb;border-radius:6px;padding:.35em .6em;margin:.3em 0 .4em}
+.reponse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saisie{font-family:var(--maths);font-size:1.1rem;width:9em;max-width:100%;min-height:44px;padding:.3em .6em;border:2px solid #cfd8ea;border-radius:6px;background:#fff}
+.touches{display:flex;flex-wrap:wrap;gap:4px}
+.touches button{font-family:var(--maths);min-width:42px;min-height:42px;border:1.5px solid #cfd8ea;border-radius:6px;background:#f6f8fe;color:var(--encre)}
+.touches button:hover{background:#e6ecfa}
+.options{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.options.phrases{display:grid}
+.options label{display:flex;align-items:center;gap:.55em;min-height:44px;padding:.35em .8em;border:1.5px solid #cfd8ea;border-radius:8px;background:#fff;cursor:pointer}
+.options label:has(:checked){border-color:var(--encre2);background:#f2f6ff}
+.options input{width:18px;height:18px;flex-shrink:0;accent-color:var(--encre)}
+.retour-eleve{margin-top:.5em;border-radius:6px;padding:.45em .7em}
+.retour-eleve:empty{display:none}
+.retour-eleve.juste{background:var(--juste-f);color:#123d28}
+.retour-eleve.faux{background:var(--faux-f);color:#5c1712}
+.retour-eleve.avis{background:var(--avis-f);color:#4a3300}
+blockquote{border-left:4px solid var(--marge);margin:.8em 0;padding:.5em 1em;color:var(--encre);background:#fdf5f3}
+svg.figure{display:block;width:100%;height:auto;margin:10px 0;font-family:var(--maths);font-size:16px}
+svg.figure text{fill:var(--encre);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+svg.figure text.rouge{fill:#b8322a;font-weight:400}svg.figure text.violet{fill:#7044a3}
+svg.figure path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+svg.figure .face{fill:#e8eefb;fill-opacity:.6}
+svg.figure .coupe{fill:#f6d9a8}
+svg.figure .arete{stroke:var(--encre);stroke-width:1.9}
+svg.figure .cachee{stroke-width:1.4;stroke-dasharray:5 5}
+svg.figure .fort{stroke:#a65300}
+svg.figure .haut{stroke:#b8322a;stroke-width:1.6;stroke-dasharray:6 4}
+svg.figure .codage{stroke:#b8322a;stroke-width:1.3}
+svg.figure .ray{stroke:#7044a3;stroke-width:1.8}
+svg.figure .pt{fill:var(--encre)}
+.vignettes{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 16px}
+.vignettes>div{width:130px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.vignettes svg.figure{margin:0 auto 4px;max-height:130px}
+.unite{font-family:var(--maths);font-size:1.1rem}
+.m sub{font-size:.7em;line-height:0}
+blockquote p{margin:.2em 0}
+
+/* Correction sur papier Seyès : une ligne tous les 32 px */
+.seyes{margin:1em 0;color:var(--encre);border:1px solid #d6ddec;border-radius:4px;padding:32px 18px 32px 64px;overflow-x:auto;
+  font-family:var(--maths);font-size:1.12rem;line-height:32px;background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 0 50px,#e46d6d 50px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px);
+  background-position:0 6px}
+.seyes h4{display:inline-block;margin:0 0 32px;color:var(--accent);font:400 17px/30px "Playwrite FR Moderne","Segoe Script",cursive;border-bottom:1.5px solid var(--accent)}
+.seyes p{margin:0}
+.seyes .m{font-size:1em}
+.seyes p:has(.frac){line-height:64px}
+.box{display:inline-block;border:2px solid var(--encre);border-radius:6px;padding:0 .5em;line-height:26px;margin:3px 0;max-width:100%}
+.seyes .box:has(.frac){line-height:1.3}
+
+/* Cours */
+.cours section+section{margin-top:28px;border-top:2px solid var(--ligne);padding-top:6px}
+.cours h3{color:var(--accent);font-size:1.3rem;margin:.65em 0 .5em}
+.raccourcis .btn{font-size:.9em}
+details.relire{background:var(--carte);border:1px solid #e2e6ef;border-radius:8px;padding:.5em 1em;margin:0 0 14px}
+details.relire summary{cursor:pointer;color:var(--encre);font-weight:700;min-height:32px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;margin:.5em 0}
+th,td{border:1px solid #c9d3ee;padding:.35em .6em;text-align:left;background:#fff}
+th{background:#f4f6fb}
+
+/* D.S. blanc */
+.ds-titre{color:var(--encre);font-size:1.25rem;margin:.2em 0}
+.ds-exo{border-top:2px solid var(--ligne);margin-top:18px;padding-top:4px}
+.ds-exo h3{color:var(--accent);margin:.6em 0 .3em}
+.ds-question{margin:.9em 0}
+.ds-question small{color:var(--gris);white-space:nowrap}
+.ds-saisie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6f8fe;border:1.5px solid #cfd8ea;border-radius:8px;padding:.4em .7em;margin:.35em 0}
+.ds-saisie .reponse{flex:1 1 260px}
+.vrai{color:var(--juste);font-weight:700}
+.errone{color:var(--faux);font-weight:700}
+.bilan{border:2px solid var(--juste);border-radius:8px;background:#f3faf6;padding:.6em .9em;margin:1em 0}
+.bilan label{display:flex;gap:.6em;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.bilan input{margin-top:.35em;width:1.1em;height:1.1em}
+
+/* Mon travail */
+.suivi{margin-top:18px}
+.suivi h2{color:var(--accent);font-size:1.2rem;margin:0 0 .5em}
+.suivi table{width:100%;font-size:.95rem}
+.suivi summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.suivi input{padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;width:16em;max-width:100%}
+.code{display:inline-block;font-family:var(--maths);font-size:1.15rem;letter-spacing:.05em;padding:.2em .6em;border:2px dashed var(--encre);border-radius:8px;background:#fff;max-width:100%;overflow-wrap:anywhere;margin-right:.5em}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  h1{font-size:1.5rem}
+  nav{gap:4px}
+  nav button{padding:.42em .6em}
+  .carte{padding:16px 10px 20px 21px}
+  .carte::before{left:10px}
+  .etape{padding:.6em .7em}
+  .seyes{padding:32px 8px 32px 24px;font-size:1rem;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  header,nav,footer,.btn,.choix-mode,.ds-saisie,.ds-exo .seyes,.bilan,.ecran,h2.titre{display:none!important}
+  .wrap,main,.carte{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .carte::before{display:none}
+  .ds-exo,.cours .seyes,.retenir,.attention,svg.figure{break-inside:avoid}
+  .ds-exo h3,.cours h3{break-after:avoid}
+  .cours p:has(+.seyes),.cours p:has(+svg),.cours svg:has(+.seyes){break-after:avoid}
+  .ds-question{margin:8pt 0}
+  .cours section+section{border:0;margin:0;padding:0;break-before:page}
+  .seyes{padding:10pt 14pt;background:none}
+  .seyes,.seyes p:has(.frac){line-height:1.7}
+  .seyes h4{margin:0 0 4pt}
+  svg.figure{max-height:4.6cm;width:auto;margin:4px 0}
+  .vignettes svg.figure{max-height:2.4cm;margin:0 auto}
+  .vignettes{break-inside:avoid}
+  .ds-exo{margin-top:8pt;line-height:1.3}
+  .ds-exo .ds-question{margin:5pt 0}
+  .ds-exo p{margin:5pt 0}
+  .ds-saisie:has(.options){display:block!important;margin:2pt 0 0 1.5em;padding:0;border:0;background:none}
+  .ds-saisie:has(.options)>:not(.reponse),.ds-saisie .options input{display:none!important}
+  .ds-saisie .options,.ds-saisie .options.phrases{display:flex;flex-wrap:wrap;gap:3pt 20pt}
+  .ds-saisie .options label,.ds-saisie .options label:has(:checked){min-height:0;padding:0;border:0;background:none;gap:5pt}
+  .ds-saisie .options label::before{content:"";flex:none;width:8pt;height:8pt;border:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="retour" href="../3e/">← Toutes les applications</a>
+  <h1><span>Chapitre 16 : Volumes</span></h1>
+  <p>Je prépare mon D.S. de fin de chapitre.</p>
+  <nav aria-label="Parcours du chapitre"></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
+<footer>Collège La Rochefoucauld · Mathématiques 3<sup>e</sup></footer>
+</div>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = t => t[R(0, t.length - 1)];
+const chance = p => Math.random() < p;
+const shuffle = t => { const u = [...t]; for (let i = u.length - 1; i > 0; i--) { const j = R(0, i); [u[i], u[j]] = [u[j], u[i]]; } return u; };
+const fix = n => Math.round(n * 1e6) / 1e6 || 0;
+/* Vrai si n s'écrit avec d chiffres au plus après la virgule */
+const court = (n, d = 2) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-7;
+
+function dom(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = tx(html);
+  return e;
+}
+function bouton(texte, action, cls = 'btn') {
+  const b = dom('button', cls, texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+
+/* Écriture mathématique : dans tous les textes de l'app, ce qui est entre deux $ est une formule.
+   ‹a/b› → fraction (jamais l'une dans l'autre)   ^2 et ^3 → ² et ³   * → ×   - → −
+   V_{cône} → indice en lettres droites   lettres en italique   [[…]] en rouge */
+function maths(s) {
+  const g = t => t.replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\*/g, '×').replace(/-/g, '−')
+    .replace(/(?<![\d,])\d{4,}/g, n => n.replace(/\B(?=(\d{3})+$)/g, '\u202f'))
+    .replace(/[a-zA-Z]/g, '<i>$&</i>').replace(/\[\[/g, '<span class="rouge">').replace(/\]\]/g, '</span>');
+  const f = t => t.split(/(_\{[^}]*\})/).map(b => b.startsWith('_{') ? `<sub>${b.slice(2, -1)}</sub>` : g(b)).join('');
+  const html = s.split(/(‹[^›]*›)/).map(b => b[0] === '‹' ? `<span class="frac"><span>${b.slice(1, -1).split('/').map(f).join('</span><span>')}</span></span>` : f(b)).join('');
+  return `<span class="m${s.replace(/[[\]‹›{}_]/g, '').length < 28 ? ' court' : ''}">${html}</span>`;
+}
+/* Espace insécable devant une unité et devant les signes doubles. */
+const tx = s => String(s).replace(/\$([^$]+)\$/g, (_, f) => maths(f)).replace(/(?<=\d|π|<\/span>|<\/i>) (?=(?:[dcm]?m[²³]?|km|min|h|s|[cm]?L)(?![\p{L}’]))/gu, '\u00a0').replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/\p{L}+-(?:t-)?(?:on|ils?|elles?|tu)(?!\p{L})/gu, '<span style="white-space:nowrap">$&</span>');
+
+const num = n => typeof n === 'string' ? n : String(fix(n)).replace('.', ',');
+const box = s => `<span class="box">${s}</span>`;
+const phrase = s => s[0].toUpperCase() + s.slice(1);
+const arrondi = (v, d = 0) => Math.round(v * 10 ** d + 1e-9) / 10 ** d;
+const AU = ['à l’unité', 'au dixième', 'au centième'];
+
+/* =====================================================================
+   2. LES SOLIDES : volumes et figures
+   Un solide est noté { t, d, u } : t son type, d ses dimensions, u l'unité de longueur.
+     pave [L, l, h]   prisme [b, a, h] (base triangulaire : côté b, hauteur a ; h : hauteur du prisme)
+     cyl [r, h]   pyr [L, l, h]   cone [r, h]   demi [r] (demi-boule)
+   ===================================================================== */
+const So = (t, d, u = 'cm') => ({ t, d, u });
+const NOMS = { pave: 'pavé', prisme: 'prisme', cyl: 'cylindre', pyr: 'pyramide', cone: 'cône', demi: 'demi-boule' };
+const UN = { pave: 'un pavé droit', prisme: 'un prisme droit', cyl: 'un cylindre', pyr: 'une pyramide', cone: 'un cône' };
+const DU = { pave: 'du pavé droit', prisme: 'du prisme', cyl: 'du cylindre', pyr: 'de la pyramide', cone: 'du cône', demi: 'de la demi-boule' };
+const rond = S => ['cyl', 'cone', 'demi'].includes(S.t), pointu = S => S.t === 'pyr' || S.t === 'cone';
+const cleS = S => S.t + '|' + S.d.map(fix).join('|');
+/* Aire de la base (sans le facteur π pour un disque) */
+const base = ({ t, d }) => fix(t === 'prisme' ? d[0] * d[1] / 2 : t === 'pave' || t === 'pyr' ? d[0] * d[1] : d[0] ** 2);
+/* Volume (sans le facteur π pour un solide rond) */
+const vol = S => fix(S.t === 'demi' ? 2 * S.d[0] ** 3 / 3 : base(S) * S.d.at(-1) / (pointu(S) ? 3 : 1));
+const exact = S => vol(S) * (rond(S) ? Math.PI : 1);
+/* Écriture d'un nombre, suivi de π si le solide est rond */
+const P = (k, pi) => (pi && fix(k) === 1 ? '' : num(k)) + (pi ? 'π' : '');
+const FORMULE = { pave: 'A_{base} * h', prisme: 'A_{base} * h', cyl: 'A_{base} * h = π * r^2 * h', pyr: '‹A_{base} * h/3›', cone: '‹A_{base} * h/3› = ‹π * r^2 * h/3›' };
+/* Lignes de calcul d'un volume. n : nom du volume ; d : précision de l'arrondi (seulement pour un solide rond) */
+function calculV(S, n = 'V', d) {
+  const [a, b, c] = S.d.map(num), h = num(S.d.at(-1)), u = ` ${S.u}³`, k = vol(S), pi = rond(S), res = `$${n} = ${P(k, pi)}$${u}`;
+  const l = {
+    pave: [`$${n} = A_{base} * h$`, `$${n} = ${a} * ${b} * ${c}$`],
+    prisme: [`$A_{base} = ‹${a} * ${b}/2› = ${num(base(S))}$ ${S.u}²`, `$${n} = A_{base} * h$`, `$${n} = ${num(base(S))} * ${h}$`],
+    cyl: [`$${n} = π * r^2 * h$`, `$${n} = π * ${a}^2 * ${h}$`],
+    pyr: [`$${n} = ‹A_{base} * h/3›$`, `$${n} = ‹${a} * ${b} * ${c}/3›$`, `$${n} = ‹${num(k * 3)}/3›$`],
+    cone: [`$${n} = ‹π * r^2 * h/3›$`, `$${n} = ‹π * ${a}^2 * ${h}/3›$`, `$${n} = ‹${num(k * 3)}π/3›$`],
+    demi: [`$V_{boule} = ‹4/3› * π * ${a}^3 = ${num(2 * k)}π$${u}`, `$${n} = ‹${num(2 * k)}π/2›$`]
+  }[S.t];
+  return d === undefined ? [...l, box(res)] : [...l, box(res), box(`$${n} ≈ ${num(arrondi(exact(S), d))}$${u}`)];
+}
+/* Phrase qui décrit le solide. o.diam : on donne le diamètre à la place du rayon */
+function decrire({ t, d, u }, o = {}) {
+  const v = n => `$${num(n)}$ ${u}`, [a, b, c] = d, ray = o.diam ? `un disque de diamètre ${v(2 * a)}` : `un disque de rayon ${v(a)}`;
+  return {
+    pave: () => a === b && b === c ? `un cube d’arête ${v(a)}` : `un pavé droit de ${v(a)} de longueur, ${v(b)} de largeur et ${v(c)} de hauteur`,
+    prisme: () => `un prisme droit. Sa base est un triangle dont un côté mesure ${v(a)} et dont la hauteur relative à ce côté mesure ${v(b)}. La hauteur du prisme est de ${v(c)}`,
+    cyl: () => `un cylindre. Sa base est ${ray} et sa hauteur mesure ${v(b)}`,
+    pyr: () => `une pyramide. Sa base est ${a === b ? `un carré de côté ${v(a)}` : `un rectangle de ${v(a)} sur ${v(b)}`} et sa hauteur mesure ${v(c)}`,
+    cone: () => `un cône. Sa base est ${ray} et sa hauteur mesure ${v(b)}`
+  }[t]();
+}
+
+/* ---------- Dessin en perspective ----------
+   x vers la droite, y en profondeur, z vers le haut. Les arêtes cachées sont en pointillés.
+   w, d, h : largeur, profondeur et hauteur du solide, pour choisir l'échelle. */
+class Dessin {
+  constructor(w, d, h, rond) {
+    this.kx = rond ? 0 : .42; this.ky = .3;
+    this.s = Math.min(225 / (w + this.kx * d), 190 / (h + this.ky * d)); this.e = []; this.noms = []; this.b = [];
+  }
+  p([x, y, z]) { const q = [fix((x + this.kx * y) * this.s), fix(-(z + this.ky * y) * this.s)]; this.b.push(q); return q; }
+  trait(pts, cls = 'arete') { this.e.push(`<path class="${cls}" d="M${pts.map(q => this.p(q).join(' ')).join('L')}"/>`); return this; }
+  /* Polyèdre convexe : une arête est cachée quand ses deux faces le sont. */
+  polyedre(S, F, cls = '') {
+    const c = [0, 1, 2].map(i => S.reduce((n, q) => n + q[i], 0) / S.length), aretes = new Map(), vue = [this.kx, -1, this.ky];
+    for (const f of F) {
+      const [a, b, k] = f.map(i => S[i]), u = b.map((v, i) => v - a[i]), w = k.map((v, i) => v - a[i]);
+      let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const dot = (p, q) => p.reduce((r, v, i) => r + v * q[i], 0);
+      if (dot(n, a.map((v, i) => v - c[i])) < 0) n = n.map(v => -v);
+      const visible = dot(n, vue) > 1e-9;
+      if (visible && !cls) this.trait([...f.map(i => S[i]), S[f[0]]], 'face');
+      f.forEach((i, j) => { const m = f[(j + 1) % f.length], cle = Math.min(i, m) + '-' + Math.max(i, m); aretes.set(cle, aretes.get(cle) || visible); });
+    }
+    for (const [cle, visible] of aretes) this.trait(cle.split('-').map(i => S[i]), cls || (visible ? 'arete' : 'arete cachee'));
+    return this;
+  }
+  pave(L, l, h, z = 0, cls) { const B = z => [[0, 0, z], [L, 0, z], [L, l, z], [0, l, z]]; return this.polyedre([...B(z), ...B(z + h)], [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], cls); }
+  pyramide(L, l, h, z = 0, cls) { return this.polyedre([[0, 0, z], [L, 0, z], [L, l, z], [0, l, z], [L / 2, l / 2, z + h]], [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], cls); }
+  /* Polygone vu de face, étiré en profondeur */
+  extrude(poly, l) { const n = poly.length, i = [...poly.keys()]; return this.polyedre([...poly.map(([x, z]) => [x, 0, z]), ...poly.map(([x, z]) => [x, l, z])], [i, i.map(k => k + n), ...i.map(k => [k, (k + 1) % n, (k + 1) % n + n, k + n])]); }
+  /* Arc de cercle horizontal de centre c, entre les angles a et b */
+  arc(c, r, a, b, cls) { return this.trait(Array.from({ length: 49 }, (_, i) => { const t = a + (b - a) * i / 48; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), c[2]]; }), cls); }
+  cercle(c, r, a = Math.atan2(this.kx, 1), b = a + Math.PI) { while (b < a) b += 2 * Math.PI; return this.arc(c, r, a, b, 'arete cachee').arc(c, r, b - 2 * Math.PI, a, 'arete'); }
+  bord(c, r, t, z) { return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), z]; }
+  /* Cylindre de centre de base c. o.haut : le disque du haut est visible ; o.cls : tout en pointillés */
+  cylindre(c, r, h, o = {}) {
+    const t = Math.atan2(this.kx, 1), z = c[2] + h, C = [c[0], c[1], z];
+    if (!o.cls) this.trait([...Array.from({ length: 25 }, (_, i) => this.bord(c, r, t - Math.PI * i / 24, c[2])), ...Array.from({ length: 25 }, (_, i) => this.bord(c, r, t + Math.PI + Math.PI * i / 24 * (o.haut === false ? 1 : -1), z))], 'face');
+    for (const a of [t, t + Math.PI]) this.trait([this.bord(c, r, a, c[2]), this.bord(c, r, a, z)], o.cls || 'arete');
+    if (o.bas !== false) o.cls ? this.arc(c, r, 0, 2 * Math.PI, o.cls) : this.cercle(c, r);
+    if (o.haut !== false) this.arc(C, r, 0, 2 * Math.PI, 'arete'); else if (!o.cls) this.cercle(C, r);
+    return this;
+  }
+  /* Cône de centre de base c et de hauteur h (négative : pointe en bas). o.base : « rien » quand la base est déjà dessinée */
+  cone(c, r, h, o = {}) {
+    const S = [c[0], c[1], c[2] + h], t = this.tangentes(c, r, h);
+    if (!o.cls) this.trait([S, ...Array.from({ length: 37 }, (_, i) => this.bord(c, r, h > 0 ? t[1] + (t[0] + 2 * Math.PI - t[1]) * i / 36 : i * Math.PI / 18, c[2])), S], 'face');
+    for (const a of t) this.trait([this.bord(c, r, a, c[2]), S], o.cls || 'arete');
+    if (o.base === 'rien') return this;
+    return h < 0 ? this.arc(c, r, 0, 2 * Math.PI, 'arete') : this.cercle(c, r, ...t);
+  }
+  /* Angles des deux génératrices qui forment le contour. L'arrière est entre t[0] et t[1]. */
+  tangentes(c, r, h) {
+    const D = [0, -h], A = [r, 0], B = [this.kx * r, this.ky * r], x = (p, q) => p[0] * q[1] - p[1] * q[0];
+    const a = x(D, B), b = -x(D, A), k = -x(A, B), m = Math.atan2(b, a), e = Math.acos(Math.max(-1, Math.min(1, k / Math.hypot(a, b))));
+    const norme = v => ((v + Math.PI / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI / 2;
+    return [norme(m - e), norme(m + e)].sort((p, q) => p - q);
+  }
+  /* Demi-boule posée sur le disque de centre c */
+  dome(c, r) {
+    const arc = Array.from({ length: 49 }, (_, i) => [c[0] + r * Math.cos(Math.PI * i / 48), c[1], c[2] + r * Math.sin(Math.PI * i / 48)]);
+    return this.trait([...arc, ...Array.from({ length: 49 }, (_, i) => this.bord(c, r, Math.PI * (1 + i / 48), c[2]))], 'face').trait(arc);
+  }
+  point(q) { const [x, y] = this.p(q); this.e.push(`<circle class="pt" cx="${x}" cy="${y}" r="2.6"/>`); return this; }
+  /* Hauteur en rouge, avec un petit angle droit au pied */
+  hauteur(pied, som, nom, o = {}) {
+    this.trait([pied, som], 'haut');
+    const [x, y] = this.p(pied), v = Math.sign(this.p(som)[1] - y);
+    this.e.push(`<path class="codage" d="M${x + 9} ${y}v${9 * v}h-9"/>`);
+    /* Quand la place manque à l'intérieur, la longueur s'écrit à côté du sommet. */
+    if (Math.abs(this.p(som)[1] - y) < 50 || o.large && o.large * this.s < 62) return this.nom(nom, som, 9, v < 0 ? -1 : 11, 'rouge', 'start');
+    return this.nom(nom, pied.map((n, i) => n + (som[i] - n) * (o.k ?? .5)), o.dx ?? 6, o.dy ?? 5, 'rouge', o.a || 'start');
+  }
+  rayon(c, r, nom, o = {}) { const B = this.bord(c, r, o.t || 0, c[2]); this.trait([c, B], 'ray').point(c); return r * this.s < 58 ? this.nom(nom, B, 8, o.dehors ?? 5, 'violet', 'start') : this.nom(nom, c.map((n, i) => (n + B[i]) / 2), o.dx || 0, o.dy ?? -5, 'violet'); }
+  /* Cote d'un segment, décalée de (dx ; dy) */
+  cote(a, b, nom, dx, dy, cls = '') { return this.nom(nom, a.map((v, i) => (v + b[i]) / 2), dx, dy, cls, dx > 4 ? 'start' : dx < -4 ? 'end' : 'middle'); }
+  nom(s, q, dx = 0, dy = 0, cls = '', a = 'middle') {
+    if (!s) return this;
+    const [X, Y] = this.p(q), x = fix(X + dx), y = fix(Y + dy), L = s.length * 7.6, g = a === 'start' ? x : a === 'end' ? x - L : x - L / 2;
+    this.b.push([g, y - 13], [g + L, y + 4]);
+    this.noms.push(`<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`); return this;
+  }
+  svg(aria) {
+    const X = this.b.map(q => q[0]), Y = this.b.map(q => q[1]), x = Math.floor(Math.min(...X) - 8), y = Math.floor(Math.min(...Y) - 8), w = Math.ceil(Math.max(...X) + 8 - x), h = Math.ceil(Math.max(...Y) + 8 - y);
+    return `<svg class="figure" viewBox="${x} ${y} ${w} ${h}" style="max-width:${Math.round(w * 1.12)}px" role="img" aria-label="${aria}">${this.e.join('')}${this.noms.join('')}</svg>`;
+  }
+}
+const lg = (n, u) => n === undefined ? '' : `${num(n)} ${u}`;
+/* Figure d'un solide seul. o.nu : sans les longueurs ; o.diam : le diamètre est donné */
+function figure({ t, d, u }, o = {}) {
+  const [a, b, c] = d, L = n => o.nu ? '' : lg(n, u), aria = `${phrase(UN[t])} en perspective.`, O = [0, 0, 0];
+  if (t === 'pave') return new Dessin(a, b, c).pave(a, b, c).cote([0, 0, 0], [a, 0, 0], L(a), 0, 18).cote([a, 0, 0], [a, b, 0], L(b), 8, 12).cote([0, 0, 0], [0, 0, c], L(c), -7, 5).svg(aria);
+  if (t === 'pyr') { const D = new Dessin(a, b, c).pyramide(a, b, c); return D.hauteur([a / 2, b / 2, 0], [a / 2, b / 2, c], L(c), { k: .4, large: a / 2 }).cote([0, 0, 0], [a, 0, 0], L(a), 0, 18).cote([a, 0, 0], [a, b, 0], L(b), 8, 12).svg(aria); }
+  if (t === 'prisme') return new Dessin(a, c, b).extrude([[0, 0], [a, 0], [a * .5, b]], c).hauteur([a / 2, 0, 0], [a / 2, 0, b], L(b), { k: .35 }).cote([0, 0, 0], [a, 0, 0], L(a), 0, 18).cote([a, 0, 0], [a, c, 0], L(c), 8, 12).svg(aria);
+  const D = new Dessin(2 * a, 2 * a, b, true);
+  t === 'cyl' ? D.cylindre(O, a, b) : D.cone(O, a, b);
+  if (o.nu) return D.svg(aria);
+  if (t === 'cyl') D.cote([a, 0, 0], [a, 0, b], L(b), 7, 5, 'rouge'); else D.hauteur(O, [0, 0, b], L(b), { k: .4, dx: -6, a: 'end', large: a });
+  const z = t === 'cyl' ? b : 0;
+  if (o.diam) D.trait([[-a, 0, z], [a, 0, z]], 'ray').point([0, 0, z]).nom(L(2 * a), [0, 0, z], 0, t === 'cyl' ? -5 : 17, 'violet'); else D.rayon([0, 0, z], a, L(a), { dy: t === 'cyl' ? -5 : 16 });
+  return D.svg(aria);
+}
+
+/* =====================================================================
+   3. VÉRIFICATION DES RÉPONSES
+   Une question : { q, a, type, u, aide, pourquoi, erreurs, defaut, options }
+   type « nombre » (u est l'unité ; d la précision demandée et v la valeur exacte quand on attend un arrondi),
+   « pi » (valeur exacte de la forme aπ) ou « choix ».
+   erreurs : liste de [mauvaise réponse, explication].
+   Résultat : etat « juste », « faux » (un essai est compté) ou « avis » (l'essai ne compte pas).
+   ===================================================================== */
+const sansBonne = (o, a) => ({ ...o, erreurs: (o.erreurs || []).filter(e => Math.abs(e[0] - a) > 1e-9) });
+const Qn = (q, a, o = {}) => ({ type: 'nombre', q, a: fix(a), ...sansBonne(o, a) });
+const Qp = (q, a, o = {}) => ({ type: 'pi', q, a: fix(a), ...sansBonne(o, a) });
+const Qa = (q, v, d, o = {}) => ({ type: 'nombre', q: `${q} Donne la valeur arrondie ${AU[d]}.`, v, d, a: arrondi(v, d), ...sansBonne(o, arrondi(v, d)) });
+const Qc = (q, a, options, o = {}) => ({ type: 'choix', q, a, options, ...o });
+
+function verifier(t, saisie) {
+  let s = String(saisie ?? '').trim();
+  const avis = msg => ({ etat: 'avis', msg }), juste = { etat: 'juste' };
+  if (!s) return { etat: 'avis', vide: true, msg: t.type === 'choix' ? 'Choisis une réponse.' : 'Écris ta réponse avant de valider.' };
+  const faux = msg => ({ etat: 'faux', msg: msg || t.defaut || 'Ce n’est pas la bonne réponse.' });
+  if (t.type === 'choix') return s === t.a ? juste : faux((t.erreurs || []).find(e => e[0] === s)?.[1]);
+  const unite = /\s*((?:[dcm]?m|km)[²³23]?|min|h|[cm]?L|jours?|verres?)$/i.exec(s);
+  if (unite) {
+    const u = unite[1].replace('2', '²').replace('3', '³');
+    if (t.u ? u.toLowerCase() !== t.u.toLowerCase() : /[mL]/i.test(u) && !/verre/i.test(u)) return avis(t.u ? `Vérifie l’unité. Ici, la réponse est en ${t.u}.` : 'Écris seulement un nombre, sans unité.');
+    s = s.slice(0, unite.index);
+  }
+  let n = s.replace(/[\s\u202f\u00a0]/g, '').replace(/−/g, '-').replace(/,/g, '.').replace(/^V=/i, '').replace(/pi/gi, 'π');
+  const pi = n.includes('π');
+  if (pi) n = n.replace(/[×*x]?π[×*x]?/, '') || '1';
+  if (!/^\d+(\.\d+)?$/.test(n)) return avis(t.type === 'pi' ? 'Écris un nombre suivi de $π$, par exemple $7π$.' : 'Écris seulement un nombre.');
+  const r = +n, erreur = () => (t.erreurs || []).find(e => Math.abs(e[0] - r) < 1e-9)?.[1];
+  if (t.type === 'pi') {
+    if (pi) return Math.abs(r - t.a) < 1e-9 ? juste : faux(erreur());
+    if (Math.abs(r - t.a) < 1e-9) return avis('N’oublie pas d’écrire $π$ après le nombre.');
+    return Math.abs(r - t.a * Math.PI) < Math.max(1, t.a / 100) ? avis('C’est une valeur approchée. Écris la valeur exacte avec $π$.') : faux(erreur());
+  }
+  if (pi) return avis(t.d === undefined ? 'Il n’y a pas de $π$ dans cette réponse.' : 'C’est la valeur exacte. Ici, on demande une valeur arrondie. Utilise la touche $π$ de ta calculatrice.');
+  if (Math.abs(r - t.a) < 1e-9) return juste;
+  if (t.d !== undefined) {
+    if (Math.abs(r - t.v) < 10 ** -t.d) return court(r, t.d) ? faux('Tu es très près. Vérifie l’arrondi en regardant le chiffre suivant.') : avis(`Ta valeur est correcte. Arrondis-la ${AU[t.d]}.`);
+    if (Math.abs(r - t.v / Math.PI * 3.14) < .6 * 10 ** -t.d) return avis('Utilise la touche $π$ de ta calculatrice, et non $3,14$.');
+  }
+  return faux(erreur());
+}
+const reponse = t => t.type === 'choix' ? t.a : `$${P(t.a, t.type === 'pi')}$${t.u ? ' ' + t.u : ''}`;
+
+/* =====================================================================
+   4. EXERCICES
+   Chaque générateur reçoit « ex » (vrai pour l'exemple montré, qui est fixe).
+   Il rend { cle, enonce, etapes, seul, copie } :
+     cle    solides utilisés (pour ne jamais donner ceux des D.S. blancs)
+     etapes questions posées une par une dans l'exemple et avec de l'aide
+     seul   questions posées dans « Je m'entraîne seul »
+     copie  lignes de la correction rédigée
+   ===================================================================== */
+const deux = (intro, l) => ({
+  cle: l.flatMap(i => i.cle), enonce: `${intro}<ul>${l.map(i => `<li>${i.q}</li>`).join('')}</ul>`,
+  etapes: l.flatMap(i => i.etapes), seul: l.flatMap(i => i.seul), copie: l.flatMap(i => i.copie)
+});
+/* Tire des valeurs jusqu'à ce qu'elles conviennent */
+const tirerTant = (f, ok) => { for (;;) { const v = f(); if (ok(v)) return v; } };
+
+/* ---------- 1. Calculer un volume ---------- */
+const PF = ['$V = A_{base} * h$', '$V = ‹A_{base} * h/3›$', '$V = ‹A_{base} * h/2›$'];
+const BASES = { pave: 'un rectangle', prisme: 'un triangle', cyl: 'un disque', pyr: 'un rectangle', cone: 'un disque' };
+const bonneF = S => PF[pointu(S) ? 1 : 0];
+const pourquoiF = S => pointu(S) ? 'Une pyramide et un cône ont un sommet. On multiplie l’aire de la base par la hauteur, puis on divise par $3$.' : 'Un prisme, un pavé droit et un cylindre ont deux bases identiques. On multiplie l’aire de la base par la hauteur.';
+const qFormule = (S, o) => Qc(`Quelle formule donne le volume ${DU[S.t]} ?`, bonneF(S), PF, { pourquoi: pourquoiF(S), defaut: 'Le solide a-t-il deux bases identiques, ou une seule base et un sommet ?', ...o });
+const MODELES = { pave: [5, 3, 3.5], prisme: [4, 3, 6], cyl: [2, 4.5], pyr: [4, 4, 5], cone: [2, 4.5] };
+function reconnaitre(t) {
+  const S = So(t, MODELES[t]), noms = Object.values(UN);
+  const q1 = o => Qc('Comment s’appelle ce solide ?', UN[t], noms, { pourquoi: { pave: 'Ses six faces sont des rectangles.', prisme: 'Il a deux bases identiques et parallèles, qui sont des triangles. Ses autres faces sont des rectangles.', cyl: 'Il a deux bases identiques, qui sont des disques.', pyr: 'Il a une seule base et un sommet. Ses faces latérales sont des triangles.', cone: 'Il a une seule base, qui est un disque, et un sommet.' }[t], defaut: 'Compte ses bases et regarde leur forme.', ...o });
+  const q2 = o => Qc('Quelle est la forme de sa base ?', BASES[t], ['un rectangle', 'un triangle', 'un disque'], { pourquoi: t === 'prisme' ? 'Les deux faces identiques et parallèles sont les triangles. La base n’est pas forcément posée en bas.' : `La base est ${BASES[t]}.`, defaut: 'La base n’est pas toujours posée en bas. Dans un prisme, les bases sont les deux faces identiques et parallèles qui donnent son nom au solide.', ...o });
+  return { S, fig: figure(S, { nu: true }), q1, q2 };
+}
+function exoReconnaitre(ex) {
+  const t = ex ? 'prisme' : pick(['pave', 'prisme', 'prisme', 'cyl', 'pyr', 'cone']), r = reconnaitre(t);
+  return { cle: ['modele ' + t], enonce: `<p>Observe ce solide. Donne son nom, puis la formule de son volume.</p>${r.fig}`,
+    etapes: [r.q1({ aide: 'Un solide avec deux bases identiques est un prisme, un pavé droit ou un cylindre. Un solide avec un sommet pointu est une pyramide ou un cône.' }), r.q2({ aide: 'Cherche d’abord les deux faces identiques et parallèles. S’il n’y en a pas, cherche la face opposée au sommet.' }), qFormule(r.S, { aide: 'Avec un sommet pointu, on divise par $3$.' })], seul: [r.q1(), r.q2(), qFormule(r.S)],
+    copie: [`Ce solide est ${UN[t]}. Sa base est ${BASES[t]}.`, box(bonneF(r.S))] };
+}
+/* Questions sur le volume d'un solide. o.n : nom du volume ; o.d : précision ; o.diam : le diamètre est donné */
+function erreursV(S) {
+  const [a] = S.d, h = S.d.at(-1), k = vol(S), e = [];
+  if (pointu(S)) e.push([k * 3, 'Tu as oublié de diviser par $3$.']); else e.push([k / 3, 'On divise par $3$ seulement pour une pyramide ou un cône.']);
+  if (S.t === 'prisme') e.push([2 * k, 'La base est un triangle. Il faut diviser par $2$ pour calculer son aire.']);
+  if (rond(S)) e.push([4 * k, 'Tu as utilisé le diamètre. Il faut utiliser le rayon.'], [2 * a * h / (pointu(S) ? 3 : 1), `$${num(a)}^2$ veut dire $${num(a)} * ${num(a)}$, et non $2 * ${num(a)}$.`], [a * h / (pointu(S) ? 3 : 1), 'Tu as oublié le carré du rayon.']);
+  return e.map(([v, m]) => [fix(v), m]);
+}
+const signeV = S => { const [a, b, c] = S.d.map(num), h = num(S.d.at(-1)); return { pave: `${a} * ${b} * ${c}`, prisme: `${num(base(S))} * ${h}`, cyl: `π * ${a}^2 * ${h}`, pyr: `‹${a} * ${b} * ${c}/3›`, cone: `‹π * ${a}^2 * ${h}/3›`, demi: `‹1/2› * ‹4/3› * π * ${a}^3` }[S.t]; };
+function qVolume(S, q, o = {}) {
+  const pi = rond(S), f = pi ? Qp : Qn;
+  return f(q || `Calcule le volume ${DU[S.t]}.${pi ? ' Donne la valeur exacte, avec $π$.' : ''}`, vol(S), { u: S.u + '³', erreurs: erreursV(S), pourquoi: `$V = ${signeV(S)} = ${P(vol(S), pi)}$ ${S.u}³.`, defaut: S.t === 'demi' ? 'Calcule le volume de la boule entière, puis divise par $2$.' : `Utilise la formule ${bonneF(S)}.`, ...o });
+}
+const qArrondi = (k, d, u, q = 'Utilise la touche $π$ de ta calculatrice.', o = {}) => Qa(q, k * Math.PI, d, { u, pourquoi: `$${P(k, 1)} ≈ ${num(arrondi(k * Math.PI, d))}$.`, defaut: `Calcule $${num(k)} * π$ avec ta calculatrice.`, ...o });
+/* Étapes détaillées du calcul d'un volume */
+function etapesV(S, o = {}) {
+  const [a, b] = S.d, u = S.u, e = [];
+  if (S.t === 'demi') return [qVolume(S, null, { aide: `Calcule d’abord $‹4/3› * ${num(a)}^3$, puis divise par $2$.` })];
+  if (rond(S)) {
+    if (o.diam) e.push(Qn('L’énoncé donne le diamètre. Combien mesure le rayon ?', a, { u, erreurs: [[2 * a, 'C’est le diamètre.'], [4 * a, 'Le rayon est la moitié du diamètre.']], aide: 'Le rayon est la moitié du diamètre.', pourquoi: `$r = ‹${num(2 * a)}/2› = ${num(a)}$ ${u}.`, defaut: 'Divise le diamètre par $2$.' }));
+    e.push(Qn(`Calcule $r^2$, le carré du rayon.`, a * a, { erreurs: [[2 * a, `$${num(a)}^2$ veut dire $${num(a)} * ${num(a)}$.`]], aide: `$r^2 = r * r$`, pourquoi: `$${num(a)}^2 = ${num(a)} * ${num(a)} = ${num(a * a)}$.`, defaut: `Calcule $${num(a)} * ${num(a)}$.` }));
+  } else e.push(Qn('Calcule l’aire de la base.', base(S), { u: u + '²', erreurs: S.t === 'prisme' ? [[a * b, 'C’est l’aire d’un rectangle. Pour un triangle, il faut diviser par $2$.']] : [[2 * (a + b), 'C’est le périmètre du rectangle.']], aide: S.t === 'prisme' ? 'La base est un triangle. Multiplie le côté par la hauteur relative à ce côté, puis divise par $2$.' : 'La base est un rectangle ou un carré. Multiplie la longueur par la largeur.', pourquoi: `$A_{base} = ${S.t === 'prisme' ? `‹${num(a)} * ${num(b)}/2›` : `${num(a)} * ${num(b)}`} = ${num(base(S))}$ ${u}².`, defaut: 'Vérifie la forme de la base et ses dimensions.' }));
+  const B = num(base(S)), h = num(S.d.at(-1)), pi = rond(S) ? 'π' : '';
+  e.push(qVolume(S, null, { aide: pointu(S) ? `Calcule $‹${B} * ${h}/3›$.${pi ? ' Écris $π$ après le résultat.' : ''}` : `Calcule $${B} * ${h}$.${pi ? ' Écris $π$ après le résultat.' : ''}` }));
+  return e;
+}
+/* Un solide tiré au hasard, avec des dimensions simples */
+function tirer1(t, u = 'cm') {
+  const demi = (a, b) => R(2 * a, 2 * b) / 2;
+  const f = { pave: () => { const l = R(3, 9); return [l + R(1, 7), l, demi(2, 9)]; }, prisme: () => [R(3, 10), R(3, 9), R(6, 20)], cyl: () => [chance(.7) ? R(2, 9) : demi(2, 6), R(4, 16)], pyr: () => { const l = R(3, 10); return [chance(.5) ? l : l + R(1, 5), l, R(4, 15)]; }, cone: () => [chance(.7) ? R(2, 9) : demi(2, 6), R(4, 18)] }[t];
+  return So(t, tirerTant(f, d => court(vol(So(t, d)), t === 'cyl' || t === 'cone' ? 2 : 1) && d[0] !== d.at(-1) && Math.max(...d) / Math.min(...d) < 5), u);
+}
+const OBJETS = { pave: ['Une boîte', 'Un coffre', 'Une brique'], prisme: ['Une boîte de chocolats', 'Une cale en bois'], cyl: ['Une boîte de conserve', 'Un pot', 'Une bougie'], pyr: ['Un presse-papier', 'Une bougie', 'Une boîte cadeau'], cone: ['Un cornet', 'Un gobelet en papier', 'Une bougie'] };
+function exoVolume(S, objet, diam) {
+  const pi = rond(S), u = S.u + '³';
+  return { cle: [cleS(S)], enonce: `<p>${objet} a la forme d’${decrire(S, { diam })}.</p>${figure(S, { diam })}<p>Calcule son volume.${pi ? ' Donne la valeur exacte, puis la valeur arrondie à l’unité.' : ''}</p>`,
+    etapes: [qFormule(S, { aide: 'Regarde si le solide a deux bases identiques, ou une seule base et un sommet.' }), ...etapesV(S, { diam }), ...(pi ? [qArrondi(vol(S), 0, u, undefined, { aide: `Tape $${num(vol(S))} * π$ sur ta calculatrice, puis regarde le premier chiffre après la virgule.` })] : [])],
+    seul: [qVolume(S), ...(pi ? [qArrondi(vol(S), 0, u)] : [])], copie: [...(diam ? [`$r = ‹${num(2 * S.d[0])}/2› = ${num(S.d[0])}$ ${S.u}`] : []), ...calculV(S, 'V', pi ? 0 : undefined)] };
+}
+function exoDroit(ex) {
+  const t = ex ? 'cyl' : pick(['pave', 'prisme', 'prisme', 'cyl', 'cyl', 'cyl']);
+  return exoVolume(ex ? So('cyl', [3, 10]) : tirer1(t), ex ? 'Une boîte de conserve' : pick(OBJETS[t]), ex || t === 'cyl' && chance(.5));
+}
+function exoPointu(ex) {
+  const t = ex ? 'pyr' : pick(['pyr', 'cone']);
+  return exoVolume(ex ? So('pyr', [6, 5, 8]) : tirer1(t), ex ? 'Un presse-papier' : pick(OBJETS[t]), t === 'cone' && chance(.4));
+}
+
+/* ---------- 2. Unités ---------- */
+/* Une conversion : 1 grande unité = f petites unités */
+const EG = [['m³', 'dm³', 1000], ['dm³', 'cm³', 1000], ['cm³', 'mm³', 1000]], EL = [['m³', 'L', 1000], ['L', 'cm³', 1000], ['L', 'mL', 1000], ['dm³', 'L', 1], ['cm³', 'mL', 1], ['L', 'cL', 100]];
+function convertir([G, p, f], versPetit, v) {
+  const [de, a] = versPetit ? [G, p] : [p, G], x = versPetit ? v * f : v / f, eg = `$1$ ${G} $= ${f}$ ${p}`;
+  const calc = f === 1 ? num(v) : versPetit ? `${num(v)} * ${f}` : `${num(v)} ÷ ${f}`;
+  const o = f === 1 ? ['On garde le même nombre.', 'On multiplie par $1000$.', 'On divise par $1000$.'] : [`On multiplie par $${f}$.`, `On divise par $${f}$.`, f === 1000 ? 'On multiplie par $10$.' : 'On multiplie par $1000$.'], bon = o[f === 1 || versPetit ? 0 : 1];
+  const pourquoi = f === 1 ? `${eg}, donc le nombre ne change pas.` : `${eg}. ${versPetit ? `Il faut plus de ${p} que de ${G}` : `Il faut moins de ${G} que de ${p}`}, donc on ${versPetit ? 'multiplie' : 'divise'} par $${f}$.`;
+  const q = oo => Qn(`Convertis $${num(v)}$ ${de} en ${a}.`, x, { u: a, erreurs: [[versPetit ? v / f : v * f, `Tu as ${versPetit ? 'divisé' : 'multiplié'}. Regarde quelle unité est la plus grande.`], [v * 10, 'Pour les volumes, on ne multiplie pas par $10$.'], [v * 100, `Vérifie l’égalité entre les deux unités. ${eg}.`], [v / 100, `Vérifie l’égalité entre les deux unités. ${eg}.`], [v / 10, `Vérifie l’égalité entre les deux unités. ${eg}.`]], pourquoi: `$${num(v)}$ ${de} $= ${f === 1 ? '' : calc + ' = '}${num(x)}$ ${a}.`, defaut: `Utilise l’égalité ${eg}.`, ...oo });
+  return { cle: ['conv ' + v + de + a], q: `Convertis $${num(v)}$ ${de} en ${a}.`, etapes: [Qc(`Que faut-il faire pour passer des ${de} aux ${a} ?`, bon, o, { aide: `${eg}`, pourquoi, defaut: `Utilise l’égalité ${eg}.` }), q({ aide: f === 1 ? 'Le nombre ne change pas.' : `Calcule $${calc}$.` })], seul: [q()], copie: [`$${num(v)}$ ${de} $=${f === 1 ? '' : ` ${calc}$ ${a} $=`} ${num(x)}$ ${a}`] };
+}
+const VAL = v => v ? pick([R(2, 9), R(11, 95) / 10, R(11, 95) / 100, R(12, 60)]) : pick([R(2, 95) * 1000, R(12, 98) * 100, R(15, 98) * 10, R(120, 990)]);
+function exoConv(ex, T, exemple, intro) {
+  if (ex) return deux(intro, exemple.map(e => convertir(...e)));
+  const [a, b] = shuffle(T), c = chance(.5);
+  return deux(intro, [convertir(a, c, a[2] === 1 ? R(15, 980) : VAL(c)), convertir(b, !c, b[2] === 1 ? R(15, 980) : VAL(!c))]);
+}
+const exoConvVolume = ex => exoConv(ex, EG, [[EG[0], true, 2.4], [EG[1], false, 350]], '<p>Convertis ces volumes.</p>');
+const exoConvLitre = ex => exoConv(ex, EL, [[EL[0], true, 0.6], [EL[1], false, 750]], '<p>Convertis ces volumes et ces contenances.</p>');
+/* Une contenance, avec une hauteur donnée dans une autre unité */
+const BACS = [
+  { s: 'Un aquarium', u: 'cm', f: () => So('pave', [R(5, 12) * 10, R(3, 5) * 10, R(5, 9) * 5]) },
+  { s: 'Un bac à fleurs', u: 'cm', f: () => So('pave', [R(6, 12) * 10, R(4, 8) * 5, R(4, 7) * 5]) },
+  { s: 'Une piscine', u: 'm', f: () => So('pave', [R(6, 12), R(3, 5), pick([1.2, 1.3, 1.4, 1.5, 1.6])], 'm') },
+  { s: 'Un bassin', u: 'm', f: () => So('pave', [R(3, 6), R(2, 3), pick([0.5, 0.6, 0.7, 0.8, 0.9])], 'm') }
+];
+function exoContenance(ex) {
+  const b = ex ? BACS[2] : pick(BACS), S = ex ? So('pave', [8, 4, 1.5], 'm') : b.f(), [L, l, h] = S.d, m = S.u === 'm', v = vol(S), x = m ? v * 1000 : v / 1000, h2 = m ? h * 100 : h;
+  if (!ex && (L <= l || h > l && m)) return exoContenance(ex);
+  const eg = m ? '$1$ m³ $= 1000$ L' : '$1$ L $= 1000$ cm³';
+  const qL = o => Qn('Quelle est la contenance en litres ?', x, { u: 'L', erreurs: [[v, `C’est le volume en ${S.u}³. Il faut le convertir en litres.`], [m ? v / 1000 : v * 1000, 'Tu as converti dans le mauvais sens.'], [v * 100, `Vérifie l’égalité ${eg}.`]], pourquoi: `$${num(v)}$ ${S.u}³ $= ${num(v)} ${m ? '*' : '÷'} 1000 = ${num(x)}$ L.`, defaut: `Utilise l’égalité ${eg}.`, ...o });
+  return { cle: [cleS(S)], enonce: `<p>${b.s} a la forme d’un pavé droit de $${num(L)}$ ${S.u} de longueur et $${num(l)}$ ${S.u} de largeur. ${m ? 'Sa profondeur' : 'Sa hauteur'} est de $${num(h2)}$ cm.</p><p>Calcule sa contenance en litres.</p>`,
+    etapes: [...(m ? [Qn(`Les longueurs doivent être dans la même unité. Convertis $${num(h2)}$ cm en mètres.`, h, { u: 'm', erreurs: [[h2 / 10, '$1$ m $= 100$ cm. Il faut diviser par $100$.'], [h2 * 100, 'Il faut diviser par $100$, et non multiplier.']], aide: '$1$ m $= 100$ cm', pourquoi: `$${num(h2)} ÷ 100 = ${num(h)}$.`, defaut: 'Divise par $100$.' })] : []), ...etapesV(S), qL({ aide: eg })],
+    seul: [qVolume(S, `Calcule le volume en ${S.u}³.`, m ? { erreurs: [[L * l * h2, 'Les longueurs doivent être dans la même unité.'], ...erreursV(S)] } : {}), qL()],
+    copie: [...(m ? [`$${num(h2)}$ cm $= ${num(h)}$ m`] : []), ...calculV(S), eg, `$${num(v)}$ ${S.u}³ $= ${num(v)} ${m ? '*' : '÷'} 1000$ L`, box(`La contenance est de $${num(x)}$ L.`)] };
+}
+
+/* ---------- 3. Solides composés ---------- */
+/* Figures : A et B sont les deux solides */
+const FIGC = {
+  toit(A, B) { const [L, l, h] = A.d, H = B.d[2], u = A.u, z = h + H; return new Dessin(L, l, z).polyedre([[0, 0, 0], [L, 0, 0], [L, l, 0], [0, l, 0], [0, 0, h], [L, 0, h], [L, l, h], [0, l, h], [L / 2, l / 2, z]], [[0, 1, 2, 3], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 8], [5, 6, 8], [6, 7, 8], [7, 4, 8]]).hauteur([L / 2, l / 2, h], [L / 2, l / 2, z], lg(H, u), { k: .45, large: L / 2 }).cote([0, 0, 0], [L, 0, 0], lg(L, u), 0, 18).cote([L, 0, 0], [L, l, 0], lg(l, u), 8, 12).cote([0, 0, 0], [0, 0, h], lg(h, u), -7, 5).svg('Un pavé droit surmonté d’une pyramide.'); },
+  grange(A, B) { const [L, l, h] = A.d, H = B.d[1], u = A.u, z = h + H; return new Dessin(L, l, z).extrude([[0, 0], [L, 0], [L, h], [L / 2, z], [0, h]], l).trait([[0, 0, h], [L, 0, h]], 'arete cachee').hauteur([L / 2, 0, h], [L / 2, 0, z], lg(H, u), { k: .35 }).cote([0, 0, 0], [L, 0, 0], lg(L, u), 0, 18).cote([L, 0, 0], [L, l, 0], lg(l, u), 8, 12).cote([0, 0, 0], [0, 0, h], lg(h, u), -7, 5).svg('Un pavé droit surmonté d’un prisme droit à base triangulaire.'); },
+  tour(A, B) { const [r, h] = A.d, H = B.d[1], u = A.u; return new Dessin(2 * r, 2 * r, h + H, true).cylindre([0, 0, 0], r, h, { haut: false }).cone([0, 0, h], r, H, { base: 'rien' }).cercle([0, 0, h], r).rayon([0, 0, 0], r, lg(r, u), { dy: 16 }).hauteur([0, 0, h], [0, 0, h + H], lg(H, u), { k: .4, dx: -6, a: 'end', large: r }).cote([r, 0, 0], [r, 0, h], lg(h, u), 7, 5, 'rouge').svg('Un cylindre surmonté d’un cône.'); },
+  silo(A, B) { const [r, h] = A.d, H = B.d[1], u = A.u; return new Dessin(2 * r, 2 * r, h + H, true).cone([0, 0, 0], r, -H, { base: 'rien' }).cylindre([0, 0, 0], r, h).rayon([0, 0, h], r, lg(r, u)).hauteur([0, 0, 0], [0, 0, -H], lg(H, u), { k: .4, dx: -6, a: 'end', large: r }).cote([r, 0, 0], [r, 0, h], lg(h, u), 7, 5, 'rouge').svg('Un cylindre posé sur un cône dont la pointe est en bas.'); },
+  dome(A) { const [r, h] = A.d, u = A.u; return new Dessin(2 * r, 2 * r, h + r, true).cylindre([0, 0, 0], r, h, { haut: false }).dome([0, 0, h], r).cercle([0, 0, h], r).rayon([0, 0, 0], r, lg(r, u), { dy: 16 }).cote([r, 0, 0], [r, 0, h], lg(h, u), 7, 5, 'rouge').svg('Un cylindre surmonté d’une demi-boule.'); },
+  perce(A, B) { const [L, l, h] = A.d, r = B.d[0], u = A.u, c = [L / 2, l / 2, 0]; return new Dessin(L, l, h).pave(L, l, h).cylindre(c, r, h, { cls: 'arete cachee' }).rayon([L / 2, l / 2, h], r, lg(r, u), { dy: -8 }).cote([0, 0, 0], [L, 0, 0], lg(L, u), 0, 18).cote([L, 0, 0], [L, l, 0], lg(l, u), 8, 12).cote([0, 0, 0], [0, 0, h], lg(h, u), -7, 5).svg('Un pavé droit traversé par un trou en forme de cylindre.'); },
+  tuyau(A, B) { const [r, h] = A.d, q = B.d[0], u = A.u; return new Dessin(2 * r, 2 * r, h, true).cylindre([0, 0, 0], r, h).cylindre([0, 0, 0], q, h, { cls: 'arete cachee' }).cote([r, 0, 0], [r, 0, h], lg(h, u), 7, 5, 'rouge').svg('Un cylindre traversé par un trou en forme de cylindre plus petit.'); },
+  creux(A, B) { const [r, h] = A.d, H = B.d[1], u = A.u; return new Dessin(2 * r, 2 * r, h, true).cylindre([0, 0, 0], r, h).cone([0, 0, h], r, -H, { base: 'rien', cls: 'arete cachee' }).rayon([0, 0, h], r, lg(r, u)).cote([r, 0, 0], [r, 0, h], lg(h, u), 7, 5, 'rouge').svg('Un cylindre creusé d’un cône dont la pointe est en bas.'); }
+};
+/* Un solide composé : f rend [A, B] ; s vaut 1 (on ajoute) ou -1 (on enlève) ; d est la précision de l'arrondi */
+const COMPOSES = [
+  { s: 1, fig: 'toit', d: 1, dit: (A, B) => `Un kiosque est formé d’un pavé droit de $${num(A.d[0])}$ m sur $${num(A.d[1])}$ m, de $${num(A.d[2])}$ m de hauteur. Il est surmonté d’une pyramide de $${num(B.d[2])}$ m de hauteur.`, f: () => { const a = R(3, 9), b = R(3, a); return [So('pave', [a, b, R(4, 7) / 2], 'm'), So('pyr', [a, b, pick([1.5, 1.8, 2.4, 3])], 'm')]; } },
+  { s: 1, fig: 'grange', d: 1, dit: (A, B) => `Une grange est formée d’un pavé droit de $${num(A.d[0])}$ m de largeur, $${num(A.d[1])}$ m de profondeur et $${num(A.d[2])}$ m de hauteur. Le toit est un prisme droit. Sa base est un triangle de $${num(B.d[1])}$ m de hauteur, et sa hauteur est la profondeur de la grange.`, f: () => { const a = R(6, 10), b = R(8, 14); return [So('pave', [a, b, R(3, 5)], 'm'), So('prisme', [a, R(2, 4), b], 'm')]; } },
+  { s: 1, fig: 'tour', d: 0, dit: (A, B) => `Une tour est formée d’un cylindre de $${num(A.d[0])}$ m de rayon et de $${num(A.d[1])}$ m de hauteur. Elle est surmontée d’un cône de même rayon et de $${num(B.d[1])}$ m de hauteur.`, f: () => { const r = R(2, 5); return [So('cyl', [r, R(6, 14)], 'm'), So('cone', [r, pick([3, 4, 4.5, 6])], 'm')]; } },
+  { s: 1, fig: 'dome', d: 0, dit: A => `Un observatoire est formé d’un cylindre de $${num(A.d[0])}$ m de rayon et de $${num(A.d[1])}$ m de hauteur. Il est surmonté d’une demi-boule de même rayon.</p><p><b>Rappel.</b> Le volume d’une boule de rayon $r$ est $V = ‹4/3› * π * r^3$.`, f: () => { const r = pick([3, 4.5, 6]); return [So('cyl', [r, R(3, 8)], 'm'), So('demi', [r], 'm')]; } },
+  { s: -1, fig: 'perce', d: 0, dit: (A, B) => `On perce une pièce en bois qui a la forme d’un pavé droit de $${num(A.d[0])}$ cm de longueur, $${num(A.d[1])}$ cm de largeur et $${num(A.d[2])}$ cm de hauteur. Le trou est un cylindre de $${num(B.d[0])}$ cm de rayon, qui traverse la pièce de haut en bas.`, f: () => { const l = R(6, 10), h = R(4, 9); return [So('pave', [l + R(0, 5), l, h]), So('cyl', [pick([1, 1.5, 2]), h])]; } },
+  { s: -1, fig: 'tuyau', d: 0, dit: (A, B) => `Un tube en bois a la forme d’un cylindre de $${num(A.d[0])}$ cm de rayon et de $${num(A.d[1])}$ cm de hauteur. Il est percé de bout en bout par un cylindre de $${num(B.d[0])}$ cm de rayon. On cherche le volume de bois.`, f: () => { const r = R(3, 6), h = R(8, 14); return [So('cyl', [r, h]), So('cyl', [r - 1, h])]; } },
+  { s: -1, fig: 'creux', d: 0, dit: (A, B) => `Une bougie a la forme d’un cylindre de $${num(A.d[0])}$ cm de rayon et de $${num(A.d[1])}$ cm de hauteur. On l’a creusée d’un cône de même rayon et de $${num(B.d[1])}$ cm de profondeur. On cherche le volume de cire.`, f: () => { const r = R(3, 6), h = R(8, 14); return [So('cyl', [r, h]), So('cone', [r, pick([3, 4, 6])])]; } }
+];
+function compose(c, [A, B]) {
+  const u = A.u + '³', pa = rond(A), pb = rond(B), a = vol(A), b = vol(B), s = c.s, k = fix(a + s * b), v = exact(A) + s * exact(B), memes = A.t === B.t, d = pb ? c.d : undefined;
+  const na = memes ? 'V_{grand}' : `V_{${NOMS[A.t]}}`, nb = memes ? 'V_{petit}' : `V_{${NOMS[B.t]}}`, op = s > 0 ? '+' : '-', da = memes ? 'du grand cylindre' : DU[A.t], db = memes ? 'du petit cylindre' : DU[B.t];
+  const ex = p => p ? ' Donne la valeur exacte, avec $π$.' : '', sum = `${P(a, pa)} ${op} ${P(b, pb)}`;
+  const t = o => { const q = 'Quel est le volume du solide entier ?'.replace('du solide entier', s > 0 ? 'du solide entier' : 'qui reste'); return d === undefined ? Qn(q, k, { u, erreurs: [[a - s * b, s > 0 ? 'Les deux solides sont réunis. Il faut ajouter les volumes.' : 'On a retiré de la matière. Il faut soustraire.']], pourquoi: `$V = ${sum} = ${num(k)}$ ${u}.`, defaut: s > 0 ? 'Ajoute les deux volumes.' : 'Soustrais les deux volumes.', ...o }) : Qa(q, v, d, { u, erreurs: [[arrondi(exact(A) - s * exact(B), d), s > 0 ? 'Les deux solides sont réunis. Il faut ajouter les volumes.' : 'On a retiré de la matière. Il faut soustraire.']], pourquoi: `$V = ${sum}${pa ? ` = ${P(k, 1)}` : ''} ≈ ${num(arrondi(v, d))}$ ${u}.`, defaut: `Calcule $${sum}$ avec ta calculatrice.`, ...o }); };
+  const qa = qVolume(A, `Calcule le volume ${da}.${ex(pa)}`), qb = qVolume(B, `Calcule le volume ${db}.${ex(pb)}`);
+  const O = [`$V = ${na} + ${nb}$`, `$V = ${na} - ${nb}$`], fin = etapes => etapes.at(-1);
+  return { v, k, qa, qb, t, cle: [cleS(A), cleS(B)], enonce: `<p>${c.dit(A, B)}</p>${FIGC[c.fig](A, B)}`,
+    etapes: [Qc('Quel calcul donne le volume cherché ?', O[s > 0 ? 0 : 1], O, { aide: 'Demande-toi si on réunit deux solides, ou si on enlève une partie.', pourquoi: s > 0 ? 'Les deux solides sont réunis. On ajoute leurs volumes.' : 'On enlève une partie. On soustrait son volume.', defaut: s > 0 ? 'Les deux solides sont réunis.' : 'On enlève une partie du premier solide.' }), { ...qa, aide: fin(etapesV(A)).aide }, { ...qb, aide: fin(etapesV(B)).aide }, t({ aide: `Calcule $${sum}$.` })],
+    copie: [...calculV(A, na), ...calculV(B, nb), `$V = ${na} ${op} ${nb}$`, `$V = ${sum}$`, ...(d === undefined ? [box(`$V = ${num(k)}$ ${u}`)] : [...(pa ? [`$V = ${P(k, 1)}$ ${u}`] : []), box(`$V ≈ ${num(arrondi(v, d))}$ ${u}`)])] };
+}
+function exoCompose(ex, s, E) {
+  const c = ex ? COMPOSES[E[0]] : pick(COMPOSES.filter(c => c.s === s)), T = ex ? E[1] : tirerTant(c.f, T => T.every(S => court(vol(S), 2))), o = compose(c, T);
+  return { ...o, enonce: o.enonce + `<p>Calcule ${s > 0 ? 'le volume de ce solide' : 'le volume qui reste'}.${rond(T[1]) ? ` Donne la valeur arrondie ${AU[c.d]}.` : ''}</p>`, seul: [o.qa, o.qb, o.t()] };
+}
+const exoAjouter = ex => exoCompose(ex, 1, [2, [So('cyl', [3, 8], 'm'), So('cone', [3, 5], 'm')]]);
+const exoEnlever = ex => exoCompose(ex, -1, [4, [So('pave', [10, 6, 5]), So('cyl', [2, 5])]]);
+
+/* ---------- 4. Agrandir, réduire ---------- */
+const CHOSES = [['Une statue', 'la statue'], ['Un vase', 'le vase'], ['Une figurine', 'la figurine'], ['Un flacon', 'le flacon']];
+const PUIS = { 2: 'carré', 3: 'cube' };
+/* Une grandeur multipliée par k, k² ou k³ */
+function fois(k, n, x, u, q, o = {}) {
+  const f = fix(k ** n), y = fix(x * f), e = n === 1 ? '' : `^${n}`;
+  return Qn(q, y, { u, erreurs: [...[1, 2, 3].filter(m => m !== n).map(m => [fix(x * k ** m), n === 1 ? 'Une longueur est multipliée par $k$.' : n === 2 ? 'Une aire est multipliée par $k^2$.' : 'Un volume est multiplié par $k^3$.']), [fix(x * k * n), `$k^${n}$ veut dire $${Array(n).fill('k').join(' * ')}$.`]], pourquoi: `$${num(x)} * ${num(k)}${e} = ${n > 1 ? `${num(x)} * ${num(f)} = ` : ''}${num(y)}$ ${u}.`, defaut: n === 1 ? 'Multiplie par $k$.' : `Multiplie par $k^${n}$.`, ...o });
+}
+const qPuis = (k, n) => Qn(`Calcule $k^${n}$.`, k ** n, { erreurs: [[fix(k * n), `$k^${n}$ veut dire $${Array(n).fill('k').join(' * ')}$.`]], aide: `$k^${n} = ${Array(n).fill('k').join(' * ')}$`, pourquoi: `$${num(k)}^${n} = ${Array(n).fill(num(k)).join(' * ')} = ${num(k ** n)}$.`, defaut: `Calcule $${Array(n).fill(num(k)).join(' * ')}$.` });
+function exoTrois(ex) {
+  const [S0, s0] = ex ? CHOSES[0] : pick(CHOSES);
+  const [k, L, A, V] = ex ? [3, 12, 200, 150] : tirerTant(() => [pick([2, 3, 4, 5, 10, 1.5, 0.5, 0.2, 0.1]), R(3, 20) * 2, R(4, 40) * 20, R(4, 40) * 25], ([k, L, A, V]) => [L * k, A * k * k, V * k ** 3].every(v => court(v, 3)) && V * k ** 3 >= 1 && L * k >= 1);
+  const mot = k > 1 ? 'agrandissement' : 'réduction', q = [[1, L, 'cm', 'Quelle est la nouvelle hauteur ?'], [2, A, 'cm²', 'Quelle est la nouvelle aire de la surface ?'], [3, V, 'cm³', 'Quel est le nouveau volume ?']];
+  return { cle: [`k${k}|${V}`], enonce: `<p>${S0} mesure $${L}$ cm de hauteur. L’aire de sa surface est de $${A}$ cm² et son volume est de $${V}$ cm³. On en fabrique ${k > 1 ? 'un ' : 'une '}${mot} de rapport $k = ${num(k)}$.</p><p>Calcule la hauteur, l’aire de la surface et le volume de l’objet obtenu.</p>`,
+    etapes: [fois(k, 1, L, 'cm', q[0][3], { aide: 'Les longueurs sont multipliées par $k$.' }), qPuis(k, 2), fois(k, 2, A, 'cm²', q[1][3], { aide: 'Les aires sont multipliées par $k^2$.' }), qPuis(k, 3), fois(k, 3, V, 'cm³', q[2][3], { aide: 'Les volumes sont multipliés par $k^3$.' })],
+    seul: q.map(([n, x, u, t]) => fois(k, n, x, u, t)),
+    copie: [`Hauteur : $${L} * ${num(k)} = ${num(L * k)}$ cm`, `Aire : $${A} * ${num(k)}^2 = ${A} * ${num(k * k)} = ${num(A * k * k)}$ cm²`, `Volume : $${V} * ${num(k)}^3 = ${V} * ${num(k ** 3)} = ${num(V * k ** 3)}$ cm³`] };
+}
+function qRapport(d, a, u, o = {}) { return Qn('Calcule le rapport $k$.', a / d, { erreurs: [[fix(d / a), 'Tu as divisé dans le mauvais sens. C’est la longueur d’arrivée divisée par la longueur de départ.'], [Math.abs(a - d), 'Le rapport se calcule avec une division, et non avec une soustraction.']], pourquoi: `$k = ‹${num(a)}/${num(d)}› = ${num(a / d)}$. ${a > d ? 'Le rapport est plus grand que $1$. C’est un agrandissement.' : 'Le rapport est plus petit que $1$. C’est une réduction.'}`, defaut: 'Divise la longueur d’arrivée par la longueur de départ.', ...o }); }
+const FORMATS = [['parfum', 'Un flacon de parfum', 'cm³'], ['chocolat', 'Un lapin en chocolat', 'cm³'], ['bougie', 'Une bougie', 'cm³']];
+function exoFormat(ex) {
+  const [, nom] = ex ? FORMATS[1] : pick(FORMATS), [d, a, V] = ex ? [10, 25, 80] : tirerTant(() => { const k = pick([1.5, 2, 2.5, 3, 4, 0.5, 0.4, 0.2, 0.6]), d = R(4, 30); return [d, fix(d * k), R(2, 40) * pick([5, 8, 25])]; }, ([d, a, V]) => Number.isInteger(a) && a > 2 && a < 60 && court(V * (a / d) ** 3, 1) && V * (a / d) ** 3 >= 2);
+  const k = fix(a / d), W = fix(V * k ** 3), f = nom.startsWith('Une') ? 'e' : '', taille = a > d ? `plus grand${f}` : `plus petit${f}`;
+  return { cle: [`k${k}|${V}`], enonce: `<p>${nom} de $${d}$ cm de hauteur a un volume de $${V}$ cm³. On en fabrique un${f} autre de la même forme, mais ${taille}. Sa hauteur est de $${a}$ cm.</p><p>Calcule le volume du deuxième objet.</p>`,
+    etapes: [qRapport(d, a, 'cm', { aide: 'Divise la hauteur du deuxième objet par la hauteur du premier.' }), Qc('Par quel nombre faut-il multiplier le volume ?', '$k^3$', ['$k$', '$k^2$', '$k^3$'], { aide: 'Un volume se calcule en multipliant trois longueurs.', pourquoi: 'Un volume est multiplié par $k^3$.', defaut: 'Les longueurs sont multipliées par $k$ et les aires par $k^2$.' }), qPuis(k, 3), fois(k, 3, V, 'cm³', 'Calcule le volume du deuxième objet.', { aide: 'Multiplie le volume du premier objet par $k^3$.' })],
+    seul: [qRapport(d, a), fois(k, 3, V, 'cm³', 'Calcule le volume du deuxième objet.')],
+    copie: [`$k = ‹${a}/${d}› = ${num(k)}$`, `$V_{2} = V_{1} * k^3$`, `$V_{2} = ${V} * ${num(k)}^3 = ${V} * ${num(k ** 3)}$`, box(`$V_{2} = ${num(W)}$ cm³`)] };
+}
+/* Solide coupé par un plan parallèle à la base. p : hauteur du petit solide */
+function figCoupe(S, p, o = {}) {
+  const u = S.u, k = p / S.d.at(-1);
+  if (S.t === 'pyr') {
+    const [a, b, h] = S.d, z = h - p, m = (1 - k) / 2, C = [[m, m], [1 - m, m], [1 - m, 1 - m], [m, 1 - m]].map(([x, y]) => [x * a, y * b, z]), D = new Dessin(a, b, h).pyramide(a, b, h);
+    D.trait([...C, C[0]], 'coupe').trait([C[0], C[1], C[2]], 'arete fort').trait([C[2], C[3], C[0]], 'arete cachee fort');
+    return D.hauteur([a / 2, b / 2, 0], [a / 2, b / 2, h], '').cote([0, 0, 0], [a, 0, 0], o.nu ? '' : lg(a, u), 0, 18).cote([a, 0, 0], [a, b, 0], o.nu ? '' : lg(b, u), 8, 12).nom('S', [a / 2, b / 2, h], 0, -7).nom('H', [a / 2, b / 2, 0], -9, 5).nom('K', [a / 2, b / 2, z], -9, 5).point([a / 2, b / 2, z]).point([a / 2, b / 2, 0]).svg('Une pyramide de sommet S coupée par un plan parallèle à sa base. H est le pied de la hauteur et K est le point où la hauteur coupe la section.');
+  }
+  /* Verre conique : pointe en bas, p est la hauteur du liquide */
+  const [r, h] = S.d, D = new Dessin(2 * r, 2 * r, h, true).cone([0, 0, 0], r, -h), z = p - h;
+  D.arc([0, 0, z], r * k, 0, 2 * Math.PI, 'coupe').cercle([0, 0, z], r * k, 0, Math.PI).trait([[0, 0, 0], [0, 0, -h]], 'haut').rayon([0, 0, 0], r, o.nu ? '' : lg(r, u));
+  return D.point([0, 0, z]).nom('S', [0, 0, -h], 0, 17).nom('O', [0, 0, 0], -10, 4).nom('K', [0, 0, z], -10, 4).svg('Un verre en forme de cône, de sommet S placé en bas. O est le centre du bord et K est le centre de la surface du liquide.');
+}
+function coupe(S, p) {
+  const pi = rond(S), h = S.d.at(-1), k = fix(p / h), k3 = fix(k ** 3), V = vol(S), W = fix(V * k3), u = S.u + '³', mul = pi ? Math.PI : 1, v = W * mul, ent = !pi && court(W, 0), G = P(V, pi), n = pi ? 'V_{liquide}' : 'V_{petite}', N = pi ? 'V_{verre}' : 'V_{grande}';
+  const qk = o => qRapport(h, p, S.u, { q: pi ? 'Le liquide a la forme d’un petit cône, qui est une réduction du verre. Calcule le rapport $k$ de cette réduction.' : 'La petite pyramide est une réduction de la grande. Calcule le rapport $k$ de cette réduction.', ...o });
+  const err = [[k * V * mul, 'Le volume est multiplié par $k^3$, et non par $k$.'], [k * k * V * mul, 'Le volume est multiplié par $k^3$, et non par $k^2$.']].map(([x, m]) => [ent ? fix(x) : arrondi(x), m]);
+  const qw = o => { const q = pi ? 'Calcule le volume du liquide.' : 'Calcule le volume de la petite pyramide.', oo = { u, erreurs: err, pourquoi: `$${n} = ${G} * ${num(k)}^3 = ${G} * ${num(k3)} = ${P(W, pi)}${ent ? '' : ` ≈ ${num(arrondi(v))}`}$ ${u}.`, defaut: 'Multiplie le grand volume par $k^3$.', ...o }; return ent ? Qn(q, W, oo) : Qa(q, v, 0, oo); };
+  return { k, qk, qw, copie: [`$k = ‹${num(p)}/${num(h)}› = ${num(k)}$`, `$${n} = ${N} * k^3$`, `$${n} = ${G} * ${num(k)}^3$`, ...(ent ? [box(`$${n} = ${num(W)}$ ${u}`)] : [`$${n} = ${P(W, pi)}$ ${u}`, box(`$${n} ≈ ${num(arrondi(v))}$ ${u}`)])], V, W, v, N, n, ent };
+}
+function exoCoupe(ex) {
+  const t = ex ? 'pyr' : pick(['pyr', 'cone']);
+  let S, p;
+  if (ex) { S = So('pyr', [10, 10, 12]); p = 6; }
+  else [S, p] = tirerTant(() => { const h = R(8, 20), k = pick([0.5, 0.5, 0.4, 0.6, 0.8]); return [So(t, t === 'pyr' ? (a => [a, a, h])(R(5, 14)) : [pick([3, 3.5, 4, 5, 6]), h]), fix(h * k)]; }, ([S, p]) => court(p, 1) && court(vol(S), 2) && court(vol(S) * (p / S.d.at(-1)) ** 3, t === 'pyr' ? 0 : 3) && exact(S) * (p / S.d.at(-1)) ** 3 > 20 && S.d[0] < 1.6 * S.d.at(-1));
+  const c = coupe(S, p), pi = rond(S), u = S.u + '³', [a] = S.d, h = S.d.at(-1), reste = c.V - c.W, etV = etapesV(S).at(-1);
+  const qr = o => Qn('Le solide situé entre la section et la base s’appelle un tronc de pyramide. Calcule son volume.', reste, { u, erreurs: [[c.V + c.W, 'Il faut soustraire le volume de la petite pyramide.'], [c.W, 'C’est le volume de la petite pyramide.']], pourquoi: `$${num(c.V)} - ${num(c.W)} = ${num(reste)}$ ${u}.`, defaut: 'Soustrais le volume de la petite pyramide au volume de la grande.', ...o });
+  const enonce = pi ? `<p>Un verre a la forme d’un cône. Son bord est un disque de rayon $${num(a)}$ cm et sa hauteur est $SO = ${h}$ cm. On y verse un liquide jusqu’à une hauteur $SK = ${num(p)}$ cm.</p>${figCoupe(S, p)}<p>Calcule le volume du verre, puis le volume du liquide, arrondi à l’unité.</p>`
+    : `<p>Une pyramide de sommet $S$ a pour base un carré de côté $${a}$ cm. Sa hauteur est $SH = ${h}$ cm. On la coupe par un plan parallèle à sa base, qui passe par le point $K$. On donne $SK = ${num(p)}$ cm.</p>${figCoupe(S, p)}<p>Calcule le volume de la petite pyramide située au-dessus de la section, puis le volume de la partie restante.</p>`;
+  const qV = o => qVolume(S, pi ? 'Calcule le volume du verre. Donne la valeur exacte, avec $π$.' : 'Calcule le volume de la grande pyramide.', o);
+  return { cle: [cleS(S)], enonce, etapes: [qV({ aide: etV.aide }), c.qk({ aide: `Divise $${num(p)}$ par $${h}$.` }), qPuis(c.k, 3), c.qw({ aide: 'Multiplie le grand volume par $k^3$.' }), ...(pi ? [] : [qr({ aide: 'C’est la grande pyramide moins la petite pyramide.' })])], seul: [qV(), c.qk(), c.qw(), ...(pi ? [] : [qr()])],
+    copie: [...calculV(S, c.N), ...c.copie, ...(pi ? [] : [`$V_{tronc} = ${num(c.V)} - ${num(c.W)}$`, box(`$V_{tronc} = ${num(reste)}$ ${u}`)])] };
+}
+
+/* ---------- 5. Problèmes ---------- */
+/* Remplir un bassin avec un débit donné */
+function remplir(ex) {
+  const [S, d] = ex ? [So('pave', [6, 5, 1.2], 'm'), 30] : tirerTant(() => [So('pave', [R(4, 10), R(3, 6), pick([1, 1.2, 1.4, 1.5, 1.6])], 'm'), pick([20, 25, 30, 40, 50])], ([S, d]) => S.d[0] > S.d[1] && court(vol(S) * 1000 / d / 60, 0));
+  const v = vol(S), L = v * 1000, m = L / d, h = m / 60;
+  const qL = o => Qn('Convertis ce volume en litres.', L, { u: 'L', erreurs: [[v / 1000, 'Tu as converti dans le mauvais sens.'], [v * 100, '$1$ m³ $= 1000$ L']], pourquoi: `$${num(v)} * 1000 = ${num(L)}$ L.`, defaut: 'Utilise l’égalité $1$ m³ $= 1000$ L.', ...o });
+  const qh = o => Qn('Combien d’heures faut-il pour remplir le bassin ?', h, { u: 'h', erreurs: [[m, 'C’est la durée en minutes. Convertis-la en heures.'], [m / 100, 'Il y a $60$ minutes dans une heure.']], pourquoi: `$${num(m)} ÷ 60 = ${num(h)}$ h.`, defaut: `Divise $${num(L)}$ par $${d}$ pour obtenir la durée en minutes, puis divise par $60$.`, ...o });
+  return { cle: [cleS(S)], enonce: `<p>Un bassin a la forme d’un pavé droit de $${num(S.d[0])}$ m de longueur, $${num(S.d[1])}$ m de largeur et $${num(S.d[2])}$ m de profondeur. On le remplit avec un tuyau qui verse $${d}$ L par minute.</p><p>Combien de temps faut-il pour remplir ce bassin ?</p>`,
+    etapes: [qVolume(S, 'Calcule le volume du bassin.', { aide: 'Multiplie l’aire de la base par la hauteur.' }), qL({ aide: '$1$ m³ $= 1000$ L' }), Qn('Combien de minutes faut-il pour verser cette eau ?', m, { u: 'min', aide: `Cherche combien de fois il y a $${d}$ L dans $${num(L)}$ L.`, pourquoi: `$${num(L)} ÷ ${d} = ${num(m)}$ min.`, defaut: `Divise $${num(L)}$ par $${d}$.` }), qh({ aide: 'Divise par $60$.' })],
+    seul: [qVolume(S, 'Calcule le volume du bassin.'), qL(), qh()], copie: [...calculV(S), `$${num(v)}$ m³ $= ${num(v)} * 1000$ L $= ${num(L)}$ L`, `Durée en minutes : $${num(L)} ÷ ${d} = ${num(m)}$ min`, `Durée en heures : $${num(m)} ÷ 60 = ${num(h)}$ h`, box(`Il faut $${num(h)}$ h pour remplir le bassin.`)] };
+}
+/* Partager un grand volume en petits volumes égaux : on garde la partie entière */
+function partager() {
+  const verres = chance(.5);
+  const [A, B] = tirerTant(() => verres ? [So('cyl', [R(5, 7), R(16, 24)]), So('cone', [R(3, 4), R(6, 12)])] : [So('pave', [R(15, 30), R(8, 14), R(5, 10)]), So('pyr', (c => [c, c, R(5, 9)])(R(4, 6)))], ([A, B]) => { const q = vol(A) / vol(B); return court(vol(B), 1) && A.d[0] > A.d[1] === !verres && q > 4 && q < 40 && q % 1 > .1 && q % 1 < .9; });
+  const a = vol(A), b = vol(B), pi = verres, q = a / b, n = Math.floor(q), quoi = verres ? 'verres' : 'bougies', ex = pi ? ' Donne la valeur exacte, avec $π$.' : '';
+  const qn = o => Qn(verres ? 'Combien de verres peut-on remplir entièrement ?' : 'Combien de bougies entières peut-on fabriquer ?', n, { erreurs: [[n + 1, `Le quotient est environ égal à $${num(arrondi(q, 1))}$. Il n’y a pas assez pour $${n + 1}$ ${quoi}.`]], pourquoi: `$${P(a, pi)} ÷ ${P(b, pi)} ≈ ${num(arrondi(q, 1))}$. On garde le nombre entier, donc $${n}$ ${quoi}.`, defaut: 'Divise le grand volume par le petit volume, puis garde le nombre entier.', ...o });
+  const qa = qVolume(A, `Calcule le volume ${verres ? 'du pichet' : 'du bloc de cire'}.${ex}`), qb = qVolume(B, `Calcule le volume d’${verres ? 'un verre' : 'une bougie'}.${ex}`);
+  return { cle: [cleS(A), cleS(B)], enonce: verres ? `<p>Un pichet rempli de jus a la forme d’un cylindre de $${A.d[0]}$ cm de rayon et de $${A.d[1]}$ cm de hauteur. On remplit des verres en forme de cône de $${B.d[0]}$ cm de rayon et de $${B.d[1]}$ cm de hauteur.</p><p>Combien de verres peut-on remplir entièrement ?</p>` : `<p>On fait fondre un bloc de cire. C’est un pavé droit de $${A.d[0]}$ cm sur $${A.d[1]}$ cm sur $${A.d[2]}$ cm. On coule ensuite des bougies en forme de pyramide. Leur base est un carré de côté $${B.d[0]}$ cm et leur hauteur mesure $${B.d[2]}$ cm.</p><p>Combien de bougies entières peut-on fabriquer ?</p>`,
+    etapes: [{ ...qa, aide: etapesV(A).at(-1).aide }, { ...qb, aide: etapesV(B).at(-1).aide }, qn({ aide: 'Divise le grand volume par le petit volume. Garde seulement le nombre entier.' })], seul: [qa, qb, qn()],
+    copie: [...calculV(A, verres ? 'V_{pichet}' : 'V_{bloc}'), ...calculV(B, verres ? 'V_{verre}' : 'V_{bougie}'), `$${P(a, pi)} ÷ ${P(b, pi)} ≈ ${num(arrondi(q, 1))}$`, box(`On peut ${verres ? 'remplir' : 'fabriquer'} $${n}$ ${quoi}.`)] };
+}
+const exoRemplir = ex => ex || chance(.45) ? remplir(ex) : partager();
+/* Retrouver la hauteur en résolvant une équation */
+function hauteurInconnue(S, litres) {
+  const pi = rond(S), t = pointu(S), B = base(S), V = vol(S), h = S.d.at(-1), u = S.u, p = pi ? 'π' : '', Bh = `${P(B, pi)}h`, g = t ? `‹${Bh}/3›` : Bh, W = `${P(V, pi)}`, W3 = P(3 * V, pi), copie = [], etapes = [];
+  if (litres) { copie.push(`$${num(V / 1000)}$ L $= ${num(V)}$ cm³`); etapes.push(Qn(`Convertis $${num(V / 1000)}$ L en cm³.`, V, { u: 'cm³', aide: '$1$ L $= 1000$ cm³', pourquoi: `$${num(V / 1000)} * 1000 = ${num(V)}$.`, defaut: 'Multiplie par $1000$.' })); }
+  copie.push(`$A_{base} = ${pi ? `π * ${num(S.d[0])}^2` : `${num(S.d[0])} * ${num(S.d[1])}`} = ${P(B, pi)}$ ${u}²`, `$${g} = ${W}$`);
+  etapes.push((pi ? Qp : Qn)(`Calcule l’aire de la base.${pi ? ' Donne la valeur exacte, avec $π$.' : ''}`, B, { u: u + '²', erreurs: pi ? [[2 * S.d[0], 'Le rayon est au carré.']] : [], aide: pi ? 'L’aire d’un disque est $π * r^2$.' : 'La base est un rectangle ou un carré.', pourquoi: copie.at(-2).replace(/ (cm|m)²$/, ' $1².'), defaut: 'Vérifie la formule de l’aire.' }));
+  const bon = `$${g} = ${W}$`, mauvais = [`$${t ? Bh : `‹${Bh}/3›`} = ${W}$`, `$h = ${P(B, pi)} * ${W}$`];
+  etapes.push(Qc('On appelle $h$ la hauteur cherchée. Quelle équation faut-il résoudre ?', bon, shuffle([bon, ...mauvais]), { aide: `Remplace dans la formule ${bonneF(S)}.`, pourquoi: `On remplace $V$ par $${W}$ et $A_{base}$ par $${P(B, pi)}$ dans la formule.`, defaut: t ? 'Le solide a un sommet. Pense à la division par $3$.' : 'Le solide a deux bases identiques. On ne divise pas par $3$.' }));
+  if (t) { copie.push(`$${g}[[ * 3]] = ${W}[[ * 3]]$`, `$${Bh} = ${W3}$`); etapes.push((pi ? Qp : Qn)(`Multiplie les deux membres par $3$. À gauche, il reste $${Bh}$. Combien trouves-tu à droite ?`, 3 * V, { erreurs: [[V / 3, 'Il faut multiplier par $3$, et non diviser.']], aide: `Calcule $${W} * 3$.`, pourquoi: `$${W} * 3 = ${W3}$, donc $${Bh} = ${W3}$.`, defaut: `Calcule $${W} * 3$.` })); }
+  copie.push(`$‹${Bh}/[[${P(B, pi)}]]› = ‹${t ? W3 : W}/[[${P(B, pi)}]]›$`, box(`$h = ${num(h)}$ ${u}`));
+  const q = o => Qn('Calcule la hauteur.', h, { u, erreurs: [...(t ? [[V / B, 'Tu as oublié la division par $3$ dans la formule du volume.']] : [[3 * V / B, 'On ne multiplie pas par $3$ pour ce solide.']]), [V * B, 'Il faut diviser par l’aire de la base, et non multiplier.']], pourquoi: `On divise les deux membres par $${P(B, pi)}$. On obtient $h = ${num(h)}$ ${u}.`, defaut: `Résous l’équation $${g} = ${W}$.`, ...o });
+  etapes.push(q({ aide: `Divise les deux membres par $${P(B, pi)}$.` }));
+  return { q, copie, etapes };
+}
+function exoHauteur(ex) {
+  const g = ex ? 1 : R(0, 3);
+  const S = ex ? So('pyr', [8, 8, 9]) : tirerTant(() => [() => So('pave', [R(4, 9) * 10, R(2, 4) * 10, R(12, 45)]), () => So('pyr', (a => [a, chance(.5) ? a : a + R(1, 4), R(4, 18)])(R(4, 12))), () => So('cyl', [R(3, 9), R(5, 20)]), () => So('cone', [R(3, 9), R(5, 20)])][g](), S => court(vol(S), 0) && S.d[0] >= (S.d.length > 2 && g === 0 ? S.d[1] : 0) && (g || court(vol(S) / 1000, 1)));
+  const H = hauteurInconnue(S, g === 0), W = P(vol(S), rond(S));
+  const enonce = [() => `<p>Le fond d’un aquarium est un rectangle de $${S.d[0]}$ cm sur $${S.d[1]}$ cm. On y verse $${num(vol(S) / 1000)}$ L d’eau.</p><p>Quelle est la hauteur de l’eau ?</p>`, () => `<p>Une pyramide a un volume de $${W}$ cm³. Sa base est ${S.d[0] === S.d[1] ? `un carré de côté $${S.d[0]}$ cm` : `un rectangle de $${S.d[1]}$ cm sur $${S.d[0]}$ cm`}.</p><p>Calcule sa hauteur.</p>`, () => `<p>Un cylindre a un volume de $${W}$ cm³. Sa base est un disque de rayon $${S.d[0]}$ cm.</p><p>Calcule sa hauteur.</p>`, () => `<p>Un cône a un volume de $${W}$ cm³. Sa base est un disque de rayon $${S.d[0]}$ cm.</p><p>Calcule sa hauteur.</p>`][g]();
+  const { u } = S, verif = { pave: `$V = ${S.d.map(num).join(' * ')} = ${num(vol(S))}$ cm³` }[S.t] || `$V = ${signeV(S)} = ${W}$ cm³`;
+  return { cle: [cleS(S)], enonce, etapes: H.etapes, seul: [H.q()], copie: [...H.copie, 'Vérification', verif] };
+}
+/* Comme au brevet : un silo à vider ou une piscine dont le fond est en pente */
+function figPiscine(L, l, p, g) { return new Dessin(L, l, g).extrude([[0, 0], [L, 0], [L, -g], [0, -p]], l).trait([[0, 0, -p], [L, 0, -p]], 'haut').cote([0, l, 0], [L, l, 0], lg(L, 'm'), 0, -8).cote([0, 0, 0], [0, l, 0], lg(l, 'm'), -8, -4).cote([0, 0, 0], [0, 0, -p], lg(p, 'm'), -7, 5).cote([L, l, 0], [L, l, -g], lg(g, 'm'), 8, 5).svg('Une piscine dont le fond est en pente. Un trait en pointillés rouges la partage en un pavé droit et un prisme.'); }
+function exoBrevet(ex) {
+  if (ex || chance(.5)) {
+    const [L, l, p, g, d] = ex ? [10, 4, 1, 2, 5] : tirerTant(() => [R(8, 14), R(4, 6), pick([0.8, 1, 1.2]), pick([1.6, 1.8, 2, 2.2]), pick([4, 5, 6, 8])], ([L, l, p, g, d]) => court(L * l * (p + g) / 2 / d, 1));
+    const A = So('pave', [L, l, p], 'm'), B = So('prisme', [L, fix(g - p), l], 'm'), a = vol(A), b = vol(B), v = fix(a + b), t = v / d;
+    const qa = qVolume(A, 'Calcule le volume du pavé droit situé au-dessus des pointillés rouges.'), qb = qVolume(B, 'Calcule le volume du prisme situé au-dessous des pointillés rouges. Sa base est un triangle rectangle.');
+    const qL = o => Qn('Quelle est la contenance de la piscine en litres ?', v * 1000, { u: 'L', erreurs: [[v, 'C’est le volume en m³. Convertis-le en litres.'], [a * 1000, 'Tu as oublié le prisme.']], pourquoi: `$${num(a)} + ${num(b)} = ${num(v)}$ m³ et $${num(v)} * 1000 = ${num(v * 1000)}$ L.`, defaut: 'Ajoute les deux volumes, puis utilise l’égalité $1$ m³ $= 1000$ L.', ...o });
+    const qt = o => Qn(`Une pompe vide $${d}$ m³ par heure. En combien d’heures la piscine est-elle vide ?`, t, { u: 'h', pourquoi: `$${num(v)} ÷ ${d} = ${num(t)}$ h.`, defaut: 'Divise le volume total, en m³, par le volume vidé en une heure.', ...o });
+    return { cle: [cleS(A), cleS(B)], enonce: `<p>Une piscine mesure $${L}$ m de longueur et $${l}$ m de largeur. Sa profondeur est de $${num(p)}$ m d’un côté et de $${num(g)}$ m de l’autre. Le fond est en pente régulière.</p>${figPiscine(L, l, p, g)}<p>Calcule sa contenance en litres. Une pompe vide $${d}$ m³ par heure. En combien d’heures la piscine est-elle vide ?</p>`,
+      etapes: [{ ...qa, aide: `Ses dimensions sont $${L}$ m, $${l}$ m et $${num(p)}$ m.` }, Qn('Le prisme a pour base un triangle rectangle. L’un des côtés de l’angle droit mesure ' + `$${L}$ m. Combien mesure l’autre ?`, g - p, { u: 'm', erreurs: [[g, 'C’est toute la profondeur. Enlève la partie du pavé droit.']], aide: 'C’est la différence entre les deux profondeurs.', pourquoi: `$${num(g)} - ${num(p)} = ${num(g - p)}$ m.`, defaut: 'Soustrais les deux profondeurs.' }), Qn('Calcule l’aire de cette base triangulaire.', base(B), { u: 'm²', erreurs: [[2 * base(B), 'Pour un triangle, il faut diviser par $2$.']], aide: 'Multiplie les deux côtés de l’angle droit, puis divise par $2$.', pourquoi: `$A_{base} = ‹${L} * ${num(g - p)}/2› = ${num(base(B))}$ m².`, defaut: 'Multiplie les deux côtés de l’angle droit, puis divise par $2$.' }), { ...qb, aide: `La hauteur de ce prisme est la largeur de la piscine, $${l}$ m.` }, qL({ aide: 'Ajoute les deux volumes, puis convertis. $1$ m³ $= 1000$ L' }), qt({ aide: 'Divise le volume en m³ par le volume vidé en une heure.' })],
+      seul: [qa, qb, qL(), qt()], copie: [...calculV(A, 'V_{pavé}'), `$${num(g)} - ${num(p)} = ${num(g - p)}$ m`, ...calculV(B, 'V_{prisme}'), `$V = ${num(a)} + ${num(b)} = ${num(v)}$ m³`, `$${num(v)} * 1000 = ${num(v * 1000)}$`, box(`La contenance est de $${num(v * 1000)}$ L.`), `$${num(v)} ÷ ${d} = ${num(t)}$`, box(`La piscine est vide en $${num(t)}$ h.`)] };
+  }
+  const [A, B, c] = tirerTant(() => { const r = pick([1.5, 2, 2.5, 3]); return [So('cyl', [r, R(4, 9)], 'm'), So('cone', [r, pick([1.2, 1.5, 1.8, 2.4, 3])], 'm'), pick([8, 10, 12, 15, 20])]; }, ([A, B, c]) => { const q = (exact(A) + exact(B)) / c; return court(vol(B), 2) && q > 2 && q < 15 && q % 1 > .08 && q % 1 < .92; });
+  const o1 = compose({ s: 1, fig: 'silo', d: 0, dit: () => `Un silo à blé est formé d’un cylindre de $${num(A.d[0])}$ m de rayon et de $${num(A.d[1])}$ m de hauteur. Il est posé sur un cône de même rayon et de $${num(B.d[1])}$ m de hauteur.` }, [A, B]), q = o1.v / c, n = Math.ceil(q);
+  const qn = o => Qn(`Un camion transporte $${c}$ m³ de blé. Combien de camions faut-il pour vider le silo ?`, n, { erreurs: [[n - 1, `Le quotient est environ égal à $${num(arrondi(q, 1))}$. Avec $${n - 1}$ camions, il reste du blé.`]], pourquoi: `$${num(arrondi(o1.v))} ÷ ${c} ≈ ${num(arrondi(q, 1))}$. Il faut un camion de plus pour emporter le reste, donc $${n}$ camions.`, defaut: 'Divise le volume du silo par le volume transporté par un camion. Il faut emporter tout le blé.', ...o });
+  return { cle: o1.cle, enonce: o1.enonce + `<p>Calcule le volume du silo, arrondi à l’unité. Un camion transporte $${c}$ m³ de blé. Combien de camions faut-il pour vider le silo ?</p>`, etapes: [...o1.etapes, qn({ aide: 'Fais une division. Il faut emporter tout le blé.' })], seul: [o1.qa, o1.qb, o1.t(), qn()],
+    copie: [...o1.copie, `$${num(arrondi(o1.v))} ÷ ${c} ≈ ${num(arrondi(q, 1))}$`, box(`Il faut $${n}$ camions pour vider le silo.`)] };
+}
+
+/* =====================================================================
+   5. LES CINQ PARTIES : cours et niveaux
+   ===================================================================== */
+const seyes = (titre, lignes) => `<div class="seyes"><h4>${titre}</h4>${lignes.map(l => l.startsWith('<div') ? l : `<p>${l}</p>`).join('')}</div>`;
+const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
+const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
+const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const vignettes = t => `<div class="vignettes">${t.map(([k, n]) => `<div>${figure(So(k, MODELES[k]), { nu: true })}<span>${n}</span></div>`).join('')}</div>`;
+
+const PARTIES = [
+  { id: 'vol', onglet: 'Volumes', titre: 'Calculer un volume', desc: 'Reconnaître un solide, choisir la bonne formule, calculer une valeur exacte et une valeur arrondie.',
+    retenir: 'Deux bases identiques : $V = A_{base} * h$. Une base et un sommet : $V = ‹A_{base} * h/3›$.',
+    niveaux: ['Choisir la formule', 'Pavé, prisme, cylindre', 'Pyramide et cône'], gen: (n, ex) => [exoReconnaitre, exoDroit, exoPointu][n - 1](ex),
+    cours: () => '<p>Il y a seulement deux formules à connaître.</p>' +
+      cadre('Le solide a deux bases identiques', '<p>C’est un pavé droit, un prisme droit ou un cylindre. $V = A_{base} * h$</p>') + vignettes([['pave', 'Pavé droit'], ['prisme', 'Prisme droit'], ['cyl', 'Cylindre']]) +
+      cadre('Le solide a une base et un sommet', '<p>C’est une pyramide ou un cône. $V = ‹A_{base} * h/3›$</p>') + vignettes([['pyr', 'Pyramide'], ['cone', 'Cône']]) +
+      cadre('Aire de la base', '<ul><li>Rectangle : longueur $*$ largeur.</li><li>Triangle : <span class="frac"><span>côté × hauteur</span><span>2</span></span></li><li>Disque de rayon $r$ : $π * r^2$</li></ul>') +
+      attention('La base d’un prisme n’est pas toujours posée en bas. Sur la figure ci-dessus, les deux bases sont les triangles, et la hauteur du prisme est la distance entre ces deux triangles.') +
+      `<p>Un cône a une base de rayon $6$ cm et une hauteur de $7$ cm. Calculer son volume, puis l’arrondir à l’unité.</p>${figure(So('cone', [6, 7]))}` + seyes('Exemple', calculV(So('cone', [6, 7]), 'V', 0)) +
+      '<p>La valeur $84π$ est exacte. La valeur $264$ est arrondie. On garde la valeur exacte pendant les calculs et on arrondit seulement à la fin, avec la touche $π$ de la calculatrice.</p>' },
+  { id: 'uni', onglet: 'Unités', titre: 'Changer d’unité', desc: 'Convertir des volumes, passer des mètres cubes aux litres, calculer une contenance.',
+    retenir: '$1$ m³ $= 1000$ dm³ et $1$ dm³ $= 1000$ cm³. $1$ L $= 1$ dm³ $= 1000$ cm³ et $1$ m³ $= 1000$ L.',
+    niveaux: ['Volumes', 'Volumes et litres', 'Calculer une contenance'], gen: (n, ex) => [exoConvVolume, exoConvLitre, exoContenance][n - 1](ex),
+    cours: () => cadre('Unités de volume', '<p>D’une unité à la suivante, on multiplie ou on divise par $1000$.</p><p>$1$ m³ $= 1000$ dm³</p><p>$1$ dm³ $= 1000$ cm³</p>') +
+      `<p>Pourquoi $1000$ ? Un cube d’arête $1$ dm est un cube d’arête $10$ cm. Son volume est donc $10 * 10 * 10 = 1000$ cm³.</p>` +
+      cadre('Volumes et litres', '<p>$1$ L $= 1$ dm³</p><p>$1$ mL $= 1$ cm³, donc $1$ L $= 1000$ cm³</p><p>$1$ m³ $= 1000$ L</p>') +
+      seyes('Exemples', ['$5,2$ m³ $= 5,2 * 1000$ L $= 5200$ L', '$480$ cm³ $= 480 ÷ 1000$ L $= 0,48$ L']) +
+      cadre('Multiplier ou diviser ?', '<p>Si la nouvelle unité est plus petite, il en faut davantage. On multiplie. Si la nouvelle unité est plus grande, il en faut moins. On divise.</p>') +
+      attention('Avant de calculer un volume, toutes les longueurs doivent être dans la même unité.') },
+  { id: 'comp', onglet: 'Solides composés', titre: 'Calculer le volume d’un solide composé', desc: 'Ajouter les volumes de deux solides réunis, enlever le volume d’un trou.',
+    retenir: 'Je découpe le solide en solides connus. J’ajoute les volumes quand les solides sont réunis. Je soustrais quand on enlève une partie.',
+    niveaux: ['Ajouter', 'Enlever'], gen: (n, ex) => [exoAjouter, exoEnlever][n - 1](ex),
+    cours: () => { const A = So('pave', [5, 4, 3], 'm'), B = So('pyr', [5, 4, 1.5], 'm'); return cadre('Méthode', liste(['Je reconnais les solides simples et je note leurs dimensions.', 'Je calcule le volume de chaque solide.', 'J’ajoute ou je soustrais.', 'J’arrondis à la fin, si c’est demandé.'])) +
+      `<p>Une cabane est formée d’un pavé droit surmonté d’une pyramide. Calculer son volume.</p>${FIGC.toit(A, B)}` + seyes('Exemple', compose(COMPOSES[0], [A, B]).copie) + attention('La hauteur de la pyramide part de sa base, et non du sol.') + '<p>Quand un objet est percé ou creusé, on calcule le volume de l’objet plein, puis on soustrait le volume du trou.</p>'; } },
+  { id: 'agr', onglet: 'Agrandir, réduire', titre: 'Agrandir ou réduire un solide', desc: 'Utiliser $k$, $k^2$ et $k^3$, calculer un rapport, couper une pyramide ou un cône.',
+    retenir: 'Les longueurs sont multipliées par $k$. Les aires sont multipliées par $k^2$. Les volumes sont multipliés par $k^3$.',
+    niveaux: ['Longueur, aire, volume', 'Trouver le rapport', 'Couper une pyramide, un cône'], gen: (n, ex) => [exoTrois, exoFormat, exoCoupe][n - 1](ex),
+    cours: () => cadre('Propriété', '<p>Dans un agrandissement ou une réduction de rapport $k$ :</p><ul><li>les longueurs sont multipliées par $k$ ;</li><li>les aires sont multipliées par $k^2$ ;</li><li>les volumes sont multipliés par $k^3$.</li></ul>') +
+      `<p>Prenons un cube d’arête $1$ cm. On double son arête. Il faut $2 * 2 * 2 = 8$ petits cubes pour remplir le grand. Le volume est multiplié par $2^3 = 8$.</p>${cubes()}` +
+      cadre('Trouver le rapport', '<p>$k =$ <span class="frac"><span>longueur d’arrivée</span><span>longueur de départ</span></span></p><p>Si $k > 1$, c’est un agrandissement. Si $k < 1$, c’est une réduction.</p>') +
+      '<p>Un savon de $8$ cm de longueur a un volume de $90$ cm³. Quel est le volume d’un savon de la même forme, de $4$ cm de longueur ?</p>' +
+      seyes('Exemple 1', ['$k = ‹4/8› = 0,5$', '$V_{2} = V_{1} * k^3$', '$V_{2} = 90 * 0,5^3 = 90 * 0,125$', box('$V_{2} = 11,25$ cm³')]) +
+      attention('Quand les longueurs sont divisées par $2$, le volume est divisé par $8$, et non par $2$.') +
+      cadre('Couper par un plan parallèle à la base', '<p>La section d’un prisme ou d’un cylindre est identique à la base.</p><p>La section d’une pyramide ou d’un cône est une réduction de la base. Le petit solide situé du côté du sommet est une réduction du grand, de rapport $k = ‹SK/SH›$.</p>') +
+      `<p>Une pyramide de hauteur $SH = 15$ cm a un volume de $500$ cm³. On la coupe par un plan parallèle à la base, avec $SK = 6$ cm. Calculer le volume de la petite pyramide.</p>${figCoupe(So('pyr', [10, 10, 15]), 6, { nu: true })}` +
+      seyes('Exemple 2', coupe(So('pyr', [10, 10, 15]), 6).copie) },
+  { id: 'pb', onglet: 'Problèmes', titre: 'Résoudre des problèmes', desc: 'Remplir et partager, retrouver une hauteur avec une équation, traiter un problème de brevet.',
+    retenir: 'Je fais un schéma avec les dimensions. Je mets les longueurs dans la même unité. Je calcule le volume, je convertis, puis je réponds par une phrase.',
+    niveaux: ['Remplir, partager', 'Retrouver une hauteur', 'Comme au brevet'], gen: (n, ex) => [exoRemplir, exoHauteur, exoBrevet][n - 1](ex),
+    cours: () => cadre('Méthode', liste(['Je mets toutes les longueurs dans la même unité.', 'Je calcule le volume.', 'Je convertis en litres si la question parle de litres.', 'Je réponds par une phrase et je vérifie que le résultat est possible.'])) +
+      '<p>Quand on connaît le volume et qu’on cherche la hauteur, on remplace dans la formule et on résout une équation.</p><p>Un cône a un volume de $50π$ cm³. Sa base est un disque de rayon $5$ cm. Calculer sa hauteur.</p>' +
+      seyes('Exemple', [...hauteurInconnue(So('cone', [5, 6])).copie, 'Vérification', '$V = ‹π * 5^2 * 6/3› = 50π$ cm³']) +
+      cadre('Quand le quotient n’est pas entier', '<p>Pour savoir combien de verres on peut remplir entièrement, on garde le nombre entier situé juste avant le quotient. Pour savoir combien de voyages il faut pour tout transporter, on prend le nombre entier situé juste après.</p>') }
+];
+PARTIES.forEach((p, i) => p.rang = i + 1);
+const RANG_DS = PARTIES.length + 1;
+/* Un cube d'arête 1 cm et un cube d'arête 2 cm partagé en 8 */
+function cubes() {
+  const D = new Dessin(4.4, 2, 2), dec = 2.1, pav = D.p.bind(D);
+  D.pave(1, 1, 1).cote([0, 0, 0], [1, 0, 0], '1 cm', 0, 18);
+  D.p = ([x, y, z]) => pav([x + dec, y, z]);
+  D.pave(2, 2, 2).trait([[1, 0, 0], [1, 0, 2], [1, 2, 2]]).trait([[0, 0, 1], [2, 0, 1], [2, 2, 1]]).trait([[0, 1, 2], [2, 1, 2], [2, 1, 0]]).cote([0, 0, 0], [2, 0, 0], '2 cm', 0, 18);
+  return D.svg('Un cube d’arête 1 cm et un cube d’arête 2 cm partagé en 8 petits cubes.');
+}
+
+/* =====================================================================
+   6. LES D.S. BLANCS
+   Chaque question vaut « pts » points. « corr » contient les lignes de la correction.
+   ===================================================================== */
+const pt = (pts, q, corr) => ({ ...q, pts, corr });
+const VF = ['Vrai', 'Faux'];
+const EXACT = ' Donne la valeur exacte, avec $π$.';
+const CHALET = [So('pave', [7, 6, 2.5], 'm'), So('pyr', [7, 6, 1.8], 'm')], CUVE = [So('cyl', [1.5, 4], 'm'), So('cone', [1.5, 1.2], 'm')], COUPE = So('cone', [4.5, 10]), PERCE = [So('pave', [8, 8, 8]), So('cyl', [2.5, 8])];
+const DS = {
+  A: [
+    { titre: 'Automatismes', intro: '', qs: [
+      pt(1, Qn('Convertis $4,7$ m³ en litres.', 4700, { u: 'L' }), ['$4,7$ m³ $= 4,7 * 1000$ L', box('$4,7$ m³ $= 4700$ L')]),
+      pt(1, Qn('Convertis $850$ cm³ en litres.', 0.85, { u: 'L' }), ['$850$ cm³ $= 850 ÷ 1000$ L', box('$850$ cm³ $= 0,85$ L')]),
+      pt(1, Qc('Quelle est la formule du volume d’un cône de rayon $r$ et de hauteur $h$ ?', '$V = ‹π * r^2 * h/3›$', ['$V = π * r^2 * h$', '$V = ‹2 * π * r * h/3›$', '$V = ‹π * r^2 * h/3›$']), ['La base est un disque d’aire $π * r^2$, et un cône a un sommet.', box('$V = ‹π * r^2 * h/3›$')]),
+      pt(1, Qn('On multiplie toutes les longueurs d’un solide par $10$. Par quel nombre son volume est-il multiplié ?', 1000), ['$k = 10$ et $k^3 = 10 * 10 * 10$', box('Le volume est multiplié par $1000$.')])] },
+    { titre: 'La boîte à thé', intro: `<p>Une boîte à thé a la forme d’un cylindre de $14$ cm de diamètre et de $11$ cm de hauteur.</p>${figure(So('cyl', [7, 11]), { diam: true })}`, qs: [
+      pt(2, Qp('Calcule le volume de la boîte.' + EXACT, 539, { u: 'cm³' }), ['$r = ‹14/2› = 7$ cm', ...calculV(So('cyl', [7, 11]))]),
+      pt(1, Qa('Calcule une valeur approchée de ce volume avec la touche $π$ de ta calculatrice.', 539 * Math.PI, 0, { u: 'cm³' }), [box('$V ≈ 1693$ cm³')]),
+      pt(1, Qc('Peut-on verser $1,5$ L de thé dans cette boîte ? Justifie ta réponse sur ta feuille.', 'Oui', ['Oui', 'Non']), ['$1,5$ L $= 1500$ cm³', '$1500 < 1693$', box('Oui, on peut verser $1,5$ L de thé dans cette boîte.')])] },
+    { titre: 'Le chalet', intro: `<p>Un chalet est formé d’un pavé droit de $7$ m sur $6$ m, de $2,5$ m de hauteur. Le toit est une pyramide de $1,8$ m de hauteur.</p>${FIGC.toit(...CHALET)}`, qs: [
+      pt(1, Qn('Calcule le volume du pavé droit.', 105, { u: 'm³' }), calculV(CHALET[0], 'V_{pavé}')),
+      pt(2, Qn('Calcule le volume de la pyramide.', 25.2, { u: 'm³', erreurs: erreursV(CHALET[1]) }), calculV(CHALET[1], 'V_{pyramide}')),
+      pt(1, Qn('Déduis-en le volume du chalet.', 130.2, { u: 'm³' }), ['$V = V_{pavé} + V_{pyramide}$', '$V = 105 + 25,2$', box('$V = 130,2$ m³')])] },
+    { titre: 'La coupe de sorbet', intro: `<p>Une coupe a la forme d’un cône. Son bord est un disque de rayon $4,5$ cm et sa hauteur est $SO = 10$ cm. On la remplit de sorbet fondu jusqu’à une hauteur $SK = 8$ cm.</p>${figCoupe(COUPE, 8)}`, qs: [
+      pt(1, Qp('Calcule le volume de la coupe entière.' + EXACT, 67.5, { u: 'cm³', erreurs: erreursV(COUPE) }), calculV(COUPE, 'V_{coupe}')),
+      pt(1, Qn('Le sorbet a la forme d’un petit cône, qui est une réduction de la coupe. Calcule le rapport $k$ de cette réduction.', 0.8), ['$k = ‹SK/SO› = ‹8/10›$', box('$k = 0,8$')]),
+      pt(2, Qa('Calcule le volume du sorbet.', 67.5 * .512 * Math.PI, 0, { u: 'cm³' }), ['$V_{sorbet} = V_{coupe} * k^3$', '$V_{sorbet} = 67,5π * 0,8^3$', '$V_{sorbet} = 34,56π$ cm³', box('$V_{sorbet} ≈ 109$ cm³')])] },
+    { titre: 'L’aquarium', intro: '<p>Le fond d’un aquarium est un rectangle de $75$ cm sur $40$ cm. On y verse $90$ L d’eau avec un robinet qui débite $7,5$ L par minute.</p>', qs: [
+      pt(1, Qn('Combien de temps faut-il pour verser cette eau ?', 12, { u: 'min' }), ['$90 ÷ 7,5 = 12$', box('Il faut $12$ min.')]),
+      pt(1, Qn('Convertis $90$ L en cm³.', 90000, { u: 'cm³' }), ['$90$ L $= 90 * 1000$ cm³', box('$90$ L $= 90000$ cm³')]),
+      pt(2, Qn('Quelle est la hauteur de l’eau dans l’aquarium ?', 30, { u: 'cm' }), [...hauteurInconnue(So('pave', [75, 40, 30])).copie, 'La hauteur de l’eau est de $30$ cm.'])] }
+  ],
+  B: [
+    { titre: 'Vrai ou faux', intro: '<p>Pour chaque affirmation, écris si elle est vraie ou fausse. Justifie ta réponse sur ta feuille.</p>', qs: [
+      pt(1, Qc('Une cuve de $1$ m³ contient $100$ L d’eau quand elle est pleine.', 'Faux', VF), ['$1$ m³ $= 1000$ L', box('L’affirmation est fausse.')]),
+      pt(1, Qc('Un cône et un cylindre ont la même base et la même hauteur. Le volume du cylindre est le triple du volume du cône.', 'Vrai', VF), ['$V_{cylindre} = A_{base} * h$ et $V_{cône} = ‹A_{base} * h/3›$', box('L’affirmation est vraie.')]),
+      pt(1, Qc('Si on double toutes les longueurs d’un pavé droit, alors son volume est doublé.', 'Faux', VF), ['$k = 2$ et $k^3 = 8$', 'Le volume est multiplié par $8$.', box('L’affirmation est fausse.')]),
+      pt(1, Qc('Un cube d’arête $20$ cm a une contenance de $8$ L.', 'Vrai', VF), ['$V = 20 * 20 * 20 = 8000$ cm³', '$8000$ cm³ $= 8000 ÷ 1000$ L $= 8$ L', box('L’affirmation est vraie.')])] },
+    { titre: 'La boîte de nougats', intro: `<p>Une boîte de nougats a la forme d’un prisme droit. Ses bases sont des triangles.</p>${figure(So('prisme', [7, 6, 25]))}`, qs: [
+      pt(1, Qn('Calcule l’aire d’une base.', 21, { u: 'cm²', erreurs: [[42, 'Pour un triangle, il faut diviser par $2$.']] }), ['$A_{base} = ‹7 * 6/2›$', box('$A_{base} = 21$ cm²')]),
+      pt(2, Qn('Calcule le volume de la boîte.', 525, { u: 'cm³' }), ['$V = A_{base} * h$', '$V = 21 * 25$', box('$V = 525$ cm³')])] },
+    { titre: 'Le cube percé', intro: `<p>Un artisan perce un cube en bois d’arête $8$ cm. Le trou est un cylindre de $2,5$ cm de rayon, qui traverse le cube de haut en bas.</p>${FIGC.perce(...PERCE)}`, qs: [
+      pt(1, Qn('Calcule le volume du cube avant le perçage.', 512, { u: 'cm³' }), calculV(PERCE[0], 'V_{cube}')),
+      pt(1, Qp('Calcule le volume du trou.' + EXACT, 50, { u: 'cm³', erreurs: erreursV(PERCE[1]) }), calculV(PERCE[1], 'V_{trou}')),
+      pt(2, Qa('Calcule le volume de bois qui reste.', 512 - 50 * Math.PI, 0, { u: 'cm³' }), ['$V = V_{cube} - V_{trou}$', '$V = 512 - 50π$', box('$V ≈ 355$ cm³')])] },
+    { titre: 'Les deux pyramides', intro: '<p>Un chocolatier fabrique des pyramides en chocolat de la même forme, en deux tailles. La petite mesure $6$ cm de hauteur et la grande mesure $15$ cm de hauteur. La petite pyramide a un volume de $56$ cm³. L’aire totale de ses faces est de $92$ cm².</p>', qs: [
+      pt(1, Qn('La grande pyramide est un agrandissement de la petite. Calcule le rapport $k$ de cet agrandissement.', 2.5), ['$k = ‹15/6›$', box('$k = 2,5$')]),
+      pt(2, Qn('Calcule le volume de la grande pyramide.', 875, { u: 'cm³', erreurs: [[140, 'Un volume est multiplié par $k^3$.'], [350, 'Un volume est multiplié par $k^3$.']] }), ['Le volume est multiplié par $k^3$.', '$56 * 2,5^3 = 56 * 15,625$', box('Le volume de la grande pyramide est de $875$ cm³.')]),
+      pt(2, Qn('Calcule l’aire totale des faces de la grande pyramide.', 575, { u: 'cm²' }), ['L’aire est multipliée par $k^2$.', '$92 * 2,5^2 = 92 * 6,25$', box('L’aire totale est de $575$ cm².')])] },
+    { titre: 'Le réservoir de granulés', intro: `<p>Un réservoir de granulés de bois est formé d’un cylindre posé sur un cône, comme sur la figure.</p>${FIGC.silo(...CUVE)}`, qs: [
+      pt(1, Qp('Calcule le volume du cylindre.' + EXACT, 9, { u: 'm³', erreurs: erreursV(CUVE[0]) }), calculV(CUVE[0], 'V_{cylindre}')),
+      pt(1, Qp('Calcule le volume du cône.' + EXACT, 0.9, { u: 'm³', erreurs: erreursV(CUVE[1]) }), calculV(CUVE[1], 'V_{cône}')),
+      pt(1, Qa('Déduis-en le volume du réservoir.', 9.9 * Math.PI, 1, { u: 'm³' }), ['$V = 9π + 0,9π = 9,9π$ m³', box('$V ≈ 31,1$ m³')]),
+      pt(1, Qn('Chaque semaine, on utilise $2,5$ m³ de granulés. Le réservoir est plein. Pendant combien de semaines entières peut-on se chauffer ?', 12, { erreurs: [[13, 'Il n’y a pas assez de granulés pour une treizième semaine entière.']] }), ['$31,1 ÷ 2,5 ≈ 12,4$', box('On peut se chauffer pendant $12$ semaines entières.')])] }
+  ]
+};
+/* Solides et rapports réservés aux D.S. : les exercices ne les proposent jamais. */
+const RESERVE = new Set([So('cyl', [7, 11]), ...CHALET, COUPE, So('pave', [75, 40, 30]), So('pave', [20, 20, 20]), So('prisme', [7, 6, 25]), ...PERCE, ...CUVE].map(cleS).concat(['k2.5|56', 'conv 4.7m³L', 'conv 850cm³L']));
+
+/* =====================================================================
+   6. SUIVI DE L'ÉLÈVE (localStorage, préfixe volumes-)
+   ===================================================================== */
+const PREFIXE = 'volumes-', CODE = 'VO3';
+const memoire = {
+  lire(k, defaut) { try { return JSON.parse(localStorage.getItem(PREFIXE + k)) ?? defaut; } catch { return defaut; } },
+  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); } catch { /* navigation privée */ } },
+  effacer(k) { try { localStorage.removeItem(PREFIXE + k); } catch { /* navigation privée */ } }
+};
+const suivi = {
+  donnees: memoire.lire('suivi', { m: {}, ds: {} }),
+  exercice(id, premierCoup) { const r = this.donnees.m[id] ||= [0, 0]; r[0]++; if (premierCoup) r[1]++; memoire.ecrire('suivi', this.donnees); },
+  note(sujet, n) { this.donnees.ds[sujet] = n; memoire.ecrire('suivi', this.donnees); },
+  etat(id) { const [f, r] = this.donnees.m[id] || [0, 0], s = f > 1 ? 's' : ''; return f ? `${f} exercice${s} fait${s} seul, dont ${r} sans erreur` : 'Pas encore commencé'; }
+};
+/* Code professeur : préfixe, jour, puis deux caractères par nombre, et une clé de contrôle. */
+const b36 = n => Math.min(1295, Math.max(0, Math.round(n))).toString(36).toUpperCase().padStart(2, '0');
+const controle = s => b36([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 0));
+const JOUR0 = Date.UTC(2026, 0, 1);
+function creerCode(d) {
+  let s = b36((Date.now() - JOUR0) / 864e5 - .5);
+  for (const p of PARTIES) { const r = d.m[p.id] || [0, 0]; s += b36(r[0]) + b36(r[1]); }
+  for (const k of ['A', 'B']) s += d.ds[k] === undefined ? 'ZZ' : b36(d.ds[k] * 2);
+  return (CODE + s + controle(s)).match(/.{1,5}/g).join('-');
+}
+function lireCode(texte) {
+  const s = texte.toUpperCase().replace(/[^0-9A-Z]/g, ''), corps = s.slice(CODE.length, -2);
+  if (!s.startsWith(CODE) || corps.length !== 2 + 4 * PARTIES.length + 4 || controle(corps) !== s.slice(-2)) return null;
+  const n = corps.match(/../g).map(c => parseInt(c, 36)), d = { m: {}, ds: {}, date: new Date(JOUR0 + n[0] * 864e5) };
+  PARTIES.forEach((p, i) => d.m[p.id] = [n[1 + 2 * i], n[2 + 2 * i]]);
+  ['A', 'B'].forEach((k, i) => { const v = n[1 + 2 * PARTIES.length + i]; if (v < 1295) d.ds[k] = v / 2; });
+  return d;
+}
+function tableauSuivi(d) {
+  const l = PARTIES.map(p => { const [f, r] = d.m[p.id] || [0, 0]; return `<tr><td>${p.titre}</td><td>${f || '—'}</td><td>${f ? r : '—'}</td></tr>`; }).join('');
+  const notes = ['A', 'B'].filter(k => d.ds[k] !== undefined).map(k => `sujet ${k}, ${num(d.ds[k])} / 20`).join(' ; ');
+  return `<div class="defile"><table><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${l}</table></div><p>Dernière note provisoire au D.S. blanc : ${notes || 'aucun sujet vérifié pour le moment'}.</p>`;
+}
+function carteSuivi() {
+  const c = creerCode(suivi.donnees), s = dom('section', 'carte suivi', `<h2>Mon travail</h2><p>Voici ce que tu as fait dans « Je m’entraîne seul ».</p>${tableauSuivi(suivi.donnees)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p><p><span class="code">${c}</span></p>`);
+  const copier = bouton('Copier le code', () => navigator.clipboard?.writeText(c).then(() => copier.textContent = 'Code copié', () => {}), 'btn clair');
+  const prof = dom('details', '', '<summary>Espace professeur : lire un code</summary>'), champ = dom('input'), sortie = dom('div');
+  champ.placeholder = CODE + '…'; champ.autocomplete = 'off'; champ.setAttribute('aria-label', 'Code d’un élève');
+  prof.append(champ, ' ', bouton('Lire le code', () => {
+    const d = lireCode(champ.value);
+    sortie.innerHTML = tx(d ? `<p>Code créé le ${d.date.toLocaleDateString('fr-FR', { timeZone: 'UTC' })}.</p>${tableauSuivi(d)}` : '<p class="errone">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>');
+  }), sortie, dom('p', 'etat', 'Effacer le suivi enregistré sur cet appareil :'), deuxClics('Tout effacer', 'Cliquer encore pour tout effacer', () => { suivi.donnees = { m: {}, ds: {} }; memoire.ecrire('suivi', suivi.donnees); afficher(); }));
+  s.append(copier, prof);
+  return s;
+}
+function deuxClics(texte, confirmation, action) {
+  let arme = false;
+  const b = bouton(texte, () => { if (arme) return action(); arme = true; b.textContent = confirmation; }, 'btn clair');
+  return b;
+}
+
+/* =====================================================================
+   7. AFFICHAGE
+   ===================================================================== */
+const vue = { page: 'home', mode: 'exemple', niveau: 1, sujet: 'A' };
+const MODES = [['exemple', 'Je regarde un exemple'], ['aide', 'Je m’entraîne avec de l’aide'], ['seul', 'Je m’entraîne seul']];
+let numeroChamp = 0;
+
+function aller(page) { Object.assign(vue, { page, mode: 'exemple', niveau: 1 }); afficher(); scrollTo(0, 0); }
+
+/* Champ de réponse : nombre, valeur exacte avec π (petite touche), ou choix. */
+function champ(t, nom) {
+  const el = dom('div', 'reponse');
+  if (t.type === 'choix') {
+    const g = dom('div', 'options' + (t.options.some(o => o.length > 34) ? ' phrases' : ''));
+    g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', nom);
+    const id = 'choix' + ++numeroChamp;
+    for (const o of t.options) {
+      const l = dom('label'), r = dom('input');
+      r.type = 'radio'; r.name = id; r.value = o;
+      l.append(r, dom('span', '', o)); g.append(l);
+    }
+    el.append(g);
+    return { el, lire: () => g.querySelector(':checked')?.value || '', remettre: v => { for (const r of g.querySelectorAll('input')) r.checked = r.value === v; }, fermer: () => g.querySelectorAll('input').forEach(r => r.disabled = true) };
+  }
+  const i = dom('input', 'saisie');
+  Object.assign(i, { type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 40, placeholder: t.type === 'pi' ? 'Nombre et π' : 'Nombre' });
+  i.setAttribute('autocapitalize', 'off'); i.setAttribute('aria-label', nom + (t.u ? `, en ${t.u}` : ''));
+  el.append(i);
+  if (t.u) el.append(dom('span', 'unite', t.u));
+  /* Ce que l'élève tape au clavier prend tout de suite l'allure des mathématiques. */
+  i.addEventListener('input', () => {
+    const fin = i.value.length - i.selectionEnd, v = i.value.replace(/\*/g, '×').replace(/pi/gi, 'π');
+    if (v !== i.value) { i.value = v; i.setSelectionRange(v.length - fin, v.length - fin); }
+  });
+  const touches = dom('div', 'touches');
+  for (const c of t.type === 'pi' ? ['π'] : [])
+    touches.append(bouton(c, () => { i.setRangeText(c, i.selectionStart, i.selectionEnd, 'end'); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); }, ''));
+  touches.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', 'Écrire ' + b.textContent));
+  el.append(touches);
+  return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; touches.remove(); } };
+}
+
+function afficherExercice(zone, o) {
+  const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
+  zone.append(dom('div', 'enonce', o.enonce));
+  const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
+  function fin() {
+    zone.append(dom('div', '', seyes('Correction rédigée', o.copie)));
+    const changer = v => () => { Object.assign(vue, v); afficher(); $('.choix-mode').scrollIntoView(); };
+    if (mode === 'exemple') suite('Je m’entraîne avec de l’aide', changer({ mode: 'aide' }));
+    else {
+      suite('Nouvel exercice', () => { afficher(); $('.exercice').scrollIntoView(); });
+      if (mode === 'aide') suite('Je m’entraîne seul', changer({ mode: 'seul' }), 'btn clair');
+      else if (niveau < partie.niveaux.length) suite('Niveau suivant', changer({ niveau: niveau + 1, mode: 'exemple' }), 'btn clair');
+    }
+  }
+  const explication = (t, r, el) => {
+    el.className = 'retour-eleve ' + (r ? 'juste' : 'faux');
+    el.innerHTML = tx(`<b>${r ? 'C’est juste.' : `La réponse attendue est ${t.type === 'choix' ? `« ${t.a} »` : reponse(t) + '.'}`}</b> ${t.pourquoi || ''}`);
+  };
+
+  if (mode === 'seul') {
+    zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
+    const bloc = o.seul.map((t, i) => {
+      const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
+      f.setAttribute('aria-live', 'polite'); e.append(c.el, f); zone.append(e);
+      return { t, e, c, f, etat: '' };
+    });
+    let essais = 0;
+    const valider = suite('Valider', () => {
+      const ouverts = bloc.filter(b => b.etat !== 'juste');
+      for (const b of ouverts) b.r = verifier(b.t, b.c.lire());
+      const avis = ouverts.filter(b => b.r.etat === 'avis');
+      if (avis.length) { for (const b of avis) { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg); } return; }
+      essais++;
+      for (const b of ouverts) {
+        b.etat = b.r.etat;
+        if (b.etat === 'juste' || essais === 2) { b.c.fermer(); b.e.classList.add(b.etat === 'juste' ? 'reussie' : 'ratee'); explication(b.t, b.etat === 'juste', b.f); }
+        else { b.f.className = 'retour-eleve avis'; b.f.innerHTML = tx(b.r.msg + ' Fais un deuxième essai.'); }
+      }
+      if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
+        suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        valider.remove(); fin();
+      }
+    });
+    zone.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.saisie') && valider.isConnected) { e.preventDefault(); valider.click(); } };
+    return;
+  }
+
+  (function etape(i) {
+    if (i === o.etapes.length) return fin();
+    const t = o.etapes[i], e = dom('div', 'etape', `<div class="rang">Étape ${i + 1} sur ${o.etapes.length}</div><div class="demande">${t.q}</div>`);
+    zone.append(e);
+    const continuer = () => { const b = bouton(i + 1 === o.etapes.length ? 'Voir la rédaction' : mode === 'exemple' ? 'Étape suivante' : 'Continuer', () => { b.remove(); etape(i + 1); }); e.append(b); return b; };
+    if (mode === 'exemple') {
+      e.classList.add('reussie');
+      e.append(dom('div', 'modele', phrase(reponse(t))), dom('div', 'pourquoi', t.pourquoi));
+      continuer(); return;
+    }
+    if (t.aide) e.append(dom('div', 'aide', `<b>Aide.</b> ${t.aide}`));
+    const c = champ(t, 'Réponse à l’étape ' + (i + 1)), f = dom('div', 'retour-eleve');
+    f.setAttribute('aria-live', 'polite');
+    let essais = 0;
+    const valider = bouton('Valider', () => {
+      const r = verifier(t, c.lire());
+      if (r.etat !== 'juste') {
+        if (r.etat === 'faux') essais++;
+        if (essais < 2) { f.className = 'retour-eleve avis'; f.innerHTML = tx(r.msg + (essais && r.etat === 'faux' ? ' Fais un deuxième essai.' : '')); return; }
+      }
+      c.fermer(); valider.remove(); explication(t, r.etat === 'juste', f);
+      e.classList.add(r.etat === 'juste' ? 'reussie' : 'ratee');
+      continuer().focus({ preventScroll: true });
+    });
+    c.el.append(valider); e.append(c.el, f);
+    c.el.onkeydown = k => { if (k.key === 'Enter' && k.target.matches('.saisie') && valider.isConnected) { k.preventDefault(); valider.click(); } };
+    if (i) e.scrollIntoView({ block: 'nearest' });
+  })(0);
+}
+
+let precedent = '';
+function tirer(partie, niveau, exemple) {
+  for (let essai = 0; ; essai++) {
+    const o = partie.gen(niveau, exemple);
+    if (exemple || essai > 60 || !o.cle.some(c => RESERVE.has(c)) && o.cle.join() !== precedent) { if (!exemple) precedent = o.cle.join(); return o; }
+  }
+}
+
+function barre(choix, actif, action) {
+  const d = dom('div', 'choix-mode');
+  for (const [v, t] of choix) { const b = bouton(t, () => action(v), v === actif ? 'on' : ''); b.setAttribute('aria-pressed', v === actif); d.append(b); }
+  return d;
+}
+
+function pagePartie(main, p) {
+  main.append(dom('h2', 'titre', `<span>${p.rang}. ${p.titre}</span>`));
+  main.append(barre(MODES, vue.mode, v => { vue.mode = v; afficher(); }));
+  if (vue.mode !== 'seul') {
+    const d = dom('details', 'relire', '<summary>Relire le cours de cette partie</summary>');
+    d.append(dom('div', '', p.cours()));
+    main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
+  }
+  main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
+  const zone = dom('div', 'carte exercice');
+  main.append(zone);
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+}
+
+function pageCours(main) {
+  main.append(dom('h2', 'titre', '<span>Cours</span>'));
+  const liens = dom('div', 'raccourcis'), carte = dom('div', 'carte cours');
+  for (const p of PARTIES) {
+    const s = dom('section', '', `<h3>${p.rang}. ${p.titre}</h3>${p.cours()}`);
+    s.append(bouton('M’entraîner', () => aller(p.id)), bouton('Retour au début du cours', () => scrollTo(0, 0), 'btn clair'));
+    carte.append(s);
+    liens.append(bouton(`${p.rang}. ${p.onglet}`, () => s.scrollIntoView(), 'btn clair'));
+  }
+  liens.append(bouton('Imprimer le cours', () => print()));
+  main.append(liens, carte);
+}
+
+function pageDS(main) {
+  const s = vue.sujet, exos = DS[s], cle = 'ds-' + s;
+  main.append(dom('h2', 'titre', `<span>${RANG_DS}. D.S. blanc</span>`), barre([['A', 'Sujet A'], ['B', 'Sujet B']], s, v => { vue.sujet = v; afficher(); }));
+  const recommencer = () => { memoire.effacer(cle); afficher(); scrollTo(0, 0); };
+  main.append(bouton('Imprimer le sujet', () => print(), 'btn clair'), deuxClics('Effacer mes réponses', 'Cliquer encore pour effacer', recommencer));
+  const carte = dom('div', 'carte', `<h2 class="ds-titre">D.S. blanc · Volumes · Sujet ${s}</h2><p><b>50 minutes · Calculatrice autorisée · Note sur 20.</b> Rédige tes calculs sur ta feuille et encadre tes résultats.</p><p class="ecran">Quand tu as terminé, écris seulement tes résultats sous les questions. Pour une valeur exacte, utilise la touche π.</p>`);
+  main.append(carte);
+  const gardees = memoire.lire(cle, []), champs = [], corriges = [];
+  exos.forEach((x, i) => {
+    const pts = x.qs.reduce((n, q) => n + q.pts, 0), sec = dom('section', 'ds-exo', `<h3>Exercice ${i + 1} · ${x.titre} (${num(pts)} points)</h3>${x.intro}`);
+    x.qs.forEach((q, j) => {
+      const d = dom('div', 'ds-question', `<div><b>${'abcdef'[j]})</b> ${q.q} <small>(${num(q.pts)} pt${q.pts >= 2 ? 's' : ''})</small></div>`), z = dom('div', 'ds-saisie'), c = champ(q, `Exercice ${i + 1}, question ${'abcdef'[j]}`);
+      c.remettre(gardees[champs.length]); champs.push({ q, c, z });
+      z.append(c.el); d.append(z); sec.append(d);
+    });
+    const corr = dom('div', '', seyes(`Correction de l’exercice ${i + 1}`, x.qs.flatMap((q, j) => q.corr.map((l, n) => (n ? '' : `<b>${'abcdef'[j]})</b> `) + l))));
+    corr.hidden = true; corriges.push(corr); sec.append(corr); carte.append(sec);
+  });
+  carte.addEventListener('input', () => memoire.ecrire(cle, champs.map(f => f.c.lire())));
+  const verif = bouton('Vérifier mes résultats et afficher la correction', () => {
+    const lus = champs.map(f => ({ ...f, r: verifier(f.q, f.c.lire()) })), flous = lus.filter(f => f.r.etat === 'avis' && !f.r.vide);
+    carte.querySelectorAll('.retour-eleve').forEach(e => e.remove());
+    if (flous.length) {
+      for (const { z, r } of flous) z.append(dom('div', 'retour-eleve avis', r.msg));
+      return flous[0].z.scrollIntoView({ block: 'center' });
+    }
+    let note = 0, vides = 0;
+    for (const { q, c, z, r } of lus) {
+      const ok = r.etat === 'juste';
+      if (ok) note += q.pts; if (r.vide) vides++;
+      c.fermer();
+      z.append(dom('span', ok ? 'vrai' : 'errone', ok ? 'Juste.' : `${r.vide ? 'Pas de réponse. ' : ''}La réponse attendue est ${q.type === 'choix' ? `« ${q.a} »` : reponse(q) + '.'}`));
+    }
+    corriges.forEach(c => c.hidden = false);
+    suivi.note(s, note);
+    const b = dom('div', 'bilan', `<p><b>Note provisoire : ${num(note)} / 20</b></p><p>${vides ? `Il manque ${vides} réponse${vides > 1 ? 's' : ''}. ` : ''}Seuls les résultats sont vérifiés. Compare maintenant ta rédaction à la correction.</p><p><b>Sur ma copie, j’ai…</b></p>` +
+      ['écrit la formule avant de remplacer par les nombres', 'divisé par $3$ seulement pour les pyramides et les cônes', 'utilisé le rayon, et non le diamètre', 'gardé la valeur exacte et arrondi seulement à la fin', 'écrit l’unité de chaque résultat', 'répondu aux problèmes par une phrase'].map(l => `<label><input type="checkbox"><span>${l}</span></label>`).join(''));
+    b.append(bouton('Recommencer ce sujet', recommencer, 'btn clair'));
+    verif.remove(); carte.prepend(b); b.scrollIntoView();
+  });
+  carte.append(verif);
+}
+
+function pageSommaire(main) {
+  main.append(dom('div', '', cadre('Comment travailler', '<p>Dans chaque partie, regarde un exemple, entraîne-toi avec de l’aide, puis entraîne-toi seul. Termine par un D.S. blanc.</p>')));
+  const g = dom('div', 'sommaire');
+  const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
+  for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
+  carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, avec la calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  main.append(g, carteSuivi());
+}
+
+function afficher() {
+  const main = $('#app'), partie = PARTIES.find(p => p.id === vue.page);
+  main.replaceChildren();
+  for (const b of document.querySelectorAll('nav button')) { const on = b.dataset.page === vue.page; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  if (partie) pagePartie(main, partie);
+  else ({ home: pageSommaire, cours: pageCours, ds: pageDS })[vue.page](main);
+}
+for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
+  const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
+}
+afficher();
+})();
+</script>
+<script src="../compteur.js" defer></script>
+</body>
+</html>
