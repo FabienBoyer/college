@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Chapitre 15 : Vitesse et débit – Je prépare mon D.S.</title>
 <script src="../masque.js" data-app></script>
+<script src="films.js"></script>
 <link rel="stylesheet" href="../fonts/polices.css">
 <style>
 /* ===== Charte du site (accent violet de la 4e) ===== */
@@ -990,6 +991,7 @@ function pagePartie(main, p) {
   main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
   const zone = dom('div', 'carte exercice');
   main.append(zone);
+  if (vue.mode === 'exemple') window.FILMS?.placer(zone, p.id, vue.niveau);
   afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
 }
 

@@ -1,5 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chapitre 2 : Éléments de géométrie – Je prépare mon D.S.</title>
-<script src="../masque.js" data-app="ouverte"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
+<script src="../masque.js" data-app="ouverte"></script>
+<script src="films.js"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
 :root{
   --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#2f7a45; --margin:#a9d3b5;
   --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
@@ -675,7 +676,7 @@ function render(){
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
- const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
+ const panel=dom('div','card');main.append(panel);if(VIEW.mode==='exemple')window.FILMS?.placer(panel,VIEW.page,VIEW.lv[VIEW.page]+1);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
 }
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
 })();

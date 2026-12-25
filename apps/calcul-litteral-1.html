@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Chapitre 5 : Calcul littéral (1) – Je prépare mon D.S.</title>
 <script src="../masque.js" data-app="ouverte"></script>
+<script src="films.js"></script>
 <link rel="stylesheet" href="../fonts/polices.css">
 <style>
 /* Charte du site /college/ : papier ligné, encre bleue, titres rouges soulignés, marge rouge.
@@ -1713,6 +1714,8 @@ function newVideo(q, meth) {
       : { kind: 'res', text: 'J’encadre le résultat.', say: 'J’encadre le résultat : ' + mathSay(q.answer) + '.' }]);
   V = { q, steps, i: 0, playing: false, token: 0, anim: false, started: false, meth };
 }
+// Le film et l'exemple animé ne parlent jamais en même temps (voir aussi narrate).
+document.addEventListener('play', e => { if (e.target.matches?.('.film video') && V && V.playing) { stopVideo(); renderVideo(); } }, true);
 function paneExemple(p) {
   const lv = view.exLv || 'v';
   const meth = view.exMeth || 'fleches';
@@ -1727,6 +1730,7 @@ function paneExemple(p) {
   document.querySelectorAll('.chip').forEach(c => c.onclick = () => { view.exLv = c.dataset.lv; view.exQ = null; paneExemple(p); });
   document.querySelectorAll('.mbtn').forEach(b => b.onclick = () => { view.exMeth = b.dataset.meth; paneExemple(p); });
   $('#exnew').onclick = () => { view.exQ = null; paneExemple(p); };
+  window.FILMS?.placer($('#video'), p, lv);
   wireNextTab('guide');
   renderVideo();
 }
@@ -1777,6 +1781,7 @@ function renderVideo() {
 }
 function vidGo(k) { V.i = k; V.anim = true; renderVideo(); narrate(); }
 function narrate() {
+  if (V.playing) window.FILMS?.pause();
   const tk = ++V.token; clearTimeout(V.timer); clearTimeout(V.timer2);
   const s = V.steps[V.i], txt = s.say, last = V.steps.length - 1;
   const writing = V.anim && V.i > 0 ? 1300 : 300;

@@ -1,5 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chapitre 3 : Fonctions (1) – Je prépare mon D.S.</title>
-<script src="../masque.js" data-app="ouverte"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
+<script src="../masque.js" data-app="ouverte"></script>
+<script src="films.js"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
 :root{
   --bg:#f6f4ef; --card:#fff; --ink:#1d2433; --muted:#5b6475; --line:#d9d4c7;
   --accent:#0f7c8c; --accent-soft:#e1f1f3;
@@ -1061,6 +1062,7 @@ $('#m3New').addEventListener('click', m3NewCurve);
 function syncMode3() {
   const mode = learnModes.m3, q = m3.q;
   $('#m3Score').hidden = mode === 'exemple';
+  if (mode === 'exemple') window.FILMS?.placer($('#m3 .grid3'), 'm3', 1); else $('#m3 .film')?.remove();
   const guide = $('#m3Guide'); guide.innerHTML = '';
   $('#m3Valid').disabled = false;
   if (mode === 'aide') {

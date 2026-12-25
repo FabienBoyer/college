@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Chapitre 6 : Fractions (1) – Je prépare mon D.S.</title>
 <script src="../masque.js" data-app="ouverte"></script>
+<script src="films.js"></script>
 <link rel="stylesheet" href="../fonts/polices.css">
 <style>
 :root{
@@ -874,7 +875,7 @@ function render(){
   det.append(tmp.querySelector('[data-mod="'+VIEW.page+'"]'));main.append(det,dom('div','retenir','<b>À retenir</b>'+m.retain))
  }
  main.append(tabs(m.levels,VIEW.level,v=>{VIEW.level=v;render()},'levels'));
- const panel=dom('div','card exercice');main.append(panel);
+ const panel=dom('div','card exercice');main.append(panel);if(VIEW.mode==='exemple')window.FILMS?.placer(panel,VIEW.page,VIEW.level);
  let o,k=VIEW.page+VIEW.level;
  for(let i=0;i<15;i++){o=m.gen(VIEW.level,VIEW.mode==='exemple');if(VIEW.mode==='exemple'||last[k]!==o.head)break}
  last[k]=o.head;renderExercise(panel,o)

@@ -1,5 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chapitre 4 : Pythagore et racine carrée – Je prépare mon D.S.</title>
-<script src="../masque.js" data-app="ouverte"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
+<script src="../masque.js" data-app="ouverte"></script>
+<script src="films.js"></script><link rel="stylesheet" href="../fonts/polices.css"><style>
 :root{
   --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#7a3f98; --margin:#cfb5df;
   --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
@@ -670,7 +671,7 @@ function render(){
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const part=$('#course-source').content.querySelector(`[data-mod="${VIEW.page}"]`);if(part){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');det.append(part.cloneNode(true));main.append(det);}main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
  if(mod.levels){const levels=dom('div','levels');for(const[n,label]of mod.levels)levels.append(button(label,()=>{VIEW.level=n;render();},VIEW.level===n?'on':''));main.append(levels);}
- const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.gen(VIEW.level,VIEW.mode==='exemple'));
+ const panel=dom('div','card');main.append(panel);if(VIEW.mode==='exemple')window.FILMS?.placer(panel,VIEW.page,VIEW.level);renderExercise(panel,mod.gen(VIEW.level,VIEW.mode==='exemple'));
 }
 $('#course-source').innerHTML=course();
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
