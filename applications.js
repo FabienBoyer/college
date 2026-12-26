@@ -50,7 +50,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-23";
+window.MISE_A_JOUR = "2026-12-26";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
@@ -233,6 +233,14 @@ window.APPLICATIONS_ELEVES = [
     description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10, à savoir par cœur. Pour chaque table : je l’apprends, je la récite en cachant les résultats, je m’entraîne avec de l’aide, puis le défi d’une minute. Ma grille devient verte case par case quand la réponse vient vite deux jours différents, on gagne des ceintures de la blanche à la noire, et 58 coloriages magiques en pixel art entretiennent les tables.",
     parties: ["1. Additions", "2. Soustractions", "3. Multiplications", "4. Ma grille", "5. Pixel arts"],
     url: "apps/tables-calcul-mental.html"
+  },
+  {
+    titre: "Mon album de maths",
+    niveau: "6e",
+    resume: "Un album de cartes à compléter : des mathématiciens, des mathématiciennes, des figures et des notions.",
+    theme: "Culture mathématique",
+    description: "Un album de cartes à compléter en travaillant. Chaque carte présente un mathématicien, une mathématicienne, une figure ou une notion, avec une question au dos.",
+    url: "apps/album-maths.html"
   },
   {
     titre: "Automatismes",

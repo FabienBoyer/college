@@ -19,6 +19,7 @@
     "apps/representation-donnees.html": false,
     "apps/probabilites-6e.html": false,
     "apps/tables-calcul-mental.html": true,
+    "apps/album-maths.html": false,
     "apps/automatismes.html": true,
     "apps/arithmetique.html": true,
     "apps/equations.html": true,

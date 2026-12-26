@@ -18,6 +18,8 @@ et la balise ne s’applique pas aux PDF.
 - `compteur.js` : le compteur de visites anonyme (voir plus bas).
 - `apps/` : une application par fichier HTML autonome :
   Arithmétique, Équations, Fonctions (1), Triangles semblables, Calcul littéral (1) (3e) ; Nombres relatifs, Pyramides et cônes, Arithmétique, Pythagore et racine carrée, Proportionnalité (4e) ; Nombres entiers et décimaux, Éléments de géométrie, Comparer des nombres décimaux, Angles et rapporteur (6e).
+- `apps/album-maths.html` : l’album de cartes des 6e, masqué au départ. Le professeur connecté peut l’essayer avec
+  `apps/album-maths.html#prof` (boutons d’essai, sans toucher à l’album d’un élève).
 - `devoirs-communs-4e/` : sujet et corrigé du devoir commun de 4e (PDF).
 - `fonts/` : les polices, hébergées dans le dépôt (aucun appel à Google Fonts).
 
