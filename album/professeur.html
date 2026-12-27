@@ -62,7 +62,7 @@ table{border-collapse:collapse;margin:8px 0 14px;font-variant-numeric:tabular-nu
 <body>
 <div class="livre">
 <header><p><a href="./" style="color:inherit">← Retour à la présentation</a></p><h1>Page du professeur</h1><p>Cette page règle l’album de maths des classes de 6<sup>e</sup>. Les élèves n’en ont pas besoin : vos réglages restent sur votre ordinateur.</p>
-<nav aria-label="Dans cette page"><a href="#regles">Explications</a><a href="#classes">Classes</a><a href="#choix">Cartes de l’album</a><a href="#cartes">Cartes réservées</a><a href="#publier">Essayer et publier</a></nav></header>
+<nav aria-label="Dans cette page"><a href="#regles">Explications</a><a href="#classes">Classes</a><a href="#choix">Cartes de l’album</a><a href="#videos">Vidéos</a><a href="#cartes">Cartes réservées</a><a href="#publier">Essayer et publier</a></nav></header>
 <div class="papier">
 
 <section id="regles"><h2>Comment fonctionne l’album</h2>
@@ -108,6 +108,11 @@ table{border-collapse:collapse;margin:8px 0 14px;font-variant-numeric:tabular-nu
 <div id="gc"></div>
 </section>
 
+<section id="videos"><h2>Vidéos</h2>
+<p>Treize cartes peuvent afficher un bouton « Voir une vidéo ». Il ouvre YouTube dans un nouvel onglet, avec ses publicités et ses cookies. Regardez les vidéos avant de les proposer : certaines s’adressent plutôt à des lycéens.</p>
+<p><label><input type="checkbox" id="vid"> Montrer les boutons vidéo dans l’album</label></p>
+</section>
+
 <section id="cartes"><h2>Cartes réservées</h2>
 <p>Choisissez une classe, puis cliquez sur les cartes à lui réserver. Un deuxième clic libère la carte. Prévoyez 6 à 8 cartes par classe : au-delà, les albums deviennent longs à compléter.</p>
 <div class="ligne"><label for="nb">Tirer au hasard</label><input type="number" id="nb" min="1" max="20" value="6"><span>cartes par classe</span><button class="bt" id="hasard">Répartir</button><button class="bt" id="vider">Tout libérer</button></div>
@@ -132,14 +137,14 @@ const D={"pages": ["Triangles et quadrilatères", "Polygones et étoiles", "Form
 const K=['#1d5fa8','#a3341f','#2f6d2b','#6b3fa0','#8a5a00','#0f6b70','#9b2c6b','#4a4f57'],CLE='album-maths-6e-reglages';
 D.cartes.forEach(c=>c.r0=c.r);const change=c=>/^[CBA]$/.test(c.r0),RT={C:'commune',B:'rare',A:'épique'};
 const $=s=>document.querySelector(s),es=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nc=t=>es(t).replace(/^(\d) ?e(?![a-z])/i,'$1<sup>e</sup>');
-const bon=r=>{if(!r||!Array.isArray(r.classes))return null;const cl=r.classes.filter(c=>c&&/^c\d+$/.test(c.id)&&typeof c.n==='string').slice(0,8).map(c=>({id:c.id,n:c.n.slice(0,20)})),res={},rar={};for(const c of D.cartes){const w=(r.rar||{})[c.id];if(change(c)&&/^[CBA]$/.test(w)&&w!==c.r0)rar[c.id]=w;if(!'AB'.includes(rar[c.id]||c.r0))continue;const v=(r.res||{})[c.id];if(cl.some(x=>x.id===v))res[c.id]=v}const hors=(Array.isArray(r.hors)?r.hors:[]).filter(d=>D.cartes.some(c=>c.id===d&&change(c)));for(const d of hors)delete res[d];return cl.length?{v:1,classes:cl,res,rar,hors:[...new Set(hors)]}:null};
+const bon=r=>{if(!r||!Array.isArray(r.classes))return null;const cl=r.classes.filter(c=>c&&/^c\d+$/.test(c.id)&&typeof c.n==='string').slice(0,8).map(c=>({id:c.id,n:c.n.slice(0,20)})),res={},rar={};for(const c of D.cartes){const w=(r.rar||{})[c.id];if(change(c)&&/^[CBA]$/.test(w)&&w!==c.r0)rar[c.id]=w;if(!'AB'.includes(rar[c.id]||c.r0))continue;const v=(r.res||{})[c.id];if(cl.some(x=>x.id===v))res[c.id]=v}const hors=(Array.isArray(r.hors)?r.hors:[]).filter(d=>D.cartes.some(c=>c.id===d&&change(c)));for(const d of hors)delete res[d];return cl.length?{v:1,classes:cl,res,rar,hors:[...new Set(hors)],vid:r.vid===true}:null};
 let R=null;try{R=bon(JSON.parse(localStorage.getItem(CLE)))}catch(e){}
-R=R||{v:1,classes:[{id:'c1',n:'6e A'},{id:'c2',n:'6e B'}],res:{},rar:{},hors:[]};
+R=R||{v:1,classes:[{id:'c1',n:'6e A'},{id:'c2',n:'6e B'}],res:{},rar:{},hors:[],vid:false};
 let sel=R.classes[0].id;
 const ic=id=>R.classes.findIndex(c=>c.id===id),coul=id=>K[(+id.slice(1)-1)%K.length],compte=id=>D.cartes.filter(c=>R.res[c.id]===id);
 const nom=c=>c.n.trim()||'Classe sans nom';
 function classes(){$('#lc').innerHTML=R.classes.map((c,i)=>`<div class="cl" style="--k:${coul(c.id)}"><i></i><input type="text" maxlength="20" value="${es(c.n)}" data-n="${i}" aria-label="Nom de la classe ${i+1}"><span></span>${R.classes.length>1?`<button class="bt" data-s="${i}">Supprimer</button>`:''}</div>`).join('');$('#plus').hidden=R.classes.length>=8}
-function maj(){for(const c of D.cartes){c.r=R.rar[c.id]||c.r0;if(c.r==='C')delete R.res[c.id]}try{localStorage.setItem(CLE,JSON.stringify(R))}catch(e){}
+function maj(){$('#vid').checked=R.vid===true;for(const c of D.cartes){c.r=R.rar[c.id]||c.r0;if(c.r==='C')delete R.res[c.id]}try{localStorage.setItem(CLE,JSON.stringify(R))}catch(e){}
  document.querySelectorAll('.cl span').forEach((s,i)=>{const n=compte(R.classes[i].id).length;s.textContent=n?`${n} carte${n>1?'s':''} réservée${n>1?'s':''}`:'Aucune carte réservée'});
  $('#ch').innerHTML=R.classes.map(c=>`<button class="choix" style="--k:${coul(c.id)}" data-c="${c.id}" aria-pressed="${c.id===sel}"><i></i><span>${nc(nom(c))} : ${compte(c.id).length}</span></button>`).join('');
  const l=compte(sel),b=l.filter(c=>c.r==='B').length,s=n=>n>1?'s':'';
@@ -160,6 +165,7 @@ function choix(){const h=new Set(R.hors),nb=D.cartes.length-h.size,s=n=>n>1?'s':
  D.pages.forEach((p,i)=>{const l=D.cartes.filter(c=>c.p===i),g=l.filter(c=>!h.has(c.id)).length;$(`[data-t="${i}"]`).textContent=`${g} carte${s(g)} sur ${l.length}`;const m=libres.filter(c=>c.p===i);$(`[data-pg="${i}"]`).textContent=m.some(c=>!h.has(c.id))?'Retirer les cartes de cette page':'Remettre les cartes de cette page'});
  document.querySelectorAll('#gc [data-ra]').forEach(e=>e.setAttribute('aria-pressed',par[e.dataset.de].r===e.dataset.ra));
  document.querySelectorAll('#gc .c').forEach(e=>{const n=h.has(e.dataset.id);if(!e.disabled)habille(e,par[e.dataset.id]);e.closest('.cc')?.classList.toggle('non',n);e.classList.toggle('non',n);e.setAttribute('aria-pressed',!n);e.querySelector('.de').textContent=e.disabled?'Toujours là':n?'Retirée':'Gardée'})}
+$('#vid').onchange=e=>{R.vid=e.target.checked;maj()};
 $('#gp').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;if(k==='tout'){R.hors=[];maj()}else if(k==='rar'){R.rar={};maj()}else bascule(libres.filter(GP[k][1]));($(`[data-g="${k}"]:not(:disabled)`)||$('[data-g]')).focus()};
 const rarete=(l,q)=>{for(const c of l){if(q&&q!==c.r0)R.rar[c.id]=q;else delete R.rar[c.id]}maj()};
 $('#gc').onclick=e=>{const ra=e.target.closest('[data-ra]'),pr=e.target.closest('[data-pr]');if(ra){rarete([par[ra.dataset.de]],ra.dataset.ra);return}if(pr){rarete(libres.filter(c=>c.p===+pr.dataset.pp),pr.dataset.pr);return}
