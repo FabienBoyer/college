@@ -23,7 +23,7 @@ et la balise ne s’applique pas aux PDF.
 - `album-essai/` : version d’essai de l’album, à partager par son lien avec des collègues. Elle n’est citée dans aucune page
   du site et reste séparée de l’album des élèves.
 - `album/` : page de présentation de l’album à partager avec des collègues, avec le lien vers `album-essai/` et le fichier
-  `album-de-maths.zip` à télécharger. Elle n’est citée dans aucune page du site. Le nom du zip ne change pas d’une version à l’autre.
+  `album-de-maths.zip` à télécharger. Elle n’est citée dans aucune page du site. `professeur.html` y sert à choisir les cartes et leur rareté. Le nom du zip ne change pas d’une version à l’autre.
 - `devoirs-communs-4e/` : sujet et corrigé du devoir commun de 4e (PDF).
 - `fonts/` : les polices, hébergées dans le dépôt (aucun appel à Google Fonts).
 
