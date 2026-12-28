@@ -26,8 +26,8 @@ main{flex:1;width:100%;display:flex;align-items:center;justify-content:center;pa
 .couv .t{position:absolute;left:14%;right:8%;top:14%;font:700 clamp(26px,5.6vh,44px)/1.12 var(--titre);letter-spacing:.03em;text-align:center}
 .couv .t small{display:block;font-size:.46em;letter-spacing:.14em;margin-bottom:.35em}
 .couv{container-type:inline-size}.couv .ec{position:absolute;left:15%;right:9%;top:35.5%;text-align:center;font:700 clamp(12px,4.3cqw,20px)/1.2 var(--titre);letter-spacing:.05em}
-.couv .ps{position:absolute;right:9.5%;bottom:7%;font:700 clamp(12px,3.7cqw,17px)/1.2 var(--titre);letter-spacing:.04em}
-.couv .b{position:absolute;left:14%;right:8%;bottom:10.5%;text-align:center;font:700 clamp(14px,2.2vh,18px)/1.3 var(--titre)}
+.couv .ps{position:absolute;left:14%;right:8%;top:77.5%;text-align:center;font:700 clamp(15px,5.6cqw,26px)/1.2 var(--titre);letter-spacing:.05em}
+.couv .b{position:absolute;right:9.8%;bottom:7%;font:700 clamp(12px,4cqw,19px)/1.2 var(--titre);letter-spacing:.04em}
 
 /* livre ouvert */
 .livre{position:relative;width:min(1400px,100%,calc((100vh - 158px)*1.7));background:var(--cuir) 0 0/330px;padding:14px;border-radius:12px;box-shadow:inset 0 0 26px #000c,inset 1px 1px 2px #ffffff26,0 30px 60px #000c}
@@ -242,7 +242,7 @@ dialog::backdrop{background:#0b0705d9}
 .ded .rgl{max-width:none;width:100%;padding:0 9%}.rgl h2{font:700 clamp(1.3rem,2vw,1.8rem)/1.25 var(--titre);color:#5a3313;margin:0 0 .6em;text-wrap:balance}.rgl ol{list-style:none;counter-reset:r;margin:1.2em 0 0;padding:0;text-align:left}.rgl li{counter-increment:r;position:relative;margin:0 0 .75em;padding-left:2.5em;font-size:clamp(1rem,1.32vw,1.2rem);line-height:1.4;color:#3b2614}.rgl li::before{content:counter(r);position:absolute;left:0;top:-.05em;width:1.6em;height:1.6em;border-radius:50%;background:#5a3313;color:#fbe9a9;font-weight:700;line-height:1.6em;text-align:center}
 .ded i{display:block;height:1px;width:9em;margin:auto;background:linear-gradient(90deg,transparent,#a87b2d,transparent)}
 @media(max-width:820px){.garde{display:none!important}.page.ded{min-height:60vh;padding-top:22px}}
-@media(max-width:820px),(max-height:480px){#cb{font-size:max(12px,.8em);transform:translateY(-10px)}}
+@media(max-width:820px),(max-height:480px){#cb{font-size:13px}}
 </style>
 </head>
 <body>
@@ -253,7 +253,7 @@ dialog::backdrop{background:#0b0705d9}
  <button class="couv" id="couv" aria-label="Ouvrir mon album de maths">
   <svg viewBox="0 0 300 400" aria-hidden="true"><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a9"/><stop offset=".4" stop-color="#c8952f"/><stop offset=".55" stop-color="#f7dd8e"/><stop offset="1" stop-color="#8a5f14"/></linearGradient></defs>
   <g fill="none" stroke="url(#o)" stroke-width="1.6"><rect x="38" y="16" width="246" height="368" rx="3"/><rect x="44" y="22" width="234" height="356" rx="2" stroke-width=".8"/>
-  <path d="M44 62a40 40 0 0 0 40-40M44 72a50 50 0 0 0 50-50M278 62a40 40 0 0 1-40-40M278 72a50 50 0 0 1-50-50M44 338a40 40 0 0 1 40 40M44 328a50 50 0 0 1 50 50"/><path id="coin" d="M278 338a40 40 0 0 0-40 40M278 328a50 50 0 0 0-50 50"/>
+  <path d="M44 62a40 40 0 0 0 40-40M44 72a50 50 0 0 0 50-50M278 62a40 40 0 0 1-40-40M278 72a50 50 0 0 1-50-50M44 338a40 40 0 0 1 40 40M44 328a50 50 0 0 1 50 50"/>
   <g transform="translate(161 236)" stroke-width="1.8"><circle r="62"/><circle r="57" stroke-width=".7"/><path d="M0-57 49.4 28.5-49.4 28.5Z"/><rect x="-20.2" y="-20.2" width="40.4" height="40.4" transform="translate(0 0)" stroke-width="1.2"/><circle r="28.5" stroke-width="1.2"/><path d="M0-57V28.5M-49.4 28.5 24.7-14.2M49.4 28.5-24.7-14.2" stroke-width=".6"/></g></g></svg>
   <span class="t or"><small>Mon album de</small>Maths</span><span class="ec or" id="ec"></span><span class="b or" id="cb"></span><span class="ps or" id="ps"></span>
  </button>
@@ -335,7 +335,7 @@ function cote(v,d){
  const p=v-1,I=idx(p),k=Math.ceil(I.length/2),l=d?I.slice(k):I.slice(0,k),e=eu(p),c=l.length>8?5:l.length>6?4:3,pg=pgs()[p],ph=pg.d&&!d?`<p class="intro">${pg.d}</p>`:'';
  return `<section class="page ${d?'d':'g'}"><div class="tete">${d?(e===I.length?'<span class="sceau">Page complète</span>':'')+`<span class="compte">${e} / ${I.length} carte${I.length>1?'s':''}</span>`:`<h2>${pg.t}</h2>`}</div>${ph}<div class="cartes${pg.d?' ai':''}" style="--c:${Math.max(c,3)}">${l.map(slot).join('')}</div></section>`}
 const DEB=()=>mode==='th'?-1:0;
-function dessine(){majS();$('#sous').hidden=ouvert;majB();const NP=pgs().length;$('#pages').dataset.v=vue===DEB()?'debut':vue===NP?'fin':'';document.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#pages').innerHTML=cote(vue,0)+cote(vue,1);{const z=$('.cad');if(z&&petit()&&mode==='ge'){const x=vue?(q=>q.reduce((m,o)=>m+o[1],0)/q.length)(pgs()[vue-1].pts):880;z.scrollLeft=.8*x-z.clientWidth/2}}$('#prec').textContent=vue!==DEB()?'← Page précédente':'Fermer l’album';$('#suiv').disabled=vue===NP;const ns=nbS();$('#cb').innerHTML=pl(tot(),'carte')+` sur ${N}`+(ns?`<br>${ns} sachet${ns>1?'s':''} à ouvrir`:'');$('#bs').hidden=!ns;$('#bs').textContent=ns>1?`Ouvrir un sachet (${ns})`:'Ouvrir un sachet'}
+function dessine(){majS();$('#sous').hidden=ouvert;majB();const NP=pgs().length;$('#pages').dataset.v=vue===DEB()?'debut':vue===NP?'fin':'';document.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#pages').innerHTML=cote(vue,0)+cote(vue,1);{const z=$('.cad');if(z&&petit()&&mode==='ge'){const x=vue?(q=>q.reduce((m,o)=>m+o[1],0)/q.length)(pgs()[vue-1].pts):880;z.scrollLeft=.8*x-z.clientWidth/2}}$('#prec').textContent=vue!==DEB()?'← Page précédente':'Fermer l’album';$('#suiv').disabled=vue===NP;const ns=nbS();$('#cb').textContent=`${tot()} / ${N}`;$('#bs').hidden=!ns;$('#bs').textContent=ns>1?`Ouvrir un sachet (${ns})`:'Ouvrir un sachet'}
 let tourne=false;
 const ORD=Object.keys(MODES);
 function va(v,m=mode){if(v<(m==='th'?-1:0)){ferme();return}if(tourne||v>MODES[m].pages.length||(v===vue&&m===mode))return;const av=m===mode?v>vue:ORD.indexOf(m)>ORD.indexOf(mode),vieux=[cote(vue,0),cote(vue,1)];mode=m;
@@ -490,7 +490,7 @@ const bilan=(m,e)=>{const c=Object.keys(m.o).length,s=m.s+m.l.length,n=e.n||0;re
 // barre des exercices et sachet de la semaine, sous la couverture (rien dans l'essai ni hors du site sans exercices)
 const lundi=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');d.setDate(d.getDate()-(d.getDay()+6)%7);return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
 // nom du collège (window.COLLEGE, donné par le site) et pseudo de l'élève, sur la couverture
-function majCouv(){const q=CPT?CPT.qui():'';$('#ec').textContent=window.COLLEGE||'';$('#ps').textContent=q;$('#coin').style.display=q?'none':'';$('#cb').style.bottom=q?'13.5%':''}
+function majCouv(){const q=CPT?CPT.qui():'';$('#ec').textContent=window.COLLEGE||'';$('#ps').textContent=q;}
 function majB(){majCouv();const b=$('#avance'),e=lisExos(),n=Math.min(4,Math.max(0,e.n|0));b.hidden=ESSAI||location.protocol==='file:'||(!!CPT&&!CPT.qui()&&!(window.MASQUE&&MASQUE.prof));if(!b.hidden)b.innerHTML=`<p>Prochain sachet : ${pl(n,'exercice')} sur 5</p><div class="barre" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</div><p>Sachet de la semaine : ${e.w===lundi()?'déjà gagné, le prochain arrive lundi':'réussis un exercice pour le gagner'}</p>`}
 function majS(){if(CPT)return majC();const b=$('#sv'),av=!vide()&&!copieFaite();b.classList.toggle('av',av);b.title=av?'Tes dernières cartes ne sont pas encore sauvegardées.':''}
 const fen=h=>{dlg.innerHTML=`<div class="mot sau">${h}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
