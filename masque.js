@@ -58,6 +58,7 @@
     }
     // Chapitre en cours de chaque classe : "en-cours-6e": "chapitre06". Sinon, applications.js décide.
     // (Les règles de la base acceptent un booléen ou un texte de 10 caractères.)
+    window.MASQUE.comptes = Object.fromEntries(NIVEAUX.map((n) => [n, ouvertures["comptes-" + n] === true])); // connexion demandée aux élèves
     window.MASQUE.enCours = {};
     for (const niveau of NIVEAUX) {
       const m = /^chapitre(\d\d)$/.exec(ouvertures["en-cours-" + niveau]);
@@ -65,11 +66,17 @@
     }
     return etat;
   }
-  window.MASQUE = { charger, cleApp, enCours: {}, SERVICE, prof, CLE_PROF, ROOT };
+  window.MASQUE = { charger, cleApp, enCours: {}, comptes: {}, SERVICE, prof, CLE_PROF, ROOT };
 
   if (!("app" in script.dataset) || location.protocol === "file:") return;
 
   /* ---------- Dans une application ---------- */
+  // compte de l'élève : « Mon travail » enregistré en ligne (l'album charge compte.js lui-même)
+  if (!/album-maths/.test(location.pathname)) {
+    const compte = document.createElement("script");
+    compte.src = new URL("apps/compte.js?v=20261228-5", ROOT).href;
+    document.head.append(compte);
+  }
   const html = document.documentElement;
   const style = document.createElement("style");
   style.textContent = `

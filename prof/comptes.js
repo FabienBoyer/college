@@ -1,11 +1,13 @@
 /*
- * Comptes de l'album de cartes : un identifiant et un code à 4 chiffres par élève.
+ * Comptes des élèves (6e, 4e et 3e) : un identifiant et un code à 4 chiffres par élève.
+ * Le professeur y lit « Mon travail » de chaque élève ; en 6e, il peut aussi offrir des cartes.
  * La liste des comptes n'est lisible que par le professeur (acces/ dans la base). Elle ne contient aucun nom :
  * le professeur écrit les prénoms sur sa liste imprimée. Voir aussi apps/compte.js.
  */
 window.COMPTES = (() => {
   "use strict";
-  const { el, demander, passer, dire, expliquer, uid, fini } = window.PROF, BASE = window.MASQUE.SERVICE.base, SITE = "fabienboyer.github.io/college/6e";
+  const { el, demander, passer, dire, expliquer, uid, fini } = window.PROF, BASE = window.MASQUE.SERVICE.base, SITE = "fabienboyer.github.io/college/";
+  const niveauDe = nom => (/^[643]/.exec(nom.trim()) || [""])[0] && nom.trim()[0] + "e";
   const ANIMAUX = "renard loup tigre lion panda koala lynx zebre girafe gazelle castor herisson lapin lievre ecureuil faucon aigle hibou chouette pinson mesange colibri cygne heron pelican toucan panthere puma jaguar guepard dauphin orque narval phoque loutre morse requin homard crabe pieuvre tortue lezard gecko iguane cameleon papillon libellule abeille fourmi cigale grillon bison cerf chamois bouquetin poney cheval alpaga lama chameau kangourou wombat fennec suricate belette hermine martre pingouin manchot perruche corbeau cigogne".split(" ");
   let classes = {};
   const boite = el("section", "card comptes");
@@ -104,6 +106,98 @@ window.COMPTES = (() => {
     offre.showModal();
   }
 
+  /* ---------- Connexion demandée à l'arrivée ---------- */
+  function interrupteurs() {
+    const f = el("fieldset", "demande"), etat = window.MASQUE.comptes;
+    f.append(el("legend", "", "Demander la connexion en arrivant sur le site"));
+    for (const n of ["6e", "4e", "3e"]) {
+      const l = el("label", "", ""), c = el("input");
+      c.type = "checkbox"; c.checked = !!etat[n]; l.append(c, ` Classes de ${n}`); f.append(l);
+      c.addEventListener("change", () => agir("Enregistrement…", async () => { const oui = c.checked; try { await changer({ ["visibilite/comptes-" + n]: oui }); etat[n] = oui; } finally { c.checked = !!etat[n]; } }, `La connexion ${c.checked ? "est maintenant demandée" : "n’est plus demandée"} aux élèves de ${n}.`));
+    }
+    f.append(el("p", "", "L’élève peut toujours continuer sans compte. En 6e, la connexion est aussi demandée dès que l’album est visible."));
+    return f;
+  }
+
+  /* ---------- Travail des élèves ----------
+     travaux.json donne le nom des applications et de leurs parties (fabriqué par travaux.py). */
+  let noms = null, fenetreT = null;
+  const nombre = x => String(x).replace(".", ","), num = v => Number(v) || 0;
+  async function charge() { if (!noms) noms = await (await fetch(new URL("prof/travaux.json", window.MASQUE.ROOT))).json(); }
+  async function travailDe(id, x) {
+    const R = await lire("albums/" + await cle(x, classes[id].e[x])), t = window.COMPTE.objet(R && R.e).t || {};
+    return { jour: R && R.v > 1 ? R.j : "", t: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, window.COMPTE.desserre(k, v)])) };
+  }
+  // une application → { lignes: [partie, fait, sans erreur], fait, juste, ds: [textes], colonnes }
+  function resume(k, x) {
+    const N = noms[k], r = { lignes: [], fait: 0, juste: 0, ds: [], colonnes: ["Exercices faits seul", "Sans erreur"] };
+    const ajoute = (nom, f, j) => { if (f) r.lignes.push([nom, f, j]); r.fait += num(f); r.juste += num(j); };
+    if (k === "tables-6e-suivi") {
+      r.colonnes = ["Cases vertes sur 100", "Record au défi"];
+      for (const [op, nom] of N.parties) {
+        const f = (x.f || {})[op] || {}, j = (x.j || {})[op] || {}, vertes = Object.keys(f).filter(c => /[vl]$/.test(f[c]) && j[c] && j[c][1] > j[c][0]).length;
+        const record = Math.max(0, ...Object.entries(x.rec || {}).filter(([c]) => c.startsWith(op + "|")).map(([, v]) => num(v)));
+        if (vertes || record || Object.keys(f).length) r.lignes.push([nom, vertes, record || "—"]);
+      }
+      r.fait = num(x.n); r.juste = null; r.note = `Environ ${num(x.n)} réponses données en tout.`;
+    } else if (k === "automatismes-suivi") {
+      const l = Object.values(x.ex || {}); ajoute("Tous les tests", l.length, l.filter(v => v === 1 || v === 2).length);
+      r.colonnes = ["Questions faites", "Réussies"];
+    } else if (k === "calcul-litteral-1-v1") {
+      for (const [p, nom] of N.parties) { const l = Object.values((x.stats || {})[p] || {}); ajoute(nom, l.reduce((s, v) => s + num(v[0]), 0), l.reduce((s, v) => s + num(v[1]), 0)); }
+      const s = {}; for (const h of x.series || []) s[h.s] = Math.max(s[h.s] || 0, num(h.score));
+      if (Object.keys(s).length) r.note = "Meilleurs scores aux séries : " + Object.entries(s).sort().map(([a, b]) => `${a} : ${b} / 8`).join(" ; ") + ".";
+    } else for (const [p, nom] of N.parties) { const [f, j] = (x.m || {})[p] || [0, 0]; ajoute(nom, f, j); }
+    for (const [sujet, d] of Object.entries(x.ds || {}).sort()) r.ds.push(`${sujet === "R" ? "tiré au hasard" : "sujet " + sujet} : ${typeof d === "object" ? `${nombre(d.n)} / ${nombre(d.max)}` : `${nombre(d)} / 20`}`);
+    return r;
+  }
+  const connus = t => Object.keys(noms).filter(k => t[k]);
+  const nomApp = k => (noms[k].numero ? noms[k].numero + ". " : "") + noms[k].titre;
+  const date = j => /^\d{4}-/.test(j) ? j.split("-").reverse().join("/") : "jamais";
+  function tableau(tete, lignes) {
+    const t = el("table"), h = el("tr"); h.append(...tete.map(x => el("th", "", x))); t.append(h);
+    for (const l of lignes) { const r = el("tr"); r.append(...l.map(x => { const d = el("td"); d.append(x instanceof Node ? x : String(x)); return d; })); t.append(r); }
+    const d = el("div", "defile"); d.append(t); return d;
+  }
+  function montreT(titreT, ...contenu) {
+    if (!fenetreT) { fenetreT = el("dialog", "cadeau travail"); document.body.append(fenetreT); }
+    const b = el("div", "actions"); b.append(bouton("Imprimer", () => print(), "button ghost"), bouton("Fermer", () => fenetreT.close(), "button"));
+    fenetreT.replaceChildren(el("h2", "", titreT), ...contenu, b);
+    if (!fenetreT.open) fenetreT.showModal(); fenetreT.scrollTop = 0; dire("");
+  }
+  async function tente(f) { boite.inert = true; dire("Chargement…"); try { await charge(); await f(); } catch (e) { if (!fini(e)) dire(e.dit || expliquer(e), "erreur"); } finally { boite.inert = false; } }
+  const travailEleve = (id, x) => tente(async () => {
+    const { jour: j, t } = await travailDe(id, x), blocs = [el("p", "", `Classe ${classes[id].n}. Dernière activité : ${date(j)}.`)];
+    for (const k of connus(t)) {
+      const r = resume(k, t[k]);
+      if (!r.lignes.length && !r.ds.length) continue;
+      blocs.push(el("h3", "", nomApp(k)));
+      if (r.lignes.length) blocs.push(tableau(["Partie", ...r.colonnes], r.lignes));
+      if (r.ds.length) blocs.push(el("p", "", `Dernière note provisoire au D.S. blanc : ${r.ds.join(" ; ")}.`));
+      if (r.note) blocs.push(el("p", "", r.note));
+    }
+    if (blocs.length === 1) blocs.push(el("p", "", "Cet élève n’a pas encore fait d’exercice seul."));
+    montreT(`Travail de ${x}`, ...blocs);
+  });
+  const travailClasse = id => tente(async () => {
+    const l = await Promise.all(Object.keys(classes[id].e || {}).sort().map(async x => [x, await travailDe(id, x)]));
+    const vues = Object.keys(noms).filter(k => l.some(([, d]) => d.t[k])), choix = el("select"), zone = el("div"), lab = el("label", "mot-c", "Chapitre");
+    choix.append(new Option("Tous les chapitres", ""), ...vues.map(k => new Option(nomApp(k), k))); lab.append(choix);
+    const eleve = x => bouton(x, () => travailEleve(id, x), "lien");
+    const peindre = () => {
+      const k = choix.value;
+      zone.replaceChildren(k ? tableau(["Élève", ...(k === "tables-6e-suivi" ? ["Cases vertes sur 300"] : resume(k, {}).colonnes), "D.S. blanc"], l.map(([x, d]) => {
+        const r = resume(k, d.t[k] || {});
+        return [eleve(x), ...(k === "tables-6e-suivi" ? [r.lignes.reduce((s, m) => s + m[1], 0) || "—"] : [r.fait || "—", r.fait ? r.juste : "—"]), r.ds.join(" ; ") || "—"];
+      })) : tableau(["Élève", "Exercices faits seul", "Sans erreur", "Chapitres travaillés", "Dernière activité"], l.map(([x, d]) => {
+        const rs = connus(d.t).filter(k => k !== "tables-6e-suivi").map(k => resume(k, d.t[k])).filter(r => r.fait), f = rs.reduce((s, r) => s + r.fait, 0);
+        return [eleve(x), f || "—", f ? rs.reduce((s, r) => s + r.juste, 0) : "—", rs.length || "—", date(d.jour)];
+      })));
+    };
+    choix.addEventListener("change", peindre); peindre();
+    montreT(`Travail de la classe ${classes[id].n}`, lab, zone);
+  });
+
   /* ---------- Impression ---------- */
   function imprimer(id, etiquettes) {
     const f = window.open("", "_blank");
@@ -119,9 +213,9 @@ window.COMPTES = (() => {
     const n = (balise, texte, parent) => { const x = d.createElement(balise); if (texte) x.textContent = texte; if (parent) parent.append(x); return x; };
     if (etiquettes) {
       const g = n("div", "", d.body); g.className = "g";
-      for (const [i, code] of l) { const t = n("div", "", g); t.className = "t"; n("p", "Mon album de maths", t); const a = n("p", "Identifiant : ", t); n("b", i, a); const b = n("p", "Code : ", t); n("b", code, b); n("small", SITE, n("p", "", t)); n("small", "Je garde mon code pour moi.", n("p", "", t)); }
+      for (const [i, code] of l) { const t = n("div", "", g); t.className = "t"; n("p", niveauDe(c.n) === "6e" ? "Mes maths et mon album" : "Je révise mes maths", t); const a = n("p", "Identifiant : ", t); n("b", i, a); const b = n("p", "Code : ", t); n("b", code, b); n("small", SITE + (niveauDe(c.n) || ""), n("p", "", t)); n("small", "Je garde mon code pour moi.", n("p", "", t)); }
     } else {
-      n("h1", `Album de maths : comptes de la classe ${c.n}`, d.body); n("p", "Cette liste reste chez le professeur. Écrivez le prénom de l’élève en face de l’étiquette que vous lui donnez.", d.body);
+      n("h1", `Comptes de la classe ${c.n}`, d.body); n("p", "Cette liste reste chez le professeur. Écrivez le prénom de l’élève en face de l’étiquette que vous lui donnez.", d.body);
       const t = n("table", "", d.body), h = n("tr", "", t); for (const x of ["N°", "Identifiant", "Code", "Prénom et nom"]) n("th", x, h);
       l.forEach(([i, code], k) => { const r = n("tr", "", t); n("td", String(k + 1), r); n("td", i, r); n("td", code, r); n("td", "", r); });
     }
@@ -134,31 +228,33 @@ window.COMPTES = (() => {
     for (const [t, u] of [["Essayer l’album", "apps/album-maths.html#prof"], ["Choisir les cartes et voir les vidéos", "album/professeur.html"]]) {
       const a = el("a", "button ghost", t); a.href = new URL(u, window.MASQUE.ROOT).href; a.target = "_blank"; a.rel = "noopener"; liens.append(a);
     }
-    boite.replaceChildren(el("h2", "", "Album de cartes"), liens, el("h3", "", "Comptes des élèves"), el("p", "", texte));
+    boite.replaceChildren(el("h2", "", "Album de cartes (6e)"), liens, el("h2", "deux", "Comptes des élèves"), el("p", "", texte));
   }
   function dessiner() {
     const ouvertes = new Set([...boite.querySelectorAll("details[open]")].map(d => d.dataset.id));
-    titre("Chaque élève de 6e reçoit un identifiant et un code à 4 chiffres. Aucun nom n’est enregistré en ligne : écris les prénoms sur ta liste imprimée.");
+    titre("Chaque élève reçoit un identifiant et un code à 4 chiffres. Son travail est enregistré en ligne et tu peux le lire ici, sans code à recopier. Aucun nom n’est enregistré : écris les prénoms sur ta liste imprimée.");
+    boite.append(interrupteurs());
     const f = el("form", "creer"), a = el("label", "", "Nom de la classe"), b = el("label", "", "Nombre d’élèves"), i = el("input"), j = el("input"), ok = el("button", "button", "Créer les comptes");
     i.required = j.required = true; i.maxLength = 12; i.placeholder = "6eB"; a.append(i);
     j.type = "number"; j.min = 1; j.max = 40; j.value = 27; b.append(j);
     f.append(a, b, ok);
-    f.addEventListener("submit", ev => { ev.preventDefault(); const nom = i.value.trim(), n = Number(j.value); if (nom) agir("Création des comptes…", () => creer(nom, n), `Les comptes de la classe ${nom} sont créés. Imprime les étiquettes et ta liste.`); });
+    f.addEventListener("submit", ev => { ev.preventDefault(); const nom = i.value.trim(), n = Number(j.value); if (!niveauDe(nom)) { dire("Le nom de la classe doit commencer par 6, 4 ou 3, par exemple « 6eB ».", "erreur"); return; } agir("Création des comptes…", () => creer(nom, n), `Les comptes de la classe ${nom} sont créés. Imprime les étiquettes et ta liste.`); });
     boite.append(f);
     for (const [id, c] of Object.entries(classes).sort(([, x], [, y]) => x.n.localeCompare(y.n, "fr"))) {
       const d = el("details"), l = Object.entries(c.e || {}).sort(([x], [y]) => x.localeCompare(y)), t = el("table");
       d.dataset.id = id; d.open = ouvertes.has(id);
       d.append(el("summary", "", `${c.n} : ${nb(l.length)}`));
       const barre = el("div", "actions");
-      barre.append(bouton("Imprimer les étiquettes", () => imprimer(id, true), "button"), bouton("Imprimer ma liste", () => imprimer(id, false), "button"),
-        bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`)),
+      const cartes6 = niveauDe(c.n) === "6e";
+      barre.append(bouton("Travail de la classe", () => travailClasse(id), "button"), bouton("Imprimer les étiquettes", () => imprimer(id, true)), bouton("Imprimer ma liste", () => imprimer(id, false)),
+        ...(cartes6 ? [bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`))] : []),
         bouton("Ajouter un élève", () => agir("Ajout…", () => ajouter(id), "Le compte est ajouté.")),
-        bouton("Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes de la classe ${c.n} et leurs albums ? Les albums seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "La classe et ses albums sont supprimés."); }));
+        bouton("Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes de la classe ${c.n} et tout leur travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "La classe et le travail de ses élèves sont supprimés."); }));
       for (const [x, code] of l) {
         const r = el("tr"), td = el("td", "faire");
-        td.append(bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien"), bouton("Nouveau code", () => { if (confirm(`Donner un nouveau code à ${x} ? Son album est gardé, mais l’ancien code ne marchera plus.`)) agir("Changement…", () => recoder(id, x), `Le nouveau code de ${x} est prêt.`); }, "lien"),
-          bouton("Remettre la copie", () => { if (confirm(`Remettre l’album de ${x} comme avant son dernier jour d’activité ?`)) agir("Remise en place…", () => remettre(id, x), `L’album de ${x} est remis à son état précédent.`); }, "lien"),
-          bouton("Supprimer", () => { if (confirm(`Supprimer le compte ${x} et son album ? L’album sera perdu pour toujours.`)) agir("Suppression…", () => supprimer(id, x), `Le compte ${x} est supprimé.`); }, "lien"));
+        td.append(bouton("Voir son travail", () => travailEleve(id, x), "lien"), ...(cartes6 ? [bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien")] : []), bouton("Nouveau code", () => { if (confirm(`Donner un nouveau code à ${x} ? Son travail est gardé, mais l’ancien code ne marchera plus.`)) agir("Changement…", () => recoder(id, x), `Le nouveau code de ${x} est prêt.`); }, "lien"),
+          bouton("Remettre la copie", () => { if (confirm(`Remettre l’album et le travail de ${x} comme avant son dernier jour d’activité ?`)) agir("Remise en place…", () => remettre(id, x), `Le compte ${x} est remis à son état précédent.`); }, "lien"),
+          bouton("Supprimer", () => { if (confirm(`Supprimer le compte ${x} et tout son travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id, x), `Le compte ${x} est supprimé.`); }, "lien"));
         r.append(el("td", "code", x), el("td", "code", code), td); t.append(r);
       }
       d.append(barre, t); boite.append(d);

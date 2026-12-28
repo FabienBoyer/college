@@ -31,10 +31,11 @@ window.SACHETS = (() => {
   const UNIQUE = "m-euler"; // quand les 18 chapitres sont terminés
   let nom = "", niveaux = [], actif = false;
   // compte de l'élève : chargé ici pour ne pas avoir à l'ajouter dans chaque application
-  if (!window.COMPTE && document.currentScript) {
+  const brancher = () => { if (window.COMPTE) { COMPTE.suivre(() => rafraichir()); rafraichir(); } };
+  if (window.COMPTE) queueMicrotask(brancher);
+  else if (document.currentScript) {
     const s = document.createElement("script"); s.src = new URL("compte.js", document.currentScript.src).href;
-    s.onload = () => { if (window.COMPTE) { COMPTE.suivre(() => rafraichir()); rafraichir(); if (actif) COMPTE.entree(); } };
-    document.head.append(s);
+    s.onload = brancher; document.head.append(s);
   }
   const sansCompte = () => !!window.COMPTE && !COMPTE.qui() && !(window.MASQUE && MASQUE.prof);
   const boites = new Set();
@@ -90,7 +91,7 @@ window.SACHETS = (() => {
     nom = n; niveaux = parties.flatMap(([id, k]) => Array.from({ length: k }, (_, i) => `${id}-${i + 1}`));
     const M = window.MASQUE;
     if (!LEGENDAIRES[n]) return;
-    const allume = () => { actif = true; rafraichir(); window.COMPTE?.entree(); };
+    const allume = () => { actif = true; rafraichir(); };
     if (!M || M.prof || location.protocol === "file:") return allume();
     M.charger().then(etat => { const v = etat[ALBUM]; if (v === true || typeof v === "string" && v <= jour()) allume(); }).catch(() => { /* sans réponse, l'application marche sans les sachets */ });
   }

@@ -98,14 +98,20 @@ Ne jamais écrire dans le dépôt l’adresse mail ni le mot de passe du profess
 Règles de la base : la page `prof/` les affiche, prêtes à coller, tant qu’elles ne sont pas publiées. Elles sont écrites
 dans la fonction `regles` de `prof/comptes.js` ; après une modification, il faut les coller de nouveau dans la console Firebase.
 
-### Comptes de l’album (6e)
+### Comptes des élèves (6e, 4e et 3e)
 
-- `prof/comptes.js` : cadeaux (sachet ou carte ; la liste `cartes-album.json` vient de l’album), création des comptes par classe, étiquettes et liste à imprimer, nouveau code, copie de la veille, suppression.
-- `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `sachets.js` le charge.
-  L’élève se connecte en arrivant sur la page `6e/`, ou sur un chapitre s’il y arrive directement. Il peut continuer sans compte.
-  La fenêtre n’apparaît que si l’album est ouvert ; elle ne s’ouvre pas toute seule pour le professeur.
+- `prof/comptes.js` : création des comptes par classe, étiquettes et liste à imprimer, travail d’un élève ou d’une classe, cadeaux en 6e
+  (la liste `cartes-album.json` vient de l’album), nouveau code, copie de la veille, suppression.
+- `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `masque.js` le charge dans chaque application.
+- Une application n’a rien de spécial à faire : son suivi est envoyé s’il est rangé dans localStorage sous une clé qui finit par `-suivi`.
+  Pour un élève connecté, « Mon code pour le professeur » est remplacé par une phrase. Le code reste pour ceux qui n’ont pas de compte.
+- `prof/travaux.json` donne le nom des parties de chaque application à la page `prof/`. Après l’ajout d’une application ou d’une partie :
+  `python3 prof/travaux.py`.
+- La connexion est demandée à l’arrivée si la case de la classe est cochée dans `prof/` (`comptes-6e`, `comptes-4e`, `comptes-3e` dans
+  `visibilite`), ou si l’album est ouvert en 6e. L’élève peut toujours continuer sans compte.
 - Dans la base, `acces/` contient les identifiants et les codes : seul le professeur peut les lire. `albums/` contient une fiche
-  par élève, rangée sous une clé calculée avec l’identifiant et le code. Ne pas changer ce calcul : les albums seraient perdus.
+  par élève, rangée sous une clé calculée avec l’identifiant et le code. Ne pas changer ce calcul : tout serait perdu.
+- Une fiche ne peut pas dépasser 20 000 caractères par champ (règles de la base). Une année complète en prend environ 16 000.
 - Ne jamais enregistrer de nom d’élève en ligne. À la fin de l’année, supprimer les classes dans `prof/`.
 
 Pour qu’une nouvelle application puisse être masquée :

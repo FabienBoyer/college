@@ -50,7 +50,7 @@
 .comptes .lien{min-height:44px;margin:0 14px 0 0;padding:0;font:inherit;color:#1d3a8a;text-decoration:underline;background:none;border:0;cursor:pointer}
 .comptes textarea{width:100%;box-sizing:border-box;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;border:2px solid #c9d3ee;border-radius:10px}
 .comptes[inert]{opacity:.6}
-.comptes h3{margin:.6em 0 .3em;font-size:1.1rem}
+.comptes h2.deux{margin-top:1.2em}
 .cadeau{width:min(460px,92vw);box-sizing:border-box;padding:22px 24px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--text)}
 .cadeau::backdrop{background:#1b233380}
 .cadeau h2{margin:0 0 .5em;font-size:1.25rem}
@@ -61,3 +61,17 @@
 .cadeau input[list],.cadeau select{display:block;width:100%;min-height:44px;margin-top:4px;padding:.4em .7em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
 .cadeau .ko{color:#b8322a;font-weight:700}
 .cadeau .actions{display:flex;gap:10px}
+.demande{margin:0 0 16px;padding:8px 14px 10px;border:1px solid var(--border);border-radius:10px}
+.demande legend{padding:0 6px;font-weight:700}
+.demande label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:22px}
+.demande input{width:20px;height:20px}
+.demande p{margin:0;color:var(--muted);font-size:.95rem}
+.travail{width:min(820px,94vw);max-height:92vh;overflow:auto}
+.travail h3{margin:1.1em 0 .3em;color:var(--ink);font-size:1.05rem}
+.travail .defile{overflow-x:auto}
+.travail table{width:100%;border-collapse:collapse}
+.travail th,.travail td{padding:6px 10px;border:1px solid #c9d3ee;text-align:left}
+.travail th{background:#eef2fb}
+.travail .lien{min-height:32px;padding:0;font:inherit;color:#1d3a8a;text-decoration:underline;background:none;border:0;cursor:pointer}
+.travail .actions{margin-top:16px}
+@media print{body:has(.travail[open]) .wrap,.travail .actions,.travail .mot-c{display:none}.travail{position:static;width:auto;max-height:none;border:0}.travail::backdrop{display:none}}
