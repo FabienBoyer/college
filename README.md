@@ -100,7 +100,7 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
 
 ### Comptes de l’album (6e)
 
-- `prof/comptes.js` : création des comptes par classe, étiquettes et liste à imprimer, nouveau code, copie de la veille, suppression.
+- `prof/comptes.js` : cadeaux (sachet ou carte ; la liste `cartes-album.json` vient de l’album), création des comptes par classe, étiquettes et liste à imprimer, nouveau code, copie de la veille, suppression.
 - `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `sachets.js` le charge.
   L’élève se connecte en arrivant sur la page `6e/`, ou sur un chapitre s’il y arrive directement. Il peut continuer sans compte.
   La fenêtre n’apparaît que si l’album est ouvert ; elle ne s’ouvre pas toute seule pour le professeur.

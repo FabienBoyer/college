@@ -51,3 +51,13 @@
 .comptes textarea{width:100%;box-sizing:border-box;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;border:2px solid #c9d3ee;border-radius:10px}
 .comptes[inert]{opacity:.6}
 .comptes h3{margin:.6em 0 .3em;font-size:1.1rem}
+.cadeau{width:min(460px,92vw);box-sizing:border-box;padding:22px 24px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--text)}
+.cadeau::backdrop{background:#1b233380}
+.cadeau h2{margin:0 0 .5em;font-size:1.25rem}
+.cadeau label{display:flex;align-items:center;gap:10px;min-height:44px}
+.cadeau [type=radio]{width:20px;height:20px}
+.cadeau .carte,.cadeau .mot-c{display:block;margin:6px 0 12px;font-weight:700}
+.cadeau [hidden]{display:none}
+.cadeau input[list],.cadeau select{display:block;width:100%;min-height:44px;margin-top:4px;padding:.4em .7em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+.cadeau .ko{color:#b8322a;font-weight:700}
+.cadeau .actions{display:flex;gap:10px}

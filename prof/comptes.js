@@ -59,6 +59,51 @@ window.COMPTES = (() => {
     if (x) delete classes[id].e[x]; else delete classes[id];
   }
 
+  /* ---------- Cadeaux : un sachet ou une carte ----------
+     Le cadeau attend dans la fiche de l'élève (e.k) ; son album le reçoit à la connexion suivante. Les mots sont dans l'ordre de MOTS (album-maths.html). */
+  const MOTS = ["Pas de message", "Bravo pour tes efforts !", "Merci pour ton aide !", "Beau progrès !", "Bonnes vacances !"];
+  let cartes = null, offre = null;
+  async function offrir(id, eleves, t, m) {
+    for (let essai = 0; ; essai++) {
+      const envoi = {};
+      await Promise.all(eleves.map(async x => {
+        const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
+        if (!R) return;
+        let e = {}; try { e = JSON.parse(R.e) || {}; } catch { /* aucun exercice encore */ }
+        if ((e.k || []).length >= 20) throw stop(`${x} a déjà 20 cadeaux qui l’attendent.`);
+        e.k = [...(e.k || []), { i: Date.now().toString(36) + hasard(1e6).toString(36), t, m }];
+        envoi[k] = { ...R, v: R.v + 1, e: JSON.stringify(e) };
+      }));
+      try { return await changer(envoi); } catch (x) { if (essai > 2 || x.message !== "PERMISSION_DENIED") throw x; } // un élève vient d'enregistrer : on relit
+    }
+  }
+  async function fenetreCadeau(id, eleves, qui) {
+    if (!cartes) try { cartes = await (await fetch(new URL("prof/cartes-album.json", window.MASQUE.ROOT))).json(); } catch { dire("La liste des cartes ne répond pas. Réessaie.", "erreur"); return; }
+    if (!offre) {
+      offre = el("dialog", "cadeau");
+      offre.innerHTML = `<h2></h2><form method="dialog"><label><input type="radio" name="quoi" value="s" checked> Un sachet de cinq cartes</label><label><input type="radio" name="quoi" value="c"> Une carte précise</label>
+        <label class="carte" hidden>Nom de la carte<input list="cartes-album" autocomplete="off" placeholder="Écris le début du nom"></label><datalist id="cartes-album"></datalist>
+        <label class="mot-c">Message<select></select></label><p class="ko" role="alert" hidden></p><div class="actions"><button class="button" value="ok">Offrir</button><button class="button ghost" value="non" formnovalidate>Annuler</button></div></form>`;
+      offre.querySelector("datalist").append(...cartes.map(([, n]) => new Option("", n)));
+      offre.querySelector("select").append(...MOTS.map((m, i) => new Option(m, i)));
+      offre.addEventListener("change", () => { offre.querySelector(".carte").hidden = offre.querySelector("[name=quoi]:checked").value === "s"; });
+      document.body.append(offre);
+    }
+    const f = offre.querySelector("form"), ko = offre.querySelector(".ko"), nom = offre.querySelector("input[list]");
+    offre.querySelector("h2").textContent = `Offrir à ${qui}`; f.reset(); ko.hidden = true; offre.querySelector(".carte").hidden = true;
+    f.onsubmit = ev => {
+      if (ev.submitter && ev.submitter.value === "non") return;
+      let t = "s", quoi = "Le sachet est offert";
+      if (offre.querySelector("[name=quoi]:checked").value === "c") {
+        const c = cartes.find(([, n]) => n.toLowerCase() === nom.value.trim().toLowerCase());
+        if (!c) { ev.preventDefault(); ko.textContent = "Choisis une carte de la liste. Les légendaires et la carte unique ne s’offrent pas."; ko.hidden = false; return; }
+        t = c[0]; quoi = `La carte ${c[1]} est offerte`;
+      }
+      agir("Envoi du cadeau…", () => offrir(id, eleves, t, Number(offre.querySelector("select").value)), `${quoi} à ${qui}. ${eleves.length > 1 ? "Chaque élève la" : "L’élève la"} recevra à sa prochaine connexion.`.replace(t === "s" ? / la recevra/ : /$^/, " le recevra"));
+    };
+    offre.showModal();
+  }
+
   /* ---------- Impression ---------- */
   function imprimer(id, etiquettes) {
     const f = window.open("", "_blank");
@@ -106,11 +151,12 @@ window.COMPTES = (() => {
       d.append(el("summary", "", `${c.n} : ${nb(l.length)}`));
       const barre = el("div", "actions");
       barre.append(bouton("Imprimer les étiquettes", () => imprimer(id, true), "button"), bouton("Imprimer ma liste", () => imprimer(id, false), "button"),
+        bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`)),
         bouton("Ajouter un élève", () => agir("Ajout…", () => ajouter(id), "Le compte est ajouté.")),
         bouton("Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes de la classe ${c.n} et leurs albums ? Les albums seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "La classe et ses albums sont supprimés."); }));
       for (const [x, code] of l) {
         const r = el("tr"), td = el("td", "faire");
-        td.append(bouton("Nouveau code", () => { if (confirm(`Donner un nouveau code à ${x} ? Son album est gardé, mais l’ancien code ne marchera plus.`)) agir("Changement…", () => recoder(id, x), `Le nouveau code de ${x} est prêt.`); }, "lien"),
+        td.append(bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien"), bouton("Nouveau code", () => { if (confirm(`Donner un nouveau code à ${x} ? Son album est gardé, mais l’ancien code ne marchera plus.`)) agir("Changement…", () => recoder(id, x), `Le nouveau code de ${x} est prêt.`); }, "lien"),
           bouton("Remettre la copie", () => { if (confirm(`Remettre l’album de ${x} comme avant son dernier jour d’activité ?`)) agir("Remise en place…", () => remettre(id, x), `L’album de ${x} est remis à son état précédent.`); }, "lien"),
           bouton("Supprimer", () => { if (confirm(`Supprimer le compte ${x} et son album ? L’album sera perdu pour toujours.`)) agir("Suppression…", () => supprimer(id, x), `Le compte ${x} est supprimé.`); }, "lien"));
         r.append(el("td", "code", x), el("td", "code", code), td); t.append(r);

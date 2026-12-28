@@ -44,12 +44,27 @@ window.COMPTE = (() => {
     const j = t => { try { return JSON.parse(t) || {}; } catch { return {}; } }, x = j(a), y = j(e), n = v => Number(v) || 0;
     return Object.values(x.o || {}).reduce((s, q) => s + n(q), 0) + 5 * (n(x.s) + n(y.g)) + n(x.pt) + n(y.n) + Object.values(y.r || {}).reduce((s, l) => s + l.length, 0);
   }
+  const objet = t => { try { const x = JSON.parse(t); return x && typeof x === "object" ? x : {}; } catch { return {}; } };
+  const liste = x => Array.isArray(x) ? x : [];
+  // empreinte d'une fiche sans les cadeaux du professeur : dit si un autre appareil a vraiment changé l'album
+  function empreinte(a, e) {
+    const x = objet(e); delete x.k;
+    let h = 5381; for (const c of (a || "") + JSON.stringify(x)) h = (Math.imul(h, 33) ^ c.charCodeAt(0)) >>> 0;
+    return h.toString(36);
+  }
+  // ajoute aux exercices de l'élève les cadeaux en ligne qu'il n'a pas encore reçus (k : à recevoir, kr : déjà reçus)
+  function cadeaux(e, enLigne) {
+    const x = objet(e), deja = new Set([...liste(x.k).map(d => d.i), ...liste(x.kr)]), n = liste(objet(enLigne).k).filter(d => d && !deja.has(d.i));
+    if (!n.length) return e;
+    x.k = [...liste(x.k), ...n]; return JSON.stringify(x);
+  }
   // envoie une version ; rend la fiche en ligne à jour, ou null si le compte n'existe plus
-  async function envoie(k, v, a, e) {
+  async function envoie(k, v, a, e, b) {
     for (let essai = 0; ; essai++) {
       const R = await appel(k);
       if (!R) return null;
-      if (R.v !== v && avance(R.a, R.e) >= avance(a, e)) return R;
+      if (R.v !== v && empreinte(R.a, R.e) !== b && avance(R.a, R.e) >= avance(a, e)) return R;
+      e = cadeaux(e, R.e);
       const veille = R.j !== jour(), F = { v: R.v + 1, j: jour(), a, e, ha: (veille ? R.a : R.ha) || "", he: (veille ? R.e : R.he) || "" };
       try { await appel(k, F); return F; } catch (x) { if (x.message !== "refus" || essai) throw x; } // un autre appareil vient d'écrire : on relit
     }
@@ -58,7 +73,7 @@ window.COMPTE = (() => {
   function adopte(c, R) {
     const change = R.a !== lisTexte(A) || R.e !== lisTexte(E);
     if (change) { range(A, R.a); range(E, R.e); }
-    note({ ...c, v: R.v, sale: false, u: Date.now() });
+    note({ ...c, v: R.v, b: empreinte(R.a, R.e), sale: false, u: Date.now() });
     if (change) previens();
   }
   const enFile = f => (file = file.then(f, f));
@@ -66,10 +81,10 @@ window.COMPTE = (() => {
     const c = compte();
     if (!c) return true;
     try {
-      const a = lisTexte(A), e = lisTexte(E), R = c.sale ? await envoie(c.k, c.v, a, e) : await appel(c.k), d = compte();
+      const a = lisTexte(A), e = lisTexte(E), R = c.sale ? await envoie(c.k, c.v, a, e, c.b) : await appel(c.k), d = compte();
       if (!d || d.k !== c.k) return true; // le compte a changé pendant l'envoi
       if (!R) { efface(); previens(); return true; }
-      if (lisTexte(A) !== a || lisTexte(E) !== e) { note({ ...d, v: R.v, sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
+      if (lisTexte(A) !== a || lisTexte(E) !== e) { note({ ...d, v: R.v, b: empreinte(R.a, R.e), sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
       else adopte(d, R);
       previens();
       return true;
@@ -92,7 +107,7 @@ window.COMPTE = (() => {
     if (compte()) await quitter();
     const p = (lisJson(ATTENTE) || {})[k];
     range(A, p ? p.a : R.a); range(E, p ? p.e : R.e);
-    if (!note({ id, k, v: p ? p.v : R.v, sale: !!p, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
+    if (!note({ id, k, v: p ? p.v : R.v, b: p ? p.b : empreinte(R.a, R.e), sale: !!p, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
     if (p) await synchro();
     previens();
   }
@@ -103,7 +118,7 @@ window.COMPTE = (() => {
     if (!c) return true;
     if (c.sale) await synchro();
     const d = compte();
-    if (d && d.sale) { const p = lisJson(ATTENTE) || {}; p[d.k] = { v: d.v, a: lisTexte(A), e: lisTexte(E) }; range(ATTENTE, JSON.stringify(p)); }
+    if (d && d.sale) { const p = lisJson(ATTENTE) || {}; p[d.k] = { v: d.v, b: d.b, a: lisTexte(A), e: lisTexte(E) }; range(ATTENTE, JSON.stringify(p)); }
     efface(); previens();
     return !(d && d.sale);
   }
@@ -111,7 +126,7 @@ window.COMPTE = (() => {
     const p = lisJson(ATTENTE);
     for (const [k, x] of Object.entries(p || {})) {
       if ((compte() || {}).k === k) continue;
-      try { await envoie(k, x.v, x.a, x.e); } catch { continue; }
+      try { await envoie(k, x.v, x.a, x.e, x.b); } catch { continue; }
       const q = lisJson(ATTENTE) || {}; delete q[k]; range(ATTENTE, Object.keys(q).length ? JSON.stringify(q) : "");
     }
   });
@@ -182,7 +197,7 @@ window.COMPTE = (() => {
     const peindre = () => {
       const c = compte(), t = document.createElement("p"), a = document.createElement("a");
       a.className = "button"; a.href = new URL("apps/album-maths.html", M.ROOT).href; a.textContent = "Ouvrir mon album";
-      t.textContent = c ? `Bonjour, ${c.id} !` : "Tu n’es pas connecté : tes exercices ne donnent pas de cartes.";
+      t.textContent = c ? `Bonjour, ${c.id} !${liste(objet(lisTexte(E)).k).length ? " Ton professeur t’a fait un cadeau : ouvre ton album." : ""}` : "Tu n’es pas connecté : tes exercices ne donnent pas de cartes.";
       p.replaceChildren(t, ...(c ? [a, bouton("Me déconnecter", changer, "button clair")] : [bouton("Me connecter", () => fenetre())]));
     };
     suivis.add(peindre); peindre();

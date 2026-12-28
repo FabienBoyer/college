@@ -51,7 +51,7 @@ window.SACHETS = (() => {
     const r = {};
     if (e.r && typeof e.r === "object") for (const c of Object.keys(LEGENDAIRES)) { const l = textes(e.r[c]); if (l.length) r[c] = l; }
     const j = jour();
-    return { n: entier(e.n, POUR_UN_SACHET - 1), j, f: e.j === j ? textes(e.f) : [], r, d: textes(e.d).filter(c => LEGENDAIRES[c]), w: /^\d{4}-\d\d-\d\d$/.test(e.w) ? e.w : "", g: entier(e.g, 999), l: textes(e.l) };
+    return { n: entier(e.n, POUR_UN_SACHET - 1), j, f: e.j === j ? textes(e.f) : [], r, d: textes(e.d).filter(c => LEGENDAIRES[c]), w: /^\d{4}-\d\d-\d\d$/.test(e.w) ? e.w : "", g: entier(e.g, 999), l: textes(e.l), k: Array.isArray(e.k) ? e.k : [], kr: textes(e.kr) };
   }
   function ecrire(e) { try { localStorage.setItem(CLE, JSON.stringify(e)); return true; } catch { return false; } }
   const reussis = e => { const l = e.r[nom] || []; return niveaux.filter(k => l.includes(k)).length; };
@@ -81,7 +81,8 @@ window.SACHETS = (() => {
       + `<p><b>Sachet de la semaine :</b> ${e.w === lundi() ? "tu l’as gagné. Le prochain sera disponible lundi." : "réussis un exercice pour le gagner."}</p>`
       + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>${e.d.includes(nom) ? "" : `<div class="barre fine" aria-hidden="true"><i style="width:${100 * n / (total || 1)}%"></i></div>`}` : "")
       + (b.resume && window.COMPTE && COMPTE.qui() ? `<p>Compte : <b>${COMPTE.qui()}</b>. <button type="button" class="simple" data-compte="non">Ce n’est pas toi ?</button></p>` : "")
-      + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
+      + (e.k.length ? `<p><b>Ton professeur t’a fait un cadeau.</b></p>${attend || message ? "" : lien("Ouvrir mon album")}` : "")
+      + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume && !e.k.length ? lien("Voir mon album") : ""));
   }
   function rafraichir(message) { for (const b of boites) if (b.el.isConnected) dessiner(b, message); else boites.delete(b); }
 

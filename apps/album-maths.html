@@ -453,9 +453,16 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.datase
  sauve();dessine()});
 // sachets gagnés dans les exercices du site (apps/sachets.js) : l'album les ramasse, puis vide la file d'attente
 const EXOS='album-maths-6e-exos';
+// cadeaux du professeur (prof/comptes.js) : annoncés quand aucune autre fenêtre n'est ouverte
+const dons=[],MOTS=['','Bravo pour tes efforts !','Merci pour ton aide !','Beau progrès !','Bonnes vacances !'];
+function annonce(){if(!dons.length||dlg.open||sac.open)return;const l=dons.splice(0),s=l.filter(d=>!d.c).length,cs=l.filter(d=>d.c).map(d=>d.c),m=[...new Set(l.map(d=>d.m).filter(Boolean))];
+ dlg.innerHTML=`<div class="mot"><h3>Un cadeau de ton professeur</h3>${s?`<p>Tu reçois ${s>1?s+' sachets':'un sachet'} de cinq cartes.</p>`:''}${cs.length?`<p>Tu reçois ${cs.length>1?'ces cartes':'cette carte'} : <b>${cs.map(c=>c.n).join(', ')}</b>.</p>`:''}${m.length?`<p><b>${m.join(' ')}</b></p>`:''}<button class="bt or2" data-x id="don">${s?'Ouvrir mon sachet':'Merci !'}</button></div>`;
+ dlg.showModal();$('#don').onclick=()=>{if(!s)return;const j=!ouvert;if(j)ouvre();setTimeout(()=>{if(!sac.open&&!dlg.open&&nbS())sachet()},j?700:60)}}
+dlg.addEventListener('close',()=>setTimeout(annonce,60));sac.addEventListener('close',()=>setTimeout(annonce,300));
 function ramasse(){if(ESSAI)return;let e;try{e=JSON.parse(localStorage.getItem(EXOS))}catch(x){}if(!e||typeof e!=='object')return;
- const g=Number.isInteger(e.g)&&e.g>0?e.g:0,l=Array.isArray(e.l)?e.l:[];if(!g&&!l.length)return;
- et.s+=g;et.l.push(...l);plein();e.g=0;e.l=[];try{localStorage.setItem(CLE,JSON.stringify(et));localStorage.setItem(EXOS,JSON.stringify(e))}catch(x){return}if(CPT)CPT.pousser();dessine()}
+ const g=Number.isInteger(e.g)&&e.g>0?e.g:0,l=Array.isArray(e.l)?e.l:[],k=Array.isArray(e.k)?e.k:[];if(!g&&!l.length&&!k.length)return;
+ et.s+=g;et.l.push(...l);for(const d of k){const c=d&&TOUTES.find(c=>c.id===d.t&&!/^S/.test(c.r));if(c){et.o[c.id]=(et.o[c.id]||0)+1;const i=C.indexOf(c);if(i>=0)neuf.add(i)}else if(d&&d.t==='s')et.s++;else continue;dons.push({c,m:MOTS[d.m]||''})}
+ if(k.length){e.kr=[...(Array.isArray(e.kr)?e.kr:[]),...k.map(d=>d&&d.i)].filter(Boolean).slice(-40);e.k=[];setTimeout(annonce,700)}plein();e.g=0;e.l=[];try{localStorage.setItem(CLE,JSON.stringify(et));localStorage.setItem(EXOS,JSON.stringify(e))}catch(x){return}if(CPT)CPT.pousser();dessine()}
 // l'album ouvert dans un autre onglet a changé : on reprend sa dernière version
 addEventListener('storage',e=>{if(ESSAI||sac.open)return;if(e.key===CLE&&e.newValue){try{et=JSON.parse(e.newValue)}catch(x){}plein();dessine()}else if(e.key===EXOS){ramasse();majB()}});
 addEventListener('focus',()=>{if(!sac.open)ramasse()});sac.addEventListener('close',ramasse);
@@ -523,7 +530,7 @@ async function deconnecte(){fen('<h3>Un instant</h3><p>Ton album est en cours d�
 function relit(){let s=null;try{s=JSON.parse(localStorage.getItem(CLE))}catch(e){}const son=et.son;et=s&&s.o?s:{o:{},son};plein();neuf.clear();ramasse();dessine()}
 if(CPT){$('#sv').onclick=$('#rp').onclick=()=>fenCompte();dlg.addEventListener('submit',e=>{if(e.target.id==='fc'){e.preventDefault();connecte()}});dlg.addEventListener('click',e=>{if(e.target.closest('[data-s=dec]'))deconnecte()});
  const couv=$('#couv').onclick;$('#couv').onclick=()=>sansCompte()?fenCompte():couv();
- CPT.suivre(()=>{if(sac.open)return majC();let s='';try{s=localStorage.getItem(CLE)||''}catch(e){}if(s!==JSON.stringify(et))relit();else majC();if(sansCompte()&&ouvert)ferme()});
+ CPT.suivre(()=>{if(sac.open)return majC();let s='';try{s=localStorage.getItem(CLE)||''}catch(e){}if(s!==JSON.stringify(et))relit();else{majC();ramasse()}if(sansCompte()&&ouvert)ferme()});
  const veut=()=>{if(location.hash==='#connexion'){history.replaceState(null,'',location.pathname+location.search);if(!sac.open)fenCompte()}};addEventListener('hashchange',veut);CPT.pret.then(veut)}
 dessine();ramasse();if(!CPT)veutReprendre();
 </script>
