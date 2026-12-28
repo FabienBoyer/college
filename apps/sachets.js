@@ -1,0 +1,104 @@
+/*
+ * SACHETS : le lien entre les exercices de 6e et l'album de cartes (album-maths.html).
+ *
+ * Règles : un exercice compte quand il est réussi dans « Je m'entraîne seul », au premier ou au deuxième essai.
+ * Un même niveau d'une partie compte une fois par jour. Cinq exercices donnent un sachet de trois cartes.
+ * Le compteur est commun à tous les chapitres de 6e et ne revient pas à zéro le soir.
+ * Un chapitre dont tous les niveaux ont été réussis donne sa carte légendaire, une seule fois.
+ *
+ * Dans une application :
+ *   SACHETS.chapitre(nom, [[partie, nombre de niveaux], …])   une fois, au départ
+ *   SACHETS.compteur(element, resume)                          pour afficher le compteur
+ *   SACHETS.exercice(partie, niveau, reussi)                   à la fin d'un exercice fait seul ;
+ *     l'encadré est alors placé juste avant la correction, pour que l'élève le voie
+ *
+ * Tout reste dans le navigateur. Les sachets gagnés attendent dans la mémoire CLE : l'album les ramasse quand il s'ouvre.
+ * Le compteur ne s'affiche que si l'album est ouvert aux élèves, ou si le professeur est connecté.
+ */
+window.SACHETS = (() => {
+  "use strict";
+  const CLE = "album-maths-6e-exos", POUR_UN_SACHET = 5, ALBUM = "apps/album-maths.html";
+  const LEGENDAIRES = {
+    "nombres-entiers-decimaux": "m-zero", "elements-geometrie": "m-euclide", "comparer-decimaux": "m-harriot",
+    "angles-rapporteur": "mme-hypatie", "additions-soustractions-multiplications": "m-gauss", "symetrie-axiale": "mme-noether",
+    "divisions-partages": "m-eratosthene", "triangles-6e": "mme-triangle-equilateral", "fractions-quotient": "mme-fraction",
+    "comparer-fractions": "m-fibonacci", "perimetres-6e": "m-pi", "fractions-calculs": "m-brahmagupta",
+    "proportionnalite-6e": "mm-proportionnalite", "cubes-volumes": "m-cube", "pourcentages-6e": "mme-pourcentage",
+    "aires-6e": "m-heron", "representation-donnees": "mme-nightingale", "probabilites-6e": "m-pascal"
+  };
+  const UNIQUE = "m-euler"; // quand les 18 chapitres sont terminés
+  let nom = "", niveaux = [], actif = false;
+  const boites = new Set();
+
+  const jour = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  const entier = (x, max) => Number.isInteger(x) && x > 0 ? Math.min(x, max) : 0;
+  const textes = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string"))] : [];
+  /* n : compteur ; j et f : exercices déjà comptés ce jour-là ; r : niveaux réussis par chapitre ;
+     d : chapitres déjà récompensés ; g et l : sachets et légendaires que l'album n'a pas encore ramassés. */
+  function lire() {
+    let e = {};
+    try { e = JSON.parse(localStorage.getItem(CLE)) || {}; } catch { /* mémoire absente ou abîmée */ }
+    const r = {};
+    if (e.r && typeof e.r === "object") for (const c of Object.keys(LEGENDAIRES)) { const l = textes(e.r[c]); if (l.length) r[c] = l; }
+    const j = jour();
+    return { n: entier(e.n, POUR_UN_SACHET - 1), j, f: e.j === j ? textes(e.f) : [], r, d: textes(e.d).filter(c => LEGENDAIRES[c]), g: entier(e.g, 999), l: textes(e.l) };
+  }
+  function ecrire(e) { try { localStorage.setItem(CLE, JSON.stringify(e)); return true; } catch { return false; } }
+  const reussis = e => { const l = e.r[nom] || []; return niveaux.filter(k => l.includes(k)).length; };
+
+  const style = document.createElement("style");
+  style.textContent = `.sachets{border:1px solid #c79a45;border-left-width:5px;border-radius:6px;background:#fff8e3;color:#3d2a10;padding:.55em .9em;margin:0 0 1em}
+    .sachets[hidden]{display:none}.sachets p{margin:.2em 0}.sachets .pas{display:inline-flex;gap:6px;vertical-align:middle;margin-left:.5em}
+    .sachets .pas i{width:16px;height:16px;border-radius:50%;border:2px solid #a87a2a;background:#fff;box-sizing:border-box}.sachets .pas i.on{background:#c98a1b}
+    .sachets a{display:inline-flex;align-items:center;min-height:44px;margin:.3em 0 .1em;padding:.3em 1em;border-radius:8px;background:#6b4312;color:#fff;font-weight:700;text-decoration:none}
+    .sachets a:focus-visible{outline:3px solid #1d3a8a;outline-offset:2px}
+    @media print{.sachets{display:none!important}}`;
+  document.head.append(style);
+
+  const lien = t => `<p><a href="album-maths.html" target="album-maths">${t}</a></p>`;
+  function dessiner(b, message = b.message || "") {
+    b.message = message; // gardé si l'album ramasse le sachet pendant ce temps dans un autre onglet
+    b.el.hidden = !actif;
+    if (!actif) return;
+    const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
+    b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}<span class="pas" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</span></p>`
+      + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner trois cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>` : "")
+      + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
+  }
+  function rafraichir(message) { for (const b of boites) if (b.el.isConnected) dessiner(b, message); else boites.delete(b); }
+
+  function chapitre(n, parties) {
+    nom = n; niveaux = parties.flatMap(([id, k]) => Array.from({ length: k }, (_, i) => `${id}-${i + 1}`));
+    const M = window.MASQUE;
+    if (!LEGENDAIRES[n]) return;
+    const allume = () => { actif = true; rafraichir(); };
+    if (!M || M.prof || location.protocol === "file:") return allume();
+    M.charger().then(etat => { const v = etat[ALBUM]; if (v === true || typeof v === "string" && v <= jour()) allume(); }).catch(() => { /* sans réponse, l'application marche sans les sachets */ });
+  }
+  function compteur(parent, resume = false) {
+    const el = document.createElement("div"), b = { el, resume };
+    el.className = "sachets"; el.setAttribute("aria-live", "polite"); el.hidden = true;
+    parent.append(el); boites.add(b); dessiner(b);
+    return el;
+  }
+  function exercice(partie, niveau, reussi) {
+    if (!actif) return;
+    if (!reussi) return rafraichir("<p>Cet exercice ne compte pas, mais tu ne perds rien. Tu peux recommencer tout de suite avec d’autres nombres.</p>");
+    const e = lire(), k = `${partie}-${niveau}`, dit = [];
+    const nouveau = !e.f.includes(`${nom}/${k}`);
+    if (!(e.r[nom] ||= []).includes(k)) e.r[nom].push(k);
+    if (nouveau) { e.f.push(`${nom}/${k}`); if (++e.n === POUR_UN_SACHET) { e.n = 0; e.g++; dit.push("<p><b>Tu as gagné un sachet de trois cartes !</b></p>"); } }
+    if (reussis(e) === niveaux.length && !e.d.includes(nom)) {
+      e.d.push(nom); e.l.push(LEGENDAIRES[nom]);
+      dit.push("<p><b>Tu as réussi tous les niveaux du chapitre : tu gagnes une carte légendaire !</b></p>");
+      if (e.d.length === Object.keys(LEGENDAIRES).length) { e.l.push(UNIQUE); dit.push("<p><b>Tu as terminé tous les chapitres de 6e : tu gagnes aussi la carte unique !</b></p>"); }
+    }
+    if (!ecrire(e)) return rafraichir("<p>Ce navigateur n’enregistre rien : tes sachets ne peuvent pas être gardés.</p>");
+    const attend = e.g + e.l.length;
+    rafraichir(dit.length ? dit.join("") + lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""})`)
+      : nouveau ? `<p>Bravo, cet exercice compte ! Encore ${POUR_UN_SACHET - e.n} pour gagner un sachet.</p>`
+      : "<p>Bravo ! Ce niveau a déjà compté aujourd’hui. Essaie un autre niveau, il comptera pour ton sachet.</p>");
+  }
+  addEventListener("storage", ev => { if (ev.key === CLE) rafraichir(); });
+  return { chapitre, compteur, exercice };
+})();

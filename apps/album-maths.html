@@ -430,7 +430,15 @@ $('#bs').onclick=sachet;
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(d==='s1')et.s++;if(d==='s10')et.s+=10;if(d==='pt')et.pt+=20;
  if(d==='ch'){const l=C.filter((c,i)=>c.r==='S'&&!a(i)&&!et.l.includes(c.id));if(l.length)et.l.push(hasard(l).id);if(l.length===1){const u=C.find((c,i)=>c.r==='SS'&&!a(i));if(u)et.l.push(u.id)}}
  sauve();dessine()});
-dessine();
+// sachets gagnés dans les exercices du site (apps/sachets.js) : l'album les ramasse, puis vide la file d'attente
+const EXOS='album-maths-6e-exos';
+function ramasse(){if(ESSAI)return;let e;try{e=JSON.parse(localStorage.getItem(EXOS))}catch(x){}if(!e||typeof e!=='object')return;
+ const g=Number.isInteger(e.g)&&e.g>0?e.g:0,l=Array.isArray(e.l)?e.l:[];if(!g&&!l.length)return;
+ et.s+=g;et.l.push(...l);plein();e.g=0;e.l=[];try{localStorage.setItem(CLE,JSON.stringify(et));localStorage.setItem(EXOS,JSON.stringify(e))}catch(x){return}dessine()}
+// l'album ouvert dans un autre onglet a changé : on reprend sa dernière version
+addEventListener('storage',e=>{if(ESSAI||sac.open)return;if(e.key===CLE&&e.newValue){try{et=JSON.parse(e.newValue)}catch(x){}plein();dessine()}else if(e.key===EXOS)ramasse()});
+addEventListener('focus',()=>{if(!sac.open)ramasse()});sac.addEventListener('close',ramasse);
+dessine();ramasse();
 </script>
 
 <style>a.retour{display:block;margin:14px auto 18px;padding:12px;color:#e8cf95;font-size:16px}@media print{a.retour{display:none}}</style>

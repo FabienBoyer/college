@@ -20,6 +20,9 @@ et la balise ne s’applique pas aux PDF.
   Arithmétique, Équations, Fonctions (1), Triangles semblables, Calcul littéral (1) (3e) ; Nombres relatifs, Pyramides et cônes, Arithmétique, Pythagore et racine carrée, Proportionnalité (4e) ; Nombres entiers et décimaux, Éléments de géométrie, Comparer des nombres décimaux, Angles et rapporteur (6e).
 - `apps/album-maths.html` : l’album de cartes des 6e, masqué au départ. Le professeur connecté peut l’essayer avec
   `apps/album-maths.html#prof` (boutons d’essai, sans toucher à l’album d’un élève).
+- `apps/sachets.js` : le lien entre les exercices de 6e et l’album (compteur de 0 à 5, sachets, cartes légendaires). Les règles sont en tête
+  du fichier. Le compteur s’affiche seulement si l’album est ouvert aux élèves ou si le professeur est connecté. Application reliée :
+  `fractions-quotient.html`.
 - `album-essai/` : version d’essai de l’album, à partager par son lien avec des collègues. Elle n’est citée dans aucune page
   du site et reste séparée de l’album des élèves.
 - `album/` : page de présentation de l’album à partager avec des collègues, avec le lien vers `album-essai/` et le fichier
