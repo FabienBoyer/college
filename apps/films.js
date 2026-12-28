@@ -5,131 +5,131 @@
 (() => {
   const FILMS = {
     'fonctions-1': [
-      ['m3', '*', '3e-303-image-antecedents-sur-une-courbe', 'Lire une image et des antécédents', '1 min 13']
+      ['m3', '*', '3e-303-image-antecedents-sur-une-courbe', 'Lire une image et des antécédents', '1 min 05']
     ],
     'triangles-semblables': [
-      ['m1', '*', '3e-304-cotes-homologues', 'Repérer les côtés homologues', '1 min 14']
+      ['m1', '*', '3e-304-cotes-homologues', 'Repérer les côtés homologues', '1 min 04']
     ],
     'calcul-litteral-1': [
-      ['3', 'v', '3e-305-double-distributivite-rectangle', 'La double distributivité avec un rectangle', '1 min 31'],
-      ['4', 'v,o', '3e-305-factoriser-facteur-commun', 'Factoriser avec un facteur commun', '2 min'],
-      ['4', 'r', '3e-305-factoriser-parenthese-commune', 'Factoriser avec une parenthèse commune', '1 min 50']
+      ['3', 'v', '3e-305-double-distributivite-rectangle', 'La double distributivité avec un rectangle', '1 min 13'],
+      ['4', 'v,o', '3e-305-factoriser-facteur-commun', 'Factoriser avec un facteur commun', '1 min 13'],
+      ['4', 'r', '3e-305-factoriser-parenthese-commune', 'Factoriser avec une parenthèse commune', '1 min 21']
     ],
     'thales-3e': [
-      ['rep', '1', '3e-306-thales-papillon-cotes-correspondants', 'Thalès : repérer les côtés dans un papillon', '1 min 16'],
-      ['eq', '2,3', '3e-306-equation-x-au-denominateur', 'Équations avec x au dénominateur', '1 min 21'],
-      ['par', '1', '3e-306-droites-paralleles-ou-pas', 'Ces droites sont-elles parallèles ?', '1 min 13']
+      ['rep', '1', '3e-306-thales-papillon-cotes-correspondants', 'Thalès : repérer les côtés dans un papillon', '1 min 11'],
+      ['eq', '2,3', '3e-306-equation-x-au-denominateur', 'Équations avec x au dénominateur', '1 min 05'],
+      ['par', '1', '3e-306-droites-paralleles-ou-pas', 'Ces droites sont-elles parallèles ?', '1 min 14']
     ],
     'puissances-3e': [
-      ['neg', '1', '3e-307-comprendre-exposant-negatif', 'Comprendre l’exposant négatif', '1 min 24']
+      ['neg', '1', '3e-307-comprendre-exposant-negatif', 'Comprendre l’exposant négatif', '1 min 10']
     ],
     'fonctions-lineaires': [
-      ['graph', '3', '3e-308-tracer-fonction-lineaire', 'Tracer une fonction linéaire', '1 min 06']
+      ['graph', '3', '3e-308-tracer-fonction-lineaire', 'Tracer une fonction linéaire', '51 s']
     ],
     'calcul-litteral-2': [
-      ['fac', '1', '3e-310-difference-de-deux-carres', 'Factoriser une différence de deux carrés', '1 min 21']
+      ['fac', '1', '3e-310-difference-de-deux-carres', 'Factoriser une différence de deux carrés', '1 min 13']
     ],
     'trigonometrie': [
-      ['def', '3', '3e-311-cosinus-sinus-ou-tangente', 'Cosinus, sinus ou tangente ?', '1 min 24'],
-      ['ang', '1', '3e-311-calculer-un-angle-calculatrice', 'Calculer un angle avec la calculatrice', '1 min 15']
+      ['def', '3', '3e-311-cosinus-sinus-ou-tangente', 'Cosinus, sinus ou tangente ?', '1 min 21'],
+      ['ang', '1', '3e-311-calculer-un-angle-calculatrice', 'Calculer un angle avec la calculatrice', '1 min 21']
     ],
     'equations-2': [
-      ['res', '1', '3e-312-equation-produit-nul', 'Résoudre une équation produit nul', '1 min 10'],
-      ['car', '2', '3e-312-equation-x-au-carre-deux-solutions', 'L’équation x² = 49 a deux solutions', '1 min 16']
+      ['res', '1', '3e-312-equation-produit-nul', 'Résoudre une équation produit nul', '1 min 12'],
+      ['car', '2', '3e-312-equation-x-au-carre-deux-solutions', 'L’équation x² = 49 a deux solutions', '1 min 13']
     ],
     'fonctions-affines': [
-      ['det', '2', '3e-313-formule-fonction-affine-deux-images', 'Trouver la formule d’une fonction affine', '1 min 13'],
-      ['graph', '2', '3e-313-lire-a-et-b-sur-une-droite', 'Lire a et b sur une droite', '1 min 09']
+      ['det', '2', '3e-313-formule-fonction-affine-deux-images', 'Trouver la formule d’une fonction affine', '1 min 15'],
+      ['graph', '2', '3e-313-lire-a-et-b-sur-une-droite', 'Lire a et b sur une droite', '1 min 28']
     ],
     'relatifs': [
-      ['sub', '*', '4e-401-soustraire-un-relatif-jetons', 'Soustraire, c’est ajouter l’opposé', '1 min 23']
+      ['sub', '*', '4e-401-soustraire-un-relatif-jetons', 'Soustraire, c’est ajouter l’opposé', '1 min 06']
     ],
     'arithmetique-4e': [
-      ['u', '1', '4e-403-diviseurs-methode-du-u', 'Trouver tous les diviseurs avec le U', '1 min 10']
+      ['u', '1', '4e-403-diviseurs-methode-du-u', 'Trouver tous les diviseurs avec le U', '56 s']
     ],
     'pythagore': [
-      ['side', '1', '4e-404-pythagore-cote-de-l-angle-droit', 'Pythagore : calculer un côté de l’angle droit', '1 min 10']
+      ['side', '1', '4e-404-pythagore-cote-de-l-angle-droit', 'Pythagore : calculer un côté de l’angle droit', '1 min 07']
     ],
     'proportionnalite': [
-      ['q4', '1,2,3', '4e-405-quatrieme-proportionnelle-trois-methodes', 'Une quatrième proportionnelle, trois méthodes', '1 min 11']
+      ['q4', '1,2,3', '4e-405-quatrieme-proportionnelle-trois-methodes', 'Une quatrième proportionnelle, trois méthodes', '1 min 20']
     ],
     'fractions-1': [
-      ['add', '3', '4e-406-additionner-fractions-denominateurs-differents', 'Additionner deux fractions de dénominateurs différents', '1 min 22']
+      ['add', '3', '4e-406-additionner-fractions-denominateurs-differents', 'Additionner deux fractions de dénominateurs différents', '1 min 11']
     ],
     'pythagore-2': [
-      ['preuve', '3', '4e-407-triangle-rectangle-ou-non', 'Ce triangle est-il rectangle ?', '1 min 32']
+      ['preuve', '3', '4e-407-triangle-rectangle-ou-non', 'Ce triangle est-il rectangle ?', '1 min 33']
     ],
     'calcul-litteral-4e': [
-      ['dev', '1', '4e-408-developper-aire-rectangle', 'Développer avec l’aire d’un rectangle', '1 min 06'],
-      ['red', '2', '4e-408-pourquoi-3x-plus-2-pas-5x', 'Pourquoi 3x + 2 n’est pas égal à 5x', '1 min'],
-      ['prg', '4', '4e-408-prouver-programme-de-calcul', 'Prouver avec un programme de calcul', '1 min 17']
+      ['dev', '1', '4e-408-developper-aire-rectangle', 'Développer avec l’aire d’un rectangle', '1 min 06'],
+      ['red', '2', '4e-408-pourquoi-3x-plus-2-pas-5x', 'Pourquoi 3x + 2 n’est pas égal à 5x', '1 min 13'],
+      ['prg', '4', '4e-408-prouver-programme-de-calcul', 'Prouver avec un programme de calcul', '1 min 47']
     ],
     'pourcentages': [
-      ['var', '1', '4e-409-baisser-de-20-pour-cent', 'Baisser de 20 %, c’est multiplier par 0,8', '1 min 11']
+      ['var', '1', '4e-409-baisser-de-20-pour-cent', 'Baisser de 20 %, c’est multiplier par 0,8', '1 min 27']
     ],
     'fractions-2': [
-      ['div', '1', '4e-410-diviser-par-une-fraction', 'Diviser par une fraction', '1 min 25']
+      ['div', '1', '4e-410-diviser-par-une-fraction', 'Diviser par une fraction', '1 min 20']
     ],
     'thales-4e': [
-      ['rep', '2', '4e-411-thales-ecrire-les-rapports', 'Thalès : écrire les trois rapports', '1 min 09'],
-      ['mor', '1', '4e-411-thales-piege-du-morceau', 'Thalès : le piège du morceau de côté', '1 min 11']
+      ['rep', '2', '4e-411-thales-ecrire-les-rapports', 'Thalès : écrire les trois rapports', '1 min 13'],
+      ['mor', '1', '4e-411-thales-piege-du-morceau', 'Thalès : le piège du morceau de côté', '1 min 05']
     ],
     'equations-4e': [
-      ['deu', '1', '4e-412-equation-x-dans-les-deux-membres', 'Équation avec x dans les deux membres', '1 min 11'],
-      ['met', '2', '4e-412-mettre-un-probleme-en-equation', 'Mettre un problème en équation', '1 min 06']
+      ['deu', '1', '4e-412-equation-x-dans-les-deux-membres', 'Équation avec x dans les deux membres', '1 min 10'],
+      ['met', '2', '4e-412-mettre-un-probleme-en-equation', 'Mettre un problème en équation', '1 min 01']
     ],
     'mediane': [
-      ['eff', '2', '4e-413-mediane-avec-des-effectifs', 'Trouver une médiane avec des effectifs', '1 min 16']
+      ['eff', '2', '4e-413-mediane-avec-des-effectifs', 'Trouver une médiane avec des effectifs', '1 min 23']
     ],
     'puissances-4e': [
-      ['sci', '2,3', '4e-414-ecriture-scientifique', 'L’écriture scientifique d’un nombre', '1 min 15']
+      ['sci', '2,3', '4e-414-ecriture-scientifique', 'L’écriture scientifique d’un nombre', '1 min 19']
     ],
     'vitesse-debit': [
-      ['unites', '2', '4e-415-kmh-vers-ms', 'Passer des km/h aux m/s', '1 min 13']
+      ['unites', '2', '4e-415-kmh-vers-ms', 'Passer des km/h aux m/s', '1 min 13']
     ],
     'nombres-entiers-decimaux': [
-      ['chiffres', '1', '6e-601-chiffre-ou-nombre-de-dizaines', 'Chiffre des dizaines ou nombre de dizaines ?', '1 min 18']
+      ['chiffres', '1', '6e-601-chiffre-ou-nombre-de-dizaines', 'Chiffre des dizaines ou nombre de dizaines ?', '1 min 08']
     ],
     'elements-geometrie': [
-      ['mediatrice', '3', '6e-602-mediatrice-au-compas', 'Tracer une médiatrice au compas', '1 min 07']
+      ['mediatrice', '3', '6e-602-mediatrice-au-compas', 'Tracer une médiatrice au compas', '59 s']
     ],
     'comparer-decimaux': [
-      ['comparer', '1', '6e-603-comparer-deux-decimaux', 'Pourquoi 4,13 est plus petit que 4,8', '1 min 06']
+      ['comparer', '1', '6e-603-comparer-deux-decimaux', 'Pourquoi 4,13 est plus petit que 4,8', '1 min']
     ],
     'additions-soustractions-multiplications': [
-      ['poser', '2', '6e-605-soustraction-avec-retenues', 'Poser une soustraction avec des retenues', '1 min 12'],
-      ['mult', '3', '6e-605-placer-la-virgule-dans-un-produit', 'Placer la virgule dans un produit', '1 min 19']
+      ['poser', '2', '6e-605-soustraction-avec-retenues', 'Poser une soustraction avec des retenues', '57 s'],
+      ['mult', '3', '6e-605-placer-la-virgule-dans-un-produit', 'Placer la virgule dans un produit', '1 min 06']
     ],
     'symetrie-axiale': [
-      ['qua', '2', '6e-606-symetrique-axe-diagonale', 'Symétrique quand l’axe est en diagonale', '1 min 06']
+      ['qua', '2', '6e-606-symetrique-axe-diagonale', 'Symétrique quand l’axe est en diagonale', '59 s']
     ],
     'divisions-partages': [
-      ['pose', '1', '6e-607-poser-division-euclidienne', 'Poser une division euclidienne', '1 min 27'],
-      ['dec', '2', '6e-607-division-decimale', 'Continuer une division après la virgule', '1 min 18']
+      ['pose', '1', '6e-607-poser-division-euclidienne', 'Poser une division euclidienne', '1 min 07'],
+      ['dec', '2', '6e-607-division-decimale', 'Continuer une division après la virgule', '56 s']
     ],
     'triangles-6e': [
-      ['lon', '1', '6e-608-trois-longueurs-un-triangle', 'Trois longueurs donnent-elles un triangle ?', '1 min 23']
+      ['lon', '1', '6e-608-trois-longueurs-un-triangle', 'Trois longueurs donnent-elles un triangle ?', '1 min 20']
     ],
     'fractions-quotient': [
-      ['quot', '1', '6e-609-fraction-quotient-partage', 'Partager 3 gâteaux entre 4 enfants', '1 min 09'],
-      ['axe', '2', '6e-609-placer-fraction-demi-droite', 'Placer une fraction sur une demi-droite graduée', '1 min 10']
+      ['quot', '1', '6e-609-fraction-quotient-partage', 'Partager 3 gâteaux entre 4 enfants', '52 s'],
+      ['axe', '2', '6e-609-placer-fraction-demi-droite', 'Placer une fraction sur une demi-droite graduée', '55 s']
     ],
     'comparer-fractions': [
-      ['ega', '1', '6e-610-fractions-egales-bande', 'Des fractions égales avec une bande', '1 min 10']
+      ['ega', '1', '6e-610-fractions-egales-bande', 'Des fractions égales avec une bande', '1 min 01']
     ],
     'perimetres-6e': [
-      ['cer', '1', '6e-611-d-ou-vient-pi', 'D’où vient le nombre π ?', '1 min 20']
+      ['cer', '1', '6e-611-d-ou-vient-pi', 'D’où vient le nombre π ?', '1 min 06']
     ],
     'fractions-calculs': [
-      ['diff', '4', '6e-612-additionner-fractions-barres', 'Additionner deux fractions avec des barres', '1 min 19'],
-      ['tout', '1,2', '6e-612-retrouver-le-tout', 'Retrouver le tout à partir d’une fraction', '59 s']
+      ['diff', '4', '6e-612-additionner-fractions-barres', 'Additionner deux fractions avec des barres', '1 min 13'],
+      ['tout', '1,2', '6e-612-retrouver-le-tout', 'Retrouver le tout à partir d’une fraction', '48 s']
     ],
     'proportionnalite-6e': [
-      ['unite', '1', '6e-613-passer-par-l-unite', 'Passer par l’unité', '58 s']
+      ['unite', '1', '6e-613-passer-par-l-unite', 'Passer par l’unité', '55 s']
     ],
     'cubes-volumes': [
-      ['vue', '2', '6e-614-trois-vues-d-un-assemblage', 'Dessiner les trois vues d’un assemblage', '1 min 19'],
-      ['pat', '1', '6e-614-patron-du-cube-ou-pas', 'Ce patron donne-t-il un cube ?', '1 min 12']
+      ['vue', '2', '6e-614-trois-vues-d-un-assemblage', 'Dessiner les trois vues d’un assemblage', '1 min 03'],
+      ['pat', '1', '6e-614-patron-du-cube-ou-pas', 'Ce patron donne-t-il un cube ?', '51 s']
     ]
   };
   const app = decodeURIComponent(location.pathname.split('/').pop()).replace(/\.html$/, '');
@@ -155,7 +155,7 @@
     const fig = document.createElement('figure');
     fig.className = 'film';
     fig.innerHTML = `<video controls playsinline preload="none" poster="videos/${nom}.jpg" src="videos/${nom}.mp4"></video>
-      <figcaption><b class="absent">Le film n’est pas disponible. Regarde l’exemple ci-dessous.</b><span class="present"><b></b> (${duree}, avec sous-titres). <span class="credit">Voix de synthèse de M. Boyer.</span> <span class="conseil">Sur un téléphone, mets le film en plein écran et tourne l’appareil pour lire les textes.</span></span></figcaption>`;
+      <figcaption><b class="absent">Le film n’est pas disponible. Regarde l’exemple ci-dessous.</b><span class="present"><b></b> (${duree}, avec sous-titres). <span class="credit">Voix de M. Boyer.</span> <span class="conseil">Sur un téléphone, mets le film en plein écran et tourne l’appareil pour lire les textes.</span></span></figcaption>`;
     fig.querySelector('.present b').textContent = 'Film : ' + titre;
     const video = fig.querySelector('video');
     video.setAttribute('aria-label', 'Film : ' + titre);

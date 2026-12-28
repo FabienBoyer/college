@@ -562,7 +562,7 @@ const cadre = (titre, s) => `<div class="retenir"><b>${titre}</b>${s}</div>`;
 const attention = s => `<p class="attention"><b>Attention.</b> ${s}</p>`;
 /* Rien n'est téléchargé avant que l'élève lance le film. */
 const film = (nom, titre, duree) => `<figure class="film"><video controls playsinline preload="none" poster="videos/${nom}.jpg" src="videos/${nom}.mp4" aria-label="Film du cours"></video>
-  <figcaption><b class="absent">Le film n’est pas disponible. Suis les étapes écrites ci-dessous.</b><b>Film : ${titre}</b> (${duree}, avec sous-titres). <span class="credit">Voix de synthèse de M. Boyer.</span><span class="conseil">Sur un téléphone, mets le film en plein écran et tourne l’appareil pour lire les textes.</span></figcaption></figure>`;
+  <figcaption><b class="absent">Le film n’est pas disponible. Suis les étapes écrites ci-dessous.</b><b>Film : ${titre}</b> (${duree}, avec sous-titres). <span class="credit">Voix de M. Boyer.</span><span class="conseil">Sur un téléphone, mets le film en plein écran et tourne l’appareil pour lire les textes.</span></figcaption></figure>`;
 document.addEventListener('error', e => { if (e.target.matches?.('.film video')) e.target.closest('.film').classList.add('indisponible'); }, true);
 const liste = t => `<ol>${t.map(l => `<li>${l}</li>`).join('')}</ol>`;
 const puces = t => `<ul>${t.map(l => `<li>${l}</li>`).join('')}</ul>`;
@@ -581,7 +581,7 @@ const PARTIES = [
     cours: () => cadre('Propriété', `<p>${P180}</p>`) +
       cadre('Je constate', '<p>Je découpe un triangle dans une feuille et je plie ses trois coins pour les amener au même point $H$ du plus grand côté. Les trois angles forment un angle plat.</p>') +
       cadre('Rappel du chapitre 6', '<p>Un rectangle a deux axes de symétrie : les médiatrices de ses côtés. La symétrie axiale conserve les mesures des angles.</p>') +
-      film('somme-angles-triangle', 'pourquoi la somme des angles d’un triangle est égale à $180$°', '1\u00a0min\u00a050') +
+      film('somme-angles-triangle', 'pourquoi la somme des angles d’un triangle est égale à $180$°', '1\u00a0min\u00a027') +
       cadre('Je démontre avec la symétrie axiale', '<p>Je suis les quatre étapes. Les angles de même couleur ont la même mesure.</p>') +
       `<div class="figures etapes">${['$[BC]$ est le plus grand côté. La perpendiculaire à $(BC)$ qui passe par $A$ coupe $[BC]$ en $H$. Je trace les rectangles $AHBE$ et $AHCF$.',
         `La médiatrice de $[BH]$ est un axe de symétrie du rectangle $AHBE$. L’angle ${ang('ABH')} a pour symétrique l’angle ${ang('EHB')}.`,
