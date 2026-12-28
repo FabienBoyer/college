@@ -198,6 +198,7 @@ th{background:#f4f6fb}
 <main id="app"><noscript>Active JavaScript pour ouvrir les exercices.</noscript></main>
 <footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer>
 </div>
+<script src="sachets.js"></script>
 <script>
 (() => {
 'use strict';
@@ -891,7 +892,7 @@ function champ(t, nom) {
   el.append(i);
   return { el, lire: () => i.value, remettre: v => i.value = v || '', fermer: () => { i.disabled = true; } };
 }
-function afficherExercice(zone, o) {
+function afficherExercice(zone, o, sachets) {
   const { mode, page, niveau } = vue, partie = PARTIES.find(p => p.id === page);
   zone.append(dom('div', 'enonce', mode === 'seul' && o.enonceSeul || o.enonce));
   const suite = (texte, action, cls) => { const b = bouton(texte, action, cls); zone.append(b); return b; };
@@ -911,6 +912,7 @@ function afficherExercice(zone, o) {
   };
 
   if (mode === 'seul') {
+    window.SACHETS?.compteur(sachets);
     zone.append(dom('p', 'etat', 'Rédige sur ton cahier, puis écris tes résultats ici.'));
     const bloc = o.seul.map((t, i) => {
       const e = dom('div', 'etape', `<div class="demande">${t.q}</div>`), c = champ(t, 'Réponse ' + (i + 1)), f = dom('div', 'retour-eleve');
@@ -931,6 +933,8 @@ function afficherExercice(zone, o) {
       }
       if (essais === 2 || bloc.every(b => b.etat === 'juste')) {
         suivi.exercice(page, essais === 1 && bloc.every(b => b.etat === 'juste'));
+        window.SACHETS?.exercice(page, niveau, bloc.every(b => b.etat === 'juste'));
+        zone.append(sachets);
         valider.remove(); fin();
       }
     });
@@ -991,10 +995,10 @@ function pagePartie(main, p) {
     main.append(d, dom('div', '', cadre('À retenir', p.retenir)));
   }
   main.append(barre(p.niveaux.map((n, i) => [i + 1, `${i + 1}. ${n}`]), vue.niveau, v => { vue.niveau = v; afficher(); }));
-  const zone = dom('div', 'carte exercice');
-  main.append(zone);
+  const sachets = dom('div'), zone = dom('div', 'carte exercice');
+  main.append(sachets, zone);
   if (vue.mode === 'exemple') window.FILMS?.placer(zone, p.id, vue.niveau);
-  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'));
+  afficherExercice(zone, tirer(p, vue.niveau, vue.mode === 'exemple'), sachets);
 }
 
 function pageCours(main) {
@@ -1059,6 +1063,7 @@ function pageSommaire(main) {
   const carte = (rang, titre, desc, etat, id) => { const c = dom('section', 'carte', `<h2>${rang}. ${titre}</h2><p>${desc}</p><p class="etat">${etat}</p>`); c.append(bouton('Commencer', () => aller(id))); g.append(c); };
   for (const p of PARTIES) carte(p.rang, p.titre, p.desc, suivi.etat(p.id), p.id);
   carte(RANG_DS, 'D.S. blanc', 'Deux sujets différents de 50 minutes, sans calculatrice, avec leur correction rédigée.', 'Rédige sur une feuille, comme en classe.', 'ds');
+  window.SACHETS?.compteur(main, true);
   main.append(g, carteSuivi());
 }
 
@@ -1072,6 +1077,7 @@ function afficher() {
 for (const [id, t] of [['home', 'Sommaire'], ['cours', 'Cours'], ...PARTIES.map(p => [p.id, `${p.rang}. ${p.onglet}`]), ['ds', `${RANG_DS}. D.S. blanc`]]) {
   const b = bouton(t, () => aller(id), ''); b.dataset.page = id; $('nav').append(b);
 }
+window.SACHETS?.chapitre('fractions-calculs', PARTIES.map(p => [p.id, p.niveaux.length]));
 afficher();
 })();
 </script>

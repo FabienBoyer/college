@@ -220,7 +220,8 @@ table.tab td.nm{text-align:left}
 <div id="cours-axe"></div>
 <div class="retenir"><b>Méthode pour trouver le pas</b><ol><li>On calcule la différence entre deux nombres écrits sous la demi-droite.</li><li>On la partage par le nombre d’intervalles qui les séparent.</li></ol></div>
 <div class="seyes"><h4>Exemple · 5,1 et 11,9 séparés par 4 intervalles</h4><p>11,9 − 5,1 = 6,8</p><p>6,8 ÷ 4 = 1,7</p><p>Le pas est 1,7. Les graduations sont 5,1 ; 6,8 ; 8,5 ; 10,2 ; 11,9.</p></div></section>
-</template><script>(() => {
+</template><script src="sachets.js"></script>
+<script>(() => {
 'use strict';
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]];}return b;};
@@ -486,9 +487,9 @@ function renderExercise(parent,ex){
  if(alone)parent.append(dom('p','small','Fais le travail sur ton cahier, puis saisis seulement ta réponse.'));
  parent.append(dom('div','exo-head',ex.head));if(ex.table&&!alone)parent.append(dom('div','',ex.table));const box=dom('div','steps');parent.append(box);
  const tasks=alone?ex.tasks.filter(t=>!t.guide):ex.tasks;
- let step=0,allFirst=true;
+ let step=0,allFirst=true,toutJuste=true;const sachets=dom('div','');if(alone){parent.before(sachets);window.SACHETS?.compteur(sachets);}
  function next(){
-  if(step>=tasks.length){if(alone)SUIVI.done(VIEW.page,allFirst);parent.append(dom('div','seyes','<h4>Correction rédigée</h4>'+ex.correction));parent.append(button('Nouvel exercice',render));return;}
+  if(step>=tasks.length){if(alone){SUIVI.done(VIEW.page,allFirst);window.SACHETS?.exercice(VIEW.page,VIEW.lv[VIEW.page]+1,toutJuste);parent.append(sachets);}parent.append(dom('div','seyes','<h4>Correction rédigée</h4>'+ex.correction));parent.append(button('Nouvel exercice',render));return;}
   const t=tasks[step++],q=alone&&t.qAlone?t.qAlone:t.q;const single=tasks.length===1;const row=dom('div','step',(single?'':`<div class="step-n">Étape ${step} sur ${tasks.length}</div>`)+`<div class="step-q">${q}</div>`);box.append(row);
   if(VIEW.mode==='exemple'){row.classList.add('done');row.append(dom('div','model-a',answer(t)),dom('div','model-e',t.corr));row.append(button(step<tasks.length?'Étape suivante':'Voir la rédaction',()=>{row.querySelector('button').remove();next();}));return;}
   if(VIEW.mode==='aide'&&t.hint)row.append(dom('p','small aide','<b>Aide :</b> '+t.hint));
@@ -498,7 +499,7 @@ function renderExercise(parent,ex){
    if(!input.value.trim()){feedback.className='fb warn';feedback.textContent='Donne une réponse avant de valider.';return;}
    const ok=correct(input.value,t);tries++;if(!ok)allFirst=false;
    if(!ok&&tries<2){feedback.className='fb warn';feedback.textContent=VIEW.mode==='aide'&&t.hint?'Ce n’est pas encore juste. Relis l’aide, puis fais un deuxième essai.':'Ce n’est pas encore juste. Vérifie ton travail, puis fais un deuxième essai.';input.classList.add('bad');return;}
-   input.classList.remove('bad');input.disabled=true;valid.disabled=true;row.classList.add(ok?'done':'missed');feedback.className='fb '+(ok?'ok':'ko');feedback.innerHTML=`<b>${ok?'C’est juste.':'La bonne réponse est '+answer(t)+'.'}</b> ${t.corr}`;row.append(button('Continuer',()=>{row.querySelectorAll('button').forEach(b=>b.remove());next();}));
+   if(!ok)toutJuste=false;input.classList.remove('bad');input.disabled=true;valid.disabled=true;row.classList.add(ok?'done':'missed');feedback.className='fb '+(ok?'ok':'ko');feedback.innerHTML=`<b>${ok?'C’est juste.':'La bonne réponse est '+answer(t)+'.'}</b> ${t.corr}`;row.append(button('Continuer',()=>{row.querySelectorAll('button').forEach(b=>b.remove());next();}));
   });input.addEventListener('keydown',e=>{if(e.key==='Enter')valid.click();});area.append(input,valid);
  }
  next();
@@ -605,13 +606,13 @@ function render(){
  const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Comparer des nombres décimaux</span>'),dom('div','card',$('#course-source').innerHTML));return;}
  if(VIEW.page==='ds'){renderDS();return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Pour comparer deux nombres décimaux, on compare d’abord les parties entières, puis les chiffres des dixièmes, des centièmes… jusqu’à trouver deux chiffres différents.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>6. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Pour comparer deux nombres décimaux, on compare d’abord les parties entières, puis les chiffres des dixièmes, des centièmes… jusqu’à trouver deux chiffres différents.'));window.SACHETS?.compteur(main,true);const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>6. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const part=$('#course-source').content.querySelector(`[data-mod="${VIEW.page}"]`);if(part){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>');det.append(part.cloneNode(true));main.append(det);}main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
  const panel=dom('div','card');main.append(panel);if(VIEW.mode==='exemple')window.FILMS?.placer(panel,VIEW.page,VIEW.lv[VIEW.page]+1);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));
 }
-document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));window.SACHETS?.chapitre('comparer-decimaux',Object.entries(MODULES).map(([k,m])=>[k,m.types.length]));render();
 })();
 </script><script>
 /* Charte : dans le texte courant, la lettre x (seule ou après un chiffre : 3x, x²),

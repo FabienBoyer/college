@@ -18,6 +18,7 @@
 window.SACHETS = (() => {
   "use strict";
   const CLE = "album-maths-6e-exos", POUR_UN_SACHET = 5, ALBUM = "apps/album-maths.html";
+  // L'ordre des chapitres ne doit pas changer : la sauvegarde de l'album les désigne par leur rang.
   const LEGENDAIRES = {
     "nombres-entiers-decimaux": "m-zero", "elements-geometrie": "m-euclide", "comparer-decimaux": "m-harriot",
     "angles-rapporteur": "mme-hypatie", "additions-soustractions-multiplications": "m-gauss", "symetrie-axiale": "mme-noether",
@@ -51,10 +52,13 @@ window.SACHETS = (() => {
     .sachets[hidden]{display:none}.sachets p{margin:.2em 0}.sachets .pas{display:inline-flex;gap:6px;vertical-align:middle;margin-left:.5em}
     .sachets .pas i{width:16px;height:16px;border-radius:50%;border:2px solid #a87a2a;background:#fff;box-sizing:border-box}.sachets .pas i.on{background:#c98a1b}
     .sachets a{display:inline-flex;align-items:center;min-height:44px;margin:.3em 0 .1em;padding:.3em 1em;border-radius:8px;background:#6b4312;color:#fff;font-weight:700;text-decoration:none}
+    .sachets a.simple{display:inline;min-height:0;margin:0;padding:0;background:none;color:#1d3a8a;text-decoration:underline}
     .sachets a:focus-visible{outline:3px solid #1d3a8a;outline-offset:2px}
     @media print{.sachets{display:none!important}}`;
   document.head.append(style);
 
+  // aucun album sur cet ordinateur : l'élève doit d'abord reprendre le sien, s'il en a un
+  function vierge() { try { return !localStorage.getItem(CLE) && !localStorage.getItem("album-maths-6e"); } catch { return false; } }
   const lien = t => `<p><a href="album-maths.html" target="album-maths">${t}</a></p>`;
   function dessiner(b, message = b.message || "") {
     b.message = message; // gardé si l'album ramasse le sachet pendant ce temps dans un autre onglet
@@ -62,6 +66,7 @@ window.SACHETS = (() => {
     if (!actif) return;
     const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
     b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}<span class="pas" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</span></p>`
+      + (b.resume && vierge() ? `<p><b>Tu as déjà commencé un album ?</b> <a class="simple" href="album-maths.html#reprendre" target="album-maths">Reprends ta sauvegarde</a> avant de faire des exercices.</p>` : "")
       + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner trois cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>` : "")
       + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
   }

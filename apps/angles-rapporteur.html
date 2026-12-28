@@ -208,7 +208,8 @@ table.tab.nat td{vertical-align:middle}table.tab.nat td:last-child{text-align:le
 .permis-cert .pc-name{font:inherit;font-size:1.2rem;text-align:center;border:none;border-bottom:2px solid var(--ink);width:90%;background:transparent}
 .ptab td,.ptab th{text-align:left}.credit-p{margin-top:1em}
 @media print{body.print-permis main>*:not(.card),body.print-permis .card>*:not(.permis-cert){display:none!important}body.print-permis .permis-cert{display:block!important;margin:2cm auto}}
-</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button><button type="button" data-page="permis">Permis rapporteur</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script>
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button><button type="button" data-page="permis">Permis rapporteur</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script src="sachets.js"></script>
+<script>
 (() => {
 "use strict";
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -948,9 +949,9 @@ function renderExercise(parent,ex){
  if(alone)parent.append(dom('p','small','Fais le travail sur ton cahier, puis saisis seulement ta réponse.'));
  parent.append(dom('div','exo-head',ex.head));const box=dom('div','steps');parent.append(box);
  const tasks=alone?ex.tasks.filter(t=>!t.guide):ex.tasks;
- let step=0,allFirst=true;
+ let step=0,allFirst=true,toutJuste=true;const sachets=dom('div','');if(alone){parent.before(sachets);window.SACHETS?.compteur(sachets);}
  function next(){
-  if(step>=tasks.length){if(alone)SUIVI.done(VIEW.page,allFirst);parent.append(dom('div','seyes','<h4>Correction rédigée</h4>'+ex.correction));parent.append(button('Nouvel exercice',render));return;}
+  if(step>=tasks.length){if(alone){SUIVI.done(VIEW.page,allFirst);window.SACHETS?.exercice(VIEW.page,VIEW.lv[VIEW.page]+1,toutJuste);parent.append(sachets);}parent.append(dom('div','seyes','<h4>Correction rédigée</h4>'+ex.correction));parent.append(button('Nouvel exercice',render));return;}
   const t=tasks[step++],q=t.q;const single=tasks.length===1;const row=dom('div','step',(single?'':`<div class="step-n">Étape ${step} sur ${tasks.length}</div>`)+`<div class="step-q">${q}</div>`);box.append(row);
   if(VIEW.mode==='exemple'){row.classList.add('done');row.append(dom('div','model-a',answer(t)),dom('div','model-e',t.corr));row.append(button(step<tasks.length?'Étape suivante':'Voir la rédaction',()=>{row.querySelector('button').remove();next();}));return;}
   if(VIEW.mode==='aide'&&t.hint)row.append(dom('p','small aide','<b>Aide :</b> '+t.hint));
@@ -961,7 +962,7 @@ function renderExercise(parent,ex){
    const ok=correct(input.value,t);tries++;if(!ok)allFirst=false;
    if(!ok&&tries<2){feedback.className='fb warn';feedback.textContent=VIEW.mode==='aide'&&t.hint?'Ce n’est pas encore juste. Relis l’aide, puis fais un deuxième essai.':'Ce n’est pas encore juste. Vérifie ton travail, puis fais un deuxième essai.';input.classList.add('bad');return;}
    if(input.mark)input.mark(t.a);
-   input.classList.remove('bad');input.disabled=true;valid.disabled=true;row.classList.add(ok?'done':'missed');feedback.className='fb '+(ok?'ok':'ko');feedback.innerHTML=`<b>${ok?'C’est juste.':'La bonne réponse est '+answer(t)+'.'}</b> ${t.corr}`;row.append(button('Continuer',()=>{row.querySelectorAll('button').forEach(b=>b.remove());next();}));
+   if(!ok)toutJuste=false;input.classList.remove('bad');input.disabled=true;valid.disabled=true;row.classList.add(ok?'done':'missed');feedback.className='fb '+(ok?'ok':'ko');feedback.innerHTML=`<b>${ok?'C’est juste.':'La bonne réponse est '+answer(t)+'.'}</b> ${t.corr}`;row.append(button('Continuer',()=>{row.querySelectorAll('button').forEach(b=>b.remove());next();}));
   });input.addEventListener('keydown',e=>{if(e.key==='Enter')valid.click();});area.append(...withUnit(t,input),valid);
  }
  next();
@@ -975,13 +976,13 @@ function render(){
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Angles et rapporteur</span>'),dom('div','card',Object.values(COURS).join('')));return;}
  if(VIEW.page==='ds'){renderDS();return;}
  if(VIEW.page==='permis'){renderPermis(main);return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);const pc=dom('section','card','<h2>Permis rapporteur</h2><p>Mesure 10 angles et trace 10 angles avec un rapporteur que tu déplaces et que tu fais tourner. Avec au moins 8 bonnes réponses dans chaque partie, tu obtiens ton permis.</p>');pc.append(dom('p','suivi-st',(permisGet()&&permisGet().ok)?'Permis obtenu':'Pas encore obtenu'),button('Commencer',()=>go('permis')));grid.append(pc);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));window.SACHETS?.compteur(main,true);const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);const pc=dom('section','card','<h2>Permis rapporteur</h2><p>Mesure 10 angles et trace 10 angles avec un rapporteur que tu déplaces et que tu fais tourner. Avec au moins 8 bonnes réponses dans chaque partie, tu obtiens ton permis.</p>');pc.append(dom('p','suivi-st',(permisGet()&&permisGet().ok)?'Permis obtenu':'Pas encore obtenu'),button('Commencer',()=>go('permis')));grid.append(pc);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));const ab=animBlock(VIEW.page);if(ab)main.append(ab);}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
  const panel=dom('div','card');main.append(panel);renderExercise(panel,mod.types[VIEW.lv[VIEW.page]][1](VIEW.mode==='exemple'));if(VIEW.page==='rapporteur')main.append(ficheBlock());
 }
-document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));render();
+document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));window.SACHETS?.chapitre('angles-rapporteur',Object.entries(MODULES).map(([k,m])=>[k,m.types.length]));render();
 })();
 </script><script>
 /* Charte : les noms de points et les notations de géométrie ([AB], (AB), [AB), AB, (d), (d₁)…)
