@@ -35,3 +35,18 @@
 .en-cours label{font-weight:700}
 .en-cours select{flex:0 1 420px;min-width:0;max-width:100%;min-height:44px;padding:.3em .6em;font:inherit;color:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
 .en-cours.modifie{background:#fff4d6}
+
+.comptes{margin-top:26px}
+.comptes h2{margin:0 0 .4em;font-size:1.25rem}
+.comptes .creer{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;margin:0 0 14px}
+.comptes .creer label{font-weight:700}
+.comptes .creer input{display:block;width:170px;min-height:44px;margin-top:4px;padding:.4em .7em;font:inherit;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+.comptes details{border-top:1px solid var(--border)}
+.comptes summary{min-height:44px;padding:.6em 0;font-weight:700;cursor:pointer}
+.comptes .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.comptes table{width:100%;border-collapse:collapse;margin:0 0 16px}
+.comptes td{padding:4px 8px;border-top:1px solid #e8ecf4}
+.comptes .code{font:700 1.05rem ui-monospace,Consolas,monospace}
+.comptes .lien{min-height:44px;margin:0 14px 0 0;padding:0;font:inherit;color:#1d3a8a;text-decoration:underline;background:none;border:0;cursor:pointer}
+.comptes textarea{width:100%;box-sizing:border-box;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;border:2px solid #c9d3ee;border-radius:10px}
+.comptes[inert]{opacity:.6}

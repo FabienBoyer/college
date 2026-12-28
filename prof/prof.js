@@ -82,6 +82,7 @@
       ranger(r.refreshToken, $("rester").checked);
       $("passe").value = "";
       afficher();
+      window.COMPTES.afficher();
       dire("Connecté. Sur cet appareil, tu vois aussi les applications masquées.", "ok");
     } catch (e) { dire(expliquer(e), "erreur"); }
   });
@@ -235,13 +236,21 @@
     $("tableau").inert = false;
   });
 
+  /* ---------- Comptes de l'album (comptes.js) ---------- */
+  window.PROF = {
+    el, demander, passer, dire, expliquer,
+    uid: async () => (await compte("lookup", { idToken: await passer() })).users[0].localId,
+    fini: (e) => { if (!(e instanceof Refus && SESSION_FINIE.test(e.message))) return false; oublier(); dire(expliquer(e), "erreur"); return true; }
+  };
+
   /* ---------- Démarrage ---------- */
   (async () => {
+    if (!window.COMPTES) await new Promise((ok) => document.addEventListener("DOMContentLoaded", ok, { once: true })); // comptes.js vient après
     localStorage.removeItem("college-prof-jeton"); sessionStorage.removeItem("college-prof-jeton"); // ancienne connexion
     if (!SERVICE.cle || !SERVICE.base) { dire("La connexion n’est pas encore configurée.", "erreur"); return; }
     if (!localStorage.getItem(CLE_SESSION) && !sessionStorage.getItem(CLE_SESSION)) { oublier(); return; }
     dire("Connexion…");
-    try { await passer(); enLigne = await charger(); afficher(); dire(""); } catch (e) {
+    try { await passer(); enLigne = await charger(); afficher(); dire(""); window.COMPTES.afficher(); } catch (e) {
       if (e instanceof Refus) oublier(); else $("connexion").hidden = false;
       dire(expliquer(e), "erreur");
     }

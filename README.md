@@ -95,15 +95,16 @@ Les ouvertures passent avant `visibilite.json`, qui donne la liste des applicati
 utilisé si Firebase ne répond pas. Un appareil connecté voit aussi les applications masquées.
 Ne jamais écrire dans le dépôt l’adresse mail ni le mot de passe du professeur.
 
-Règles de la base (l’identifiant du compte remplace `UID`) :
+Règles de la base : la page `prof/` les affiche, prêtes à coller, tant qu’elles ne sont pas publiées. Elles sont écrites
+dans la fonction `regles` de `prof/comptes.js` ; après une modification, il faut les coller de nouveau dans la console Firebase.
 
-```json
-{ "rules": { "visibilite": {
-  ".read": true,
-  ".write": "auth != null && auth.uid === 'UID'",
-  "$app": { ".validate": "newData.isBoolean() || (newData.isString() && newData.val().length === 10)" }
-} } }
-```
+### Comptes de l’album (6e)
+
+- `prof/comptes.js` : création des comptes par classe, étiquettes et liste à imprimer, nouveau code, copie de la veille, suppression.
+- `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `sachets.js` le charge.
+- Dans la base, `acces/` contient les identifiants et les codes : seul le professeur peut les lire. `albums/` contient une fiche
+  par élève, rangée sous une clé calculée avec l’identifiant et le code. Ne pas changer ce calcul : les albums seraient perdus.
+- Ne jamais enregistrer de nom d’élève en ligne. À la fin de l’année, supprimer les classes dans `prof/`.
 
 Pour qu’une nouvelle application puisse être masquée :
 

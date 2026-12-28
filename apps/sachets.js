@@ -13,7 +13,7 @@
  *   SACHETS.exercice(partie, niveau, reussi)                   à la fin d'un exercice fait seul ;
  *     l'encadré est alors placé juste avant la correction, pour que l'élève le voie
  *
- * Tout reste dans le navigateur. Les sachets gagnés attendent dans la mémoire CLE : l'album les ramasse quand il s'ouvre.
+ * L'élève se connecte à son compte dans l'album (compte.js) : ses exercices sont alors enregistrés en ligne. Les sachets gagnés attendent dans la mémoire CLE : l'album les ramasse quand il s'ouvre.
  * Le compteur ne s'affiche que si l'album est ouvert aux élèves, ou si le professeur est connecté.
  */
 window.SACHETS = (() => {
@@ -30,6 +30,13 @@ window.SACHETS = (() => {
   };
   const UNIQUE = "m-euler"; // quand les 18 chapitres sont terminés
   let nom = "", niveaux = [], actif = false;
+  // compte de l'élève : chargé ici pour ne pas avoir à l'ajouter dans chaque application
+  if (!window.COMPTE && document.currentScript) {
+    const s = document.createElement("script"); s.src = new URL("compte.js", document.currentScript.src).href;
+    s.onload = () => { if (window.COMPTE) { COMPTE.suivre(() => rafraichir()); rafraichir(); } };
+    document.head.append(s);
+  }
+  const sansCompte = () => !!window.COMPTE && !COMPTE.qui() && !(window.MASQUE && MASQUE.prof);
   const boites = new Set();
 
   const jour = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
@@ -60,18 +67,20 @@ window.SACHETS = (() => {
     @media print{.sachets{display:none!important}}`;
   document.head.append(style);
 
-  // aucun album sur cet ordinateur : l'élève doit d'abord reprendre le sien, s'il en a un
-  function vierge() { try { return !localStorage.getItem(CLE) && !localStorage.getItem("album-maths-6e"); } catch { return false; } }
   const lien = t => `<p><a href="album-maths.html" target="album-maths">${t}</a></p>`;
   function dessiner(b, message = b.message || "") {
     b.message = message; // gardé si l'album ramasse le sachet pendant ce temps dans un autre onglet
     b.el.hidden = !actif;
     if (!actif) return;
+    if (sansCompte()) {
+      b.el.innerHTML = `<p><b>Connecte-toi pour gagner des cartes.</b> Ton identifiant et ton code sont sur ton étiquette. Sans compte, tes exercices ne donnent pas de sachet.</p><p><a href="album-maths.html#connexion" target="album-maths">Me connecter</a></p>`;
+      return;
+    }
     const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
     b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}</p><div class="barre" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</div>`
       + `<p><b>Sachet de la semaine :</b> ${e.w === lundi() ? "tu l’as gagné. Le prochain sera disponible lundi." : "réussis un exercice pour le gagner."}</p>`
-      + (b.resume && vierge() ? `<p><b>Tu as déjà commencé un album ?</b> <a class="simple" href="album-maths.html#reprendre" target="album-maths">Reprends ta sauvegarde</a> avant de faire des exercices.</p>` : "")
       + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>${e.d.includes(nom) ? "" : `<div class="barre fine" aria-hidden="true"><i style="width:${100 * n / (total || 1)}%"></i></div>`}` : "")
+      + (b.resume && window.COMPTE && COMPTE.qui() ? `<p>Compte : <b>${COMPTE.qui()}</b>. <a class="simple" href="album-maths.html#connexion" target="album-maths">Ce n’est pas toi ?</a></p>` : "")
       + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
   }
   function rafraichir(message) { for (const b of boites) if (b.el.isConnected) dessiner(b, message); else boites.delete(b); }
@@ -91,7 +100,7 @@ window.SACHETS = (() => {
     return el;
   }
   function exercice(partie, niveau, reussi) {
-    if (!actif) return;
+    if (!actif || sansCompte()) return;
     if (!reussi) return rafraichir("<p>Cet exercice ne compte pas, mais tu ne perds rien. Tu peux recommencer tout de suite avec d’autres nombres.</p>");
     const e = lire(), k = `${partie}-${niveau}`, dit = [];
     const nouveau = !e.f.includes(`${nom}/${k}`);
@@ -104,6 +113,7 @@ window.SACHETS = (() => {
       if (e.d.length === Object.keys(LEGENDAIRES).length) { e.l.push(UNIQUE); dit.push("<p><b>Tu as terminé tous les chapitres de 6e : tu gagnes aussi la carte unique !</b></p>"); }
     }
     if (!ecrire(e)) return rafraichir("<p>Ce navigateur n’enregistre rien : tes sachets ne peuvent pas être gardés.</p>");
+    window.COMPTE?.pousser();
     const attend = e.g + e.l.length;
     rafraichir(dit.length ? dit.join("") + lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""})`)
       : nouveau ? `<p>Bravo, cet exercice compte ! Encore ${POUR_UN_SACHET - e.n} pour gagner un sachet.</p>`
