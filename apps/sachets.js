@@ -2,7 +2,7 @@
  * SACHETS : le lien entre les exercices de 6e et l'album de cartes (album-maths.html).
  *
  * Règles : un exercice compte quand il est réussi dans « Je m'entraîne seul », au premier ou au deuxième essai.
- * Un même niveau d'une partie compte une fois par jour. Cinq exercices donnent un sachet de trois cartes.
+ * Un même niveau d'une partie compte une fois par jour. Cinq exercices donnent un sachet de cinq cartes.
  * Le compteur est commun à tous les chapitres de 6e et ne revient pas à zéro le soir.
  * Un chapitre dont tous les niveaux ont été réussis donne sa carte légendaire, une seule fois.
  *
@@ -67,7 +67,7 @@ window.SACHETS = (() => {
     const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
     b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}<span class="pas" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</span></p>`
       + (b.resume && vierge() ? `<p><b>Tu as déjà commencé un album ?</b> <a class="simple" href="album-maths.html#reprendre" target="album-maths">Reprends ta sauvegarde</a> avant de faire des exercices.</p>` : "")
-      + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner trois cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>` : "")
+      + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>` : "")
       + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
   }
   function rafraichir(message) { for (const b of boites) if (b.el.isConnected) dessiner(b, message); else boites.delete(b); }
@@ -92,7 +92,7 @@ window.SACHETS = (() => {
     const e = lire(), k = `${partie}-${niveau}`, dit = [];
     const nouveau = !e.f.includes(`${nom}/${k}`);
     if (!(e.r[nom] ||= []).includes(k)) e.r[nom].push(k);
-    if (nouveau) { e.f.push(`${nom}/${k}`); if (++e.n === POUR_UN_SACHET) { e.n = 0; e.g++; dit.push("<p><b>Tu as gagné un sachet de trois cartes !</b></p>"); } }
+    if (nouveau) { e.f.push(`${nom}/${k}`); if (++e.n === POUR_UN_SACHET) { e.n = 0; e.g++; dit.push("<p><b>Tu as gagné un sachet de cinq cartes !</b></p>"); } }
     if (reussis(e) === niveaux.length && !e.d.includes(nom)) {
       e.d.push(nom); e.l.push(LEGENDAIRES[nom]);
       dit.push("<p><b>Tu as réussi tous les niveaux du chapitre : tu gagnes une carte légendaire !</b></p>");
