@@ -2305,7 +2305,7 @@ function renderDS() {
       if (ok) { score++; note += ex.pts / ex.items.length; }
       box.insertAdjacentHTML('beforeend', ok ? '<span class="tag ok">Juste.</span>' : `<span class="tag shown">La bonne réponse est ${it.options ? String(it.a).replace(/\.$/, '') : m(it.a)}.</span>`);
     }));
-    document.querySelectorAll('.ds-corr').forEach(c => c.hidden = false);
+    document.querySelectorAll('.ds-corr').forEach((c, i) => { c.hidden = false; window.FILMS?.placer(c.querySelector('.corr-t').nextElementSibling, 'ds', sub + (i + 1)); });
     $('#dscheck').remove();
     $('#dsres').innerHTML = `<div class="fb info"><b>Note provisoire : ${dsNote(note, total)}</b> (${score} résultat${score > 1 ? 's' : ''} juste${score > 1 ? 's' : ''} sur ${k}). Cette note ne compte que tes résultats. Ta vraie note dépend aussi de ta rédaction : calculs ligne par ligne, développement complet et phrase de conclusion. Compare ta feuille avec la correction de chaque exercice.</div><div class="actions noprint"><button id="dsclear">Effacer mes réponses et recommencer</button></div>`;
     $('#dsclear').onclick = () => { clear(); render(); window.scrollTo(0, 0); };

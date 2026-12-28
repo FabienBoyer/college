@@ -1,6 +1,7 @@
 /* Films doublés des applications.
    Une ligne par film : partie, niveaux (« * » : tous), nom des fichiers dans videos/ (.mp4 et .jpg), titre, durée.
-   Le film s'affiche dans « Je regarde un exemple », juste avant l'exemple. Rien n'est téléchargé avant que l'élève le lance.
+   Le film s'affiche dans « Je regarde un exemple », juste avant l'exemple.
+   Partie « ds » : film de correction d'un exercice de D.S. blanc (niveau : sujet et numéro), affiché avec la correction. Rien n'est téléchargé avant que l'élève le lance.
    Si ce fichier ou un film manque, l'application marche normalement. */
 (() => {
   const FILMS = {
@@ -13,7 +14,19 @@
     'calcul-litteral-1': [
       ['3', 'v', '3e-305-double-distributivite-rectangle', 'La double distributivité avec un rectangle', '1 min 13'],
       ['4', 'v,o', '3e-305-factoriser-facteur-commun', 'Factoriser avec un facteur commun', '1 min 13'],
-      ['4', 'r', '3e-305-factoriser-parenthese-commune', 'Factoriser avec une parenthèse commune', '1 min 21']
+      ['4', 'r', '3e-305-factoriser-parenthese-commune', 'Factoriser avec une parenthèse commune', '1 min 21'],
+      ['ds', 'A1', '3e-305-ds-a1-reduire', 'Correction du sujet A, exercice 1 : réduire', '1 min 15'],
+      ['ds', 'A2', '3e-305-ds-a2-lettre', 'Correction du sujet A, exercice 2 : le sens de la lettre', '2 min 22'],
+      ['ds', 'A3', '3e-305-ds-a3-developper', 'Correction du sujet A, exercice 3 : développer', '2 min 16'],
+      ['ds', 'A4', '3e-305-ds-a4-factoriser', 'Correction du sujet A, exercice 4 : factoriser', '2 min 08'],
+      ['ds', 'A5', '3e-305-ds-a5-programme', 'Correction du sujet A, exercice 5 : un programme de calcul', '2 min 29'],
+      ['ds', 'A6', '3e-305-ds-a6-prouver', 'Correction du sujet A, exercice 6 : prouver', '1 min 41'],
+      ['ds', 'B1', '3e-305-ds-b1-reduire', 'Correction du sujet B, exercice 1 : réduire', '1 min 35'],
+      ['ds', 'B2', '3e-305-ds-b2-lettre', 'Correction du sujet B, exercice 2 : le sens de la lettre', '2 min 06'],
+      ['ds', 'B3', '3e-305-ds-b3-developper', 'Correction du sujet B, exercice 3 : développer', '2 min 08'],
+      ['ds', 'B4', '3e-305-ds-b4-factoriser', 'Correction du sujet B, exercice 4 : factoriser', '2 min 13'],
+      ['ds', 'B5', '3e-305-ds-b5-rectangle', 'Correction du sujet B, exercice 5 : un rectangle', '2 min 20'],
+      ['ds', 'B6', '3e-305-ds-b6-programmes', 'Correction du sujet B, exercice 6 : deux programmes de calcul', '2 min 21']
     ],
     'thales-3e': [
       ['rep', '1', '3e-306-thales-papillon-cotes-correspondants', 'Thalès : repérer les côtés dans un papillon', '1 min 11'],
