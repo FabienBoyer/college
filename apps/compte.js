@@ -124,8 +124,71 @@ window.COMPTE = (() => {
   addEventListener("online", veille);
   addEventListener("focus", () => { if (perime()) veille(); });
   const pret = veille();
+
+  /* ---------- Fenêtre de connexion : page des 6e et chapitres (l'album a la sienne) ---------- */
+  const SANS = "album-maths-6e-sans"; // l'élève a choisi de travailler sans compte, jusqu'à la fermeture de l'onglet
+  const sansChoisi = () => { try { return sessionStorage.getItem(SANS) === "1"; } catch { return false; } };
+  const choisitSans = oui => { try { if (oui) sessionStorage.setItem(SANS, "1"); else sessionStorage.removeItem(SANS); } catch { /* sans mémoire, la fenêtre reviendra */ } };
+  let dlg;
+  function fenetre(info = "") {
+    if (!dlg) {
+      const s = document.createElement("style");
+      s.textContent = `#compte-6e{width:min(440px,92vw);max-height:92vh;overflow:auto;box-sizing:border-box;padding:22px 24px;border:2px solid #1d3a8a;border-radius:14px;background:#fffefa;color:#1b2333;font:17px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+        #compte-6e::backdrop{background:#fbf8f1f2}
+        #compte-6e h2{margin:0 0 .3em;color:#1d3a8a;font:700 1.4rem/1.3 inherit;font-size:1.4rem;border:0}#compte-6e p{margin:0 0 12px}#compte-6e label{display:block;margin:0 0 4px;font-weight:700}
+        #compte-6e input[type=text]{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 12px;padding:.4em .7em;border:2px solid #c9d3ee;border-radius:10px;background:#fff;color:inherit;font:700 1.2rem/1.2 inherit;font-size:1.2rem}
+        #compte-6e .ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}#compte-6e .ck input{width:22px;height:22px;flex:none;margin:0}
+        #compte-6e button{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:.4em 1em;border:2px solid #1d3a8a;border-radius:10px;background:#1d3a8a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+        #compte-6e button.sans{background:none;color:#1d3a8a;border-color:#c9d3ee;font-weight:400}#compte-6e button:disabled{opacity:.6}
+        #compte-6e .ko,#compte-6e .ok{padding:8px 12px;border-radius:8px;background:#fbe3de;color:#7a1f14}#compte-6e .ok{background:#e1f1e6;color:#1d4a1a}#compte-6e [hidden]{display:none}
+        #compte-6e :focus-visible{outline:3px solid #2c4fb5;outline-offset:2px}`;
+      document.head.append(s);
+      dlg = document.createElement("dialog"); dlg.id = "compte-6e"; dlg.setAttribute("aria-labelledby", "compte-titre");
+      dlg.innerHTML = `<h2 id="compte-titre">Connecte-toi</h2><p class="ok" role="status" hidden></p><p>Ton identifiant et ton code sont sur ton étiquette. Tes exercices te feront gagner des cartes pour ton album.</p><p class="ko" role="alert" hidden></p>
+        <form><label for="compte-id">Identifiant</label><input type="text" id="compte-id" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="renard47" required>
+        <label for="compte-code">Code à 4 chiffres</label><input type="text" id="compte-code" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" title="Écris les 4 chiffres de ton code." required>
+        <label class="ck"><input type="checkbox"> Cet appareil est à moi : je reste connecté.</label><button>Me connecter</button></form>
+        <button type="button" class="sans">Continuer sans compte, donc sans gagner de cartes</button>`;
+      dlg.addEventListener("cancel", ev => ev.preventDefault()); // l'élève choisit : se connecter ou continuer sans compte
+      dlg.querySelector(".sans").addEventListener("click", () => { choisitSans(true); dlg.close(); previens(); });
+      dlg.querySelector("form").addEventListener("submit", async ev => {
+        ev.preventDefault();
+        const [id, code, garder] = dlg.querySelectorAll("input"), b = dlg.querySelector("form button"), ko = dlg.querySelector(".ko");
+        b.disabled = true; b.textContent = "Connexion…"; ko.hidden = true;
+        try { await connecter(id.value, code.value, garder.checked); choisitSans(false); dlg.close(); } catch (e) { ko.textContent = e.message; ko.hidden = false; code.value = ""; code.focus(); }
+        b.disabled = false; b.textContent = "Me connecter";
+      });
+      document.body.append(dlg);
+    }
+    const ok = dlg.querySelector(".ok"); ok.textContent = info; ok.hidden = !info; dlg.querySelector(".ko").hidden = true;
+    dlg.querySelector("form").reset();
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector("#compte-id").focus();
+  }
+  async function changer() {
+    const ok = await quitter();
+    choisitSans(false);
+    fenetre(ok ? "L’album précédent est enregistré et fermé." : "Internet ne répond pas. L’album précédent sera envoyé plus tard, depuis cet ordinateur.");
+  }
+  // à l'arrivée sur une page : demande la connexion, sauf au professeur et à l'élève qui a choisi de s'en passer
+  async function entree() {
+    await pret;
+    if (!compte() && !M.prof && !sansChoisi()) fenetre();
+  }
+  // bandeau de la page des 6e
+  function bandeau(parent) {
+    const p = document.createElement("div"); p.className = "compte-bandeau"; parent.prepend(p);
+    const bouton = (t, f, c = "button") => { const b = document.createElement("button"); b.type = "button"; b.className = c; b.textContent = t; b.addEventListener("click", f); return b; };
+    const peindre = () => {
+      const c = compte(), t = document.createElement("p"), a = document.createElement("a");
+      a.className = "button"; a.href = new URL("apps/album-maths.html", M.ROOT).href; a.textContent = "Ouvrir mon album";
+      t.textContent = c ? `Bonjour, ${c.id} !` : "Tu n’es pas connecté : tes exercices ne donnent pas de cartes.";
+      p.replaceChildren(t, ...(c ? [a, bouton("Me déconnecter", changer, "button clair")] : [bouton("Me connecter", () => fenetre())]));
+    };
+    suivis.add(peindre); peindre();
+  }
   return {
-    A, E, C, pret, cle, simple, connecter, quitter, pousser, jour,
+    A, E, C, pret, fenetre, changer, entree, bandeau, cle, simple, connecter, quitter, pousser, jour,
     qui: () => { const c = compte(); return c && !perime() ? c.id : ""; },
     envoye: () => { const c = compte(); return !c || !c.sale; },
     suivre: f => suivis.add(f)

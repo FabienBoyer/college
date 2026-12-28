@@ -33,7 +33,7 @@ window.SACHETS = (() => {
   // compte de l'élève : chargé ici pour ne pas avoir à l'ajouter dans chaque application
   if (!window.COMPTE && document.currentScript) {
     const s = document.createElement("script"); s.src = new URL("compte.js", document.currentScript.src).href;
-    s.onload = () => { if (window.COMPTE) { COMPTE.suivre(() => rafraichir()); rafraichir(); } };
+    s.onload = () => { if (window.COMPTE) { COMPTE.suivre(() => rafraichir()); rafraichir(); if (actif) COMPTE.entree(); } };
     document.head.append(s);
   }
   const sansCompte = () => !!window.COMPTE && !COMPTE.qui() && !(window.MASQUE && MASQUE.prof);
@@ -61,9 +61,9 @@ window.SACHETS = (() => {
     .sachets[hidden]{display:none}.sachets p{margin:.2em 0}.sachets .barre{display:flex;gap:4px;width:min(100%,420px);height:18px;box-sizing:border-box;margin:.3em 0 .5em;padding:3px;border:2px solid #a87a2a;border-radius:10px;background:#fff}
     .sachets .barre i{flex:1;border-radius:3px;background:#efe3c6}.sachets .barre i.on{background:#c98a1b}.sachets .barre i:first-child{border-radius:6px 3px 3px 6px}.sachets .barre i:last-child{border-radius:3px 6px 6px 3px}
     .sachets .barre.fine{height:14px;padding:2px;gap:0;overflow:hidden}.sachets .barre.fine i{border-radius:6px;background:#3f86c4;flex:none}
-    .sachets a{display:inline-flex;align-items:center;min-height:44px;margin:.3em 0 .1em;padding:.3em 1em;border-radius:8px;background:#6b4312;color:#fff;font-weight:700;text-decoration:none}
-    .sachets a.simple{display:inline;min-height:0;margin:0;padding:0;background:none;color:#1d3a8a;text-decoration:underline}
-    .sachets a:focus-visible{outline:3px solid #1d3a8a;outline-offset:2px}
+    .sachets a,.sachets button{border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin:.3em 0 .1em;padding:.3em 1em;border-radius:8px;background:#6b4312;color:#fff;font-weight:700;text-decoration:none}
+    .sachets a.simple,.sachets button.simple{font-weight:400;display:inline;min-height:0;margin:0;padding:0;background:none;color:#1d3a8a;text-decoration:underline}
+    .sachets a:focus-visible,.sachets button:focus-visible{outline:3px solid #1d3a8a;outline-offset:2px}
     @media print{.sachets{display:none!important}}`;
   document.head.append(style);
 
@@ -73,14 +73,14 @@ window.SACHETS = (() => {
     b.el.hidden = !actif;
     if (!actif) return;
     if (sansCompte()) {
-      b.el.innerHTML = `<p><b>Connecte-toi pour gagner des cartes.</b> Ton identifiant et ton code sont sur ton étiquette. Sans compte, tes exercices ne donnent pas de sachet.</p><p><a href="album-maths.html#connexion" target="album-maths">Me connecter</a></p>`;
+      b.el.innerHTML = `<p><b>Connecte-toi pour gagner des cartes.</b> Ton identifiant et ton code sont sur ton étiquette. Sans compte, tes exercices ne donnent pas de sachet.</p><p><button type="button" data-compte="oui">Me connecter</button></p>`;
       return;
     }
     const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
     b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}</p><div class="barre" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</div>`
       + `<p><b>Sachet de la semaine :</b> ${e.w === lundi() ? "tu l’as gagné. Le prochain sera disponible lundi." : "réussis un exercice pour le gagner."}</p>`
       + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>${e.d.includes(nom) ? "" : `<div class="barre fine" aria-hidden="true"><i style="width:${100 * n / (total || 1)}%"></i></div>`}` : "")
-      + (b.resume && window.COMPTE && COMPTE.qui() ? `<p>Compte : <b>${COMPTE.qui()}</b>. <a class="simple" href="album-maths.html#connexion" target="album-maths">Ce n’est pas toi ?</a></p>` : "")
+      + (b.resume && window.COMPTE && COMPTE.qui() ? `<p>Compte : <b>${COMPTE.qui()}</b>. <button type="button" class="simple" data-compte="non">Ce n’est pas toi ?</button></p>` : "")
       + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume ? lien("Voir mon album") : ""));
   }
   function rafraichir(message) { for (const b of boites) if (b.el.isConnected) dessiner(b, message); else boites.delete(b); }
@@ -89,13 +89,14 @@ window.SACHETS = (() => {
     nom = n; niveaux = parties.flatMap(([id, k]) => Array.from({ length: k }, (_, i) => `${id}-${i + 1}`));
     const M = window.MASQUE;
     if (!LEGENDAIRES[n]) return;
-    const allume = () => { actif = true; rafraichir(); };
+    const allume = () => { actif = true; rafraichir(); window.COMPTE?.entree(); };
     if (!M || M.prof || location.protocol === "file:") return allume();
     M.charger().then(etat => { const v = etat[ALBUM]; if (v === true || typeof v === "string" && v <= jour()) allume(); }).catch(() => { /* sans réponse, l'application marche sans les sachets */ });
   }
   function compteur(parent, resume = false) {
     const el = document.createElement("div"), b = { el, resume };
     el.className = "sachets"; el.setAttribute("aria-live", "polite"); el.hidden = true;
+    el.addEventListener("click", ev => { const c = ev.target.closest("[data-compte]"); if (c) (c.dataset.compte === "oui" ? COMPTE.fenetre : COMPTE.changer)(); });
     parent.append(el); boites.add(b); dessiner(b);
     return el;
   }

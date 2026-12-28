@@ -178,3 +178,8 @@ a:focus-visible,.class-card:focus-visible,button:focus-visible,input:focus-visib
 .mode-prof a{color:var(--ink)}
 .chap.masquee{border-style:dashed;border-color:#8b93a5}
 .badge-masquee{display:inline-block;padding:1px 8px;border-radius:999px;background:#5b6478;color:#fff;font-size:.78rem;font-weight:700;line-height:1.5;vertical-align:middle}
+
+/* Page des 6e : compte de l'album (apps/compte.js) */
+.compte-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 4px;padding:12px 16px;background:#fff8e3;border:1px solid #c79a45;border-radius:12px}
+.compte-bandeau p{flex:1 1 260px;margin:0;font-weight:700}
+.compte-bandeau .clair{background:none;color:var(--ink)}

@@ -270,6 +270,11 @@
     // masquée reste fermée, car elle vérifie elle-même si elle est ouverte.
     try { appliquerVisibilite(await window.MASQUE.charger()); } catch { /* voir ci-dessus */ }
     if (pageLevel) renderLevel(); else renderHome();
+    // Classe de 6e : l'élève se connecte en arrivant, dès que l'album de cartes est ouvert (apps/compte.js).
+    if (pageLevel === "6e" && window.COMPTE && items.some((i) => i.url === "apps/album-maths.html")) {
+      window.COMPTE.bandeau(document.querySelector("#applications"));
+      window.COMPTE.entree();
+    }
     showUpdateDate();
   })();
 })();

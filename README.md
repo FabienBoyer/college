@@ -102,6 +102,8 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
 
 - `prof/comptes.js` : création des comptes par classe, étiquettes et liste à imprimer, nouveau code, copie de la veille, suppression.
 - `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `sachets.js` le charge.
+  L’élève se connecte en arrivant sur la page `6e/`, ou sur un chapitre s’il y arrive directement. Il peut continuer sans compte.
+  La fenêtre n’apparaît que si l’album est ouvert ; elle ne s’ouvre pas toute seule pour le professeur.
 - Dans la base, `acces/` contient les identifiants et les codes : seul le professeur peut les lire. `albums/` contient une fiche
   par élève, rangée sous une clé calculée avec l’identifiant et le code. Ne pas changer ce calcul : les albums seraient perdus.
 - Ne jamais enregistrer de nom d’élève en ligne. À la fin de l’année, supprimer les classes dans `prof/`.
