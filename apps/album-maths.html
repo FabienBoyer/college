@@ -25,6 +25,8 @@ main{flex:1;width:100%;display:flex;align-items:center;justify-content:center;pa
 .couv svg{position:absolute;inset:0;width:100%;height:100%}
 .couv .t{position:absolute;left:14%;right:8%;top:14%;font:700 clamp(26px,5.6vh,44px)/1.12 var(--titre);letter-spacing:.03em;text-align:center}
 .couv .t small{display:block;font-size:.46em;letter-spacing:.14em;margin-bottom:.35em}
+.couv{container-type:inline-size}.couv .ec{position:absolute;left:15%;right:9%;top:35.5%;text-align:center;font:700 clamp(12px,4.3cqw,20px)/1.2 var(--titre);letter-spacing:.05em}
+.couv .ps{position:absolute;right:9.5%;bottom:7%;font:700 clamp(12px,3.7cqw,17px)/1.2 var(--titre);letter-spacing:.04em}
 .couv .b{position:absolute;left:14%;right:8%;bottom:10.5%;text-align:center;font:700 clamp(14px,2.2vh,18px)/1.3 var(--titre)}
 
 /* livre ouvert */
@@ -217,7 +219,6 @@ dialog::backdrop{background:#0b0705d9}
 .sous{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}.sous[hidden]{display:none}
 #sv.av::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#ffb02e}
 .sau{width:min(520px,92vw)}.sau .co{display:flex;flex-direction:column;gap:9px}.sau .co .bt{width:100%}.sau .ok{background:#e4f1dc;color:#1d4a1a;border-radius:8px;padding:9px 12px}.sau .ko{background:#fbe3de;color:#7a1f14;border-radius:8px;padding:9px 12px}
-#qui{flex:0 0 100%;margin:0;text-align:center;color:#ffe08a;font-size:16px}
 .sau form{text-align:left}.sau form label{display:block;margin:0 0 4px;font-weight:700}.sau form input:not([type=checkbox]){width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px;border:1px solid #8a6a3c;border-radius:8px;background:#fffdf6;color:#2b1c12;font:600 20px var(--sans);letter-spacing:.04em}
 .sau form label.ck{display:flex;gap:9px;align-items:center;font-weight:400;margin:0 0 14px}.sau form label.ck input{position:static;opacity:1;width:22px;height:22px;flex:none}
 .sau textarea{width:100%;box-sizing:border-box;margin:12px 0 9px;padding:9px;border:1px solid #8a6a3c;border-radius:8px;background:#fffdf6;color:#2b1c12;font:15px/1.4 monospace;word-break:break-all;resize:vertical}
@@ -246,18 +247,19 @@ dialog::backdrop{background:#0b0705d9}
 </head>
 <body>
 <script src="reglages-album.js"></script>
+<script>window.COLLEGE="Collège La Rochefoucauld"</script>
 <script src="compte.js"></script>
 <main>
  <button class="couv" id="couv" aria-label="Ouvrir mon album de maths">
   <svg viewBox="0 0 300 400" aria-hidden="true"><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a9"/><stop offset=".4" stop-color="#c8952f"/><stop offset=".55" stop-color="#f7dd8e"/><stop offset="1" stop-color="#8a5f14"/></linearGradient></defs>
   <g fill="none" stroke="url(#o)" stroke-width="1.6"><rect x="38" y="16" width="246" height="368" rx="3"/><rect x="44" y="22" width="234" height="356" rx="2" stroke-width=".8"/>
-  <path d="M44 62a40 40 0 0 0 40-40M44 72a50 50 0 0 0 50-50M278 62a40 40 0 0 1-40-40M278 72a50 50 0 0 1-50-50M44 338a40 40 0 0 1 40 40M44 328a50 50 0 0 1 50 50M278 338a40 40 0 0 0-40 40M278 328a50 50 0 0 0-50 50"/>
+  <path d="M44 62a40 40 0 0 0 40-40M44 72a50 50 0 0 0 50-50M278 62a40 40 0 0 1-40-40M278 72a50 50 0 0 1-50-50M44 338a40 40 0 0 1 40 40M44 328a50 50 0 0 1 50 50"/><path id="coin" d="M278 338a40 40 0 0 0-40 40M278 328a50 50 0 0 0-50 50"/>
   <g transform="translate(161 236)" stroke-width="1.8"><circle r="62"/><circle r="57" stroke-width=".7"/><path d="M0-57 49.4 28.5-49.4 28.5Z"/><rect x="-20.2" y="-20.2" width="40.4" height="40.4" transform="translate(0 0)" stroke-width="1.2"/><circle r="28.5" stroke-width="1.2"/><path d="M0-57V28.5M-49.4 28.5 24.7-14.2M49.4 28.5-24.7-14.2" stroke-width=".6"/></g></g></svg>
-  <span class="t or"><small>Mon album de</small>Maths</span><span class="b or" id="cb"></span>
+  <span class="t or"><small>Mon album de</small>Maths</span><span class="ec or" id="ec"></span><span class="b or" id="cb"></span><span class="ps or" id="ps"></span>
  </button>
  <div class="livre" id="livre" hidden><div class="sigs" id="sigs" role="group" aria-label="Façon de feuilleter l’album"></div><div class="pages" id="pages"></div></div>
 </main>
-<div class="sous" id="sous"><div id="avance" hidden></div><p id="qui" hidden></p><button class="bt" id="rp">Reprendre mon album</button><button class="bt" id="rj2">Règles du jeu</button></div>
+<div class="sous" id="sous"><div id="avance" hidden></div><button class="bt" id="rp">Reprendre mon album</button><button class="bt" id="rj2">Règles du jeu</button></div>
 <nav id="nav" hidden><button class="bt" id="prec">← Page précédente</button><button class="bt" id="somm">Sommaire</button><button class="bt" id="suiv">Page suivante →</button><button class="bt or2" id="bs" hidden></button><button class="bt" id="sv">Sauvegarder</button><button class="bt" id="rj">Règles du jeu</button></nav>
 <details class="essai" id="essai" hidden><summary>Essais du professeur</summary>
 <p>Donner à l’élève :</p><div class="g"><button data-d="s1">1 sachet</button><button data-d="s10">10 sachets</button><button data-d="ch">Un chapitre terminé</button><button data-d="pt">20 points</button></div>
@@ -487,7 +489,9 @@ const marque=()=>{try{localStorage.setItem(COPIE,corpsCode())}catch(e){}majS()};
 const bilan=(m,e)=>{const c=Object.keys(m.o).length,s=m.s+m.l.length,n=e.n||0;return `${c} carte${c>1?'s':''}, ${pl(m.pt,'point')}${s?`, ${pl(s,'sachet')} à ouvrir`:''}${n?` et ${pl(n,'exercice')} sur 5 pour le prochain sachet`:''}`};
 // barre des exercices et sachet de la semaine, sous la couverture (rien dans l'essai ni hors du site sans exercices)
 const lundi=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');d.setDate(d.getDate()-(d.getDay()+6)%7);return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-function majB(){const b=$('#avance'),e=lisExos(),n=Math.min(4,Math.max(0,e.n|0));b.hidden=ESSAI||location.protocol==='file:'||(!!CPT&&!CPT.qui()&&!(window.MASQUE&&MASQUE.prof));if(!b.hidden)b.innerHTML=`<p>Prochain sachet : ${pl(n,'exercice')} sur 5</p><div class="barre" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</div><p>Sachet de la semaine : ${e.w===lundi()?'déjà gagné, le prochain arrive lundi':'réussis un exercice pour le gagner'}</p>`}
+// nom du collège (window.COLLEGE, donné par le site) et pseudo de l'élève, sur la couverture
+function majCouv(){const q=CPT?CPT.qui():'';$('#ec').textContent=window.COLLEGE||'';$('#ps').textContent=q;$('#coin').style.display=q?'none':'';$('#cb').style.bottom=q?'13.5%':''}
+function majB(){majCouv();const b=$('#avance'),e=lisExos(),n=Math.min(4,Math.max(0,e.n|0));b.hidden=ESSAI||location.protocol==='file:'||(!!CPT&&!CPT.qui()&&!(window.MASQUE&&MASQUE.prof));if(!b.hidden)b.innerHTML=`<p>Prochain sachet : ${pl(n,'exercice')} sur 5</p><div class="barre" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</div><p>Sachet de la semaine : ${e.w===lundi()?'déjà gagné, le prochain arrive lundi':'réussis un exercice pour le gagner'}</p>`}
 function majS(){if(CPT)return majC();const b=$('#sv'),av=!vide()&&!copieFaite();b.classList.toggle('av',av);b.title=av?'Tes dernières cartes ne sont pas encore sauvegardées.':''}
 const fen=h=>{dlg.innerHTML=`<div class="mot sau">${h}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
 function fenSauve(dit=''){if(vide())return fen(`<h3>Sauvegarder mon album</h3><p>Ton album est encore vide. Gagne d’abord un sachet en faisant des exercices.</p><button class="bt" data-s="rep">Reprendre une sauvegarde</button> <button class="bt" data-x>Fermer</button>`);
@@ -510,7 +514,7 @@ $('#sv').onclick=()=>fenSauve();$('#rj').onclick=regles;$('#rp').onclick=()=>fen
 const veutReprendre=()=>{if(location.hash==='#reprendre'){history.replaceState(null,'',location.pathname+location.search);if(!sac.open)fenReprend()}};addEventListener('hashchange',veutReprendre);
 /* ---------- compte de l'élève ---------- */
 const sansCompte=()=>!!CPT&&!CPT.qui()&&!(window.MASQUE&&MASQUE.prof);
-function majC(){const q=CPT.qui(),s=$('#sv'),r=$('#rp');s.hidden=!q;s.textContent='Me déconnecter';s.classList.toggle('av',!!q&&!CPT.envoye());s.title=q&&!CPT.envoye()?'Tes dernières cartes ne sont pas encore envoyées.':'';r.textContent=q?'Me déconnecter':'Me connecter';const w=$('#qui');w.hidden=!q;w.textContent=q?`Compte : ${q}`:''}
+function majC(){const q=CPT.qui(),s=$('#sv'),r=$('#rp');s.hidden=!q;s.textContent='Me déconnecter';s.classList.toggle('av',!!q&&!CPT.envoye());s.title=q&&!CPT.envoye()?'Tes dernières cartes ne sont pas encore envoyées.':'';r.textContent=q?'Me déconnecter':'Me connecter';majCouv()}
 function fenCompte(err=''){const q=CPT.qui();if(q)return fen(`<h3>Compte ${q}</h3><p>${CPT.envoye()?'Ton album est enregistré.':'Tes dernières cartes ne sont pas encore envoyées. Elles partiront dès que possible.'}</p><div class="co"><button class="bt or2" data-s="dec">Me déconnecter</button><button class="bt" data-x>Fermer</button></div>`);
  fen(`<h3>Me connecter</h3><p>Ton identifiant et ton code sont sur ton étiquette.</p>${err?`<p class="ko" role="alert">${err}</p>`:''}<form id="fc"><label for="ci">Identifiant</label><input id="ci" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="renard47" required><label for="cc">Code à 4 chiffres</label><input id="cc" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required><label class="ck"><input type="checkbox" id="cg"> Cet appareil est à moi : je reste connecté.</label><div class="co"><button class="bt or2" id="cb2">Me connecter</button><button class="bt" type="button" data-x>Fermer</button></div></form>`);$('#ci').focus()}
 async function connecte(){const i=$('#ci').value,c=$('#cc').value,g=$('#cg').checked,b=$('#cb2');b.disabled=true;b.textContent='Connexion…';try{await CPT.connecter(i,c,g);relit();dlg.close();if(!ouvert)ouvre()}catch(e){fenCompte(e.message);$('#ci').value=i;$('#cg').checked=g}}
