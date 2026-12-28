@@ -18,7 +18,7 @@ main{flex:1;width:100%;display:flex;align-items:center;justify-content:center;pa
 [hidden]{display:none!important}
 
 /* couverture */
-.couv{position:relative;width:min(470px,90vw,60vh);aspect-ratio:3/4;border:0;padding:0;border-radius:6px 14px 14px 6px;background:var(--cuir) 0 0/330px;box-shadow:inset 0 0 70px #000b,inset 2px 2px 3px #ffffff24,inset -3px -3px 5px #000c,10px 12px 0 -4px #d9c9a6,11px 13px 0 -3px #8d7a55,20px 34px 50px #000d;transform-origin:left center;transition:transform .5s ease}
+.couv{position:relative;width:min(470px,90vw,51vh);aspect-ratio:3/4;border:0;padding:0;border-radius:6px 14px 14px 6px;background:var(--cuir) 0 0/330px;box-shadow:inset 0 0 70px #000b,inset 2px 2px 3px #ffffff24,inset -3px -3px 5px #000c,10px 12px 0 -4px #d9c9a6,11px 13px 0 -3px #8d7a55,20px 34px 50px #000d;transform-origin:left center;transition:transform .5s ease}
 .couv:hover{transform:rotateY(-9deg)}
 .couv.ouvre{transform:rotateY(-105deg);transition:transform .55s ease-in}
 .couv::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;background:linear-gradient(90deg,#0009,#fff1 45%,#000a 92%,transparent);border-radius:6px 0 0 6px}
@@ -210,6 +210,8 @@ dialog::backdrop{background:#0b0705d9}
 .car .et{display:block;min-height:48px;padding-top:9px;font-size:16px;line-height:1.25;text-align:center;opacity:0;transition:opacity .3s .35s}.car.vu .et{opacity:1}.car .et b{color:#ffe08a}
 .bt.or2{background:linear-gradient(175deg,#fbe9a9,#d3a23a 55%,#a87820);color:#2a1808;border-color:#6b4911}.bt.or2:hover{background:#f7dd8e}
 #nav,.sous{position:relative;z-index:1}
+#avance{flex:0 0 100%;color:#f3e7cf;font-size:16px;text-align:center}#avance p{margin:0}#avance .barre{display:flex;gap:4px;width:min(90%,360px);height:16px;box-sizing:border-box;margin:5px auto;padding:2px;border:2px solid #c8952f;border-radius:9px;background:#1b100a}
+#avance .barre i{flex:1;border-radius:3px;background:#4a3524}#avance .barre i.on{background:#f0c14b}
 @media(max-height:480px){.zone{height:310px}}
 @media(max-width:820px) and (orientation:portrait){.zone{height:min(700px,72vh)}.rang:not(.un){flex-wrap:wrap;align-content:center;gap:10px 2.4vw}.rang:not(.un) .car{width:min(29vw,calc((min(700px,72vh) - 130px)/2.76))}}
 .sous{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}.sous[hidden]{display:none}
@@ -251,7 +253,7 @@ dialog::backdrop{background:#0b0705d9}
  </button>
  <div class="livre" id="livre" hidden><div class="sigs" id="sigs" role="group" aria-label="Façon de feuilleter l’album"></div><div class="pages" id="pages"></div></div>
 </main>
-<div class="sous" id="sous"><button class="bt" id="rp">Reprendre mon album</button><button class="bt" id="rj2">Règles du jeu</button></div>
+<div class="sous" id="sous"><div id="avance" hidden></div><button class="bt" id="rp">Reprendre mon album</button><button class="bt" id="rj2">Règles du jeu</button></div>
 <nav id="nav" hidden><button class="bt" id="prec">← Page précédente</button><button class="bt" id="somm">Sommaire</button><button class="bt" id="suiv">Page suivante →</button><button class="bt or2" id="bs" hidden></button><button class="bt" id="sv">Sauvegarder</button><button class="bt" id="rj">Règles du jeu</button></nav>
 <details class="essai" id="essai" hidden><summary>Essais du professeur</summary>
 <p>Donner à l’élève :</p><div class="g"><button data-d="s1">1 sachet</button><button data-d="s10">10 sachets</button><button data-d="ch">Un chapitre terminé</button><button data-d="pt">20 points</button></div>
@@ -325,7 +327,7 @@ function cote(v,d){
  const p=v-1,I=idx(p),k=Math.ceil(I.length/2),l=d?I.slice(k):I.slice(0,k),e=eu(p),c=l.length>8?5:l.length>6?4:3,pg=pgs()[p],ph=pg.d&&!d?`<p class="intro">${pg.d}</p>`:'';
  return `<section class="page ${d?'d':'g'}"><div class="tete">${d?(e===I.length?'<span class="sceau">Page complète</span>':'')+`<span class="compte">${e} / ${I.length} carte${I.length>1?'s':''}</span>`:`<h2>${pg.t}</h2>`}</div>${ph}<div class="cartes${pg.d?' ai':''}" style="--c:${Math.max(c,3)}">${l.map(slot).join('')}</div></section>`}
 const DEB=()=>mode==='th'?-1:0;
-function dessine(){majS();$('#sous').hidden=ouvert;const NP=pgs().length;$('#pages').dataset.v=vue===DEB()?'debut':vue===NP?'fin':'';document.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#pages').innerHTML=cote(vue,0)+cote(vue,1);{const z=$('.cad');if(z&&petit()&&mode==='ge'){const x=vue?(q=>q.reduce((m,o)=>m+o[1],0)/q.length)(pgs()[vue-1].pts):880;z.scrollLeft=.8*x-z.clientWidth/2}}$('#prec').textContent=vue!==DEB()?'← Page précédente':'Fermer l’album';$('#suiv').disabled=vue===NP;const ns=nbS();$('#cb').innerHTML=pl(tot(),'carte')+` sur ${N}`+(ns?`<br>${ns} sachet${ns>1?'s':''} à ouvrir`:'');$('#bs').hidden=!ns;$('#bs').textContent=ns>1?`Ouvrir un sachet (${ns})`:'Ouvrir un sachet'}
+function dessine(){majS();$('#sous').hidden=ouvert;majB();const NP=pgs().length;$('#pages').dataset.v=vue===DEB()?'debut':vue===NP?'fin':'';document.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#pages').innerHTML=cote(vue,0)+cote(vue,1);{const z=$('.cad');if(z&&petit()&&mode==='ge'){const x=vue?(q=>q.reduce((m,o)=>m+o[1],0)/q.length)(pgs()[vue-1].pts):880;z.scrollLeft=.8*x-z.clientWidth/2}}$('#prec').textContent=vue!==DEB()?'← Page précédente':'Fermer l’album';$('#suiv').disabled=vue===NP;const ns=nbS();$('#cb').innerHTML=pl(tot(),'carte')+` sur ${N}`+(ns?`<br>${ns} sachet${ns>1?'s':''} à ouvrir`:'');$('#bs').hidden=!ns;$('#bs').textContent=ns>1?`Ouvrir un sachet (${ns})`:'Ouvrir un sachet'}
 let tourne=false;
 const ORD=Object.keys(MODES);
 function va(v,m=mode){if(v<(m==='th'?-1:0)){ferme();return}if(tourne||v>MODES[m].pages.length||(v===vue&&m===mode))return;const av=m===mode?v>vue:ORD.indexOf(m)>ORD.indexOf(mode),vieux=[cote(vue,0),cote(vue,1)];mode=m;
@@ -447,11 +449,11 @@ function ramasse(){if(ESSAI)return;let e;try{e=JSON.parse(localStorage.getItem(E
  const g=Number.isInteger(e.g)&&e.g>0?e.g:0,l=Array.isArray(e.l)?e.l:[];if(!g&&!l.length)return;
  et.s+=g;et.l.push(...l);plein();e.g=0;e.l=[];try{localStorage.setItem(CLE,JSON.stringify(et));localStorage.setItem(EXOS,JSON.stringify(e))}catch(x){return}dessine()}
 // l'album ouvert dans un autre onglet a changé : on reprend sa dernière version
-addEventListener('storage',e=>{if(ESSAI||sac.open)return;if(e.key===CLE&&e.newValue){try{et=JSON.parse(e.newValue)}catch(x){}plein();dessine()}else if(e.key===EXOS)ramasse()});
+addEventListener('storage',e=>{if(ESSAI||sac.open)return;if(e.key===CLE&&e.newValue){try{et=JSON.parse(e.newValue)}catch(x){}plein();dessine()}else if(e.key===EXOS){ramasse();majB()}});
 addEventListener('focus',()=>{if(!sac.open)ramasse()});sac.addEventListener('close',ramasse);
 /* ---------- sauvegarde ----------
    Le code commence par ALBUM1. et ses champs sont séparés par des points :
-   date . classe . sachets . points . depuis l'épique . depuis la mathématicienne . légendaires à ouvrir . cartes . compteur . jour . exercices du jour . niveaux réussis . chapitres terminés . contrôle
+   date . classe . sachets . points . depuis l'épique . depuis la mathématicienne . légendaires à ouvrir . cartes . compteur . jour . exercices du jour . niveaux réussis . chapitres terminés . semaine du dernier sachet offert . contrôle
    Une carte est écrite en 4 caractères calculés à partir de son identifiant : ajouter des cartes à l'album ne gêne pas les anciennes sauvegardes.
    Un chapitre est désigné par son rang dans CHAP : ne jamais changer cet ordre (le même que dans apps/sachets.js). */
 const CHAP=['nombres-entiers-decimaux','elements-geometrie','comparer-decimaux','angles-rapporteur','additions-soustractions-multiplications','symetrie-axiale','divisions-partages','triangles-6e','fractions-quotient','comparer-fractions','perimetres-6e','fractions-calculs','proportionnalite-6e','cubes-volumes','pourcentages-6e','aires-6e','representation-donnees','probabilites-6e'];
@@ -464,19 +466,22 @@ const serre=m=>Object.entries(m).filter(([c,l])=>CHAP.includes(c)&&l.length).map
 const etends=t=>{const m={};for(const b of t.split('-')){const c=CHAP[+b.slice(0,2)-1];if(!c)continue;m[c]=b.slice(2).split('_').flatMap(x=>{const q=/^([a-z]+)(\d+)$/.exec(x);return q?[...q[2]].map(n=>q[1]+'-'+n):[]})}return m};
 const parJour=l=>{const m={};for(const x of Array.isArray(l)?l:[]){const [c,k]=String(x).split('/');(m[c]=m[c]||[]).push(k||'')}return m};
 function corpsCode(){const e=lisExos(),g={};for(const [d,q] of Object.entries(et.o))(g[q]=g[q]||[]).push(sig(d));
- return [et.cl?sig(et.cl):'',et.s,et.pt,et.ne,et.nf,et.l.map(sig).join(''),Object.entries(g).map(([q,l])=>q+'-'+l.sort().join('')).join('_'),e.n||0,String(e.j||'').replace(/-/g,''),serre(parJour(e.f)),serre(e.r&&typeof e.r==='object'?e.r:{}),(Array.isArray(e.d)?e.d:[]).filter(c=>CHAP.includes(c)).map(rang2).join('')].join('.')}
+ return [et.cl?sig(et.cl):'',et.s,et.pt,et.ne,et.nf,et.l.map(sig).join(''),Object.entries(g).map(([q,l])=>q+'-'+l.sort().join('')).join('_'),e.n||0,String(e.j||'').replace(/-/g,''),serre(parJour(e.f)),serre(e.r&&typeof e.r==='object'?e.r:{}),(Array.isArray(e.d)?e.d:[]).filter(c=>CHAP.includes(c)).map(rang2).join(''),String(e.w||'').replace(/-/g,'')].join('.')}
 function faisCode(){ramasse();const d=new Date(),z=n=>String(n).padStart(2,'0'),t=`ALBUM1.${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}${z(d.getHours())}${z(d.getMinutes())}.${corpsCode()}`;return `${t}.${sig(t)}`}
 function lisCode(txt){const i=String(txt).lastIndexOf('ALBUM1.');if(i<0)return null;const t=String(txt).slice(i).replace(/\s/g,''),k=t.lastIndexOf('.'),f=t.slice(0,k).split('.');
- if(f.length!==14||sig(t.slice(0,k))!==t.slice(k+1))return null;
- const [,da,cl,s,pt,ne,nf,l,o,n,j,jr,r,d]=f,q=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(da),par=new Map(TOUTES.map(c=>[sig(c.id),c.id])),bouts=x=>x.match(/.{4}/g)||[],m={o:{},s:+s,pt:+pt,ne:+ne,nf:+nf,l:bouts(l).map(x=>par.get(x)).filter(Boolean)};if(!q)return null;
+ if(f.length!==14&&f.length!==15||sig(t.slice(0,k))!==t.slice(k+1))return null;
+ const [,da,cl,s,pt,ne,nf,l,o,n,j,jr,r,d,w='']=f,q=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(da),par=new Map(TOUTES.map(c=>[sig(c.id),c.id])),bouts=x=>x.match(/.{4}/g)||[],m={o:{},s:+s,pt:+pt,ne:+ne,nf:+nf,l:bouts(l).map(x=>par.get(x)).filter(Boolean)};if(!q)return null;
  for(const g of o?o.split('_'):[]){const [nb,x]=g.split('-');for(const y of bouts(x||''))if(par.has(y))m.o[par.get(y)]=+nb}
  const c=RG.classes.find(c=>sig(c.id)===cl);if(c)m.cl=c.id;
- const ex={n:+n,j:j.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'),f:Object.entries(etends(jr)).flatMap(([c,l])=>l.map(x=>c+'/'+x)),r:etends(r),d:(d.match(/../g)||[]).map(x=>CHAP[+x-1]).filter(Boolean),g:0,l:[]};
+ const ex={n:+n,j:j.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'),f:Object.entries(etends(jr)).flatMap(([c,l])=>l.map(x=>c+'/'+x)),r:etends(r),d:(d.match(/../g)||[]).map(x=>CHAP[+x-1]).filter(Boolean),w:w.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'),g:0,l:[]};
  return {m,ex,date:`${q[3]}/${q[2]}/${q[1]} à ${+q[4]} h ${q[5]}`}}
 const vide=()=>!Object.keys(et.o).length&&!et.s&&!et.l.length&&!et.pt&&!((lisExos().f||[]).length||lisExos().n||Object.keys(lisExos().r||{}).length);
 const copieFaite=()=>{try{return localStorage.getItem(COPIE)===corpsCode()}catch(e){return false}};
 const marque=()=>{try{localStorage.setItem(COPIE,corpsCode())}catch(e){}majS()};
 const bilan=(m,e)=>{const c=Object.keys(m.o).length,s=m.s+m.l.length,n=e.n||0;return `${c} carte${c>1?'s':''}, ${pl(m.pt,'point')}${s?`, ${pl(s,'sachet')} à ouvrir`:''}${n?` et ${pl(n,'exercice')} sur 5 pour le prochain sachet`:''}`};
+// barre des exercices et sachet de la semaine, sous la couverture (rien dans l'essai ni hors du site sans exercices)
+const lundi=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');d.setDate(d.getDate()-(d.getDay()+6)%7);return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+function majB(){const b=$('#avance'),e=lisExos(),n=Math.min(4,Math.max(0,e.n|0));b.hidden=ESSAI||location.protocol==='file:';if(!b.hidden)b.innerHTML=`<p>Prochain sachet : ${pl(n,'exercice')} sur 5</p><div class="barre" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</div><p>Sachet de la semaine : ${e.w===lundi()?'déjà gagné, le prochain arrive lundi':'réussis un exercice pour le gagner'}</p>`}
 function majS(){const b=$('#sv'),av=!vide()&&!copieFaite();b.classList.toggle('av',av);b.title=av?'Tes dernières cartes ne sont pas encore sauvegardées.':''}
 const fen=h=>{dlg.innerHTML=`<div class="mot sau">${h}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
 function fenSauve(dit=''){if(vide())return fen(`<h3>Sauvegarder mon album</h3><p>Ton album est encore vide. Gagne d’abord un sachet en faisant des exercices.</p><button class="bt" data-s="rep">Reprendre une sauvegarde</button> <button class="bt" data-x>Fermer</button>`);
@@ -492,7 +497,7 @@ function fichier(){const c=faisCode(),j=new Date(),z=n=>String(n).padStart(2,'0'
 async function copie(){const c=faisCode();let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
  if(ok){marque();return fenSauve('Le code est copié. Colle-le dans un document ou dans un message, puis enregistre-le.')}
  fen(`<h3>Copie ton code</h3><p>Sélectionne tout le code, copie-le, puis colle-le dans un document.</p><textarea id="colle" rows="5" readonly aria-label="Mon code">${c}</textarea><div class="co"><button class="bt or2" data-s="fait">C’est copié</button><button class="bt" data-x>Fermer</button></div>`);$('#colle').select()}
-function regles(){fen(`<h3>Comment gagner des cartes ?</h3><ol><li>Choisis un chapitre et va dans «&nbsp;Je m’entraîne seul&nbsp;».</li><li>Quand tu réussis cinq exercices, tu gagnes un sachet de cinq cartes.</li><li>Tu as droit à deux essais. Si tu corriges ton erreur, l’exercice compte&nbsp;!</li><li>Un même niveau compte une seule fois par jour. Essaie donc plusieurs niveaux.</li><li>Tu peux donner tes cartes en double contre des points, puis acheter une carte qui te manque.</li><li>Quand tu réussis tous les niveaux d’un chapitre, tu gagnes une carte légendaire.</li><li>N’oublie pas de sauvegarder ton album avant de quitter l’ordinateur.</li></ol><button class="bt" data-x>Fermer</button>`)}
+function regles(){fen(`<h3>Comment gagner des cartes ?</h3><ol><li>Choisis un chapitre et va dans «&nbsp;Je m’entraîne seul&nbsp;».</li><li>Quand tu réussis cinq exercices, tu gagnes un sachet de cinq cartes.</li><li>Chaque semaine, ton premier exercice réussi te donne un sachet en plus.</li><li>Tu as droit à deux essais. Si tu corriges ton erreur, l’exercice compte&nbsp;!</li><li>Un même niveau compte une seule fois par jour. Essaie donc plusieurs niveaux.</li><li>Tu peux donner tes cartes en double contre des points, puis acheter une carte qui te manque.</li><li>Quand tu réussis tous les niveaux d’un chapitre, tu gagnes une carte légendaire.</li><li>N’oublie pas de sauvegarder ton album avant de quitter l’ordinateur.</li></ol><button class="bt" data-x>Fermer</button>`)}
 dlg.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;({fic:fichier,cop:copie,rep:()=>fenReprend(),lib:fenLibere,ret:()=>fenSauve(),eff:libere,col:()=>propose($('#colle').value),oui:reprend,fait:()=>{marque();fenSauve('Ton album est sauvegardé.')}})[b.dataset.s]()});
 dlg.addEventListener('change',e=>{const f=e.target.matches('input[type=file]')&&e.target.files[0];if(!f)return;if(f.size>2e5)return propose('');const r=new FileReader();r.onload=()=>propose(r.result);r.onerror=()=>propose('');r.readAsText(f)});
 $('#sv').onclick=()=>fenSauve();$('#rj').onclick=regles;$('#rp').onclick=()=>fenReprend();$('#rj2').onclick=regles;
