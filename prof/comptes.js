@@ -85,7 +85,11 @@ window.COMPTES = (() => {
 
   /* ---------- Affichage ---------- */
   function titre(texte) {
-    boite.replaceChildren(el("h2", "", "Comptes de l’album de cartes"), el("p", "", texte));
+    const liens = el("div", "actions");
+    for (const [t, u] of [["Essayer l’album", "apps/album-maths.html#prof"], ["Choisir les cartes et voir les vidéos", "album/professeur.html"]]) {
+      const a = el("a", "button ghost", t); a.href = new URL(u, window.MASQUE.ROOT).href; a.target = "_blank"; a.rel = "noopener"; liens.append(a);
+    }
+    boite.replaceChildren(el("h2", "", "Album de cartes"), liens, el("h3", "", "Comptes des élèves"), el("p", "", texte));
   }
   function dessiner() {
     const ouvertes = new Set([...boite.querySelectorAll("details[open]")].map(d => d.dataset.id));

@@ -50,3 +50,4 @@
 .comptes .lien{min-height:44px;margin:0 14px 0 0;padding:0;font:inherit;color:#1d3a8a;text-decoration:underline;background:none;border:0;cursor:pointer}
 .comptes textarea{width:100%;box-sizing:border-box;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;border:2px solid #c9d3ee;border-radius:10px}
 .comptes[inert]{opacity:.6}
+.comptes h3{margin:.6em 0 .3em;font-size:1.1rem}
