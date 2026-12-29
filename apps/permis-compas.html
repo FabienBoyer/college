@@ -1,0 +1,557 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Permis compas · Mathématiques 6e</title>
+<script src="../masque.js" data-app="ouverte"></script>
+<link rel="stylesheet" href="../fonts/polices.css"><style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#2f7a45; --margin:#a9d3b5;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text); background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible", "STIX Two Text", "Segoe UI", system-ui, sans-serif;
+}
+.m,.frac,.ang,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.m{font-size:1.08em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700;letter-spacing:.2px}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);
+  padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em;color:var(--text)}
+.home .card{display:flex;flex-direction:column}.home .card>button,.home .card>.btn{margin-top:auto;align-self:flex-start}.home .card p.suivi-st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted,#5b6478)}.home .card p.suivi-st+button,.home .card p.suivi-st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.consigne{margin:.2em 0 .6em}
+.question{margin:.6em 0;font-weight:700;color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:6px auto 4px}
+
+body{padding:0 0 20px}header{padding-top:15px}header h1{font-size:1.75rem}header p{margin:4px 0}
+nav{margin-top:12px}nav button:last-child{margin-left:auto}button{touch-action:manipulation}
+button:hover:not(:disabled){filter:brightness(.94)}button:focus-visible,svg:focus-visible{outline:3px solid #d4811c;outline-offset:3px}
+main{padding-top:10px}.retenir{font-size:16px;margin-bottom:12px}.card{padding:15px 20px 19px 32px}
+#plan{display:block;width:100%;height:auto;max-height:62vh;border:1px solid #d6ddec;border-radius:10px;touch-action:none;user-select:none;background:white}
+#plan text{user-select:none;pointer-events:none}#plan [data-move]{cursor:grab}#plan.active *{cursor:crosshair!important}
+.row,.band{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.band{justify-content:space-between;margin:0 0 9px;color:var(--ink)}.band strong{flex:1}
+.row button,.band button,summary{font:inherit;font-size:.94rem;border-radius:7px;background:white;color:var(--ink);border:1.5px solid #9cadcf;padding:6px 11px;cursor:pointer}
+.row button.on,.row button.primary,.band button.on{background:var(--ink);color:white;border-color:var(--ink)}
+.row button:disabled{opacity:.5;cursor:default}.row button.go{background:#266e42;color:white;border-color:#266e42;font-weight:bold}
+#action{border-top:1px solid var(--line);padding-top:9px}.note,footer{font-size:.92rem;color:var(--muted)}
+#hint{color:var(--ink);padding:7px 0 0;font-size:1rem}
+.msg{margin-top:10px;padding:10px 12px;border-radius:7px;background:var(--warnbg);color:var(--warn)}
+.ok{background:var(--okbg);color:var(--ok)}.ko{color:var(--ko);background:var(--kobg)}
+footer{text-align:center;padding:1em}.levels button,.subtabs button{padding:.35em .78em}
+#panel:fullscreen{overflow:auto;background:var(--paper)}#panel:fullscreen #plan{max-height:70vh}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}.back-home:hover{background:#eef2fb}.back-home:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ang{position:relative;display:inline-block;padding:0 .04em;font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.08em;line-height:1.15}
+.ang::before{content:"";position:absolute;left:4%;right:4%;top:-.2em;height:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* Certificat : le même que celui du permis rapporteur */
+.permis-cert{border:6px double var(--red);border-radius:14px;padding:1.4em;text-align:center;background:#fff;margin:.6em 0;max-width:560px}
+.permis-cert .pc-t{font-size:2rem;font-weight:700;color:var(--red);margin:0}.permis-cert .pc-s{color:var(--muted);margin:.2em 0 1em}
+.permis-cert .pc-name{font:inherit;font-size:1.2rem;text-align:center;border:none;border-bottom:2px solid var(--ink);width:90%;background:transparent}
+.permis-cert{margin:.9em auto}.msg.fb-permis{margin:0 0 12px}
+@media print{body.print-permis{background:none}body.print-permis header,body.print-permis footer,body.print-permis #top,body.print-permis #travail,body.print-permis #panel>*:not(.permis-cert){display:none!important}body.print-permis .card{border:none;box-shadow:none}body.print-permis .card::before{display:none}body.print-permis .permis-cert{display:block!important;margin:2cm auto}}
+@media(max-width:680px){.wrap{padding:0 7px}.card{padding:9px 6px}.card:before{display:none}header h1{font-size:1.32rem}header p{font-size:.94rem}nav{gap:3px}nav button,.levels button,.subtabs button{padding:6px 9px;font-size:.89rem}nav button:last-child{margin-left:0}.row button,.band button{padding:7px 9px}#plan{max-height:none}.levels,.subtabs{gap:5px}.retenir{font-size:.93rem}.band strong{min-width:78%}.row{gap:5px}}
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Permis compas</span></h1>
+<p>Je prépare mon permis compas.</p></header>
+<main><div id="top"></div><section class="card" id="panel"></section><div id="travail"></div></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup><span id="storage"></span></footer></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), W=760,H=430,U=40,D=Math.PI/180;
+const ink='#1d3a8a',green='#187745',orange='#c65c0d',red='#bc3628',blue='#2574b7';
+const pt=(x,y)=>({x,y}), shift=(p,a,r)=>pt(p.x+r*Math.cos(a*D),p.y+r*Math.sin(a*D)),
+dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y), angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)/D,
+mid=(p,q)=>pt((p.x+q.x)/2,(p.y+q.y)/2), err=(a,b)=>Math.abs(((a-b)%180+450)%180-90),
+off=(p,l)=>Math.abs(Math.sin((angle(l,p)-l.a)*D)*dist(p,l)),
+clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),pick=a=>a[Math.floor(Math.random()*a.length)],rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const xy=p=>p.x+','+p.y, line=(p,q,c=ink,w=2.2,d='')=>`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`,
+dot=(p,r,c,w=1,f='none')=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" stroke="${c}" stroke-width="${w}" fill="${f}"/>`,
+label=(p,s,c=ink,n=20)=>`<text x="${p.x}" y="${p.y}" font-size="${n}" text-anchor="middle" dominant-baseline="central" fill="${c}" style="paint-order:stroke;stroke:white;stroke-width:3px">${s}</text>`,
+mark=(p,s='',a=-90,c=ink)=>line(shift(p,45,-5),shift(p,45,5),c,1.9)+line(shift(p,-45,-5),shift(p,-45,5),c,1.9)+(s?label(shift(p,a,19),s,c):''),
+full=(p,a,c=ink,d='')=>line(shift(p,a,-1000),shift(p,a,1000),c,2,d),
+arc=(p,r,a,b,c=blue,w=2)=>b-a>=359.99?dot(p,r,c,w):`<path d="M${xy(shift(p,a,r))}A${r} ${r} 0 ${b-a>180?1:0} 1 ${xy(shift(p,b,r))}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+seg=(p,q,s='AB',c=ink)=>line(p,q,c)+mark(p,s[0],angle(q,p),c)+mark(q,s[1],angle(p,q),c),
+cm=r=>String(Math.round(r/U*10)/10).replace('.',',')+' cm', L=(p,a)=>({...p,a}), circle=(p,r)=>({...p,r}), segment=(p,b)=>({...p,b}), point=p=>({...p}),
+kind=t=>t.r!=null?'cercle':t.a!=null?'droite':t.b?'segment':'point',
+draw=(t,c,d='')=>t.r!=null?(t.from!=null?arc(t,t.r,t.from,t.to,c):dot(t,t.r,c,2).replace('<circle','<circle stroke-dasharray="'+d+'"')):t.a!=null?full(t,t.a,c,d):t.b?line(t,t.b,c,2.4,d):mark(t,'',0,c);
+const groups={
+ equerre:[
+ ['Vérifier','Un côté horizontal','Angle quelconque','Droites perpendiculaires','Droites parallèles','Dans une figure'],
+ ['Tracer une perpendiculaire','Sur la droite','Droite oblique','Point extérieur','Prolonger','Plusieurs droites'],
+ ['Tracer une parallèle','Règle calée','Caler la règle','Droite oblique','Deux perpendiculaires'],
+ ['Défis','Triangle rectangle','Rectangle','Médiatrice','Symétrique','Milieu d’une corde']],
+ compas:[
+ ['Régler le compas','Placer la pointe','Régler sur la règle','Prendre une longueur','Conserver l’ouverture','Tracer un arc'],
+ ['Tracer des cercles','Rayon donné','Point du cercle','Diamètre donné','Cercles concentriques','Rosace'],
+ ['Comparer et reporter','Même longueur ?','Comparer','Reporter','Reports successifs','Somme','Différence'],
+ ['Construire un triangle','Équilatéral','Isocèle','Trois côtés','Reproduire','Est-ce possible ?'],
+ ['Défis','Une distance','Sur une droite','Deux distances','Médiatrice','Milieu','Symétrie','Cercle circonscrit']]
+};
+const names={equerre:'Permis équerre',compas:'Permis compas'};
+function make(k,j,i){
+ let q={k,j,i,base:'',text:'',sol:[],pts:[],tip:'',tool:k==='compas'?'c':'e',allow:k==='compas'?['c','r']:['e','r']};
+ const add=(...ps)=>q.pts.push(...ps), A=pt(rand(285,330),rand(188,216)), a=pick([-1,1])*rand(12,53), B=shift(A,a,164);
+ const yes=(truth,why)=>{q.options=['Oui','Non'];q.answer=truth?0:1;q.why=why};
+ const baseLine=(p,b,s='(d)',c=ink)=>full(p,b,c)+label(shift(shift(p,b,-178),-90,18),s,c);
+ const len=pick([80,100,120,140,160]), h=pt(380,210);
+ const sides=(p,b,l,r)=>{const m=dist(p,b),x=(l*l-r*r+m*m)/(2*m);return shift(shift(p,angle(p,b),x),angle(p,b)-90,Math.sqrt(Math.max(0,l*l-x*x)))};
+ const tri=(p,b,v)=>[segment(p,v),segment(b,v)];
+ if(k==='equerre'){
+  if(j===0){
+   const b=i===0?0:a,delta=pick([0,0,0,4,-6,8]),v=b+(i===3?0:90)+delta;
+   q.tip='Superpose un côté de l’angle droit de ton équerre à un côté de l’angle. Vérifie l’autre côté.';
+   let P=pt(370,196),R=shift(P,b,170),S=shift(P,v,160);
+   if(i<=1||i===4){
+    q.base=line(P,R)+line(P,S)+mark(P,'B',b-120)+mark(R,'A',b)+mark(S,'C',v)+arc(P,30,b,v,orange);
+    if(i===4)q.base+=line(R,S)+line(P,pt(117,103))+mark(pt(117,103),'D',170);
+    q.text='L’angle ABC est-il droit ?';add(P,R,S);
+   }else{
+    let M=shift(P,b+90,i===3?94:0);q.base=baseLine(P,b)+full(M,v,blue)+label(shift(shift(M,v,160),v+90,22),'(f)',blue);
+    q.text='Les droites (d) et (f) sont-elles '+(i===3?'parallèles':'perpendiculaires')+' ?';add(P);
+    if(i===3)q.tip='Aligne l’équerre sur (d), cale la règle et fais glisser l’équerre jusqu’à (f).';
+   }
+   yes(!delta,i===3?(delta?'Les directions diffèrent de '+Math.abs(delta)+'°.':'Les deux droites ont la même direction.'):'L’angle contrôlé mesure '+(90+delta)+'°.');q.control={p:P,b,v,parallel:i===3};return q;
+  }
+  if(j<=2){
+   let para=j===2,b=i===0?0:a,p=pt(rand(300,415),rand(178,224)),v=para||i>=2?pick([90,108,124]):0;
+   let F=shift(p,b,i===3&&!para?95:0),T=shift(F,b+90,v);
+   if(!para&&i===3){let M=shift(p,b,-141),N=shift(p,b,-22);q.base=seg(M,N,'BC');q.text='Trace la perpendiculaire à la droite (BC) passant par A.';add(M,N)}
+   else {q.base=baseLine(p,b);q.text='Trace la '+(para?'parallèle':'perpendiculaire')+' à la droite (d) passant par A.'}
+   if(!para&&i===4)q.base+=baseLine(shift(p,b+90,-64),b-36,'(f)','#777f98');
+   q.base+=mark(T,'A',b-57);add(T);q.sol=[L(T,b+(para?0:90))];q.ref=L(p,b);q.foot=F;
+   q.tip=para?'Aligne le bord 1 sur (d). Clique sur « Caler la règle », puis fais glisser l’équerre jusqu’à A. Trace le long du bord 1.':'Aligne le bord 1 sur la droite. Fais glisser l’équerre le long de la droite jusqu’à ce que le bord 2 passe par A. Trace avec le bord 2.';
+   if(para&&i===0)q.guided=true;
+   if(para&&i===3){q.text+=' Utilise deux perpendiculaires successives.';q.double=true;q.tip='Trace une perpendiculaire à (d), puis une perpendiculaire à cette nouvelle droite passant par A.'}
+   return q;
+  }
+  const b=a*.6,p=pt(292,190),u=shift(p,b,186),v=shift(p,b+90,112),w=shift(u,b+90,112),M=mid(p,u);
+  q.base=seg(p,u);add(p,u);
+  if(i===0){q.text='Construis ABC rectangle en A avec AC = 2,8 cm, du côté du point S.';q.base+=mark(shift(v,b,120),'S');q.sol=tri(p,u,v)}
+  if(i===1){q.text='Complète le rectangle ABCD. Trace les deux côtés manquants.';q.base+=line(p,v)+mark(v,'D',b+135);add(v);q.sol=[segment(u,w),segment(v,w)]}
+  if(i===2){q.text='M est le milieu du segment [AB]. Trace la médiatrice de [AB].';q.base+=mark(M,'M',b-90);add(M);q.sol=[L(M,b+90)]}
+  if(i===3){q.text='Place le symétrique de A par rapport à la droite (d).';q.base=baseLine(M,b+90)+mark(p,'A');q.pts=[p];q.sol=[point(u)]}
+  if(i===4){const O=shift(M,b-90,68);q.base+=dot(O,dist(O,p),ink,2)+mark(O,'O');add(O);q.text='Le cercle a pour centre O. Place le milieu de la corde [AB].';q.sol=[point(M)]}
+  q.tip=['Trace la perpendiculaire en A et mesure AC avec la règle. Relie les sommets.','Les côtés opposés ont la même direction. Construis leurs droites puis relie les sommets.','La médiatrice passe par le milieu et est perpendiculaire à (AB).','Trace la perpendiculaire à (d) par A. Reporte la même distance de l’autre côté.','La médiatrice de la corde passe par O. Trace la perpendiculaire à (AB) par O.'][i];return q;
+ }
+
+ const P=pt(rand(245,286),267),Q=shift(P,0,200),M=mid(P,Q),O=pt(380,195);
+ if(k==='compas'){
+  if(j===0){
+   const X=pt(215,164),Y=shift(X,a,len),T=pt(510,198);
+   q.text=['Place la pointe sèche du compas sur O.','Règle l’ouverture du compas à '+cm(len)+'.','Prends la longueur AB avec le compas.','Prends la longueur AB puis déplace ton compas en O, sans modifier son ouverture.','Trace un arc de centre O et de rayon '+cm(len)+' qui coupe la demi-droite [Ox).'][i];
+   if(i===2||i===3){q.base=seg(X,Y);add(X,Y)}
+   if([0,3,4].includes(i)){q.base+=mark(T,'O');add(T)}
+   if(i===4){q.base+=line(T,pt(716,T.y))+label(pt(715,T.y-17),'x');q.sol=[{...circle(T,len),toward:0}]}
+   else q.setting={p:i===0||i===3?T:null,r:i?len:null};
+   q.tip=['Fais glisser la branche bleue pour amener la pointe sur O.','Place la pointe sur le zéro de la règle. Déplace la mine rouge jusqu’à la graduation demandée.','Place la pointe sur A puis la mine sur B.','Une fois la mine sur B et la pointe sur A, déplace le compas par sa branche bleue.','Règle le compas sur la règle, déplace sa pointe sur O et dirige la mine vers la droite. Choisis « Arc ».'][i];return q;
+  }
+  if(j===1){
+   const R=i===4?86:len,Z=shift(O,a,R);
+   q.base=mark(O,'O');add(O);q.sol=[circle(O,R)];
+   q.text=['Trace le cercle de centre O et de rayon '+cm(R)+'.','Trace le cercle de centre O passant par A.','Trace le cercle de centre O et de diamètre '+cm(2*R)+'.','Trace les deux cercles de centre O et de rayons '+cm(R)+' et '+cm(R-40)+'.','Complète la rosace avec six cercles de même rayon que le cercle donné, centrés sur ses six points.'][i];
+   if(i===1){q.base+=mark(Z,'A',a);add(Z)}
+   if(i===3)q.sol.push(circle(O,R-40));
+   if(i===4){q.base+=dot(O,R,ink,2);q.sol=[];for(let n=0;n<6;n++){const X=shift(O,60*n,R);q.base+=mark(X);add(X);q.sol.push(circle(X,R))}}
+   q.tip=i===2?'L’écartement est égal à la moitié du diamètre.':i===1?'Place la pointe sur O et la mine sur A. Trace le cercle.':i===4?'Prends le rayon une seule fois. Déplace le compas par la branche bleue.':'La pointe reste au centre. Utilise la règle pour régler l’écartement avant de tracer.';return q;
+  }
+  if(j===2){
+   const X=pt(149,123),Y=shift(X,a*.65,len),V=pt(455,142),l=i>=4?len-40:len+pick(i===0?[0,0,-12,16]:[-24,-12,0,16,24]),Z=shift(V,-a*.5,l);
+   q.base=seg(X,Y);add(X,Y);q.graduated=false;
+   if(i!==2&&i!==3){q.base+=seg(V,Z,'CD');add(V,Z)}
+   if(i===0){q.text='Les segments [AB] et [CD] ont-ils la même longueur ?';yes(len===l,len===l?'L’ouverture convient aux deux segments.':len>l?'AB est supérieure à CD.':'AB est inférieure à CD.')}
+   if(i===1){q.text='Compare les longueurs AB et CD avec le compas.';q.options=['AB < CD','AB = CD','AB > CD'];q.answer=Math.sign(len-l)+1;q.why=q.options[q.answer]+'.'}
+   if(i<=1){q.compare=[X,Y,V,Z];q.tip='Prends la longueur AB, place la pointe sur C et tourne la mine vers D sans changer l’ouverture.';return q}
+   const T=pt(165,282),b=rand(-6,6),end=shift(T,b,530);
+   q.base+=line(T,end)+mark(T,'O',180)+label(shift(end,-90,18),'x');add(T);
+   q.text='Sur la demi-droite [Ox), place '+['','','M tel que OM = AB.','les trois points situés à AB, 2 × AB et 3 × AB de O.','M tel que OM = AB + CD.','M tel que OM = AB − CD.'][i];
+   q.sol=(i===3?[len,len*2,len*3]:[i===2?len:i===4?len+l:len-l]).map(r=>shift(T,b,r));
+   q.ray={...T,a:b};q.tip='Prends la longueur AB, déplace la pointe sur O, puis trace un arc qui coupe [Ox). Place un point à l’intersection.'+(i===5?' Reporte ensuite CD vers O.':i===4?' Reporte ensuite CD dans le même sens.':'');return q;
+  }
+  if(j===3){
+   let l=i===0?200:pick([120,140,160,180]),r=i<2?l:pick([100,120,160]);
+   if(i===4){l=pick([80,100,120,140]);r=pick([60,80,100,120])}
+   let V=sides(P,Q,l,r);q.base=seg(P,Q);add(P,Q);q.sol=tri(P,Q,V);
+   q.text='Construis le triangle ABC au-dessus de [AB] '+['équilatéral.','isocèle en C avec AC = '+cm(l)+'.','avec AC = '+cm(l)+' et BC = '+cm(r)+'.','en reproduisant le triangle DEF. A correspond à D et B à E.',''][i];
+   if(i===3){const X=pt(65,172),Y=shift(X,0,200),Z=sides(X,Y,l,r);q.base+=seg(X,Y,'DE')+line(X,Z)+line(Y,Z)+mark(Z,'F');add(X,Y,Z);q.graduated=false}
+   if(i===4){q.text='Peut-on construire un triangle non aplati avec AB = 5 cm, AC = '+cm(l)+' et BC = '+cm(r)+' ?';yes(l+r>200,l+r>200?'Les deux cercles se coupent en deux points.':l+r===200?'Les cercles se touchent. Les trois points seraient alignés.':'Les deux cercles ne se rencontrent pas.');q.sol=[];q.explain=[circle(P,l),circle(Q,r)]}
+   q.tip='Trace deux arcs, l’un de centre A, l’autre de centre B. '+(i===4?'Observe leurs intersections.':'Relie leur intersection supérieure à A puis à B avec « Segment ».');return q;
+  }
+  q.base=seg(P,Q);add(P,Q);let V=shift(M,-90,Math.sqrt(160**2-100**2)),Z=shift(M,90,Math.sqrt(160**2-100**2));
+  q.text=['Place un point situé à 3 cm de A.','Place tous les points de la droite (d) situés à 4 cm de A.','Place tous les points à 4 cm de A et à 4 cm de B.','Construis la médiatrice du segment [AB] avec le compas et la règle non graduée.','Construis le milieu de [AB] sans règle graduée.','Au compas seul, place le symétrique de A par rapport à (d).','Construis le cercle circonscrit au triangle ABC.'][i];
+  q.tip=['Tous ces points sont sur un même cercle.','Cherche les intersections de (d) avec le cercle de centre A.','Cherche les deux intersections des cercles.','Trace deux cercles de même rayon, supérieur à la moitié de AB. Relie leurs intersections avec « Droite ».','Construis la médiatrice. Elle coupe [AB] en son milieu.','Utilise deux points de l’axe comme centres de deux cercles passant par A.','Construis deux médiatrices. Leur intersection est le centre du cercle.'][i];
+  if(i<2){q.base=mark(P,'A');q.pts=[P]}
+  if(i===0)q.any=circle(P,120);
+  if(i===1){q.base+=baseLine(shift(P,-90,96),0);q.sol=[pt(P.x-128,P.y-96),pt(P.x+128,P.y-96)]}
+  if(i===2)q.sol=[V,Z];
+  if(i>=3)q.graduated=false;
+  if(i===3)q.sol=[L(M,90)];
+  if(i===4)q.sol=[M];
+  if(i===5){const X=shift(M,-90,120),Y=shift(M,90,60);q.base=mark(P,'A')+baseLine(M,90)+mark(X,'I')+mark(Y,'J');q.pts=[P,X,Y];q.sol=[Q];q.allow=['c']}
+  if(i===6){const T=shift(M,-90,160),K=shift(M,-90,48.75);q.base+=line(P,T)+line(Q,T)+mark(T,'C');add(T);q.sol=[circle(K,111.25)]}return q;
+ }
+}
+function meet(l,m){
+ if(l.b)l=L(l,angle(l,l.b));if(m.b)m=L(m,angle(m,m.b));
+ if(l.r&&m.r){
+  let d=dist(l,m);if(!d||d>l.r+m.r||d<Math.abs(l.r-m.r))return [];
+  let x=(l.r*l.r-m.r*m.r+d*d)/(2*d),a=angle(l,m),h=Math.sqrt(Math.max(0,l.r*l.r-x*x));
+  return [-h,h].map(y=>shift(shift(l,a,x),a+90,y));
+ }
+ if(l.r)return meet(m,l);
+ let v=shift(l,l.a,1),dx=v.x-l.x,dy=v.y-l.y;
+ if(m.r){let x=(m.x-l.x)*dx+(m.y-l.y)*dy,y=off(m,l);if(y>m.r)return [];
+  let h=Math.sqrt(m.r*m.r-y*y);return [x-h,x+h].map(t=>shift(l,l.a,t))}
+ let s=Math.sin((l.a-m.a)*D);if(Math.abs(s)<.001)return [];
+ return [shift(l,l.a,dist(l,m)*Math.sin((angle(l,m)-m.a)*D)/s)]
+}
+const angleGap=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
+function contains(t,p){return t.b?dist(t,p)+dist(p,t.b)<dist(t,t.b)+.1:t.from==null||angleGap(angle(t,p),(t.from+t.to)/2)<=(t.to-t.from)/2+.05}
+function fits(t,u){
+ if(kind(t)!==kind(u))return false;
+ if(t.r)return dist(t,u)<=5&&Math.abs(t.r-u.r)<=4&&(t.toward!=null?u.from!=null&&contains(u,shift(t,t.toward,t.r)):u.from==null);
+ if(t.a!=null)return err(t.a,u.a)<=1.5&&off(t,u)<=5;
+ if(t.b)return dist(t,u)<=6&&dist(t.b,u.b)<=6||dist(t,u.b)<=6&&dist(t.b,u)<=6;
+ return dist(t,u)<=6;
+}
+function grade(q,work,c,choice){
+ const res=(ok,why)=>({ok,why}),bad=s=>res(false,s),ok=res(true,'La construction respecte la consigne.');
+ if(q.options)return res(choice===q.answer,q.why);
+ if(q.setting){if(q.setting.p&&dist(q.setting.p,c)>5)return bad('La pointe sèche doit se trouver sur O.');if(q.setting.r&&Math.abs(q.setting.r-c.r)>4)return bad('Ton ouverture est de '+cm(c.r)+' au lieu de '+cm(q.setting.r)+'.');return ok}
+ if(q.any)return work.some(u=>kind(u)==='point'&&Math.abs(dist(q.any,u)-q.any.r)<=5)?ok:bad('Marque un point du cercle de centre A et de rayon 3 cm.');
+ if(q.ref){
+  const u=work.filter(t=>t.a!=null).at(-1),v=q.sol[0];if(!u)return bad('Trace la droite demandée.');
+  const para=q.j===2;
+  if(err(v.a,u.a)>1.5)return bad((off(v,u)<=5?'Ta droite passe bien par A. ':'')+'Vérifie la direction. La droite doit être '+(para?'parallèle':'perpendiculaire')+' à la droite donnée.');
+  if(off(v,u)>5)return bad('La direction est correcte, mais la droite ne passe pas par A.');
+  if(q.double&&!work.some(t=>t.a!=null&&err(t.a,u.a+90)<=1.5))return bad('Il manque la perpendiculaire intermédiaire.');return ok;
+ }
+ const objs=work.slice(),missing=[];
+ for(const t of q.sol){const n=objs.findIndex(u=>fits(t,u));if(n<0)missing.push(t);else objs.splice(n,1)}
+ if(!missing.length){
+  if(objs.some(o=>kind(o)==='point')&&q.sol.every(t=>kind(t)==='point'))return bad('Tu as placé trop de points. Retire les points en trop.');
+  if(q.j===1&&q.k==='compas'&&objs.some(o=>o.r&&o.from==null))return bad('Vérifie le nombre de cercles tracés.');return ok;
+ }
+ const t=missing[0],like=work.filter(u=>kind(t)===kind(u));
+ if(t.r&&like.length){
+  let u=like.findLast(z=>dist(z,t)<=5);if(!u)return bad('Vérifie le centre. La pointe sèche doit rester sur le point choisi.');
+  if(Math.abs(t.r-u.r)>4)return bad('Le centre est juste. '+(Math.abs(u.r-2*t.r)<5?'Tu as pris le diamètre au lieu du rayon.':'Vérifie le rayon du cercle.'));
+  if(t.toward!=null)return bad('Trace seulement un arc, en direction de la demi-droite [Ox).');
+  return bad('Il faut tracer un cercle entier.');
+ }
+ return bad(({droite:'Vérifie la direction et le point de passage de la droite.',point:'Vérifie la position et le nombre de points marqués.',segment:'Vérifie les sommets et relie-les avec « Segment ».',cercle:'Il manque un cercle ou un arc.'})[kind(t)]);
+}
+
+let q,tools,work,active,mode,first,drag,result,zoom,center,board,exam=null,showSol=false,hidden=false;
+const origin=pt(0,0), att=(id,act,body)=>`<g data-move="${id}" data-act="${act}">${body}</g>`;
+function scale(n,nums=true){
+ let s='';
+ for(let i=0;i<=n*10;i++){
+  const m=i%10===0;s+=line(pt(i*4,0),pt(i*4,m?13:i%5?5:9),ink,m?1.2:.68);
+  if(m&&nums)s+=label(pt(i*4,24),i/10,ink,14);
+ }return s;
+}
+function icon(p,txt,c=ink){return dot(p,14,c,1.8,'#fff')+label(p,txt,c,19)+dot(p,21,'none',0,'transparent')}
+function instrument(id,t){
+ const open=`<g transform="translate(${xy(t)}) rotate(${t.a})">`,end='</g>';
+ if(id==='c'){
+  const r=t.r,h=Math.sqrt(Math.max(3400,185*185-r*r/4)),J=pt(r/2,-h),X=pt(r,0),
+  leg=(p,c)=>line(p,J,'#213552',3)+line(shift(p,angle(p,J),20),J,'#163452',14)+line(shift(p,angle(p,J),20),J,c,11)+line(shift(p,angle(p,J),35),J,'#ffffff77',2);
+  return open+att(id,'move',line(J,shift(J,-90,26),ink,11)+leg(origin,'#4774a3')+leg(X,'#bd4937')+dot(J,15,'#152f55',2,'#dbe6ef')+dot(J,6,ink,1,ink)+line(shift(J,0,-18),shift(J,0,18),ink,3)+dot(origin,7,ink,1.6)+dot(origin,18,'none',0,'transparent'))+
+  att(id,'radius',dot(X,9,red,2,'#f77c5c44')+dot(X,19,'none',0,'transparent'))+
+  att(id,'rotate',icon(pt(r+29,0),'↻'))+end;
+ }
+ if(id==='r')return open+att(id,'move','<rect x="-12" y="0" width="510" height="57" rx="2" fill="#ffecb4" fill-opacity=".72" stroke="#99662a" stroke-width="1.5"/>'+(q.graduated===false?'':scale(12))+dot(origin,4,ink,1))+
+ att(id,'rotate',icon(pt(458,41),'↻')+icon(pt(62,41),'↻'))+end;
+ let f=t.f;
+ return open+att(id,'move',`<g transform="scale(1 ${f})"><path fill-rule="evenodd" d="M0 0H280L0 182ZM42 39V118L164 39Z" fill="#bfdfef" fill-opacity=".69" stroke="#193e75" stroke-width="1.7" stroke-linejoin="round"/><path d="M0 17H17V0" fill="#b8322a25" stroke="#b8322a" stroke-width="1.8"/>${scale(6,false)}</g>`+
+ label(pt(131,21*f),'1',ink,18)+label(pt(17,89*f),'2',ink,18)+dot(origin,5,'#b52f25',1.6)+dot(origin,17,'none',0,'transparent'))+att(id,'rotate',icon(pt(201,21*f),'↻'))+end;
+}
+function guide(){
+ let s=q.sol.map(t=>draw(t,green,'7 5')).join('');
+ if(q.explain)s+=q.explain.map(t=>draw(t,green,'6 4')).join('');
+ if(q.any)s+=draw(q.any,green,'6 5');
+ if(q.compare){const [x,y,v,z]=q.compare;s+=arc(v,dist(x,y),angle(v,z)-24,angle(v,z)+24,green,3)}
+ if(q.control){const {p,b,parallel}=q.control;s+=full(p,parallel?b:b+90,green,'6 6');if(parallel)s+=full(shift(p,b+90,94),b,green,'6 6')}
+ if(q.setting){const p=q.setting.p||pt(122,363);s+=mark(p,'',0,green);if(q.setting.r)s+=line(p,shift(p,0,q.setting.r),green,4)}
+ return s;
+}
+function redraw(){
+ const w=W/zoom,h=H/zoom;
+ board.setAttribute('viewBox',[clamp(center.x-w/2,0,W-w),clamp(center.y-h/2,0,H-h),w,h].join(' '));
+ board.classList.toggle('active',!!mode);
+ board.innerHTML=q.base+work.map(t=>draw(t,result&&!result.ok?orange:blue)).join('')+(first?mark(first,'',0,red):'')+
+ ((showSol||result&&!result.ok)?guide():'')+
+ (!hidden&&!result&&!showSol?Object.keys(tools).sort((a,b)=>(a===active)-(b===active)).map(id=>tools[id].visible?instrument(id,tools[id]):'').join(''):'');
+}
+function anchors(){
+ const points=q.pts.slice(),ls=work.slice();
+ if(q.ref)ls.push(q.ref);
+ if(q.ray)ls.push(q.ray);
+ if(q.k==='compas'&&q.j===4||q.k==='equerre'&&q.j===3){
+  if(q.pts.length>=2)ls.push(segment(q.pts[0],q.pts[1]));
+  if(q.k==='compas'&&q.i===6)ls.push(segment(q.pts[0],q.pts[2]),segment(q.pts[1],q.pts[2]));
+ }
+ if(q.k==='compas'&&q.j===4&&q.i===1)ls.push(L(shift(q.pts[0],-90,96),0));
+ if(q.k==='equerre'&&q.j===3&&q.i===3)ls.push(L(mid(q.pts[0],q.sol[0]),angle(q.pts[0],q.sol[0])+90));
+ for(const t of work){if(t.b)points.push(t,t.b);else if(t.a==null)points.push(t)}
+ for(let i=0;i<ls.length;i++)for(let j=0;j<i;j++){
+  const l=ls[i],m=ls[j];if(kind(l)==='point'||kind(m)==='point')continue;
+  for(const p of meet(l,m))if(contains(l,p)&&contains(m,p))points.push(p);
+ }
+ const r=tools.r;if(r.visible&&q.graduated!==false&&!r.rail)for(let i=0;i<=120;i++)points.push(shift(r,r.a,4*i));
+ return points.map(p=>pt(p.x,p.y));
+}
+function snap(p){let best=9/Math.sqrt(zoom),out=p;for(const m of anchors()){const d=dist(m,p);if(d<best){best=d;out=m}}return out}
+function loc(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());return pt(p.x,p.y)}
+function addStroke(s){work.push(s);mode='';first=null;controls();redraw()}
+function lockRail(){
+ const t=tools.e,r=tools.r;r.visible=true;r.rail=true;r.a=t.a+90*t.f;Object.assign(r,shift(t,r.a,-162));if(t.f<0)Object.assign(r,shift(r,t.a,-57));
+}
+function rotate(t,a){if(t.rail||t===tools.e&&tools.r.rail)return;t.a=a;redraw()}
+function bind(){
+ board.onpointerdown=e=>{
+  if(result||showSol||drag)return;e.preventDefault();const p=loc(e);
+  if(mode&&mode!=='pan'){
+   const v=snap(p);
+   if(mode==='point')return addStroke(v);
+   if(!first){first=v;controls();redraw();return}
+   if(dist(first,v)<8)return;
+   return addStroke(mode==='segment'?segment(first,v):L(first,angle(first,v)));
+  }
+  const g=e.target.closest('[data-move]');
+  if(mode==='pan'||!g&&zoom>1){drag={id:e.pointerId,pan:true,x:e.clientX,y:e.clientY,start:center,scale:board.getScreenCTM().a}}
+  else if(g){
+   const id=g.dataset.move,t=tools[id],act=g.dataset.act;
+   if(t.rail||id==='e'&&tools.r.rail&&act==='rotate')return;
+   active=id;drag={id:e.pointerId,t,act,start:{...t},p};controls();
+  }else return;
+  board.setPointerCapture(e.pointerId);
+ };
+ board.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;let {t,start,act,p}=drag;
+  if(drag.pan){const dx=W/(2*zoom),dy=H/(2*zoom);center=pt(clamp(start.x+(drag.x-e.clientX)/drag.scale,dx,W-dx),clamp(start.y+(drag.y-e.clientY)/drag.scale,dy,H-dy));redraw();return}
+  let v=loc(e);
+  if(act==='rotate')rotate(t,start.a+angle(start,v)-angle(start,p));
+  else if(act==='radius'){
+   let X=snap(v);t.a=angle(t,X);if(!t.lock)t.r=clamp(dist(t,X),12,348);
+  }else{
+   let X=pt(clamp(start.x+v.x-p.x,0,W),clamp(start.y+v.y-p.y,0,H));
+   if(t===tools.e&&tools.r.rail)X=shift(start,t.a+90,dist(start,X)*Math.sin((angle(start,X)-t.a)*D));
+   else X=snap(X);
+   Object.assign(t,X);
+  }
+  redraw();
+ };
+ board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ board.onwheel=e=>{if(hidden||result||showSol||e.ctrlKey)return;e.preventDefault();const t=tools[active];rotate(t,t.a+Math.sign(e.deltaY)*(e.shiftKey?5:1))};
+ board.onkeydown=e=>{
+  let d={ArrowLeft:180,ArrowRight:0,ArrowUp:270,ArrowDown:90}[e.key];if(d==null||result||showSol)return;e.preventDefault();
+  const t=tools[active];if(t.rail)return;
+  if(t===tools.e&&tools.r.rail)d=t.a+(d===0||d===90?90:-90);
+  Object.assign(t,shift(t,d,e.shiftKey?5:1));redraw();
+ };
+}
+function resetTools(){
+ tools={r:{x:122,y:363,a:0,visible:q.k==='compas'&&q.graduated!==false},e:{x:53,y:75,a:0,f:1},c:{x:473,y:325,r:68,a:0}};
+ active=q.tool;tools[active].visible=true;zoom=1;center=pt(W/2,H/2);mode='';first=null;hidden=false;showSol=false;drag=null;
+ if(q.guided){Object.assign(tools.e,q.ref);lockRail()}
+}
+
+const btn=(a,t,cl='',off=false)=>`<button data-cmd="${a}" class="${cl}" ${off?'disabled':''}>${t}</button>`;
+function controls(){
+ let t=tools[active],r=tools.r,rail=r.rail,locked=t.rail||active==='e'&&rail;
+ const B=(a,t,on=false,d=false)=>btn(a,t,on?'on':'',d),toolsNames={c:'Compas',r:'Règle',e:'Équerre'};
+ let s=q.allow.map(id=>B('use'+id,toolsNames[id],id===active&&!hidden&&!mode)).join('');
+ if(!hidden){
+  if(active==='c'){
+   s+=B('lock',t.lock?'Ouverture bloquée':'Bloquer l’ouverture',t.lock)+B('less','− 1 mm',false,t.lock)+B('more','+ 1 mm',false,t.lock);
+  }
+  if(true)s+=[-5,-1,1,5].map(a=>B('rot'+a,(a<0?'↺ ':'↻ ')+Math.abs(a)+'°',false,locked)).join('');
+  if(active==='e')s+=B('flip','Retourner',false,rail);
+  if(q.allow.includes('e')&&(active==='e'||rail))s+=B('rail',rail?'Libérer la règle':'Caler la règle',rail);
+  s+=B('hide','Ranger');
+ }
+ s+=B('reset','Replacer les outils');
+ $('tools').innerHTML=s;
+ let drawbar='';
+ if(!hidden){
+  if(active==='e')drawbar+=B('edge1','Tracer sur 1')+B('edge2','Tracer sur 2');
+  if(active==='r')drawbar+=B('edge1','Tracer le long de la règle');
+  if(active==='c')drawbar+=B('circle','Cercle')+B('arc','Arc de cercle');
+ }
+ if(!q.setting&&!q.options&&(!q.ref||q.double)){
+  drawbar+=B('point','Point',mode==='point');
+  if(q.allow.includes('r'))drawbar+=B('segment','Segment',mode==='segment')+B('line','Droite',mode==='line');
+ }
+ $('draw').innerHTML=drawbar+B('undo','↶ Annuler',false,!first&&!work.length);
+ $('hint').textContent=mode?(mode==='pan'?'Fais glisser la feuille pour la déplacer.':mode==='point'?'Clique sur la feuille pour marquer un point.':first?'Place le second point.':'Place le premier point.') :
+ hidden?'Sélectionne un instrument pour le reprendre.':active==='c'?('Déplace le compas par la branche bleue. '+(t.lock?'La mine tourne à ouverture constante.':'Déplace la mine rouge pour régler l’ouverture.')):rail?'Fais glisser l’équerre le long de la règle. Le bord 1 garde sa direction.':active==='e'?'Déplace l’équerre par sa surface et tourne-la avec la poignée ↻. Les numéros indiquent les deux bords.':active==='r'?'Déplace la règle par sa surface. La poignée ↻ la fait tourner autour du zéro.':'';
+ $('view').innerHTML=B('zoom',zoom===1?'Zoom ×2':'Vue entière')+(zoom>1?B('pan','Déplacer la vue',mode==='pan'):'')+B('full',document.fullscreenElement?'Réduire':'Plein écran');
+}
+function command(a){
+ let t=tools[active],r=tools.r;
+ if(a==='full'){(document.fullscreenElement?document.exitFullscreen():$('panel').requestFullscreen()).catch(()=>$('panel').scrollIntoView());return}
+ if(a==='zoom'){zoom=zoom===1?2:1;center=hidden?pt(W/2,H/2):pt(t.x,t.y);if(mode==='pan')mode=''}
+ if(a==='pan')mode=mode==='pan'?'':'pan';
+ if(a.startsWith('use')){active=a[3];tools[active].visible=true;hidden=false;first=null;mode=''}
+ if(a==='hide'){t.visible=false;if(t===r||t===tools.e)r.rail=false;active=Object.keys(tools).find(id=>tools[id].visible)||active;hidden=!tools[active].visible}
+ if(a==='reset')resetTools();
+ if(a==='flip')t.f*=-1;
+ if(a==='rail'){if(r.rail)r.rail=false;else lockRail();active='e'}
+ if(a==='lock')t.lock=!t.lock;
+ if(a==='more'||a==='less')t.r=clamp(t.r+(a==='more'?4:-4),12,348);
+ if(a.startsWith('rot'))rotate(t,t.a+Number(a.slice(3)));
+ if(a.startsWith('edge'))return addStroke(L(pt(t.x,t.y),t.a+(a==='edge2'?90*t.f:0)));
+ if(a==='circle'||a==='arc')return addStroke({...circle(pt(t.x,t.y),t.r),...(a==='arc'?{from:t.a-50,to:t.a+50}:{})});
+ if(['segment','point','line'].includes(a)){mode=mode===a?'':a;first=null}
+ if(a==='undo'){if(!first)work.pop();first=null;mode=''}
+ controls();redraw();
+}
+document.addEventListener('fullscreenchange',()=>{if($('tools')&&!result)controls()});
+
+const keys={equerre:'equerre-permis',compas:'compas-permis'};
+const read=(key,f=null)=>{try{return JSON.parse(localStorage.getItem(key))??f}catch{return f}};
+const write=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{$('storage').textContent=' · Ce navigateur n’enregistre rien.'}};
+function makeSuivi(app,modules){
+ const KEY=app+'-suivi';
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ st.m=st.m||{};st.ds=st.ds||{};st.niv=st.niv||{};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+ const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
+ function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
+  return `<table class="suivi-t"><tr><th>Partie</th><th>Exercices faits</th><th>Sans erreur</th></tr>${rows}</table>`;}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:#2f7a45;font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}';document.head.append(c);}
+ return {
+  done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
+  niveau(id){st.niv[id]=1;save();},
+  reussi(id){return !!st.niv[id];},
+  status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
+  box(){const sec=document.createElement('section');sec.className='card suivi';
+   sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait, partie par partie. Un exercice est « sans erreur » s’il est réussi au premier essai.</p>${table(st)}
+    <p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+    <details class="compte-efface"><summary>Effacer mon travail sur cet appareil</summary><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+   const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+   let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{},niv:{}};save();menu();});
+   return sec;}
+ };
+}
+const won=k=>read(keys[k])?.ok;
+let current='compas',group=0,level=0,retry=false;
+const SUIVI=makeSuivi('permis-'+current,groups[current].map((a,i)=>['p'+i,a[0]]).concat([['permis',names[current]+' (épreuves passées / réussies)']]));
+function menu(){
+ const g=groups[current], test=group===g.length;
+ $('top').innerHTML='<div class="retenir"><b>Comment ça marche</b>'+({
+ equerre:'Déplace l’équerre et tourne-la avec la poignée ronde ou les boutons. Pour tracer une parallèle, aligne le bord 1, cale la règle, puis fais glisser l’équerre.',
+ compas:'Place la pointe bleue sur le centre. Fais glisser la mine rouge pour régler l’ouverture. Déplace la branche bleue pour conserver l’écartement. La poignée ronde permet de tourner le compas.'})[current]+'</div>'+
+ '<div class="subtabs">'+g.map((a,i)=>btn('g'+i,a[0],group===i?'on':'')).join('')+btn('g'+g.length,'Passer le permis',test?'on':'')+'</div>'+
+ (test?'':'<div class="levels"><span class="lab">Niveau</span>'+g[group].slice(1).map((s,i)=>btn('l'+i,(i+1)+'. '+s+(SUIVI.reussi(group+'-'+i)?' ✓':''),i===level?'on':'')).join('')+'</div>');
+ $('travail').replaceChildren(SUIVI.box());
+}
+// lettres des points, droites et segments en STIX ; un angle porte un chapeau
+const stix=s=>s.replace(/\bangle ([A-Z]{3})\b/g,'angle <span class="ang">$1</span>').replace(/(<[^>]+>[^<]*<\/span>)|[\[(]?\b(?:[A-Z]{1,4}|Ox)\b(?!’)[\])]?|\([df]\)/g,(x,html)=>html||'<span class="m">'+x+'</span>');
+function exercise(again=false){
+ retry=again;
+ if(!again)q=exam?exam.list[exam.rows.length]:make(current,group,level);
+ work=[];result=null;resetTools();
+ $('panel').innerHTML=(exam?'<div class="band"><b>'+examLabel()+'</b>'+btn('pause','Faire une pause')+'</div>':'')+
+ '<div class="band"><strong>'+stix(q.text)+'</strong><span id="view"></span></div>'+
+ '<svg xmlns="http://www.w3.org/2000/svg" id="plan" tabindex="0" aria-label="Feuille de construction. Les flèches déplacent l’instrument actif."></svg><div id="play"><div class="row" id="tools"></div><div class="row" id="draw"></div><div id="hint" role="status"></div><div class="row" id="action">'+
+ (q.options?q.options.map((x,i)=>btn('ans'+i,stix(x.replace('<','&lt;')),'primary')).join(''):btn('validate','Valider','go'))+
+ (!exam?btn('help','Un indice')+btn('other','Autre exercice'):'')+'</div></div><div id="feedback" aria-live="polite"></div>';
+ board=$('plan');bind();controls();redraw();
+}
+function examLabel(){const n=exam.rows.length;return (n<10?(current==='compas'?'Manipuler':'Vérifier'):'Construire')+' · '+(n%10+1)+' sur 10'}
+// certificat de réussite, identique à celui du permis rapporteur
+function report(){
+ const p=read(keys[current]);if(!p?.ok)return '';
+ return '<div class="permis-cert"><p class="pc-t">'+names[current]+'</p><p class="pc-s">Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></p><p>Ce permis est délivré à</p><p><input type="text" class="pc-name" aria-label="Ton prénom et ton nom" placeholder="Écris ton prénom et ton nom"></p><p>le '+new Date(p.date).toLocaleDateString('fr-FR')+', avec '+p.mes+'/10 en manipulation et '+p.tra+'/10 en construction.'+'</p></div><button class="btn" data-cmd="print">Imprimer mon permis</button>';
+}
+// les permis équerre, compas et rapporteur ouvrent le permis géométrie
+const bonus=()=>['equerre-permis','compas-permis','angles-rapporteur-permis'].every(k=>read(k)?.ok)?'<div class="msg ok"><b>Tu as les trois permis !</b> Le permis géométrie est ouvert. <a href="permis-geometrie.html">Passer le permis géométrie</a></div>':'';
+const pauseKey=()=>keys[current]+'-session-v1';
+function intro(){
+ const saved=read(pauseKey()),p=read(keys[current]);
+ $('panel').innerHTML='<h2 class="ttl"><span>'+names[current]+'</span></h2>'+(p?.ok?'<div class="msg ok fb-permis"><b>Tu as obtenu ton permis compas le '+new Date(p.date).toLocaleDateString('fr-FR')+'</b> (manipulations : '+Number(p.mes)+'/10, constructions : '+Number(p.tra)+'/10). Tu peux le repasser quand tu veux.</div>':'')+'<p>'+('Tu auras '+(current==='equerre'?'10 vérifications et 10 tracés de perpendiculaires ou de parallèles.':'10 manipulations et reports, puis 10 constructions de cercles, de triangles ou de points.')+' Il faut <b>au moins 8 bonnes réponses sur 10 dans chaque partie</b>.')+' Pas de limite de temps. La correction est donnée à la fin.</p><p class="note">Précision admise pour les droites, 1,5°. Pour les longueurs au compas, 1 mm sur la règle virtuelle. Les tracés auxiliaires peuvent rester visibles.</p><div class="row">'+(saved?btn('resume','Reprendre · '+saved.rows.length+' sur '+saved.list.length,'go'):'')+btn('start',saved?'Recommencer l’épreuve':'Commencer l’épreuve',saved?'':'primary')+'</div>'+report();
+}
+function start(){
+ let list=[];
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+ if(current==='equerre'){
+  for(const n of [0,1,1,4,4,2,3,2,3,3])list.push(make(current,0,n));
+  list.push(...shuffle([[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,2],[2,2]].map(a=>make(current,...a))));
+ }else list=[[2,0],[2,1],[2,1],[0,1],[0,2],[0,3],[2,2],[2,2],[2,3],[2,4],[1,0],[1,1],[1,2],[1,0],[1,1],[3,0],[3,1],[3,2],[4,1],[4,2]].map(a=>make(current,...a));
+ exam={list,rows:[]};write(pauseKey(),exam);exercise();focusPanel();
+}
+function focusPanel(){$('panel').scrollIntoView({block:'start'})}
+function answer(n){
+ if(result)return;
+ if(!q.options&&!q.setting&&!work.length){$('feedback').innerHTML='<div class="msg">Effectue un tracé ou place un point avant de valider.</div>';return}
+ result=grade(q,work,tools.c,n);
+ if(exam){
+  exam.rows.push({...result,n,work,c:tools.c});
+  if(exam.rows.length===exam.list.length)return finish();
+  write(pauseKey(),exam);exercise();focusPanel();return;
+ }
+ if(!retry)SUIVI.done('p'+group,result.ok);
+ if(result.ok)SUIVI.niveau(group+'-'+level);
+ menu();
+ zoom=1;redraw();$('play').hidden=true;$('view').innerHTML='';
+ $('feedback').innerHTML='<div class="msg '+(result.ok?'ok':'ko')+'"><b>'+(result.ok?'Bravo !':'À revoir.')+'</b> '+stix(result.why.replace(' < ',' &lt; '))+'</div>'+(result.ok?'':'<div class="note">En orange, ton travail. En vert, un repère pour te corriger.</div>')+'<div class="row">'+(result.ok?'':btn('retry','Réessayer','primary'))+btn('other','Autre exercice',result.ok?'go':'')+(result.ok?btn('next','Niveau suivant'):'')+'</div>';
+}
+function finish(){
+ const rows=exam.rows,score=a=>a.filter(r=>r.ok).length,mes=score(rows.slice(0,10)),tra=score(rows.slice(10)),ok=mes>=8&&tra>=8;
+ if(ok||!won(current))write(keys[current],{ok,mes,tra,date:Date.now()});
+ write(pauseKey(),null);SUIVI.done('permis',ok);menu();
+ const details=rows.map((r,n)=>{let item=exam.list[n];return '<details><summary>'+(n+1)+'. '+(r.ok?'✓ Réussi':'À revoir')+' · '+stix(item.text)+'</summary><p>'+stix(r.why.replace(' < ',' &lt; '))+' '+(r.ok?'':stix(item.tip))+'</p><svg viewBox="0 0 760 430" style="background:white;width:100%;max-width:570px">'+item.base+r.work.map(t=>draw(t,r.ok?blue:orange)).join('')+solutionFor(item)+'</svg></details>'}).join('');
+ $('panel').innerHTML='<div class="msg '+(ok?'ok':'ko')+'"><b>'+(ok?'Bravo, tu as réussi !':'Poursuis ton entraînement.')+'</b> '+((current==='compas'?'Manipuler':'Vérifier')+' · '+mes+'/10 &nbsp; Construire · '+tra+'/10')+'</div>'+(ok?report()+bonus():'')+'<div class="row">'+btn('again','Repasser l’épreuve')+'</div><h3>Le détail de tes réponses</h3>'+details;
+ exam=null;focusPanel();
+}
+function solutionFor(item){const old=q;q=item;const s=guide();q=old;return s}
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('button')?.dataset.cmd;if(!a)return;
+ if(/^g\d+$/.test(a)||/^l\d+$/.test(a)){
+  exam=null;if(a[0]==='g'){group=+a.slice(1);level=0}else level=+a.slice(1);
+  menu();return group===groups[current].length?intro():exercise();
+ }
+ if(a==='pause'){exam=null;return intro()}
+ if(a==='resume'){exam=read(pauseKey());exercise();return focusPanel()}
+ if(a==='start'&&read(pauseKey())&&!confirm('Recommencer et effacer la tentative en cours ?'))return; if(a==='start'||a==='again')return start();
+ if(a==='print'){document.body.classList.add('print-permis');window.print();setTimeout(()=>document.body.classList.remove('print-permis'),800);return}
+ if(a==='other'||a==='retry'){exercise(a==='retry');return focusPanel()}
+ if(a==='next'){if(++level>=groups[current][group].length-1){level=0;group++}menu();if(group===groups[current].length)intro();else exercise();return}
+ if(a==='help'){$('feedback').innerHTML='<div class="msg">'+stix(q.tip)+'</div>';return}
+ if(a==='validate'||a.startsWith('ans'))return answer(Number(a.slice(3)));
+ command(a);
+});
+menu();exercise();
+</script>
+<script src="../compteur.js" defer></script>
+</body></html>

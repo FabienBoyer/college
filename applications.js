@@ -25,6 +25,7 @@
  * - les autres vont dans la deuxième partie de la page (« Préparer le brevet » en 3e),
  *   rangées dans un encadré selon leur champ section :
  *     section: "automatismes"   → encadré « Automatismes »
+ *     section: "permis"         → encadré « Mes permis »
  *     section: "revisions"      → encadré « Épreuves communes »
  *     section: "brevets"        → encadré « Sujets de brevet »
  *     section: "devoirs"        → encadré « Devoirs communs »
@@ -41,6 +42,9 @@
  * Fiche masquée aux élèves : ajouter son adresse dans visibilite.json, avec la valeur false.
  * L'ouverture se fait ensuite depuis la page prof/ ; le badge « Nouveau » part de la date d'ouverture.
  *
+ * Fiche qui apparaît seulement quand des permis sont obtenus : apres: ["equerre-permis", "compas-permis"]
+ * (clés de localStorage). Le professeur connecté la voit toujours.
+ *
  * Pour afficher une fiche sur plusieurs pages de classe, donner une liste :
  *   niveau: ["4e", "3e"]
  * et, si besoin, une description propre à une classe :
@@ -50,7 +54,7 @@
  * même si la fiche s'affiche sur une page de classe.
  * Une adresse complète https://… fonctionne aussi.
  */
-window.MISE_A_JOUR = "2026-12-26";
+window.MISE_A_JOUR = "2026-12-30";
 
 /*
  * Chapitre en cours sur chaque page de classe : il est encadré et signalé
@@ -74,7 +78,7 @@ window.APPLICATIONS_ELEVES = [
     niveau: "6e",
     theme: "Espace et géométrie",
     description: "Lire et utiliser les notations [AB], (AB), [AB) et ∈, mesurer un segment et utiliser son milieu, reconnaître rayon, diamètre et corde, puis la médiatrice et le cercle circonscrit à un triangle. Le chapitre se termine par deux D.S. blancs.",
-    parties: ["Cours", "1. Points et droites", "2. Longueur et milieu", "3. Cercle", "4. Médiatrice", "5. Cercle circonscrit", "6. D.S. blanc"],
+    parties: ["Cours", "1. Points et droites", "2. Longueur et milieu", "3. Cercle", "4. Médiatrice", "5. Cercle circonscrit", "6. D.S. blanc", "Permis équerre", "Permis compas"],
     url: "apps/elements-geometrie.html"
   },
   {
@@ -233,6 +237,50 @@ window.APPLICATIONS_ELEVES = [
     description: "Les tables d’addition, de soustraction et de multiplication jusqu’à 10, à savoir par cœur. Pour chaque table : je l’apprends, je la récite en cachant les résultats, je m’entraîne avec de l’aide, puis le défi d’une minute. Ma grille devient verte case par case quand la réponse vient vite deux jours différents, on gagne des ceintures de la blanche à la noire, et 102 coloriages magiques en pixel art entretiennent les tables.",
     parties: ["1. Additions", "2. Soustractions", "3. Multiplications", "4. Ma grille", "5. Pixel arts"],
     url: "apps/tables-calcul-mental.html"
+  },
+  {
+    titre: "Permis équerre",
+    ajout: "2026-12-30",
+    niveau: "6e",
+    section: "permis",
+    resume: "Vérifier un angle droit, tracer une perpendiculaire et une parallèle, puis passer l’épreuve.",
+    theme: "Espace et géométrie",
+    description: "S’entraîner avec une équerre et une règle que l’on déplace à l’écran : vérifier un angle droit, tracer des perpendiculaires et des parallèles, relever des défis. L’épreuve compte 10 vérifications et 10 tracés, et donne un permis à imprimer.",
+    parties: ["1. Vérifier", "2. Tracer une perpendiculaire", "3. Tracer une parallèle", "4. Défis", "Passer le permis"],
+    url: "apps/permis-equerre.html"
+  },
+  {
+    titre: "Permis compas",
+    ajout: "2026-12-30",
+    niveau: "6e",
+    section: "permis",
+    resume: "Régler le compas, reporter une longueur, tracer des cercles et des triangles, puis passer l’épreuve.",
+    theme: "Espace et géométrie",
+    description: "S’entraîner avec un compas et une règle que l’on déplace à l’écran : régler l’ouverture, tracer des cercles, comparer et reporter des longueurs, construire des triangles, relever des défis. L’épreuve compte 10 manipulations et 10 constructions, et donne un permis à imprimer.",
+    parties: ["1. Régler le compas", "2. Tracer des cercles", "3. Comparer et reporter", "4. Construire un triangle", "5. Défis", "Passer le permis"],
+    url: "apps/permis-compas.html"
+  },
+  {
+    titre: "Permis rapporteur",
+    niveau: "6e",
+    section: "permis",
+    resume: "Mesurer et tracer des angles avec un rapporteur, puis passer l’épreuve.",
+    theme: "Espace et géométrie",
+    description: "S’entraîner avec un rapporteur que l’on déplace et que l’on fait tourner à l’écran : mesurer des angles, en tracer, vérifier les mesures de la fiche faite en classe. L’épreuve compte 10 angles à mesurer et 10 angles à tracer, et donne un permis à imprimer.",
+    parties: ["S’entraîner à mesurer", "S’entraîner à tracer", "Les angles de la fiche", "Passer le permis"],
+    url: "apps/permis-rapporteur.html"
+  },
+  {
+    titre: "Permis géométrie (bonus)",
+    apres: ["equerre-permis", "compas-permis", "angles-rapporteur-permis"],
+    ajout: "2026-12-30",
+    niveau: "6e",
+    section: "permis",
+    resume: "Cinq constructions à réussir pour devenir Maître géomètre.",
+    theme: "Espace et géométrie",
+    description: "Cinq constructions où l’élève choisit lui-même ses instruments : un programme de construction, une figure à reproduire, une figure codée, deux distances et un cercle circonscrit. Ce permis bonus apparaît quand les permis équerre, compas et rapporteur sont obtenus. Il donne le diplôme de Maître géomètre.",
+    parties: ["S’entraîner", "Passer le permis", "Mon diplôme"],
+    url: "apps/permis-geometrie.html"
   },
   {
     titre: "Mon album de maths",

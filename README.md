@@ -18,6 +18,11 @@ et la balise ne s’applique pas aux PDF.
 - `compteur.js` : le compteur de visites anonyme (voir plus bas).
 - `apps/` : une application par fichier HTML autonome :
   Arithmétique, Équations, Fonctions (1), Triangles semblables, Calcul littéral (1) (3e) ; Nombres relatifs, Pyramides et cônes, Arithmétique, Pythagore et racine carrée, Proportionnalité (4e) ; Nombres entiers et décimaux, Éléments de géométrie, Comparer des nombres décimaux, Angles et rapporteur (6e).
+- `apps/permis-equerre.html`, `apps/permis-compas.html` : les permis équerre et compas (6e), ouverts aussi depuis Éléments de géométrie.
+  Résultat dans `equerre-permis` et `compas-permis` (`ok`, `date`, `mes`, `tra`), comme `angles-rapporteur-permis`.
+- `apps/permis-rapporteur.html` : le permis rapporteur (6e), sorti du chapitre Angles et rapporteur, qui garde un lien. Sa clé reste `angles-rapporteur-permis`.
+- `apps/permis-geometrie.html` : le permis bonus (6e), qui apparaît (champ `apres` de sa fiche) et s’ouvre quand les permis équerre, compas et rapporteur sont obtenus, ou si le professeur
+  est connecté. Résultat dans `geometrie-permis` (`ok`, `date`, `missions`).
 - `apps/album-maths.html` : l’album de cartes des 6e, masqué au départ. Le professeur connecté peut l’essayer avec
   `apps/album-maths.html#prof` (boutons d’essai, sans toucher à l’album d’un élève).
 - `apps/sachets.js` : le lien entre les exercices de 6e et l’album (barre de 0 à 5, sachet de la semaine, cartes légendaires). Les règles sont en tête

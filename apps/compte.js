@@ -52,7 +52,7 @@ window.COMPTE = window.COMPTE || (() => {
 
   /* ---------- Mon travail : le suivi de toutes les applications ---------- */
   const TABLES = "tables-6e-suivi", APPAREIL = "college-travail-appareil";
-  const TRAVAIL = /^(?!album-maths)[a-z0-9-]+-suivi$|^calcul-litteral-1-v1$|^angles-rapporteur-permis$/, BROUILLON = /^[a-z0-9-]+-ds-[A-Za-z0-9]+$|^college-brevets2026-/;
+  const TRAVAIL = /^(?!album-maths)[a-z0-9-]+-suivi$|^calcul-litteral-1-v1$|^(angles-rapporteur|equerre|compas|geometrie)-permis$/, BROUILLON = /^[a-z0-9-]+-ds-[A-Za-z0-9]+$|^(equerre|compas)-permis-session-v1$|^geometrie-permis-brouillon-v1$|^college-brevets2026-/;
   const cles = motif => { try { return Object.keys(localStorage).filter(k => motif.test(k)); } catch { return []; } };
   // les tables ont 300 calculs : on les écrit serrées
   function serre(k, x) {

@@ -1,0 +1,510 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Permis géométrie · Mathématiques 6e</title>
+<script src="../masque.js" data-app="ouverte"></script>
+<link rel="stylesheet" href="../fonts/polices.css"><style>
+:root{
+  --paper:#fbf8f1; --card:#fffefa; --ink:#1d3a8a; --ink2:#2c4fb5; --red:#2f7a45; --margin:#a9d3b5;
+  --line:#dbe3f3; --text:#1b2333; --muted:#5b6478;
+  --ok:#1f7a4d; --okbg:#e7f5ed; --ko:#b8322a; --kobg:#fcecea; --warn:#7a5200; --warnbg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--text); background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf7 31px 32px);
+  font:17px/1.55 "Atkinson Hyperlegible", "STIX Two Text", "Segoe UI", system-ui, sans-serif;
+}
+.m,.frac,.ang,svg text{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif}
+.m{font-size:1.08em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 10px}
+header h1{margin:0;color:var(--red);font-size:1.9rem;font-weight:700;letter-spacing:.2px}
+header h1 span{border-bottom:2px solid var(--red)}
+header p{margin:.35em 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);
+  padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
+nav button.on{background:var(--card);font-weight:700}
+nav button:hover{background:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
+.card::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--margin)}
+h2.ttl{margin:0 0 .6em;color:var(--red);font-size:1.45rem}
+h2.ttl span{border-bottom:2px solid var(--red)}
+h3{color:var(--ink);margin:1.2em 0 .4em}
+.retenir{border:2px solid var(--ink);border-radius:6px;padding:.6em .9em;margin:0 0 16px;color:var(--ink);background:#f6f8fe}
+.retenir b{display:block;color:var(--red);margin-bottom:.15em}
+.retenir ol,.retenir ul{margin:.2em 0 0;padding-left:1.3em}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.subtabs button,.levels button{font:inherit;font-size:.95rem;padding:.45em .9em;border-radius:999px;border:2px solid var(--ink2);background:#fff;color:var(--ink2);cursor:pointer}
+.subtabs button.on,.levels button.on{background:var(--ink2);color:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.levels .lab{color:var(--muted);margin-right:4px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.home .card h2{font-size:1.2rem;margin:0 0 .3em;color:var(--red)}
+.home .card p{margin:.2em 0 1em;color:var(--text)}
+.home .card{display:flex;flex-direction:column}.home .card>button,.home .card>.btn{margin-top:auto;align-self:flex-start}.home .card p.suivi-st{margin:auto 0 .7em;font-size:.88rem;color:var(--muted,#5b6478)}.home .card p.suivi-st+button,.home .card p.suivi-st+.btn{margin-top:0}
+.btn{font:inherit;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:.5em 1.05em;cursor:pointer;margin:.3em .4em .2em 0}
+.btn:hover{background:var(--ink2)}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.consigne{margin:.2em 0 .6em}
+.question{margin:.6em 0;font-weight:700;color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:6px auto 4px}
+
+body{padding:0 0 20px}header{padding-top:15px}header h1{font-size:1.75rem}header p{margin:4px 0}
+nav{margin-top:12px}nav button:last-child{margin-left:auto}button{touch-action:manipulation}
+button:hover:not(:disabled){filter:brightness(.94)}button:focus-visible,svg:focus-visible{outline:3px solid #d4811c;outline-offset:3px}
+main{padding-top:10px}.retenir{font-size:16px;margin-bottom:12px}.card{padding:15px 20px 19px 32px}
+#plan{display:block;width:100%;height:auto;max-height:62vh;border:1px solid #d6ddec;border-radius:10px;touch-action:none;user-select:none;background:white}
+#plan text{user-select:none;pointer-events:none}#plan [data-move]{cursor:grab}#plan.active *{cursor:crosshair!important}
+.row,.band{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.band{justify-content:space-between;margin:0 0 9px;color:var(--ink)}.band strong{flex:1}
+.row button,.band button,summary{font:inherit;font-size:.94rem;border-radius:7px;background:white;color:var(--ink);border:1.5px solid #9cadcf;padding:6px 11px;cursor:pointer}
+.row button.on,.row button.primary,.band button.on{background:var(--ink);color:white;border-color:var(--ink)}
+.row button:disabled{opacity:.5;cursor:default}.row button.go{background:#266e42;color:white;border-color:#266e42;font-weight:bold}
+#action{border-top:1px solid var(--line);padding-top:9px}.note,footer{font-size:.92rem;color:var(--muted)}
+#hint{color:var(--ink);padding:7px 0 0;font-size:1rem}
+.msg{margin-top:10px;padding:10px 12px;border-radius:7px;background:var(--warnbg);color:var(--warn)}
+.ok{background:var(--okbg);color:var(--ok)}.ko{color:var(--ko);background:var(--kobg)}
+footer{text-align:center;padding:1em}.levels button,.subtabs button{padding:.35em .78em}
+#panel:fullscreen{overflow:auto;background:var(--paper)}#panel:fullscreen #plan{max-height:70vh}
+#doc{text-align:center;padding:25px;background:#fff9dd;border:6px double #a27738;color:#654320;font-family:Georgia,serif}
+#doc input{font:inherit;color:inherit;text-align:center;background:none;border:0;border-bottom:1px dotted;max-width:95%}
+#doc h2{color:#8f311b;font-variant:small-caps;font-size:2em;margin:.4em}
+@media print{body:has(#doc) *{visibility:hidden}#doc,#doc *{visibility:visible!important}#doc{position:absolute;inset:10mm 0 auto}body{background:none}.card{border:none;box-shadow:none}}
+@media(max-width:680px){.wrap{padding:0 7px}.card{padding:9px 6px}.card:before{display:none}header h1{font-size:1.32rem}header p{font-size:.94rem}nav{gap:3px}nav button,.levels button,.subtabs button{padding:6px 9px;font-size:.89rem}nav button:last-child{margin-left:0}.row button,.band button{padding:7px 9px}#plan{max-height:none}.levels,.subtabs{gap:5px}.retenir{font-size:.93rem}.band strong{min-width:78%}.row{gap:5px}}
+header{padding-bottom:0}header h1{font-size:1.75rem}header p{margin:0}nav{margin-top:8px}nav button:last-child{margin-left:0}#top .levels{gap:6px;margin-bottom:8px}.levels button{padding:5px 11px}details.retenir{margin-bottom:10px;padding:4px 10px}summary{border:0;background:none;color:var(--red);font-weight:bold;padding:3px}#panel{padding-top:12px}.row button,.band button{padding:5px 10px}.band{gap:6px;line-height:1.3}.band strong{min-width:60%}#view{display:flex;gap:4px;flex-wrap:wrap}#tools{margin:0 0 7px;min-height:36px}#tools button:nth-child(-n+4){border-color:#2c4fb5;font-weight:bold}#plan{max-height:53vh}#plan text{pointer-events:none}#hint{min-height:28px;font-size:.94rem}.progress{font-size:.92em;color:#356141;margin-bottom:6px}#feedback:not(:empty){margin-top:6px}.msg{margin-top:6px}#panel:fullscreen #plan{max-height:60vh}#panel:fullscreen{padding-bottom:20px}#doc svg{width:125px}#doc h2{margin:.25em 0}#doc{background:radial-gradient(#fffef9,#fff5d8);outline:1px solid #ae8039;outline-offset:-14px}#doc input{width:85%;font-size:1.35em}#doc input::placeholder{font-size:.78em}#doc p{margin:.75em 0}#doc .date{font-size:.94em}#doc h2{font-size:clamp(25px,4vw,43px)}.log{border-top:1px solid #ddd;padding:.7em 0}.log summary{color:var(--ink)}.log svg{display:block;width:100%;max-width:570px;background:white}#panel:has(#doc){padding:20px}#panel:has(#doc)::before{display:none}
+@media print{body:has(#doc) header,body:has(#doc) #top,body:has(#doc) footer,body:has(#doc) .row,body:has(#doc) .log,body:has(#doc) .msg{display:none}#doc{position:static;padding:36px 22px}#doc input::placeholder{color:transparent}#panel{position:static}}
+@media(max-width:680px){#plan{max-height:none}.band strong{min-width:100%}#tools button,.row button{font-size:.9rem;padding:6px 8px}#view{margin-left:auto}nav button{font-size:.85rem}#top .levels button{font-size:.85rem;padding:4px 7px}}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:2px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:700;text-decoration:none}.back-home:hover{background:#eef2fb}.back-home:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ang{position:relative;display:inline-block;padding:0 .04em;font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.08em;line-height:1.15}
+.ang::before{content:"";position:absolute;left:4%;right:4%;top:-.2em;height:.3em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1 39 L50 2 L99 39' fill='none' stroke='%23000' stroke-width='1.3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+#panel a.btn{display:inline-block;text-decoration:none}
+@media print{body:has(#doc) #travail{display:none}}
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Permis géométrie</span></h1>
+<p>Je choisis mes instruments pour réaliser cinq constructions.</p><nav id="nav" aria-label="Permis"></nav></header>
+<main><div id="top"></div><section class="card" id="panel"></section><div id="travail"></div></main>
+<footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup><span id="storage"></span></footer></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), W=760,H=430,U=40,D=Math.PI/180;
+const ink='#1d3a8a',green='#187745',orange='#c65c0d',red='#bc3628',blue='#2574b7';
+const pt=(x,y)=>({x,y}), shift=(p,a,r)=>pt(p.x+r*Math.cos(a*D),p.y+r*Math.sin(a*D)),
+dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y), angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)/D,
+mid=(p,q)=>pt((p.x+q.x)/2,(p.y+q.y)/2), err=(a,b)=>Math.abs(((a-b)%180+450)%180-90),
+off=(p,l)=>Math.abs(Math.sin((angle(l,p)-l.a)*D)*dist(p,l)),
+clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),pick=a=>a[Math.floor(Math.random()*a.length)],rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const xy=p=>p.x+','+p.y, line=(p,q,c=ink,w=2.2,d='')=>`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`,
+dot=(p,r,c,w=1,f='none')=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" stroke="${c}" stroke-width="${w}" fill="${f}"/>`,
+label=(p,s,c=ink,n=20)=>`<text x="${p.x}" y="${p.y}" font-size="${n}" text-anchor="middle" dominant-baseline="central" fill="${c}" style="paint-order:stroke;stroke:white;stroke-width:3px">${s}</text>`,
+mark=(p,s='',a=-90,c=ink)=>line(shift(p,45,-5),shift(p,45,5),c,1.9)+line(shift(p,-45,-5),shift(p,-45,5),c,1.9)+(s?label(shift(p,a,19),s,c):''),
+full=(p,a,c=ink,d='')=>line(shift(p,a,-1000),shift(p,a,1000),c,2,d),
+arc=(p,r,a,b,c=blue,w=2)=>b-a>=359.99?dot(p,r,c,w):`<path d="M${xy(shift(p,a,r))}A${r} ${r} 0 ${b-a>180?1:0} 1 ${xy(shift(p,b,r))}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+seg=(p,q,s='AB',c=ink)=>line(p,q,c)+mark(p,s[0],angle(q,p),c)+mark(q,s[1],angle(p,q),c),
+cm=r=>String(Math.round(r/U*10)/10).replace('.',',')+' cm', L=(p,a)=>({...p,a}), circle=(p,r)=>({...p,r}), segment=(p,b)=>({...p,b}), point=p=>({...p}),
+kind=t=>t.r!=null?'cercle':t.a!=null?'droite':t.b?'segment':'point',
+draw=(t,c,d='')=>t.r!=null?(t.from!=null?arc(t,t.r,t.from,t.to,c):dot(t,t.r,c,2).replace('<circle','<circle stroke-dasharray="'+d+'"')):t.a!=null?full(t,t.a,c,d):t.b?line(t,t.b,c,2.4,d):mark(t,'',0,c);
+function meet(l,m){
+ if(l.b)l=L(l,angle(l,l.b));if(m.b)m=L(m,angle(m,m.b));
+ if(l.r&&m.r){
+  let d=dist(l,m);if(!d||d>l.r+m.r||d<Math.abs(l.r-m.r))return [];
+  let x=(l.r*l.r-m.r*m.r+d*d)/(2*d),a=angle(l,m),h=Math.sqrt(Math.max(0,l.r*l.r-x*x));
+  return [-h,h].map(y=>shift(shift(l,a,x),a+90,y));
+ }
+ if(l.r)return meet(m,l);
+ let v=shift(l,l.a,1),dx=v.x-l.x,dy=v.y-l.y;
+ if(m.r){let x=(m.x-l.x)*dx+(m.y-l.y)*dy,y=off(m,l);if(y>m.r)return [];
+  let h=Math.sqrt(m.r*m.r-y*y);return [x-h,x+h].map(t=>shift(l,l.a,t))}
+ let s=Math.sin((l.a-m.a)*D);if(Math.abs(s)<.001)return [];
+ return [shift(l,l.a,dist(l,m)*Math.sin((angle(l,m)-m.a)*D)/s)]
+}
+const angleGap=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
+function contains(t,p){return t.b?dist(t,p)+dist(p,t.b)<dist(t,t.b)+.1:t.from==null||angleGap(angle(t,p),(t.from+t.to)/2)<=(t.to-t.from)/2+.05}
+function fits(t,u){
+ if(kind(t)!==kind(u))return false;
+ if(t.r)return dist(t,u)<=5&&Math.abs(t.r-u.r)<=4&&(t.toward!=null?u.from!=null&&contains(u,shift(t,t.toward,t.r)):u.from==null);
+ if(t.a!=null)return err(t.a,u.a)<=1.5&&off(t,u)<=5;
+ if(t.b)return dist(t,u)<=6&&dist(t.b,u.b)<=6||dist(t,u.b)<=6&&dist(t.b,u)<=6;
+ return dist(t,u)<=6;
+}
+
+const PR=190,INK=ink,deg=D,r1=v=>Math.round(v*10)/10,C={bleu:blue,rouge:red},txt=(x,y,s,c,n)=>label(pt(x,y),s,c,n);
+function protG(st,o={}){
+ let g=`<g class="${o.cls||''}" transform="translate(${r1(st.x)} ${r1(st.y)}) rotate(${r1(-st.rot)})" opacity="${r1(st.op??1)}">`;
+ g+=`<path class="prot-body" d="M${-PR} 0A${PR} ${PR} 0 0 1 ${PR} 0Z" fill="#fdf6df" fill-opacity=".74" stroke="${INK}" stroke-width="1.4"/>`;
+ g+=`<path d="M${-PR+44} 0A${PR-44} ${PR-44} 0 0 1 ${PR-44} 0" fill="none" stroke="${INK}" stroke-width=".6" pointer-events="none"/>`;
+ let t='';
+ for(let a=0;a<=180;a++){const l=a%10===0?15:a%5===0?10:6,c=Math.cos(a*deg),s=Math.sin(a*deg);t+=`<line x1="${r1(PR*c)}" y1="${r1(-PR*s)}" x2="${r1((PR-l)*c)}" y2="${r1(-(PR-l)*s)}" stroke="${INK}" stroke-width="${a%5===0?1.1:.6}"/>`;}
+ for(let a=0;a<=180;a+=10){const c=Math.cos(a*deg),s=Math.sin(a*deg);t+=txt((PR-28)*c,-(PR-28)*s,String(a),INK,13)+txt((PR-56)*c,-(PR-56)*s,String(180-a),C.bleu,12);}
+ t+=`<line x1="-10" y1="0" x2="10" y2="0" stroke="${C.rouge}" stroke-width="2"/><line x1="0" y1="-10" x2="0" y2="0" stroke="${C.rouge}" stroke-width="2"/>`;
+ g+=`<g pointer-events="none">${t}</g>`;
+ (o.hls||[]).forEach(h=>{if(!(h.p>0))return;const ext=h.side==='ext',r=ext?PR-8:PR-44,v=h.val*Math.min(1,h.p),a0=ext?0:180,a1=ext?v:180-v;
+  const P=(a)=>({x:r*Math.cos(a*deg),y:-r*Math.sin(a*deg)}),A=P(a0),B=P(a1);
+  g+=`<path d="M${r1(A.x)} ${r1(A.y)}A${r} ${r} 0 0 ${ext?0:1} ${r1(B.x)} ${r1(B.y)}" fill="none" stroke="${h.col||C.orange}" stroke-width="6" stroke-opacity=".75" stroke-linecap="round" pointer-events="none"/>`;
+  g+=`<circle cx="${r1(A.x)}" cy="${r1(A.y)}" r="6" fill="${h.col||C.orange}" pointer-events="none"/>`;});
+ if(o.handle)g+=`<g class="prot-rot" style="cursor:grab"><circle cx="${PR+26}" cy="0" r="15" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M${PR+19} -4a8 8 0 1 1 3 9" fill="none" stroke="${INK}" stroke-width="2"/><path d="M${PR+16} -9l3 6 5-4" fill="none" stroke="${INK}" stroke-width="2"/></g>`;
+ return g+'</g>';}
+const titles=['Programme','Reproduction','Figure codée','Balises','Cercle circonscrit'];
+const tick=(p,b,c=ink)=>line(shift(mid(p,b),angle(p,b)+65,-7),shift(mid(p,b),angle(p,b)+65,7),c,2.4);
+function square(p,b,v,c=ink){
+ const x=shift(p,angle(p,b),16),y=shift(p,angle(p,v),16),z=shift(x,angle(p,v),16);
+ return line(x,z,c)+line(y,z,c);
+}
+function make(i){
+ const a=pt(rand(264,304),i===0?214:rand(263,289)),w=pick([160,180,200,220]),b=shift(a,0,w),m=mid(a,b);
+ let base=seg(a,b),pts=[a,b],given=[segment(a,b)],sol=[],text,tip,reason,code=false,letters=[],h=pick([100,120,140]);
+ const named=(p,name)=>({...p,name});
+ if(i===0){
+  const u=pick([45,50,55,60,65,70,75]),r=pick([120,140,160,180]),v=shift(a,-u,r),s=shift(a,u,r);
+  text='Construis le triangle ABC au-dessus de [AB] avec AC = '+cm(r)+' et un angle BAC de '+u+'°. Place ensuite D, symétrique de C par rapport à (AB).';
+  letters=['C','D'];sol=[named(v,'C'),named(s,'D'),segment(a,v),segment(b,v)];
+  tip='Place le centre du rapporteur en A. Pars de la graduation 0 située du côté de B. Marque la direction puis reporte la longueur AC.';
+  reason='La droite (AB) doit couper [CD] en son milieu et lui être perpendiculaire. Les points C et D sont à la même distance de A.';
+ }
+ if(i===1){
+  const x=pt(30,204),y=shift(x,0,w),z=shift(y,-90,h),t=shift(x,-90,h),v=shift(b,-90,h),s=shift(a,-90,h);
+  pts.push(x,y,z,t);given.push(segment(x,y),segment(y,z),segment(z,t),segment(t,x));
+  base+=seg(x,y,'EF')+line(y,z)+line(z,t)+line(t,x)+mark(t,'H')+mark(z,'G')+dot(mid(x,z),h/2,ink,2)+label(pt(30+w/2,239),'Modèle',ink,18);
+  text='Reproduis le rectangle et son cercle en vraie grandeur sur [AB], au-dessus du segment. A correspond à E, B à F, C à G et D à H.';
+  letters=['C','D'];sol=[named(v,'C'),named(s,'D'),segment(b,v),segment(v,s),segment(s,a),circle(mid(a,v),h/2)];
+  tip='Prends la longueur EH au compas. Trace deux perpendiculaires à (AB) et reporte cette longueur sur chacune.';
+  reason='Les diagonales du rectangle se coupent au centre du cercle. Le rayon correspond à la moitié de la longueur EH.';
+ }
+ if(i===2){
+  const x=pt(61,166),y=pt(208,136),z=pt(42,73),v=shift(a,-90,w);
+  base+=seg(x,y)+line(y,z)+line(z,x)+mark(z,'C')+tick(x,y)+tick(x,z)+square(x,y,z)+label(pt(120,210),'Croquis',ink,17);
+  text='Construis sur [AB] le triangle ABC décrit par ce croquis, avec C au-dessus de [AB]. Reproduis aussi les trois marques de codage. Le croquis n’est pas à l’échelle.';
+  letters=['C'];code=true;sol=[named(v,'C'),segment(a,v),segment(b,v),{...segment(a,b),tick:true},{...segment(a,v),tick:true},{...a,u:b,v}];
+  tip='Regarde le petit carré et les deux traits identiques. Quelles informations donnent-ils sur le triangle ?';
+  reason='Le triangle est rectangle et isocèle en A. On reporte AB sur la perpendiculaire à (AB) en A.';
+ }
+ if(i===3){
+  a.y=b.y=m.y=213;
+  const r=pick([140,160,180]),dy=Math.sqrt(r*r-w*w/4);
+  base=seg(a,b);sol=[shift(m,90,dy),shift(m,-90,dy)];
+  text='Une balise doit être à '+cm(r)+' de A et à la même distance de B que de A. Marque toutes les positions possibles avec « Point ».';
+  tip='Sur quelle ligne se trouvent tous les points à '+cm(r)+' de A ? Et ceux à la même distance de B ?';
+  reason='Les deux cercles de centres A et B et de rayon '+cm(r)+' se coupent en deux points. Chacun satisfait les deux conditions.';
+ }
+ if(i===4){
+  const x=pick([-52,-24,36,64]),y=pick([132,148,164]),v=pt(m.x+x,m.y-y),o=shift(m,-90,(x*x+y*y-w*w/4)/(2*y));
+  pts.push(v);given.push(segment(a,v),segment(b,v));base+=line(a,v)+line(b,v)+mark(v,'C');
+  letters=['O'];sol=[named(o,'O'),circle(o,dist(a,o))];
+  text='Les trois tours A, B et C doivent se trouver sur un même cercle. Marque son centre O et trace ce cercle.';
+  tip='Le centre est à égale distance de deux sommets. Sur quelle droite se trouve-t-il ? Recommence avec deux autres sommets.';
+  reason='Deux médiatrices du triangle se coupent en O. Comme OA = OB = OC, le cercle de centre O passant par A passe aussi par B et C.';
+ }
+ return {i,base,pts,given,sol,text,tip,reason,code,letters,allow:['r','e','c','p'],tool:'r'};
+}
+function renderItem(t,c,d=''){
+ if(t.tick)return tick(t,t.b,c);
+ if(t.u)return square(t,t.u,t.v,c);
+ if(t.name)return mark(t,t.name,t.name==='C'?-65:t.name==='D'?(t.y>300?65:-125):-45,c);
+ return draw(t,c,d);
+}
+function matches(t,v){
+ if(t.u)return v.u&&dist(t,v)<=7&&((angleGap(angle(t,t.u),angle(v,v.u))<4&&angleGap(angle(t,t.v),angle(v,v.v))<4)||(angleGap(angle(t,t.u),angle(v,v.v))<4&&angleGap(angle(t,t.v),angle(v,v.u))<4));
+ if(!!t.tick!==!!v.tick||!!v.u||t.name!==v.name)return false;
+ return fits(t,v);
+}
+function assess(item,items){
+ const used=new Set(),matched=item.sol.map(t=>{
+  const j=items.findIndex((v,n)=>!used.has(n)&&matches(t,v));if(j>=0)used.add(j);return j;
+ });
+ let n=matched.indexOf(-1),t=item.sol[n],why='';
+ if(n!==-1){
+  if(t.name)why=!items.some(z=>z.name===t.name)?'Marque le point '+t.name+' avec le bouton correspondant.':({
+   C:['Vérifie la longueur AC et la mesure de l’angle en A.','C doit correspondre au sommet G du modèle.','Vérifie la longueur AC et l’angle en A.'][item.i],
+   D:item.i===0?'Vérifie que (AB) est la médiatrice de [CD].':'D doit correspondre au sommet H du modèle.',
+   O:'Vérifie que O est à la même distance des trois sommets.'
+  })[t.name];
+  else if(t.r)why=items.some(z=>z.r&&dist(z,t)<=5)?'Vérifie le rayon et trace le cercle entier.':'Vérifie le centre du cercle.';
+  else if(t.tick||t.u)why=t.tick?'Vérifie les deux marques de longueurs égales.':'Il manque le bon codage de l’angle droit.';
+  else if(t.b)why='Vérifie les côtés de la figure. Utilise « Segment » pour relier deux sommets.';
+  else why='Vérifie les deux distances et cherche toutes les positions possibles.';
+ }else if(item.i===3&&items.some((v,j)=>kind(v)==='point'&&!used.has(j)))why='Tu as marqué trop de positions. Garde seulement celles qui respectent les deux distances.';
+ if(!why&&item.i===0){
+  const v=items[matched[0]],s=items[matched[1]],a=item.pts[0];
+  if(angleGap(angle(a,v),angle(a,item.sol[0]))>2||Math.abs(dist(a,v)-dist(a,item.sol[0]))>4)why='Ajuste l’angle en A à 2° près et la longueur AC à 1 mm près.';
+  else if(dist(s,pt(v.x,2*a.y-v.y))>7)why='Vérifie le symétrique de C.';
+ }
+ if(!why&&item.i===4){
+  const c=items[matched[1]];if(item.pts.some(p=>Math.abs(dist(p,c)-c.r)>6)||dist(c,items[matched[0]])>6)why='Le cercle doit être centré en O et passer par les trois sommets.';
+ }
+ return {ok:!why,why:why||item.reason};
+}
+
+let q,tools,work,active,mode,first,drag,result,zoom,center,board,exam=null,showSol=false,hidden=false;
+const origin=pt(0,0), att=(id,act,body)=>`<g data-move="${id}" data-act="${act}">${body}</g>`;
+function scale(n,nums=true){
+ let s='';
+ for(let i=0;i<=n*10;i++){
+  const m=i%10===0;s+=line(pt(i*4,0),pt(i*4,m?13:i%5?5:9),ink,m?1.2:.68);
+  if(m&&nums)s+=label(pt(i*4,24),i/10,ink,14);
+ }return s;
+}
+function icon(p,txt,c=ink){return dot(p,14,c,1.8,'#fff')+label(p,txt,c,19)+dot(p,21,'none',0,'transparent')}
+function instrument(id,t){
+ const open=`<g transform="translate(${xy(t)}) rotate(${t.a})">`,end='</g>';
+ if(id==='c'){
+  const r=t.r,h=Math.sqrt(Math.max(3400,185*185-r*r/4)),J=pt(r/2,-h),X=pt(r,0),
+  leg=(p,c)=>line(p,J,'#213552',3)+line(shift(p,angle(p,J),20),J,'#163452',14)+line(shift(p,angle(p,J),20),J,c,11)+line(shift(p,angle(p,J),35),J,'#ffffff77',2);
+  return open+att(id,'move',line(J,shift(J,-90,26),ink,11)+leg(origin,'#4774a3')+leg(X,'#bd4937')+dot(J,15,'#152f55',2,'#dbe6ef')+dot(J,6,ink,1,ink)+line(shift(J,0,-18),shift(J,0,18),ink,3)+dot(origin,7,ink,1.6)+dot(origin,18,'none',0,'transparent'))+
+  att(id,'radius',dot(X,9,red,2,'#f77c5c44')+dot(X,19,'none',0,'transparent'))+
+  att(id,'rotate',icon(pt(r+29,0),'↻'))+end;
+ }
+ if(id==='p')return att(id,'move',protG({...t,rot:-t.a},{handle:true}).replace('class="prot-rot"','data-move="p" data-act="rotate"'));
+ if(id==='r')return open+att(id,'move','<rect x="-12" y="0" width="510" height="56" rx="2" fill="#ffecb4" fill-opacity=".72" stroke="#99662a" stroke-width="1.5"/>'+(q.graduated===false?'':scale(12))+dot(origin,4,ink,1))+
+ att(id,'rotate',icon(pt(458,41),'↻')+icon(pt(62,41),'↻'))+end;
+ let f=t.f;
+ return open+att(id,'move',`<g transform="scale(1 ${f})"><path fill-rule="evenodd" d="M0 0H280L0 182ZM42 39V118L164 39Z" fill="#bfdfef" fill-opacity=".69" stroke="#193e75" stroke-width="1.7" stroke-linejoin="round"/><path d="M0 17H17V0" fill="#b8322a25" stroke="#b8322a" stroke-width="1.8"/>${scale(6,false)}</g>`+
+ label(pt(131,21*f),'1',ink,18)+label(pt(17,89*f),'2',ink,18)+dot(origin,5,'#b52f25',1.6)+dot(origin,17,'none',0,'transparent'))+att(id,'rotate',icon(pt(201,21*f),'↻'))+end;
+}
+function guide(){return q.sol.map(t=>renderItem(t,green,'6 4')).join('')}
+function redraw(){
+ const w=W/zoom,h=H/zoom;
+ board.setAttribute('viewBox',[clamp(center.x-w/2,0,W-w),clamp(center.y-h/2,0,H-h),w,h].join(' '));
+ board.classList.toggle('active',!!mode);
+ board.innerHTML=q.base+work.map(t=>renderItem(t,result&&!result.ok?orange:blue)).join('')+(first?mark(first,'',0,red):'')+
+ (showSol?guide():'')+
+ (!hidden&&!result&&!showSol?Object.keys(tools).sort((a,b)=>(a===active)-(b===active)).map(id=>tools[id].visible?instrument(id,tools[id]):'').join(''):'');
+}
+function anchors(){
+ const points=q.pts.slice(),ls=work.filter(t=>!t.tick&&!t.u).concat(q.given);
+ for(const t of work){if(t.b)points.push(t,t.b);else if(t.a==null)points.push(t)}
+ for(let i=0;i<ls.length;i++)for(let j=0;j<i;j++){
+  const l=ls[i],m=ls[j];if(kind(l)==='point'||kind(m)==='point')continue;
+  for(const p of meet(l,m))if(contains(l,p)&&contains(m,p))points.push(p);
+ }
+ const r=tools.r;if(r.visible&&!(drag?.t===r)&&!r.rail)for(let i=0;i<=120;i++)points.push(shift(r,r.a,4*i));
+ if(tools.c.visible&&drag?.t!==tools.c)points.push(shift(tools.c,tools.c.a,tools.c.r));return points.map(p=>pt(p.x,p.y));
+}
+function snap(p){let best=9/Math.sqrt(zoom),out=p;for(const m of anchors()){const d=dist(m,p);if(d<best){best=d;out=m}}return out}
+function loc(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());return pt(p.x,p.y)}
+function addStroke(s){undoStack.push(work.slice());if(s.name)work=work.filter(t=>t.name!==s.name);work.push(s);saveDraft();mode='';first=null;controls();redraw()}
+function lockRail(){
+ const t=tools.e,r=tools.r;r.visible=true;r.rail=true;r.a=t.a+90*t.f;Object.assign(r,shift(t,r.a,-162));if(t.f<0)Object.assign(r,shift(r,t.a,-56));
+}
+function rotate(t,a){if(t.rail||t===tools.e&&tools.r.rail)return;t.a=a;redraw()}
+function bind(){
+ board.onpointerdown=e=>{
+  if(result||showSol||drag)return;e.preventDefault();const p=loc(e);
+  if(mode&&mode!=='pan'){
+   const v=snap(p);
+   if(mode==='erase'){
+    const gap=t=>t.tick?dist(v,mid(t,t.b)):t.u?dist(v,t):t.r?(contains(t,v)?Math.abs(dist(t,v)-t.r)+5:999):t.b?Math.max(off(v,L(t,angle(t,t.b))),dist(t,v)+dist(t.b,v)-dist(t,t.b))+5:t.a!=null?off(v,t)+6:dist(v,t);
+    const t=work.slice().reverse().sort((x,y)=>gap(x)-gap(y))[0];
+    if(t&&gap(t)<19){undoStack.push(work.slice());work=work.filter(z=>z!==t);saveDraft();mode='';controls();redraw()}return;
+   }
+   if(mode.startsWith('mark'))return addStroke({...v,name:mode.slice(4)});
+   if(mode==='point')return addStroke(v);
+   if(!first){first=v;controls();redraw();return}
+   if(dist(first,v)<8)return;
+   if(mode==='tick')return addStroke({...segment(first,v),tick:true});
+   if(mode==='right'){if(!ray){ray=v;controls();return}const u=ray;ray=null;return addStroke({...first,u,v})}
+   return addStroke(mode==='segment'?segment(first,v):L(first,angle(first,v)));
+  }
+  const g=e.target.closest('[data-move]');
+  if(mode==='pan'||!g&&zoom>1){drag={id:e.pointerId,pan:true,x:e.clientX,y:e.clientY,start:center,scale:board.getScreenCTM().a}}
+  else if(g){
+   const id=g.dataset.move,t=tools[id],act=g.dataset.act;
+   if(t.rail||id==='e'&&tools.r.rail&&act==='rotate')return;
+   active=id;drag={id:e.pointerId,t,act,start:{...t},p};controls();
+  }else return;
+  board.setPointerCapture(e.pointerId);
+ };
+ board.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;let {t,start,act,p}=drag;
+  if(drag.pan){const dx=W/(2*zoom),dy=H/(2*zoom);center=pt(clamp(start.x+(drag.x-e.clientX)/drag.scale,dx,W-dx),clamp(start.y+(drag.y-e.clientY)/drag.scale,dy,H-dy));redraw();return}
+  let v=loc(e);
+  if(act==='rotate')rotate(t,start.a+angle(start,v)-angle(start,p));
+  else if(act==='radius'){
+   let X=snap(v);t.a=angle(t,X);if(!t.lock)t.r=clamp(dist(t,X),12,348);
+  }else{
+   let X=pt(clamp(start.x+v.x-p.x,0,W),clamp(start.y+v.y-p.y,0,H));
+   if(t===tools.e&&tools.r.rail)X=shift(start,t.a+90,dist(start,X)*Math.sin((angle(start,X)-t.a)*D));
+   else X=snap(X);
+   Object.assign(t,X);
+  }
+  redraw();
+ };
+ board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ board.onwheel=e=>{if(hidden||result||showSol||mode||e.ctrlKey)return;e.preventDefault();const t=tools[active];rotate(t,t.a+Math.sign(e.deltaY)*(e.shiftKey?5:1))};
+ board.onkeydown=e=>{
+  let d={ArrowLeft:180,ArrowRight:0,ArrowUp:270,ArrowDown:90}[e.key];if(d==null||result||showSol)return;e.preventDefault();
+  const t=tools[active];if(t.rail)return;
+  if(t===tools.e&&tools.r.rail)d=t.a+(d===0||d===90?90:-90);
+  Object.assign(t,shift(t,d,e.shiftKey?5:1));redraw();
+ };
+}
+function resetTools(){
+ tools={r:{x:122,y:363,a:0,visible:false},e:{x:53,y:75,a:0,f:1},c:{x:473,y:325,r:104,a:0},p:{x:331,y:333,a:0}};
+ active=q.tool;zoom=1;center=pt(W/2,H/2);mode='';first=null;hidden=true;showSol=false;drag=null;ray=null;
+ if(q.guided){Object.assign(tools.e,q.ref);lockRail()}
+}
+
+const btn=(a,t,cl='',off=false)=>`<button data-cmd="${a}" class="${cl}" ${off?'disabled':''}>${t}</button>`;
+function controls(){
+ let t=tools[active],r=tools.r,rail=r.rail,locked=t.rail||active==='e'&&rail;
+ const B=(a,t,on=false,d=false)=>btn(a,t,on?'on':'',d),toolsNames={c:'Compas',r:'Règle',p:'Rapporteur',e:'Équerre'};
+ let s=q.allow.map(id=>B('use'+id,toolsNames[id],id===active&&!hidden&&!mode)).join('');
+ if(!hidden){
+  if(active==='c'){
+   s+=B('lock',t.lock?'Ouverture bloquée':'Bloquer l’ouverture',t.lock)+B('less','− 1 mm',false,t.lock)+B('more','+ 1 mm',false,t.lock);
+  }
+  s+=[-5,-1,1,5].map(a=>B('rot'+a,(a<0?'↺ ':'↻ ')+Math.abs(a)+'°',false,locked)).join('');
+  if(active==='e')s+=B('flip','Retourner',false,rail);
+  if(q.allow.includes('e')&&(active==='e'||rail))s+=B('rail',rail?'Libérer la règle':'Caler la règle',rail);
+  s+=B('hide','Ranger');
+ }
+ s+=B('reset','Replacer les outils');
+ $('tools').innerHTML=s;
+ let drawbar='';
+ if(!hidden){
+  if(active==='e')drawbar+=B('edge1','Tracer sur 1')+B('edge2','Tracer sur 2');
+  if(active==='r')drawbar+=B('edge1','Tracer le long de la règle');
+  if(active==='c')drawbar+=B('circle','Cercle')+B('arc','Arc de cercle');
+ }
+ if(!q.setting&&!q.options&&(!q.ref||q.double)){
+  drawbar+=q.letters.map(x=>B('mark'+x,'Point '+x,mode==='mark'+x)).join('')+B('point','Point',mode==='point');
+  if(q.code)drawbar+=B('tick','Longueurs égales',mode==='tick')+B('right','Angle droit',mode==='right');
+  if(q.allow.includes('r'))drawbar+=B('segment','Segment',mode==='segment')+B('line','Droite',mode==='line');
+ }
+ $('draw').innerHTML=drawbar+B('undo','↶ Annuler',false,!first&&!undoStack.length)+B('erase','Gomme',mode==='erase',!work.length);
+ $('hint').textContent=mode==='tick'?'Clique sur les deux extrémités d’un segment. Recommence sur l’autre segment.':mode==='right'?(ray?'Clique sur le second côté de l’angle.':first?'Clique sur le premier côté de l’angle.':'Clique sur le sommet de l’angle droit.'):mode==='erase'?'Clique sur le tracé à effacer.':mode.startsWith('mark')?'Clique sur la feuille pour placer '+mode.slice(4)+'.':mode?(mode==='pan'?'Fais glisser la feuille pour la déplacer.':mode==='point'?'Clique sur la feuille pour marquer un point.':first?'Place le second point.':'Place le premier point.') :
+ hidden?'Choisis un instrument ou un outil de tracé.':active==='c'?('Déplace le compas par la branche bleue. '+(t.lock?'La mine tourne à ouverture constante.':'Déplace la mine rouge pour régler l’ouverture.')):rail?'Fais glisser l’équerre le long de la règle. Le bord 1 garde sa direction.':active==='e'?'Déplace l’équerre par sa surface et tourne-la avec la poignée ↻. Les numéros indiquent les deux bords.':active==='r'?'Déplace la règle par sa surface. La poignée ↻ la fait tourner autour du zéro.':'Place le centre sur le sommet et aligne le zéro sur le côté connu.';
+ $('view').innerHTML=B('zoom',zoom===1?'Zoom ×2':'Vue entière')+(zoom>1?B('pan','Déplacer la vue',mode==='pan'):'')+B('full',document.fullscreenElement?'Réduire':'Plein écran');
+}
+function command(a){
+ let t=tools[active],r=tools.r;if(a!=='zoom'&&a!=='full')ray=null;
+ if(a==='full'){(document.fullscreenElement?document.exitFullscreen():$('panel').requestFullscreen()).catch(()=>$('panel').scrollIntoView());return}
+ if(a==='zoom'){zoom=zoom===1?2:1;center=hidden?pt(W/2,H/2):pt(t.x,t.y);if(mode==='pan')mode=''}
+ if(a==='pan')mode=mode==='pan'?'':'pan';
+ if(a.startsWith('use')){active=a[3];tools[active].visible=true;hidden=false;first=null;mode=''}
+ if(a==='hide'){t.visible=false;if(t===r||t===tools.e)r.rail=false;active=Object.keys(tools).find(id=>tools[id].visible)||active;hidden=!tools[active].visible}
+ if(a==='reset')resetTools();
+ if(a==='flip')t.f*=-1;
+ if(a==='rail'){if(r.rail)r.rail=false;else lockRail();active='e'}
+ if(a==='lock')t.lock=!t.lock;
+ if(a==='more'||a==='less')t.r=clamp(t.r+(a==='more'?4:-4),12,348);
+ if(a.startsWith('rot'))rotate(t,t.a+Number(a.slice(3)));
+ if(a.startsWith('edge'))return addStroke(L(pt(t.x,t.y),t.a+(a==='edge2'?90*t.f:0)));
+ if(a==='circle'||a==='arc')return addStroke({...circle(pt(t.x,t.y),t.r),...(a==='arc'?{from:t.a-50,to:t.a+50}:{})});
+ if(['segment','point','line','tick','right','erase'].includes(a)||a.startsWith('mark')){mode=mode===a?'':a;first=null}
+ if(a==='undo'){if(!first)work=undoStack.pop()||work;first=null;mode='';saveDraft()}
+ controls();redraw();
+}
+document.addEventListener('fullscreenchange',()=>{if($('tools')&&!result)controls()});
+
+let index=0,ray=null,undoStack=[],session=null,page='practice';
+const key='geometrie-permis',draft=key+'-brouillon-v1';
+const memory={};
+function read(k,f=null){try{return JSON.parse(localStorage.getItem(k))??memory[k]??f}catch{return memory[k]??f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));delete memory[k]}catch{memory[k]=v;$('storage').textContent=' · Ce navigateur n’enregistre rien.'}}
+// lettres des points, droites et segments en STIX ; un angle porte un chapeau
+const stix=s=>s.replace(/\bangle ([A-Z]{3})\b/g,'angle <span class="ang">$1</span>').replace(/(<[^>]+>[^<]*<\/span>)|[\[(]?\b(?:[A-Z]{1,4}|Ox)\b(?!’)[\])]?|\([df]\)/g,(x,html)=>html||'<span class="m">'+x+'</span>');
+function makeSuivi(app,modules){
+ const KEY=app+'-suivi';
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ st.m=st.m||{};st.ds=st.ds||{};st.niv=st.niv||{};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+ const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
+ function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
+  return `<table class="suivi-t"><tr><th>Partie</th><th>Exercices faits</th><th>Sans erreur</th></tr>${rows}</table>`;}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:#2f7a45;font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}';document.head.append(c);}
+ return {
+  done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
+  niveau(id){st.niv[id]=1;save();},
+  reussi(id){return !!st.niv[id];},
+  status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
+  box(){const sec=document.createElement('section');sec.className='card suivi';
+   sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait, partie par partie. Un exercice est « sans erreur » s’il est réussi au premier essai.</p>${table(st)}
+    <p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+    <details class="compte-efface"><summary>Effacer mon travail sur cet appareil</summary><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+   const $s=k=>sec.querySelector(`[data-s="${k}"]`);
+   let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{},niv:{}};save();nav();});
+   return sec;}
+ };
+}
+const SUIVI=makeSuivi('permis-geometrie',titles.map((t,i)=>['m'+i,t]).concat([['permis','Permis géométrie (épreuves passées / réussies)']]));
+let retry=false;
+const passed=()=>read(key)?.ok;
+const isLocal=location.protocol==='file:'||['localhost','127.0.0.1','::1'].includes(location.hostname);
+const missing=()=>[['equerre-permis','Permis équerre','permis-equerre.html'],['compas-permis','Permis compas','permis-compas.html'],['angles-rapporteur-permis','Permis rapporteur','permis-rapporteur.html']].filter(([k])=>!read(k)?.ok);
+function gate(){
+ if(isLocal||window.MASQUE?.prof||!missing().length||passed())return go('practice');
+ $('panel').innerHTML='<h2 class="ttl">La dernière épreuve</h2><p>Ce permis bonus s’ouvre quand tu as les permis équerre, compas et rapporteur. Il te reste à obtenir :</p><p>'+missing().map(a=>'<a class="btn" href="'+a[2]+'">'+a[1]+'</a>').join(' ')+'</p>'+'<div class="row">'+btn('reload','Vérifier mes permis')+'</div>';
+}
+const nav=()=>{
+ $('nav').innerHTML=[['practice','S’entraîner'],['exam','Passer le permis'],['diploma','Mon diplôme']].map(([k,s])=>btn(k,s,k===page?'on':'')).join('');
+ $('top').innerHTML=page==='practice'?'<div class="levels">'+titles.map((s,i)=>btn('level'+i,(i+1)+'. '+s+(SUIVI.reussi('m'+i)?' ✓':''),i===index?'on':'')).join('')+'</div>':'';
+ $('travail').replaceChildren(SUIVI.box());
+};
+function go(k){
+ session=null;page=k;result=null;nav();$('feedback')?.replaceChildren();
+ if(k==='practice')task(make(index));
+ if(k==='exam')intro();
+ if(k==='diploma')diploma();
+}
+function intro(){
+ const saved=read(draft);
+ $('panel').innerHTML='<h2 class="ttl"><span>L’épreuve du Maître géomètre</span></h2><p>Tu as cinq missions à réussir, sans limite de temps. Choisis tes instruments et garde tes traits de construction. Marque les points demandés avec les boutons qui portent leur nom.</p><p>Tu découvriras le bilan à la fin. Tu pourras ensuite reprendre uniquement les missions à corriger. Une mission réussie reste acquise pendant cette épreuve.</p><p class="note">Précision visée sur la règle virtuelle : 1 mm pour les longueurs et 2° pour les angles. Tu peux agrandir la feuille. Ton travail est sauvegardé après chaque tracé.</p><div class="row">'+(saved?btn('resume',saved.index===5?'Voir mon bilan':'Reprendre la mission '+(saved.index+1),'go'):'')+btn('start',saved?'Recommencer l’épreuve':'Commencer l’épreuve','primary')+'</div>';
+}
+function start(){
+ if(read(draft)&&!confirm('Remplacer la tentative en cours par cinq nouvelles constructions ?'))return;
+ session={questions:titles.map((_,i)=>make(i)),works:titles.map(()=>[]),done:[],index:0};save(draft,session);resume();
+}
+function resume(){
+ session=read(draft);if(!session)return intro();
+ if(session.index===5)return finish();
+ task(session.questions[session.index],session.works[session.index].slice());
+}
+function saveDraft(){if(session&&session.index<5){session.works[session.index]=work.slice();save(draft,session)}}
+function task(item,lines=[]){
+ q=item;retry=false;work=lines;undoStack=lines.map((_,i)=>lines.slice(0,i));result=null;resetTools();
+ $('panel').innerHTML=(session?'<div class="band"><b>Mission '+(q.i+1)+' sur 5 · '+titles[q.i]+'</b>'+btn('exam','Faire une pause')+'</div>':'')+
+ '<div class="band"><strong>'+stix(q.text)+'</strong><span id="view"></span></div><div class="row" id="tools"></div><svg id="plan" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Feuille de construction"></svg><div id="play"><div class="row" id="draw"></div><div id="hint" role="status"></div><div class="row" id="action">'+btn('validate',session?'Rendre ma construction':'Valider','go')+(session?'':btn('tip','Un indice')+btn('new','Autre figure'))+btn('how','Comment ça marche')+'</div></div><div id="feedback" aria-live="polite"></div>';
+ board=$('plan');bind();controls();redraw();if(session)$('panel').scrollIntoView({block:'start'});
+}
+function message(s,c=''){ $('feedback').innerHTML='<div class="msg '+c+'">'+s+'</div>'}
+function submit(){
+ if(!work.length)return message('Réalise ta construction avant de valider.');
+ if(session){saveDraft();do{session.index++}while(session.done.includes(session.index));save(draft,session);if(session.index===5){SUIVI.done('permis',session.questions.every((t,i)=>assess(t,session.works[i]).ok));nav()}return resume()}
+ result=assess(q,work);showSol=!result.ok;zoom=1;mode='';first=null;redraw();$('view').innerHTML='';$('tools').style.display='none';$('play').hidden=true;
+ if(!retry)SUIVI.done('m'+q.i,result.ok);if(result.ok)SUIVI.niveau('m'+q.i);nav();
+ message((result.ok?'<b>Bravo !</b> ':'<b>À revoir.</b> ')+stix(result.why)+(result.ok?'':' En vert, une solution. Tes tracés sont en orange.'),result.ok?'ok':'ko');
+ $('feedback').innerHTML+='<div class="row">'+(result.ok?btn('next',index===4?'Passer le permis':'Mission suivante','go'):btn('retry','Corriger ma figure','primary')+btn('why','Comprendre'))+btn('new','Autre figure')+'</div><div id="why"></div>';
+}
+function finish(){
+ const s=session,rows=s.questions.map((t,i)=>assess(t,s.works[i]));
+ s.done=rows.flatMap((r,i)=>r.ok?[i]:[]);const n=s.done.length;
+ if(n===5){if(!passed())save(key,{ok:true,date:Date.now(),missions:5});save(draft,null)}
+ else save(draft,s);
+ $('panel').innerHTML='<h2 class="ttl"><span>'+n+' mission'+(n>1?'s':'')+' sur 5</span></h2><p>'+(n===5?'Bravo ! Tu as obtenu le permis géométrie.':'Retrouve tes constructions ci-dessous. Les missions réussies sont conservées.')+'</p><div class="row">'+(n===5?btn('diploma','Découvrir mon diplôme','go'):btn('fix','Corriger les missions manquées','primary'))+'</div>'+rows.map((r,i)=>'<details class="log" '+(!r.ok?'open':'')+'><summary>'+(r.ok?'✓ ':'À revoir · ')+titles[i]+'</summary><p>'+stix(s.questions[i].text)+'</p><svg viewBox="0 0 760 430">'+s.questions[i].base+s.works[i].map(t=>renderItem(t,r.ok?blue:orange)).join('')+'</svg><div class="msg '+(r.ok?'ok':'ko')+'">'+stix(r.why)+'</div></details>').join('');
+ $('panel').scrollIntoView();
+}
+function diploma(){
+ if(!passed()){$('panel').innerHTML='<h2 class="ttl">Mon diplôme</h2>Réussis les cinq missions de l’épreuve pour obtenir ton diplôme de Maître géomètre.<div class="row">'+btn('exam','Passer le permis','primary')+'</div>';return}
+ $('panel').innerHTML='<div id="doc"><p>Collège La Rochefoucauld · Mathématiques 6ᵉ</p><svg viewBox="0 0 140 115" aria-hidden="true"><g fill="none" stroke="#ad7d32" stroke-width="1.7"><circle cx="70" cy="58" r="52"/><circle cx="70" cy="58" r="47"/><path d="M70 11L29.3 81.5H110.7ZM70 11V105M29.3 81.5L110.7 34.5M110.7 81.5L29.3 34.5M70 73H78V81.5"/></g><circle cx="70" cy="58" r="4" fill="#943f24"/></svg><h2>Maître géomètre</h2><p>Le permis géométrie est décerné à</p><input aria-label="Prénom et nom à imprimer" maxlength="46" placeholder="Prénom et nom"><p>pour la réussite des cinq missions de construction géométrique.</p><p class="date">Le '+new Date(read(key).date).toLocaleDateString('fr-FR',{dateStyle:'long'})+'</p></div><div class="row">'+btn('print','Imprimer ou enregistrer en PDF','primary')+'<span class="note">Le nom saisi reste sur cette page.</span></div>';
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('button')?.dataset.cmd;if(!a)return;
+ if(a==='reload')return gate();
+ if(['practice','exam','diploma'].includes(a))return go(a);
+ if(a.startsWith('level')){index=+a.slice(5);return go('practice')}
+ if(a==='start')return start();if(a==='resume')return resume();
+ if(a==='fix'){session.index=titles.findIndex((_,i)=>!session.done.includes(i));save(draft,session);return resume()}
+ if(a==='print')return window.print();
+ if(a==='new'){if(!result&&work.length&&!confirm('Changer de figure et effacer tes tracés ?'))return;return task(make(index))}
+ if(a==='next'){if(index===4)return go('exam');index++;return go('practice')}
+ if(a==='retry'){task(q,work.slice());retry=true;return}
+ if(a==='why'){$('why').innerHTML='<p>'+stix(q.reason)+'</p>';return}
+ if(a==='tip')return message(stix(q.tip));
+ if(a==='how')return message('Déplace un instrument par sa surface et tourne-le avec la poignée ↻ ou les boutons. Sur le compas, déplace la mine rouge pour régler l’ouverture. Choisis « Segment » ou « Droite » puis clique sur deux points. Utilise « Point C » pour nommer C. La gomme retire un tracé à la fois. Les flèches du clavier déplacent l’instrument actif quand la feuille est sélectionnée.');
+ if(a==='validate')return submit();command(a);
+});
+gate();
+
+</script>
+<script src="../compteur.js" defer></script>
+</body></html>

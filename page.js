@@ -58,6 +58,10 @@
 
   const PROF = Boolean(window.MASQUE && window.MASQUE.prof);
   const choisis = () => (window.COMPTE ? window.COMPTE.choisis() : []); // ["thales-3e", …] ou ["*"]
+  // Fiche avec un champ apres (["equerre-permis", …]) : elle n'apparaît que si ces permis sont obtenus.
+  const permisOk = (cle) => { try { return JSON.parse(localStorage.getItem(cle))?.ok === true; } catch { return false; } };
+  const debloquee = (item) => PROF || !Array.isArray(item.apres) || item.apres.every(permisOk);
+  const signature = () => String(choisis()) + "|" + toutes.map((item) => (debloquee(item) ? 1 : 0)).join("");
   function appliquerVisibilite(etat) {
     const tout = choisis().includes("*");
     items = toutes.map((item) => {
@@ -106,7 +110,7 @@
   function renderHome() {
     const doors = document.querySelector("#classes");
     for (const c of CLASSES) {
-      const inLevel = items.filter((item) => !item.masquee && item.niveaux.includes(c.niveau));
+      const inLevel = items.filter((item) => !item.masquee && debloquee(item) && item.niveaux.includes(c.niveau));
       const apps = inLevel.filter((item) => item.href).length;
       const docs = inLevel.length - apps;
       const parts = [];
@@ -134,6 +138,7 @@
   const SECONDE_PARTIE = { "6e": "S’entraîner", "4e": "Préparer le devoir commun", "3e": "Préparer le brevet" };
   const ENCADRES = [
     { section: "automatismes", titre: "Automatismes" },
+    { section: "permis", titre: "Mes permis" },
     { section: "revisions", titre: "Épreuves communes" },
     { section: "brevets", titre: "Sujets de brevet", note: "Chaque nouveau sujet s’ajoute à cette liste." },
     { section: "devoirs", titre: "Devoirs communs" },
@@ -207,8 +212,8 @@
   }
 
   function renderLevel() {
-    const pourToi = toutes.filter((item) => item.href && choisis().includes(window.MASQUE.cleApp(item.url)));
-    const own = items.filter((item) => item.niveaux.includes(pageLevel));
+    const pourToi = toutes.filter((item) => item.href && debloquee(item) && choisis().includes(window.MASQUE.cleApp(item.url)));
+    const own = items.filter((item) => debloquee(item) && item.niveaux.includes(pageLevel));
     const sections = document.querySelector("#sections");
     const empty = document.querySelector("#empty-state");
     const sectionOf = (item) => (item.sectionParNiveau && item.sectionParNiveau[pageLevel]) || item.section || "";
@@ -284,13 +289,14 @@
     // masquée reste fermée, car elle vérifie elle-même si elle est ouverte.
     let etat = null, vus = "";
     try { etat = await window.MASQUE.charger(); } catch { /* voir ci-dessus */ }
-    const dessiner = () => { vus = String(choisis()); if (etat) appliquerVisibilite(etat); if (pageLevel) renderLevel(); else renderHome(); };
+    const dessiner = () => { vus = signature(); if (etat) appliquerVisibilite(etat); if (pageLevel) renderLevel(); else renderHome(); };
     dessiner();
+    addEventListener("pageshow", (e) => { if (e.persisted && signature() !== vus) dessiner(); }); // retour depuis un permis tout juste obtenu
     showUpdateDate();
     // L'élève se connecte, se déconnecte, ou sa fiche vient d'être relue.
     if (document.readyState === "loading" || !window.COMPTE) await new Promise((ok) => { if (document.readyState === "complete") ok(); else addEventListener("load", ok, { once: true }); });
     if (!pageLevel || !window.COMPTE) return;
-    const suivre = () => { if (String(choisis()) !== vus) dessiner(); };
+    const suivre = () => { if (signature() !== vus) dessiner(); };
     window.COMPTE.suivre(suivre); suivre();
   })();
 })();

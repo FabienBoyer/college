@@ -24,6 +24,7 @@ nav button{font:inherit;font-size:.95rem;border:2px solid var(--ink);border-bott
   padding:.45em .9em;border-radius:10px 10px 0 0;cursor:pointer;margin-bottom:-2px}
 nav button.on{background:var(--card);font-weight:700}
 nav button:hover{background:#fff}
+nav a{font-size:.95rem;border:2px solid var(--ink);border-bottom:none;background:#eef2fb;color:var(--ink);padding:.45em .9em;border-radius:10px 10px 0 0;margin-bottom:-2px;text-decoration:none}nav a:hover{background:#fff}
 main{padding:18px 0 40px}
 .card{background:var(--card);border:1px solid #e2e6ef;border-radius:4px 14px 14px 4px;padding:22px 24px 26px 34px;position:relative;
   box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -12px rgba(29,58,138,.35)}
@@ -198,17 +199,7 @@ table.tab.nat td{vertical-align:middle}table.tab.nat td:last-child{text-align:le
 .anim-cap{min-height:3.2em;margin:.5em 0;padding:.5em .8em;background:#f6f8fe;border-left:4px solid var(--ink2);border-radius:4px}
 .anim-n{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .anim-ctr{display:flex;flex-wrap:wrap;gap:6px}.anim-ctr .btn{min-height:44px}
-/* Permis rapporteur */
-.pfig svg.pfig-svg{max-width:900px;background:#fff;border:1px solid #d6ddec;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
-.pfig-svg .prot{cursor:grab}.pfig-svg.pencil{cursor:crosshair}.pfig-svg.pencil .prot{pointer-events:none;opacity:.8}
-.ptools{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}.ptools .btn{min-height:44px;margin:0}.ptools .btn.on{background:var(--ink);color:#fff}
-.pq{font-weight:700;color:var(--ink);margin:.2em 0 .4em}
-.permis-cert{border:6px double var(--red);border-radius:14px;padding:1.4em;text-align:center;background:#fff;margin:.6em 0;max-width:560px}
-.permis-cert .pc-t{font-size:2rem;font-weight:700;color:var(--red);margin:0}.permis-cert .pc-s{color:var(--muted);margin:.2em 0 1em}
-.permis-cert .pc-name{font:inherit;font-size:1.2rem;text-align:center;border:none;border-bottom:2px solid var(--ink);width:90%;background:transparent}
-.ptab td,.ptab th{text-align:left}.credit-p{margin-top:1em}
-@media print{body.print-permis main>*:not(.card),body.print-permis .card>*:not(.permis-cert){display:none!important}body.print-permis .permis-cert{display:block!important;margin:2cm auto}}
-</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button><button type="button" data-page="permis">Permis rapporteur</button></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script src="sachets.js"></script>
+</style></head><body><div class="wrap"><header><a class="back-home" href="../6e/">← Toutes les applications</a><h1><span>Chapitre 4 : Angles et rapporteur</span></h1><p>Je prépare mon D.S. de fin de chapitre.</p><nav aria-label="Parcours du chapitre"><button type="button" data-page="home" class="on">Sommaire</button><button type="button" data-page="cours">Cours</button><button type="button" data-page="nommer">1. Nommer</button><button type="button" data-page="nature">2. Nature</button><button type="button" data-page="rapporteur">3. Rapporteur</button><button type="button" data-page="particuliers">4. Angles particuliers</button><button type="button" data-page="calculer">5. Calculer</button><button type="button" data-page="bissectrice">6. Bissectrice</button><button type="button" data-page="ds">7. D.S. blanc</button><a href="permis-rapporteur.html">Permis rapporteur</a></nav></header><main id="app"></main><footer>Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></footer></div><script src="sachets.js"></script>
 <script>
 (() => {
 "use strict";
@@ -543,7 +534,7 @@ function bissReco(ex){const yes=ex?true:Math.random()<.55,p=ex?36:rnd(18,55),q=y
   {q:`La droite (${S}${M}) est-elle la bissectrice de l’angle ${z} ?`,a:yes?'Oui':'Non',options:['Oui','Non'],keep:true,hint:'La bissectrice partage l’angle en deux angles adjacents de même mesure.',corr:yes?`(${S}${M}) partage ${z} en deux angles adjacents de même mesure : c’est la bissectrice de ${z}.`:`Les deux angles n’ont pas la même mesure : (${S}${M}) n’est pas la bissectrice de ${z}.`}];
  return {head:`<p>Observe la figure.</p>${f}`,tasks,correction:L(yes?`${x} = ${y}`:`${x} ≠ ${y}`,`(${S}${M}) ${yes?'est':'n’est pas'} la bissectrice de ${z}.`)};}
 
-/* =================== Gestes en animation et permis rapporteur ===================
+/* =================== Gestes en animation ===================
    Le rapporteur est dessiné dans son repère : centre en (0, 0), ligne du zéro horizontale,
    graduation extérieure (0 à droite) et graduation intérieure (0 à gauche, en bleu).
    État d'un rapporteur : {x, y, rot (en degrés, sens direct), op (opacité)}. */
@@ -672,12 +663,9 @@ ANIMS.cassiopee={title:'Reproduire Cassiopée',W:600,H:430,alt:'Animation : repr
   {s:{op:0,sDE:1,pE:1,hD:0,mD:0},t:'Je trace la demi-droite qui part de D et passe par le repère, et je place E à 5 cm de D.'},
   {s:{fin:1},t:'La constellation est reproduite. Les trois angles sont obtus : 110°, 125° et 100°. Je n’oublie pas de nommer les étoiles C, D et E.'}]};
 
-/* Les 10 angles de l'exercice 1 de la fiche, dans la même position que sur la feuille. [nom du sommet, nom du 1er côté, nom du 2e côté, direction du 1er côté, mesure]. */
-const FICHE=[['B','A','C',45,45],['E','D','F',120,120],['H','G','I',78,68],['K','J','L',120,90],['N','M','O',180,145],['Q','P','R',-10,32],['T','S','U',120,105],['W','V','X',170,54],['Z','Y','A',160,160],['O','x','y',-30,77]]
- .map(([v,a,b,d0,m],i)=>({kind:'mesurer',m,d0,sg:-1,d1:d0-m,S:(i===5||i===9)?{x:320,y:150}:{x:360,y:360},N:[v,a,b],fiche:i+1}));
 function ficheBlock(){const card=dom('section','card anim-card','<h3 class="anim-h">La fiche faite en classe</h3><p>Mesurer des angles et reproduire la constellation de Cassiopée.</p>');
  const row=dom('div','anim-ctr');const a=dom('a','btn light','Télécharger la fiche (PDF)');a.href='../fiches/fiche-6e-angles-cassiopee.pdf';
- row.append(a,button('Vérifier mes mesures de l’exercice 1',()=>{PV.tab='fiche';PV.fi=0;go('permis');}));card.append(row);
+ row.append(a,Object.assign(dom('a','btn light','Vérifier mes mesures de l’exercice 1'),{href:'permis-rapporteur.html#fiche'}));card.append(row);
  card.append(dom('h4','','Exercice 2 : la correction en animation'),animPlayer(ANIMS.cassiopee));return card;}
 
 const ANIM_PAGES={rapporteur:['aigu','obtus','tracer'],bissectrice:['biss']};
@@ -686,111 +674,6 @@ function animBlock(page){const ids=ANIM_PAGES[page];if(!ids)return null;
  const tabs=dom('div','levels'),holder=dom('div','');let cur=ids[0];
  const show=()=>{tabs.innerHTML='';ids.forEach(id=>tabs.append(button(ANIMS[id].title,()=>{cur=id;show();},cur===id?'on':'')));holder.replaceChildren(animPlayer(ANIMS[cur]));};
  if(ids.length>1)card.append(tabs);card.append(holder);show();return card;}
-
-/* =================== Permis rapporteur ===================
-   Équivalent maison du « Permis rapporteur » de Mathix.org (Arnaud Durand, CC BY-NC-SA) : même principe, code et dessin propres à cette app.
-   Épreuve : 10 angles à mesurer et 10 angles à tracer. Une réponse est juste à 2° près. Permis obtenu avec 8 bonnes réponses au moins dans chaque partie. */
-const PERMIS_KEY='angles-rapporteur-permis',TOL=2,BW=720,BH=470;
-const permisGet=()=>{try{return JSON.parse(localStorage.getItem(PERMIS_KEY)||'null');}catch(e){return null;}};
-const permisSet=v=>{try{localStorage.setItem(PERMIS_KEY,JSON.stringify(v));}catch(e){}};
-const PV={tab:'mesurer',niv:1,fi:0};
-const angDiff=(a,b)=>{const d=((a-b)%360+540)%360-180;return Math.abs(d);};
-/* Un angle tiré au hasard : sommet S, direction du premier côté d0, mesure m, sens (+1 ou -1). */
-function permisAngle(kind,niv){let mm=R(12,168);while(mm%10===0&&Math.random()<.75)mm=R(12,168);
- const d0=niv===1?(Math.random()<.5?0:180):R(-60,240),sg=niv===1?(d0===0?1:-1):(Math.random()<.5?1:-1);
- const S={x:BW/2+R(-50,50),y:niv===1?BH-90:BH/2+R(-20,40)};
- return {kind,m:mm,d0,sg,d1:d0+sg*mm,S,N:letters(3)};}
-function permisFig(q,st,ans){const S=q.S;let g='';
- const L=a=>{for(let l=230;l>=60;l-=5){const p=pol(S,a,l);if(p.x>20&&p.x<BW-20&&p.y>20&&p.y<BH-20)return l;}return 60;};
- const ray=(a,c,w=2.6)=>line(S,pol(S,a,L(a)),c,w);
- g+=ray(q.d0,INK);g+=cross({...pol(S,q.d0,L(q.d0)-10),name:q.N[1],ang:q.d0+90});
- if(q.kind==='mesurer'){g+=ray(q.d1,INK);g+=cross({...pol(S,q.d1,L(q.d1)-10),name:q.N[2],ang:q.d1+90});g+=sector(S,Math.min(q.d0,q.d1),Math.max(q.d0,q.d1),36,C.orange,.3);}
- if(q.kind==='tracer'&&q.M){const a=angOf(S,q.M);g+=line(S,pol(S,a,Math.max(L(a),Math.hypot(q.M.x-S.x,q.M.y-S.y)+30)),C.rouge,2.4);g+=cross({...q.M,name:q.N[2],ang:a+90},C.rouge);}
- if(ans){const a1=q.d1;g+=line(S,pol(S,a1,L(a1)),C.vert,3,true);}
- g+=cross({...S,name:q.N[0],ang:(q.d0+q.d1)/2+180});
- g+=protG(st,{cls:'prot',handle:true,hls:st.hl?[{side:st.hl.side,val:st.hl.val,p:1}]:[]});
- return g;}
-
-function renderPermis(main){
- main.append(dom('h2','ttl','<span>Permis rapporteur</span>'));
- const done=permisGet();
- if(done&&done.ok)main.append(dom('div','fb ok',`<b>Tu as obtenu ton permis rapporteur le ${new Date(done.date).toLocaleDateString('fr-FR')}</b> (mesures : ${done.mes}/10, tracés : ${done.tra}/10). Tu peux le repasser quand tu veux.`));
- main.append(dom('div','retenir',`<b>Comment ça marche</b>Fais glisser le rapporteur pour le déplacer. Fais-le tourner avec la poignée ronde, avec la molette de la souris ou avec les boutons. Pour tracer, choisis « Placer le repère », puis clique à l’endroit voulu.`));
- const bar=dom('div','subtabs');[['mesurer','S’entraîner à mesurer'],['tracer','S’entraîner à tracer'],['fiche','Les angles de la fiche'],['permis','Passer le permis']].forEach(([k,l])=>bar.append(button(l,()=>{PV.tab=k;render();},PV.tab===k?'on':'')));main.append(bar);
- if(PV.tab==='mesurer'||PV.tab==='tracer'){const lv=dom('div','levels');lv.append(dom('span','lab','Niveau :'));[[1,PV.tab==='mesurer'?'1. Un côté horizontal':'1. Côté de départ horizontal'],[2,'2. Angle dans n’importe quelle position']].forEach(([n,l])=>lv.append(button(l,()=>{PV.niv=n;render();},PV.niv===n?'on':'')));main.append(lv);}
- const card=dom('div','card');main.append(card);
- if(PV.tab==='permis')permisExam(card);else if(PV.tab==='fiche')ficheTrain(card);else permisTrain(card,PV.tab,PV.niv);
- main.append(dom('p','small credit-p','Inspiré du « Permis rapporteur » de Mathix.org (Arnaud Durand).'));}
-
-/* Un plan de travail : le SVG, le rapporteur manipulable, les boutons. Retourne {el, q, st, redraw, reset}. */
-function permisBoard(q){
- const el=dom('div','pboard'),svgBox=dom('div','pfig');el.append(svgBox);
- const st={x:150,y:BH-30,rot:0,op:1,hl:null};const w={q,st,pencil:false,ans:false};
- const redraw=()=>{svgBox.innerHTML=`<svg class="fig pfig-svg${w.pencil?' pencil':''}" viewBox="0 0 ${BW} ${BH}" role="img" aria-label="Plan de travail : l’angle et le rapporteur.">${permisFig(q,st,w.ans)}</svg>`;bind();};
- const toSvg=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
- function bind(){const svg=svgBox.querySelector('svg');let drag=null;
-  svg.addEventListener('pointerdown',e=>{const P=toSvg(svg,e);
-   if(w.pencil){if(w.onPoint)w.onPoint(P);return;}
-   if(e.target.closest('.prot-rot')){drag={mode:'rot',a0:Math.atan2(st.y-P.y,P.x-st.x)/deg,r0:st.rot};}
-   else if(e.target.closest('.prot')){drag={mode:'move',dx:P.x-st.x,dy:P.y-st.y};}
-   if(drag){svg.setPointerCapture(e.pointerId);e.preventDefault();}});
-  svg.addEventListener('pointermove',e=>{if(!drag)return;const P=toSvg(svg,e);
-   if(drag.mode==='move'){st.x=Math.max(0,Math.min(BW,P.x-drag.dx));st.y=Math.max(0,Math.min(BH+120,P.y-drag.dy));}
-   else{const a=Math.atan2(st.y-P.y,P.x-st.x)/deg;st.rot=Math.round((drag.r0+a-drag.a0)*2)/2;}
-   const g=svg.querySelector('.prot');g.setAttribute('transform',`translate(${r1(st.x)} ${r1(st.y)}) rotate(${r1(-st.rot)})`);});
-  const end=()=>{drag=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-  svg.addEventListener('wheel',e=>{if(w.pencil)return;e.preventDefault();turn(e.deltaY>0?-1:1);},{passive:false});}
- const turn=d=>{st.rot=((st.rot+d)%360+360)%360;redraw();};
- const tools=dom('div','ptools');
- tools.append(button('↺ 5°',()=>turn(5),'btn light'),button('↺ 1°',()=>turn(1),'btn light'),button('↻ 1°',()=>turn(-1),'btn light'),button('↻ 5°',()=>turn(-5),'btn light'));
- el.append(tools);
- w.el=el;w.tools=tools;w.redraw=redraw;w.turn=turn;
- /* Placer le rapporteur correctement (pour « Montre-moi ») : centre sur le sommet, 0 sur le premier côté. */
- w.showMe=()=>{const ext=q.sg>0;Object.assign(st,{x:q.S.x,y:q.S.y,rot:ext?q.d0:q.d0+180,hl:{side:ext?'ext':'int',val:q.m}});w.ans=q.kind==='tracer';w.pencil=false;redraw();};
- redraw();return w;}
-
-/* Réponse donnée par l'élève, en degrés, ou null. */
-function permisCheck(q,w,input){if(q.kind==='mesurer'){const v=parseFloat(String(input.value).replace(',','.').replace('°',''));return Number.isFinite(v)?{ok:Math.abs(v-q.m)<=TOL,got:v}:null;}
- if(!q.M)return null;const a=angOf(q.S,q.M),got=Math.round(angDiff(a,q.d0));return {ok:Math.abs(got-q.m)<=TOL,got};}
-
-function permisQuestion(parent,q,{exam,onDone}){
- const head=dom('p','pq',q.kind==='mesurer'?`Mesure l’angle ${an(q.N[1]+q.N[0]+q.N[2])}.`:`Trace la demi-droite [${q.N[0]}${q.N[2]}) pour que l’angle ${an(q.N[1]+q.N[0]+q.N[2])} mesure ${q.m}°.`);
- parent.append(head);const w=permisBoard(q);parent.append(w.el);
- const row=dom('div','step-a'),fb=dom('div','fb');fb.setAttribute('aria-live','polite');let input=null;
- if(q.kind==='mesurer'){input=dom('input','eq-input');input.type='text';input.inputMode='decimal';input.setAttribute('aria-label','Mesure de l’angle en degrés');input.style.width='6em';row.append(input,dom('span','unit','°'));input.addEventListener('keydown',e=>{if(e.key==='Enter')valid.click();});}
- else{const pen=button('Placer le repère',()=>{w.pencil=!w.pencil;pen.textContent=w.pencil?'Revenir au rapporteur':'Placer le repère';pen.classList.toggle('on',w.pencil);w.redraw();},'btn light');w.tools.append(pen);
-  w.onPoint=P=>{q.M={x:P.x,y:P.y};w.redraw();};}
- const valid=button('Valider',()=>{const r=permisCheck(q,w,input);
-  if(!r){fb.className='fb warn';fb.textContent=q.kind==='mesurer'?'Écris ta mesure avant de valider.':'Place d’abord le repère : choisis « Placer le repère », puis clique sur la feuille.';return;}
-  valid.disabled=true;if(input)input.disabled=true;w.pencil=false;
-  if(exam){onDone(r.ok,r.got);return;}
-  if(r.ok){fb.className='fb ok';fb.innerHTML=`<b>C’est juste.</b> ${q.kind==='mesurer'?`L’angle mesure ${q.m}°.`:`Ton angle mesure ${r.got}° : la précision demandée est de 2°.`}`;}
-  else{fb.className='fb ko';fb.innerHTML=`<b>Pas tout à fait.</b> ${q.kind==='mesurer'?`Tu as lu ${String(r.got).replace('.',',')}°, mais l’angle mesure ${q.m}°.`:`Ton angle mesure ${r.got}°, mais il fallait ${q.m}°.`} ${Math.abs(r.got-(180-q.m))<=TOL?'Tu as sans doute lu l’autre graduation : pars du 0 qui est sur le côté de l’angle.':'Vérifie que le centre du rapporteur est bien sur le sommet et que la ligne du 0 est sur un côté de l’angle.'}`;}
-  fb.append(button('Montre-moi',()=>w.showMe(),'btn light'),button('Angle suivant',()=>onDone(r.ok)));});
- row.append(valid);parent.append(row,fb);}
-
-function ficheTrain(card){const i=(PV.fi||0)%FICHE.length,q={...FICHE[i]};
- card.append(dom('p','step-n',`Exercice 1 de la fiche · angle ${i+1} sur 10`),dom('p','small','Mesure l’angle avec le rapporteur, comme sur ta feuille, puis compare avec ce que tu as trouvé en classe.'));
- permisQuestion(card,q,{exam:false,onDone:()=>{PV.fi=i+1;render();}});}
-function permisTrain(card,kind,niv){permisQuestion(card,permisAngle(kind,niv),{exam:false,onDone:()=>render()});}
-
-function permisExam(card){
- const qs=[...Array(10)].map((_,i)=>permisAngle('mesurer',i<4?1:2)).concat([...Array(10)].map((_,i)=>permisAngle('tracer',i<4?1:2)));
- const res=[];let n=0;
- const intro=dom('div','',`<p>L’épreuve compte <b>10 angles à mesurer</b>, puis <b>10 angles à tracer</b>. Une réponse est juste à 2° près. Tu obtiens ton permis avec au moins 8 bonnes réponses dans chaque partie. Il n’y a pas de limite de temps.</p>`);
- intro.append(button('Commencer l’épreuve',()=>{intro.remove();step();}));card.append(intro);
- function step(){card.innerHTML='';if(n>=qs.length){finish();return;}
-  const q=qs[n];card.append(dom('p','step-n',`Question ${n+1} sur 20 · ${q.kind==='mesurer'?'Mesurer':'Tracer'}`));
-  permisQuestion(card,q,{exam:true,onDone:(ok,got)=>{res.push({q,ok,got});n++;step();}});}
- function finish(){const mes=res.filter(r=>r.ok&&r.q.kind==='mesurer').length,tra=res.filter(r=>r.ok&&r.q.kind==='tracer').length,ok=mes>=8&&tra>=8;
-  const prev=permisGet();if(ok||!prev||!prev.ok)permisSet({ok:ok||!!(prev&&prev.ok),date:ok?Date.now():(prev?prev.date:Date.now()),mes:ok?mes:(prev&&prev.ok?prev.mes:mes),tra:ok?tra:(prev&&prev.ok?prev.tra:tra)});
-  SUIVI.done('permis',ok);
-  card.innerHTML='';
-  if(ok){const cert=dom('div','permis-cert',`<p class="pc-t">Permis rapporteur</p><p class="pc-s">Collège La Rochefoucauld · Mathématiques 6<sup>e</sup></p><p>Ce permis est délivré à</p><p><input type="text" class="pc-name" aria-label="Ton prénom et ton nom" placeholder="Écris ton prénom et ton nom"></p><p>le ${new Date().toLocaleDateString('fr-FR')}, avec ${mes}/10 en mesure et ${tra}/10 en tracé.</p>`);
-   card.append(cert,button('Imprimer mon permis',()=>{document.body.classList.add('print-permis');window.print();setTimeout(()=>document.body.classList.remove('print-permis'),800);}));}
-  else card.append(dom('div','fb warn',`<b>Pas encore cette fois.</b> Mesures : ${mes}/10, tracés : ${tra}/10. Il faut au moins 8 bonnes réponses dans chaque partie. Entraîne-toi encore, puis repasse le permis.`));
-  const t=dom('table','tab ptab','<tr><th>Question</th><th>Demandé</th><th>Ta réponse</th><th></th></tr>'+res.map((r,i)=>`<tr><td>${i+1}. ${r.q.kind==='mesurer'?'Mesurer':'Tracer'}</td><td>${r.q.m}°</td><td>${String(r.got).replace('.',',')}°</td><td>${r.ok?'<span class="okm">juste</span>':'<span class="kom">à revoir</span>'}</td></tr>`).join(''));
-  card.append(dom('h3','','Le détail de tes réponses'),dom('div','tab-wrap'),button('Repasser le permis',()=>render(),'btn light'));card.querySelector('.tab-wrap').append(t);}}
 
 const MODULES={
  nommer:{title:'1. Nommer un angle',desc:'Reconnaître le sommet et les côtés d’un angle, puis le nommer avec trois lettres, le sommet au milieu.',retain:'Un angle se nomme avec trois lettres et un chapeau : le sommet est au milieu. '+an('AOB')+' et '+an('BOA')+' désignent le même angle.',types:[['Sommet, côtés et nom',nommer],['Dans un polygone',polygone]]},
@@ -951,7 +834,7 @@ function renderExercise(parent,ex){
  }
  next();
 }
-const SUIVI=makeSuivi('angles-rapporteur',Object.entries(MODULES).map(([k,m])=>[k,m.title]).concat([['permis','Permis rapporteur (épreuves passées / réussies)']]));
+const SUIVI=makeSuivi('angles-rapporteur',Object.entries(MODULES).map(([k,m])=>[k,m.title]));
 const VIEW={page:'home',mode:'exemple',lv:{nommer:0,nature:0,rapporteur:0,particuliers:0,calculer:0,bissectrice:0}};
 function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
 function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}
@@ -959,8 +842,7 @@ function render(){
  const main=$('#app');main.innerHTML='';document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===VIEW.page));
  if(VIEW.page==='cours'){main.append(dom('h2','ttl','<span>Cours · Angles et rapporteur</span>'),dom('div','card',Object.values(COURS).join('')));return;}
  if(VIEW.page==='ds'){renderDS();return;}
- if(VIEW.page==='permis'){renderPermis(main);return;}
- if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));window.SACHETS?.compteur(main,true);const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);const pc=dom('section','card','<h2>Permis rapporteur</h2><p>Mesure 10 angles et trace 10 angles avec un rapporteur que tu déplaces et que tu fais tourner. Avec au moins 8 bonnes réponses dans chaque partie, tu obtiens ton permis.</p>');pc.append(dom('p','suivi-st',(permisGet()&&permisGet().ok)?'Permis obtenu':'Pas encore obtenu'),button('Commencer',()=>go('permis')));grid.append(pc);main.append(grid,SUIVI.box());return;}
+ if(VIEW.page==='home'){main.append(dom('div','retenir','<b>À retenir</b>Un angle se nomme avec trois lettres, le sommet au milieu. Il se mesure en degrés avec le rapporteur.'));window.SACHETS?.compteur(main,true);const grid=dom('div','home');for(const[k,m]of Object.entries(MODULES)){const card=dom('section','card',`<h2>${m.title}</h2><p>${m.desc}</p>`);card.append(dom('p','suivi-st',SUIVI.status(k)),button('Commencer',()=>go(k)));grid.append(card);}const ds=dom('section','card','<h2>7. D.S. blanc</h2><p>Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.</p>');ds.append(button('Commencer',()=>go('ds')));grid.append(ds);const pc=dom('section','card','<h2>Permis rapporteur</h2><p>Mesure 10 angles et trace 10 angles avec un rapporteur que tu déplaces et que tu fais tourner. Avec au moins 8 bonnes réponses dans chaque partie, tu obtiens ton permis.</p>');let ok=false;try{ok=!!(JSON.parse(localStorage.getItem('angles-rapporteur-permis'))||{}).ok;}catch(e){}const pa=dom('a','btn','Commencer');pa.href='permis-rapporteur.html';pa.style.textDecoration='none';pc.append(dom('p','suivi-st',ok?'Permis obtenu':'Pas encore obtenu'),pa);grid.append(pc);main.append(grid,SUIVI.box());return;}
  const mod=MODULES[VIEW.page];main.append(dom('h2','ttl','<span>'+mod.title+'</span>'));modeBar(main);
  if(VIEW.mode!=='seul'){const det=dom('details','cours-part','<summary>Relire le cours de cette partie</summary>'+COURS[VIEW.page]);main.append(det);main.append(dom('div','retenir','<b>À retenir</b>'+mod.retain));const ab=animBlock(VIEW.page);if(ab)main.append(ab);}
  const levels=dom('div','levels');mod.types.forEach(([label],n)=>levels.append(button((n+1)+'. '+label,()=>{VIEW.lv[VIEW.page]=n;render();},VIEW.lv[VIEW.page]===n?'on':'')));main.append(levels);
