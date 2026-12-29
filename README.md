@@ -105,10 +105,15 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
 - `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `masque.js` le charge dans chaque application.
 - Une application n’a rien de spécial à faire : son suivi est envoyé s’il est rangé dans localStorage sous une clé qui finit par `-suivi`.
   Pour un élève connecté, « Mon code pour le professeur » est remplacé par une phrase. Le code reste pour ceux qui n’ont pas de compte.
+- Chapitres ouverts à certains élèves : dans `prof/`, « Chapitres » sur la ligne d’un élève, ou « Ouvrir un chapitre à des élèves » pour une classe.
+  La liste est dans la fiche de l’élève (`ch` dans le champ `e`, `["*"]` pour tout ouvrir) et en copie dans `acces/<classe>/ch`.
+  Une fois connecté, l’élève voit ces chapitres en tête de sa page, même s’ils sont masqués aux autres. Les règles de la base n’ont pas à changer.
+- Un élève qui n’est dans aucune classe a un compte dans le groupe « Hors classe » (`acces/hors`).
 - `prof/travaux.json` donne le nom des parties de chaque application à la page `prof/`. Après l’ajout d’une application ou d’une partie :
   `python3 prof/travaux.py`.
 - La connexion est demandée à l’arrivée si la case de la classe est cochée dans `prof/` (`comptes-6e`, `comptes-4e`, `comptes-3e` dans
   `visibilite`), ou si l’album est ouvert en 6e. L’élève peut toujours continuer sans compte.
+  Sinon, une ligne en haut des pages de classe permet à ceux qui ont un compte de se connecter.
 - Dans la base, `acces/` contient les identifiants et les codes : seul le professeur peut les lire. `albums/` contient une fiche
   par élève, rangée sous une clé calculée avec l’identifiant et le code. Ne pas changer ce calcul : tout serait perdu.
 - Une fiche ne peut pas dépasser 20 000 caractères par champ (règles de la base). Une année complète en prend environ 16 000.

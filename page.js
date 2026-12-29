@@ -10,6 +10,8 @@
    * la racine du site, quelle que soit la page qui les affiche.
    * Une application masquée (visibilite.json, lu par masque.js) n'apparaît que
    * sur un appareil connecté à l'espace professeur, avec la mention « Masquée ».
+   * Les chapitres choisis par le professeur pour un élève (compte.js) s'affichent en tête de page,
+   * masqués ou non, une fois l'élève connecté. S'il a droit à tout, rien n'est masqué pour lui.
    */
   const CLASSES = [
     { niveau: "6e", nom: "sixième" },
@@ -55,10 +57,12 @@
   let items = toutes; // sans les fiches masquées, une fois visibilite.json lu
 
   const PROF = Boolean(window.MASQUE && window.MASQUE.prof);
+  const choisis = () => (window.COMPTE ? window.COMPTE.choisis() : []); // ["thales-3e", …] ou ["*"]
   function appliquerVisibilite(etat) {
+    const tout = choisis().includes("*");
     items = toutes.map((item) => {
       const v = etat[item.url];
-      if (v === false) return { ...item, masquee: true };
+      if (v === false) return tout && !PROF ? item : { ...item, masquee: true };
       return typeof v === "string" ? { ...item, ajout: v } : item;
     }).filter((item) => PROF || !item.masquee);
   }
@@ -149,11 +153,12 @@
     a.href = item.href;
     const num = element("span", "chap-num");
     num.setAttribute("aria-hidden", "true");
-    num.textContent = String(item.numero);
+    num.textContent = String(item.numero ?? "★");
     const text = element("span", "chap-text");
     const theme = element("span", "chap-theme", current ? `Chapitre en cours${item.theme ? " · " + item.theme : ""}` : (item.theme || ""));
     const title = element("span", "chap-title");
-    title.append(element("span", "sr-only", `Chapitre ${item.numero} : `), withSup(item.titre));
+    if (item.numero !== undefined) title.append(element("span", "sr-only", `Chapitre ${item.numero} : `));
+    title.append(withSup(item.titre));
     if (isNew(item)) title.append(" ", badgeNew());
     if (item.masquee) title.append(" ", element("span", "badge-masquee", "Masquée"));
     text.append(theme, title);
@@ -202,6 +207,7 @@
   }
 
   function renderLevel() {
+    const pourToi = toutes.filter((item) => item.href && choisis().includes(window.MASQUE.cleApp(item.url)));
     const own = items.filter((item) => item.niveaux.includes(pageLevel));
     const sections = document.querySelector("#sections");
     const empty = document.querySelector("#empty-state");
@@ -223,6 +229,14 @@
       lien.href = new URL("prof/", ROOT).href;
       note.append(lien);
       blocks.push(note);
+    }
+    if (pourToi.length) {
+      const section = sectionTitle("Pour toi", "pour-toi");
+      section.append(element("p", "level-intro", pourToi.length > 1 ? "Ton professeur a choisi ces chapitres pour toi." : "Ton professeur a choisi ce chapitre pour toi."));
+      const grid = element("div", "chap-grid");
+      grid.append(...pourToi.map((item) => chapterTile(item)));
+      section.append(grid);
+      blocks.push(section);
     }
     // Deux boutons en tête de page quand il y a deux parties.
     if (chapters.length && blocs.length) {
@@ -262,14 +276,21 @@
       blocks.push(section);
     }
     sections.replaceChildren(...blocks);
-    empty.hidden = own.length > 0;
+    empty.hidden = own.length + pourToi.length > 0;
   }
 
   (async () => {
     // Si visibilite.json ne répond pas, toutes les fiches s'affichent : une application
     // masquée reste fermée, car elle vérifie elle-même si elle est ouverte.
-    try { appliquerVisibilite(await window.MASQUE.charger()); } catch { /* voir ci-dessus */ }
-    if (pageLevel) renderLevel(); else renderHome();
+    let etat = null, vus = "";
+    try { etat = await window.MASQUE.charger(); } catch { /* voir ci-dessus */ }
+    const dessiner = () => { vus = String(choisis()); if (etat) appliquerVisibilite(etat); if (pageLevel) renderLevel(); else renderHome(); };
+    dessiner();
     showUpdateDate();
+    // L'élève se connecte, se déconnecte, ou sa fiche vient d'être relue.
+    if (document.readyState === "loading" || !window.COMPTE) await new Promise((ok) => { if (document.readyState === "complete") ok(); else addEventListener("load", ok, { once: true }); });
+    if (!pageLevel || !window.COMPTE) return;
+    const suivre = () => { if (String(choisis()) !== vus) dessiner(); };
+    window.COMPTE.suivre(suivre); suivre();
   })();
 })();

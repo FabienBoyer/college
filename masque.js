@@ -17,6 +17,9 @@
  *   Avec data-app="ouverte", l'application s'affiche tout de suite, sans attendre la réponse,
  *   et elle reste ouverte si la liste ne peut pas être lue.
  *
+ * Un élève connecté peut avoir ses propres chapitres, choisis dans la page prof/ (champ ch de sa fiche, voir apps/compte.js) :
+ * une application masquée s'ouvre alors pour lui seul.
+ *
  * Le dépôt est public : c'est un masquage, pas une protection.
  */
 (() => {
@@ -72,15 +75,17 @@
 
   /* ---------- Dans une application ---------- */
   // compte de l'élève : « Mon travail » enregistré en ligne (l'album charge compte.js lui-même)
+  let compteLu = Promise.resolve();
   if (!/album-maths/.test(location.pathname)) {
     const compte = document.createElement("script");
-    compte.src = new URL("apps/compte.js?v=20261228-5", ROOT).href;
+    compte.src = new URL("apps/compte.js?v=20261229-2", ROOT).href;
+    compteLu = new Promise((ok) => { compte.onload = compte.onerror = ok; });
     document.head.append(compte);
   }
   const html = document.documentElement;
   const style = document.createElement("style");
   style.textContent = `
-    html.masque-attente body, html.masque-fermee body > *:not(#masque){display:none!important}
+    html.masque-attente body, html.masque-fermee body > *:not(#masque):not(#compte-6e){display:none!important}
     #masque{max-width:620px;margin:12vh auto 0;padding:0 16px;text-align:center}
     #masque h1{margin:0 0 .6em;font-size:1.6rem;line-height:1.3}
     #masque p{margin:0 0 1.2em}
@@ -98,7 +103,7 @@
   });
   const noeud = (balise, texte) => { const n = document.createElement(balise); n.textContent = texte; return n; };
 
-  function fermer(titre, texte, reessayer) {
+  function fermer(titre, texte, reessayer, connexion) {
     const boite = document.createElement("div");
     boite.id = "masque";
     boite.append(noeud("h1", titre), noeud("p", texte));
@@ -106,6 +111,12 @@
       const b = noeud("button", "Réessayer");
       b.type = "button";
       b.addEventListener("click", () => location.reload());
+      boite.append(b);
+    }
+    if (connexion) {
+      const b = noeud("button", "J’ai un compte : me connecter");
+      b.type = "button";
+      b.addEventListener("click", () => window.COMPTE.fenetre());
       boite.append(b);
     }
     const retour = document.querySelector("a.retour, a.back-home");
@@ -124,7 +135,14 @@
     document.body.prepend(b);
   }
 
-  (async () => {
+  // le professeur a-t-il ouvert cette application à l'élève connecté ?
+  function choisie(cle) {
+    const l = window.COMPTE?.choisis?.() ?? [];
+    return l.includes("*") || l.includes(cleApp(cle));
+  }
+  const nonOuvert = () => fermer("Ce chapitre n’est pas encore ouvert", "Ton professeur l’ouvrira quand la classe y arrivera.", false, window.COMPTE && !window.COMPTE.qui());
+
+  window.MASQUE.decide = (async () => {
     let etat, erreur = false;
     try { etat = await charger(); } catch { erreur = true; }
     await page;
@@ -133,7 +151,12 @@
       if (!prof && !ouverteParDefaut) fermer("La page n’a pas pu s’ouvrir", "Vérifie ta connexion à Internet, puis réessaie.", true);
     } else if (etat[cle] === false) {
       if (prof) bandeauProf();
-      else fermer("Ce chapitre n’est pas encore ouvert", "Ton professeur l’ouvrira quand la classe y arrivera.");
+      else {
+        await compteLu;
+        const lu = window.COMPTE ? window.COMPTE.pret : Promise.resolve(); // fiche en ligne relue
+        if (choisie(cle)) lu.then(() => { if (!choisie(cle)) nonOuvert(); });
+        else { await lu; if (!choisie(cle)) nonOuvert(); }
+      }
     }
     html.classList.remove("masque-attente");
   })();

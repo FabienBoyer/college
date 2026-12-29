@@ -6,7 +6,9 @@
  * l'identifiant et le code ; sans eux, on ne peut ni la lire ni la modifier.
  *
  * Fiche en ligne : v (numéro de version), j (jour), a (album), e (exercices), ha et he (copie de la veille).
- * Dans e : t (Mon travail, une entrée par application), k et kr (cadeaux du professeur), le reste vient de sachets.js.
+ * Dans e : t (Mon travail, une entrée par application), k et kr (cadeaux du professeur), ch (chapitres ouverts à cet élève
+ * par le professeur : ["thales-3e", …], ou ["*"] pour tous), le reste vient de sachets.js. Seule la page prof/ écrit ch :
+ * l'appareil de l'élève en garde une copie dans son compte (C) et renvoie toujours la version en ligne.
  *
  * Les applications n'ont rien à faire : elles écrivent leur suivi dans localStorage comme avant (clé « …-suivi »).
  * Ce fichier voit ces écritures et les envoie. masque.js le charge dans chaque application.
@@ -109,7 +111,7 @@ window.COMPTE = window.COMPTE || (() => {
   }
   // empreinte d'une fiche sans les cadeaux du professeur : dit si un autre appareil a vraiment changé l'album
   function empreinte(a, e) {
-    const x = objet(e); delete x.k;
+    const x = objet(e); delete x.k; delete x.ch;
     let h = 5381; for (const c of (a || "") + JSON.stringify(x)) h = (Math.imul(h, 33) ^ c.charCodeAt(0)) >>> 0;
     return h.toString(36);
   }
@@ -119,13 +121,19 @@ window.COMPTE = window.COMPTE || (() => {
     if (!n.length) return e;
     x.k = [...liste(x.k), ...n]; return JSON.stringify(x);
   }
+  // les chapitres ouverts par le professeur viennent toujours de la fiche en ligne
+  function chapitres(e, enLigne) {
+    const x = objet(e), l = liste(objet(enLigne).ch);
+    if (l.length) x.ch = l; else delete x.ch;
+    return JSON.stringify(x);
+  }
   // envoie une version ; rend la fiche en ligne à jour, ou null si le compte n'existe plus
   async function envoie(k, v, a, e, b) {
     for (let essai = 0; ; essai++) {
       const R = await appel(k);
       if (!R) return null;
       const autre = R.v !== v && empreinte(R.a, R.e) !== b && avance(R.a, R.e) >= avance(a, e); // un autre appareil a fait avancer l'album
-      const t = fusionne(objet(e).t, objet(R.e).t), x = avec(cadeaux(autre ? R.e : e, R.e), t), y = autre ? R.a : a;
+      const t = fusionne(objet(e).t, objet(R.e).t), x = avec(chapitres(cadeaux(autre ? R.e : e, R.e), R.e), t), y = autre ? R.a : a;
       if (y === R.a && x === R.e) return R;
       const veille = R.j !== jour(), F = { v: R.v + 1, j: jour(), a: y, e: x, ha: (veille ? R.a : R.ha) || "", he: (veille ? R.e : R.he) || "" };
       try { await appel(k, F); return F; } catch (z) { if (z.message !== "refus" || essai) throw z; } // un autre appareil vient d'écrire : on relit
@@ -136,7 +144,7 @@ window.COMPTE = window.COMPTE || (() => {
     const autre = R.a !== lisTexte(A) || avec(R.e, null) !== avec(lisTexte(E), null);
     range(A, R.a);
     const travail = rangeE(R.e);
-    note({ ...c, v: R.v, b: empreinte(R.a, R.e), sale: false, u: Date.now() });
+    note({ ...c, v: R.v, b: empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: false, u: Date.now() });
     if (autre || travail) previens();
     if (travail && dansAppli && performance.now() < 8000) rouvre();
   }
@@ -148,7 +156,7 @@ window.COMPTE = window.COMPTE || (() => {
       const a = lisTexte(A), e = lisE(), R = c.sale ? await envoie(c.k, c.v, a, e, c.b) : await appel(c.k), d = compte();
       if (!d || d.k !== c.k) return true; // le compte a changé pendant l'envoi
       if (!R) { efface(); previens(); if (dansAppli) rouvre(); return true; }
-      if (lisTexte(A) !== a || lisE() !== e) { note({ ...d, v: R.v, b: empreinte(R.a, R.e), sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
+      if (lisTexte(A) !== a || lisE() !== e) { note({ ...d, v: R.v, b: empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
       else adopte(d, R);
       previens();
       return true;
@@ -173,7 +181,7 @@ window.COMPTE = window.COMPTE || (() => {
     const ici = releve(), en = p ? p.e : R.e, seul = garder ? Object.keys(ici).filter(x => !(objet(en).t || {})[x]) : []; // sur son propre appareil, l'élève garde ce qu'il a fait sans compte
     if (!garder) metDeCote();
     range(A, p ? p.a : R.a); rangeE(seul.length ? avec(en, { ...objet(en).t, ...Object.fromEntries(seul.map(x => [x, ici[x]])) }) : en);
-    if (!note({ id, k, v: p ? p.v : R.v, b: p ? p.b : empreinte(R.a, R.e), sale: !!p || seul.length > 0, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
+    if (!note({ id, k, v: p ? p.v : R.v, b: p ? p.b : empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: !!p || seul.length > 0, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
     if (p || seul.length) await synchro();
     previens();
   }
@@ -260,14 +268,14 @@ window.COMPTE = window.COMPTE || (() => {
 
   /* ---------- Pages ---------- */
   const lien = (t, f, c = "button") => { const b = document.createElement("button"); b.type = "button"; b.className = c; b.textContent = t; b.addEventListener("click", f); return b; };
-  // bandeau des pages de classe
-  function bandeau(parent, cartes) {
+  // bandeau des pages de classe ; si la connexion n'est pas demandée (libre), une simple ligne pour ceux qui ont un compte
+  function bandeau(parent, cartes, libre) {
     const p = document.createElement("div"); p.className = "compte-bandeau"; parent.prepend(p);
     const peindre = () => {
       const c = compte(), t = document.createElement("p"), a = document.createElement("a");
       a.className = "button"; a.href = new URL("apps/album-maths.html", M.ROOT).href; a.textContent = "Ouvrir mon album";
       t.textContent = c ? `Bonjour, ${c.id} !${cartes && liste(objet(lisTexte(E)).k).length ? " Ton professeur t’a fait un cadeau : ouvre ton album." : ""}`
-        : cartes ? "Tu n’es pas connecté : tes exercices ne donnent pas de cartes." : "Tu n’es pas connecté : ton travail reste sur cet appareil.";
+        : libre ? "Tu as un compte ? Connecte-toi pour retrouver ton travail." : cartes ? "Tu n’es pas connecté : tes exercices ne donnent pas de cartes." : "Tu n’es pas connecté : ton travail reste sur cet appareil.";
       p.replaceChildren(t, ...(c ? [...(cartes ? [a] : []), lien("Me déconnecter", changer, "button clair")] : [lien("Me connecter", () => fenetre())]));
     };
     suivis.add(peindre); peindre();
@@ -305,8 +313,9 @@ window.COMPTE = window.COMPTE || (() => {
     const v = etat["apps/album-maths.html"];
     album = n === "6e" && (v === true || typeof v === "string" && v <= jour());
     const demande = album || !!(M.comptes || {})[n];
-    if (!dansAppli && (demande || M.prof && n === "6e" || compte())) bandeau(document.querySelector("#applications"), album || M.prof && n === "6e");
+    if (!dansAppli && (!M.prof || demande || n === "6e" || compte())) bandeau(document.querySelector("#applications"), album || M.prof && n === "6e", !demande && !M.prof);
     await pret;
+    if (dansAppli) await M.decide; // masque.js a choisi d'ouvrir ou de fermer l'application
     let info = ""; try { info = sessionStorage.getItem(INFO) || ""; sessionStorage.removeItem(INFO); } catch { /* sans mémoire */ }
     if (demande && !compte() && !M.prof && !sansChoisi() && !document.documentElement.classList.contains("masque-fermee")) fenetre(info);
   }
@@ -314,6 +323,7 @@ window.COMPTE = window.COMPTE || (() => {
   return {
     A, E, C, pret, fenetre, changer, desserre, liste, objet, cle, simple, connecter, quitter, pousser, jour,
     qui: () => { const c = compte(); return c && !perime() ? c.id : ""; },
+    choisis: () => { const c = compte(); return c && !perime() ? liste(c.ch) : []; }, // chapitres ouverts à cet élève par le professeur
     envoye: () => { const c = compte(); return !c || !c.sale; },
     suivre: f => suivis.add(f)
   };

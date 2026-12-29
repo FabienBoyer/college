@@ -239,6 +239,11 @@
   /* ---------- Comptes de l'album (comptes.js) ---------- */
   window.PROF = {
     el, demander, passer, dire, expliquer,
+    // applications qu'on peut ouvrir à un élève en particulier (l'album de cartes n'est pas un chapitre)
+    chapitres: () => Object.keys(enLigne).filter((u) => fiches.has(u) && u !== "apps/album-maths.html").map((u) => {
+      const f = fiches.get(u);
+      return { cle: cleApp(u), nom: (f.numero === undefined ? "" : f.numero + ". ") + f.titre, rang: f.numero ?? 99, niveau: [].concat(f.niveau)[0], masque: enLigne[u] === false };
+    }).sort((a, b) => a.rang - b.rang),
     uid: async () => (await compte("lookup", { idToken: await passer() })).users[0].localId,
     fini: (e) => { if (!(e instanceof Refus && SESSION_FINIE.test(e.message))) return false; oublier(); dire(expliquer(e), "erreur"); return true; }
   };

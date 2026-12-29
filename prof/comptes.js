@@ -37,6 +37,9 @@ window.COMPTES = (() => {
     if (l.length > 40) throw stop("Une classe peut avoir 40 comptes au maximum.");
     return l;
   }
+  // compte d'un élève qui n'est dans aucune classe : tous ces comptes sont rangés ensemble
+  const HORS = "hors", NOM_HORS = "Hors classe";
+  const nomme = id => id === HORS ? "du groupe « Hors classe »" : `de la classe ${classes[id].n}`;
   const tousIds = () => new Set(Object.values(classes).flatMap(c => Object.keys(c.e || {})));
   const cle = (id, code) => window.COMPTE.cle(id, code);
   const jour = () => window.COMPTE.jour();
@@ -60,9 +63,13 @@ window.COMPTES = (() => {
     envoi["acces/" + id] = { n: nom, d: jour(), e };
     await changer(envoi); classes[id] = envoi["acces/" + id];
   }
-  async function ajouter(id, x, code) {
-    await changer({ [`acces/${id}/e/${x}`]: code, ["albums/" + await cle(x, code)]: vierge() });
-    classes[id].e = { ...classes[id].e, [x]: code };
+  async function ajouter(id, x, code, tout) {
+    const envoi = { [`acces/${id}/e/${x}`]: code, ["albums/" + await cle(x, code)]: { ...vierge(), e: tout ? JSON.stringify({ ch: ["*"] }) : "" } }, neuf = !classes[id] && { n: NOM_HORS, d: jour() };
+    if (neuf) { envoi[`acces/${id}/n`] = neuf.n; envoi[`acces/${id}/d`] = neuf.d; }
+    if (tout) envoi[`acces/${id}/ch/${x}`] = ["*"];
+    await changer(envoi);
+    const c = classes[id] ||= neuf;
+    c.e = { ...c.e, [x]: code }; if (tout) c.ch = { ...c.ch, [x]: ["*"] };
   }
   // change l'identifiant, le code ou les deux : la fiche de l'élève est déplacée à sa nouvelle adresse, dans le même envoi
   async function modifier(id, x, y, code) {
@@ -70,8 +77,11 @@ window.COMPTES = (() => {
     const vieux = await cle(x, classes[id].e[x]), R = await lire("albums/" + vieux), envoi = { ["albums/" + vieux]: null, ["albums/" + await cle(y, code)]: R ? { ...R, v: 1 } : vierge() };
     if (x !== y) envoi[`acces/${id}/e/${x}`] = null;
     envoi[`acces/${id}/e/${y}`] = code;
+    const l = choixDe(id, x);
+    if (x !== y && l.length) { envoi[`acces/${id}/ch/${x}`] = null; envoi[`acces/${id}/ch/${y}`] = l; }
     await changer(envoi);
     delete classes[id].e[x]; classes[id].e[y] = code;
+    if (l.length) { delete classes[id].ch[x]; classes[id].ch[y] = l; }
   }
   // fenêtre commune : ajouter un élève (x vide) ou modifier son compte ; tout est prérempli, le hasard reste possible
   let fiche = null;
@@ -80,34 +90,106 @@ window.COMPTES = (() => {
       fiche = el("dialog", "cadeau acces");
       fiche.innerHTML = `<h2></h2><p class="info"></p><form method="dialog"><label class="mot-c">Identifiant<span><input name="id" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" required><button type="button" class="button ghost">Au hasard</button></span></label>
         <label class="mot-c">Code à 4 chiffres<span><input name="code" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="button" class="button ghost">Au hasard</button></span></label>
+        <label class="tout"><input type="checkbox"> Lui ouvrir tous les chapitres de 6e, 4e et 3e</label>
         <p>Évite le nom ou le prénom complet dans l’identifiant, et l’année de naissance dans le code.</p><p class="ko" role="alert" hidden></p><div class="actions"><button class="button" value="ok">Enregistrer</button><button class="button ghost" value="non" formnovalidate>Annuler</button></div></form>`;
       document.body.append(fiche);
     }
-    const f = fiche.querySelector("form"), ko = fiche.querySelector(".ko"), [i, c] = fiche.querySelectorAll("input"), [hi, hc] = fiche.querySelectorAll("span button");
+    const f = fiche.querySelector("form"), ko = fiche.querySelector(".ko"), [i, c, tout] = fiche.querySelectorAll("input"), [hi, hc] = fiche.querySelectorAll("span button");
     const pris = tousIds(); pris.delete(x);
     hi.onclick = () => { i.value = nouvelId(new Set(pris)); }; hc.onclick = () => { c.value = nouveauCode(); };
-    fiche.querySelector("h2").textContent = x ? `Modifier le compte ${x}` : `Ajouter un élève en ${classes[id].n}`;
+    fiche.querySelector("h2").textContent = x ? `Modifier le compte ${x}` : id === HORS ? "Ajouter un compte hors classe" : `Ajouter un élève en ${classes[id].n}`;
+    tout.parentElement.hidden = !!x; tout.checked = id === HORS;
     fiche.querySelector(".info").textContent = x ? "Son travail est gardé. L’élève devra se reconnecter : l’ancien identifiant et l’ancien code ne marcheront plus." : "Garde ces valeurs tirées au hasard, ou écris les tiennes.";
     ko.hidden = true; i.value = x || nouvelId(new Set(pris)); c.value = x ? classes[id].e[x] : nouveauCode();
     f.onsubmit = ev => {
       if (ev.submitter && ev.submitter.value === "non") return;
       let y, code;
       try { [y, code] = choisi(i.value.trim(), c.value.trim(), pris, x && classes[id].e[x]); } catch (e) { ev.preventDefault(); ko.textContent = e.dit; ko.hidden = false; return; }
-      agir("Enregistrement…", () => x ? modifier(id, x, y, code) : ajouter(id, y, code), `Le compte ${y} est prêt, avec le code ${code}.`);
+      agir("Enregistrement…", () => x ? modifier(id, x, y, code) : ajouter(id, y, code, tout.checked), `Le compte ${y} est prêt, avec le code ${code}.${!x && tout.checked ? " Tous les chapitres lui sont ouverts." : ""}`);
     };
     fiche.showModal(); i.select();
   }
   async function remettre(id, x) {
     const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
     if (!R || !R.ha) throw stop(`Il n’y a pas encore de copie pour ${x}.`);
-    await changer({ [k]: { v: R.v + 1, j: R.j, a: R.ha, e: R.he, ha: R.a, he: R.e } });
+    await changer({ [k]: { v: R.v + 1, j: R.j, a: R.ha, e: avecChoix(window.COMPTE.objet(R.he), choixDe(id, x)), ha: R.a, he: R.e } }); // les chapitres choisis restent ceux d'aujourd'hui
   }
   async function supprimer(id, x) {
     const envoi = {};
     for (const [i, code] of Object.entries(classes[id].e || {})) if (!x || i === x) envoi["albums/" + await cle(i, code)] = null;
     envoi[x ? `acces/${id}/e/${x}` : "acces/" + id] = null;
+    if (x) envoi[`acces/${id}/ch/${x}`] = null;
     await changer(envoi);
-    if (x) delete classes[id].e[x]; else delete classes[id];
+    if (x) { delete classes[id].e[x]; if (classes[id].ch) delete classes[id].ch[x]; } else delete classes[id];
+  }
+
+  // réécrit les exercices de plusieurs élèves (f reçoit l'objet e et l'identifiant, et rend le nouveau texte)
+  async function retoucher(id, eleves, f, plus = {}) {
+    for (let essai = 0; ; essai++) {
+      const envoi = { ...plus };
+      await Promise.all(eleves.map(async x => {
+        const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
+        if (R) envoi[k] = { ...R, v: R.v + 1, e: f(window.COMPTE.objet(R.e), x) };
+      }));
+      try { return await changer(envoi); } catch (x) { if (essai > 2 || x.message !== "PERMISSION_DENIED") throw x; } // un élève vient d'enregistrer : on relit
+    }
+  }
+
+  /* ---------- Chapitres ouverts à certains élèves ----------
+     La liste est dans la fiche de l'élève (e.ch), que son appareil lit, et en copie dans acces/<classe>/ch pour l'afficher ici.
+     ["*"] ouvre tout, y compris les chapitres ajoutés plus tard. */
+  const TOUT = "*", choixDe = (id, x) => (classes[id].ch || {})[x] || [];
+  const avecChoix = (e, l) => { if (l.length) e.ch = l; else delete e.ch; return Object.keys(e).length ? JSON.stringify(e) : ""; };
+  const memes = (a, b) => [...a].sort().join() === [...b].sort().join();
+  async function affecter(id, choix) { // { identifiant: [chapitres] }
+    const eleves = Object.keys(choix).filter(x => !memes(choix[x], choixDe(id, x)));
+    if (!eleves.length) return;
+    await retoucher(id, eleves, (e, x) => avecChoix(e, choix[x]), Object.fromEntries(eleves.map(x => [`acces/${id}/ch/${x}`, choix[x].length ? choix[x] : null])));
+    classes[id].ch = { ...classes[id].ch };
+    for (const x of eleves) if (choix[x].length) classes[id].ch[x] = choix[x]; else delete classes[id].ch[x];
+  }
+  const resumeChoix = l => l.includes(TOUT) ? " (tous)" : l.length ? ` (${l.length})` : "";
+  const caseA = (texte, coche, f) => { const l = el("label", "coche"), c = el("input"); c.type = "checkbox"; c.checked = coche; c.addEventListener("change", () => f(c.checked)); l.append(c, el("span", "", texte)); return l; };
+  const nomChapitre = c => c.nom + (c.masque ? " (masqué)" : "");
+  let fenetreC = null;
+  function montreC(titreC, enregistrer, ...contenu) {
+    if (!fenetreC) { fenetreC = el("dialog", "cadeau chapitres"); document.body.append(fenetreC); }
+    const b = el("div", "actions");
+    b.append(bouton("Enregistrer", () => { fenetreC.close(); enregistrer(); }, "button"), bouton("Annuler", () => fenetreC.close()));
+    fenetreC.replaceChildren(el("h2", "", titreC), ...contenu, b);
+    fenetreC.showModal(); fenetreC.scrollTop = 0;
+  }
+  const APRES = "Chaque élève voit ses chapitres en ouvrant la page de sa classe, une fois connecté à son compte.";
+  // un élève, plusieurs chapitres
+  function chapitresEleve(id, x) {
+    const l = new Set(choixDe(id, x)), zone = el("div"), siens = niveauDe(classes[id].n);
+    let tout = l.delete(TOUT);
+    for (const n of [siens, "6e", "4e", "3e"].filter((n, i, t) => n && t.indexOf(n) === i)) {
+      const d = el("details"), ici = window.PROF.chapitres().filter(c => c.niveau === n);
+      d.open = n === siens || ici.some(c => l.has(c.cle));
+      d.append(el("summary", "", `Chapitres de ${n}`), ...ici.map(c => caseA(nomChapitre(c), l.has(c.cle), oui => { if (oui) l.add(c.cle); else l.delete(c.cle); })));
+      zone.append(d);
+    }
+    zone.hidden = tout;
+    montreC(`Chapitres ouverts à ${x}`, () => agir("Enregistrement…", () => affecter(id, { [x]: tout ? [TOUT] : [...l] }), `Les chapitres de ${x} sont enregistrés.`),
+      el("p", "", `Les chapitres cochés s’ouvrent pour cet élève seulement, même s’ils sont masqués aux autres. ${APRES}`),
+      caseA("Tous les chapitres de 6e, 4e et 3e, même ceux qui seront ajoutés plus tard", tout, oui => { tout = oui; zone.hidden = oui; }), zone);
+  }
+  // un chapitre, plusieurs élèves d'une classe
+  function chapitreClasse(id) {
+    const eleves = Object.keys(classes[id].e || {}).sort(), l = Object.fromEntries(eleves.map(x => [x, new Set(choixDe(id, x))]));
+    const choix = el("select"), lab = el("label", "mot-c", "Chapitre"), zone = el("div", "grille"), siens = niveauDe(classes[id].n), tous = window.PROF.chapitres();
+    for (const n of [siens, "6e", "4e", "3e"].filter((n, i, t) => n && t.indexOf(n) === i)) {
+      const g = el("optgroup"); g.label = `Chapitres de ${n}`; g.append(...tous.filter(c => c.niveau === n).map(c => new Option(nomChapitre(c), c.cle))); choix.append(g);
+    }
+    const premier = tous.find(c => c.niveau === siens && c.masque); if (premier) choix.value = premier.cle;
+    const peindre = () => zone.replaceChildren(...eleves.map(x => {
+      const tout = l[x].has(TOUT), k = caseA(x + (tout ? " (tous les chapitres)" : ""), tout || l[x].has(choix.value), oui => { if (oui) l[x].add(choix.value); else l[x].delete(choix.value); });
+      k.firstChild.disabled = tout; return k;
+    }));
+    choix.addEventListener("change", peindre); lab.append(choix); peindre();
+    montreC(`Ouvrir un chapitre à des élèves : ${classes[id].n}`, () => agir("Enregistrement…", () => affecter(id, Object.fromEntries(eleves.map(x => [x, [...l[x]]]))), "Les chapitres choisis sont enregistrés."),
+      el("p", "", `Choisis un chapitre, puis coche les élèves. Tu peux changer de chapitre et continuer avant d’enregistrer. ${APRES}`), lab, zone);
   }
 
   /* ---------- Cadeaux : un sachet ou une carte ----------
@@ -115,18 +197,11 @@ window.COMPTES = (() => {
   const MOTS = ["Pas de message", "Bravo pour tes efforts !", "Merci pour ton aide !", "Beau progrès !", "Bonnes vacances !"];
   let cartes = null, offre = null;
   async function offrir(id, eleves, t, m) {
-    for (let essai = 0; ; essai++) {
-      const envoi = {};
-      await Promise.all(eleves.map(async x => {
-        const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
-        if (!R) return;
-        let e = {}; try { e = JSON.parse(R.e) || {}; } catch { /* aucun exercice encore */ }
-        if ((e.k || []).length >= 20) throw stop(`${x} a déjà 20 cadeaux qui l’attendent.`);
-        e.k = [...(e.k || []), { i: Date.now().toString(36) + hasard(1e6).toString(36), t, m }];
-        envoi[k] = { ...R, v: R.v + 1, e: JSON.stringify(e) };
-      }));
-      try { return await changer(envoi); } catch (x) { if (essai > 2 || x.message !== "PERMISSION_DENIED") throw x; } // un élève vient d'enregistrer : on relit
-    }
+    return retoucher(id, eleves, (e, x) => {
+      if ((e.k || []).length >= 20) throw stop(`${x} a déjà 20 cadeaux qui l’attendent.`);
+      e.k = [...(e.k || []), { i: Date.now().toString(36) + hasard(1e6).toString(36), t, m }];
+      return JSON.stringify(e);
+    });
   }
   async function fenetreCadeau(id, eleves, qui) {
     if (!cartes) try { cartes = await (await fetch(new URL("prof/cartes-album.json", window.MASQUE.ROOT))).json(); } catch { dire("La liste des cartes ne répond pas. Réessaie.", "erreur"); return; }
@@ -291,20 +366,22 @@ window.COMPTES = (() => {
     choix.append(el("summary", "", "Choisir moi-même les identifiants et les codes"), lab, el("p", "", "Évite les noms et les prénoms complets. Quand cette liste est remplie, elle remplace le nombre d’élèves."));
     f.append(a, b, ok, choix);
     f.addEventListener("submit", ev => { ev.preventDefault(); const nom = i.value.trim(), n = Number(j.value); if (!niveauDe(nom)) { dire("Le nom de la classe doit commencer par 6, 4 ou 3, par exemple « 6eB ».", "erreur"); return; } let l; try { l = lireListe(zone.value); } catch (e) { dire(e.dit, "erreur"); return; } agir("Création des comptes…", () => creer(nom, n, l), `Les comptes de la classe ${nom} sont créés. Imprime les étiquettes et ta liste.`); });
-    boite.append(f);
+    const seul = el("p", "hors"); seul.append(bouton("Ajouter un compte hors classe", () => fenetreCompte(HORS)), " Pour un élève qui n’est dans aucune de tes classes.");
+    boite.append(f, seul);
     for (const [id, c] of Object.entries(classes).sort(([, x], [, y]) => x.n.localeCompare(y.n, "fr"))) {
       const d = el("details"), l = Object.entries(c.e || {}).sort(([x], [y]) => x.localeCompare(y)), t = el("table");
       d.dataset.id = id; d.open = ouvertes.has(id);
       d.append(el("summary", "", `${c.n} : ${nb(l.length)}`));
       const barre = el("div", "actions");
-      const cartes6 = niveauDe(c.n) === "6e";
+      const cartes6 = niveauDe(c.n) === "6e" || id === HORS;
       barre.append(bouton("Travail de la classe", () => travailClasse(id), "button"), bouton("Imprimer les étiquettes", () => imprimer(id, true)), bouton("Imprimer ma liste", () => imprimer(id, false)),
-        ...(cartes6 ? [bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`))] : []),
+        bouton("Ouvrir un chapitre à des élèves", () => chapitreClasse(id)),
+        ...(cartes6 && id !== HORS ? [bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`))] : []),
         bouton("Ajouter un élève", () => fenetreCompte(id)),
-        bouton("Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes de la classe ${c.n} et tout leur travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "La classe et le travail de ses élèves sont supprimés."); }));
+        bouton(id === HORS ? "Supprimer le groupe" : "Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes ${nomme(id)} et tout leur travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "Les comptes et le travail de ces élèves sont supprimés."); }));
       for (const [x, code] of l) {
         const r = el("tr"), td = el("td", "faire");
-        td.append(bouton("Voir son travail", () => travailEleve(id, x), "lien"), ...(cartes6 ? [bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien")] : []), bouton("Modifier", () => fenetreCompte(id, x), "lien"),
+        td.append(bouton("Voir son travail", () => travailEleve(id, x), "lien"), bouton("Chapitres" + resumeChoix(choixDe(id, x)), () => chapitresEleve(id, x), "lien"), ...(cartes6 ? [bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien")] : []), bouton("Modifier", () => fenetreCompte(id, x), "lien"),
           bouton("Remettre la copie", () => { if (confirm(`Remettre l’album et le travail de ${x} comme avant son dernier jour d’activité ?`)) agir("Remise en place…", () => remettre(id, x), `Le compte ${x} est remis à son état précédent.`); }, "lien"),
           bouton("Supprimer", () => { if (confirm(`Supprimer le compte ${x} et tout son travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id, x), `Le compte ${x} est supprimé.`); }, "lien"));
         r.append(el("td", "code", x), el("td", "code", code), td); t.append(r);
