@@ -16,6 +16,27 @@ window.COMPTES = (() => {
   const hasard = n => { const t = new Uint32Array(1), max = 2 ** 32 - 2 ** 32 % n; do crypto.getRandomValues(t); while (t[0] >= max); return t[0] % n; };
   const nouveauCode = () => { for (;;) { const c = String(1000 + hasard(9000)); if (!/^(\d)\1{3}$/.test(c)) return c; } };
   function nouvelId(pris) { for (;;) { const n = 10 + hasard(90), i = ANIMAUX[hasard(ANIMAUX.length)] + n; if (n !== 69 && n !== 88 && !pris.has(i)) { pris.add(i); return i; } } }
+  // identifiant et code choisis par le professeur : rend l'identifiant tel que l'élève peut le taper (sans majuscule, accent ni espace)
+  const FACILES = /^(\d)\1{3}$|^(0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210)$/;
+  function choisi(id, code, pris, ancien) {
+    const x = window.COMPTE.simple(id);
+    if (!/^[a-z][a-z0-9]{2,15}$/.test(x)) throw stop(`L’identifiant « ${id} » ne convient pas. Il faut de 3 à 16 lettres ou chiffres, en commençant par une lettre.`);
+    if (pris.has(x)) throw stop(`L’identifiant ${x} est déjà pris.`);
+    if (!/^\d{4}$/.test(code)) throw stop(`Le code de ${x} doit avoir exactement 4 chiffres.`);
+    if (code !== ancien && FACILES.test(code)) throw stop(`Le code ${code} est trop facile à deviner. Choisis-en un autre pour ${x}.`);
+    return [x, code];
+  }
+  // une ligne par élève : « identifiant code », ou l'identifiant seul (code tiré au hasard)
+  function lireListe(texte) {
+    const pris = tousIds(), l = [];
+    for (const ligne of texte.split("\n").map(t => t.trim()).filter(Boolean)) {
+      const m = ligne.split(/[\s;,]+/).filter(Boolean);
+      if (m.length > 2) throw stop(`La ligne « ${ligne} » ne convient pas. Écris l’identifiant sans espace, puis le code.`);
+      const c = choisi(m[0] || ligne, m[1] || nouveauCode(), pris); pris.add(c[0]); l.push(c);
+    }
+    if (l.length > 40) throw stop("Une classe peut avoir 40 comptes au maximum.");
+    return l;
+  }
   const tousIds = () => new Set(Object.values(classes).flatMap(c => Object.keys(c.e || {})));
   const cle = (id, code) => window.COMPTE.cle(id, code);
   const jour = () => window.COMPTE.jour();
@@ -31,22 +52,50 @@ window.COMPTES = (() => {
   const stop = dit => Object.assign(new Error(dit), { dit });
   function bouton(texte, f, classe = "button ghost") { const b = el("button", classe, texte); b.type = "button"; b.addEventListener("click", f); return b; }
 
-  async function creer(nom, n) {
+  async function creer(nom, n, choisis = []) {
     const pris = tousIds(), id = "c" + Date.now(), e = {}, envoi = {};
-    for (let i = 0; i < n; i++) { const x = nouvelId(pris); e[x] = nouveauCode(); envoi["albums/" + await cle(x, e[x])] = vierge(); }
+    for (const [x, code] of choisis) { e[x] = code; pris.add(x); }
+    if (!choisis.length) for (let i = 0; i < n; i++) e[nouvelId(pris)] = nouveauCode();
+    for (const x of Object.keys(e)) { envoi["albums/" + await cle(x, e[x])] = vierge(); }
     envoi["acces/" + id] = { n: nom, d: jour(), e };
     await changer(envoi); classes[id] = envoi["acces/" + id];
   }
-  async function ajouter(id) {
-    const x = nouvelId(tousIds()), code = nouveauCode();
+  async function ajouter(id, x, code) {
     await changer({ [`acces/${id}/e/${x}`]: code, ["albums/" + await cle(x, code)]: vierge() });
     classes[id].e = { ...classes[id].e, [x]: code };
-    return x;
   }
-  async function recoder(id, x) {
-    const vieux = await cle(x, classes[id].e[x]), code = nouveauCode(), R = await lire("albums/" + vieux);
-    await changer({ [`acces/${id}/e/${x}`]: code, ["albums/" + vieux]: null, ["albums/" + await cle(x, code)]: R ? { ...R, v: 1 } : vierge() });
-    classes[id].e[x] = code;
+  // change l'identifiant, le code ou les deux : la fiche de l'élève est déplacée à sa nouvelle adresse, dans le même envoi
+  async function modifier(id, x, y, code) {
+    if (x === y && classes[id].e[x] === code) return;
+    const vieux = await cle(x, classes[id].e[x]), R = await lire("albums/" + vieux), envoi = { ["albums/" + vieux]: null, ["albums/" + await cle(y, code)]: R ? { ...R, v: 1 } : vierge() };
+    if (x !== y) envoi[`acces/${id}/e/${x}`] = null;
+    envoi[`acces/${id}/e/${y}`] = code;
+    await changer(envoi);
+    delete classes[id].e[x]; classes[id].e[y] = code;
+  }
+  // fenêtre commune : ajouter un élève (x vide) ou modifier son compte ; tout est prérempli, le hasard reste possible
+  let fiche = null;
+  function fenetreCompte(id, x) {
+    if (!fiche) {
+      fiche = el("dialog", "cadeau acces");
+      fiche.innerHTML = `<h2></h2><p class="info"></p><form method="dialog"><label class="mot-c">Identifiant<span><input name="id" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" required><button type="button" class="button ghost">Au hasard</button></span></label>
+        <label class="mot-c">Code à 4 chiffres<span><input name="code" inputmode="numeric" autocomplete="off" maxlength="4" required><button type="button" class="button ghost">Au hasard</button></span></label>
+        <p>Évite le nom ou le prénom complet dans l’identifiant, et l’année de naissance dans le code.</p><p class="ko" role="alert" hidden></p><div class="actions"><button class="button" value="ok">Enregistrer</button><button class="button ghost" value="non" formnovalidate>Annuler</button></div></form>`;
+      document.body.append(fiche);
+    }
+    const f = fiche.querySelector("form"), ko = fiche.querySelector(".ko"), [i, c] = fiche.querySelectorAll("input"), [hi, hc] = fiche.querySelectorAll("span button");
+    const pris = tousIds(); pris.delete(x);
+    hi.onclick = () => { i.value = nouvelId(new Set(pris)); }; hc.onclick = () => { c.value = nouveauCode(); };
+    fiche.querySelector("h2").textContent = x ? `Modifier le compte ${x}` : `Ajouter un élève en ${classes[id].n}`;
+    fiche.querySelector(".info").textContent = x ? "Son travail est gardé. L’élève devra se reconnecter : l’ancien identifiant et l’ancien code ne marcheront plus." : "Garde ces valeurs tirées au hasard, ou écris les tiennes.";
+    ko.hidden = true; i.value = x || nouvelId(new Set(pris)); c.value = x ? classes[id].e[x] : nouveauCode();
+    f.onsubmit = ev => {
+      if (ev.submitter && ev.submitter.value === "non") return;
+      let y, code;
+      try { [y, code] = choisi(i.value.trim(), c.value.trim(), pris, x && classes[id].e[x]); } catch (e) { ev.preventDefault(); ko.textContent = e.dit; ko.hidden = false; return; }
+      agir("Enregistrement…", () => x ? modifier(id, x, y, code) : ajouter(id, y, code), `Le compte ${y} est prêt, avec le code ${code}.`);
+    };
+    fiche.showModal(); i.select();
   }
   async function remettre(id, x) {
     const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
@@ -207,13 +256,13 @@ window.COMPTES = (() => {
     const s = d.createElement("style");
     s.textContent = `@page{size:A4;margin:11mm}*{box-sizing:border-box}body{margin:0;font:12pt/1.35 Arial,Helvetica,sans-serif;color:#000}
       .g{display:grid;grid-template-columns:repeat(3,1fr)}.t{border:1px dashed #777;padding:2mm;height:30mm;font-size:11pt;break-inside:avoid;text-align:center}
-      .t p{margin:0 0 .5mm;line-height:1.2}.t b{font:700 14pt/1.15 "Courier New",monospace}.t small{font-size:9pt}
+      .t p{margin:0 0 .5mm;line-height:1.2}.t b{font:700 14pt/1.15 "Courier New",monospace}.t b.long{font-size:10pt}.t small{font-size:9pt}
       h1{font-size:16pt;margin:0 0 4mm}table{border-collapse:collapse;width:99%}td,th{border:1px solid #000;padding:1.7mm 3mm;text-align:left;font-size:12pt}tr{break-inside:avoid}td:nth-child(2),td:nth-child(3){font:700 13pt "Courier New",monospace}th:last-child{width:45%}`;
     d.head.append(s);
     const n = (balise, texte, parent) => { const x = d.createElement(balise); if (texte) x.textContent = texte; if (parent) parent.append(x); return x; };
     if (etiquettes) {
       const g = n("div", "", d.body); g.className = "g";
-      for (const [i, code] of l) { const t = n("div", "", g); t.className = "t"; n("p", niveauDe(c.n) === "6e" ? "Mes maths et mon album" : "Je révise mes maths", t); const a = n("p", "Identifiant : ", t); n("b", i, a); const b = n("p", "Code : ", t); n("b", code, b); n("small", SITE + (niveauDe(c.n) || ""), n("p", "", t)); n("small", "Je garde mon code pour moi.", n("p", "", t)); }
+      for (const [i, code] of l) { const t = n("div", "", g); t.className = "t"; n("p", niveauDe(c.n) === "6e" ? "Mes maths et mon album" : "Je révise mes maths", t); const a = n("p", "Identifiant : ", t); n("b", i, a).className = i.length > 11 ? "long" : ""; const b = n("p", "Code : ", t); n("b", code, b); n("small", SITE + (niveauDe(c.n) || ""), n("p", "", t)); n("small", "Je garde mon code pour moi.", n("p", "", t)); }
     } else {
       n("h1", `Comptes de la classe ${c.n}`, d.body); n("p", "Cette liste reste chez le professeur. Écrivez le prénom de l’élève en face de l’étiquette que vous lui donnez.", d.body);
       const t = n("table", "", d.body), h = n("tr", "", t); for (const x of ["N°", "Identifiant", "Code", "Prénom et nom"]) n("th", x, h);
@@ -232,13 +281,16 @@ window.COMPTES = (() => {
   }
   function dessiner() {
     const ouvertes = new Set([...boite.querySelectorAll("details[open]")].map(d => d.dataset.id));
-    titre("Chaque élève reçoit un identifiant et un code à 4 chiffres. Son travail est enregistré en ligne et tu peux le lire ici, sans code à recopier. Aucun nom n’est enregistré : écris les prénoms sur ta liste imprimée.");
+    titre("Chaque élève reçoit un identifiant et un code à 4 chiffres. Son travail est enregistré en ligne et tu peux le lire ici, sans code à recopier. Tu peux les choisir ou les laisser au hasard. N’enregistre aucun nom ici : écris les prénoms sur ta liste imprimée.");
     boite.append(interrupteurs());
     const f = el("form", "creer"), a = el("label", "", "Nom de la classe"), b = el("label", "", "Nombre d’élèves"), i = el("input"), j = el("input"), ok = el("button", "button", "Créer les comptes");
     i.required = j.required = true; i.maxLength = 12; i.placeholder = "6eB"; a.append(i);
     j.type = "number"; j.min = 1; j.max = 40; j.value = 27; b.append(j);
-    f.append(a, b, ok);
-    f.addEventListener("submit", ev => { ev.preventDefault(); const nom = i.value.trim(), n = Number(j.value); if (!niveauDe(nom)) { dire("Le nom de la classe doit commencer par 6, 4 ou 3, par exemple « 6eB ».", "erreur"); return; } agir("Création des comptes…", () => creer(nom, n), `Les comptes de la classe ${nom} sont créés. Imprime les étiquettes et ta liste.`); });
+    const choix = el("details", "choix"), zone = el("textarea"), lab = el("label", "", "Un élève par ligne : l’identifiant, un espace, puis le code. Sans code, il est tiré au hasard.");
+    zone.rows = 6; zone.placeholder = "comete12 4728\npixel7 9053\nnova31"; zone.spellcheck = false; lab.append(zone);
+    choix.append(el("summary", "", "Choisir moi-même les identifiants et les codes"), lab, el("p", "", "Évite les noms et les prénoms complets. Quand cette liste est remplie, elle remplace le nombre d’élèves."));
+    f.append(a, b, ok, choix);
+    f.addEventListener("submit", ev => { ev.preventDefault(); const nom = i.value.trim(), n = Number(j.value); if (!niveauDe(nom)) { dire("Le nom de la classe doit commencer par 6, 4 ou 3, par exemple « 6eB ».", "erreur"); return; } let l; try { l = lireListe(zone.value); } catch (e) { dire(e.dit, "erreur"); return; } agir("Création des comptes…", () => creer(nom, n, l), `Les comptes de la classe ${nom} sont créés. Imprime les étiquettes et ta liste.`); });
     boite.append(f);
     for (const [id, c] of Object.entries(classes).sort(([, x], [, y]) => x.n.localeCompare(y.n, "fr"))) {
       const d = el("details"), l = Object.entries(c.e || {}).sort(([x], [y]) => x.localeCompare(y)), t = el("table");
@@ -248,11 +300,11 @@ window.COMPTES = (() => {
       const cartes6 = niveauDe(c.n) === "6e";
       barre.append(bouton("Travail de la classe", () => travailClasse(id), "button"), bouton("Imprimer les étiquettes", () => imprimer(id, true)), bouton("Imprimer ma liste", () => imprimer(id, false)),
         ...(cartes6 ? [bouton("Offrir à la classe", () => fenetreCadeau(id, Object.keys(classes[id].e || {}), `toute la classe ${c.n}`))] : []),
-        bouton("Ajouter un élève", () => agir("Ajout…", () => ajouter(id), "Le compte est ajouté.")),
+        bouton("Ajouter un élève", () => fenetreCompte(id)),
         bouton("Supprimer la classe", () => { if (confirm(`Supprimer les ${l.length} comptes de la classe ${c.n} et tout leur travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id), "La classe et le travail de ses élèves sont supprimés."); }));
       for (const [x, code] of l) {
         const r = el("tr"), td = el("td", "faire");
-        td.append(bouton("Voir son travail", () => travailEleve(id, x), "lien"), ...(cartes6 ? [bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien")] : []), bouton("Nouveau code", () => { if (confirm(`Donner un nouveau code à ${x} ? Son travail est gardé, mais l’ancien code ne marchera plus.`)) agir("Changement…", () => recoder(id, x), `Le nouveau code de ${x} est prêt.`); }, "lien"),
+        td.append(bouton("Voir son travail", () => travailEleve(id, x), "lien"), ...(cartes6 ? [bouton("Offrir", () => fenetreCadeau(id, [x], x), "lien")] : []), bouton("Modifier", () => fenetreCompte(id, x), "lien"),
           bouton("Remettre la copie", () => { if (confirm(`Remettre l’album et le travail de ${x} comme avant son dernier jour d’activité ?`)) agir("Remise en place…", () => remettre(id, x), `Le compte ${x} est remis à son état précédent.`); }, "lien"),
           bouton("Supprimer", () => { if (confirm(`Supprimer le compte ${x} et tout son travail ? Ils seront perdus pour toujours.`)) agir("Suppression…", () => supprimer(id, x), `Le compte ${x} est supprimé.`); }, "lien"));
         r.append(el("td", "code", x), el("td", "code", code), td); t.append(r);

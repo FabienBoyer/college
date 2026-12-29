@@ -75,3 +75,8 @@
 .travail .lien{min-height:32px;padding:0;font:inherit;color:#1d3a8a;text-decoration:underline;background:none;border:0;cursor:pointer}
 .travail .actions{margin-top:16px}
 @media print{body:has(.travail[open]) .wrap,.travail .actions,.travail .mot-c{display:none}.travail{position:static;width:auto;max-height:none;border:0}.travail::backdrop{display:none}}
+.comptes .choix{flex:1 0 100%;border:0}
+.comptes .choix textarea{display:block;margin-top:6px}
+.acces span{display:flex;gap:10px;margin-top:4px}
+.acces input{flex:1;min-width:0;min-height:44px;padding:.4em .7em;font:700 1.05rem ui-monospace,Consolas,monospace;background:#fff;border:2px solid #c9d3ee;border-radius:10px}
+.acces span .button{flex:none}

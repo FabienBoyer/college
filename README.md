@@ -101,7 +101,7 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
 ### Comptes des élèves (6e, 4e et 3e)
 
 - `prof/comptes.js` : création des comptes par classe, étiquettes et liste à imprimer, travail d’un élève ou d’une classe, cadeaux en 6e
-  (la liste `cartes-album.json` vient de l’album), nouveau code, copie de la veille, suppression.
+  (la liste `cartes-album.json` vient de l’album), choix ou changement de l’identifiant et du code, copie de la veille, suppression.
 - `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `masque.js` le charge dans chaque application.
 - Une application n’a rien de spécial à faire : son suivi est envoyé s’il est rangé dans localStorage sous une clé qui finit par `-suivi`.
   Pour un élève connecté, « Mon code pour le professeur » est remplacé par une phrase. Le code reste pour ceux qui n’ont pas de compte.
