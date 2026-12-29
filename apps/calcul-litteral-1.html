@@ -225,7 +225,6 @@ mark{background:var(--surligneur);padding:0 1px;color:inherit}
 .recap th{color:var(--gris);font-weight:400;border-bottom-color:var(--encre)}
 .recap tr.rok td:first-child{color:var(--vert);font-weight:700}.recap tr.rbad td:first-child{color:var(--rouge);font-weight:700}
 .score{border-bottom-color:var(--bleu)}
-.code{font-family:Consolas,"Courier New",monospace;font-size:1.3rem;letter-spacing:.08em;border:2px solid var(--bleu);color:var(--bleu);padding:.5rem .9rem;display:inline-block;background:var(--papier);user-select:all;word-break:break-all}
 .prof{margin-top:2rem;border-top:2px dashed var(--gris);padding-top:.8rem}
 .prof summary{cursor:pointer;font-weight:700}
 .prof input{width:100%;max-width:520px;font-family:Consolas,monospace;font-size:1.05rem;padding:.4rem;border:0;border-bottom:2px solid var(--encre);background:var(--papier);margin-top:.4rem}
@@ -1616,7 +1615,7 @@ function renderHome() {
       ${PALIERS.map(p => card((p === 'B' ? '' : p + '. ') + INFO[p].t, INFO[p].s, statLine(p), store.stats[p] && LV.some(l => store.stats[p][l][0]), `data-p="${p}"`)).join('')}
       ${card('D.S. blanc', 'Deux sujets différents : tu rédiges sur une feuille, puis tu vérifies tes résultats et tu lis la correction.', 'Sujets A et B', false, 'data-nav2="ds"')}
       ${card('Séries chronométrées', '8 calculs à faire le plus juste et le plus vite possible, sans calculatrice.', nb ? nb + ' essai' + (nb > 1 ? 's' : '') : 'pas d’essai', nb > 0, 'data-nav2="series"')}
-      ${card('Mon travail', 'Ce que j’ai fait seul, palier par palier, et mon code pour le professeur.', '', false, 'data-nav2="travail"')}
+      ${card('Mon travail', 'Ce que j’ai fait seul, palier par palier.', '', false, 'data-nav2="travail"')}
     </div>`;
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => go({ name: 'palier', p: b.dataset.p === 'B' ? 'B' : +b.dataset.p, tab: 'cours' }));
   document.querySelectorAll('[data-nav2]').forEach(b => b.onclick = () => go({ name: b.dataset.nav2 }));
@@ -2145,66 +2144,22 @@ function renderSeries() {
   $('#tok').onclick = submit;
 }
 
-/* ---------- Mon travail et code pour le professeur ---------- */
-const B36 = n => Math.max(0, Math.min(1295, n | 0)).toString(36).toUpperCase().padStart(2, '0');
-const PCH = { 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', B: 'B' };
-function codeSum(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 1296; return h; }
-function makeCode() {
-  const day = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 864e5);
-  let body = B36(day);
-  PALIERS.forEach(p => LV.forEach(l => { const [f, r] = store.stats[p][l]; if (f) body += PCH[p] + l.toUpperCase() + B36(f) + B36(r); }));
-  const best = { A: 0, B: 0, C: 0 };
-  store.series.forEach(h => { if (h.score > best[h.s]) best[h.s] = h.score; });
-  ['A', 'B', 'C'].forEach(k => { if (store.series.some(h => h.s === k)) body += 'S' + k + B36(best[k]) + '00'; });
-  const full = 'CL' + body + B36(codeSum(body));
-  return full.match(/.{1,6}/g).join('-');
-}
-function decodeCode(str) {
-  const s = str.toUpperCase().replace(/[^0-9A-Z]/g, '');
-  if (!s.startsWith('CL') || s.length < 6) return null;
-  const body = s.slice(2, -2), chk = parseInt(s.slice(-2), 36);
-  if (codeSum(body) !== chk) return null;
-  const day = parseInt(body.slice(0, 2), 36);
-  const map = {}; PALIERS.forEach(p => { map[p] = { v: [0, 0], o: [0, 0], r: [0, 0] }; });
-  const best = {};
-  for (let i = 2; i + 6 <= body.length; i += 6) {
-    const e = body.slice(i, i + 6);
-    if (e[0] === 'S') { best[e[1]] = parseInt(e.slice(2, 4), 36); continue; }
-    const p = e[0] === 'B' ? 'B' : +e[0], l = e[1].toLowerCase();
-    if (!map[p] || !map[p][l]) return null;
-    map[p][l] = [parseInt(e.slice(2, 4), 36), parseInt(e.slice(4, 6), 36)];
-  }
-  return { date: new Date(Date.UTC(2026, 0, 1) + day * 864e5), map, best };
-}
+/* ---------- Mon travail ---------- */
 function travailTable(get) {
   return `<table class="recap"><tr><th>Palier</th>${LV.map(l => `<th>${LVNAME[l]}</th>`).join('')}</tr>
     ${PALIERS.map(p => `<tr><td>${p === 'B' ? INFO[p].t : 'Palier ' + p + ' : ' + INFO[p].t}</td>${LV.map(l => { const [f, r] = get(p, l); return `<td>${f ? `${f} fait${f > 1 ? 's' : ''}<br><small>${r} du premier coup</small>` : '—'}</td>`; }).join('')}</tr>`).join('')}</table>`;
 }
 function renderTravail() {
-  const code = makeCode();
   setMarge('');
   $('#main').innerHTML = `
     <h2 class="titre">Mon travail</h2><p class="lead">Ce que j’ai fait seul, palier par palier.</p>
     <div class="card">${travailTable((p, l) => store.stats[p][l])}
       <p class="muted">Seuls les exercices de l’onglet « Je m’entraîne seul » sont comptés.</p></div>
-    <div class="card"><h2 class="sous">Mon code pour le professeur</h2>
-      <p>Ce code résume ton travail. Copie-le et envoie-le à ton professeur s’il te le demande.</p>
-      <div class="code" id="code">${code}</div>
-      <div class="actions"><button class="primary" id="copy">Copier le code</button></div></div>
-    <details class="card prof"><summary>Espace professeur : lire un code</summary>
-      <p>Collez le code d’un élève pour voir le détail de son travail.</p>
-      <input id="dec" type="text" placeholder="CL…" autocomplete="off"><div class="actions"><button id="decb">Lire le code</button></div><div id="decout"></div>
-      <hr><p class="muted">Effacer les données de cet ordinateur (tous les exercices et les essais des séries) :</p><button id="reset">Tout effacer</button>
+    <p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+    <details class="card prof compte-efface"><summary>Effacer mon travail sur cet appareil</summary>
+      <p class="muted">Tous les exercices et les essais des séries seront effacés.</p><button id="reset">Tout effacer</button>
     </details>`;
   { const bk = $('#back'); if (bk) bk.onclick = () => go({ name: 'home' }); }
-  $('#copy').onclick = () => { const t = code; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('#copy').textContent = 'Code copié'; }).catch(() => { const r = document.createRange(); r.selectNode($('#code')); getSelection().removeAllRanges(); getSelection().addRange(r); }); };
-  $('#decb').onclick = () => {
-    const d = decodeCode($('#dec').value);
-    if (!d) { $('#decout').innerHTML = '<div class="fb bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</div>'; return; }
-    const bs = ['A', 'B', 'C'].map(k => `${k} : ${d.best[k] === undefined ? 'pas d’essai' : d.best[k] + '/8'}`).join(' ; ');
-    $('#decout').innerHTML = `<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>${travailTable((p, l) => d.map[p][l])}
-      <p>Meilleurs scores aux séries chronométrées : ${bs}.</p>`;
-  };
   twoClick($('#reset'), 'Cliquer encore pour tout effacer', () => { store = blank(); save(); renderTravail(); });
 }
 

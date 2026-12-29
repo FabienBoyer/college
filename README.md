@@ -104,7 +104,8 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
   (la liste `cartes-album.json` vient de l’album), choix ou changement de l’identifiant et du code, copie de la veille, suppression.
 - `apps/compte.js` : connexion de l’élève (identifiant et code à 4 chiffres) et enregistrement en ligne. `masque.js` le charge dans chaque application.
 - Une application n’a rien de spécial à faire : son suivi est envoyé s’il est rangé dans localStorage sous une clé qui finit par `-suivi`.
-  Pour un élève connecté, « Mon code pour le professeur » est remplacé par une phrase. Le code reste pour ceux qui n’ont pas de compte.
+  Dans « Mon travail », une phrase dit où le travail est enregistré : sur l’appareil, ou dans le compte si l’élève est connecté
+  (`compte.js` remplace alors `.compte-ici` et cache `.compte-efface`). L’ancien « code pour le professeur » a été retiré le 29/12/2026.
 - Chapitres ouverts à certains élèves : dans `prof/`, « Chapitres » sur la ligne d’un élève, ou « Ouvrir un chapitre à des élèves » pour une classe.
   La liste est dans la fiche de l’élève (`ch` dans le champ `e`, `["*"]` pour tout ouvrir) et en copie dans `acces/<classe>/ch`.
   Une fois connecté, l’élève voit ces chapitres en tête de sa page, même s’ils sont masqués aux autres. Les règles de la base n’ont pas à changer.

@@ -128,7 +128,7 @@ h4.cahier{color:var(--ink);margin:1.4em 0 .3em}
 .rappel-sujet{display:none}
 .attention{border-left:4px solid var(--red);padding:.5em .8em;background:#faf0fc}.attention strong{color:var(--red)}
 .lesson section+section{margin-top:24px;border-top:2px solid var(--line)}.lesson h3{margin-top:.65em;font-size:1.33em}.lesson h3,.ds-exo h3{break-after:avoid}
-.ds-ans .step-a{width:100%}.suivi-code{max-width:100%;overflow-wrap:anywhere}.suivi-t{table-layout:fixed}.suivi-t td,.suivi-t th{overflow-wrap:anywhere}.suivi-t th:first-child{width:42%}
+.ds-ans .step-a{width:100%}.suivi-t{table-layout:fixed}.suivi-t td,.suivi-t th{overflow-wrap:anywhere}.suivi-t th:first-child{width:42%}
 .jump407 .btn{font-size:.9em;padding:.35em .6em}.step-q{line-height:1.9}
 .seyes p{font-size:1.12rem}.ds-q small{color:var(--muted)}
 @media(max-width:600px){.home{grid-template-columns:1fr}.wrap{padding:0 10px}.step{padding:.7em}.card{min-width:0;padding:16px 10px 20px 21px}.card:before{left:10px}.suivi-t{font-size:.9em}.suivi .suivi-t th,.suivi .suivi-t td{padding:.25em}.seyes{padding:24px 6px 24px 23px;background-image:linear-gradient(90deg,transparent 0 15px,#e46d6d 15px 16px,transparent 16px),repeating-linear-gradient(to bottom,transparent 0 31px,#8ea6d6 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,#dfe5f2 7px 8px)}.seyes p{font-size:1rem}nav button{padding:.42em .6em;font-size:.95em}.levels button,.subtabs button{padding:.35em .65em}nav{gap:4px}.seyes h4{margin-bottom:16px}.suivi-code{font-size:.95rem}.step-a .eq-input{min-width:0}.step-a{max-width:100%}.btn{max-width:100%}}
@@ -203,42 +203,26 @@ const lines=a=>a.map(l=>`<p>${l}</p>`).join('');
 
 /* Outils du chapitre */
 const box=s=>`<span class="box">${s}</span>`;
-function makeSuivi(app,prefix,modules){
- const KEY=app+'-suivi',B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+function makeSuivi(app,modules){
+ const KEY=app+'-suivi';
  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
  st.m=st.m||{};st.ds=st.ds||{};
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
- const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
  const nf=x=>String(x).replace('.',',');
  const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
- function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);
-  modules.forEach(([k],i)=>{const r=st.m[k];if(r&&r[0])b+=String(i)+'M'+B36(r[0])+B36(r[1]);});
-  Object.keys(st.ds).sort().forEach(s=>{const d=st.ds[s];b+='D'+s+B36(Math.round(d.n*2))+B36(Math.round(d.max*2));});
-  return (prefix+b+B36(sum(b))).match(/.{1,6}/g).join('-');}
- function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(prefix)||s.length<prefix.length+4)return null;
-  const b=s.slice(prefix.length,-2);if(sum(b)!==parseInt(s.slice(-2),36))return null;
-  const out={date:new Date(Date.UTC(2026,0,1)+parseInt(b.slice(0,2),36)*864e5),m:{},ds:{}};
-  for(let i=2;i+6<=b.length;i+=6){const e=b.slice(i,i+6);
-   if(e[0]==='D')out.ds[e[1]]={n:parseInt(e.slice(2,4),36)/2,max:parseInt(e.slice(4,6),36)/2};
-   else{const mod=modules[+e[0]];if(!mod||e[1]!=='M')return null;out.m[mod[0]]=[parseInt(e.slice(2,4),36),parseInt(e.slice(4,6),36)];}}
-  return out;}
  function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
   const ds=Object.keys(d.ds).sort().map(s=>`${DS_LABEL[s]||'Sujet '+s} : ${nf(d.ds[s].n)} / ${nf(d.ds[s].max)}`).join(' ; ');
   return `<table class="suivi-t"><tr><th>Rubrique</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${rows}</table><p>Dernière note provisoire au D.S. blanc : ${ds||'pas encore de D.S. vérifié'}.</p>`;}
- if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:var(--red);font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed #1d3a8a;border-radius:8px;background:#fff;margin:.3em .5em .3em 0}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}.suivi input[type=text]{font:inherit;padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;min-width:0;width:16em;max-width:100%}.suivi .suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}.suivi .suivi-bad{color:#b8322a}';document.head.append(c);}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:var(--red);font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}';document.head.append(c);}
  return {
   done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
   ds(s,n,max){st.ds[s]={n:Math.round(n*2)/2,max};save();},
   status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
-  box(){const sec=document.createElement('section');sec.className='card suivi';const c=code();
+  box(){const sec=document.createElement('section');sec.className='card suivi';
    sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait dans « Je m’entraîne seul », rubrique par rubrique, et ma dernière note provisoire au D.S. blanc.</p>${table(st)}
-    <p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
-    <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
-    <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${prefix}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
-    <p class="suivi-st">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+    <p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+    <details class="compte-efface"><summary>Effacer mon travail sur cet appareil</summary><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
    const $s=k=>sec.querySelector(`[data-s="${k}"]`);
-   $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
-   $s('read').addEventListener('click',()=>{const d=decode($s('in').value);$s('out').innerHTML=d?`<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>`+table(d):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
    let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{}};save();render();});
    return sec;}
  };
@@ -633,7 +617,7 @@ function renderDS(){
 
 
 
-const SUIVI=makeSuivi('pythagore-2','PY7',Object.entries(MODULES).map(([k,o])=>[k,o.title]));
+const SUIVI=makeSuivi('pythagore-2',Object.entries(MODULES).map(([k,o])=>[k,o.title]));
 if(location.protocol==='file:')$('.back-home').href='https://fabienboyer.github.io/college/4e/';
 const VIEW={page:'home',mode:'exemple',level:1,variant:'A'};
 function go(page){if(page!==VIEW.page){VIEW.level=1;VIEW.mode='exemple'}VIEW.page=page;render();window.scrollTo(0,0)}

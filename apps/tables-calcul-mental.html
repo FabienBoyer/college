@@ -162,10 +162,6 @@ body.dojo .pxbig{border:3px solid #111}
 .suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}
 .suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}
 .suivi-t th{background:#f4f6fb}
-.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed var(--ink);border-radius:8px;color:var(--ink);background:#fff}
-.suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.4em 0}
-.suivi-row input{font:inherit;padding:.4em .6em;border:2px solid #cfd8ea;border-radius:6px;min-height:44px}
-.suivi-bad{color:var(--ko)}
 details summary{cursor:pointer;color:var(--ink);min-height:32px}
 @media (max-width:600px){.card{padding:18px 14px 20px 26px}.card::before{left:12px}header h1{font-size:1.5rem}.qbox{font-size:2.2rem}.pad{grid-template-columns:repeat(3,1fr);max-width:320px}table.gr td{width:28px;height:28px;min-width:26px;font-size:.8rem}table.gr th{min-width:24px;font-size:.85rem}table.gr{border-spacing:2px}ul.erreurs{columns:1}}
 /* ===== Thème « Dojo » : univers original façon manga (aucun personnage existant) ===== */
@@ -844,25 +840,14 @@ function pixelArts(main){
  question();
 }
 
-/* ---------- Mon travail : code pour le professeur ---------- */
-const PREFIX='TB',OPSL=['add','sub','mul'];
-const B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
-const somme=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
-function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);for(const op of OPSL)b+=B36(nbVert(op))+B36(record(op));b+=B36(Math.floor(ST.n/10));
- return (PREFIX+b+B36(somme(b))).match(/.{1,6}/g).join('-');}
-function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(PREFIX)||s.length!==PREFIX.length+18)return null;
- const b=s.slice(PREFIX.length,-2);if(somme(b)!==parseInt(s.slice(-2),36))return null;const v=b.match(/.{2}/g).map(x=>parseInt(x,36));
- return{date:new Date(Date.UTC(2026,0,1)+v[0]*864e5),ops:{add:[v[1],v[2]],sub:[v[3],v[4]],mul:[v[5],v[6]]},n:v[7]*10};}
+/* ---------- Mon travail ---------- */
+const OPSL=['add','sub','mul'];
 function tableau(d){return `<table class="suivi-t"><tr><th>Partie</th><th>Cases vertes</th><th>Record au défi</th></tr>${OPSL.map(op=>`<tr><td>${OPS[op].court}</td><td>${d.ops[op][0]} / 100</td><td>${d.ops[op][1]||'—'}</td></tr>`).join('')}</table><p class="small">Environ ${d.n} réponses données en tout.</p>`;}
-function monTravail(){const sec=dom('section','card suivi');const c=code();
+function monTravail(){const sec=dom('section','card suivi');
  const d={ops:Object.fromEntries(OPSL.map(op=>[op,[nbVert(op),record(op)]])),n:ST.n};
- sec.innerHTML=`<h2>Mon travail</h2>${tableau(d)}<p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
- <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
- <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${PREFIX}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
- <p class="small">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+ sec.innerHTML=`<h2>Mon travail</h2>${tableau(d)}<p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+ <details class="compte-efface"><summary>Effacer mon travail sur cet appareil</summary><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
  const $s=k=>sec.querySelector(`[data-s="${k}"]`);
- $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
- $s('read').addEventListener('click',()=>{const x=decode($s('in').value);$s('out').innerHTML=x?`<p>Code créé le ${x.date.toLocaleDateString('fr-FR')}.</p>`+tableau(x):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
  let arme=false;$s('reset').addEventListener('click',()=>{if(!arme){arme=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}ST={f:{add:{},sub:{},mul:{}},j:{add:{},sub:{},mul:{}},rec:{},n:0,px:{}};save();render();});
  return sec;}
 

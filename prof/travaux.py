@@ -18,7 +18,7 @@ try:
         c.route("**/masque.js*", lambda r: r.fulfill(body="", content_type="text/javascript"))
         for f in fiches:
             h = (R / f["url"]).read_text(encoding="utf-8")
-            m = "function makeSuivi(app,prefix,modules){" if "function makeSuivi(app,prefix,modules){" in h else "function makeSuivi(app, prefix, modules) {"
+            m = "function makeSuivi(app,modules){"
             if m in h: h = h.replace(m, m + "window.__T={cle:app+'-suivi',parties:modules};", 1)
             h = h.replace("function carteSuivi() {", "window.__T={cle:PREFIXE+'suivi',parties:PARTIES.map(p=>[p.id,p.titre])};function carteSuivi() {", 1)
             c.route("**/" + f["url"], page(h))

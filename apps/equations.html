@@ -293,48 +293,32 @@ function problemExercise(example=false){
 const MODULES={test:{title:'1. Tester une solution',desc:'Calculer séparément les deux membres, puis comparer.',retain:'Un nombre est une solution si l’égalité est vraie lorsqu’on remplace l’inconnue par ce nombre.',gen:testExercise},rules:{title:'2. Règles de transformation',desc:'Faire la même opération sur les deux membres.',retain:'R1 : ajouter ou soustraire la même expression aux deux membres. R2 : multiplier ou diviser les deux membres par un même nombre non nul.',gen:ruleExercise},solve:{title:'3. Résoudre une équation',desc:'Équations simples, avec x dans les deux membres, puis avec des parenthèses.',retain:'Développer et réduire si nécessaire. Regrouper les termes en x, puis les nombres. Diviser par le nombre qui multiplie x, puis conclure.',gen:null},problems:{title:'4. Mettre en équation',desc:'Programmes de calcul, nombres, périmètres et tarifs.',retain:'Choisir l’inconnue, traduire le problème par une égalité, résoudre, puis vérifier que la réponse convient au problème.',gen:problemExercise}};
 /* Mon travail : suivi léger, enregistré dans le navigateur (clé propre à l'app).
    On compte les exercices finis dans « Je m'entraîne seul » (et ceux réussis sans erreur),
-   et la dernière note provisoire de chaque D.S. blanc. Le code résume ce travail pour le professeur. */
-function makeSuivi(app,prefix,modules){
- const KEY=app+'-suivi',B36=n=>Math.max(0,Math.min(1295,n|0)).toString(36).toUpperCase().padStart(2,'0');
+   et la dernière note provisoire de chaque D.S. blanc. */
+function makeSuivi(app,modules){
+ const KEY=app+'-suivi';
  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
  st.m=st.m||{};st.ds=st.ds||{};
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
- const sum=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h;};
  const nf=x=>String(x).replace('.',',');
  const fait=(f,r)=>f?`${f} exercice${f>1?'s':''} fait${f>1?'s':''} seul, dont ${r} sans erreur`:'pas commencé';
- function code(){const day=Math.floor((Date.now()-Date.UTC(2026,0,1))/864e5);let b=B36(day);
-  modules.forEach(([k],i)=>{const r=st.m[k];if(r&&r[0])b+=String(i)+'M'+B36(r[0])+B36(r[1]);});
-  Object.keys(st.ds).sort().forEach(s=>{const d=st.ds[s];b+='D'+s+B36(Math.round(d.n*2))+B36(Math.round(d.max*2));});
-  return (prefix+b+B36(sum(b))).match(/.{1,6}/g).join('-');}
- function decode(str){const s=String(str).toUpperCase().replace(/[^0-9A-Z]/g,'');if(!s.startsWith(prefix)||s.length<prefix.length+4)return null;
-  const b=s.slice(prefix.length,-2);if(sum(b)!==parseInt(s.slice(-2),36))return null;
-  const out={date:new Date(Date.UTC(2026,0,1)+parseInt(b.slice(0,2),36)*864e5),m:{},ds:{}};
-  for(let i=2;i+6<=b.length;i+=6){const e=b.slice(i,i+6);
-   if(e[0]==='D')out.ds[e[1]]={n:parseInt(e.slice(2,4),36)/2,max:parseInt(e.slice(4,6),36)/2};
-   else{const mod=modules[+e[0]];if(!mod||e[1]!=='M')return null;out.m[mod[0]]=[parseInt(e.slice(2,4),36),parseInt(e.slice(4,6),36)];}}
-  return out;}
  function table(d){const rows=modules.map(([k,l])=>{const r=d.m[k]||[0,0];return `<tr><td>${l}</td><td>${r[0]?r[0]:'—'}</td><td>${r[0]?r[1]:'—'}</td></tr>`;}).join('');
   const ds=Object.keys(d.ds).sort().map(s=>`Sujet ${s === 'R' ? 'tiré au hasard' : s} : ${nf(d.ds[s].n)} / ${nf(d.ds[s].max)}`).join(' ; ');
   return `<table class="suivi-t"><tr><th>Partie</th><th>Exercices faits seul</th><th>Sans erreur</th></tr>${rows}</table><p>Dernière note provisoire au D.S. blanc : ${ds||'pas encore de D.S. vérifié'}.</p>`;}
- if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:#b8322a;font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi-code{display:inline-block;font-family:"STIX Two Text",Cambria,serif;font-size:1.2rem;letter-spacing:.06em;padding:.2em .6em;border:2px dashed #1d3a8a;border-radius:8px;background:#fff;margin:.3em .5em .3em 0}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}.suivi input[type=text]{font:inherit;padding:.4em .6em;border:2px solid #c9d3ee;border-radius:8px;min-width:0;width:16em;max-width:100%}.suivi .suivi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}.suivi .suivi-bad{color:#b8322a}';document.head.append(c);}
+ if(!document.getElementById('suivi-css')){const c=document.createElement('style');c.id='suivi-css';c.textContent='.suivi{margin-top:18px}.suivi h2{color:#b8322a;font-size:1.2rem;line-height:1.3;margin:0 0 .5em}.suivi-st{margin:.2em 0 .6em;font-size:.88rem;color:#5b6478}.suivi-t{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95rem}.suivi-t th,.suivi-t td{border:1px solid #c9d3ee;padding:.35em .5em;text-align:left}.suivi-t th{background:#f4f6fb;font-weight:700}.suivi details{margin-top:.8em}.suivi summary{cursor:pointer;font-weight:700;color:#1d3a8a}';document.head.append(c);}
  return {
   done(mod,first){const r=st.m[mod]||[0,0];r[0]++;if(first)r[1]++;st.m[mod]=r;save();},
   ds(s,n,max){st.ds[s]={n:Math.round(n*2)/2,max};save();},
   status(mod){const r=st.m[mod]||[0,0];return fait(r[0],r[1]);},
-  box(){const sec=document.createElement('section');sec.className='card suivi';const c=code();
+  box(){const sec=document.createElement('section');sec.className='card suivi';
    sec.innerHTML=`<h2>Mon travail</h2><p>Ce que j’ai fait dans « Je m’entraîne seul », partie par partie, et ma dernière note provisoire au D.S. blanc.</p>${table(st)}
-    <p><b>Mon code pour le professeur.</b> Copie-le et envoie-le à ton professeur s’il te le demande.</p>
-    <div class="suivi-row"><span class="suivi-code">${c}</span><button type="button" class="btn light" data-s="copy">Copier le code</button></div>
-    <details><summary>Espace professeur : lire un code</summary><div class="suivi-row"><input type="text" data-s="in" placeholder="${prefix}…" autocomplete="off" aria-label="Code d’un élève"><button type="button" class="btn" data-s="read">Lire le code</button></div><div data-s="out"></div>
-    <p class="suivi-st">Effacer le suivi enregistré sur cet appareil :</p><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
+    <p class="compte-ici">Ton travail est enregistré sur cet appareil.</p>
+    <details class="compte-efface"><summary>Effacer mon travail sur cet appareil</summary><button type="button" class="btn light" data-s="reset">Tout effacer</button></details>`;
    const $s=k=>sec.querySelector(`[data-s="${k}"]`);
-   $s('copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$s('copy').textContent='Code copié';}).catch(()=>{const r=document.createRange();r.selectNode(sec.querySelector('.suivi-code'));getSelection().removeAllRanges();getSelection().addRange(r);});});
-   $s('read').addEventListener('click',()=>{const d=decode($s('in').value);$s('out').innerHTML=d?`<p>Code créé le ${d.date.toLocaleDateString('fr-FR')}.</p>`+table(d):'<p class="suivi-bad">Ce code n’est pas valide. Vérifiez qu’il a été copié en entier.</p>';});
    let armed=false;$s('reset').addEventListener('click',()=>{if(!armed){armed=true;$s('reset').textContent='Cliquer encore pour tout effacer';return;}st={m:{},ds:{}};save();sec.replaceWith(this.box());});
    return sec;}
  };
 }
-const SUIVI=makeSuivi('equations','EQ',[['test','1. Tester une solution'],['rules','2. Règles de transformation'],['solve','3. Résoudre une équation'],['problems','4. Mettre en équation']]);
+const SUIVI=makeSuivi('equations',[['test','1. Tester une solution'],['rules','2. Règles de transformation'],['solve','3. Résoudre une équation'],['problems','4. Mettre en équation']]);
 const VIEW={page:'home',mode:'exemple',level:1};
 function go(id){VIEW.page=id;render();window.scrollTo({top:0});}
 function modeBar(parent){const bar=dom('div','subtabs');for(const[key,label]of[['exemple','Je regarde un exemple'],['aide','Je m’entraîne avec de l’aide'],['seul','Je m’entraîne seul']])bar.append(button(label,()=>{VIEW.mode=key;render();},VIEW.mode===key?'on':''));parent.append(bar);}

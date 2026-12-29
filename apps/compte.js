@@ -12,7 +12,7 @@
  *
  * Les applications n'ont rien à faire : elles écrivent leur suivi dans localStorage comme avant (clé « …-suivi »).
  * Ce fichier voit ces écritures et les envoie. masque.js le charge dans chaque application.
- * Tant que l'élève est connecté, « Mon code pour le professeur » est remplacé par une phrase : le code ne sert plus.
+ * Dans « Mon travail », la phrase .compte-ici devient « Ton travail est enregistré dans ton compte » et .compte-efface est caché.
  *
  * La connexion est demandée à l'arrivée si elle est activée pour la classe (page prof/), ou si l'album est ouvert en 6e.
  * L'appareil garde toujours une copie : une coupure d'Internet ne fait rien perdre.
@@ -280,32 +280,30 @@ window.COMPTE = window.COMPTE || (() => {
     };
     suivis.add(peindre); peindre();
   }
-  // dans une application : « Mon code pour le professeur » laisse la place à une phrase
-  function sansCode() {
+  // dans une application : « Mon travail » dit où le travail est enregistré
+  function ditCompte() {
     const c = compte();
     if (!c) return;
-    for (const t of document.querySelectorAll("b, h2")) {
-      if (!t.textContent.startsWith("Mon code pour le professeur")) continue;
-      const bloc = t.closest(".suivi") || document.querySelector("#main") || document.body, dit = document.createElement("p");
+    for (const t of document.querySelectorAll(".compte-ici")) {
+      const dit = document.createElement("p");
       dit.className = "compte-dit"; dit.append(`Ton travail est enregistré dans ton compte (${c.id}). Ton professeur peut le voir. `, lien("Ce n’est pas toi ?", changer, "compte-lien"));
-      const zone = t.tagName === "H2" ? t.parentElement : t.closest("p");
-      zone.replaceWith(dit);
-      for (const x of bloc.querySelectorAll(".suivi-row, .code, .suivi-code, details, button")) if (!x.closest(".compte-dit") && (x.tagName !== "BUTTON" || /^Copier le code/.test(x.textContent)) && (x.tagName !== "DETAILS" || /lire un code/.test(x.textContent))) x.hidden = true;
+      t.replaceWith(dit);
     }
+    for (const x of document.querySelectorAll(".compte-efface")) x.hidden = true;
   }
-  function surveilleCode() {
+  function surveilleTravail() {
     const s = document.createElement("style");
     s.textContent = ".compte-dit{margin:.6em 0}.compte-lien{padding:0;border:0;background:none;color:#1d3a8a;font:inherit;text-decoration:underline;cursor:pointer;min-height:0;box-shadow:none}.suivi [hidden],details[hidden]{display:none!important}@media print{.compte-dit{display:none}}";
     document.head.append(s);
     let prevu = false;
-    const passe = () => { prevu = false; sansCode(); };
+    const passe = () => { prevu = false; ditCompte(); };
     new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passe); } }).observe(document.body, { childList: true, subtree: true });
-    sansCode();
+    ditCompte();
   }
   // à l'arrivée : la connexion est-elle demandée à cette classe ?
   async function arrivee() {
     if (document.readyState === "loading") await new Promise(ok => document.addEventListener("DOMContentLoaded", ok, { once: true }));
-    if (dansAppli) surveilleCode();
+    if (dansAppli) surveilleTravail();
     if (!dansAppli && !document.body.dataset.niveau) return; // accueil, album, espace professeur
     const n = niveau();
     let etat = {};

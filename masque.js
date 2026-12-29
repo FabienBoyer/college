@@ -78,7 +78,7 @@
   let compteLu = Promise.resolve();
   if (!/album-maths/.test(location.pathname)) {
     const compte = document.createElement("script");
-    compte.src = new URL("apps/compte.js?v=20261229-2", ROOT).href;
+    compte.src = new URL("apps/compte.js?v=20261229-3", ROOT).href;
     compteLu = new Promise((ok) => { compte.onload = compte.onerror = ok; });
     document.head.append(compte);
   }
