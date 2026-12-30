@@ -5,7 +5,7 @@
  * Un même niveau d'une partie compte une fois par jour. Cinq exercices donnent un sachet de cinq cartes.
  * Le premier exercice réussi de la semaine (du lundi au dimanche) donne en plus le sachet de la semaine, qui ne s'accumule pas.
  * Le compteur est commun à tous les chapitres de 6e et ne revient pas à zéro le soir.
- * Un chapitre dont tous les niveaux ont été réussis donne sa carte légendaire, une seule fois.
+ * Un chapitre dont tous les niveaux ont été réussis donne sa statuette (salle-trophees.html) et sa carte légendaire, une seule fois.
  *
  * Dans une application :
  *   SACHETS.chapitre(nom, [[partie, nombre de niveaux], …])   une fois, au départ
@@ -45,14 +45,15 @@ window.SACHETS = (() => {
   const entier = (x, max) => Number.isInteger(x) && x > 0 ? Math.min(x, max) : 0;
   const textes = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string"))] : [];
   /* n : compteur ; j et f : exercices déjà comptés ce jour-là ; r : niveaux réussis par chapitre ;
-     w : lundi de la semaine du dernier sachet de la semaine ; d : chapitres déjà récompensés ; g et l : sachets et légendaires que l'album n'a pas encore ramassés. */
+     w : lundi de la semaine du dernier sachet de la semaine ; d : chapitres déjà récompensés ; dt : date de fin de ces chapitres ({chapitre: "2026-12-30"}, montrée dans la salle des trophées) ; g et l : sachets et légendaires que l'album n'a pas encore ramassés. */
   function lire() {
     let e = {};
     try { e = JSON.parse(localStorage.getItem(CLE)) || {}; } catch { /* mémoire absente ou abîmée */ }
     const r = {};
     if (e.r && typeof e.r === "object") for (const c of Object.keys(LEGENDAIRES)) { const l = textes(e.r[c]); if (l.length) r[c] = l; }
-    const j = jour();
-    return { n: entier(e.n, POUR_UN_SACHET - 1), j, f: e.j === j ? textes(e.f) : [], r, d: textes(e.d).filter(c => LEGENDAIRES[c]), w: /^\d{4}-\d\d-\d\d$/.test(e.w) ? e.w : "", g: entier(e.g, 999), l: textes(e.l), k: Array.isArray(e.k) ? e.k : [], kr: textes(e.kr) };
+    const j = jour(), d = textes(e.d).filter(c => LEGENDAIRES[c]), dt = {};
+    if (e.dt && typeof e.dt === "object") for (const c of d) if (/^\d{4}-\d\d-\d\d$/.test(e.dt[c])) dt[c] = e.dt[c];
+    return { n: entier(e.n, POUR_UN_SACHET - 1), j, f: e.j === j ? textes(e.f) : [], r, d, dt, w: /^\d{4}-\d\d-\d\d$/.test(e.w) ? e.w : "", g: entier(e.g, 999), l: textes(e.l), k: Array.isArray(e.k) ? e.k : [], kr: textes(e.kr) };
   }
   function ecrire(e) { try { localStorage.setItem(CLE, JSON.stringify(e)); return true; } catch { return false; } }
   const reussis = e => { const l = e.r[nom] || []; return niveaux.filter(k => l.includes(k)).length; };
@@ -69,6 +70,7 @@ window.SACHETS = (() => {
   document.head.append(style);
 
   const lien = t => `<p><a href="album-maths.html" target="album-maths">${t}</a></p>`;
+  const salle = (t, ids) => `<p><a href="salle-trophees.html${ids ? "#" + ids : ""}" target="album-maths">${t}</a></p>`;
   function dessiner(b, message = b.message || "") {
     b.message = message; // gardé si l'album ramasse le sachet pendant ce temps dans un autre onglet
     b.el.hidden = !actif;
@@ -77,10 +79,10 @@ window.SACHETS = (() => {
       b.el.innerHTML = `<p><b>Connecte-toi pour gagner des cartes.</b> Ton identifiant et ton code sont sur ton étiquette. Sans compte, tes exercices ne donnent pas de sachet.</p><p><button type="button" data-compte="oui">Me connecter</button></p>`;
       return;
     }
-    const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g + e.l.length;
+    const e = lire(), n = reussis(e), total = niveaux.length, attend = e.g;
     b.el.innerHTML = `<p><b>Mon prochain sachet :</b> ${e.n} exercice${e.n > 1 ? "s" : ""} sur ${POUR_UN_SACHET}</p><div class="barre" aria-hidden="true">${Array.from({ length: POUR_UN_SACHET }, (_, i) => `<i${i < e.n ? ' class="on"' : ""}></i>`).join("")}</div>`
       + `<p><b>Sachet de la semaine :</b> ${e.w === lundi() ? "tu l’as gagné. Le prochain sera disponible lundi." : "réussis un exercice pour le gagner."}</p>`
-      + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu l’as gagnée, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>${e.d.includes(nom) ? "" : `<div class="barre fine" aria-hidden="true"><i style="width:${100 * n / (total || 1)}%"></i></div>`}` : "")
+      + (b.resume ? `<p>Réussis cinq exercices dans « Je m’entraîne seul » pour gagner cinq cartes. Un même niveau compte une fois par jour.</p><p><b>Statuette et carte légendaire du chapitre :</b> ${e.d.includes(nom) ? "tu les as gagnées, bravo !" : `${n} niveau${n > 1 ? "x" : ""} réussi${n > 1 ? "s" : ""} sur ${total}.`}</p>${e.d.includes(nom) ? "" : `<div class="barre fine" aria-hidden="true"><i style="width:${100 * n / (total || 1)}%"></i></div>`}` : "")
       + (b.resume && window.COMPTE && COMPTE.qui() ? `<p>Compte : <b>${COMPTE.qui()}</b>. <button type="button" class="simple" data-compte="non">Ce n’est pas toi ?</button></p>` : "")
       + (e.k.length ? `<p><b>Ton professeur t’a fait un cadeau.</b></p>${attend || message ? "" : lien("Ouvrir mon album")}` : "")
       + (message || (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""} à ouvrir)`) : b.resume && !e.k.length ? lien("Voir mon album") : ""));
@@ -105,20 +107,20 @@ window.SACHETS = (() => {
   function exercice(partie, niveau, reussi) {
     if (!actif || sansCompte()) return;
     if (!reussi) return rafraichir("<p>Cet exercice ne compte pas, mais tu ne perds rien. Tu peux recommencer tout de suite avec d’autres nombres.</p>");
-    const e = lire(), k = `${partie}-${niveau}`, dit = [];
+    const e = lire(), k = `${partie}-${niveau}`, dit = [], statuettes = [];
     const nouveau = !e.f.includes(`${nom}/${k}`);
     if (!(e.r[nom] ||= []).includes(k)) e.r[nom].push(k);
     if (nouveau) { e.f.push(`${nom}/${k}`); if (++e.n === POUR_UN_SACHET) { e.n = 0; e.g++; dit.push("<p><b>Tu as gagné un sachet de cinq cartes !</b></p>"); } }
     if (e.w !== lundi()) { e.w = lundi(); e.g++; dit.unshift("<p><b>Tu as gagné ton sachet de la semaine !</b></p>"); }
     if (reussis(e) === niveaux.length && !e.d.includes(nom)) {
-      e.d.push(nom); e.l.push(LEGENDAIRES[nom]);
-      dit.push("<p><b>Tu as réussi tous les niveaux du chapitre : tu gagnes une carte légendaire !</b></p>");
-      if (e.d.length === Object.keys(LEGENDAIRES).length) { e.l.push(UNIQUE); dit.push("<p><b>Tu as terminé tous les chapitres de 6e : tu gagnes aussi la carte unique !</b></p>"); }
+      e.d.push(nom); e.dt[nom] = jour(); e.l.push(LEGENDAIRES[nom]); statuettes.push(LEGENDAIRES[nom]);
+      dit.push("<p><b>Tu as réussi tous les niveaux du chapitre : tu gagnes une statuette et une carte légendaire !</b></p>");
+      if (e.d.length === Object.keys(LEGENDAIRES).length) { e.l.push(UNIQUE); statuettes.push(UNIQUE); dit.push("<p><b>Tu as terminé tous les chapitres de 6e : tu gagnes aussi la statuette et la carte de M. Euler !</b></p>"); }
     }
     if (!ecrire(e)) return rafraichir("<p>Ce navigateur n’enregistre rien : tes sachets ne peuvent pas être gardés.</p>");
     window.COMPTE?.pousser();
-    const attend = e.g + e.l.length;
-    rafraichir(dit.length ? dit.join("") + lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""})`)
+    const attend = e.g;
+    rafraichir(dit.length ? dit.join("") + (statuettes.length ? salle(statuettes.length > 1 ? "Découvrir mes statuettes" : "Découvrir ma statuette", statuettes.join(",")) : "") + (attend ? lien(`Ouvrir mon album (${attend} sachet${attend > 1 ? "s" : ""})`) : "")
       : nouveau ? `<p>Bravo, cet exercice compte ! Encore ${POUR_UN_SACHET - e.n} pour gagner un sachet.</p>`
       : "<p>Bravo ! Ce niveau a déjà compté aujourd’hui. Essaie un autre niveau, il comptera pour ton sachet.</p>");
   }
