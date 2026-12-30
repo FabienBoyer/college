@@ -9,6 +9,7 @@
  * Dans e : t (Mon travail, une entrée par application), k et kr (cadeaux du professeur), ch (chapitres ouverts à cet élève
  * par le professeur : ["thales-3e", …], ou ["*"] pour tous), le reste vient de sachets.js. Seule la page prof/ écrit ch :
  * l'appareil de l'élève en garde une copie dans son compte (C) et renvoie toujours la version en ligne.
+ * cl suit le même chemin : c'est la clé qui ouvre les automatismes de 3e (apps/automatismes.bin), donnée par la page prof/.
  *
  * Les applications n'ont rien à faire : elles écrivent leur suivi dans localStorage comme avant (clé « …-suivi »).
  * Ce fichier voit ces écritures et les envoie. masque.js le charge dans chaque application.
@@ -37,6 +38,7 @@ window.COMPTE = window.COMPTE || (() => {
   const previens = () => { for (const f of suivis) f(); };
   const objet = t => { try { const x = JSON.parse(t); return x && typeof x === "object" ? x : {}; } catch { return {}; } };
   const liste = x => Array.isArray(x) ? x : [];
+  const ouvre = e => ({ ch: liste(objet(e).ch), cl: String(objet(e).cl || "") }); // ce que le professeur a ouvert à cet élève
 
   /* ---------- Où sommes-nous ? ---------- */
   const appli = document.querySelector("script[data-app]") ? decodeURIComponent(location.pathname.split("/").pop()) : "";
@@ -111,7 +113,7 @@ window.COMPTE = window.COMPTE || (() => {
   }
   // empreinte d'une fiche sans les cadeaux du professeur : dit si un autre appareil a vraiment changé l'album
   function empreinte(a, e) {
-    const x = objet(e); delete x.k; delete x.ch;
+    const x = objet(e); delete x.k; delete x.ch; delete x.cl;
     let h = 5381; for (const c of (a || "") + JSON.stringify(x)) h = (Math.imul(h, 33) ^ c.charCodeAt(0)) >>> 0;
     return h.toString(36);
   }
@@ -125,6 +127,7 @@ window.COMPTE = window.COMPTE || (() => {
   function chapitres(e, enLigne) {
     const x = objet(e), l = liste(objet(enLigne).ch);
     if (l.length) x.ch = l; else delete x.ch;
+    const cl = objet(enLigne).cl; if (cl) x.cl = cl; else delete x.cl;
     return JSON.stringify(x);
   }
   // envoie une version ; rend la fiche en ligne à jour, ou null si le compte n'existe plus
@@ -144,7 +147,7 @@ window.COMPTE = window.COMPTE || (() => {
     const autre = R.a !== lisTexte(A) || avec(R.e, null) !== avec(lisTexte(E), null);
     range(A, R.a);
     const travail = rangeE(R.e);
-    note({ ...c, v: R.v, b: empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: false, u: Date.now() });
+    note({ ...c, v: R.v, b: empreinte(R.a, R.e), ...ouvre(R.e), sale: false, u: Date.now() });
     if (autre || travail) previens();
     if (travail && dansAppli && performance.now() < 8000) rouvre();
   }
@@ -156,7 +159,7 @@ window.COMPTE = window.COMPTE || (() => {
       const a = lisTexte(A), e = lisE(), R = c.sale ? await envoie(c.k, c.v, a, e, c.b) : await appel(c.k), d = compte();
       if (!d || d.k !== c.k) return true; // le compte a changé pendant l'envoi
       if (!R) { efface(); previens(); if (dansAppli) rouvre(); return true; }
-      if (lisTexte(A) !== a || lisE() !== e) { note({ ...d, v: R.v, b: empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
+      if (lisTexte(A) !== a || lisE() !== e) { note({ ...d, v: R.v, b: empreinte(R.a, R.e), ...ouvre(R.e), sale: true }); clearTimeout(minuteur); minuteur = setTimeout(synchro, 500); } // l'élève a continué à jouer
       else adopte(d, R);
       previens();
       return true;
@@ -181,7 +184,7 @@ window.COMPTE = window.COMPTE || (() => {
     const ici = releve(), en = p ? p.e : R.e, seul = garder ? Object.keys(ici).filter(x => !(objet(en).t || {})[x]) : []; // sur son propre appareil, l'élève garde ce qu'il a fait sans compte
     if (!garder) metDeCote();
     range(A, p ? p.a : R.a); rangeE(seul.length ? avec(en, { ...objet(en).t, ...Object.fromEntries(seul.map(x => [x, ici[x]])) }) : en);
-    if (!note({ id, k, v: p ? p.v : R.v, b: p ? p.b : empreinte(R.a, R.e), ch: liste(objet(R.e).ch), sale: !!p || seul.length > 0, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
+    if (!note({ id, k, v: p ? p.v : R.v, b: p ? p.b : empreinte(R.a, R.e), ...ouvre(R.e), sale: !!p || seul.length > 0, garder: !!garder, u: Date.now() })) throw new Error("Ce navigateur n’enregistre rien. Essaie avec un autre navigateur.");
     if (p || seul.length) await synchro();
     previens();
   }
@@ -322,6 +325,7 @@ window.COMPTE = window.COMPTE || (() => {
     A, E, C, pret, fenetre, changer, desserre, liste, objet, cle, simple, connecter, quitter, pousser, jour,
     qui: () => { const c = compte(); return c && !perime() ? c.id : ""; },
     choisis: () => { const c = compte(); return c && !perime() ? liste(c.ch) : []; }, // chapitres ouverts à cet élève par le professeur
+    livre: () => { const c = compte(); return c && !perime() ? c.cl || "" : ""; }, // clé des automatismes de 3e
     envoye: () => { const c = compte(); return !c || !c.sale; },
     suivre: f => suivis.add(f)
   };

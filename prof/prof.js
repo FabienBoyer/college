@@ -54,7 +54,7 @@
   }
   function oublier() {
     laissezPasser = ""; finValidite = 0;
-    localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); localStorage.removeItem(CLE_PROF);
+    localStorage.removeItem(CLE_SESSION); sessionStorage.removeItem(CLE_SESSION); localStorage.removeItem(CLE_PROF); localStorage.removeItem("college-prof-livre");
     choix.clear(); cours.clear();
     document.querySelector("main").append($("message"));
     $("nouveau-passe").reset(); $("changer-passe").open = false;

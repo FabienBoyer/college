@@ -119,6 +119,9 @@ dans la fonction `regles` de `prof/comptes.js` ; après une modification, il fau
 - Chapitres ouverts à certains élèves : dans `prof/`, « Chapitres » sur la ligne d’un élève, ou « Ouvrir un chapitre à des élèves » pour une classe.
   La liste est dans la fiche de l’élève (`ch` dans le champ `e`, `["*"]` pour tout ouvrir) et en copie dans `acces/<classe>/ch`.
   Une fois connecté, l’élève voit ces chapitres en tête de sa page, même s’ils sont masqués aux autres. Les règles de la base n’ont pas à changer.
+- Automatismes de 3e : les exercices viennent d’un livre publié. `apps/automatismes.bin` en contient une version chiffrée, qui s’ouvre avec le compte
+  d’un élève de 3e ou hors classe (champ `cl` de sa fiche). Le professeur colle la clé une fois dans `prof/` ; elle est rangée dans `acces/cles`.
+  Ne jamais écrire la clé dans le dépôt. La page `apps/automatismes.html` reste ouverte à tous jusqu’à la distribution des codes de 3e.
 - Un élève qui n’est dans aucune classe a un compte dans le groupe « Hors classe » (`acces/hors`).
 - `prof/travaux.json` donne le nom des parties de chaque application à la page `prof/`. Après l’ajout d’une application ou d’une partie :
   `python3 prof/travaux.py`.

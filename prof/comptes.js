@@ -9,7 +9,7 @@ window.COMPTES = (() => {
   const { el, demander, passer, dire, expliquer, uid, fini } = window.PROF, BASE = window.MASQUE.SERVICE.base, SITE = "fabienboyer.github.io/college/";
   const niveauDe = nom => (/^[643]/.exec(nom.trim()) || [""])[0] && nom.trim()[0] + "e";
   const ANIMAUX = "renard loup tigre lion panda koala lynx zebre girafe gazelle castor herisson lapin lievre ecureuil faucon aigle hibou chouette pinson mesange colibri cygne heron pelican toucan panthere puma jaguar guepard dauphin orque narval phoque loutre morse requin homard crabe pieuvre tortue lezard gecko iguane cameleon papillon libellule abeille fourmi cigale grillon bison cerf chamois bouquetin poney cheval alpaga lama chameau kangourou wombat fennec suricate belette hermine martre pingouin manchot perruche corbeau cigogne".split(" ");
-  let classes = {};
+  let classes = {}, livre = ""; // livre : clé des automatismes de 3e, gardée dans acces/cles
   const boite = el("section", "card comptes");
   boite.id = "comptes";
 
@@ -59,12 +59,12 @@ window.COMPTES = (() => {
     const pris = tousIds(), id = "c" + Date.now(), e = {}, envoi = {};
     for (const [x, code] of choisis) { e[x] = code; pris.add(x); }
     if (!choisis.length) for (let i = 0; i < n; i++) e[nouvelId(pris)] = nouveauCode();
-    for (const x of Object.keys(e)) { envoi["albums/" + await cle(x, e[x])] = vierge(); }
+    for (const x of Object.keys(e)) { envoi["albums/" + await cle(x, e[x])] = { ...vierge(), e: avecLivre({}, nom) }; }
     envoi["acces/" + id] = { n: nom, d: jour(), e };
     await changer(envoi); classes[id] = envoi["acces/" + id];
   }
   async function ajouter(id, x, code, tout) {
-    const envoi = { [`acces/${id}/e/${x}`]: code, ["albums/" + await cle(x, code)]: { ...vierge(), e: tout ? JSON.stringify({ ch: ["*"] }) : "" } }, neuf = !classes[id] && { n: NOM_HORS, d: jour() };
+    const envoi = { [`acces/${id}/e/${x}`]: code, ["albums/" + await cle(x, code)]: { ...vierge(), e: avecLivre(tout ? { ch: ["*"] } : {}, classes[id] ? classes[id].n : NOM_HORS) } }, neuf = !classes[id] && { n: NOM_HORS, d: jour() };
     if (neuf) { envoi[`acces/${id}/n`] = neuf.n; envoi[`acces/${id}/d`] = neuf.d; }
     if (tout) envoi[`acces/${id}/ch/${x}`] = ["*"];
     await changer(envoi);
@@ -112,7 +112,7 @@ window.COMPTES = (() => {
   async function remettre(id, x) {
     const k = "albums/" + await cle(x, classes[id].e[x]), R = await lire(k);
     if (!R || !R.ha) throw stop(`Il n’y a pas encore de copie pour ${x}.`);
-    await changer({ [k]: { v: R.v + 1, j: R.j, a: R.ha, e: avecChoix(window.COMPTE.objet(R.he), choixDe(id, x)), ha: R.a, he: R.e } }); // les chapitres choisis restent ceux d'aujourd'hui
+    await changer({ [k]: { v: R.v + 1, j: R.j, a: R.ha, e: avecLivre(objetChoix(window.COMPTE.objet(R.he), choixDe(id, x)), classes[id].n), ha: R.a, he: R.e } }); // les chapitres choisis restent ceux d'aujourd'hui
   }
   async function supprimer(id, x) {
     const envoi = {};
@@ -139,8 +139,46 @@ window.COMPTES = (() => {
      La liste est dans la fiche de l'élève (e.ch), que son appareil lit, et en copie dans acces/<classe>/ch pour l'afficher ici.
      ["*"] ouvre tout, y compris les chapitres ajoutés plus tard. */
   const TOUT = "*", choixDe = (id, x) => (classes[id].ch || {})[x] || [];
-  const avecChoix = (e, l) => { if (l.length) e.ch = l; else delete e.ch; return Object.keys(e).length ? JSON.stringify(e) : ""; };
+  const texteE = e => Object.keys(e).length ? JSON.stringify(e) : "";
+  const objetChoix = (e, l) => { if (l.length) e.ch = l; else delete e.ch; return e; };
+  const avecChoix = (e, l) => texteE(objetChoix(e, l));
   const memes = (a, b) => [...a].sort().join() === [...b].sort().join();
+  /* ---------- Automatismes de 3e, réservés aux élèves inscrits ----------
+     Les exercices viennent d'un livre publié. Ils sont chiffrés dans apps/automatismes.bin ; la clé n'est jamais dans le dépôt.
+     Le professeur la colle ici une fois : elle est rangée dans acces/cles, puis dans la fiche (champ cl) des élèves de 3e et hors classe. */
+  const aLivre = nom => niveauDe(nom) === "3e" || nom === NOM_HORS;
+  const avecLivre = (e, nom) => { if (livre && aLivre(nom)) e.cl = livre; else delete e.cl; return texteE(e); };
+  async function cleJuste(k) {
+    const r = await fetch(new URL("apps/automatismes.bin", window.MASQUE.ROOT), { cache: "no-store" });
+    if (!r.ok) throw stop("Le fichier des exercices ne répond pas. Réessaie dans un instant.");
+    try {
+      const b = new Uint8Array(await r.arrayBuffer()), brut = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      const c = await crypto.subtle.importKey("raw", brut, "AES-CBC", false, ["decrypt"]);
+      const clair = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-CBC", iv: b.slice(0, 16) }, c, b.slice(16)));
+      return clair[0] === 31 && clair[1] === 139; // début d'un fichier gzip
+    } catch { return false; }
+  }
+  async function donnerLivre(k) {
+    if (!await cleJuste(k)) throw stop("Cette clé n’ouvre pas les exercices. Copie-la en entier, sans espace.");
+    await changer({ "acces/cles/automatismes": k });
+    livre = k; gardeLivre();
+    for (const [id, c] of Object.entries(classes)) if (aLivre(c.n)) await retoucher(id, Object.keys(c.e || {}), e => avecLivre(e, c.n));
+  }
+  const gardeLivre = () => { try { if (livre) localStorage.setItem("college-prof-livre", livre); else localStorage.removeItem("college-prof-livre"); } catch { /* stockage bloqué */ } };
+  function blocLivre() {
+    const d = el("div"), l = Object.values(classes).filter(c => aLivre(c.n)), n = l.reduce((s, c) => s + Object.keys(c.e || {}).length, 0);
+    d.append(el("h2", "deux", "Automatismes de 3e"));
+    if (livre) {
+      d.append(el("p", "", n ? `L’accès est donné à ${nb(n)} de 3e ou hors classe. Les nouveaux comptes de 3e l’auront aussi.` : "La clé est enregistrée. Quand tu créeras ta classe de 3e, tes élèves auront l’accès."));
+      return d;
+    }
+    const f = el("form", "creer"), a = el("label", "", "Clé des exercices"), i = el("input"), ok = el("button", "button", "Enregistrer la clé");
+    i.required = true; i.autocomplete = "off"; i.spellcheck = false; a.append(i); f.append(a, ok);
+    f.addEventListener("submit", ev => { ev.preventDefault(); const k = i.value.trim(); agir("Vérification de la clé…", () => donnerLivre(k), "La clé est enregistrée. Tes élèves de 3e inscrits peuvent ouvrir les automatismes."); });
+    d.append(el("p", "", "Les exercices de ton livre s’ouvrent avec le compte de l’élève. Colle ici la clé, une seule fois."), f);
+    return d;
+  }
+
   async function affecter(id, choix) { // { identifiant: [chapitres] }
     const eleves = Object.keys(choix).filter(x => !memes(choix[x], choixDe(id, x)));
     if (!eleves.length) return;
@@ -358,6 +396,7 @@ window.COMPTES = (() => {
     const ouvertes = new Set([...boite.querySelectorAll("details[open]")].map(d => d.dataset.id));
     titre("Chaque élève reçoit un identifiant et un code à 4 chiffres. Son travail est enregistré en ligne et tu peux le lire ici, sans code à recopier. Tu peux les choisir ou les laisser au hasard. N’enregistre aucun nom ici : écris les prénoms sur ta liste imprimée.");
     boite.append(interrupteurs());
+    const bloc = blocLivre();
     const f = el("form", "creer"), a = el("label", "", "Nom de la classe"), b = el("label", "", "Nombre d’élèves"), i = el("input"), j = el("input"), ok = el("button", "button", "Créer les comptes");
     i.required = j.required = true; i.maxLength = 12; i.placeholder = "6eB"; a.append(i);
     j.type = "number"; j.min = 1; j.max = 40; j.value = 27; b.append(j);
@@ -388,6 +427,7 @@ window.COMPTES = (() => {
       }
       d.append(barre, t); boite.append(d);
     }
+    boite.append(bloc);
   }
   // règles de la base, prêtes à coller : elles contiennent déjà l'identifiant du compte professeur
   function regles(u) {
@@ -417,7 +457,7 @@ window.COMPTES = (() => {
   async function afficher(verifie) {
     if (!boite.isConnected) document.getElementById("listes").after(boite);
     titre("Chargement…");
-    try { classes = await lire("acces") || {}; dessiner(); if (verifie) dire("Les comptes sont prêts. Tu peux créer une classe.", "ok"); } catch (e) {
+    try { classes = await lire("acces") || {}; livre = (classes.cles || {}).automatismes || ""; delete classes.cles; gardeLivre(); dessiner(); if (verifie) dire("Les comptes sont prêts. Tu peux créer une classe.", "ok"); } catch (e) {
       if (fini(e)) return;
       if (e.message === "PERMISSION_DENIED" || /permission denied/i.test(e.message)) { await installer(); if (verifie) dire("Firebase refuse encore. Vérifie que tu as cliqué sur « Publier », puis attends une minute.", "erreur"); } else titre(expliquer(e));
     }

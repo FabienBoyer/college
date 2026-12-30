@@ -78,9 +78,10 @@
   let compteLu = Promise.resolve();
   if (!/album-maths/.test(location.pathname)) {
     const compte = document.createElement("script");
-    compte.src = new URL("apps/compte.js?v=20261230-1", ROOT).href;
+    compte.src = new URL("apps/compte.js?v=20261230-2", ROOT).href;
     compteLu = new Promise((ok) => { compte.onload = compte.onerror = ok; });
     document.head.append(compte);
+    window.MASQUE.compteLu = compteLu; // sert aux pages réservées aux élèves inscrits
   }
   const html = document.documentElement;
   const style = document.createElement("style");
