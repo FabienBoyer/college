@@ -259,7 +259,8 @@ const KEY='tables-6e-suivi';
 let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
 ST.f=ST.f||{add:{},sub:{},mul:{}};ST.j=ST.j||{};ST.px=ST.px||{};ST.rec=ST.rec||{};ST.n=ST.n||0;
 for(const op of ['add','sub','mul']){ST.f[op]=ST.f[op]||{};ST.j[op]=ST.j[op]||{};}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+/* cc : meilleur nombre de cases vertes atteint dans les trois opérations à la fois, pour la coupe de la salle des trophées (coupes.js) */
+const save=()=>{ST.cc=Math.max(ST.cc||0,Math.min(nbVert('add'),nbVert('sub'),nbVert('mul')));try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
 function noter(f,c){f=f.base||f;const keys=[f.key],d=JOUR();if(f.op!=='sub'&&f.a!==f.b)keys.push(makeFact(f.op,f.b,f.a).key); /* 7 × 8 et 8 × 7 : un seul résultat à retenir */
  for(const k of keys){
   const hist=ST.f[f.op][k]||'',j=ST.j[f.op];

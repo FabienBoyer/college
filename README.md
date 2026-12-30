@@ -31,7 +31,7 @@ et la balise ne s’applique pas aux PDF.
 - `apps/salle-trophees.html` : la salle des trophées des 6e, ouverte depuis le bandeau de l’album et depuis un chapitre terminé. Elle s’ouvre en même temps
   que l’album et ne fait que lire : statuettes des 18 chapitres (`d` et `dt`, la date, dans `album-maths-6e-exos`), M. Euler quand les 18 chapitres sont terminés,
   Mme Mirzakhani quand l’album est complet (`fin` dans `album-maths-6e`), permis en bronze (un), argent (deux), or (trois), puis platine avec le permis géométrie. Les deux coupes
-  (calcul mental, automatismes) sont en attente de leurs règles. Le professeur connecté y a des boutons d’essai.
+  viennent de « Mes tables » (`apps/coupes.js`) : ceintures pour le calcul mental, défi d’une minute pour les automatismes. Le professeur connecté y a des boutons d’essai.
 - `apps/salle/` : images et modèles 3D de la salle, chargés au premier clic, et three.js (`lib/`, licence MIT).
 - `album-essai/` : version d’essai de l’album, à partager par son lien avec des collègues. Elle n’est citée dans aucune page
   du site et reste séparée de l’album des élèves.

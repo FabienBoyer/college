@@ -260,6 +260,7 @@ body:has(#couv[hidden]) .versalle{display:none}
 <script src="reglages-album.js"></script>
 <script>window.COLLEGE="Collège La Rochefoucauld"</script>
 <script src="compte.js"></script>
+<script src="coupes.js"></script>
 <a class="versalle" id="versalle" href="salle-trophees.html"><svg viewBox="0 0 120 190" aria-hidden="true"><g fill="none" stroke="#c8952f" stroke-width="9"><path d="M30 28H10C8 62 24 82 44 86M90 28H110C112 62 96 82 76 86"/></g><path d="M26 14H94C94 66 86 98 60 106C34 98 26 66 26 14Z" fill="#e6b344"/><path d="M36 20H50C49 60 52 84 58 98C42 88 36 62 36 20Z" fill="#fff0b0" opacity=".75"/><path d="M53 104H67L70 140H50Z" fill="#c8952f"/><path d="M38 138H82V152H38Z" fill="#e6b344"/><rect x="28" y="152" width="64" height="26" rx="3" fill="#6b3d1f"/></svg><span><b>Salle des trophées</b><small id="nbt">Tes statuettes et tes permis</small></span><i aria-hidden="true">›</i></a>
 <main>
  <button class="couv" id="couv" aria-label="Ouvrir mon album de maths">
@@ -349,8 +350,8 @@ function cote(v,d){
 const DEB=()=>mode==='th'?-1:0;
 // salle des trophées : nombre de trophées gagnés sur le bandeau ; album complet = statuette de Mme Mirzakhani (date dans et.fin)
 function majT(){$('#versalle').href='salle-trophees.html'+(ESSAI?'#prof':'');if(ESSAI)return;const ok=k=>{try{return JSON.parse(localStorage.getItem(k)).ok===true}catch(x){return false}};
- const n=C.filter(c=>c.r==='S'&&(et.o[c.id]||et.l.includes(c.id))).length+(et.o['m-euler']||et.l.includes('m-euler')?1:0)+(et.fin?1:0)+['angles-rapporteur-permis','equerre-permis','compas-permis'].filter(ok).length;
- $('#nbt').textContent=n?`${n} trophée${n>1?'s':''} gagné${n>1?'s':''} sur 23`:'Des statuettes et des permis à gagner'}
+ const n=C.filter(c=>c.r==='S'&&(et.o[c.id]||et.l.includes(c.id))).length+(et.o['m-euler']||et.l.includes('m-euler')?1:0)+(et.fin?1:0)+['angles-rapporteur-permis','equerre-permis','compas-permis'].filter(ok).length+(window.COUPES?Object.values((({calcul,auto})=>({calcul,auto}))(COUPES.etat())).filter(Boolean).length:0);
+ $('#nbt').textContent=n?`${n} trophée${n>1?'s':''} gagné${n>1?'s':''} sur 25`:'Des statuettes, des permis et des coupes à gagner'}
 function finAlbum(){if(ESSAI||et.fin||sac.open||dlg.open||!C.every((c,i)=>a(i)||ailleurs(c)))return;const z=n=>String(n).padStart(2,'0'),j=new Date();et.fin=`${j.getFullYear()}-${z(j.getMonth()+1)}-${z(j.getDate())}`;sauve();majT();
  dlg.innerHTML='<div class="mot"><h3>Ton album est complet&nbsp;!</h3><p>Bravo, tu gagnes la statuette de Mme Mirzakhani.</p><button class="bt or2" id="vst">Découvrir ma statuette</button> <button class="bt" data-x>Fermer</button></div>';dlg.showModal();$('#vst').onclick=()=>{location.href='salle-trophees.html#mme-mirzakhani'}}
 function dessine(){majS();majT();setTimeout(finAlbum,400);$('#sous').hidden=ouvert;majB();const NP=pgs().length;$('#pages').dataset.v=vue===DEB()?'debut':vue===NP?'fin':'';document.querySelectorAll('.sig').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#pages').innerHTML=cote(vue,0)+cote(vue,1);{const z=$('.cad');if(z&&petit()&&mode==='ge'){const x=vue?(q=>q.reduce((m,o)=>m+o[1],0)/q.length)(pgs()[vue-1].pts):880;z.scrollLeft=.8*x-z.clientWidth/2}}$('#prec').textContent=vue!==DEB()?'← Page précédente':'Fermer l’album';$('#suiv').disabled=vue===NP;const ns=nbS();$('#cb').textContent=`${tot()} / ${N}`;$('#bs').hidden=!ns;$('#bs').textContent=ns>1?`Ouvrir un sachet (${ns})`:'Ouvrir un sachet'}
