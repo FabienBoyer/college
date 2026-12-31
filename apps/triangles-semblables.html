@@ -207,6 +207,7 @@ const norm=s=>s.split("").sort().join("");
 const m=s=>`<span class="m">${s}</span>`;
 const A3=s=>`<span class="ang">${s}</span>`;
 const A1=s=>`<span class="ang one">${s}</span>`;
+const LM=s=>`<i class="m">${s}</i>`;
 const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 const SEG=s=>m(`[${s}]`);
 const angName=(T,i)=>{const o=[0,1,2].filter(j=>j!==i).map(j=>T[j]);return o[0]+T[i]+o[1];};
@@ -688,7 +689,7 @@ function buildM4(c){
     {type:"choice",prompt:"Quelle égalité de quotients peux-tu écrire ?",options:qOpts.map(o=>o.h),correct:qOpts.findIndex(o=>o.ok),answerHtml:qh(pairs),
       explain:"Chaque quotient met en relation un côté et son côté homologue, toujours dans le même ordre.",hint:"Dans chaque quotient, le côté du haut et le côté du bas doivent être homologues, et le premier triangle reste toujours en haut."},
     {type:"num",prompt:`${question} Donne le résultat en ${unit}.`,unit,answer:ans,tol:.011,answerHtml:`${m(uName)} = ${fr(ans)} ${unit}`,
-      hint:`Utilise l’égalité ${eqLine}. Si deux quotients ${F("a","b")} et ${F("c","d")} sont égaux, alors a × d = b × c.`,explain:`${eqLine}, donc ${prodLine}. Alors ${calc} = ${fr(ans)}.`}
+      hint:`Utilise l’égalité ${eqLine}. Si deux quotients ${F(LM("a"),LM("b"))} et ${F(LM("c"),LM("d"))} sont égaux, alors <i class="m">a</i> × <i class="m">d</i> = <i class="m">b</i> × <i class="m">c</i>.`,explain:`${eqLine}, donc ${prodLine}. Alors ${calc} = ${fr(ans)}.`}
   ];
   const corr=[...c.corrIntro,
     `Les triangles ${m(n1)} et ${m(n2)} ont deux paires d’angles de même mesure : <b>ils sont semblables</b>.`,
@@ -975,7 +976,7 @@ const MODS={
   m3:{title:"3. Prouver la similitude par les longueurs",card:"Ranger les côtés, calculer les quotients et conclure.",
     retenir:"On range les côtés de chaque triangle du plus petit au plus grand, puis on calcule les trois quotients. S’ils sont égaux, les longueurs sont proportionnelles : les triangles sont semblables.",ex:exM3},
   m4:{title:"4. Problèmes type brevet",card:"Montrer la similitude par les angles, puis calculer une longueur inconnue. Trois niveaux.",
-    retenir:"<ol><li>Je montre que deux paires d’angles ont la même mesure, en justifiant chaque égalité.</li><li>J’en déduis que les triangles sont semblables.</li><li>J’écris les sommets homologues.</li><li>J’écris l’égalité des quotients.</li><li>Je calcule la longueur : si deux quotients "+F("a","b")+" et "+F("c","d")+" sont égaux, alors a × d = b × c.</li></ol>",ex:null},
+    retenir:"<ol><li>Je montre que deux paires d’angles ont la même mesure, en justifiant chaque égalité.</li><li>J’en déduis que les triangles sont semblables.</li><li>J’écris les sommets homologues.</li><li>J’écris l’égalité des quotients.</li><li>Je calcule la longueur : si deux quotients "+F(LM("a"),LM("b"))+" et "+F(LM("c"),LM("d"))+" sont égaux, alors <i class='m'>a</i> × <i class='m'>d</i> = <i class='m'>b</i> × <i class='m'>c</i>.</li></ol>",ex:null},
   m5:{title:"5. D.S. blanc",card:"Deux sujets différents ou un sujet tiré au hasard : tu rédiges sur ta feuille, puis tu vérifies tes résultats et tu lis la correction.",ex:null}
 };
 const SUBS=[["exemple","Je regarde un exemple"],["aide","Je m’entraîne avec de l’aide"],["seul","Je m’entraîne seul"]];
@@ -1085,7 +1086,7 @@ function exoFormules(keys){
   return {title:"Exercice 2 (Formules)",pts:3,
     head:P("Rappeler les formules suivantes, en précisant la signification des lettres utilisées.")+keys.map((k,i)=>P(`${i+1}. ${FORMULES[k][0]} (1 point)`)).join(""),
     answers:[],note:"Écris les formules sur ta feuille, puis compare avec la correction.",
-    corr:keys.map((k,i)=>P(`${i+1}. ${FORMULES[k][0]} : ${FORMULES[k][1]}`)).join("")};
+    corr:keys.map((k,i)=>P(`${i+1}. ${FORMULES[k][0]} : ${FORMULES[k][1].replace(/(?<![\p{L}\p{M}])[ABLPVbdhlr](?![\p{L}\p{M}’])/gu,LM)}`)).join("")};
 }
 const sx=(a)=>a===1?"x":a===-1?"−x":`${String(a).replace("-","−")}x`;
 const sgn=n=>n<0?` − ${-n}`:` + ${n}`;

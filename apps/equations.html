@@ -428,12 +428,12 @@ document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('clic
 })();
 </script><script>
 /* Charte : dans le texte courant, la lettre x (seule ou après un chiffre : 3x, x²),
-   la lettre f seule et g, h, p suivies d'une parenthèse sont des lettres mathématiques.
+   les lettres f, p et n seules (mais pas n’ ni n°) et g, h suivies d'une parenthèse sont des lettres mathématiques.
    On les affiche en italique STIX pour ne pas confondre x avec le signe ×.
    Le texte déjà en italique (<i>), le SVG et les champs de saisie ne sont pas touchés. */
 (() => {
   "use strict";
-  const RE = /(^|[^\p{L}\p{M}])(x|f|[ghp](?=\())(?![\p{L}\p{M}])/gu;
+  const RE = /(^|[^\p{L}\p{M}])(x|f|p|n(?!['’°])|[gh](?=\())(?![\p{L}\p{M}])/gu;
   const SKIP = "i, em, svg, code, pre, script, style, textarea, select, option, title, [contenteditable], .no-math";
   function fix(text) {
     const parent = text.parentElement;
